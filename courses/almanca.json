@@ -1,0 +1,78 @@
+{
+  "id": "almanca",
+  "title": "Almanca: ilk adımlar",
+  "sub": "Selamlaş, kendini tanıt, 10’a kadar say.",
+  "theme": "mavi",
+  "hero": "none",
+  "review": [
+    {"k": "Hallo / Tschüss", "v": "Merhaba / Hoşça kal (samimi)."},
+    {"k": "Ich heiße …", "v": "Benim adım …"},
+    {"k": "ei = ay, z = ts", "v": "eins “ayns”, zwei “tsvay”."},
+    {"k": "Wie geht’s?", "v": "Nasılsın? Cevap: Gut, danke!"}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Tanışma",
+      "desc": "Selamlaşma, kendini tanıtma, sayılar ve kısa bir sohbet.",
+      "lessons": [
+        {"id": "selam", "title": "Selamlaşma", "tag": "Öğren", "mins": 3, "steps": [
+          {"t": "cards", "h": "Günlük selamlar ve vedalar", "lang": "de-DE", "cards": [
+            {"f": "Hallo", "b": "Merhaba (samimi). Okunuşu: “halo”"},
+            {"f": "Guten Morgen", "b": "Günaydın. Okunuşu: “gu:tın morgın”"},
+            {"f": "Guten Tag", "b": "İyi günler, merhaba (resmi). Okunuşu: “gu:tın ta:k”"},
+            {"f": "Guten Abend", "b": "İyi akşamlar. Okunuşu: “gu:tın a:bınt”"},
+            {"f": "Tschüss", "b": "Hoşça kal (samimi). Okunuşu: “çüs”"},
+            {"f": "Auf Wiedersehen", "b": "Görüşmek üzere (resmi). Okunuşu: “auf vi:dırze:ın”"}
+          ]},
+          {"t": "listen", "q": "Dinle: ne dendi?", "say": "Guten Abend", "lang": "de-DE", "o": ["Günaydın", "İyi akşamlar", "Hoşça kal"], "a": 1, "ex": "Guten Abend iyi akşamlar demek. Guten Morgen ise günaydındır."},
+          {"t": "listen", "q": "Dinle: ne dendi?", "say": "Tschüss", "lang": "de-DE", "o": ["Merhaba", "Günaydın", "Hoşça kal"], "a": 2, "ex": "Tschüss samimi bir hoşça kal demektir."},
+          {"t": "mcq", "q": "Resmi bir toplantıdan çıkarken yöneticine ne dersin?", "o": ["Tschüss", "Hallo", "Guten Morgen", "Auf Wiedersehen"], "a": 3, "ex": "Auf Wiedersehen resmi bir vedalaşmadır ve “görüşmek üzere” anlamına gelir. Tschüss ise arkadaşlara söylenen samimi bir vedadır."}
+        ]},
+        {"id": "tanis", "title": "Kendini tanıt", "tag": "Öğren", "mins": 3, "steps": [
+          {"t": "info", "h": "Üç okuma kuralı", "b": "Almancada bazı harfler yazıldığı gibi okunmaz. **w** “v” gibi okunur; **ei** “ay” gibi okunur; **ß** “s” sesi verir. **ch** ise yumuşak bir “h” sesidir. Örneğin “heiße” “hayse” diye okunur."},
+          {"t": "cards", "h": "Kendini tanıtma kalıpları", "lang": "de-DE", "cards": [
+            {"f": "Ich heiße …", "b": "Benim adım … Okunuşu: “ih hayse”", "say": "Ich heiße Max"},
+            {"f": "Wie heißt du?", "b": "Adın ne? Okunuşu: “vi: hayst du:”"},
+            {"f": "Ich komme aus der Türkei", "b": "Türkiye’denim. Okunuşu: “ih kome aus der türkay”"},
+            {"f": "Freut mich", "b": "Memnun oldum. Okunuşu: “froyt mih”"}
+          ]},
+          {"t": "order", "q": "Bu cümleyi doğru sıraya koy: “Türkiye’denim.”", "items": ["Ich", "komme", "aus", "der", "Türkei"], "ex": "Doğru sıra: Ich komme aus der Türkei. “Ich” ben, “komme” geliyorum, “aus der Türkei” Türkiye’den demek."},
+          {"t": "listen", "q": "Dinle: ne dendi?", "say": "Wie heißt du?", "lang": "de-DE", "o": ["Adın ne?", "Nerelisin?", "Kaç yaşındasın?"], "a": 0, "ex": "Wie heißt du? “Adın ne?” demektir."},
+          {"t": "mcq", "q": "“weiß” (beyaz) kelimesi nasıl okunur?", "o": ["veyß", "vays", "vayb", "weis"], "a": 1, "ex": "**w** “v”, **ei** “ay”, **ß** “s” gibi okunur: weiß → “vays”."}
+        ]},
+        {"id": "sayilar", "title": "1’den 10’a", "tag": "Öğren", "mins": 3, "steps": [
+          {"t": "info", "h": "Sayılarda okuma kuralları", "b": "Almancada **z** “ts” sesi verir: “zwei” “tsvay” diye okunur. **s**, sesli bir harften önce “z” gibi okunur. **ei** “ay”, **ie** uzun bir “i” sesidir: “eins” “ayns”, “sieben” “zi:bın” olur."},
+          {"t": "cards", "h": "Sayılar 1’den 10’a", "lang": "de-DE", "cards": [
+            {"f": "eins", "b": "1. Okunuşu: “ayns”"},
+            {"f": "zwei", "b": "2. Okunuşu: “tsvay”"},
+            {"f": "drei", "b": "3. Okunuşu: “dray”"},
+            {"f": "vier", "b": "4. Okunuşu: “fi:r”"},
+            {"f": "fünf", "b": "5. Okunuşu: “fünf”"},
+            {"f": "sechs", "b": "6. Okunuşu: “zeks”"},
+            {"f": "sieben", "b": "7. Okunuşu: “zi:bın”"},
+            {"f": "acht", "b": "8. Okunuşu: “aht”"},
+            {"f": "neun", "b": "9. Okunuşu: “noyn”"},
+            {"f": "zehn", "b": "10. Okunuşu: “tse:n”"}
+          ]},
+          {"t": "match", "q": "Rakamları Almanca karşılıklarıyla eşleştir.", "pairs": [["2", "zwei"], ["3", "drei"], ["7", "sieben"], ["8", "acht"], ["10", "zehn"]], "ex": "Örneğin 2 ile zwei, 10 ile zehn eşleşir."},
+          {"t": "listen", "q": "Dinle: hangi sayı söylendi?", "say": "neun", "lang": "de-DE", "o": ["6", "9", "3", "7"], "a": 1, "ex": "neun dokuz demektir ve “noyn” diye okunur."},
+          {"t": "mcq", "q": "Almanca “Zeit” (zaman) kelimesi nasıl okunur?", "o": ["zeyt", "tsayt", "sayt", "çeyt"], "a": 1, "ex": "**z** “ts”, **ei** “ay” gibi okunur: Zeit → “tsayt”."}
+        ]},
+        {"id": "nasilsin", "title": "Nasılsın?", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Nasılsın? diye sorup cevap ver", "b": "“Wie geht’s?” nasılsın demektir. Cevap olarak **Gut, danke** “iyiyim, teşekkürler” dersin; karşındakine **Und dir?** diyerek “ya sen?” diye sorabilirsin. Karşındakinin cevabı **Auch gut** ise “ben de iyiyim” demektir."},
+          {"t": "cards", "h": "Nezaket kelimeleri", "lang": "de-DE", "cards": [
+            {"f": "Danke", "b": "Teşekkürler. Okunuşu: “danke”"},
+            {"f": "Bitte", "b": "Rica ederim, lütfen. Okunuşu: “bitte”"},
+            {"f": "Ja", "b": "Evet. Okunuşu: “ya:”"},
+            {"f": "Nein", "b": "Hayır. Okunuşu: “nayn”"},
+            {"f": "Entschuldigung", "b": "Affedersiniz. Okunuşu: “entşuldigung”"}
+          ]},
+          {"t": "order", "q": "Diyaloğun satırlarını doğru sıraya koy.", "items": ["Hallo!", "Hallo! Wie geht’s?", "Gut, danke. Und dir?", "Auch gut, danke.", "Tschüss!"], "ex": "Önce selamlaşılır, sonra nasılsın diye sorulur, cevap verilip karşılık sorulur, en sonda vedalaşılır."},
+          {"t": "match", "q": "Kelimeleri anlamlarıyla eşleştir.", "pairs": [["Danke", "Teşekkürler"], ["Bitte", "Rica ederim"], ["Ja", "Evet"], ["Nein", "Hayır"], ["Entschuldigung", "Affedersiniz"]], "ex": "Danke teşekkür, Bitte rica ederim, Ja evet, Nein hayır, Entschuldigung affedersiniz demektir."},
+          {"t": "mission", "h": "Kendini sesli tanıt", "b": "Sesini kaydet ve kendini Almanca tanıt: adını ve nereden geldiğini söyle, sonunda “Freut mich” de.", "list": ["“Ich heiße …” ile adını söyle", "“Ich komme aus der Türkei” de", "Sonuna “Freut mich” ekle", "Kaydı bir kez dinle"], "tip": "Zorlanırsan kelimeleri tek tek, yavaş söyle."}
+        ]}
+      ]
+    }
+  ]
+}

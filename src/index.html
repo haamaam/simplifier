@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplifier</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d1514">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/*@STYLE*/
+</style>
+</head>
+<body>
+<div id="lib">
+  <header class="hero libhero"><div class="wrap"><h1>Simplifier</h1><p class="sub">Herhangi bir konuyu sıfırdan, adım adım öğren.</p></div></header>
+  <main class="wrap"><div class="cl" id="clist"></div></main>
+  <footer class="wrap foot"><p id="libabout"></p></footer>
+</div>
+<div id="home" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Kurslar</a>
+      <h1 id="ttl"></h1>
+      <p class="sub" id="sub"></p>
+      <div id="heroArt"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+  <main class="wrap" id="units"></main>
+  <footer class="wrap foot">
+    <p id="about"></p>
+    <button class="link" id="reset">İlerlemeyi sıfırla</button>
+  </footer>
+</div>
+<div id="lesson" hidden>
+  <div class="ltop"><button class="icon" id="close" aria-label="Dersten çık"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="track"><i id="prog"></i></div><span class="xp" id="lxp"></span></div>
+  <section class="stage" id="stage" aria-live="polite"></section>
+  <div class="lbar" id="bar"></div>
+</div>
+<script type="application/json" id="courses">/*@DATA*/</script>
+<script>
+/*@APP*/
+</script>
+</body>
+</html>

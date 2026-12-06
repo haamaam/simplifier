@@ -1,0 +1,50 @@
+{
+  "id": "gitar",
+  "title": "Gitar: ilk akorlar",
+  "sub": "Teller, perdeler ve ilk dört akor.",
+  "theme": "kahve",
+  "hero": "none",
+  "review": [
+    {"k": "E A D G B e", "v": "Kalından inceye: Mi La Re Sol Si Mi."},
+    {"k": "Em", "v": "022000: iki parmak, altı tel."},
+    {"k": "Am → C", "v": "Yalnızca yüzük parmağı yer değiştirir."},
+    {"k": "G", "v": "320003: kalın ve ince Mi’de 3. perde."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: İlk akorlar",
+      "desc": "Telleri tanı, akor şeması oku, dört akoru çal ve geçiş yap.",
+      "lessons": [
+        {"id": "teller", "title": "Teller ve perdeler", "tag": "Öğren", "mins": 3, "steps": [
+          {"t": "info", "h": "Perde nedir?", "b": "Sapı enine bölen metal çubuklara **perde teli**, aralarındaki bölmelere **perde** denir. “2. perde” baştan ikinci bölme demektir. Parmağını bölmenin içinde, perde telinin hemen gerisine bas; tel doğru uzunlukta titreşir ve ses temiz çıkar."},
+          {"t": "info", "h": "Gitarın telleri", "b": "Gitarın altı teli vardır: kalından inceye **Mi, La, Re, Sol, Si, Mi**. Akor şemasında bu teller soldan sağa, kalın Mi’den ince Mi’ye gider. Üstteki ○ açık telin çalındığını, × o telin çalınmadığını gösterir; noktalar parmağın bastığı yeri, noktadaki sayı da parmak numarasını söyler.", "w": "fretboard", "chord": "000000", "name": "Açık teller"},
+          {"t": "cards", "h": "Parmak numaraları", "cards": [
+            {"f": "1", "b": "İşaret parmağı"},
+            {"f": "2", "b": "Orta parmak"},
+            {"f": "3", "b": "Yüzük parmağı"},
+            {"f": "4", "b": "Serçe parmağı"}
+          ]},
+          {"t": "order", "q": "Telleri inceden kalına doğru sırala.", "items": ["İnce Mi (e)", "Si (B)", "Sol (G)", "Re (D)", "La (A)", "Kalın Mi (E)"], "ex": "Sıra ince Mi’den başlar ve kalın Mi’de biter. Kalından inceye giden sıranın tersidir."},
+          {"t": "mcq", "q": "Bu şemada hangi tel çalınmaz?", "o": ["La (A)", "Sol (G)", "Kalın Mi (E)", "Si (B)"], "a": 2, "ex": "Kalın Mi’nin üstünde × var; o tel çalınmaz, diğer beş tel çalınır.", "chord": "x02210"}
+        ]},
+        {"id": "em", "title": "Mi minör (Em)", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Mi minör (Em)", "b": "Em’de altı telin hepsi çalınır; parmakların basmadığı teller açık olarak çalar. Şemaya bak ve parmakların yerini oradan oku. Ses vızıldıyorsa parmağını perdeye biraz yaklaştır ve parmak ucuyla bas; komşu tele değmesin.", "w": "fretboard", "chord": "022000", "fingers": "023000", "name": "Em"},
+          {"t": "mcq", "q": "Em şemasında Re teline hangi parmak basar?", "o": ["İşaret (1)", "Orta (2)", "Serçe (4)", "Yüzük (3)"], "a": 3, "ex": "Re telinin üstündeki 3, yüzük parmağıdır.", "chord": "022000", "fingers": "023000"},
+          {"t": "mission", "h": "Gerçek gitarla Em", "b": "Gitarını al ve Em akorunu bas. Telleri tek tek çalıp temiz mi diye dinle; sonra yavaş vuruşlarla 1 dakika boyunca sürdür.", "list": ["Em’i bas", "Telleri tek tek çal ve dinle", "Yavaş vuruşlarla 1 dakika çal"], "tip": "Vızıltı olursa parmağını perdeye biraz daha yaklaştır.", "timer": 60}
+        ]},
+        {"id": "am-c", "title": "La minör ve Do majör", "tag": "Öğren", "mins": 3, "steps": [
+          {"t": "info", "h": "La minör (Am)", "b": "Am, La minörün kısaltmasıdır. Kalın Mi çalınmaz; üstündeki × o telin atlandığını gösterir. Geri kalan beş tel çalınır ve parmakların yerini şemadan oku.", "w": "fretboard", "chord": "x02210", "fingers": "x02310", "name": "Am"},
+          {"t": "info", "h": "Do majör (C)", "b": "C, Do majör akorudur. Burada da kalın Mi çalınmaz ve üstündeki × bunu gösterir. Geri kalan beş tel çalınır; parmakların yerini şemadan oku.", "w": "fretboard", "chord": "x32010", "fingers": "x32010", "name": "C"},
+          {"t": "mcq", "q": "Bu şema hangi akora ait?", "o": ["Am", "C", "Em", "G"], "a": 2, "ex": "Altı tel de çalınıyor ve yalnızca La ile Re tellerinin 2. perdesine basılıyor: bu Em.", "chord": "022000", "fingers": "023000"},
+          {"t": "mcq", "q": "Am’den C’ye geçerken hangi parmak yer değiştirir?", "o": ["İşaret (1)", "Yüzük (3)", "Orta (2)", "Serçe (4)"], "a": 1, "ex": "Am’de yüzük parmağı Sol telinin 2. perdesinde, C’de La telinin 3. perdesinde durur. Diğer parmaklar yerinde kalır."}
+        ]},
+        {"id": "g-gecis", "title": "Sol majör ve geçişler", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Sol majör (G)", "b": "G, Sol majör akorudur ve altı telin hepsi çalınır. Parmaklar sapın üç perdesi içinde kalır; yerlerini şemadan oku.", "w": "fretboard", "chord": "320003", "fingers": "210003", "name": "G"},
+          {"t": "mcq", "q": "G şemasında kalın Mi teline hangi parmak basar?", "o": ["Orta (2)", "İşaret (1)", "Serçe (4)", "Yüzük (3)"], "a": 0, "ex": "Kalın Mi’nin üstündeki 2, orta parmaktır.", "chord": "320003", "fingers": "210003"},
+          {"t": "mission", "h": "Gerçek gitarla G – Em – C – Am", "b": "Gitarında G, Em, C, Am döngüsünü çal. Her akor 4 vuruş sürsün ve 2 dakika boyunca geçişleri bozmadan sürdür.", "list": ["G, Em, C, Am sırasıyla çal", "Her akor 4 vuruş sürsün", "2 dakika boyunca durmadan sürdür"], "tip": "Geçişi tempoya yetiştiremiyorsan tempoyu düşür, durma.", "timer": 120}
+        ]}
+      ]
+    }
+  ]
+}

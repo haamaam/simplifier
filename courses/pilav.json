@@ -1,0 +1,41 @@
+{
+  "id": "pilav",
+  "title": "Tane tane pilav",
+  "sub": "İlk pilavını lapa yapmadan pişir.",
+  "theme": "turuncu",
+  "hero": "none",
+  "review": [
+    {"k": "1’e 1,5", "v": "1 su bardağı pirince 1,5 su bardağı sıcak su."},
+    {"k": "Yıka, beklet, süz", "v": "Nişasta gider, taneler yapışmaz."},
+    {"k": "Karıştırma", "v": "Pişerken karıştırmak taneleri kırar."},
+    {"k": "Demleme", "v": "Kapağın altına havlu, 10–15 dakika."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Pirinç pilavı",
+      "desc": "Ölçü, hazırlık, pişirme ve demleme.",
+      "lessons": [
+        {"id": "olcu", "title": "Doğru ölçü", "tag": "Öğren", "mins": 2, "steps": [
+          {"t": "info", "h": "Oran ve sıcak su", "b": "Pirinçte en yaygın oran **1 su bardağı pirince 1,5 su bardağı sıcak su**dur. Oran pirinç türüne göre biraz değişebilir. Suyu soğuk değil **sıcak** eklemek gerekir, çünkü soğuk su pirinci şoka sokup çatlatabilir ve lapalaştırabilir."},
+          {"t": "estimate", "q": "2 su bardağı pirinç için kaç su bardağı su gerekir?", "min": 1, "max": 5, "step": 0.5, "answer": 3, "tol": 0, "unit": "su bardağı", "ex": "Oran 1’e 1,5: 2 × 1,5 = 3 su bardağı."}
+        ]},
+        {"id": "hazirlik", "title": "Pirinci hazırla", "tag": "Öğren", "mins": 2, "steps": [
+          {"t": "info", "h": "Yıka, beklet, süz", "b": "Pirinci su berraklaşana kadar yıka; böylece yüzeydeki **nişasta** gider ve taneler birbirine yapışmaz. Ardından pirinci ılık tuzlu suda 15–30 dakika beklet. Pişirmeden önce iyice süz, çünkü fazla su oranı bozar."},
+          {"t": "order", "q": "Pirinç hazırlığının adımlarını doğru sıraya koy.", "items": ["Pirinci ılık suyla yıka", "Su berraklaşana kadar tekrarla", "Ilık tuzlu suda 15–30 dakika beklet", "Süzgeçte iyice süz"], "ex": "Önce yıkanır ve nişasta gider; ardından bekletilir ve en son süzülür."},
+          {"t": "mcq", "q": "Pirinci hiç yıkamadan pişirirsen büyük ihtimalle ne olur?", "o": ["Pilav daha hızlı pişer", "Pirinç renk değiştirir", "Taneler birbirine yapışır", "Pilav daha sert olur"], "a": 2, "ex": "Yıkamak yüzeydeki nişastayı alır. Nişasta yıkanmazsa taneler birbirine yapışır."}
+        ]},
+        {"id": "pisirme", "title": "Pişirme", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Pişirme sırası ve buhar", "b": "Tencerede **tereyağı** eritilir; istersen yanına biraz sıvı yağ ve tel şehriye de ekleyebilirsin. Süzülmüş pirinç eklenip kısık ateşte 3–4 dakika kavrulur. Sonra sıcak su ve tuz eklenir, kaynayınca kapak kapatılıp ateş kısılır. Pilav suyunu çekene kadar, yaklaşık 15 dakika, **karıştırmadan** pişir; karıştırmak taneleri kırar. Kapağı açarken buhar yakabilir, bu yüzden kapağı kendinden uzağa doğru kaldır."},
+          {"t": "order", "q": "Pişirme adımlarını doğru sıraya koy.", "items": ["Tencerede tereyağını erit", "Süzülmüş pirinci ekle", "Kısık ateşte 3–4 dakika kavur", "Sıcak suyu ve tuzu ekle", "Kaynayınca kapağı kapat, ateşi kıs", "Suyunu çekene kadar karıştırmadan pişir"], "ex": "Önce yağ eriyip pirinç kavrulur; su ancak ondan sonra eklenir ve kapak kaynayınca kapatılır."},
+          {"t": "mcq", "q": "Pilav yaparken sıcak su yerine soğuk su eklersen ne olabilir?", "o": ["Taneler çatlayıp lapalaşabilir", "Pilav daha hızlı pişer", "Pirinç hiç kabarmaz", "Pilav daha sıcak kalır"], "a": 0, "ex": "Soğuk su pirinci şoka sokar; taneler çatlayıp lapalaşır. Bu yüzden su sıcak eklenir."}
+        ]},
+        {"id": "demleme", "title": "Demleme ve servis", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Havlu neden var?", "b": "Ocaktan alınan pilavın kapağının altına kağıt ya da bez **havlu** koy ve 10–15 dakika demlendir. Havlu yükselen buharı emer; buhar damlayıp pilavı sulandırmaz. Servisten önce pilavı çatalla hafifçe havalandır."},
+          {"t": "mcq", "q": "Demleme sonunda kapağı açınca kapağın içinden pilavın üstüne su damladığını görüyorsun. Neyi unutmuş olabilirsin?", "o": ["Pilavı karıştırmayı", "Ateşi tam açmayı", "Tuzu sonradan eklemeyi", "Kapağın altına havlu koymayı"], "a": 3, "ex": "Kapağın altındaki buhar damlar ve pilavı sulandırır. Havlu bu buharı emer; havlu olmazsa su pilavın üstüne düşer."},
+          {"t": "mission", "h": "Pilavını demle", "b": "Pilavı ocaktan al, kapağın altına havluyu koy ve 10 dakika boyunca kapağı açmadan bekle. Sayaç bitince pilavı çatalla hafifçe havalandır.", "list": ["Ocağı kapat, pilavı ocaktan al", "Kapağın altına havlu koy", "Sayacı başlat ve kapağı açma", "Çatalla hafifçe havalandır"], "tip": "Havlu ocağa ya da sıcak yüzeylere değmeyecek kadar uzakta dursun.", "timer": 600}
+        ]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ritim",
+  "title": "Ritim tutmak",
+  "sub": "Hiç bilmeden başla, rock ve disko ritimlerini çal.",
+  "theme": "kirmizi",
+  "hero": "kit",
+  "review": [
+    {"k": "60 ÷ BPM", "v": "İki vuruş arasındaki saniye."},
+    {"k": "4/4", "v": "Her ölçüde 4 vuruş, en güçlüsü 1."},
+    {"k": "Rock ritmi", "v": "Hi-hat her adımda, bas 1 ve 3’te, trampet 2 ve 4’te."},
+    {"k": "Sekizlik", "v": "“1 ve 2 ve” diye sayılır; aralığı vuruşun yarısıdır."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Nabızdan ilk ritme",
+      "desc": "Vuruşu duy, say, ızgaraya kur ve kendin çal. Davula dokunursan ses çıkar.",
+      "lessons": [
+        {"id": "vurus", "title": "Vuruş nedir?", "tag": "Öğren", "mins": 2, "steps": [
+          {"t": "info", "h": "Müziğin kalp atışı", "b": "Her şarkının altında sabit bir nabız vardır. Buna **vuruş** denir. Şarkı dinlerken farkında olmadan ayağını yere vurduğun her an bir vuruştur.", "w": "pulse", "bpm": [90], "note": "Sesini aç. iPhone’da sessiz mod açıksa ses gelmeyebilir."},
+          {"t": "info", "h": "Hızın adı: BPM", "b": "**BPM**, dakikadaki vuruş sayısıdır. 60 BPM’de her saniye bir vuruş gelir, yani iki vuruş arası 1 saniyedir. Tempo arttıkça bu aralık kısalır. İkisini dinle, farkı hisset.", "w": "pulse", "bpm": [60, 120]},
+          {"t": "compare", "q": "İki örneği dinle. Hangisi daha hızlı?", "ex": "Vuruşlar ne kadar sık gelirse BPM o kadar yüksektir."},
+          {"t": "mcq", "q": "120 BPM’de iki vuruş arasında kaç saniye var?", "o": ["0,5 saniye", "1 saniye", "2 saniye", "120 saniye"], "a": 0, "ex": "120 BPM, 60 BPM’in iki katı hız: aralık yarıya iner. Formül: 60 ÷ BPM = 60 ÷ 120 = 0,5 saniye."}
+        ]},
+        {"id": "dokun", "title": "Vuruşa dokun", "tag": "Yap", "mins": 2, "steps": [
+          {"t": "info", "h": "Şimdi sıra sende", "b": "Metronom önce 4 kez tıklar: bunlar hazırlık. Sonraki 12 tıkın her birinde büyük pede dokun. Bilgisayarda boşluk tuşu da olur.\n\nİpucu: içinden “1-2-3-4” diye say. Saymak bir sonraki vuruşu önceden beklemeni sağlar; davulcular da hep sayar."},
+          {"t": "tap", "bpm": 80, "n": 12, "need": 8}
+        ]},
+        {"id": "olcu", "title": "Ölçü ve güçlü 1", "tag": "Öğren", "mins": 2, "steps": [
+          {"t": "info", "h": "Vuruşlar 4’erli gruplanır", "b": "Vuruşları 4’erli kutulara koyarız; her kutuya **ölçü** denir. Pop ve rock şarkılarının çoğu böyledir, buna **4/4** denir. Sayarken “1” en güçlü vuruştur ve yeni ölçünün başladığını söyler.", "w": "measure"},
+          {"t": "accent", "q": "Dinle: 4 vuruştan hangisi vurgulu?", "ex": "Vurgulu vuruş daha tiz ve daha güçlü çalar."},
+          {"t": "accent", "q": "Bir tane daha. Hangisi vurgulu?", "ex": "Kulağın alıştıkça vurguyu ilk dinleyişte yakalarsın."},
+          {"t": "mcq", "q": "4/4’lük bir şarkıda 3 ölçü kaç vuruş eder?", "o": ["4", "7", "12", "16"], "a": 2, "ex": "Her ölçüde 4 vuruş var: 3 × 4 = 12."}
+        ]},
+        {"id": "set", "title": "Davul seti", "tag": "İzle", "mins": 3, "steps": [
+          {"t": "info", "h": "Rock üç sesle çalınır", "b": "[[kk|Bas davul]] ayakla çalınır, derin bir “güm” verir. [[sn|Trampet]] elle çalınır, sert bir “tak”. [[hh|Hi-hat]] üst üste duran iki zildir, ince ve kısa bir “ts”. Davullara dokunup dinle.", "w": "kit"},
+          {"t": "sound", "q": "Bu ses hangisi?"},
+          {"t": "sound", "q": "Peki bu hangisi?"},
+          {"t": "watch", "h": "Klasik rock ritmini izle", "b": "Her ölçüyü 8 küçük adıma böleriz ve “1 ve 2 ve 3 ve 4 ve” diye sayarız. Hi-hat her adımda, bas davul 1 ve 3’te, trampet 2 ve 4’te çalar. Oynat ve sesli sayarak izle.", "bpm": 90, "pattern": {"hh": "xxxxxxxx", "sn": "..x...x.", "kk": "x...x..."}},
+          {"t": "mcq", "q": "Rock ritminde bas ile trampet aynı anda çalar mı?", "o": ["Evet, her vuruşta", "Evet, yalnızca 1’de", "Hayır, sırayla gelirler", "Yalnızca son vuruşta"], "a": 2, "ex": "Bas 1 ve 3’te, trampet 2 ve 4’te: biri susarken öteki çalar. Hi-hat ise ikisinin altında hep çalar."}
+        ]},
+        {"id": "kur", "title": "Ritmi kur", "tag": "Yap", "mins": 2, "steps": [
+          {"t": "info", "h": "Izgarayı oku", "b": "Izgarada her satır bir davul, her sütun bir adımdır. Üstteki sayılar vuruşları, “ve”ler aradaki yarım adımları gösterir. Koyu sütunlar vuruşların kendisidir."},
+          {"t": "build", "h": "Rock ritmini kendin kur", "b": "Az önce izlediğin klasik rock ritmini ızgaraya yerleştir. Hücreye dokununca nota eklenir, tekrar dokununca silinir.", "bpm": 90,
+            "accept": [{"hh": "xxxxxxxx", "sn": "..x...x.", "kk": "x...x..."}, {"hh": "x.x.x.x.", "sn": "..x...x.", "kk": "x...x..."}],
+            "hints": [{"t": "Hi-hat her adımda çalar; satırını senin için doldurduk.", "fill": "hh"}, {"t": "Bas: 1 ve 3 (1. ve 5. hücre). Trampet: 2 ve 4 (3. ve 7. hücre)."}]}
+        ]},
+        {"id": "cal", "title": "İlk ritmini çal", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Sıra sende", "b": "Hi-hat’i biz çalacağız. Sen 1 ve 3’te [[kk|Bas]], 2 ve 4’te [[sn|Trampet]] pedine dokun. Önce 4 tık sayım gelir, sonra 2 ölçü çalarsın. Bilgisayarda F bas, J trampet. Önce nasıl duyulduğunu dinle:", "w": "groove", "bpm": 76, "pattern": {"hh": "xxxxxxxx", "sn": "..x...x.", "kk": "x...x..."}},
+          {"t": "play", "h": "İlk ritmini çal", "b": "Hi-hat bizden. 1 ve 3’te Bas, 2 ve 4’te Trampet.", "bpm": 76, "bars": 2, "need": 6, "part": {"kk": "x...x...", "sn": "..x...x."}},
+          {"t": "mission", "h": "Gerçek dünya görevi", "b": "Sevdiğin bir rock ya da pop şarkısını aç. Ayağınla yere 1 ve 3’te, elinle masaya 2 ve 4’te vur ve 1 dakika boyunca bozmadan sürdür.", "list": ["Bir şarkı seç ve aç", "Ayak: 1 ve 3", "El: 2 ve 4", "1 dakika bozmadan sürdür"], "tip": "Zorlanırsan yavaş bir şarkı seç ve önce yalnızca ayakla başla."}
+        ]}
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Ritmi çeşitlendir",
+      "desc": "Sekizlikleri say, bas davulu kaydır ve disko ritmini öğren.",
+      "lessons": [
+        {"id": "sekizlik", "title": "Sekizlikleri say", "tag": "Öğren", "mins": 2, "steps": [
+          {"t": "info", "h": "Hi-hat her sekizlikte çalar", "b": "Bu örnekte bas her vuruşta bir kez çalıyor. Hi-hat ise bunların arasını da dolduruyor: her vuruşu iki tık olarak duyuyorsun. Dinle ve bu ikinci tıkları fark et.", "w": "groove", "bpm": 70, "pattern": {"hh": "xxxxxxxx", "sn": "........", "kk": "x.x.x.x."}},
+          {"t": "info", "h": "Vuruşun ikinci yarısı “ve”dir", "b": "Bir vuruşu iki eşit parçaya bölersen her parçaya **sekizlik** denir. Dört vuruşu şöyle sayarız: “1 ve 2 ve 3 ve 4 ve”. Her “ve” vuruşun tam ortasına gelir; yani bir sekizlik, bir vuruşun yarısı kadar sürer."},
+          {"t": "mcq", "q": "Sayarak bul: 4/4’lük bir ölçüde kaç sekizlik var?", "o": ["4", "6", "8", "16"], "a": 2, "ex": "Her vuruşta iki sekizlik var: “1 ve”, “2 ve”, “3 ve”, “4 ve”. 4 vuruş × 2 = 8 sekizlik."},
+          {"t": "mcq", "q": "Tempo 60 BPM. Bir sekizlik kaç saniye sürer?", "o": ["1 saniye", "2 saniye", "0,25 saniye", "0,5 saniye"], "a": 3, "ex": "Önceki bölümde öğrendiğin gibi 60 BPM’de bir vuruş 1 saniye sürer. Sekizlik vuruşun yarısı: 1 ÷ 2 = 0,5 saniye."}
+        ]},
+        {"id": "sekizlik-dokun", "title": "Sekizliklere dokun", "tag": "Yap", "mins": 2, "steps": [
+          {"t": "info", "h": "Vuruşun ortasına da dokun", "b": "Metronom önce 4 kez tıklar: bunlar hazırlık. Sonra her büyük tıkta pede dokun; ayrıca iki tıkın tam ortasında, daha yumuşak çalan tıkta bir kez daha dokun. Bilgisayarda boşluk tuşu da olur.\n\nİpucu: içinden “1 ve 2 ve” diye say. Saymak, ortadaki dokunuşu zamanında yapmanı sağlar."},
+          {"t": "tap", "bpm": 70, "n": 16, "sub": 2, "need": 11}
+        ]},
+        {"id": "bas-kaydir", "title": "Bas davulu kaydır", "tag": "İzle", "mins": 3, "steps": [
+          {"t": "info", "h": "Çeşitleme nedir?", "b": "Bir ritmi biraz değiştirmeye **çeşitleme** denir. Bu derste bas davulu, 3’ün hemen arkasındaki “ve”ye de ekliyoruz. Bas yine 1 ve 3’te çalmaya devam eder; ama üçüncü vuruşun arkasına bir vuruş daha girer. Bunu ızgarada bulacaksın."},
+          {"t": "watch", "h": "Çeşitlemeli ritmi izle", "b": "Hi-hat her sekizlikte, trampet 2 ve 4’te çalar. Bas davul bu desende fazladan bir kez daha çalıyor. Oynat ve sesli sayarak izle; ızgarada fazla olan bası bul.", "bpm": 84, "pattern": {"hh": "xxxxxxxx", "sn": "..x...x.", "kk": "x...xx.."}},
+          {"t": "mcq", "q": "Izgarada fazladan bas hangi adımda? Adımları 1’den 8’e say.", "o": ["4. adım", "6. adım", "5. adım", "8. adım"], "a": 1, "ex": "Adımlar: 1, ve, 2, ve, 3, ve, 4, ve. Bas normalde 1 ve 3’te çalar; fazladan olan ise 3’ün arkasındaki “ve”de: 6. adım."}
+        ]},
+        {"id": "kaydir-kur", "title": "Çeşitlemeyi kur", "tag": "Yap", "mins": 2, "steps": [
+          {"t": "build", "h": "Çeşitlemeli ritmi kur", "b": "Az önce izlediğin çeşitlemeli ritmi ızgaraya yerleştir. Hücreye dokununca nota eklenir, tekrar dokununca silinir.", "bpm": 84,
+            "accept": [{"hh": "xxxxxxxx", "sn": "..x...x.", "kk": "x...xx.."}, {"hh": "x.x.x.x.", "sn": "..x...x.", "kk": "x...xx.."}],
+            "hints": [{"t": "Hi-hat her sekizlikte çalar; satırını senin için doldurduk.", "fill": "hh"}, {"t": "Bas: 1., 5. ve 6. hücre. Trampet: 3. ve 7. hücre."}]}
+        ]},
+        {"id": "kaydir-cal", "title": "Çeşitlemeyi çal", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Önce çeşitlemeyi duy", "b": "Hi-hat her sekizlikte çalar. Bas davul 1 ve 3’te, bir de 3’ün arkasındaki “ve”de çalar; trampet 2 ve 4’te. Önce dinle, sonra sıra sende.", "w": "groove", "bpm": 72, "pattern": {"hh": "xxxxxxxx", "sn": "..x...x.", "kk": "x...xx.."}},
+          {"t": "play", "h": "Çeşitlemeni çal", "b": "Hi-hat bizden. Sen 1, 3 ve “3 ve”de [[kk|Bas]], 2 ve 4’te [[sn|Trampet]] pedine dokun. Bas, 3 ile “3 ve” arasında iki kez arka arkaya gelir; acele etme.", "bpm": 72, "bars": 2, "need": 7, "part": {"kk": "x...xx..", "sn": "..x...x."}},
+          {"t": "mission", "h": "Şarkıda çeşitlemeyi dene", "b": "Bir pop ya da rock şarkısı aç. Bu çeşitlemeyi ayakla yere, elinle masaya ritim tutarak bir dakika boyunca sürdür.", "list": ["Bir şarkı seç ve aç", "Ayak: 1, 3 ve “3 ve”", "El: 2 ve 4", "1 dakika bozmadan sürdür"], "tip": "Bas, 3 ile “3 ve” arasında acele eder; yavaş bir şarkıyla başla."}
+        ]},
+        {"id": "disko", "title": "Disko ritmi", "tag": "İzle", "mins": 3, "steps": [
+          {"t": "info", "h": "Disko: “four on the floor”", "b": "Disko ve dans müziğinin ritmine “four on the floor” denir. Bas davul her vuruşta çalar: 1, 2, 3 ve 4. Trampet rock’taki gibi 2 ve 4’te kalır. Hi-hat ise yalnızca “ve”lerde çalar. Bu ritim genelde 110 ile 130 BPM arasında çalınır."},
+          {"t": "watch", "h": "Disko ritmini izle", "b": "Hi-hat yalnızca “ve”lerde, bas davul her vuruşta çalar. Oynat ve sesli sayarak izle.", "bpm": 112, "pattern": {"hh": ".x.x.x.x", "sn": "..x...x.", "kk": "x.x.x.x."}},
+          {"t": "mcq", "q": "Bas ile trampet hangi vuruşlarda birlikte çalar?", "o": ["Yalnızca 1’de", "2 ve 4’te", "1 ve 3’te", "Yalnızca “ve”lerde"], "a": 1, "ex": "Bas her vuruşta çalar; trampet 2 ve 4’te. İkisi üst üste yalnızca 2 ve 4’te gelir. Hi-hat ise bunların arasında, “ve”lerde çalar."}
+        ]}
+      ]
+    }
+  ]
+}

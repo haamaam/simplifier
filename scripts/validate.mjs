@@ -1,0 +1,163 @@
+// Checks every course file against what the engine in src/app.js can render.
+// A course is only data, so a typo here (an answer index out of range, a 7-step drum pattern,
+// a chord with 5 strings) would otherwise only show up when someone reaches that step.
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dir = join(root, 'courses');
+const errors = [], warnings = [];
+const err = (where, msg) => errors.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission']);
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove']);
+const THEMES = new Set(['kirmizi', 'turuncu', 'mavi', 'petrol', 'kahve']);
+const TAGS = new Set(['Öğren', 'Yap', 'İzle']);
+const LANE = /^[x.]{8}$/;
+const CHORD = /^[x0-9]{6}$/;
+
+const isStr = v => typeof v === 'string' && v.trim().length > 0;
+const isNum = v => typeof v === 'number' && Number.isFinite(v);
+const dupes = a => a.filter((v, i) => a.indexOf(v) !== i);
+
+function checkText(where, s) {
+  if (typeof s !== 'string') return;
+  if ((s.match(/\*\*/g) || []).length % 2) err(where, 'kapanmamış ** kalın işareti');
+  for (const m of s.matchAll(/\[\[([^|\]]*)\|/g)) if (!['kk', 'sn', 'hh'].includes(m[1])) err(where, `bilinmeyen davul etiketi [[${m[1]}|…]]`);
+}
+function checkPattern(where, p, lanes = ['hh', 'sn', 'kk']) {
+  if (!p || typeof p !== 'object') return err(where, 'desen yok');
+  for (const r of lanes) if (!LANE.test(p[r] || '')) err(where, `${r} şeridi 8 karakter x/. olmalı, bulunan: "${p[r]}"`);
+}
+function checkChord(where, s) {
+  if (!CHORD.test(s.chord)) return err(where, `akor 6 karakter olmalı (x veya perde no), bulunan: "${s.chord}"`);
+  if (s.fingers === undefined) return;
+  if (!/^[x0-4]{6}$/.test(s.fingers)) return err(where, `parmak dizisi 6 karakter x/0-4 olmalı: "${s.fingers}"`);
+  [...s.chord].forEach((c, i) => {
+    const f = s.fingers[i];
+    if (c === 'x' && f !== 'x') err(where, `${i + 1}. tel çalınmıyor ama parmak "${f}"`);
+    if (c === '0' && f !== '0') err(where, `${i + 1}. tel açık ama parmak "${f}"`);
+    if (/[1-9]/.test(c) && !/[1-4]/.test(f)) err(where, `${i + 1}. telde perdeye basılıyor ama parmak yok`);
+  });
+}
+function checkChoice(where, s) {
+  if (!Array.isArray(s.o) || s.o.length < 2) return err(where, 'en az 2 seçenek gerekli');
+  if (!Number.isInteger(s.a) || s.a < 0 || s.a >= s.o.length) err(where, `cevap indeksi a=${s.a}, ${s.o.length} seçenek var`);
+  const d = dupes(s.o); if (d.length) err(where, `aynı seçenek iki kez: ${d.join(', ')}`);
+  if (!isStr(s.q)) err(where, 'soru (q) yok');
+  if (!isStr(s.ex)) warn(where, 'açıklama (ex) yok');
+}
+
+function checkStep(where, s) {
+  if (!STEP_TYPES.has(s.t)) return err(where, `bilinmeyen adım tipi "${s.t}"`);
+  for (const k of ['h', 'b', 'q', 'ex', 'note', 'tip']) checkText(`${where}.${k}`, s[k]);
+  switch (s.t) {
+    case 'info':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, 'info için h ve b gerekli');
+      if (s.w !== undefined && !WIDGETS.has(s.w)) err(where, `bilinmeyen gösterim w="${s.w}"`);
+      if (s.w === 'fretboard') checkChord(where, s);
+      if (s.w === 'groove') checkPattern(where, s.pattern);
+      break;
+    case 'mcq':
+      checkChoice(where, s);
+      if (s.chord !== undefined) checkChord(where, s);
+      break;
+    case 'listen':
+      checkChoice(where, s);
+      if (!isStr(s.say) || !isStr(s.lang)) err(where, 'listen için say ve lang gerekli');
+      break;
+    case 'order':
+      if (!Array.isArray(s.items) || s.items.length < 2) err(where, 'en az 2 madde gerekli');
+      else if (dupes(s.items).length) err(where, `aynı madde iki kez: ${dupes(s.items).join(', ')}`);
+      break;
+    case 'match': {
+      if (!Array.isArray(s.pairs) || s.pairs.length < 2) { err(where, 'en az 2 çift gerekli'); break; }
+      if (s.pairs.some(p => !Array.isArray(p) || p.length !== 2 || !isStr(p[0]) || !isStr(p[1]))) err(where, 'her çift [sol, sağ] olmalı');
+      const L = s.pairs.map(p => p[0]), R = s.pairs.map(p => p[1]);
+      if (dupes(L).length || dupes(R).length) err(where, 'eşleştirmede tekrar eden öğe var: cevap belirsiz olur');
+      break;
+    }
+    case 'cards':
+      if (!Array.isArray(s.cards) || !s.cards.length) err(where, 'kart yok');
+      else s.cards.forEach((c, i) => { if (!isStr(c.f) || !isStr(c.b)) err(`${where}.cards[${i}]`, 'f ve b gerekli'); });
+      break;
+    case 'estimate': {
+      for (const k of ['min', 'max', 'step', 'answer', 'tol']) if (!isNum(s[k])) err(where, `${k} sayı olmalı`);
+      if (s.min >= s.max) err(where, 'min < max olmalı');
+      if (s.answer < s.min || s.answer > s.max) err(where, `cevap ${s.answer} aralığın dışında`);
+      const k = (s.answer - s.min) / s.step;
+      if (Math.abs(k - Math.round(k)) > 1e-9 && s.tol < s.step / 2) err(where, `cevap ${s.answer} kaydırıcının adımlarına denk gelmiyor (step ${s.step}, tol ${s.tol})`);
+      if (!isStr(s.unit)) err(where, 'unit gerekli');
+      break;
+    }
+    case 'compare': case 'accent': case 'sound':
+      if (!isStr(s.q)) err(where, 'soru (q) yok');
+      break;
+    case 'watch':
+      if (!isNum(s.bpm)) err(where, 'bpm gerekli');
+      checkPattern(where, s.pattern);
+      break;
+    case 'build':
+      if (!isNum(s.bpm)) err(where, 'bpm gerekli');
+      if (!Array.isArray(s.accept) || !s.accept.length) { err(where, 'accept listesi gerekli'); break; }
+      s.accept.forEach((p, i) => checkPattern(`${where}.accept[${i}]`, p));
+      (s.hints || []).forEach((h, i) => {
+        if (!isStr(h.t)) err(`${where}.hints[${i}]`, 'ipucu metni yok');
+        if (h.fill && !['hh', 'sn', 'kk'].includes(h.fill)) err(`${where}.hints[${i}]`, `fill="${h.fill}" geçersiz`);
+      });
+      break;
+    case 'tap':
+      if (!isNum(s.bpm) || !Number.isInteger(s.n) || !Number.isInteger(s.need)) err(where, 'bpm, n ve need gerekli');
+      else if (s.need > s.n) err(where, `need (${s.need}) toplam vuruştan (${s.n}) büyük`);
+      if (s.sub !== undefined && ![1, 2].includes(s.sub)) err(where, 'sub 1 ya da 2 olmalı');
+      break;
+    case 'play': {
+      if (!isNum(s.bpm) || !Number.isInteger(s.need)) err(where, 'bpm ve need gerekli');
+      checkPattern(where, s.part, ['kk', 'sn']);
+      if (s.part && LANE.test(s.part.kk || '') && LANE.test(s.part.sn || '')) {
+        const notes = ([...s.part.kk].filter(c => c === 'x').length + [...s.part.sn].filter(c => c === 'x').length) * (s.bars || 2);
+        if (s.need > notes) err(where, `need (${s.need}) çalınacak nota sayısından (${notes}) büyük`);
+      }
+      break;
+    }
+    case 'mission':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, 'mission için h ve b gerekli');
+      if (s.timer !== undefined && (!Number.isInteger(s.timer) || s.timer <= 0)) err(where, 'timer pozitif saniye olmalı');
+      break;
+  }
+}
+
+const order = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'));
+const files = readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json').map(f => f.slice(0, -5));
+for (const f of files) if (!order.includes(f)) warn(`courses/${f}.json`, 'index.json listesinde yok, derlemeye girmez');
+const ids = [];
+for (const id of order) {
+  const where = `courses/${id}.json`;
+  let c;
+  try { c = JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8')); } catch (e) { err(where, `okunamadı: ${e.message}`); continue; }
+  if (c.id !== id) err(where, `id "${c.id}" dosya adıyla aynı olmalı`);
+  ids.push(c.id);
+  if (!isStr(c.title) || !isStr(c.sub)) err(where, 'title ve sub gerekli');
+  if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
+  if (!['kit', 'none'].includes(c.hero)) err(where, `hero "kit" ya da "none" olmalı`);
+  (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
+  if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
+  const lessonIds = [];
+  for (const u of c.units || []) for (const l of u.lessons || []) {
+    const lw = `${where} › ${l.id}`;
+    lessonIds.push(l.id);
+    if (!TAGS.has(l.tag)) err(lw, `bilinmeyen etiket "${l.tag}"`);
+    if (!Number.isInteger(l.mins) || l.mins <= 0) err(lw, 'mins pozitif tam sayı olmalı');
+    if (!Array.isArray(l.steps) || !l.steps.length) err(lw, 'adım yok');
+    else l.steps.forEach((s, i) => checkStep(`${lw} #${i + 1} (${s.t})`, s));
+  }
+  if (dupes(lessonIds).length) err(where, `aynı ders id'si iki kez: ${dupes(lessonIds).join(', ')}`);
+}
+if (dupes(ids).length) err('courses/index.json', `aynı kurs iki kez: ${dupes(ids).join(', ')}`);
+
+for (const w of warnings) console.log('uyarı  ' + w);
+for (const e of errors) console.log('HATA   ' + e);
+console.log(errors.length ? `\n${errors.length} hata, ${warnings.length} uyarı.` : `Tamam: ${order.length} kurs geçerli${warnings.length ? `, ${warnings.length} uyarı` : ''}.`);
+process.exit(errors.length ? 1 : 0);

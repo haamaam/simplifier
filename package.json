@@ -1,0 +1,13 @@
+{
+  "name": "simplifier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "check": "node --check src/app.js",
+    "build": "node scripts/validate.mjs && node --check src/app.js && node scripts/build.mjs",
+    "test:timing": "node tests/judge-sim.mjs src/app.js",
+    "test:e2e": "python tests/e2e.py dist/index.html tests/shots",
+    "test:pwa": "python tests/pwa.py dist"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "arac",
+  "title": "Arabanın temel kontrolleri",
+  "sub": "Lastik, yağ ve sıvıları kendin kontrol et.",
+  "theme": "petrol",
+  "hero": "none",
+  "review": [
+    {"k": "Lastik basıncı", "v": "Soğukken ölç; doğru değer kapı direğindeki etikette."},
+    {"k": "1,6 mm", "v": "Türkiye’de binek araçta yasal en düşük diş derinliği."},
+    {"k": "Yağ çubuğu", "v": "Çek, sil, tak, çek: MIN ile MAX arası."},
+    {"k": "Sıcak motor", "v": "Radyatör ve genleşme kabı kapağını asla açma."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Aylık kontroller",
+      "desc": "Lastik basıncı, diş derinliği, motor yağı ve soğutma suyu.",
+      "lessons": [
+        {"id": "lastik-basinci", "title": "Lastik basıncı", "tag": "Öğren", "mins": 3, "steps": [
+          {"t": "info", "h": "Doğru basınç aracın etiketinde yazar", "b": "Lastiğe verilecek hava miktarı araca göre değişir ve genelde sürücü kapısı direğindeki etikette yazar. Yakıt kapağının içinde ya da kullanım kılavuzunda da bulunabilir.\n\nLastiğin yanağındaki **MAX** değeri önerilen basınç değildir; lastiğin dayanabileceği en yüksek değerdir."},
+          {"t": "mcq", "q": "Yanağında “MAX 3,5 bar”, kapı etiketinde “2,2 bar” yazıyor. Lastiği kaça şişirirsin?", "o": ["3,5 bar", "2,2 bar", "2,85 bar"], "a": 1, "ex": "Doğru değer kapı etiketindeki 2,2 bar’dır. Yanaktaki 3,5 bar lastiğin dayanabileceği en yüksek değerdir, önerilen değer değildir."},
+          {"t": "info", "h": "Basınç birimleri: bar ve psi", "b": "Basınç **bar** ya da **psi** ile yazılır. **1 bar ≈ 14,5 psi** olduğu için bar değerini psi’ye çevirmek istersen 14,5 ile çarparsın."},
+          {"t": "estimate", "q": "2,2 bar yaklaşık kaç psi’ye denk gelir?", "min": 20, "max": 45, "step": 1, "answer": 32, "tol": 1, "unit": "psi", "ex": "2,2 × 14,5 = 31,9. Yuvarlarsak yaklaşık 32 psi eder."},
+          {"t": "info", "h": "Basınç soğukken ölçülür", "b": "Lastikler sürüşle ısınır ve içindeki hava genleşir, bu yüzden sürüşten hemen sonra ölçülen değer yüksek çıkar. Bu nedenle lastikler soğukken, araç bir süre durduktan sonra ölçülür. Ölçtüğün değer etiketten farklıysa hava eklenir ya da boşaltılır."},
+          {"t": "cards", "h": "Ölçümün iki parçası", "cards": [
+            {"f": "Sibop", "b": "Lastiğe hava verilen, kapağı olan küçük valf."},
+            {"f": "Basınç ölçer", "b": "Sibopa takılıp o anki basıncı gösteren alet."}
+          ]},
+          {"t": "order", "q": "Basıncı ölçmenin doğru sırasını koy.", "items": ["Lastikler soğukken başla", "Sibop kapağını çıkar", "Basınç ölçeri sibopa bastır ve oku", "Değeri etiketteki değerle karşılaştır", "Gerekirse hava ekle ya da boşalt, kapağı tak"], "ex": "Önce lastik soğuk olmalı. Sonra ölçülür, etiketle karşılaştırılır ve gerekirse hava ayarlanır."}
+        ]},
+        {"id": "dis-derinligi", "title": "Diş derinliği", "tag": "Öğren", "mins": 2, "steps": [
+          {"t": "info", "h": "Yasal sınır, güvenli sınır değildir", "b": "Türkiye’de binek araçlarda yasal en düşük diş derinliği **1,6 mm**’dir. Yeni bir otomobil lastiği genelde 8–9 mm diş derinliğine sahiptir.\n\nUzmanlar güvenlik için yaz lastiğinde 3 mm, kış lastiğinde 4 mm’nin altına inmemeyi öneriyor. Yani yasal sınır, güvenli sınır değildir."},
+          {"t": "info", "h": "Aşınma göstergesini okumak", "b": "Lastiğin ana oyuklarının dibinde küçük çıkıntılar bulunur; buna **aşınma göstergesi** denir. Dişler bu çıkıntılarla aynı seviyeye inmişse lastik sınıra gelmiştir. Diş azaldıkça ıslak zeminde suda kızaklama riski artar."},
+          {"t": "mcq", "q": "Kış geliyor ve lastiğinin diş derinliği 2,5 mm çıktı. Ne yaparsın?", "o": ["Yasal sınırın üstünde, sorun yok", "Yalnızca hızımı düşürürüm", "Lastiği değiştiririm"], "a": 2, "ex": "2,5 mm yasal sınırın (1,6 mm) üstündedir ama kış lastiği için önerilen 4 mm’nin altındadır. Bu yüzden değiştirmek doğru karardır."}
+        ]},
+        {"id": "motor-yagi", "title": "Motor yağı", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Ölçmeden önce aracı hazırla", "b": "Aracı düz bir zemine park et ve motoru kapatıp birkaç dakika bekle; bu süre yağın aşağı inmesini sağlar. Motor yeni kapandıysa egzoz ve motor parçaları çok sıcak olabilir, dokunmadan önce bekle."},
+          {"t": "info", "h": "Çubuğu iki kez çekerek oku", "b": "Yağ çubuğunu çek, bezle sil, sonuna kadar geri tak ve tekrar çekip seviyeyi oku. Silmenin nedeni, çubuğa sıçrayan yağın seviyeyi yanlış ve genelde yüksek göstermesidir."},
+          {"t": "info", "h": "Seviye MIN ile MAX arasında olmalı", "b": "Seviye çubuktaki **MIN** ile **MAX** işaretleri arasında olmalıdır. MIN’e yakınsa kullanım kılavuzundaki tipte yağdan az az eklenir; MAX’ı geçmek de zararlıdır."},
+          {"t": "order", "q": "Ölçümün doğru sırasını koy.", "items": ["Aracı düz bir zemine park et", "Motoru kapat, birkaç dakika bekle", "Yağ çubuğunu çek ve bezle sil", "Çubuğu sonuna kadar geri tak", "Tekrar çek ve seviyeyi oku", "MIN’e yakınsa az az yağ ekle"], "ex": "Önce araç ve motor hazırlanır, sonra çubuk iki kez çekilip okunur. Seviye MIN’e yakınsa en son yağ eklenir."},
+          {"t": "mcq", "q": "Çubukta yağ MAX çizgisinin üstünde. Ne yaparsın?", "o": ["Yağ eklemem, bir ustaya danışırım", "Biraz daha yağ eklerim", "Hiçbir şey yapmam, sorun olmaz"], "a": 0, "ex": "Seviye MAX’ı geçmemeli; fazla yağ da zararlıdır. Emin değilsen bir ustaya danışmak en doğrusudur."}
+        ]},
+        {"id": "sogutma", "title": "Soğutma suyu", "tag": "Yap", "mins": 3, "steps": [
+          {"t": "info", "h": "Sıcak motorda kapağa dokunma", "b": "**Güvenlik:** Motor sıcakken radyatör ya da genleşme kabının kapağını asla açma. İçerideki sıvı basınçlıdır ve çok sıcaktır; fışkırıp yakabilir."},
+          {"t": "info", "h": "Genleşme kabı ve fren hidroliği", "b": "Soğutma suyunun seviyesi, **genleşme kabı** üzerindeki MIN ile MAX işaretleri arasında olmalıdır ve motor soğukken kontrol edilir.\n\n**Fren hidroliği** de haznesindeki MIN ile MAX arasında olmalıdır. Seviye düşükse bir ustaya göster; sızıntı ya da aşınma işareti olabilir."},
+          {"t": "mcq", "q": "Uzun yolun sonunda soğutma suyu ikaz lambası yandı. İlk ne yaparsın?", "o": ["Kapağı açıp suyu hemen eklerim", "Hızla en yakın servise giderim", "Durup motoru kapatır, soğumayı beklerim"], "a": 2, "ex": "Sıcak sistem basınçlıdır; kapağı açmak tehlikelidir. Güvenli bir yerde durup motoru kapatmak ve soğumasını beklemek doğru adımdır."},
+          {"t": "match", "q": "Parçaları işlevleriyle eşleştir.", "pairs": [["Yağ çubuğu", "Motor yağı seviyesini gösterir"], ["Sibop", "Lastiğe hava verilen yer"], ["Genleşme kabı", "Soğutma suyu seviyesini gösterir"], ["Aşınma göstergesi", "Dişin sınıra geldiğini gösterir"]], "ex": "Her parça farklı bir işe bakar: yağı, havayı, soğutma suyunu ve diş aşınmasını."},
+          {"t": "mission", "h": "Aylık kontrol turunu kendin yap", "b": "Ayda bir, bu dört kontrolü kendi aracında yap ve her maddeyi tamamladıkça işaretle.", "list": ["Lastik basıncını soğukken ölç", "Diş derinliğine ve aşınma göstergesine bak", "Yağ çubuğunu bezle silip seviyeyi oku", "Soğutma suyunu motor soğukken kontrol et"], "tip": "Emin olmadığın her durumda bir ustaya danış."}
+        ]}
+      ]
+    }
+  ]
+}
