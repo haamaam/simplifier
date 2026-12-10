@@ -1,0 +1,200 @@
+@course yuzde
+title: Yüzdeler
+sub: İndirim, zam ve faiz tuzaklarını gör.
+cat: matematik
+icon: %
+r: %20 zam sonra %20 indirim = Başa dönmezsin: fiyatın %96’sı kalır.
+r: %10 hesaplamak = Virgülü bir basamak sola kaydır.
+r: Yüzde puan = %10’dan %12’ye çıkış 2 puandır ama %20 artıştır.
+== Zihinden yüzde | Öğren | 2
+g: 80 TL’nin %25’i kaç? | 15 | *20 | 25 :: %25 dörtte bir demek: 80 ÷ 4 = 20.
+i: Hızlı yol | %10 için virgülü bir basamak sola kaydır: 340’ın %10’u 34. %5 onun yarısı, %20 iki katı.
+e: 340 TL’lik hesaba %15 bahşiş bırakmak istiyorsun. Kaç TL? | 20 80 1 51 0 | TL :: %10 = 34, %5 = 17; toplam 51 TL.
+f: 60’ın %15’i, 15’in %___’ıdır. | *60 | 15 | 25 :: Yüzde ile sayının yeri değişebilir: x’in %y’si, y’nin %x’i ile aynıdır. İkisi de 9.
+== Zam ve indirim tuzağı | Öğren | 2
+g: 100 TL’lik ürüne önce %20 zam, sonra %20 indirim yapıldı. Son fiyat? | 100 TL | *96 TL | 104 TL :: Zam 100’e uygulanır (120), indirim 120’ye uygulanır (24 TL). Sonuç 96 TL.
+q: “%50 + %20 ek indirim” hangisine eşittir? | %70 indirim | *%60 indirim | %65 indirim :: Önce yarıya iner, sonra kalanın %20’si düşer: 100 → 50 → 40. Toplam indirim %60.
+tf: Bir hisse %50 düşüp sonra %50 yükselirse başa döner. | Y :: 100 → 50 → 75. Kaybı kapatmak için %100 yükselmesi gerekirdi.
+== Yüzde mi puan mı? | Öğren | 2
+g: Faiz %10’dan %12’ye çıktı. Haberde ne yazmalı? | “Faiz %2 arttı” | *“Faiz 2 puan arttı” | İkisi de aynı :: Fark 2 yüzde puanıdır; oransal artış ise %20’dir. Haberlerde bu ikisi sık karışır.
+q: Bir ilaç hastalık riskini %2’den %1’e indiriyor. Reklamda “riski %50 azaltır” yazıyor. Doğru mu? | Yalan | *Teknik olarak doğru ama mutlak fark sadece 1 puan | Riski %50 puan azaltır :: Göreli ve mutlak risk farkını sorgulamak, abartılı başlıkları görmeni sağlar.
+mi: Market fişini incele | Son market fişinde indirimli ürünlerin gerçek indirim yüzdesini kendin hesapla. | Bir indirimli ürün seç; Eski ve yeni fiyatı yaz; Farkı eski fiyata bölüp 100 ile çarp | Bazen “indirim” sadece birkaç yüzdedir.
+
+@course kesirler
+title: Kesirlerle barış
+sub: Pizza dilimleriyle kesirleri sezgiyle anla.
+cat: matematik
+icon: 🍕
+r: Payda büyürse = Dilim küçülür: 1/8, 1/4’ten küçüktür.
+r: Kesir toplama = Önce paydaları eşitle.
+r: Kesirle çarpma = “-in -i” demektir: 1/2 × 1/2 = yarının yarısı.
+== Hangisi büyük? | Öğren | 2
+g: 1/3 pizza mı daha büyük, 1/4 pizza mı? | 1/4 | *1/3 | Eşit :: Pizza ne kadar çok parçaya bölünürse her dilim o kadar küçülür.
+q: 1980’lerde ABD’de bir hamburger zinciri, rakibinin çeyrek librelik burgerine karşı 1/3 librelik burger çıkardı ama satmadı. Müşteriler ne düşündü? | 1/3 çok büyük | *3, 4’ten küçük olduğu için 1/3’ü daha küçük sandılar | Fiyat yüksekti :: Gerçek bir pazarlama hikâyesi: payda büyüdükçe parçanın küçüldüğünü bilmemek pahalıya mal oldu.
+o: Küçükten büyüğe sırala. | 1/8 > 1/4 > 3/8 > 1/2 :: 1/4 = 2/8, 1/2 = 4/8. Aynı paydaya çevirince sıralamak kolay.
+== Toplama | Yap | 2
+i: Önce aynı dilim boyu | Farklı boyda dilimleri toplayamazsın. 1/2 + 1/4 için yarımı iki çeyreğe böl: 2/4 + 1/4 = 3/4.
+f: Tarifte 1/2 bardak süt ve 1/3 bardak su var. Toplam ___ bardak sıvı. | *5/6 | 2/5 | 2/6 :: 1/2 = 3/6, 1/3 = 2/6; toplam 5/6. Pay ve paydayı ayrı ayrı toplamak (2/5) en sık yapılan hatadır.
+tf: 1/2 + 1/2 = 2/4 | Y :: Payları topla, payda aynı kalır: 2/2 = 1 bütün pizza.
+== Çarpma ve bölme | Öğren | 2
+g: 1/2’yi 1/2 ile çarparsan sonuç büyür mü küçülür mü? | Büyür | *Küçülür | Aynı kalır :: “Yarının yarısı” = 1/4. 1’den küçük bir sayıyla çarpmak küçültür.
+q: 3 pizzayı yarımşar dilimlere bölersen kaç dilim olur? | 1,5 | *6 | 3 :: 3 ÷ 1/2 = 6. Yarımla bölmek, iki katı demek.
+e: Tarif 4 kişilik ve 3/4 su bardağı un istiyor. 8 kişi için kaç su bardağı? | 0.5 3 0.25 1.5 0 | su bardağı :: İki katı: 3/4 × 2 = 6/4 = 1,5 su bardağı.
+
+@course olasilik
+title: Olasılık sezgisi
+sub: Zar, yazı tura ve sezgilerimizin yanıldığı yerler.
+cat: matematik
+icon: 🎲
+r: Kumarbaz yanılgısı = Önceki atışlar sonrakini etkilemez.
+r: Doğum günü paradoksu = 23 kişide aynı doğum günü olasılığı %50’yi geçer.
+r: İki zar toplamı = En sık gelen 7’dir.
+== Yazı tura | Öğren | 2
+g: Para 5 kez üst üste yazı geldi. 6. atışta tura gelme olasılığı? | %50’den fazla | *Tam %50 | %50’den az :: Paranın hafızası yok. “Artık tura gelmeli” hissine kumarbaz yanılgısı denir.
+tf: Piyango’da 1-2-3-4-5-6 kombinasyonu, rastgele görünen bir kombinasyondan daha düşük ihtimallidir. | Y :: Her kombinasyonun olasılığı aynıdır. Sadece “rastgele görünmez”.
+q: Bir kaplumbağa yarışında her kaplumbağanın eşit şansı var ve 4 kaplumbağa koşuyor. Hepsine 1’er TL yatırsan ne olur? | Kesin kazanırsın | *Bir kaplumbağa kesin kazanır ama toplam yatırımın kadar geri almayabilirsin | Hiç kazanamazsın :: Kazanmak ile kâr etmek farklıdır; bahis oranları genelde ev sahibini korur.
+== İki zar | Öğren | 2
+g: İki zar atınca toplam hangisi en sık gelir? | 2 | 12 | *7 :: 7 altı farklı yolla gelir (1+6, 2+5, 3+4…). 2 ve 12 ise tek yolla.
+e: İki zarla toplam 7 kaç farklı yolla gelir? (zar sırası önemli) | 1 12 1 6 0 | yol :: 1-6, 2-5, 3-4, 4-3, 5-2, 6-1. 36 olasılığın 6’sı: 1/6.
+q: Monopoly gibi bir oyunda, bulunduğun yerden en çok hangi uzaklıktaki kareye düşersin? | 2 kare | *7 kare | 12 kare :: İki zarla en olası toplam 7 olduğu için 7 kare ötesi en sık ziyaret edilen yer olur.
+== Şaşırtan olasılıklar | Öğren | 2
+g: Bir sınıfta kaç kişi olunca ikisinin aynı doğum gününe sahip olma ihtimali %50’yi geçer? | 183 | 100 | *23 :: Sadece 23! Çünkü önemli olan herhangi iki kişinin eşleşmesi; 23 kişide 253 farklı ikili var.
+tf: 70 kişilik bir grupta aynı gün doğmuş iki kişi olma olasılığı %99’u geçer. | D :: Sezgimiz ikili sayısının ne kadar hızlı büyüdüğünü kaçırır.
+mi: Doğum günü deneyi | Bir WhatsApp grubunda ya da sınıfta doğum günlerini sor. 23’ten fazla kişi varsa büyük ihtimalle bir eşleşme bulacaksın. | 23+ kişilik bir grup bul; Doğum günlerini topla; Eşleşme var mı bak | Takvimden ünlülerin doğum günleriyle de deneyebilirsin.
+
+@course zihinden-hesap
+title: Zihinden hesap hileleri
+sub: Hesap makinesi olmadan hızlı çarpma ve toplama.
+cat: matematik
+icon: 🧠
+r: 11 ile çarpma = 2 basamaklı sayıda rakamları topla, ortaya yaz.
+r: 5 ile çarpma = 10 ile çarp, yarıya böl.
+r: 9’a bölünebilme = Rakamlar toplamı 9’un katıysa.
+== 5 ve 11 | Öğren | 2
+g: 48 × 5 = ? Hızlı yol hangisi? | 48 × 5’i alt alta yazmak | *480’in yarısı | 50 × 5 – 2 :: 5 ile çarpmak, 10 ile çarpıp yarıya bölmektir: 480 ÷ 2 = 240.
+i: 11 hilesi | İki basamaklı sayıyı 11 ile çarparken rakamları topla ve ortalarına yaz: 36 × 11 → 3 (3+6) 6 = 396.
+f: 52 × 11 = ___ | *572 | 562 | 5211 :: 5 (5+2) 2 → 572.
+q: 78 × 11’de rakamlar toplamı 15, iki basamaklı. Sonuç ne? | 7158 | *858 | 788 :: 15’in 1’i öndeki 7’ye eklenir: 8 5 8 → 858.
+== Yuvarla ve düzelt | Yap | 2
+g: 199 + 247’yi en hızlı nasıl toplarsın? | Basamak basamak | *200 + 247 – 1 | 247 + 199’u alt alta :: Yuvarla, hesapla, farkı düzelt: 447 – 1 = 446.
+e: 98 × 7 kaç eder? (İpucu: 100 × 7 – 2 × 7) | 600 720 1 686 0 | sonuç :: 700 – 14 = 686.
+q: Markette 29,90 + 49,90 + 19,90 TL. Kasadan önce toplam? | 98,70 | *99,70 | 100,70 :: 30 + 50 + 20 = 100; her birinden 10 kuruş eksik: 100 – 0,30 = 99,70.
+== Bölünebilme | Öğren | 2
+i: 3 ve 9 kuralı | Rakamlarının toplamı 3’e bölünüyorsa sayı da 3’e bölünür. Aynı kural 9 için de geçerli.
+tf: 7.425 sayısı 9’a tam bölünür. | D :: 7+4+2+5 = 18, yani 9’un katı: 7.425 ÷ 9 = 825.
+q: 12 arkadaş 1.476 TL’lik hesabı eşit bölmek istiyor. Kuruşsuz bölünür mü? | Hayır | *Evet: 3’e ve 4’e bölünüyor | Sadece 6 kişiye bölünür :: 1+4+7+6 = 18 → 3’e bölünür; son iki basamak 76, 4’e bölünür. 3 ve 4’e bölünen sayı 12’ye de bölünür: kişi başı 123 TL.
+
+@course istatistik
+title: Ortalama yalan söyler mi?
+sub: Ortalama, ortanca ve grafik hileleri.
+cat: matematik
+icon: 📊
+r: Ortanca (medyan) = Sıralayınca tam ortadaki değer; uç değerlerden etkilenmez.
+r: Ortalama = Uç değerlere çok duyarlıdır.
+r: Kesik eksen = Küçük farkları dev gibi gösterebilir.
+== Kafedeki milyarder | Öğren | 2
+g: Kafede 9 kişinin aylık geliri 30 bin TL. İçeri bir milyarder giriyor. Ortalama gelir ne olur? | Neredeyse aynı kalır | *Fırlar, ama kimse zenginleşmedi | Düşer :: Bir uç değer ortalamayı uçurur. Gelir gibi verilerde bu yüzden ortanca daha dürüst bir ölçüdür.
+i: Ortanca | Değerleri sırala, tam ortadakini al. Milyarder girince ortanca hâlâ 30 bin civarında kalır.
+q: Bir şirket “çalışanlarımızın ortalama maaşı çok yüksek” diyor. Hangisini sorman en akıllıcası? | Kaç çalışan var? | *Ortanca maaş ne kadar? | Şirket kaç yaşında? :: Birkaç yöneticinin yüksek maaşı ortalamayı şişirebilir.
+== Grafik hileleri | Öğren | 2
+g: Bir grafikte iki sütun 50 ve 52’yi gösteriyor ama biri öbürünün iki katı uzun görünüyor. Ne olmuş olabilir? | Hesap hatası | *Dikey eksen 0’dan değil 49’dan başlatılmış | Renkler yanıltıyor :: Kesik eksen, %4’lük farkı dev bir uçurum gibi gösterir.
+tf: Dondurma satışları ile boğulma vakaları birlikte artıyor; yani dondurma boğulmaya yol açıyor. | Y :: İkisini de sıcak hava artırıyor. Birlikte artmak, birinin diğerine yol açtığını göstermez.
+q: “Kahve içenler daha uzun yaşıyor” başlıklı bir haber gördün. Hangisi en önemli soru? | Hangi marka kahve? | *Kahve içenler başka açılardan farklı mı (gelir, sigara, egzersiz)? | Kaç fincan? :: Başka bir etken iki şeyi birden etkiliyor olabilir.
+== Kendin dene | Yap | 2
+e: Notlar: 40, 70, 75, 80, 100. Ortanca kaç? | 40 100 5 75 0 | puan :: Sıralı listenin ortası 75. Ortalama da 73; burada ikisi yakın.
+mi: Haberde bir grafik avla | Bu hafta haberlerde ya da sosyal medyada bir grafik bul ve ekseninin 0’dan başlayıp başlamadığına bak. | Bir grafik bul; Eksenin başlangıcına bak; Fark gerçekte ne kadar, hesapla | Sütun grafiklerde eksen 0’dan başlamıyorsa dikkat.
+
+@course bilesik-faiz
+title: Bileşik faizin gücü
+sub: Paranın zamanla nasıl katlandığını gör.
+cat: matematik
+icon: 📈
+r: 72 kuralı = 72 ÷ yıllık getiri ≈ paranın ikiye katlanma süresi (yıl).
+r: Bileşik faiz = Faizin de faiz kazanması.
+r: Erken başlamak = Süre, oran kadar önemlidir.
+== Kâğıt katlama | Öğren | 2
+g: 0,1 mm’lik bir kâğıdı 42 kez ikiye katlayabilseydin kalınlığı ne olurdu? | Bir bina boyu | Bir dağ boyu | *Ay’a kadar ulaşırdı :: Her katlama ikiye katlar: 0,1 mm × 2⁴² ≈ 440 bin km. Katlanarak büyüme sezgimizi aşar.
+i: Faizin faizi | Bileşik faizde kazandığın faiz anaparaya eklenir ve bir sonraki yıl o da faiz kazanır. Kartopu gibi büyür.
+tf: Yıllık %10 bileşik getiriyle para yaklaşık 7 yılda ikiye katlanır. | D :: 72 kuralı: 72 ÷ 10 ≈ 7,2 yıl.
+== 72 kuralı | Yap | 2
+e: Yıllık %6 getiriyle paran yaklaşık kaç yılda ikiye katlanır? | 2 30 1 12 0 | yıl :: 72 ÷ 6 = 12 yıl.
+q: Enflasyon yıllık %36 ise paranın alım gücü yaklaşık kaç yılda yarıya iner? | 10 yıl | *2 yıl | 36 yıl :: 72 kuralı ters yönde de çalışır: 72 ÷ 36 = 2 yıl.
+g: Ayşe 25–35 yaş arası her yıl biriktirip sonra bıraktı. Ali 35–65 arası her yıl aynı miktarı biriktirdi. Aynı getiriyle 65’te kimin parası çok olabilir? | Kesinlikle Ali | *Ayşe’ninki Ali’ninkine yetişebilir ya da geçebilir | Aynı :: Erken başlanan para daha uzun süre katlanır; yüksek getirilerde 10 yıllık erken başlangıç 30 yıllık geç başlangıcı geçebilir.
+== Borç tarafı | Öğren | 2
+q: Kredi kartı borcunu sadece asgari ödemeyle kapatmaya çalışırsan ne olur? | Borç hızla biter | *Faiz faize binip borç çok uzun sürer | Faiz işlemez :: Bileşik faiz borçta senin aleyhine çalışır.
+mi: Kendi 72 hesabını yap | Birikim hesabının ya da yatırımının yıllık getirisini bul ve 72’ye bölerek ikiye katlanma süresini hesapla. Enflasyonla da karşılaştır. | Getiriyi bul; 72’ye böl; Enflasyonla karşılaştır | Getiri enflasyondan düşükse paran aslında eriyor.
+
+@course geometri-alan
+title: Alan ve hacim sezgisi
+sub: Pizza, oda ve depo hesaplarını kolayca yap.
+cat: matematik
+icon: 📐
+r: Daire alanı = π × r²: yarıçap 2 katına çıkınca alan 4 kat olur.
+r: Kenar 2 katı = Alan 4 kat, hacim 8 kat.
+r: m² ile m³ = Alan yüzeyi, hacim içini ölçer.
+== Hangi pizza? | Öğren | 2
+g: 1 tane 32 cm’lik pizza mı daha çok, 2 tane 22 cm’lik pizza mı? | 2 tane 22 cm | *1 tane 32 cm | Aynı :: Alan çapın karesiyle büyür: 32² = 1024, 22² × 2 = 968. Tek büyük pizza daha çok.
+tf: Çapı 2 katına çıkan pizzanın alanı 2 katına çıkar. | Y :: 4 katına çıkar. Alan, uzunluğun karesiyle büyür.
+q: 30 cm’lik pizza 200 TL, 40 cm’lik 300 TL. Hangisi daha ekonomik? | 30 cm | *40 cm | Eşit :: 40 cm’lik pizzanın alanı yaklaşık 1,78 katı, fiyatı 1,5 katı. Cm² başına daha ucuz.
+== Oda boyamak | Yap | 2
+e: 4 m × 3 m’lik bir odaya kaç m² parke gerekir? | 5 20 1 12 0 | m² :: 4 × 3 = 12 m². Fire için %10 fazla almak iyi fikirdir.
+q: Duvar boyası kutusu “1 litre = 10 m²” diyor. 30 m² duvarı iki kat boyayacaksın. Kaç litre? | 3 | *6 | 30 :: 30 m² × 2 kat = 60 m²; 60 ÷ 10 = 6 litre.
+== Kare küp | Öğren | 2
+g: 1 litrelik bir küpün kenarı 10 cm. Kenarı 20 cm olan küp kaç litre alır? | 2 | 4 | *8 :: Hacim üç boyutta büyür: 2 × 2 × 2 = 8 kat.
+q: Filler neden ince bacaklı bir fare gibi olamaz? | Fareler daha hızlı | *Boyut 2 katına çıkınca ağırlık 8, kemik kesiti 4 kat artar | Filler daha ağır yemek yer :: Büyük hayvanlar ağırlıklarını taşıyabilmek için orantısız kalın kemiklere ihtiyaç duyar.
+
+@course us-sayilar
+title: Büyük sayılar ve üsler
+sub: Milyon, milyar ve trilyonun gerçek boyutu.
+cat: matematik
+icon: 🔢
+r: Milyon saniye = Yaklaşık 11,5 gün.
+r: Milyar saniye = Yaklaşık 32 yıl.
+r: 10³ = 1.000; her üs bir sıfır ekler.
+== Saniyelerle hisset | Öğren | 2
+g: Bir milyon saniye kaç gün eder? | 1 gün | *Yaklaşık 11,5 gün | 1 yıl :: 1.000.000 ÷ 86.400 ≈ 11,6 gün.
+g: Peki bir milyar saniye? | 115 gün | 3 yıl | *Yaklaşık 32 yıl :: Milyon ile milyar arasında, 11 gün ile 32 yıl kadar fark var.
+tf: Bir trilyon saniye önce insanlar henüz yazıyı icat etmemişti. | D :: Bir trilyon saniye yaklaşık 31.700 yıl eder. Yazı yaklaşık 5.000 yıllık.
+== Üslerin dili | Öğren | 2
+i: Sıfır sayacı | 10³ = 1.000: üç sıfır. Bilim insanları büyük sayıları böyle yazar: 3 × 10⁸ = 300 milyon.
+q: Işık saniyede yaklaşık 3 × 10⁵ km gider. Bu kaç km? | 30.000 | *300.000 | 3.000.000 :: 3’ün arkasına 5 sıfır: 300.000 km.
+f: 2¹⁰ yaklaşık 1000’dir. Bu yüzden 1 kilobayt yaklaşık ___ bayt sayılır. | *1024 | 1000 | 100 :: 2¹⁰ = 1024. Bilgisayarlar ikilik sistemle çalıştığı için bu sayı sık çıkar.
+== Satranç tahtası efsanesi | Öğren | 2
+g: Satranç tahtasının ilk karesine 1, sonrakine 2, sonrakine 4 pirinç tanesi… 64. karede ne kadar pirinç olur? | Bir çuval | Bir kamyon | *Dünyanın bugünkü pirinç üretiminin yüzlerce katı :: 2⁶³ ≈ 9 × 10¹⁸ tane. Katlanarak büyüme her şeyi aşar.
+o: Küçükten büyüğe sırala. | Bin > Milyon > Milyar > Trilyon :: Her adım 1000 kat büyür.
+
+@course pisagor
+title: Pisagor’un üçgeni
+sub: Dik üçgen ve kestirmeden gitmenin matematiği.
+cat: matematik
+icon: 📏
+r: Pisagor = a² + b² = c²: dik kenarların kareleri toplamı hipotenüsün karesidir.
+r: 3-4-5 = En bilinen tam sayılı dik üçgen.
+r: Ekran boyu = Köşegenle ölçülür.
+== Kestirme yol | Öğren | 2
+g: Kare bir parkı köşeden köşeye çaprazlama yürümek, kenarlardan dolaşmaktan ne kadar kısa? | Yarısı | *Yaklaşık %30 kısa | Aynı :: 100 m’lik kenarlarda dolaşma 200 m, çapraz yaklaşık 141 m.
+i: Kural | Dik üçgende kısa kenarların karelerinin toplamı, uzun kenarın (hipotenüs) karesine eşittir.
+e: Dik kenarları 3 ve 4 metre olan üçgenin hipotenüsü kaç metre? | 1 10 1 5 0 | m :: 9 + 16 = 25 → 5 metre.
+== Gerçek hayatta | Yap | 2
+q: Duvara 5 m’lik merdiven dayıyorsun, ayağı duvardan 3 m uzakta. Merdiven duvarda kaç metre yükseğe ulaşır? | 2 m | *4 m | 8 m :: 5² – 3² = 16 → 4 m.
+q: 55 inç bir televizyonun 55 inç olan ölçüsü neresi? | Genişliği | Yüksekliği | *Köşegeni :: Ekranlar köşegenle ölçülür; Pisagor ile genişlik ve yükseklik bulunabilir.
+mi: Duvar köşesi dik mi? | Ustaların 3-4-5 hilesi: köşeden bir kenara 30 cm, diğerine 40 cm işaretle. Aradaki mesafe 50 cm ise köşe tam dik. | Mezura al; 30 ve 40 cm işaretle; Aradaki mesafeyi ölç | Mesafe 50’den farklıysa köşe tam dik değil.
+
+@course asal-sayilar
+title: Asal sayıların gizemi
+sub: Sayıların atomları ve şifrelerin temeli.
+cat: matematik
+icon: 🔐
+r: Asal sayı = Sadece 1’e ve kendisine bölünen, 1’den büyük sayı.
+r: 1 = Asal sayı sayılmaz.
+r: İnternet şifreleme = Büyük asal sayıları çarpmanın kolay, ayırmanın zor olmasına dayanır.
+== Asal mı? | Öğren | 2
+g: Hangisi asal sayı? | 51 | *53 | 57 :: 51 = 3 × 17, 57 = 3 × 19. 53 sadece 1’e ve kendine bölünür.
+tf: 2 tek çift asal sayıdır. | D :: Diğer tüm çift sayılar 2’ye bölünür.
+tf: 1 asal sayıdır. | Y :: Tanım gereği asallar 1’den büyüktür; bu, her sayının asal çarpanlara tek bir şekilde ayrılmasını sağlar.
+== Sayıların atomları | Öğren | 2
+i: Çarpanlara ayırmak | Her sayı asalların çarpımı olarak yazılabilir: 60 = 2 × 2 × 3 × 5. Asallar sayıların atomları gibidir.
+q: Neden 7 kişilik bir masada 60 kurabiyeyi eşit paylaştıramazsın ama 6 kişide paylaştırırsın? | 60 çok küçük | *60’ın asal çarpanlarında 7 yok, 2 ve 3 var | 7 asal değil :: 60 = 2 × 2 × 3 × 5. 6 = 2 × 3 içeride, 7 ise yok.
+== Şifrelerin bekçisi | Öğren | 2
+g: 15’i hangi iki asalın çarpımı olarak yazarsın? Bu kolay. 600 basamaklı bir sayıyı ayırmak ne kadar sürer? | Birkaç dakika | Bir gün | *Bugünkü bilgisayarlarla pratikte imkânsız kadar uzun :: Çarpmak kolay, geri ayırmak çok zor. Banka şifrelemesi bu dengesizliğe dayanır.
+q: Ağustos böcekleri 13 ya da 17 yılda bir topluca toprağı terk eder. Asal döngünün bir faydası ne olabilir? | Kışı atlarlar | *Daha kısa döngülü yırtıcılarla nadiren aynı yıla denk gelirler | Asal sayıları severler :: Asal döngüler, 2-3-4 yıllık döngülerle çakışmayı en aza indirir.

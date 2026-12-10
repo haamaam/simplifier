@@ -59,9 +59,6 @@ function strum(ch){if(!A())return;const b=newBus(),t0=ac.currentTime+0.03;[...ch
 let SOUND=true;try{SOUND=localStorage.getItem('simplifier-sound')!=='off'}catch(e){}
 function ding(combo){if(!SOUND||!A())return;const t=ac.currentTime+0.01,up=Math.min(combo||0,6)*40;osc(t,'sine',660+up,0,0.18,0.12,ac.destination);osc(t+0.09,'sine',990+up,0,0.16,0.18,ac.destination);}
 function buzz(){if(!SOUND||!A())return;osc(ac.currentTime+0.01,'triangle',220,150,0.16,0.22,ac.destination);}
-function confetti(){if(RM)return;const box=document.createElement('div');box.className='cf';const cs=['#d9322a','#e7ad3e','#2457d6','#1d8f4e','#c2306b','#6a3fb5'];
-  for(let i=0;i<46;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cs[i%cs.length]};animation-delay:${Math.random()*0.35}s;animation-duration:${1.4+Math.random()*1.1}s;--r:${rnd(720)-360}deg;--x:${rnd(160)-80}px`;box.appendChild(p);}
-  document.body.appendChild(box);setTimeout(()=>box.remove(),3000);}
 function chime(){if(!A())return;[0,0.25,0.5].forEach((d,i)=>osc(ac.currentTime+0.02+d,'sine',[880,1100,1320][i],0,0.3,0.4,ac.destination));}
 function voices(lang){try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));}catch(e){return [];}}
 function speak(t,lang){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voices(lang)[0];if(v)u.voice=v;u.rate=0.9;speechSynthesis.speak(u);return true;}catch(e){return false;}}
@@ -172,7 +169,7 @@ function bar(o){
   barEl.innerHTML=`<div class="lbi">${o.fb?`<div class="fb"><strong>${o.fb.t}</strong>${o.fb.x?`<span>${o.fb.x}</span>`:''}</div>`:''}<div class="row">${o.alt?`<button class="btn ghost" id="alt">${o.alt.l}</button>`:''}<button class="btn${o.fb&&o.fb.ok?' ok':''}" id="main"${o.main.dis?' disabled':''}>${o.main.l}</button></div></div>`;
   $('main').onclick=o.main.on;if(o.alt)$('alt').onclick=o.alt.on;}
 function upd(){if(!cur)return;$('prog').style.width=Math.min(100,cur.done/cur.L.steps.length*100)+'%';$('lxp').innerHTML=(cur.combo>=3?`<span class="combo">${ico('flame','f')}${cur.combo}</span>`:'')+ico('bolt','f')+cur.xp;}
-function begin(o){A();stopAll();document.querySelectorAll(".cf").forEach(e=>e.remove());cur=Object.assign({pos:0,xp:0,ok:0,tot:0,done:0},o);cur.q=cur.L.steps.map((_,k)=>k);$('home').hidden=true;$('lesson').hidden=false;render();}
+function begin(o){A();stopAll();cur=Object.assign({pos:0,xp:0,ok:0,tot:0,done:0},o);cur.q=cur.L.steps.map((_,k)=>k);$('home').hidden=true;$('lesson').hidden=false;render();}
 function openLesson(i){begin({i,L:LS[i]});}
 function openReview(){const due=shuffle(dueCards().slice());if(!due.length)return;
   begin({i:-1,rev:true,L:{title:'Tekrar',steps:due.map(r=>({t:'recall',k:r.k,v:r.v}))}});}
@@ -384,13 +381,13 @@ function finish(){
   stopAll();cur.xp+=cur.rev?0:10;S.xp+=cur.xp;
   if(cur.rev){bumpStreak();save();upd();$('prog').style.width='100%';
     stage.innerHTML=`<div class="fin"><div class="medal">${ico('check')}</div><h2>Tekrar tamamlandı</h2><div class="scores"><div><b>+${cur.xp}</b><span>XP kazandın</span></div><div><b>${cur.ok}/${cur.tot}</b><span>hatırladın</span></div><div><b>${S.streak}</b><span>günlük seri</span></div></div><p class="note">Bildiğin kartlar bir sonraki sefere daha geç gelir; bilemediklerin yarın yeniden sorulur.</p></div>`;
-    confetti();bar({main:{l:'Yola dön',on:home}});return;}
+    bar({main:{l:'Yola dön',on:home}});return;}
   const i=cur.i,wasDone=S.done.includes(LS[i].id);if(!wasDone)S.done.push(LS[i].id);
   const finished=!wasDone&&allDone(),seeded=allDone()?seedRev(1):0;
   bumpStreak();save();upd();$('prog').style.width='100%';
   const acc=cur.tot?Math.round(cur.ok/cur.tot*100):100,rev=C.review||[];
   stage.innerHTML=`<div class="fin"><div class="medal">${ico('check')}</div><h2>${finished?'Kursu bitirdin':'Ders tamamlandı'}</h2><p class="lead">${esc(LS[i].title)}</p><div class="scores"><div><b>+${cur.xp}</b><span>XP kazandın</span></div><div><b>%${acc}</b><span>ilk denemede doğru</span></div><div><b>${S.streak}</b><span>günlük seri</span></div></div>${seeded&&rev.length?`<h3>Yarın ${seeded} kısa tekrar seni bekliyor</h3><ul class="rev">${rev.map(r=>`<li><b>${esc(r.k)}</b>${esc(r.v)}</li>`).join('')}</ul><p class="note">Aralıklı tekrar: bildiğin kartlar giderek daha seyrek gelir, unuttukların daha sık.</p>`:''}</div>`;
-  confetti();bar({main:{l:finished?'Yola dön':'Devam',on:home}});
+  bar({main:{l:finished?'Yola dön':'Devam',on:home}});
 }
 
 document.addEventListener('keydown',e=>{if(e.repeat||$('lesson').hidden)return;const k=e.key.toLowerCase();
