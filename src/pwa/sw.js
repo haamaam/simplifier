@@ -1,9 +1,11 @@
-// Service worker: lets the installed app open offline, while updates still arrive fast.
-// The page is fetched network-first: online, every launch gets the newest version you published;
-// offline, the last copy from the cache is shown. Fonts and icons are cache-first (they rarely change).
+// Service worker: the installed app opens offline, and updates still arrive fast.
+// The page is network-first: online, every launch gets the newest published version; offline, the cached copy.
+// Course files have a content hash in their name, so they are cache-first and never go stale.
+// After install, every course is fetched in the background so the whole library works offline.
 const VERSION = '__VERSION__';
 const CACHE = 'simplifier-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const COURSES = /*@COURSES*/;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -11,7 +13,9 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(() => self.clients.claim())
+    .then(() => caches.open(CACHE))
+    .then(c => Promise.allSettled(COURSES.map(u => c.match(u).then(hit => hit || c.add(u))))));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;

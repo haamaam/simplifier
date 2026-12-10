@@ -1,19 +1,18 @@
 // Checks every course file against what the engine in src/app.js can render.
 // A course is only data, so a typo here (an answer index out of range, a 7-step drum pattern,
 // a chord with 5 strings) would otherwise only show up when someone reaches that step.
-import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadCourses, CATS } from './courses.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dir = join(root, 'courses');
 const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove']);
-const THEMES = new Set(['kirmizi', 'turuncu', 'mavi', 'petrol', 'kahve']);
+const THEMES = new Set(['kirmizi', 'turuncu', 'mavi', 'petrol', 'kahve', 'yesil', 'mor', 'pembe', 'lacivert']);
 const TAGS = new Set(['Öğren', 'Yap', 'İzle']);
 const LANE = /^[x.]{8}$/;
 const CHORD = /^[x0-9]{6}$/;
@@ -59,6 +58,17 @@ function checkStep(where, s) {
       if (s.w !== undefined && !WIDGETS.has(s.w)) err(where, `bilinmeyen gösterim w="${s.w}"`);
       if (s.w === 'fretboard') checkChord(where, s);
       if (s.w === 'groove') checkPattern(where, s.pattern);
+      break;
+    case 'guess':
+      checkChoice(where, s);
+      break;
+    case 'fill':
+      checkChoice(where, s);
+      if ((s.q.match(/___/g) || []).length !== 1) err(where, 'boşluk doldurmada cümlede tam bir ___ olmalı');
+      break;
+    case 'tf':
+      if (!Array.isArray(s.items) || !s.items.length) err(where, 'doğru/yanlış turu boş');
+      else s.items.forEach((x, i) => { if (!isStr(x.s)) err(`${where}.${i + 1}`, 'ifade yok'); checkText(`${where}.${i + 1}`, x.ex); });
       break;
     case 'mcq':
       checkChoice(where, s);
@@ -129,17 +139,17 @@ function checkStep(where, s) {
   }
 }
 
-const order = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'));
-const files = readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json').map(f => f.slice(0, -5));
-for (const f of files) if (!order.includes(f)) warn(`courses/${f}.json`, 'index.json listesinde yok, derlemeye girmez');
+const loaded = loadCourses(root);
+for (const e of loaded.errs) errors.push(e);
 const ids = [];
-for (const id of order) {
-  const where = `courses/${id}.json`;
-  let c;
-  try { c = JSON.parse(readFileSync(join(dir, `${id}.json`), 'utf8')); } catch (e) { err(where, `okunamadı: ${e.message}`); continue; }
-  if (c.id !== id) err(where, `id "${c.id}" dosya adıyla aynı olmalı`);
+for (const c of loaded.courses) {
+  const where = `${c._where} [${c.id}]`;
+  if (!/^[a-z0-9-]+$/.test(c.id || '')) err(where, 'kurs id yalnızca küçük harf, rakam ve - olmalı');
   ids.push(c.id);
   if (!isStr(c.title) || !isStr(c.sub)) err(where, 'title ve sub gerekli');
+  if (!CATS.some(k => k.id === c.cat)) err(where, `bilinmeyen kategori "${c.cat}"`);
+  if (!isStr(c.icon)) err(where, 'icon gerekli');
+  if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
   if (!['kit', 'none'].includes(c.hero)) err(where, `hero "kit" ya da "none" olmalı`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
@@ -155,7 +165,8 @@ for (const id of order) {
   }
   if (dupes(lessonIds).length) err(where, `aynı ders id'si iki kez: ${dupes(lessonIds).join(', ')}`);
 }
-if (dupes(ids).length) err('courses/index.json', `aynı kurs iki kez: ${dupes(ids).join(', ')}`);
+if (dupes(ids).length) err('courses', `aynı kurs id'si iki kez: ${dupes(ids).join(', ')}`);
+const order = ids;
 
 for (const w of warnings) console.log('uyarı  ' + w);
 for (const e of errors) console.log('HATA   ' + e);

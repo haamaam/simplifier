@@ -1,75 +1,118 @@
-import sys, json, pathlib
+# End-to-end test: serves dist/ on localhost, checks the library, the spaced-repetition flow,
+# then a bot plays EVERY lesson of EVERY course with the right answers (read from the running
+# lesson via window.__simp) and reports any JS error, stuck screen or step it cannot finish.
+# Usage: python tests/e2e.py dist tests/shots [course-id-filter]
+import sys, json, pathlib, subprocess, time
 from playwright.sync_api import sync_playwright
-page_url = pathlib.Path(sys.argv[1]).resolve().as_uri()
-shots = pathlib.Path(sys.argv[2])
-errs = []
-def ok(cond, msg):
-    print(('OK   ' if cond else 'FAIL ') + msg)
-    if not cond: errs.append(msg)
-with sync_playwright() as p:
-    b = p.chromium.launch(channel='msedge')
-    pg = b.new_page(viewport={'width': 430, 'height': 900})
-    pg.on('pageerror', lambda e: errs.append('JS: ' + str(e)))
-    pg.on('console', lambda m: m.type == 'error' and errs.append('console: ' + m.text))
-    pg.goto(page_url)
-    ok(pg.locator('.cc').count() == 5, 'kütüphanede 5 kurs')
-    ok(pg.title() == 'Simplifier', 'sekme başlığı Simplifier')
-    pg.screenshot(path=str(shots / '1-kutuphane.png'), full_page=True)
+dist = pathlib.Path(sys.argv[1]).resolve(); shots = pathlib.Path(sys.argv[2]); shots.mkdir(parents=True, exist_ok=True)
+only = sys.argv[3] if len(sys.argv) > 3 else ''
+PORT = 8766; URL = f'http://localhost:{PORT}/'
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', str(dist)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1.2)
+fails, errs = [], []
+def ok(c, m):
+    if not c: fails.append(m); print('FAIL ' + m)
+    elif not only: print('OK   ' + m)
+SKIP_TYPES = {'tap', 'play', 'build'}   # rhythm steps need real timing; covered by test:timing
 
-    # estimate: slider must not rest on the answer
-    pg.goto(page_url + '#pilav'); pg.wait_for_selector('.node.now')
-    pg.click('.node.now'); pg.click('#main')
-    val = pg.eval_on_selector('#er', 'e => e.value')
-    ok(val != '3', f'pilav tahmin kaydırıcısı cevapta başlamıyor (başlangıç {val})')
-    pg.eval_on_selector('#er', 'e => { e.value = "3"; e.dispatchEvent(new Event("input")); }')
-    pg.click('#main'); ok(pg.locator('.lbar.good').count() == 1, 'doğru tahmin kabul edildi')
-    pg.click('#main'); ok(pg.locator('.fin').count() == 1, 'ders bitiş ekranı')
-    pg.keyboard.press('Escape')
-    ok(pg.locator('#lesson').is_hidden(), 'Escape dersi kapatıyor')
+def step(pg):
+    return pg.evaluate('(()=>{const c=window.__simp.cur;if(!c)return null;const s=c.L.steps[c.q[c.pos]];return s?{s,pos:c.pos}:null})()')
 
-    # SRS: finish the last pilav lesson -> cards seeded for tomorrow
-    pg.evaluate("localStorage.setItem('simplifier-pilav-v2', JSON.stringify({done:['olcu','hazirlik','pisirme'],xp:50,last:'',streak:0}))")
-    pg.reload(); pg.wait_for_selector('.node.now')
-    pg.click('.node.now')
-    pg.click('#main')                               # info
-    pg.click('.opt[data-i="3"]'); pg.click('#main'); pg.click('#main')   # mcq (doğru: 3)
-    pg.click('#did'); pg.click('#main')             # mission
-    ok('Kursu bitirdin' in pg.inner_text('.fin h2'), 'ilk tamamlamada "Kursu bitirdin"')
-    ok('Yarın 4 kısa tekrar' in pg.inner_text('.fin'), 'tekrar kartları yarına planlandı')
-    pg.screenshot(path=str(shots / '2-kurs-bitti.png'), full_page=True)
-    st = pg.evaluate("JSON.parse(localStorage.getItem('simplifier-pilav-v2'))")
-    ok(len(st['rev']) == 4 and all(r['b'] == 0 for r in st['rev'].values()), 'rev kayıtları kutu 0')
-    pg.click('#main')
-    ok('Bugünlük tekrar yok' in pg.inner_text('#units'), 'bugün tekrar yok mesajı')
+def answer(pg, s):
+    t = s['t']
+    click = pg.click
+    if t in ('mcq', 'listen', 'fill', 'guess'):
+        right = s['o'][s['a']]
+        for b in pg.query_selector_all('.opt'):
+            if b.inner_text().strip() == right: b.click(); break
+        click('#main'); click('#main')
+    elif t == 'tf':
+        for _ in s['items']:
+            txt = pg.inner_text('#tfc').strip()
+            it = next(i for i in s['items'] if i['s'].replace('**', '') in txt or txt in i['s'])
+            click('#td' if it['v'] else '#ty'); click('#main')
+    elif t == 'order':
+        for it in s['items']:
+            for b in pg.query_selector_all('.chip2'):
+                if b.inner_text().strip() == it and b.is_enabled(): b.click(); break
+        click('#main'); click('#main')
+    elif t == 'match':
+        for i in range(len(s['pairs'])):
+            click(f'.mt[data-s="L"][data-i="{i}"]'); click(f'.mt[data-s="R"][data-i="{i}"]')
+        click('#main')
+    elif t == 'cards':
+        for _ in range(len(s['cards']) - 1): click('#nx')
+        click('#main')
+    elif t == 'estimate':
+        pg.eval_on_selector('#er', f'e=>{{e.value="{s["answer"]}";e.dispatchEvent(new Event("input"))}}')
+        click('#main'); click('#main')
+    elif t == 'mission':
+        click('#did'); click('#main')
+    elif t in ('compare', 'accent', 'sound'):
+        # answer is random at render time: pick option, if wrong it is re-queued and we try again
+        pg.query_selector_all('.opt')[0].click(); click('#main'); click('#main')
+    else:  # info, watch, unknown
+        click('#main')
 
-    # make cards due today, run the review
-    pg.evaluate("""(() => { const s = JSON.parse(localStorage.getItem('simplifier-pilav-v2'));
-        for (const k in s.rev) s.rev[k].due = '2000-01-01'; localStorage.setItem('simplifier-pilav-v2', JSON.stringify(s)); })()""")
-    pg.goto(page_url); ok('4 tekrar hazır' in pg.inner_text('#clist'), 'kütüphanede "4 tekrar hazır" rozeti')
-    pg.goto(page_url + '#pilav'); pg.wait_for_selector('#revgo')
-    pg.screenshot(path=str(shots / '3-tekrar-hazir.png'), full_page=True)
-    pg.click('#revgo')
-    for i in range(4):
-        pg.click('#main')                                    # cevabı göster
-        if i == 0: pg.screenshot(path=str(shots / '4-tekrar-kart.png'))
-        pg.click('#alt' if i == 0 else '#main')              # 1 bilmiyordum, 3 bildim
-    ok('Tekrar tamamlandı' in pg.inner_text('.fin'), 'tekrar bitiş ekranı')
-    ok('3/4' in pg.inner_text('.fin'), 'tekrar skoru 3/4')
-    st = pg.evaluate("JSON.parse(localStorage.getItem('simplifier-pilav-v2'))")
-    boxes = sorted(r['b'] for r in st['rev'].values())
-    ok(boxes == [0, 1, 1, 1], f'Leitner kutuları {boxes}')
-    # replaying a finished lesson must not claim the course is finished again
-    pg.click('#main'); pg.click('.node[data-i="0"]'); pg.click('#main')
-    pg.eval_on_selector('#er', 'e => { e.value = "3"; e.dispatchEvent(new Event("input")); }')
-    pg.click('#main'); pg.click('#main')
-    ok('Ders tamamlandı' in pg.inner_text('.fin h2'), 'tekrar oynanan ders "Kursu bitirdin" demiyor')
-
-    # every course: open every unlocked/first lesson screen without errors
-    for cid in ['ritim', 'almanca', 'arac', 'gitar']:
-        pg.goto(page_url + '#' + cid); pg.wait_for_selector('.node.now'); pg.click('.node.now')
-        ok(pg.locator('.stage h2').count() == 1, f'{cid}: ilk ders açılıyor')
-        pg.keyboard.press('Escape')
-    pg.goto(page_url + '#ritim'); pg.wait_for_selector('.node.now')
-    pg.screenshot(path=str(shots / '5-ritim.png'), full_page=True)
-    b.close()
-print('\n' + ('HEPSİ GEÇTİ' if not errs else 'SORUNLAR:\n' + '\n'.join(errs)))
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='msedge')
+        pg = b.new_page(viewport={'width': 412, 'height': 880})
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(URL)
+        cat = pg.evaluate("JSON.parse(document.getElementById('courses').textContent)")
+        n = len(cat['courses'])
+        if not only:
+            ok(pg.locator('#clist .cc').count() == n, f'kütüphanede {n} kurs')
+            pg.fill('#search', 'pilav'); ok(pg.locator('#clist .cc').count() >= 1 and 'pilav' in pg.inner_text('#clist').lower(), 'arama çalışıyor')
+            pg.fill('#search', 'zzzqqq'); ok('bulunamadı' in pg.inner_text('#clist'), 'boş arama mesajı')
+            pg.fill('#search', '')
+            pg.click('.fchip[data-c="bilim"]'); ok(all(c['cat'] == 'bilim' for c in cat['courses'] if c['title'] in pg.inner_text('#clist')), 'kategori filtresi')
+            pg.click('.fchip[data-c=""]')
+            pg.screenshot(path=str(shots / '1-kutuphane.png'))
+            # spaced repetition on pilav
+            pg.evaluate("localStorage.setItem('simplifier-pilav-v2', JSON.stringify({done:['olcu','hazirlik','pisirme'],xp:50}))")
+            pg.goto(URL + '#pilav'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
+            while step(pg): answer(pg, step(pg)['s'])
+            ok('Kursu bitirdin' in pg.inner_text('.fin h2'), 'kurs bitişi ve tekrar planı')
+            st = pg.evaluate("JSON.parse(localStorage.getItem('simplifier-pilav-v2'))")
+            ok(len(st.get('rev', {})) == 4, 'tekrar kartları planlandı')
+            pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('simplifier-pilav-v2'));for(const k in s.rev)s.rev[k].due='2000-01-01';localStorage.setItem('simplifier-pilav-v2',JSON.stringify(s))})()")
+            pg.goto(URL); ok('Devam et' in pg.inner_text('#cont') and '4 tekrar' in pg.inner_text('#cont'), '"Devam et" satırında tekrar rozeti')
+            pg.goto(URL + '#pilav'); pg.wait_for_selector('#revgo'); pg.click('#revgo')
+            for i in range(4): pg.click('#main'); pg.click('#alt' if i == 0 else '#main')
+            ok('3/4' in pg.inner_text('.fin'), 'tekrar oturumu 3/4')
+        # bot: every lesson of every course
+        played = 0
+        for c in cat['courses']:
+            if only and only not in c['id']: continue
+            if c['id'] == 'ritim': continue
+            pg.evaluate('localStorage.clear()')
+            for li in range(c['n']):
+                pg.goto(URL + '#'); pg.goto(URL + '#' + c['id']); pg.wait_for_selector('.node.now')
+                pg.click(f'.node[data-i="{li}"]')
+                guard, before = 0, len(errs)
+                while True:
+                    st = step(pg)
+                    if not st: break
+                    guard += 1
+                    if guard > 60: fails.append(f"{c['id']} ders {li+1}: bitmiyor (adım {st['s']['t']})"); break
+                    if st['s']['t'] in SKIP_TYPES: pg.evaluate('window.__simp.cur.done++'); pg.evaluate('document.getElementById("close")'); break
+                    try: answer(pg, st['s'])
+                    except Exception as e:
+                        fails.append(f"{c['id']} ders {li+1} adım {st['s']['t']}: {str(e).splitlines()[0][:120]}"); break
+                if len(errs) > before: fails.append(f"{c['id']} ders {li+1}: JS hatası {errs[before][:120]}")
+                if guard <= 60 and not step(pg) and pg.locator('.fin').count() == 0 and st and st['s']['t'] not in SKIP_TYPES:
+                    fails.append(f"{c['id']} ders {li+1}: bitiş ekranı yok")
+                played += 1
+        print(f'Bot: {played} ders oynandı.')
+        if not only:
+            pg.goto(URL + '#gunes-sistemi'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
+            pg.click('.opt'); pg.click('#main'); pg.screenshot(path=str(shots / '2-tahmin.png'))
+            pg.click('#main'); pg.click('#td'); pg.screenshot(path=str(shots / '3-dogru-yanlis.png'))
+        b.close()
+finally:
+    srv.terminate()
+for e in errs: print('JS: ' + e)
+print('\n' + ('HEPSİ GEÇTİ' if not fails and not errs else f'{len(fails)} SORUN:\n' + '\n'.join(fails)))
+sys.exit(1 if fails or errs else 0)

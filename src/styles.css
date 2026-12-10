@@ -216,3 +216,47 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 @media(max-width:420px){.path{--k:.6}.seq{gap:3px}.rl{font-size:12px}.eight .cell{min-height:58px}}
 @media(prefers-reduced-motion:reduce){.node.now::before{animation:none}.fl,.pad.fl,.dpad.fl{animation:flo .2s}.track i{transition:none}}
 @keyframes flo{0%{opacity:1}}
+/* extra course colours */
+:root.t-yesil{--hero:light-dark(#2f7d32,#123a16);--red:light-dark(#2f8a35,#5fcf66);--red2:light-dark(#1f5e23,#2f8a35)}
+:root.t-mor{--hero:light-dark(#6a3fb5,#2b1650);--red:light-dark(#7449c2,#b393ff);--red2:light-dark(#4d2a8a,#7a58c0)}
+:root.t-pembe{--hero:light-dark(#c2306b,#4f1130);--red:light-dark(#cf3674,#ff7fb0);--red2:light-dark(#8e2050,#b8507c)}
+:root.t-lacivert{--hero:light-dark(#1f3a8a,#0d1a40);--red:light-dark(#2a4bb0,#8aa6ff);--red2:light-dark(#18307a,#4f66b8)}
+/* library */
+#search{display:block;width:100%;margin:6px 0 4px;min-height:50px;padding:0 18px;border:0;border-radius:16px;font:700 16px Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px max(16px,calc((100% - 608px)/2));scrollbar-width:none;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid var(--line2);background:var(--bg);font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sh{font-size:21px;font-weight:900;margin:24px 0 10px;line-height:1.2}.sh small{font-size:15px;color:var(--mute);font-weight:800}
+.grid{display:grid;gap:10px}
+.cl{padding:0 0 30px;gap:0}
+.row2{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.cc.sm{flex:0 0 min(78%,260px);scroll-snap-align:start;grid-template-columns:44px minmax(0,1fr);padding:12px}
+.cc.sm .ci{width:44px;height:44px;font-size:22px}
+.ci{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Nunito,sans-serif}
+.cc{padding:12px 14px;box-shadow:0 3px 0 var(--line)}
+.ct span{font-size:14px}.ct b{font-size:17px}
+.ct em.due{font-style:normal}
+.empty,.loadmsg{color:var(--mute);font-weight:700;padding:20px 0}
+.hemo{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:48px;margin:0 0 14px}
+/* new step types */
+.kicker{margin:6px 0 0;font-size:14px;font-weight:900;color:var(--bronze);letter-spacing:.01em}
+.opt.maybe{border-color:var(--blue);box-shadow:0 4px 0 var(--blue)}
+.fillq{line-height:1.4!important}
+.gap{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--line2);color:var(--blue);white-space:pre}
+.gap.full{border-color:var(--blue);white-space:normal}
+.tfc{min-height:170px;display:grid;place-items:center;text-align:center;padding:22px;margin:14px 0 16px;border-radius:22px;background:var(--card);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:clamp(21px,5.4vw,26px);font-weight:800;line-height:1.3;transition:background .15s,border-color .15s}
+.tfc p{margin:0}
+.tfc.ok{background:var(--okbg);border-color:var(--ok)}.tfc.no{background:var(--badbg);border-color:var(--red)}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfb .btn{min-height:64px;font-size:19px}
+.tfy{background:var(--card)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--line2),0 4px 0 var(--line2)!important}
+.tfd{background:var(--card)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--line2),0 4px 0 var(--line2)!important}
+.tfb .btn.picked{box-shadow:inset 0 0 0 3px var(--blue),0 4px 0 var(--blue)!important}
+.tfb .btn:disabled:not(.picked){opacity:.5}
+.combo{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:#e0532b;animation:fl .3s ease-out}
+.combo .ic{width:20px;height:20px}
+/* confetti */
+.cf{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
