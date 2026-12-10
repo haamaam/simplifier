@@ -119,7 +119,7 @@ function renderHome(){
   $('stats').innerHTML=`<span class="chip">${ico('bolt','f b')}${S.xp} XP</span><span class="chip">${ico('flame','f r')}${streakNow()} günlük seri</span><span class="chip">${S.done.filter(id=>LS.some(l=>l.id===id)).length}/${LS.length} ders</span>${due.length?`<span class="chip">${ico('redo')}${due.length} tekrar</span>`:''}`;
   $('sub').textContent=`${C.sub} ${LS.length} kısa ders, yaklaşık ${mins} dakika.`;
   const X=[0,56,84,56,0,-56];let gi=0;
-  let h=C.units.map(u=>`<section class="ublk"><div class="unit"><h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div><ol class="path">${u.lessons.map((l,li)=>{const i=gi++,done=S.done.includes(l.id),now=i===ci,lock=!done&&!now;
+  let h=C.units.map(u=>`<section class="ublk">${u.title?`<div class="unit"><h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div>`:''}<ol class="path">${u.lessons.map((l,li)=>{const i=gi++,done=S.done.includes(l.id),now=i===ci,lock=!done&&!now;
     return `<li${now?' class="cur"':''} style="--x:${X[li%6]}"><div class="nwrap">${now?'<span class="bub">Başla</span>':''}<button class="node${now?' now':''}${lock?' lock':''}" data-i="${i}"${lock?' disabled':''} aria-label="${i+1}. ders: ${esc(l.title)}${done?', tamamlandı':lock?', kilitli':''}">${ico(done?'check':lock?'lock':TAGI[l.tag])}</button></div><b class="nt">${esc(l.title)}</b><span class="nm">${esc(l.tag)}, ${l.mins} dk</span></li>`;}).join('')}</ol></section>`).join('');
   if(allDone()&&(C.review||[]).length){
     const nextDue=Object.values(S.rev).map(r=>r.due).sort()[0];

@@ -1,4 +1,4 @@
-# End-to-end test: serves dist/ on localhost, checks the library, the spaced-repetition flow,
+﻿# End-to-end test: serves dist/ on localhost, checks the library, the spaced-repetition flow,
 # then a bot plays EVERY lesson of EVERY course with the right answers (read from the running
 # lesson via window.__simp) and reports any JS error, stuck screen or step it cannot finish.
 # Usage: python tests/e2e.py dist tests/shots [course-id-filter]
@@ -56,7 +56,7 @@ def answer(pg, s):
 
 try:
     with sync_playwright() as p:
-        b = p.chromium.launch(channel='msedge')
+        b = p.chromium.launch(channel='msedge', args=['--mute-audio'])
         pg = b.new_page(viewport={'width': 412, 'height': 880})
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(URL)

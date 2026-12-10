@@ -1,4 +1,4 @@
-# Checks the built app is installable as a PWA and opens offline. Serves dist/ on localhost.
+﻿# Checks the built app is installable as a PWA and opens offline. Serves dist/ on localhost.
 import subprocess, sys, time, pathlib
 from playwright.sync_api import sync_playwright
 dist = pathlib.Path(sys.argv[1]).resolve()
@@ -7,7 +7,7 @@ time.sleep(1.5); fails = []
 def ok(c, m): print(('OK   ' if c else 'FAIL ') + m); c or fails.append(m)
 try:
     with sync_playwright() as p:
-        b = p.chromium.launch(channel='msedge'); ctx = b.new_context(); pg = ctx.new_page()
+        b = p.chromium.launch(channel='msedge', args=['--mute-audio']); ctx = b.new_context(); pg = ctx.new_page()
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto('http://localhost:8765/')
         pg.wait_for_function('navigator.serviceWorker.controller !== null', timeout=15000)

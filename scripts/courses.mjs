@@ -109,7 +109,7 @@ export function parseDsl(text, file) {
     for (const s of L.steps.slice(0, -1)) delete s._open;
   });
   for (const c of courses) for (const l of c.units[0].lessons) for (const s of l.steps) delete s._open;
-  for (const c of courses) { c.units[0].title = c.title; c.units[0].desc = c.desc || c.sub; delete c.desc; }
+  for (const c of courses) { c.units[0].title = ''; c.units[0].desc = c.desc || ''; delete c.desc; }
   return { courses, errs };
 }
 
