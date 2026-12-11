@@ -1,0 +1,107 @@
+@course telefon-dolandirici
+title: Telefon dolandırıcılarını tanımak
+sub: “Ben polisim, hesabınız tehlikede.”
+cat: para
+icon: 📞
+r: Polis ve savcı = Telefonda asla para ya da şifre istemez.
+r: Aciliyet = Dolandırıcıların ana silahı acele ettirmektir.
+r: Geri ara = Kapat, resmi numarayı kendin bulup ara.
+== Senaryolar | Öğren | 2
+g: Biri “savcıyım, hesabınız terör soruşturmasında, paranızı güvenli hesaba aktarın” diyor. Ne yaparsın? | Hemen aktarırım | *Kapatırım; gerçek savcılar telefonda para transferi istemez | Kimlik numaramı veririm :: Bu, yaşlıları hedef alan çok yaygın bir dolandırıcılık.
+q: Bankandan aradıklarını söyleyen biri SMS’le gelen kodu okumanı istiyor. Ne yaparsın? | Kodu okurum | *Kodu kimseyle paylaşmam, kapatıp bankanın resmi numarasını ararım | Sadece yarısını okurum :: Banka çalışanları doğrulama kodunu asla istemez.
+tf: Arayan numaranın ekranda bankanın gerçek numarası gibi görünmesi, aramanın gerçekten bankadan geldiğini kanıtlar. | Y :: Numara taklit edilebilir.
+q: Yaşlı akrabalarını korumak için en etkili hamle? | Telefonlarını almak | *Bu senaryoları önceden anlatıp “Para isteyen herkes için önce beni ara” kuralı koymak | Hiçbir şey :: Önceden konuşulan senaryo, panik anında hatırlanır.
+
+@course sigorta
+title: Sigorta nasıl çalışır?
+sub: Risk havuzu ve muafiyet.
+cat: para
+icon: ☂️
+r: Prim = Sigorta için ödediğin ücret.
+r: Muafiyet = Hasarın sigortanın ödemediği, senin karşıladığın kısmı.
+r: Zorunlu trafik sigortası = Karşı tarafa verdiğin zararı karşılar, kendi aracını değil.
+== Havuz | Öğren | 2
+g: Sigorta şirketleri nasıl para kazanır? | Herkesin hasarını ödeyerek | *Çok sayıda kişiden prim toplayıp az sayıdaki hasarı ödeyerek | Devlet ödediği için :: Risk havuzu: herkes biraz öder, başına gelen çok alır.
+q: Zorunlu trafik sigortan var ve kaza senin hatan. Kendi aracının hasarını kim öder? | Trafik sigortan | *Kaskon varsa kasko; yoksa sen | Karşı taraf :: Trafik sigortası karşı tarafın zararını karşılar.
+tf: Muafiyeti yüksek bir poliçenin primi genelde daha düşüktür. | D :: Küçük hasarları sen karşılamayı kabul edersin.
+q: Sigorta poliçesini imzalamadan önce en çok neye bakmalısın? | Logoya | *Neyin kapsam dışı olduğuna (istisnalara) | Sayfa sayısına :: Hayal kırıklıkları genelde istisnalardan gelir.
+
+@course ikinci-el-araba
+title: İkinci el araba alırken
+sub: Ekspertiz, tramer ve test sürüşü.
+cat: arac
+icon: 🚙
+r: Tramer = Aracın sigorta hasar kayıtları.
+r: Ekspertiz = Bağımsız bir yerde detaylı kontrol.
+r: Soğuk motor = Motoru soğukken çalıştırarak dinle.
+== Kontrol | Öğren | 2
+g: Satıcı “araç hatasızdır, ekspertize gerek yok” diyor. Ne yaparsın? | Güvenip alırım | *Yine de bağımsız ekspertiz yaptırırım | Fiyatı düşürüp alırım :: Ekspertiz ücreti, sonradan çıkacak masraflar yanında küçüktür.
+q: Aracın hasar geçmişini öğrenmek için Türkiye’de neye bakılabilir? | Plakanın rengine | *Tramer kaydına (SMS ya da e-Devlet üzerinden) | Lastiklere :: Ödenmiş hasar tutarlarını gösterir.
+tf: Satıcı motoru siz gelmeden önce çalıştırıp ısıttıysa, soğuk çalıştırma sorunları gizlenebilir. | D :: Mümkünse motoru soğukken ilk sen çalıştır.
+o: Bir ikinci el araç incelemesini sırala. | İlana ve tramer kaydına bak > Aracı gün ışığında gözle incele > Soğuk motorla test sürüşü yap > Bağımsız ekspertiz yaptır > Pazarlık yap :: Her adım pazarlık için de veri sağlar.
+
+@course abonelik
+title: Aboneliklerini temizle
+sub: Ayda küçük, yılda büyük.
+cat: para
+icon: 🔄
+r: Abonelik denetimi = Banka dökümünden tüm düzenli ödemeleri listele.
+r: Ücretsiz deneme = Takvime iptal hatırlatıcısı koy.
+r: Yıllık maliyet = Aylık ücreti 12 ile çarp.
+== Görünmez giderler | Öğren | 2
+g: Ayda 99 TL’lik, kullanmadığın 3 abonelik yılda ne kadar tutar? | 297 TL | 1.188 TL | *3.564 TL :: 99 × 3 × 12 = 3.564 TL.
+q: Ücretsiz deneme sürümü başlatırken en akıllıca adım? | Kart bilgisi vermemek imkânsızsa vazgeçmek | *Deneme bitmeden bir gün öncesine iptal hatırlatıcısı kurmak | Hiçbir şey yapmamak :: Şirketler unutacağına güvenir.
+tf: Bir aboneliği iptal edip gerektiğinde yeniden başlatmak çoğu zaman mümkündür. | D :: Kullanmadığın ayları ödemeye gerek yok.
+
+@course asilar
+title: Aşılar nasıl çalışır?
+sub: Bağışıklığa bir prova.
+cat: saglik
+icon: 💉
+r: Aşı = Bağışıklık sistemine mikrobu tanıtan güvenli bir prova.
+r: Sürü bağışıklığı = Yeterince insan bağışık olunca mikrop yayılamaz.
+r: Hafıza hücreleri = Gerçek mikrop gelince hızlı yanıt verir.
+== Prova | Öğren | 2
+g: Bir aşı vücutta ne yapar? | Mikrobu doğrudan öldürür | *Bağışıklık sistemine mikrobu tanıtıp hafıza hücreleri oluşturur | Vitamin verir :: Gerçek enfeksiyonda vücut hazırlıklıdır.
+q: Aşı olamayan yenidoğanlar ve bazı hastalar nasıl korunur? | Korunamazlar | *Çevrelerindeki insanların çoğu aşılı olunca mikrop onlara ulaşamaz | İlaçla :: Buna sürü bağışıklığı denir.
+tf: Aşı sonrası kolda ağrı veya hafif ateş, bağışıklık sisteminin çalıştığının olağan bir işaretidir. | D :: Genelde bir iki gün içinde geçer.
+q: Grip aşısı neden her yıl yenilenir? | Etkisi tamamen yok olur | *Grip virüsü sürekli değişir; aşı o yılın beklenen suşlarına göre güncellenir | Şirketler daha çok satsın diye :: Virüs her mevsim biraz farklıdır.
+
+@course mikroplastik
+title: Plastik ve çevre
+sub: Kullan-at kültürünün izi.
+cat: doga
+icon: 🧃
+r: Mikroplastik = 5 mm’den küçük plastik parçaları.
+r: Çürüme süresi = Plastik şişe yüzlerce yılda parçalanır, yok olmaz.
+r: Azalt = En etkili adım kullan-at plastiği azaltmak.
+== Yok olmaz | Öğren | 2
+g: Bir plastik şişe doğada ne olur? | 1 yılda çürür | *Yüzlerce yılda küçük parçalara ayrılır ama tamamen yok olmaz | Suda erir :: Parçalar mikroplastik olarak toprak ve suya karışır.
+tf: Mikroplastikler deniz tuzunda, içme suyunda ve insan kanında tespit edilmiştir. | D :: Sağlık etkileri hâlâ araştırılıyor.
+q: Bireysel olarak en etkili adım hangisi? | Plastik şişeleri gömmek | *Tekrar kullanılabilir şişe, çanta ve kap kullanmak | Plastiği yakmak :: Yakmak zehirli gazlar çıkarır.
+
+@course kaligrafi
+title: Güzel yazı
+sub: Kalem açısı ve ritim.
+cat: hobi
+icon: 🖋️
+r: Sabit açı = Geniş uçlu kalemde açı sabit tutulur.
+r: Ritim = Harfler arası boşluklar eşit olmalı.
+r: Yavaşlık = Hız güzelliğin düşmanıdır.
+== Temel | Öğren | 2
+g: Kaligrafide ince ve kalın çizgiler nasıl oluşur? | Kaleme farklı bastırarak sadece | *Geniş uçlu kalemin sabit açıyla farklı yönlere hareketiyle | İki kalemle :: Aynı açıda yatay ve dikey çizgiler farklı kalınlıktadır.
+q: Yazın düzensiz görünüyor ama harfler tek tek güzel. En olası sorun? | Kalem kötü | *Harflerin eğimi ve aralıkları tutarsız | Kâğıt ince :: Düzen tutarlılıktan gelir.
+tf: Hat sanatında hattatlar kalemlerini genelde kamıştan yapar. | D :: Kamış kalem açılarak (kesilerek) hazırlanır.
+
+@course seramik
+title: Seramik ve çömlek
+sub: Çamurdan kalıcı kaba.
+cat: hobi
+icon: 🏺
+r: Pişirme = Kil yüksek sıcaklıkta fırınlanınca kalıcı olarak sertleşir.
+r: Sır = Pişirilince cam gibi parlak ve su geçirmez yüzey verir.
+r: Hava kabarcığı = Fırında çatlatır; çamuru iyice yoğur.
+== Çamur | Öğren | 2
+g: Kurumuş ama pişirilmemiş kil kaba su koyarsan ne olur? | Hiçbir şey | *Yumuşayıp yeniden çamura dönebilir | Daha sertleşir :: Kalıcı dönüşüm ancak fırında olur.
+q: Çamuru şekillendirmeden önce neden iyice yoğururuz? | Rengini açmak | *İçindeki hava kabarcıklarını atmak için; fırında çatlamayı önler | Daha hızlı kurusun diye :: Kabarcıklar pişerken genleşir.
+tf: Sır pişirilmeden önce genelde mat bir toz gibi görünür, fırında cama dönüşür. | D :: Renkler de fırından sonra ortaya çıkar.
