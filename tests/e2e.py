@@ -1,4 +1,4 @@
-﻿# End-to-end test: serves dist/ on localhost, checks the library, the spaced-repetition flow,
+# End-to-end test: serves dist/ on localhost, checks the library, the spaced-repetition flow,
 # then a bot plays EVERY lesson of EVERY course with the right answers (read from the running
 # lesson via window.__simp) and reports any JS error, stuck screen or step it cannot finish.
 # Usage: python tests/e2e.py dist tests/shots [course-id-filter]
@@ -91,7 +91,7 @@ try:
         # bot: every lesson of every course
         played = 0
         for c in cat['courses']:
-            if only and only not in c['id']: continue
+            if only and not any(o == 'cat:' + c['cat'] or o in c['id'] for o in only.split(',')): continue
             if c['id'] == 'ritim': continue
             pg.evaluate('localStorage.clear()')
             for li in range(c['n']):
