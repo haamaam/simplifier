@@ -10,7 +10,7 @@ try:
         b = p.chromium.launch(channel='msedge', args=['--mute-audio']); pg = b.new_page(viewport={'width': 390, 'height': 780}, device_scale_factor=2)
         shots = []
         pg.goto(U); pg.wait_for_timeout(600); shots.append(pg.screenshot())
-        pg.goto(U + '#yuzde'); pg.wait_for_selector('.node.now'); pg.wait_for_timeout(300); shots.append(pg.screenshot())
+        pg.goto(U + '#' + (sys.argv[3] if len(sys.argv) > 3 else 'yuzde')); pg.wait_for_selector('.node.now'); pg.wait_for_timeout(300); shots.append(pg.screenshot())
         pg.click('.node.now'); s = step(pg)
         for b2 in pg.query_selector_all('.opt'):
             if b2.inner_text().strip() == s['o'][s['a']]: b2.click()
