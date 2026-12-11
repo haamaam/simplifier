@@ -112,6 +112,7 @@ try:
                     fails.append(f"{c['id']} ders {li+1}: bitiş ekranı yok")
                 played += 1
         print(f'Bot: {played} ders oynandı.')
+        if only and not played: fails.append(f'filtre "{only}" hiçbir kursla eşleşmedi')
         if not only:
             pg.goto(URL + '#gunes-sistemi'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
             pg.click('.opt'); pg.click('#main'); pg.screenshot(path=str(shots / '2-tahmin.png'))
