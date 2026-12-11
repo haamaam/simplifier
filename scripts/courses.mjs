@@ -1,4 +1,4 @@
-// Loads every course: hand-written JSON (courses/*.json) and the compact text format (courses/src/*.txt).
+﻿// Loads every course: hand-written JSON (courses/*.json) and the compact text format (courses/src/*.txt).
 //
 // Compact format, one course per "@course <id>" block:
 //   @course <id>
@@ -6,6 +6,7 @@
 //   theme: <theme>        (optional, default from the category)
 //   lang: en-US           (optional: cards and "l:" steps are read aloud in this language)
 //   r: key = value        (review card for spaced repetition; repeatable)
+//   @unit Unit title | short description   (optional: long courses split into units)
 //   == Lesson title | Öğren/Yap/İzle | minutes
 //   g: Question | *right | wrong | wrong :: explanation      guess: no penalty, teaches by surprise
 //   i: Heading | short body                                  info card
@@ -29,7 +30,9 @@ export const CATS = [
   ['cografya', 'Coğrafya', 'petrol'], ['saglik', 'Sağlık ve ilk yardım', 'pembe'], ['teknoloji', 'Teknoloji', 'lacivert'],
   ['para', 'Para', 'yesil'], ['yasam', 'Ev ve yaşam', 'petrol'], ['gelisim', 'Kişisel gelişim', 'mor'],
   ['hobi', 'Sanat ve hobi', 'pembe'], ['doga', 'Doğa ve uzay', 'yesil'], ['spor', 'Spor', 'turuncu'],
-  ['zihin', 'Düşünme', 'mor'],
+  ['zihin', 'Düşünme', 'mor'], ['kariyer', 'İş ve kariyer', 'lacivert'], ['uretim', 'Nasıl yapılır?', 'kahve'],
+  ['moda', 'Giyim ve moda', 'pembe'], ['hayvan', 'Hayvanlar', 'turuncu'], ['kultur', 'Kültür ve edebiyat', 'kahve'],
+  ['hukuk', 'Hukuk ve haklar', 'mavi'], ['oyun', 'Oyunlar', 'kirmizi'], ['arac', 'Araç ve ulaşım', 'petrol'],
 ].map(([id, name, theme]) => ({ id, name, theme }));
 
 const split = (s, sep) => s.split(sep).map(x => x.trim()).filter(x => x.length);
@@ -52,10 +55,16 @@ export function parseDsl(text, file) {
       courses.push(c); L = null; return;
     }
     if (!c) return errs.push(`${where}: @course satırından önce içerik`);
+    if (line.startsWith('@unit')) {
+      const [title, desc] = split(line.slice(5), '|'), last = c.units[c.units.length - 1];
+      if (!last.lessons.length) Object.assign(last, { title, desc: desc || '' });
+      else c.units.push({ id: 'u' + (c.units.length + 1), title, desc: desc || '', lessons: [] });
+      L = null; return;
+    }
     if (line.startsWith('==')) {
-      const [title, tag, mins] = split(line.slice(2), '|');
-      L = { id: 'l' + (c.units[0].lessons.length + 1), title, tag: tag || 'Öğren', mins: +(mins || 2), steps: [] };
-      c.units[0].lessons.push(L); return;
+      const [title, tag, mins] = split(line.slice(2), '|'), n = c.units.reduce((a, u) => a + u.lessons.length, 0);
+      L = { id: 'l' + (n + 1), title, tag: tag || 'Öğren', mins: +(mins || 2), steps: [] };
+      c.units[c.units.length - 1].lessons.push(L); return;
     }
     const m = line.match(/^([a-z]{1,5}):\s*(.*)$/);
     if (!m) return errs.push(`${where}: anlaşılmayan satır: ${line.slice(0, 40)}`);
@@ -108,8 +117,12 @@ export function parseDsl(text, file) {
     // a different step type closes an open tf round / card deck
     for (const s of L.steps.slice(0, -1)) delete s._open;
   });
-  for (const c of courses) for (const l of c.units[0].lessons) for (const s of l.steps) delete s._open;
-  for (const c of courses) { c.units[0].title = ''; c.units[0].desc = c.desc || ''; delete c.desc; }
+  for (const c of courses) for (const u of c.units) for (const l of u.lessons) for (const s of l.steps) delete s._open;
+  for (const c of courses) {
+    if (c.units.length === 1) { c.units[0].title = ''; c.units[0].desc = c.desc || ''; }
+    else c.units.forEach((u, i) => { if (!u.title) u.title = `Bölüm ${i + 1}`; });
+    delete c.desc;
+  }
   return { courses, errs };
 }
 

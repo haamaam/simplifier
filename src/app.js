@@ -1,5 +1,6 @@
 {
-const DATA=JSON.parse(document.getElementById('courses').textContent),CATS=DATA.cats,CAT=DATA.courses,LOADED={};
+const DATA=JSON.parse(document.getElementById('courses').textContent),CATS=DATA.cats,CAT=DATA.courses,LOADED={},BUNDLE={};
+CAT.forEach(c=>{if(!c.theme)c.theme=(CATS.find(k=>k.id===c.cat)||{}).theme||'kirmizi';});
 let C=null,LS=[];
 const THEME={kirmizi:'#d9322a',turuncu:'#c9581a',mavi:'#2457d6',petrol:'#0f6b6b',kahve:'#7a4a24',yesil:'#2f7d32',mor:'#6a3fb5',pembe:'#c2306b',lacivert:'#1f3a8a'};
 const lower=s=>String(s).toLocaleLowerCase('tr');
@@ -142,12 +143,15 @@ function renderLib(){
   $('cont').innerHTML=go.length&&!LF.q&&!LF.cat?`<h2 class="sh">Devam et</h2><div class="row2">${go.map(c=>card(c,true)).join('')}</div>`:'';
   const q=lower(LF.q.trim()),hit=CAT.filter(c=>(!LF.cat||c.cat===LF.cat)&&(!q||lower(c.title+' '+c.sub).includes(q)));
   const groups=(LF.cat?used.filter(k=>k.id===LF.cat):used).map(k=>[k,hit.filter(c=>c.cat===k.id)]).filter(g=>g[1].length);
-  $('clist').innerHTML=groups.length?groups.map(([k,cs])=>`<h2 class="sh">${esc(k.name)} <small>${cs.length}</small></h2><div class="grid">${cs.map(c=>card(c)).join('')}</div>`).join(''):`<p class="empty">“${esc(LF.q)}” için kurs bulunamadı.</p>`;
+  const cap=!LF.cat&&!q?6:1e9; // "Hepsi" shows a taste of each category; a chip or search shows everything
+  $('clist').innerHTML=groups.length?groups.map(([k,cs])=>`<h2 class="sh">${esc(k.name)} <small>${cs.length}</small></h2><div class="grid">${cs.slice(0,cap).map(c=>card(c)).join('')}</div>${cs.length>cap?`<button class="more" data-c="${k.id}">${esc(k.name)}: tüm ${cs.length} kursu gör</button>`:''}`).join(''):`<p class="empty">“${esc(LF.q)}” için kurs bulunamadı.</p>`;
+  $('clist').querySelectorAll('.more').forEach(b=>b.onclick=()=>{LF.cat=b.dataset.c;renderLib();$('chips').scrollIntoView({block:'start'});});
   $('libabout').textContent=`${CAT.length} kurs, ${nl} ders. İlerlemen yalnızca bu cihazda saklanır.`;
   $('snd').textContent='Sesler: '+(SOUND?'açık':'kapalı');}
 function setTheme(t){const r=document.documentElement;[...r.classList].forEach(k=>{if(k.startsWith('t-'))r.classList.remove(k)});if(t)r.classList.add('t-'+t);}
 function loadCourse(meta){if(LOADED[meta.id])return Promise.resolve(LOADED[meta.id]);
-  return fetch('c/'+meta.f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(c=>(LOADED[meta.id]=Object.assign(c,{icon:meta.icon,theme:meta.theme})));}
+  const f=meta.f,p=BUNDLE[f]||(BUNDLE[f]=fetch('c/'+f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{delete BUNDLE[f];throw e;}));
+  return p.then(b=>{const c=b[meta.id];if(!c)throw new Error('missing');return (LOADED[meta.id]=Object.assign(c,{icon:meta.icon,theme:meta.theme}));});}
 function openCourse(c){C=c;LS=C.units.flatMap(u=>u.lessons);KEY='simplifier-'+C.id+'-v2';load();
   setTheme(C.theme||'kirmizi');
   $('ttl').textContent=C.title;document.title=C.title;

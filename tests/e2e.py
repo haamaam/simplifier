@@ -63,7 +63,13 @@ try:
         cat = pg.evaluate("JSON.parse(document.getElementById('courses').textContent)")
         n = len(cat['courses'])
         if not only:
-            ok(pg.locator('#clist .cc').count() == n, f'kütüphanede {n} kurs')
+            from collections import Counter
+            per = Counter(c['cat'] for c in cat['courses'])
+            ok(pg.locator('#clist .cc').count() == sum(min(6, v) for v in per.values()), f'kütüphane: {n} kurs, kategori başına en çok 6 görünür')
+            ok(pg.locator('#clist .more').count() == sum(1 for v in per.values() if v > 6), '"tümünü gör" düğmeleri')
+            big = max(per, key=per.get); pg.click(f'#clist .more[data-c="{big}"]')
+            ok(pg.locator('#clist .cc').count() == per[big], f'{big}: tüm {per[big]} kurs açıldı')
+            pg.click('.fchip[data-c=""]')
             pg.fill('#search', 'pilav'); ok(pg.locator('#clist .cc').count() >= 1 and 'pilav' in pg.inner_text('#clist').lower(), 'arama çalışıyor')
             pg.fill('#search', 'zzzqqq'); ok('bulunamadı' in pg.inner_text('#clist'), 'boş arama mesajı')
             pg.fill('#search', '')
