@@ -1,0 +1,69 @@
+@course tahmin-hesap
+title: Kafadan tahmin etmek
+sub: Fermi soruları: bilinmeyeni yaklaşık bul.
+cat: matematik
+icon: 🧮
+r: Fermi tahmini = Büyük bir soruyu tahmin edilebilir küçük parçalara böl.
+r: Yuvarlama = Hesabı kolaylaştırmak için sayıları yuvarla.
+r: Mertebe = Doğru sıfır sayısını bulmak çoğu zaman yeterli.
+== Böl ve tahmin et | Öğren | 3
+g: İstanbul’da kabaca kaç piyano akortçusu olabilir? Hangi mertebe? | Yaklaşık 3 | *Birkaç yüz | Birkaç yüz bin :: Nüfus, piyanolu ev oranı, yılda akort sayısı ve bir akortçunun yıllık iş kapasitesiyle tahmin edilir.
+o: Bir Fermi tahminini sırala. | Soruyu küçük parçalara böl > Her parça için makul bir sayı tahmin et > Sayıları yuvarlayıp çarp > Sonucun mantıklı olup olmadığını kontrol et :: Hatalar birbirini kısmen dengeler.
+e: Bir insan ömrü boyunca yaklaşık kaç gün yaşar (80 yıl)? | 0 60000 1000 29000 2000 | gün :: 80 × 365 ≈ 29.200 gün.
+q: Bir yılda kaç saniye var? En iyi hızlı tahmin? | Yaklaşık 3 milyon | *Yaklaşık 30 milyon | Yaklaşık 300 milyon :: 365 × 24 × 3600 ≈ 31,5 milyon. Pratik ezber: π × 10 milyon.
+
+@course oran-oranti
+title: Oran ve orantı
+sub: Tarif çoğaltma, harita ve hız.
+cat: matematik
+icon: ⚖️
+r: Doğru orantı = Biri artınca diğeri aynı oranda artar.
+r: Ters orantı = Biri artınca diğeri azalır (işçi sayısı ve süre).
+r: Çapraz çarpım = a/b = c/d ise a × d = b × c.
+== Doğru mu ters mi? | Öğren | 2
+g: 4 kişilik tarifte 300 g un var. 6 kişilik için kaç gram? | 400 | *450 | 600 :: 300 ÷ 4 = 75 g kişi başı; 75 × 6 = 450.
+q: 3 işçi bir duvarı 12 günde örüyor. 6 işçi kaç günde örer (aynı hızda)? | 24 | *6 | 12 :: İşçi iki katına çıkınca süre yarıya iner: ters orantı.
+tf: Bir arabanın hızı iki katına çıkarsa aynı yolu alma süresi yarıya iner. | D :: Hız ve süre ters orantılıdır.
+e: Haritada 1 cm = 5 km. İki şehir arası 7,5 cm. Gerçekte kaç km? | 0 60 0.5 37.5 0.5 | km :: 7,5 × 5 = 37,5 km.
+
+@course grafik-okuma
+title: Grafik okumak ve kandırılmamak
+sub: Kesilmiş eksenler ve yanıltıcı çizimler.
+cat: matematik
+icon: 📉
+r: Eksen = Dikey eksen sıfırdan başlamıyorsa farklar abartılı görünür.
+r: Korelasyon = Birlikte hareket etmek, neden-sonuç demek değildir.
+r: Ölçek = İki grafiği karşılaştırmadan önce ölçeklerine bak.
+== Kesik eksen | Öğren | 2
+g: Bir çubuk grafikte A partisinin çubuğu B’nin üç katı uzunlukta görünüyor. Oylar %41 ve %39. Nasıl olur? | Hata | *Dikey eksen %38’den başlatılmış | Grafik doğru :: Eksen sıfırdan başlamayınca küçük farklar dev görünür.
+q: Bir haber: “Dondurma satışı arttıkça boğulma vakaları artıyor.” En iyi açıklama? | Dondurma boğulmaya yol açar | *İkisini de yaz sıcakları artırıyor | Boğulanlar dondurma yemiş :: Ortak bir üçüncü etken iki şeyi birlikte hareket ettirebilir.
+tf: İki değişken arasında güçlü bir korelasyon, birinin diğerine neden olduğunu kanıtlar. | Y :: Korelasyon nedensellik değildir.
+q: Bir grafik bir şirketin “rekor büyümesini” gösteriyor ama yatay eksende sadece son 3 ay var. Ne sormalısın? | Renkler neden mavi? | *Daha uzun bir dönemde tablo nasıl görünüyor? | Grafiği kim çizdi? :: Seçilmiş zaman aralığı resmi değiştirebilir.
+
+@course sayi-sistemleri
+title: İkilik sayı sistemi
+sub: Bilgisayarlar neden 0 ve 1 ile sayar?
+cat: matematik
+icon: 💾
+r: İkilik sistem = Sadece 0 ve 1; her basamak 2’nin kuvveti.
+r: Bit = Tek bir 0 ya da 1.
+r: Bayt = 8 bit; 256 farklı değer.
+== İkilik | Öğren | 2
+g: Bilgisayarlar neden ikilik sistemi kullanır? | Daha kolay okunur | *Elektronik devrelerde iki durum (açık/kapalı) güvenilir şekilde ayırt edilir | Tarihsel tesadüf :: İki durum gürültüye karşı en dayanıklısıdır.
+q: İkilik sistemde 101 sayısı onluk sistemde kaçtır? | 101 | *5 | 3 :: 1×4 + 0×2 + 1×1 = 5.
+e: 1 bayt (8 bit) kaç farklı değer alabilir? | 8 512 8 256 0 | değer :: 2⁸ = 256: 0’dan 255’e.
+tf: İkilik sistemde 10 sayısı onluk sistemde 2’dir. | D :: 1×2 + 0×1 = 2. Bu yüzden şu şaka var: Dünyada 10 tür insan vardır, ikiliği bilenler ve bilmeyenler.
+
+@course zaman-hesap
+title: Takvim ve zaman matematiği
+sub: Artık yıl, haftanın günü ve saat farkı.
+cat: matematik
+icon: 📅
+r: Artık yıl = 4’e bölünen yıllar; 100’e bölünenler değil, ama 400’e bölünenler evet.
+r: 365 gün = 52 hafta + 1 gün.
+r: Doğum günü kayması = Her yıl haftanın bir gün sonrasına kayar (artık yılda iki).
+== Artık yıl | Öğren | 2
+g: 1900 yılı artık yıl mıydı? | Evet, 4’e bölünüyor | *Hayır, 100’e bölünüp 400’e bölünmediği için | Evet, 100’e bölünüyor :: 2000 ise 400’e bölündüğü için artık yıldı.
+q: Bu yıl doğum günün salıya denk geliyor. Arada şubat 29 yoksa gelecek yıl hangi güne denk gelir? | Salı | *Çarşamba | Perşembe :: 365 = 52 × 7 + 1: bir gün kayar.
+tf: Takvimimizdeki artık yıl kuralı, Dünya’nın Güneş etrafındaki dönüşünün tam 365 gün olmamasından gelir. | D :: Bir yıl yaklaşık 365,2422 gündür.
+e: 1 Ocak’tan itibaren 100 gün sonra hangi aydayız? (artık olmayan yıl) | 1 12 1 4 0 | ay (sırası) :: 31 + 28 + 31 = 90 gün; 100. gün 10 Nisan, 4. ay.
