@@ -1,0 +1,124 @@
+@course sql-giris
+title: SQL: veriye soru sormak
+sub: SELECT’ten JOIN’e. Kapsamlı kurs.
+cat: teknoloji
+icon: 🗃️
+desc: Üç bölüm: seçmek, süzmek ve sıralamak, gruplamak ve birleştirmek.
+r: SELECT = Hangi sütunları göreceğini söyler.
+r: WHERE = Satırları bir koşula göre süzer.
+r: ORDER BY = Sonucu sıralar; DESC büyükten küçüğe.
+r: GROUP BY = Satırları gruplayıp COUNT, SUM gibi özetler çıkarır.
+r: JOIN = İki tabloyu ortak bir sütunla birleştirir.
+@unit Seçmek | Tablodan veri almak.
+== İlk sorgu | Öğren | 3
+i: Tablo | Veritabanı tablosu bir Excel sayfası gibidir: her satır bir kayıt, her sütun bir bilgi. “musteriler” tablosunda ad, sehir, yas sütunları olsun.
+g: SELECT ad, sehir FROM musteriler; ne döndürür? | Sadece ilk müşteriyi | *Tüm müşterilerin ad ve şehir sütunlarını | Tabloyu siler :: SELECT neyi, FROM nereden göreceğini söyler.
+q: Tablodaki bütün sütunları görmek istiyorsun ama sütun adlarını bilmiyorsun. Ne yazarsın? | SELECT hepsi FROM musteriler; | *SELECT * FROM musteriler; | SHOW musteriler; :: Yıldız “tüm sütunlar” demektir.
+tf: SQL anahtar kelimeleri (SELECT, FROM) büyük ya da küçük harfle yazılabilir. | D :: Okunabilirlik için genelde büyük harf tercih edilir.
+@unit Süzmek ve sıralamak | WHERE ve ORDER BY.
+== WHERE | Yap | 3
+q: Sadece İzmir’deki müşterileri istiyorsun. Hangisi? | SELECT * FROM musteriler ORDER BY 'İzmir'; | *SELECT * FROM musteriler WHERE sehir = 'İzmir'; | SELECT İzmir FROM musteriler; :: Metin değerleri tırnak içinde yazılır.
+g: WHERE yas > 30 AND sehir = 'Ankara' kimleri getirir? | 30 yaşından büyük herkesi | *Hem 30’dan büyük hem Ankara’da olanları | Ya Ankara’da ya 30’dan büyük olanları :: AND iki koşulun da doğru olmasını ister; OR biri yeter der.
+== ORDER BY | Yap | 2
+q: En yaşlı müşteri en üstte olsun. Ne eklersin? | ORDER BY yas | *ORDER BY yas DESC | WHERE yas MAX :: Varsayılan sıralama küçükten büyüğe (ASC).
+o: Bir sorgunun yazım sırasını kur | SELECT ad > FROM musteriler > WHERE sehir = 'Bursa' > ORDER BY ad :: SQL bu sırayı ister; WHERE, ORDER BY’dan önce gelir.
+@unit Gruplamak ve birleştirmek | Özet ve ilişki.
+== GROUP BY | Öğren | 3
+g: SELECT sehir, COUNT(*) FROM musteriler GROUP BY sehir; ne verir? | Toplam müşteri sayısını | *Her şehirde kaç müşteri olduğunu | Şehir listesini alfabetik :: Her grup için bir satır döner.
+q: Grupladıktan sonra sadece 100’den fazla müşterisi olan şehirleri görmek istiyorsun. Hangisi? | WHERE COUNT(*) > 100 | *HAVING COUNT(*) > 100 | ORDER BY 100 :: WHERE satırları gruplamadan önce, HAVING grupları sonra süzer.
+== JOIN | Öğren | 3
+i: İki tablo | “siparisler” tablosunda musteri_id sütunu var. Hangi siparişin kime ait olduğunu bulmak için iki tabloyu bu kimlikle birleştirirsin.
+g: Sipariş listesinin yanında müşteri adını da görmek istiyorsun. Ne kullanırsın? | İki ayrı SELECT | *siparisler ile musterileri musteri_id üzerinden JOIN | Tabloları tek tabloya kopyalamak :: JOIN … ON siparisler.musteri_id = musteriler.id
+tf: INNER JOIN, iki tabloda eşleşmesi olmayan satırları sonuca dahil etmez. | D :: Hiç siparişi olmayan müşteriler görünmez; onlar için LEFT JOIN kullanılır.
+mi: Kendi sorgun | Ücretsiz bir çevrimiçi SQL deneme sitesinde örnek bir tablo üzerinde WHERE, ORDER BY ve GROUP BY içeren üç sorgu yaz. | Bir koşulla süzdün; Sonucu sıraladın; Gruplayıp saydın | “SQL online” diye aratırsan tarayıcıda çalışan araçlar bulursun. | 300
+
+@course kahve-kavurma
+title: Kahve nasıl kavrulur?
+sub: Yeşil çekirdekten kahverengiye.
+cat: uretim
+icon: ☕
+r: Yeşil çekirdek = Kavrulmamış kahve; kokusu otsudur.
+r: Birinci çatlama = Çekirdeklerin patlamış mısır gibi çıtırdadığı an.
+r: Koyu kavrum = Daha acı, daha az asidik; kafein farkı küçük.
+== Kavurucuda | Öğren | 2
+g: Kavrulmamış kahve çekirdeğinin rengi nedir? | Kahverengi | *Yeşilimsi | Siyah :: Kahve rengi kavurma sırasındaki tepkimelerden gelir.
+q: Kavurmacı “birinci çatlamayı” duyduğunda ne olur? | Kahve yanmıştır | *Çekirdeklerdeki nem buharlaşıp çatlar; açık kavrum seviyesine ulaşılmıştır | Kavurma daha başlamamıştır :: Ne kadar devam ettiği koyuluğu belirler.
+tf: Koyu kavrulmuş kahve, açık kavrulmuşa göre çok daha fazla kafein içerir. | Y :: Kafein kavurmada pek değişmez; fark küçüktür. Koyu tat güçlü sanılır.
+
+@course kasik-oyma
+title: Tahtadan kaşık oymak
+sub: Bıçak, lif yönü ve sabır.
+cat: hobi
+icon: 🥄
+r: Taze ağaç = Yaş odun kurusundan çok daha kolay oyulur.
+r: Lif yönü = Lif boyunca “yokuş aşağı” kes; yokuş yukarı lif kalkar.
+r: Güvenlik = Bıçağın ilerleyeceği yolda vücudun olmasın.
+== İlk kesik | Öğren | 2
+g: Oymaya yeni başlayan biri için hangi odun daha kolaydır? | Fırında kurutulmuş meşe | *Yeni kesilmiş, taze ıhlamur ya da kavak | Kontrplak :: Taze odun yumuşaktır; kuruyunca sertleşir.
+q: Kestiğin yerde lifler kalkıp yüzey yırtılıyor. Ne yaparsın? | Daha hızlı keserim | *Parçayı çevirip ters yönden, lifin aşağı indiği yönde keserim | Daha kör bıçak kullanırım :: Kesiği lifler yönünde yap.
+tf: Kör bıçak keskin bıçaktan daha güvenlidir. | Y :: Kör bıçak daha çok güç ister ve kayar; kazaların çoğu buradan gelir.
+
+@course osmanli-matbaa
+title: Osmanlı’da matbaa
+sub: Gecikme efsanesi ve gerçekler.
+cat: tarih
+icon: 📜
+r: İbrahim Müteferrika = 1727’de Arap harfli Türkçe kitap basan ilk Müslüman matbaacı.
+r: Daha önceki matbaalar = Yahudi, Ermeni ve Rum toplulukları İstanbul’da daha önce kitap basıyordu.
+r: Hattatlar = El yazması geleneği güçlüydü; kitap üretimi uzun süre buna dayandı.
+== İlk matbaa | Öğren | 2
+g: İstanbul’daki ilk matbaa ne zaman kuruldu? | 1727’de | *15. yüzyılın sonunda, Yahudi topluluğu tarafından | 19. yüzyılda :: 1727, Arap harfli Türkçe basan ilk Müslüman matbaasıdır.
+q: İbrahim Müteferrika’nın matbaası hangi kitapları basmaya izinliydi? | Her türlü kitap | *Dini olmayan kitaplar: sözlük, tarih, coğrafya | Sadece gazeteler :: Dini metinler el yazması olarak kalmaya devam etti.
+tf: Matbaanın Osmanlı’ya geç yayılmasında hat sanatı geleneği ve ekonomik etkenler de rol oynadı. | D :: Tek sebepli açıklamalar genelde fazla basittir.
+
+@course tsunami
+title: Tsunami: ilk dalgadan kaç
+sub: Deniz çekilirse yükseğe koş.
+cat: cografya
+icon: 🌊
+r: Deniz çekilmesi = Tsunaminin en önemli uyarı işaretlerinden.
+r: Birden fazla dalga = İlk dalga en büyüğü olmayabilir.
+r: Yükseğe = Yatay değil dikey kaçış: tepe ya da sağlam binanın üst katı.
+== Uyarı işaretleri | Öğren | 2
+g: Sahildesin, deniz aniden geri çekildi ve kıyıda balıklar açıkta kaldı. Ne yapmalısın? | Fotoğraf çekmeye yaklaşırım | *Hemen yüksek bir yere kaçarım | Balık toplarım :: Bu, dalganın birkaç dakika içinde gelebileceği anlamına gelir.
+q: İlk dalga geçti, su çekildi. Eşyalarını almak için sahile dönmeli misin? | Evet, tehlike bitti | *Hayır; arkasından daha büyük dalgalar gelebilir, resmi uyarı kalkana kadar bekle | Sadece 10 dakika için :: Dalgalar saatlerce sürebilir.
+tf: Açık denizde tsunami dalgası çok alçak olduğu için gemilerdekiler fark etmeyebilir. | D :: Dalga kıyıya yaklaşıp sığlaşınca yükselir.
+
+@course gozluk-numara
+title: Miyop mu, hipermetrop mu?
+sub: Gözlük numaranın anlamı.
+cat: saglik
+icon: 👓
+r: Miyopi = Uzağı bulanık görmek; eksi numaralı ince kenarlı mercek.
+r: Hipermetropi = Yakını zorlanarak görmek; artı numaralı mercek.
+r: Dışarıda vakit = Çocuklarda miyopi riskini azaltır.
+== Numaralar | Öğren | 2
+g: Gözlük reçetende “-2,50” yazıyor. Bu ne anlama gelir? | Hipermetrop | *Miyop; uzağı net görmek için ıraksak mercek gerekir | Astigmat yok :: Eksi miyopi, artı hipermetropi demektir.
+q: 45 yaşından sonra pek çok kişi telefonu uzağa tutmaya başlar. Sebebi? | Miyopi artar | *Göz merceği esnekliğini kaybeder; yakına odaklanmak zorlaşır (presbiyopi) | Ekranlar küçüldü :: Okuma gözlüğü bunun içindir.
+tf: Gün ışığında dışarıda vakit geçiren çocuklarda miyopi gelişme riski daha düşüktür. | D :: Araştırmalar dış ortam süresinin koruyucu olduğunu gösteriyor.
+
+@course esperanto
+title: Esperanto: yapay bir dil
+sub: Herkes için ikinci dil hayali.
+cat: dil
+icon: 🟢
+r: Zamenhof = 1887’de Esperanto’yu yayımlayan göz doktoru.
+r: -o = Esperanto’da isimler -o ile biter.
+r: -a = Sıfatlar -a ile biter.
+== Kurallı dil | Öğren | 2
+g: Esperanto neden öğrenmesi kolay bir dil olarak bilinir? | Kelimeleri çok kısa | *Dilbilgisi kuralları istisnasız gibidir; düzensiz fiil yoktur | Sadece 100 kelimesi var :: Yaratıcısı bilerek düzenli tasarladı.
+q: “hundo” köpek demek. “Büyük köpek” nasıl olur? | granda hundi | *granda hundo | grando hunda :: Sıfat -a, isim -o ile biter.
+tf: Esperanto’yu ana dili olarak konuşan, yani bu dille büyütülmüş insanlar da vardır. | D :: Az sayıda da olsa Esperanto konuşan ailelerde doğanlar vardır.
+
+@course go-oyunu
+title: Go: taşları çevrele
+sub: Basit kurallar, sonsuz derinlik.
+cat: oyun
+icon: ⚫
+r: Özgürlük = Bir taşın yanındaki boş noktalar.
+r: Esir alma = Bir grubun tüm özgürlükleri kapanınca taşlar alınır.
+r: Amaç = Daha fazla alanı çevrelemek.
+== Kurallar | Öğren | 2
+g: Go’da bir taş nasıl esir alınır? | Üstünden atlayarak | *Etrafındaki tüm boş noktaları rakip taşlarla kapatarak | Aynı satıra üç taş dizerek :: Boş noktalar taşın nefesidir.
+q: Go’da kazananı genelde ne belirler? | En çok esir alan | *Çevrelediği alan ile esirlerin toplamı daha fazla olan | İlk köşeyi alan :: Alan kazanmak asıl amaçtır.
+tf: 2016’da bir yapay zekâ programı (AlphaGo) dünyanın en iyi Go oyuncularından birini yendi. | D :: Lee Sedol’u 4-1 yendi; Go’nun bilgisayarlar için çok zor olduğu düşünülüyordu.
