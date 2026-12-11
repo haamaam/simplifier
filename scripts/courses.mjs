@@ -70,7 +70,11 @@ export function parseDsl(text, file) {
     if (!m) return errs.push(`${where}: anlaşılmayan satır: ${line.slice(0, 40)}`);
     const [, key, rest] = m;
     if (!L) {
-      if (key === 'r') { const [k, v] = split(rest, '='); c.review.push({ k, v }); return; }
+      if (key === 'r') { // split at the first "=" only: the answer may itself contain "="
+        const i = rest.indexOf('=');
+        if (i <= 0 || !rest.slice(i + 1).trim()) return errs.push(`${where}: r: satırı "soru = cevap" biçiminde olmalı`);
+        c.review.push({ k: rest.slice(0, i).trim(), v: rest.slice(i + 1).trim() }); return;
+      }
       if (['title', 'sub', 'cat', 'icon', 'theme', 'lang', 'desc'].includes(key)) { c[key] = rest.trim(); return; }
       return errs.push(`${where}: ders (==) başlamadan "${key}:"`);
     }
@@ -91,7 +95,8 @@ export function parseDsl(text, file) {
       }
       case 'ch': lastDeckHead = rest.trim(); break;
       case 'c': {
-        const [f, b] = split(rest, '=');
+        const i = rest.indexOf('='), f = rest.slice(0, i).trim(), b = rest.slice(i + 1).trim();
+        if (i < 0) errs.push(`${where}: c: satırında "=" yok`);
         if (prev && prev.t === 'cards' && prev._open) prev.cards.push({ f, b });
         else L.steps.push({ t: 'cards', h: lastDeckHead || 'Kartlara göz at', lang: c.lang, cards: [{ f, b }], _open: true });
         lastDeckHead = ''; break;

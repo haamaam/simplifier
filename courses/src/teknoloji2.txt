@@ -1,0 +1,94 @@
+@course python-giris
+title: Python ile programlamaya giriş
+sub: Değişkenler, koşullar, döngüler ve fonksiyonlar.
+cat: teknoloji
+icon: 🐍
+desc: Kapsamlı kurs: kod yazmadan önce mantığını kur.
+r: Değişken = Bir değere verilen isim, örneğin 30 değerini tutan yas.
+r: if = Koşul doğruysa çalışır.
+r: for = Bir listedeki her eleman için tekrar eder.
+r: def = Fonksiyon tanımlar: tekrar kullanılabilen kod bloğu.
+r: Girinti = Python’da blokları boşluklar belirler.
+@unit Temeller | Değişken ve tipler.
+== Değişkenler | Öğren | 3
+i: Etiket | Değişken, bir değere yapıştırılmış bir etiket gibidir: fiyat = 50. Sonra fiyat yazdığında Python 50’yi anlar.
+g: x = 5 sonra x = x + 2 yazılırsa x kaç olur? | 5 | *7 | Hata verir :: Sağ taraf önce hesaplanır (5 + 2), sonuç x’e yazılır.
+f: Python’da yazı (metin) değerleri ___ içine yazılır. | *tırnak | parantez | köşeli parantez :: "Merhaba" bir metin, Merhaba ise bir değişken adıdır.
+q: "3" + "4" Python’da ne verir? | 7 | *"34" | Hata :: Tırnak içindekiler metindir; metinler yan yana eklenir.
+@unit Kararlar | if ve else.
+== Koşullar | Öğren | 3
+i: if | if yas >= 18: ile başlayan satırın altındaki girintili satırlar yalnızca koşul doğruysa çalışır. Değilse else bloğu çalışır.
+q: sicaklik = 30 iken “if sicaklik > 25: print('Sıcak') else: print('Serin')” ne yazdırır? | Serin | *Sıcak | İkisini de :: 30, 25’ten büyük.
+tf: Python’da eşitliği kontrol etmek için tek eşittir (=) kullanılır. | Y :: Tek = atama yapar, iki == karşılaştırır.
+q: Python’da if bloğunun içindeki satırları ne belirler? | Süslü parantezler | *Satır başındaki girinti (boşluklar) | Noktalı virgül :: Girinti hatası Python’da en sık hatalardan biridir.
+@unit Döngüler | Tekrarı bilgisayara bırak.
+== for | Öğren | 3
+i: for | for meyve in ['elma', 'armut']: altındaki satır her meyve için bir kez çalışır.
+q: for i in range(3): print(i) ne yazdırır? | 1 2 3 | *0 1 2 | 0 1 2 3 :: range(3) 0’dan başlar ve 3’e gelmeden durur.
+q: Bir döngü hiç bitmiyor ve bilgisayar donuyor. En olası sebep? | Python bozuk | *while döngüsündeki koşul hiç yanlış olmuyor | Liste çok kısa :: Sonsuz döngü: koşulu değiştiren satırı unutmuşsundur.
+@unit Fonksiyonlar | Kodunu yeniden kullan.
+== def | Öğren | 3
+i: Fonksiyon | def kdv_ekle(fiyat): return fiyat * 1.2 yazınca, kdv_ekle(100) her yerde 120 verir.
+q: Aynı hesaplamayı kodunda 10 yerde kopyalayıp yapıştırdın; sonra formülde hata buldun. Bunu önceden ne önlerdi? | Daha dikkatli yazmak | *Hesabı bir fonksiyona koyup 10 yerde onu çağırmak | Yorum satırı eklemek :: Bir yerde düzeltirsin, her yerde düzelir.
+tf: Bir fonksiyon return ile bir değer döndürmezse, Python None döndürür. | D :: Sonucu kullanmak istiyorsan return yazmayı unutma.
+mi: İlk kodun | Tarayıcıda ücretsiz bir Python sitesi (ör. bir “online Python” editörü) aç ve 1’den 10’a kadar sayıları yazdıran bir for döngüsü yaz. | Siteyi aç; for i in range(1, 11): yaz; Altına girintiyle print(i) yaz | Hata alırsan girintiyi kontrol et.
+
+@course telefon-guvenlik
+title: Telefonunu güvende tut
+sub: Kilit, güncelleme ve izinler.
+cat: teknoloji
+icon: 📱
+r: Güncelleme = Güvenlik açıklarını kapatır; erteleme.
+r: İzinler = Bir el feneri uygulamasının rehbere ihtiyacı yoktur.
+r: İki adımlı doğrulama = Şifre çalınsa bile hesabı korur.
+== Güncellemeler | Öğren | 2
+g: Telefon güncellemelerinin en önemli işi genelde nedir? | Yeni emojiler | *Keşfedilen güvenlik açıklarını kapatmak | Pil tasarrufu :: Bilinen açıklar saldırganlar tarafından hızla kullanılır.
+q: Bir el feneri uygulaması rehberine ve konumuna erişim istiyor. Ne yaparsın? | İzin veririm | *Reddeder ya da başka bir uygulama seçerim | Telefonu kapatırım :: Uygulamanın işiyle ilgisi olmayan izinler şüphelidir.
+tf: Uygulamaları yalnızca resmi uygulama mağazasından indirmek riski önemli ölçüde azaltır. | D :: Tanımadığın sitelerden indirilen APK dosyaları zararlı yazılım taşıyabilir.
+q: Kamuya açık bir kafe Wi-Fi’ında hangisini yapmaktan kaçınmalısın? | Haber okumak | *Güvenlik uyarısı veren bir siteye şifre girmek | Müzik dinlemek :: Sertifika uyarılarını asla görmezden gelme.
+
+@course dosya-duzeni
+title: Dijital düzen
+sub: Dosyaları her zaman bul.
+cat: teknoloji
+icon: 🗂️
+r: Dosya adı = Tarih başta: 2026-03-15_fatura.pdf
+r: Az klasör = Derin klasör ağacı yerine birkaç ana klasör.
+r: 3-2-1 yedek = 3 kopya, 2 farklı ortam, 1 tanesi başka yerde.
+== Adlandırma | Öğren | 2
+g: Hangi dosya adı en kolay bulunur ve sıralanır? | son_son_GERCEKSON.docx | belge1.docx | *2026-03-15_kira-sozlesmesi.docx :: Tarihi yıl-ay-gün yazmak dosyaları otomatik doğru sıralar.
+q: Neden tarihi gün-ay-yıl değil yıl-ay-gün yazarız? | Daha kısa | *Alfabetik sıralama kronolojik sıralamayla aynı olur | Kural bu :: 15-03 ile 02-04’ü alfabetik sıralarsan karışır.
+tf: Masaüstünü dosya deposu olarak kullanmak düzen için iyi bir fikirdir. | Y :: Masaüstü geçici alan olmalı; dosyalar kalıcı klasörlerine gitmeli.
+o: Haftalık dijital temizliği sırala. | İndirilenler klasörünü boşalt > Masaüstündekileri klasörlere taşı > Gereksiz dosyaları sil > Yedeği kontrol et :: Haftada 10 dakika yeter.
+
+@course veri-gizlilik
+title: İnternette gizliliğin
+sub: Ücretsizse, ürün sensin.
+cat: teknoloji
+icon: 🕵️
+r: Çerez = Sitelerin seni tanımak için tarayıcına bıraktığı küçük dosya.
+r: Ücretsiz uygulama = Çoğu zaman reklam ve veriyle para kazanır.
+r: Paylaşmadan önce = Konum, adres, okul ve tatil planı.
+== Ücretsiz değil | Öğren | 2
+g: Ücretsiz bir sosyal medya uygulaması nasıl para kazanır? | Bağışlarla | *Kullanıcı verisine dayalı hedefli reklamlarla | Devlet destekler :: Senin ilgi alanların reklamverenler için değerlidir.
+q: Tatildeyken evinin boş olduğunu anlık olarak paylaşmanın riski? | Hiçbir risk yok | *Kötü niyetli birinin evinin boş olduğunu öğrenmesi | Fotoğraf kalitesi düşer :: Tatil fotoğraflarını dönünce paylaşmak daha güvenlidir.
+tf: Fotoğraflar çekildikleri yerin konum bilgisini dosyanın içinde taşıyabilir. | D :: Buna EXIF verisi denir; bazı platformlar siler, bazıları silmez.
+q: Bir quiz “İlk evcil hayvanının adı ve doğduğun şehir ne?” diye soruyor. Neden dikkatli olmalısın? | Sıkıcı sorular | *Bunlar sık kullanılan güvenlik sorularının cevaplarıdır | Quiz yanlış hesaplar :: Eğlenceli testler bazen bilgi toplamak için tasarlanır.
+
+@course excel-formul
+title: Excel formülleri
+sub: TOPLA’dan DÜŞEYARA’ya.
+cat: teknoloji
+icon: 📊
+desc: Formüllerin Türkçe ve İngilizce adları birlikte.
+r: TOPLA (SUM) = Aralığı toplar.
+r: EĞER (IF) = Koşula göre iki farklı sonuç.
+r: DÜŞEYARA (VLOOKUP) = Tabloda bir değeri bulup yanındaki hücreyi getirir.
+r: $A$1 = Kopyalasan da değişmeyen mutlak başvuru.
+== Temel | Öğren | 2
+g: A1 hücresinde =B1*2 yazıyor. Formülü A2’ye kopyalarsan ne olur? | Yine =B1*2 | *=B2*2 olur | Hata verir :: Göreli başvurular kopyalandığı yere göre kayar.
+q: KDV oranı C1 hücresinde. Formülü aşağı kopyalarken hep C1’i kullanmak için nasıl yazarsın? | C1 | *$C$1 | C$ :: Dolar işareti satırı ve sütunu sabitler.
+== Mantık | Öğren | 2
+q: =EĞER(B2>=50;"Geçti";"Kaldı") formülü B2 = 49 iken ne gösterir? | Geçti | *Kaldı | Hata :: 49, 50’den küçük.
+q: Ürün kodunu yazınca fiyatı başka bir tablodan otomatik getirmek istiyorsun. Hangisi? | TOPLA | *DÜŞEYARA (ya da yeni sürümlerde ÇAPRAZARA) | ORTALAMA :: Arama fonksiyonları tablolar arasında bağ kurar.
+tf: Türkçe Excel’de formül argümanları genelde noktalı virgülle ayrılır. | D :: Ondalık ayırıcı virgül olduğu için noktalı virgül kullanılır.
