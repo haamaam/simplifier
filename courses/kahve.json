@@ -1,0 +1,560 @@
+{
+  "id": "kahve",
+  "title": "Kahve: çekirdekten fincana",
+  "sub": "Demleme tablosunda kahveni ekşiden acıya kaydır, espresso ayarla, cezvede köpüğü tam zamanında ocaktan al.",
+  "cat": "mutfak",
+  "icon": "☕",
+  "theme": "kahve",
+  "hero": "coffee",
+  "flag": true,
+  "review": [
+    {
+      "k": "Ekşi kahve",
+      "v": "Az demlenmiş: daha ince öğüt, daha sıcak su ya da daha uzun süre."
+    },
+    {
+      "k": "Acı kahve",
+      "v": "Fazla demlenmiş: daha iri öğüt ya da süreyi kısalt."
+    },
+    {
+      "k": "Filtre kahve oranı",
+      "v": "Yaklaşık 1:15–1:17. 15 g kahveye 250 g su."
+    },
+    {
+      "k": "Espresso",
+      "v": "18 g kahveden 36 g espresso (1:2), 25–30 saniyede."
+    },
+    {
+      "k": "Türk kahvesi",
+      "v": "Kısık ateş, köpük ağza yükselince ocaktan al. Kaynatma."
+    },
+    {
+      "k": "Su sıcaklığı",
+      "v": "90–96 °C. Kaynar su acılaştırır, ılık su ekşi bırakır."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Ekstraksiyon",
+      "desc": "Kahve aslında bir çözünme deneyidir.",
+      "lessons": [
+        {
+          "id": "eksi",
+          "title": "Ekşi mi, acı mı?",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Sabah kahven hem ekşi hem sulu çıktı. En olası sebep?",
+              "o": [
+                "Kahve fazla kavrulmuş",
+                "Kahve çok iri öğütülmüş: su, çekirdeğin lezzetini çıkaramadan geçip gitmiş",
+                "Su çok sıcak"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Kahvede önce asitler, sonra tatlılık, en son acı bileşikler çözünür. Su erken ayrılırsa fincanda sadece asitler kalır: ekşi ve yavan."
+            },
+            {
+              "t": "info",
+              "h": "Demleme tablosu",
+              "b": "Yatay eksen **ekstraksiyon**: çekirdeğin ne kadarının suya geçtiği. %18–22 tatlı ve dengeli; altı ekşi, üstü acı.\nDikey eksen **yoğunluk**: fincandaki kahvenin ne kadar ‘koyu’ olduğu. Oranla ayarlanır.\nYeşil kutu, kahve ustalarının ‘ideal’ dediği bölge."
+            },
+            {
+              "t": "brew",
+              "h": "Sadece öğütme",
+              "b": "15 g kahve, 250 g su, 93 °C. Bu kahve ekşi. **Sadece öğütmeyi** değiştirerek yeşil kutuya gir.",
+              "method": "v60",
+              "lock": [
+                "dose",
+                "water",
+                "temp"
+              ],
+              "start": {
+                "dose": 15,
+                "water": 250,
+                "grind": 7.5,
+                "temp": 93
+              },
+              "sol": {
+                "cgrind": 5
+              },
+              "hint": "Daha ince öğütünce su kahveyle daha uzun ve daha geniş yüzeyde temas eder.",
+              "ex": "İnce öğütme hem yüzeyi artırır hem suyun filtreden geçişini yavaşlatır. İkisi birlikte ekstraksiyonu yükseltir."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Acı kahveyi düzeltmek için daha ince öğütmek gerekir.",
+                  "v": false,
+                  "ex": "Tersine: acılık fazla ekstraksiyondan gelir. Daha iri öğüt."
+                },
+                {
+                  "s": "Kahveyi tartmak, kaşıkla ölçmekten çok daha tutarlı sonuç verir.",
+                  "v": true,
+                  "ex": "Bir ölçek kahve, kavruma ve öğütmeye göre 6 ile 10 g arasında değişebilir."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "oran",
+          "title": "Oran ve gövde",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Kahven acı değil ama çok ‘ağır’ ve yoğun. Ne yaparsın?",
+              "o": [
+                "Daha iri öğütürüm",
+                "Aynı öğütmeyle daha az kahve ya da daha çok su kullanırım",
+                "Daha sıcak su kullanırım"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Yoğunluk, oranla ayarlanır. Ekstraksiyon (tat dengesi) yerinde ise öğütmeye dokunma, sadece kahve/su oranını değiştir."
+            },
+            {
+              "t": "brew",
+              "h": "Çok yoğun",
+              "b": "Bu kahvede 25 g kahve 250 g suya giriyor: tadı dengeli ama çok yoğun. **Kahve miktarını** değiştir.",
+              "method": "v60",
+              "lock": [
+                "water",
+                "grind",
+                "temp"
+              ],
+              "start": {
+                "dose": 25,
+                "water": 250,
+                "grind": 5,
+                "temp": 93
+              },
+              "sol": {
+                "cdose": 15
+              },
+              "hint": "Filtre kahvede 1:15–1:17 iyi bir başlangıç.",
+              "ex": "Kahve miktarı noktayı tabloda dikey hareket ettirdi, yatayda pek oynamadı. Oran gövdeyi, öğütme tat dengesini yönetir."
+            },
+            {
+              "t": "estimate",
+              "q": "1:16 oranla 500 ml kahve demleyeceksin. Kaç gram kahve gerekir?",
+              "min": 10,
+              "max": 60,
+              "step": 1,
+              "answer": 31,
+              "tol": 1,
+              "unit": "g",
+              "ex": "500 ÷ 16 ≈ 31 g. Telve bir miktar suyu tutar; fincana yaklaşık 440 ml kahve düşer."
+            }
+          ]
+        },
+        {
+          "id": "sicaklik",
+          "title": "Su sıcaklığı",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {
+              "t": "brew",
+              "h": "Ilık su",
+              "b": "Su ısıtıcısından yeni çıkmış su değil bu, beklemiş: 80 °C. Aynı tarifle kahve ekşi. **Sıcaklığı** düzelt.",
+              "method": "v60",
+              "lock": [
+                "dose",
+                "water",
+                "grind"
+              ],
+              "start": {
+                "dose": 15,
+                "water": 250,
+                "grind": 5,
+                "temp": 80
+              },
+              "sol": {
+                "ctemp": 93
+              },
+              "hint": "90–96 °C arası filtre kahve için doğru aralık.",
+              "ex": "Sıcak su daha hızlı çözer. Kaynayan suyu 30 saniye bekletmek ~94 °C verir."
+            },
+            {
+              "t": "mcq",
+              "q": "Açık kavrulmuş kahve ile koyu kavrulmuş kahveden hangisine daha sıcak su uygundur?",
+              "o": [
+                "Açık kavruma: yoğun ve zor çözünür",
+                "Koyu kavruma: daha yağlı olduğu için",
+                "İkisi de aynı"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Koyu kavrulmuş çekirdek gözenekli ve kırılgandır, kolay çözünür; çok sıcak su onu acılaştırır. Açık kavrumada sıcak su tatlılığı çıkarmaya yardım eder."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Demleme yöntemleri",
+      "desc": "Aynı fizik, farklı alet.",
+      "lessons": [
+        {
+          "id": "press",
+          "title": "French press",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "French press neden iri öğütülmüş kahveyle yapılır?",
+              "o": [
+                "Filtresi metal: ince telve geçer ve kahve dakikalarca suda kaldığı için fazla demlenir",
+                "Daha ucuz olduğu için",
+                "İnce öğütme pistonu sıkıştırır, başka bir etkisi yoktur"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Daldırma yönteminde kahve 4 dakika boyunca suyla temastadır. İnce öğütme hem acılık hem fincanda çamur demektir."
+            },
+            {
+              "t": "brew",
+              "h": "Acı French press",
+              "b": "30 g kahve, 500 g su, 4 dakika. Ama kahve orta incelikte öğütülmüş ve sonuç acı. **Öğütme ve süreyi** ayarla.",
+              "method": "press",
+              "lock": [
+                "dose",
+                "water",
+                "temp"
+              ],
+              "start": {
+                "dose": 30,
+                "water": 500,
+                "grind": 5,
+                "temp": 93,
+                "time": 4
+              },
+              "sol": {
+                "cgrind": 8,
+                "ctime": 4
+              },
+              "hint": "French press için iri öğüt (8 civarı), 4 dakika.",
+              "ex": "İri öğütme ve 4 dakika: tatlı, gövdeli bir fincan. Pistonu bastırdıktan sonra kahveyi hemen başka kaba al; yoksa demlenmeye devam eder."
+            },
+            {
+              "t": "match",
+              "q": "Demleme yöntemini tipik öğütmesiyle eşleştir.",
+              "pairs": [
+                [
+                  "Türk kahvesi",
+                  "Un gibi toz"
+                ],
+                [
+                  "Espresso",
+                  "Çok ince"
+                ],
+                [
+                  "V60 / filtre",
+                  "Orta (kum gibi)"
+                ],
+                [
+                  "French press",
+                  "İri (kaba tuz gibi)"
+                ]
+              ],
+              "ex": "Temas süresi uzadıkça öğütme irileşir. Türk kahvesi istisna: telve fincanda kalır ve içilmez."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Espresso",
+      "desc": "25 saniyelik basınç.",
+      "lessons": [
+        {
+          "id": "shot",
+          "title": "Shot ayarı",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Espresso shot’ın 15 saniyede akıp bitti ve ekşi. Ne yaparsın?",
+              "o": [
+                "Daha ince öğütürüm: su daha yavaş akar, daha çok çözer",
+                "Daha iri öğütürüm",
+                "Daha fazla espresso akıtırım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Espressoda öğütme hem akış hızını hem ekstraksiyonu belirler. Hızlı akan shot az demlenmiştir."
+            },
+            {
+              "t": "espresso",
+              "h": "İlk shot",
+              "b": "18 g kahveden 36 g espresso çekiyorsun. Shot hızlı akıyor ve ekşi. **Öğütmeyi** ayarla: 24–32 saniye, yeşil kutu.",
+              "lock": [
+                "dose",
+                "yield"
+              ],
+              "start": {
+                "grind": 3.2,
+                "dose": 18,
+                "yield": 36
+              },
+              "sol": {
+                "cgrind": 2.5
+              },
+              "hint": "Öğütmeyi küçük adımlarla incelt; her 0,1 adım saniyeleri belirgin değiştirir.",
+              "ex": "Barista değirmeni her sabah bu yüzden ayarlar: nem, sıcaklık ve çekirdeğin yaşı akışı değiştirir."
+            },
+            {
+              "t": "espresso",
+              "h": "Çift sepet",
+              "b": "Şimdi 20 g kahve koydun ama fincana yine 30 g akıtıyorsun: shot kısa ve çok yoğun. **Fincandaki miktarı** ayarla.",
+              "lock": [
+                "grind",
+                "dose"
+              ],
+              "start": {
+                "grind": 2.5,
+                "dose": 20,
+                "yield": 30
+              },
+              "sol": {
+                "cyield": 40
+              },
+              "hint": "Oranı 1:2’de tut.",
+              "ex": "Kahve miktarı değişince akıtılan espresso da aynı oranda değişmeli. 20 g → 40 g."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Sütlü kahvede süt 55–65 °C’de ısıtılmalı.",
+                  "v": true,
+                  "ex": "Bu aralıkta laktoz tatlı hissedilir. 70 °C’yi geçen süt pişmiş tat alır ve köpüğü dağılır."
+                },
+                {
+                  "s": "Espressonun üstündeki krema, kahvenin taze olduğunu gösterir.",
+                  "v": true,
+                  "ex": "Krema, çekirdekteki karbondioksitin basınçla çözünüp kabarcık olmasıdır. Kavrumadan haftalar geçince karbondioksit kaçar ve krema incelir."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sut",
+          "title": "Süt ve köpük",
+          "tag": "Öğren",
+          "mins": 4,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Latte’nin üstündeki parlak, ince köpüğü kalın ‘sabun köpüğü’nden ayıran nedir?",
+              "o": [
+                "Daha yağlı süt",
+                "Kabarcıkların çok küçük ve eşit olması: hava başta az miktarda katılıp sonra sütün içine karıştırılır",
+                "Daha soğuk süt"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Buhar çubuğu önce birkaç saniye yüzeye yakın tutulup hava alınır, sonra derine indirilip süt girdap gibi döndürülür. İri kabarcıklar parçalanır, süt ipeksi olur."
+            },
+            {
+              "t": "match",
+              "q": "İçeceği yapısıyla eşleştir.",
+              "pairs": [
+                [
+                  "Espresso",
+                  "Sadece kahve, ~36 g"
+                ],
+                [
+                  "Cappuccino",
+                  "Espresso + eşit miktarda süt ve kalın köpük"
+                ],
+                [
+                  "Latte",
+                  "Espresso + bol süt, ince köpük"
+                ],
+                [
+                  "Flat white",
+                  "Çift espresso + az süt, çok ince köpük"
+                ],
+                [
+                  "Americano",
+                  "Espresso + sıcak su"
+                ]
+              ],
+              "ex": "Hepsinin temeli aynı espresso. Fark, süt miktarı ve köpüğün kalınlığında."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Bitkisel sütler (yulaf, badem) inek sütü gibi köpürmeyebilir.",
+                  "v": true,
+                  "ex": "Köpüğü proteinler tutar. ‘Barista’ etiketli bitkisel sütlere köpürsün diye ek protein ve yağ eklenir."
+                },
+                {
+                  "s": "Süt ne kadar sıcak olursa o kadar tatlı gelir.",
+                  "v": false,
+                  "ex": "Tatlılık 55–65 °C civarında en çok hissedilir. Daha sıcak süt pişmiş tat alır, dili de yakar."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Türk kahvesi",
+      "desc": "Köpük, sabır ister.",
+      "lessons": [
+        {
+          "id": "cezve",
+          "title": "Cezvede köpük",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Türk kahvesini köpüklü yapmanın sırrı nedir?",
+              "o": [
+                "Harlı ateşte hızla kaynatmak",
+                "Kısık ateşte yavaşça ısıtmak ve kaynamadan hemen önce ocaktan almak",
+                "Kahveyi bol şekerle yapmak"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Kısık ateşte kahve yavaş ısınır; köpük ince, sık ve kalıcı olur. Kaynarsa köpük dağılır, telve yanar."
+            },
+            {
+              "t": "cezve",
+              "h": "Cezve başında",
+              "b": "Ocak **harlı** ayarlı. Ateşi ayarla, ocağı yak ve köpük cezvenin ağzına yükselince **ocaktan al**. Taşırırsan kaybedersin.",
+              "start": 5,
+              "fast": 1,
+              "hint": "Ateşi kısık ya da ortaya al. Köpük ağza gelince (‘Köpük ağza yaklaştı!’) hemen al.",
+              "ex": "Kısık ateş, yavaş yükselen ince bir köpük verdi. Köpüğü fincanlara paylaştırıp sonra kahveyi dök: köpük üstte kalır."
+            },
+            {
+              "t": "order",
+              "q": "Türk kahvesi yapımını sıraya koy.",
+              "items": [
+                "Fincanla soğuk su ölç, cezveye koy",
+                "Kişi başı 1 tatlı kaşığı (~7 g) kahve ve istenirse şeker ekle",
+                "Isıtmadan önce iyice karıştır",
+                "Kısık ateşte, karıştırmadan ısıt",
+                "Köpük kabarınca köpüğü fincanlara paylaştır",
+                "Kalan kahveyi bir kez daha ısıtıp fincanlara dök"
+              ],
+              "ex": "Ateşe koyduktan sonra karıştırmak köpüğü bozar. Şeker baştan eklenir; sonra eklenirse köpük söner."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Türk kahvesinin yanında su ikram etmek eski bir gelenektir; kahveden önce içilir.",
+                  "v": true,
+                  "ex": "Su ağzı temizler, kahvenin tadının daha iyi alınmasını sağlar."
+                },
+                {
+                  "s": "Türk kahvesinde kahve suya göre iri öğütülür.",
+                  "v": false,
+                  "ex": "Türk kahvesi en ince öğütülen kahvedir: neredeyse un kıvamında. Bu yüzden telve fincanın dibine çöker."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Çekirdek",
+      "desc": "Fincandaki tadın yarısı, çekirdekte.",
+      "lessons": [
+        {
+          "id": "kavurma",
+          "title": "Kavurma ve tazelik",
+          "tag": "Öğren",
+          "mins": 4,
+          "steps": [
+            {
+              "t": "match",
+              "q": "Kavurma derecesini tipik tadıyla eşleştir.",
+              "pairs": [
+                [
+                  "Açık",
+                  "Meyvemsi, çiçeksi, canlı asidite"
+                ],
+                [
+                  "Orta",
+                  "Karamel, fındık, dengeli"
+                ],
+                [
+                  "Koyu",
+                  "Bitter çikolata, isli, az asit"
+                ]
+              ],
+              "ex": "Kavurma ilerledikçe çekirdeğin kendi karakteri azalır, kavurmanın tadı öne çıkar."
+            },
+            {
+              "t": "guess",
+              "q": "Çekirdek kahve kavrulduktan sonra ne zaman en lezzetlidir?",
+              "o": [
+                "Kavrulduğu gün",
+                "Kavrulduktan ~4–20 gün sonra",
+                "Kavrulduktan 6 ay sonra"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Kavrulan çekirdek birkaç gün karbondioksit salar; çok taze kahve dengesiz köpürür. Sonraki 2–3 haftada en iyi hâlindedir, sonra aroma kaybolmaya başlar."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Öğütülmüş kahve, çekirdek kahveden çok daha çabuk bayatlar.",
+                  "v": true,
+                  "ex": "Öğütünce yüzey binlerce kat büyür: aromatik bileşikler dakikalar, saatler içinde uçar. Mümkünse demlemeden hemen önce öğüt."
+                },
+                {
+                  "s": "Kahveyi buzdolabında saklamak en iyisidir.",
+                  "v": false,
+                  "ex": "Buzdolabında kahve nem ve koku çeker. Serin, karanlık bir dolapta, hava almayan bir kapta sakla."
+                },
+                {
+                  "s": "Arabica ve robusta aynı bitkinin iki farklı kavurma şeklidir.",
+                  "v": false,
+                  "ex": "İkisi ayrı türdür. Robusta yaklaşık iki kat kafein içerir, daha acı ve topraksıdır; arabica daha asidik ve aromatiktir."
+                }
+              ]
+            },
+            {
+              "t": "mission",
+              "h": "Mutfak deneyi",
+              "b": "Bir hafta boyunca kahveni bir deney gibi demle:",
+              "list": [
+                "Kahveni tart (kaşık değil)",
+                "Bir gün ekşi, bir gün acı çıkarsa sadece öğütmeyi değiştir",
+                "Oranı 1:15 ile 1:17 arasında dene, hangisini sevdiğini bul",
+                "Su ısıtıcısından sonra 30 saniye bekle"
+              ],
+              "tip": "Her seferinde tek bir şeyi değiştir. İki şeyi aynı anda değiştirirsen hangisinin işe yaradığını bilemezsin."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

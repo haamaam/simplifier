@@ -204,6 +204,19 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t in ('brew', 'espresso'):
+        for k, v in (s.get('sol') or {}).items():
+            pg.eval_on_selector(f'#{k}', f'e=>{{e.value="{v}";e.dispatchEvent(new Event("input"))}}')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'cezve':
+        pg.eval_on_selector('#czh', 'e=>{e.value="2";e.dispatchEvent(new Event("input"))}')
+        click('#czgo')
+        pg.wait_for_function('(()=>{const c=window.__simp.cur;return (c.L.steps[c.q[c.pos]]._foam||0)>=0.85})()', timeout=30000, polling=30)
+        click('#czoff')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('cezve geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):
@@ -254,6 +267,8 @@ try:
             pg.evaluate('localStorage.clear()')
             for li in range(c['n']):
                 pg.goto(URL + '#'); pg.goto(URL + '#' + c['id']); pg.wait_for_selector('.node.now')
+                if pg.locator(f'.node[data-i="{li}"][disabled]').count():
+                    fails.append(f"{c['id']} ders {li+1}: kilitli (önceki ders bitmedi)"); break
                 pg.click(f'.node[data-i="{li}"]')
                 guard, before = 0, len(errs)
                 while True:

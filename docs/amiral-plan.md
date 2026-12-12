@@ -23,7 +23,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 |---|---|---|
 | Kamera simülatörü ✓ | Manuel fotoğraf ✓ · Fotoğraf düzenleme ○ (eğriler, beyaz dengesi, kırpma) | kamera-manuel, foto-duzenleme, yemek-fotograf |
 | Satranç tahtası ✓ | Satranç: taşlardan taktiğe ✓ · Dama ○ | satranc, dama |
-| Atölye: oran + süreç laboratuvarı ✓ | **Sabun yapımı** ✓ (yağ seçimi, kostik hesabı, iz aşaması, kür) · Ekşi maya ve ekmek ✓ (hidrasyon, besleme, sıcaklık → mayalanma, fırın, kesit) · Kahve (öğütme/oran/süre → ekstraksiyon) · Fermente mutfak (yoğurt, kefir, kombucha) · Şeker evreleri (reçel, lokum) | sabun, mum, kozmetik-krem, eksi-maya, ekmek, mayalama, pizza-hamuru, kek-kabarma, ekmek-makinesi, kahve-demleme, espresso, turk-kahvesi, kahve-kavurma, yogurt, kefir, kombucha, fermente, sirke-yapimi, peynir, recel-yapimi, lokum |
+| Atölye: oran + süreç laboratuvarı ✓ | **Sabun yapımı** ✓ (yağ seçimi, kostik hesabı, iz aşaması, kür) · Ekşi maya ve ekmek ✓ (hidrasyon, besleme, sıcaklık → mayalanma, fırın, kesit) · Kahve ✓ (demleme tablosu, espresso, cezve) · Fermente mutfak (yoğurt, kefir, kombucha) · Şeker evreleri (reçel, lokum) | sabun, mum, kozmetik-krem, eksi-maya, ekmek, mayalama, pizza-hamuru, kek-kabarma, ekmek-makinesi, kahve-demleme, espresso, turk-kahvesi, kahve-kavurma, yogurt, kefir, kombucha, fermente, sirke-yapimi, peynir, recel-yapimi, lokum |
 | Ritim motoru (var) | İlk yardım ✓: CPR ritim antrenörü + olay yeri senaryoları · Darbuka (düm-tek usulleri) | kalp-masaji, bogulma, bebek-ilk-yardim, yanik, darbuka, tef |
 | Klavye + kulak ✓ | Piyano ve kulak ✓ (çalınabilir klavye, aralık/akor duyma) | piyano-temel, nota-okuma, akor-teorisi |
 | Perde (gitar motoru var) | Ukulele · Bağlama | ukulele, baglama |

@@ -1,0 +1,73 @@
+/* ── coffee ────────────────────────────────────────────────────────────────
+     brew      method v60 | press: dose, water, grind (1 powder … 10 coarse), °C, (press: minutes);
+               extraction EY = 28 % · (1 − e^(−k·t)), k from grind and temperature; strength TDS from
+               dose, EY and the water left in the grounds; goal: inside the brewing box (+ s.lock)
+     espresso  grind (fine steps), dose, yield → shot time, EY, TDS; goal: box + 24–32 s
+     cezve     heat slider; foam rises in real time, take it off before it boils over         */
+const COF={v60:{c:2.88,box:[18,22,1.15,1.45],ty:[0.8,1.8]},press:{c:3.4,box:[18,22,1.15,1.45],ty:[0.8,1.8]},esp:{box:[18,22,8,12],ty:[5,15]}};
+const gp=g=>1/Math.pow(g,1.2);
+function brewCalc(m,v){let t=v.time;if(m==='v60')t=3*Math.pow(5/v.grind,0.8);const k=COF[m].c*gp(v.grind)*Math.pow(2,(v.temp-93)/25),ey=28*(1-Math.exp(-k*t)),bev=v.water-2*v.dose,tds=v.dose*ey/bev;return {ey,tds,t,bev};}
+function espCalc(v){const t=27*Math.pow(2.5/v.grind,1.5)*(v.yield/(v.dose*2)),k=0.0804*Math.sqrt(gp(v.grind)),ey=28*(1-Math.exp(-k*t)),tds=v.dose*ey/v.yield;return {ey,tds,t};}
+function taste(ey,tds,box){const u=ey<box[0],o=ey>box[1],w=tds<box[2],s=tds>box[3];
+  const e=u?'ekşi, tuzlu, yavan bitiş':o?'acı, kuru, burukluk bırakan':'dengeli, tatlı, temiz bitiş';const st=w?'sulu, ince gövde':s?'ağır, yoğun':'dolgun ama yormuyor';return `<b>${u?'Az demlenmiş':o?'Fazla demlenmiş':'Demlenme iyi'}</b>: ${e}. Gövde ${st}.`;}
+function chart(ey,tds,m,trail){const b=COF[m].box,[y0,y1]=COF[m].ty,X=x=>30+(x-10)/(26-10)*280,Y=y=>170-(y-y0)/(y1-y0)*150;
+  const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="8" text-anchor="middle" fill="currentColor" opacity=".55">${t}</text>`;
+  let g=`<svg viewBox="0 0 320 196" class="cchart"><rect x="30" y="20" width="280" height="150" fill="var(--card)" stroke="var(--line)"/>`;
+  g+=`<rect x="${X(b[0])}" y="${Y(b[3])}" width="${X(b[1])-X(b[0])}" height="${Y(b[2])-Y(b[3])}" fill="rgba(47,154,58,.16)" stroke="#2f9a3a" stroke-dasharray="4 3"/>`;
+  g+=lab(X(14),Y(y1)+12,'güçlü, ekşi')+lab(X(20),Y(y1)+12,'güçlü')+lab(X(24.2),Y(y1)+12,'güçlü, acı')+lab(X(14),Y(y0)-6,'sulu, ekşi')+lab(X(20),Y(y0)-6,'sulu')+lab(X(24.2),Y(y0)-6,'sulu, acı')+lab(X(14),Y((b[2]+b[3])/2)+3,'ekşi')+lab(X(24.2),Y((b[2]+b[3])/2)+3,'acı')+lab(X(20),Y((b[2]+b[3])/2)+3,'ideal');
+  for(let x=10;x<=26;x+=2)g+=`<text x="${X(x)}" y="182" font-size="8" text-anchor="middle" fill="currentColor">%${x}</text>`;
+  for(const y of [y0,(y0+y1)/2,y1])g+=`<text x="26" y="${Y(y)+3}" font-size="8" text-anchor="end" fill="currentColor">${fmtN(Math.round(y*100)/100)}</text>`;
+  g+=`<text x="170" y="194" font-size="8" text-anchor="middle" fill="currentColor" opacity=".7">Ekstraksiyon (çözünen kısım) →</text><text x="8" y="100" font-size="8" fill="currentColor" opacity=".7" transform="rotate(-90 8 100)" text-anchor="middle">Yoğunluk % →</text>`;
+  if(trail)g+=trail.map(([a,c])=>`<circle cx="${X(Math.max(10,Math.min(26,a)))}" cy="${Y(Math.max(y0,Math.min(y1,c)))}" r="3" fill="#8a6a4a" opacity=".35"/>`).join('');
+  const inb=ey>=b[0]&&ey<=b[1]&&tds>=b[2]&&tds<=b[3];
+  return g+`<circle cx="${X(Math.max(10,Math.min(26,ey)))}" cy="${Y(Math.max(y0,Math.min(y1,tds)))}" r="7" fill="${inb?'#2f9a3a':'#c9581a'}" stroke="#fff" stroke-width="2"/></svg>`;}
+const cupSvg=(tds,m)=>{const k=Math.max(0,Math.min(1,(tds-(m==='esp'?5:0.8))/(m==='esp'?10:1.0))),c=`rgb(${Math.round(150-110*k)},${Math.round(95-75*k)},${Math.round(50-40*k)})`;
+  return `<svg viewBox="0 0 90 70" class="cup"><path d="M14 18 L76 18 L70 60 Q45 68 20 60Z" fill="#fff" stroke="#cbb"/><ellipse cx="45" cy="20" rx="29" ry="5" fill="${c}"/>${m==='esp'?`<ellipse cx="45" cy="20" rx="22" ry="3.5" fill="rgba(210,150,90,.75)"/>`:''}<path d="M76 26 q12 2 8 14 q-3 8 -11 8" fill="none" stroke="#cbb" stroke-width="3"/></svg>`;};
+const GRL=g=>g<=1.5?'toz (Türk kahvesi)':g<=3?'çok ince (espresso)':g<=4.5?'ince':g<=6?'orta (V60)':g<=7.5?'orta-iri':'iri (French press)';
+let CSID=0;
+function brewUI(s,esp){const m=esp?'esp':s.method||'v60',L=s.lock||[],st=Object.assign(esp?{grind:3.2,dose:18,yield:36}:{dose:15,water:250,grind:5,temp:93,time:4},s.start);let tries=0;const trail=[];
+  const SL=esp?[['grind','Öğütme',1,6,0.1,v=>fmtN(v)+' · '+GRL(v)],['dose','Kahve',14,22,0.5,v=>fmtN(v)+' g'],['yield','Fincandaki espresso',20,60,1,v=>v+' g']]
+    :[['dose','Kahve',8,60,1,v=>v+' g'],['water','Su',150,m==='press'?1000:500,10,v=>v+' g'],['grind','Öğütme',1,10,0.5,v=>fmtN(v)+' · '+GRL(v)],['temp','Su sıcaklığı',80,100,1,v=>v+' °C']].concat(m==='press'?[['time','Demleme süresi',1,10,0.5,v=>fmtN(v)+' dk']]:[]);
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div id="cc"></div><div class="ctaste"><div id="cu"></div><p id="ct"></p></div><div class="gsum" id="cs"></div><div class="msl">${SL.map(([k,l,a,b,stp])=>slider('c'+k,l,a,b,stp,st[k])).join('')}</div>`;
+  SL.forEach(([k])=>{if(L.includes(k))$('c'+k).disabled=true;});
+  const get=()=>{const v={};SL.forEach(([k,,,,,f])=>{v[k]=+$('c'+k).value;$('c'+k+'v').textContent=f(v[k]);});if(!esp)v.temp=v.temp??93;return Object.assign({},st,v);};
+  const draw=()=>{const v=get(),r=esp?espCalc(v):brewCalc(m,v);$('cc').innerHTML=chart(r.ey,r.tds,m,trail);$('cu').innerHTML=cupSvg(r.tds,m);$('ct').innerHTML=taste(r.ey,r.tds,COF[m].box);
+    $('cs').innerHTML=`<span>Oran <b>1:${fmtN(Math.round((esp?v.yield:v.water)/v.dose*10)/10)}</b></span><span>${esp?'Shot süresi':'Demleme'} <b>${esp?Math.round(r.t)+' sn':fmtN(Math.round(r.t*10)/10)+' dk'}</b></span><span>Ekstraksiyon <b>%${fmtN(Math.round(r.ey*10)/10)}</b></span><span>Yoğunluk <b>%${fmtN(Math.round(r.tds*100)/100)}</b></span>`;return {v,r};};
+  SL.forEach(([k])=>$('c'+k).addEventListener('input',draw));draw();
+  const check=()=>{tries++;const {r}=draw(),b=COF[m].box;trail.push([r.ey,r.tds]);draw();const bad=[];
+    if(r.ey<b[0])bad.push('Az demlenmiş (ekşi): daha ince öğüt'+(esp?'.':', daha sıcak su ya da daha uzun süre.'));else if(r.ey>b[1])bad.push('Fazla demlenmiş (acı): daha iri öğüt'+(esp?'.':' ya da süreyi kısalt.'));
+    if(r.tds<b[2])bad.push('Sulu: oranı sıkılaştır (daha çok kahve ya da daha az su).');else if(r.tds>b[3])bad.push('Fazla yoğun: daha çok su kullan.');
+    if(esp&&(r.t<24||r.t>32))bad.push(`Shot ${Math.round(r.t)} sn; 24–32 sn olmalı.`);
+    if(!bad.length){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'Kupa tamam',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:'Tadına bak',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden demle',on:check}});};
+  bar({main:{l:esp?'Shot çek':'Demle ve tat',on:check}});}
+Object.assign(R,{
+ brew(s){brewUI(s,false);},
+ espresso(s){brewUI(s,true);},
+ cezve(s){const id=++CSID;let heat=s.start||3,T=20,foam=0,state='idle',t0=0,last=0,raf=0,tries=0;
+   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="cezw"><svg viewBox="0 0 200 170" id="cz"></svg><div class="cezi"><span>Sıcaklık <b id="czT">20 °C</b></span><span id="czs">Ocak kapalı</span></div></div>
+     <div class="msl">${slider('czh','Ocak',1,5,1,heat)}</div><div class="row cz2"><button class="btn ghost" id="czgo">Ocağı yak</button><button class="btn" id="czoff" disabled>Ocaktan al</button></div>`;
+   const lab=['','çok kısık','kısık','orta','yüksek','harlı'];
+   const draw=()=>{const lvl=Math.min(1.15,foam),top=60,rim=60,fy=128-lvl*68;
+     $('cz').innerHTML=`<rect x="58" y="150" width="84" height="10" rx="3" fill="#333"/>${state==='on'?`<path d="M70 150 q5 -12 10 0 q5 -12 10 0 q5 -12 10 0 q5 -12 10 0 q5 -12 10 0 q5 -12 10 0" fill="#3a7bff" opacity="${0.3+heat*0.12}"/>`:''}
+       <path d="M60 ${rim} L66 140 Q100 152 134 140 L140 ${rim}Z" fill="#c98a3c" stroke="#8a5a20" stroke-width="2"/><path d="M140 70 L190 52" stroke="#8a5a20" stroke-width="6" stroke-linecap="round"/>
+       <clipPath id="czc"><path d="M62 ${rim-20} L66 140 Q100 150 134 140 L138 ${rim-20}Z"/></clipPath><g clip-path="url(#czc)"><rect x="50" y="${110}" width="100" height="40" fill="#3b2416"/>${foam>0.02?`<rect x="50" y="${fy}" width="100" height="${Math.max(0,112-fy)}" fill="#a3703f"/><path d="M50 ${fy} ${Array.from({length:10},(_,i)=>`q5 ${-4-((i*7)%3)} 10 0`).join(' ')}" fill="#c08850"/>`:''}</g>
+       ${state==='boil'?`<path d="M64 ${rim} q-8 30 -4 70" stroke="#a3703f" stroke-width="7" fill="none"/><path d="M136 ${rim} q8 30 4 70" stroke="#a3703f" stroke-width="7" fill="none"/>`:''}<line x1="58" x2="142" y1="${rim}" y2="${rim}" stroke="#8a5a20" stroke-width="3"/>`;
+     $('czT').textContent=Math.round(T)+' °C';};
+   const fin=ok=>{state=ok?'done':'boil';cancelAnimationFrame(raf);draw();$('czoff').disabled=true;tries++;
+     if(ok){const q=s._q;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:q,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+     if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:s._q,x:s._why+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden dene',on:reset}});};
+   const loop=ts=>{if(id!==CSID||!$('cz'))return;if(!last)last=ts;const dt=Math.min(0.05,(ts-last)/1000)*(s.fast||1);last=ts;
+     T=Math.min(100,T+dt*heat*4.2);if(T>62)foam+=dt*(heat>=4?0.55:0.3)*(T-60)/30;s._foam=foam;
+     $('czs').textContent=foam<0.15?(T<62?'Isınıyor…':'Dipte küçük kabarcıklar'):foam<0.75?'Köpük yükseliyor…':foam<1?'Köpük ağza yaklaştı!':'Taşıyor!';
+     if(foam>=1.12){s._q='Taştı';s._why='Kahve kaynayıp taştı: köpük dağıldı, telve yandı.';fin(false);return;}draw();raf=requestAnimationFrame(loop);};
+   const reset=()=>{cancelAnimationFrame(raf);T=20;foam=0;last=0;state='idle';$('czgo').disabled=false;$('czoff').disabled=true;$('czs').textContent='Ocak kapalı';draw();bar({main:{l:'Ocaktan alınca değerlendirilecek',dis:true,on:()=>{}}});};
+   $('czh').addEventListener('input',()=>{heat=+$('czh').value;$('czhv').textContent=lab[heat];});$('czhv').textContent=lab[heat];
+   $('czgo').onclick=()=>{if(state!=='idle')return;state='on';$('czgo').disabled=true;$('czoff').disabled=false;last=0;raf=requestAnimationFrame(loop);};
+   $('czoff').onclick=()=>{if(state!=='on')return;const f=foam;
+     if(f<0.75){s._q='Erken aldın';s._why='Köpük daha ağza ulaşmadı: kahve ılık ve köpüksüz kalır.';fin(false);return;}
+     if(heat>=4){s._q='Köpük kaba';s._why='Yüksek ateşte kahve aniden kabarır; köpük iri kabarcıklı olur ve çabuk söner. Kısık ateş, ince ve kalıcı köpük verir.';fin(false);return;}
+     s._q='Tam kıvamında';fin(true);};
+   reset();}
+});
+HERO.coffee={html:()=>`<div class="hcoffee">${cupSvg(1.6,'esp')}</div>`,bind:()=>{}};
