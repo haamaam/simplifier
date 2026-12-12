@@ -105,6 +105,24 @@ def answer(pg, s):
         pg.dispatch_event('#bl', 'pointerup'); click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('iz görevi geçmedi: ' + pg.inner_text('#sg'))
         click('#main')
+    elif t == 'cpr':
+        n = s.get('n', 30)
+        pg.evaluate(f'new Promise(r=>{{let i=0;const f=()=>{{document.getElementById("ch").dispatchEvent(new PointerEvent("pointerdown"));if(++i<{n})setTimeout(f,545);else setTimeout(r,100);}};f();}})')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('kalp masajı ritmi geçmedi: ' + pg.inner_text('#bar')[:120].replace('\n', ' '))
+        click('#main')
+    elif t == 'spot':
+        x, y, r = s['target']
+        box = pg.evaluate('(()=>{const e=document.querySelector("#sp svg");e.scrollIntoView({block:"center"});const b=e.getBoundingClientRect();return [b.left,b.top,b.width]})()')
+        pg.mouse.click(box[0] + x * box[2] / 200, box[1] + y * box[2] / 200)
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('dokunma hedefi tutmadı')
+        click('#main')
+    elif t == 'scene':
+        node = s.get('start', 'a')
+        for _ in range(20):
+            opts = s['nodes'][node]['o']; k = next(i for i, c in enumerate(opts) if c.get('go'))
+            click(f'.opt[data-i="{k}"]'); click('#main')
+            if opts[k]['go'] == 'end': break
+            node = opts[k]['go']
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

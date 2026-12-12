@@ -10,7 +10,7 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -121,6 +121,31 @@ function checkStep(where, s) {
       if (!isStr(s.h) || !isStr(s.b)) err(where, `${s.t} için h ve b gerekli`);
       if (s.t === 'trace' && s.want && !['hafif', 'orta', 'kalin'].includes(s.want)) err(where, `want="${s.want}" geçersiz`);
       break;
+    case 'cpr':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, 'cpr için h ve b gerekli');
+      if (s.n !== undefined && (!Number.isInteger(s.n) || s.n < 5)) err(where, 'n en az 5 olmalı');
+      break;
+    case 'spot':
+      if (!['torso', 'baby', 'arm'].includes(s.fig)) err(where, `bilinmeyen çizim "${s.fig}"`);
+      if (!Array.isArray(s.target) || s.target.length !== 3 || !s.target.every(isNum)) err(where, 'target [x, y, yarıçap] olmalı');
+      break;
+    case 'scene': {
+      const N = s.nodes || {}, start = s.start || 'a';
+      if (!N[start]) { err(where, `başlangıç düğümü "${start}" yok`); break; }
+      let ends = 0;
+      for (const [id, n] of Object.entries(N)) {
+        if (!isStr(n.t) || !Array.isArray(n.o) || !n.o.length) err(`${where}.${id}`, 't ve o gerekli');
+        for (const c of n.o || []) {
+          if (!isStr(c.l)) err(`${where}.${id}`, 'seçenek metni (l) yok');
+          if (!c.bad && !c.go) err(`${where}.${id}`, `"${c.l}": go ya da bad gerekli`);
+          if (c.go && c.go !== 'end' && !N[c.go]) err(`${where}.${id}`, `go="${c.go}" diye bir düğüm yok`);
+          if (c.go === 'end') ends++;
+        }
+        if (!(n.o || []).some(c => c.go)) err(`${where}.${id}`, 'ilerleyen (go) seçenek yok: senaryo burada kilitlenir');
+      }
+      if (!ends) err(where, 'hiçbir seçenek senaryoyu bitirmiyor (go: "end")');
+      break;
+    }
     case 'soapq':
       checkChoice(where, s);
       break;
@@ -224,7 +249,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];
