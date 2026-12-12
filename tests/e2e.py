@@ -273,6 +273,10 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t in ('pexp', 'rgen', 'monty'):
+        pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'phish':
         a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
         for f in a['f']: click(f'.phs[data-i="{f}"]')
