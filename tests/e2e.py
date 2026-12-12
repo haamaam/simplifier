@@ -217,6 +217,16 @@ def answer(pg, s):
         click('#czoff')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('cezve geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t == 'board':
+        for x in s.get('sol') or []:
+            e, part = x[0], x[1]
+            click(f'.pb[data-k="{part}"]')
+            sel = f'.edge[data-e="{e}"]'
+            pg.eval_on_selector(sel, 'e=>e.dispatchEvent(new MouseEvent("click",{bubbles:true}))')
+            if len(x) > 2 and x[2]: pg.eval_on_selector(sel, 'e=>e.dispatchEvent(new MouseEvent("click",{bubbles:true}))')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('board geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

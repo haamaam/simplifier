@@ -31,7 +31,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 | Sürüş simülatörü ✓ | Direksiyon başında ✓: paralel park, döner kavşak önceliği, fren mesafesi, vites | paralel-park, doner-kavsak, kis-surusu, fren, vites, trafik-isaret |
 | Diyalog / senaryo | Pazarlık ve zor konuşmalar (maaş, mülakat, zor müşteri) · Dolandırıcılığı tanı · Haklarını bil (kiracı, tüketici, işçi) | maas-pazarligi, is-mulakati, zor-musteri, telefon-dolandirici, oltalama, kira-hukuku, tuketici-haklari, is-hukuku |
 | Gökyüzü / yörünge ✓ | Gökyüzünü oku ✓: Ay evreleri, mevsimler, tutulma, gelgit, takımyıldızları | ay-evreleri, mevsimler, gunes-tutulmasi, gelgit, gece-gokyuzu, yildiz-gozlem |
-| Devre tahtası | Elektrik ve devreler: pil-ampul-anahtar, seri/paralel, sigorta, lehim | elektrik-nasil, sigorta-atti, lehim |
+| Devre tahtası ✓ | Elektrik ve devreler ✓: kapalı devre, kısa devre, seri/paralel, VE/VEYA anahtarları, LED ve direnç, Ohm yasası, ev sigortası | elektrik-nasil, sigorta-atti, lehim |
 | Pratik motorları (ölçülebilir ilerleme) | On parmak klavye · Zihinden hesap · Hızlı okuma · Hafıza sarayı · Nefes ritmi | hiz-yazma, zihinden-hesap, hiz-okuma, hafiza-teknik, isim-hatirlama, nefes-teknikleri |
 | Olasılık deney masası | Şans mı, sezgi mi? (Monty Hall'u 1000 kez oyna, poker olasılıkları) | olasilik, monty-hall, poker-olasilik, istatistik-yanilgi |
 | Kod / tablo kum havuzu | Elektronik tablo (canlı formüller) · İlk programın (robot/kaplumbağa dili) · SQL | excel-temel, excel-formul, excel-pivot, programlama-ilk, python-giris, sql-giris |

@@ -10,7 +10,7 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -238,6 +238,21 @@ function checkStep(where, s) {
       if (!(ey >= b[0] && ey <= b[1] && tds >= b[2] && tds <= b[3] && (!esp || (t >= 24 && t <= 32)))) err(where, `sol kutuda değil: EY ${ey.toFixed(1)}, TDS ${tds.toFixed(2)}${esp ? ', ' + t.toFixed(0) + ' sn' : ''}`);
       break; }
     case 'cezve': break;
+    case 'board': {
+      const PK = ['wire', 'bulb', 'battery', 'switch', 'res', 'led', 'fuse'], used = {}, at = new Map();
+      if (!['light', 'series', 'parallel', 'switch', 'and', 'or', 'led'].includes(s.goal)) err(where, `bilinmeyen hedef "${s.goal}"`);
+      for (const [k, v] of Object.entries(s.parts || {})) if (!PK.includes(k) || !Number.isInteger(v) || v < 1) err(where, `parts.${k} geçersiz`);
+      const put = (nm, [e, p, f], fixed) => { if (!Number.isInteger(e) || e < 0 || e > 16) return err(where, `${nm}: kenar ${e} 0-16 dışında`);
+        if (p === 'erase') { const q = at.get(e); if (!q) err(where, `${nm}: ${e} kenarında silinecek parça yok`); else if (q.fixed) err(where, `${nm}: sabit parça silinemez`); else { at.delete(e); if (!q.fixed) used[q.p]--; } return; }
+        if (!PK.includes(p)) return err(where, `${nm}: bilinmeyen parça "${p}"`);
+        if (at.has(e)) return err(where, `${nm}: ${e} kenarı dolu`);
+        at.set(e, { p, fixed }); if (!fixed) { used[p] = (used[p] || 0) + 1; if (used[p] > (s.parts?.[p] || 0)) err(where, `${nm}: "${p}" stoğu yetmiyor`); } };
+      (s.fixed || []).forEach(x => put('fixed', x, true));
+      (s.pre || []).forEach(x => put('pre', x, false));
+      if (!Array.isArray(s.sol) || !s.sol.length) err(where, 'board için sol gerekli');
+      else s.sol.forEach(x => put('sol', x, false));
+      break;
+    }
     case 'scene': {
       const N = s.nodes || {}, start = s.start || 'a';
       if (!N[start]) { err(where, `başlangıç düğümü "${start}" yok`); break; }
@@ -358,7 +373,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

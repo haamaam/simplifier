@@ -1,0 +1,168 @@
+{
+  "id": "elektrik",
+  "title": "Elektrik ve devreler",
+  "sub": "Devre tahtasında parçaları yerleştir: ampul yak, kısa devreyi bul, seri ve paralel bağla, anahtarla mantık kur, LED’i yakmadan çalıştır.",
+  "cat": "bilim",
+  "icon": "💡",
+  "theme": "mor",
+  "hero": "circuit",
+  "flag": true,
+  "review": [
+    {"k": "Devre", "v": "Akım pilin bir ucundan çıkıp kapalı bir halka boyunca diğer ucuna dönmelidir."},
+    {"k": "Kısa devre", "v": "Akımın yükten (ampul, motor) geçmeden pile dönmesi. Pil ısınır, kablo erir, yangın çıkabilir."},
+    {"k": "Seri bağlantı", "v": "Tek yol: akım her parçadan sırayla geçer. Biri sönerse hepsi söner; ampuller daha sönük yanar."},
+    {"k": "Paralel bağlantı", "v": "Her parça pile kendi yolundan bağlı. Evlerdeki prizler ve lambalar böyledir."},
+    {"k": "Ohm yasası", "v": "Gerilim = akım × direnç (V = I × R)."},
+    {"k": "LED", "v": "Tek yönlü çalışır ve mutlaka akımı sınırlayan bir dirençle bağlanır."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Kapalı devre",
+      "desc": "Akımın dönüp gelebileceği bir yol.",
+      "lessons": [
+        {
+          "id": "yak",
+          "title": "Ampulü yak",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Pilin sadece + ucuna bir ampul bağlarsan ne olur?", "o": ["Ampul yarı parlaklıkta yanar", "Hiçbir şey: akımın pile geri dönebileceği bir yol yok", "Pil hemen biter"], "a": 1, "sh": 1, "ex": "Elektrik akımı bir döngüdür. Elektronlar pilin bir ucundan çıkıp diğer ucuna dönebiliyorsa akar. Yol bir yerden açıksa akım hiç başlamaz."},
+            {"t": "board", "h": "İlk devre", "b": "Pil yerinde. Kablo ve ampulü yerleştirip ampulü yak.", "fixed": [[9, "battery"]], "parts": {"wire": 4, "bulb": 1}, "goal": "light", "sol": [[0, "wire"], [10, "bulb"], [3, "wire"]], "hint": "Pilin bir ucundan sağa çık, aşağı inerken ampulden geç, sonra sola dönüp pilin diğer ucuna bağlan.", "ex": "Kapalı bir halka kurdun. Sarı çizgiler akımı gösteriyor: pilden çıkıyor, ampulden geçiyor, pile dönüyor."},
+            {"t": "tf", "items": [
+              {"s": "Akım bir ampulden geçerken ‘harcanır’ ve ampulden sonra azalır.", "v": false, "ex": "Ampulden önce ve sonra akım aynıdır. Harcanan, elektronların taşıdığı enerjidir: ampulde ışığa ve ısıya dönüşür."},
+              {"s": "Kablonun içindeki elektronlar saniyede yalnızca birkaç milimetre ilerler.", "v": true, "ex": "Işık yine de anında yanar, çünkü kablo zaten elektronla dolu. Anahtarı kapatınca hepsi aynı anda hareket etmeye başlar, tıpkı dolu bir hortumdaki su gibi."}
+            ]}
+          ]
+        },
+        {
+          "id": "kisa",
+          "title": "Kısa devre",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Akım, iki yol arasında seçim yapabilseydi hangisini seçerdi?", "o": ["Sadece kısa olanı", "Dirence göre paylaşır: direnci az olan yoldan çok daha fazla akım geçer", "Rastgele birini"], "a": 1, "sh": 1, "ex": "Kablonun direnci neredeyse sıfırdır. Ampulün yanında bir kablo varsa akımın neredeyse tamamı kablodan geçer: ampul söner, pil kısa devre olur."},
+            {"t": "board", "h": "Arkadaşının devresi", "b": "Arkadaşın bu devreyi kurmuş: ampul yanmıyor ve pil ısınıyor. **Sil** aracıyla hatalı kabloyu kaldır ve ampulü doğru bağla.", "fixed": [[9, "battery"]], "pre": [[0, "wire"], [10, "wire"], [3, "wire"], [1, "bulb"]], "parts": {"wire": 5, "bulb": 1}, "goal": "light", "sol": [[10, "erase"], [11, "wire"], [4, "wire"]], "hint": "Ortadaki dikey kablo, pilin iki ucunu doğrudan birleştiriyor. Onu sil; ampulün sağından aşağı inip pile dön.", "ex": "Kısa devre, akımın yükü atlayıp pile dönmesidir. Gerçekte kablolar ısınır, yalıtım erir. Evlerdeki sigortalar tam bunu algılayıp devreyi keser."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Seri ve paralel",
+      "desc": "İki ampul, iki yol.",
+      "lessons": [
+        {
+          "id": "seri",
+          "title": "Seri bağla",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "board", "h": "Arka arkaya", "b": "İki ampulü **arka arkaya** (seri) bağla: akım önce birinden, sonra diğerinden geçsin.", "fixed": [[9, "battery"]], "parts": {"wire": 4, "bulb": 2}, "goal": "series", "sol": [[0, "bulb"], [10, "bulb"], [3, "wire"]], "hint": "Halkanın üzerine iki ampulü üst üste koy: biri yatay, biri dikey kenarda.", "ex": "İki ampul de yanıyor ama sönük. Pilin gerilimi ikisi arasında paylaşıldı, akım da yarıya yakın düştü: her ampule tek başına yandığı gücün dörtte biri kadar güç düşüyor."},
+            {"t": "guess", "q": "Seri bağlı iki ampulden biri patlarsa diğerine ne olur?", "o": ["Daha parlak yanar", "O da söner: tek yol koptu", "Değişmez"], "a": 1, "sh": 1, "ex": "Eski tip yılbaşı ışıklarının biri yanınca hepsinin sönmesinin sebebi buydu: hepsi seri bağlıydı."}
+          ]
+        },
+        {
+          "id": "paralel",
+          "title": "Paralel bağla",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "board", "h": "Yan yana", "b": "Şimdi iki ampulü **yan yana** (paralel) bağla: ikisi de tam parlak yansın.", "fixed": [[9, "battery"]], "parts": {"wire": 5, "bulb": 2}, "goal": "parallel", "sol": [[0, "wire"], [3, "wire"], [10, "bulb"], [1, "wire"], [4, "wire"], [11, "bulb"]], "hint": "Her ampulün bir ucu pilin üst ucuna, diğer ucu alt ucuna ayrı ayrı bağlansın: iki dikey kenar kullan.", "ex": "Her ampul pilin tam gerilimini aldı. Bedeli: pilden iki kat akım çekiliyor, pil iki kat hızlı biter."},
+            {"t": "mcq", "q": "Evindeki lambalar ve prizler neden paralel bağlıdır?", "o": ["Daha az kablo kullanılsın diye", "Her cihaz şebekenin tam 220 V’unu alsın ve biri kapanınca diğerleri çalışmaya devam etsin diye", "Elektrik faturası düşsün diye"], "a": 1, "sh": 1, "ex": "Seri bağlı bir evde buzdolabını prizden çekince bütün lambalar sönerdi."},
+            {"t": "tf", "items": [
+              {"s": "Prize ne kadar çok cihaz takarsan, duvardaki kablodan geçen toplam akım o kadar artar.", "v": true, "ex": "Paralel her yeni yük, yeni bir yol açar. Çoklu prize ısıtıcı, su ısıtıcısı ve ütü birlikte takılınca kablo ısınır; sigortanın görevi tam burada başlar."},
+              {"s": "Paralel bağlı ampullerden biri yanarsa diğerleri de söner.", "v": false, "ex": "Her ampulün kendi yolu var. Biri kopsa da diğerlerinin yolu açık kalır."}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Anahtar ve mantık",
+      "desc": "Bilgisayarın temeli: açık ya da kapalı.",
+      "lessons": [
+        {
+          "id": "anahtar",
+          "title": "Anahtar",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "board", "h": "Lamba anahtarı", "b": "Devreye bir anahtar koy: anahtar kapanınca ampul yansın, açılınca sönsün. Anahtara dokunarak dene.", "fixed": [[9, "battery"]], "parts": {"wire": 3, "bulb": 1, "switch": 1}, "goal": "switch", "sol": [[0, "switch"], [10, "bulb"], [3, "wire"]], "hint": "Anahtar, halkanın herhangi bir yerinde olabilir: yolu açıp kapatan bir köprü.", "ex": "Anahtar halkayı kesip birleştiriyor. Evdeki duvar anahtarları da böyle çalışır, ama hep **faz** kablosunu keser ki lamba sökülürken duy elektriksiz kalsın."}
+          ]
+        },
+        {
+          "id": "mantik",
+          "title": "VE ile VEYA",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {"t": "board", "h": "VE", "b": "Pres makinesi, işçinin **iki eli de** düğmedeyken çalışmalı. İki anahtar kullan: ampul **sadece ikisi de kapalıyken** yansın.", "fixed": [[9, "battery"]], "parts": {"wire": 3, "bulb": 1, "switch": 2}, "goal": "and", "sol": [[0, "switch"], [1, "switch"], [11, "bulb"], [4, "wire"], [3, "wire"]], "hint": "İki anahtarı arka arkaya (seri) koy.", "ex": "Seri anahtarlar bir **VE kapısıdır**: yol ancak ikisi de kapalıysa tamamlanır. Gerçek preslerde iki el düğmesi tam olarak böyle bağlanır."},
+            {"t": "board", "h": "VEYA", "b": "Arabanın iç lambası **herhangi bir kapı** açılınca yansın. İki anahtar: hangisi kapanırsa kapansın ampul yansın.", "fixed": [[9, "battery"]], "parts": {"wire": 4, "bulb": 1, "switch": 2}, "goal": "or", "sol": [[0, "bulb"], [10, "switch"], [1, "wire"], [11, "switch"], [4, "wire"], [3, "wire"]], "hint": "İki anahtarı yan yana (paralel) iki farklı yol olarak koy.", "ex": "Paralel anahtarlar bir **VEYA kapısıdır**. Bilgisayar işlemcileri milyarlarca küçük anahtarın (transistör) bu şekilde bağlanmasından oluşur."},
+            {"t": "mcq", "q": "Bir kasanın iki farklı müdürün anahtarı birlikte çevrilmeden açılmaması isteniyor. Bu hangi devreye benzer?", "o": ["Seri anahtarlar (VE)", "Paralel anahtarlar (VEYA)", "Tek anahtar"], "a": 0, "sh": 1, "ex": "Her iki koşul da gerekli: VE. Bankalarda ve füze rampalarında ‘iki kişi kuralı’ böyle tasarlanır."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: LED ve direnç",
+      "desc": "Akımı sınırlamak.",
+      "lessons": [
+        {
+          "id": "led",
+          "title": "LED’i yakmadan yak",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Bir LED’i doğrudan 6 V’luk pile bağlarsan ne olur?", "o": ["Normalden parlak yanar", "Aşırı akım çeker ve bir anda yanar", "Hiç yanmaz"], "a": 1, "sh": 1, "ex": "LED, ampul gibi akımı kendiliğinden sınırlamaz. Eşik gerilimini (~2 V) geçince akım hızla büyür ve LED saniyeler içinde bozulur."},
+            {"t": "board", "h": "Kırmızı LED", "b": "LED’i yak ama yakıp bozma. Elinde bir 220 Ω direnç var. LED tek yönlüdür: üçgenin ucu akımın gittiği yönü gösterir. LED’e dokunarak çevirebilirsin.", "fixed": [[9, "battery"]], "parts": {"wire": 3, "res": 1, "led": 1}, "r": 220, "goal": "led", "sol": [[3, "res"], [10, "led", 1], [0, "wire"]], "hint": "Pilin + ucu altta. Akım alttan sağa, yukarı, sola dönüyor. LED’in ucu yukarı baksın ve dirençle seri olsun.", "ex": "Direnç akımı ~17 mA’de tuttu: LED parlak ve güvende. Her LED devresinde bu direnç vardır; adı ‘akım sınırlama direnci’."},
+            {"t": "estimate", "q": "6 V pil, LED 2 V’ta çalışıyor ve 20 mA (0,02 A) akım istiyor. Kaç ohm’luk direnç gerekir?", "min": 50, "max": 500, "step": 10, "answer": 200, "tol": 20, "unit": "Ω", "ex": "Dirence kalan gerilim 6 − 2 = 4 V. R = V ÷ I = 4 ÷ 0,02 = 200 Ω. Satılan en yakın standart değer 220 Ω’dur."}
+          ]
+        },
+        {
+          "id": "ohm",
+          "title": "Ohm yasası",
+          "tag": "Öğren",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "V = I × R", "b": "**Gerilim** (volt): elektronları iten basınç.\n**Akım** (amper): saniyede geçen yük, yani ‘ne kadar elektrik akıyor’.\n**Direnç** (ohm): yolun ne kadar dar olduğu.\nSu borusu benzetmesi: gerilim su basıncı, akım geçen su miktarı, direnç borunun darlığı."},
+            {"t": "estimate", "q": "220 V’luk şebekeye bağlı 2.200 W’lık su ısıtıcısı kaç amper çeker? (Güç = gerilim × akım)", "min": 1, "max": 30, "step": 0.5, "answer": 10, "tol": 0.5, "unit": "A", "ex": "2.200 ÷ 220 = 10 A. Ev sigortaları çoğunlukla 16 A’dir: aynı hatta bir ısıtıcı ve bir ütü daha takarsan sigorta atar."},
+            {"t": "estimate", "q": "Pil 9 V, devredeki toplam direnç 450 Ω. Akım kaç miliamper?", "min": 1, "max": 100, "step": 1, "answer": 20, "tol": 1, "unit": "mA", "ex": "I = V ÷ R = 9 ÷ 450 = 0,02 A = 20 mA."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Evde elektrik",
+      "desc": "220 volt şaka kaldırmaz.",
+      "lessons": [
+        {
+          "id": "ev",
+          "title": "Sigorta attı",
+          "tag": "Öğren",
+          "mins": 5,
+          "steps": [
+            {"t": "scene", "h": "Karanlık mutfak", "nodes": {
+              "a": {"img": "⚡", "t": "Su ısıtıcısını, fırını ve tost makinesini aynı anda çalıştırdın. Mutfakta elektrik gitti.", "o": [
+                {"l": "Sigorta kutusuna gidip inen sigortayı hemen kaldırırım", "bad": "Yük hâlâ duruyorsa sigorta tekrar atar. Önce sebebi ortadan kaldır."},
+                {"l": "Önce cihazların birkaçını fişten çeker, sonra sigortayı kaldırırım", "go": "b", "ok": "Sigorta aşırı akım yüzünden attı. Yükü azaltmadan kaldırmak, sigortayı ve kabloları zorlar."},
+                {"l": "Sigortanın kolunu bantla sabitleyip kaldırırım", "bad": "Sigorta, kablo erimeden önce devreyi kesen bekçidir. Onu devre dışı bırakmak yangın riskini doğrudan artırır."}]},
+              "b": {"img": "🔌", "t": "Sigortayı kaldırdın ama sadece ısıtıcıyı takınca yine attı. Isıtıcının kablosunda yanık izi var.", "o": [
+                {"l": "Isıtıcıyı bir daha kullanmam, tamire ya da çöpe", "go": "end", "ok": "Tek bir cihaz sigortayı attırıyorsa içinde kısa devre ya da kaçak olabilir. Yanık izi ciddi bir uyarıdır."},
+                {"l": "Başka bir prize takıp denerim", "bad": "Arıza cihazın kendisinde. Başka prizde de aynı tehlike devam eder."}]}
+            }},
+            {"t": "tf", "items": [
+              {"s": "Kaçak akım rölesi, elektriğin vücudundan toprağa kaçtığını fark edip saniyenin küçük bir kesrinde devreyi keser.", "v": true, "ex": "Bu cihaz (30 mA’lik kaçak akım rölesi) elektrik çarpmasından ölümleri büyük ölçüde önler. Banyosu ve mutfağı olan her evde bulunmalıdır."},
+              {"s": "Islak elle prize dokunmak tehlikeli değildir; tehlikeli olan yüksek akımdır, gerilim değil.", "v": false, "ex": "Islak cilt direnci çok düşürür: aynı 220 V, vücudundan çok daha büyük bir akım geçirir. Kalbi durdurmaya 50 mA civarı akım yeter."},
+              {"s": "Elektrik kablosuna basmış birini kurtarırken önce sigortayı indirmek ya da fişi çekmek gerekir.", "v": true, "ex": "Ona çıplak elle dokunursan akım senden de geçer. Elektriği kes ya da kuru, iletken olmayan bir sopayla uzaklaştır."}
+            ]},
+            {"t": "mission", "h": "Evinde", "b": "Bu hafta:", "list": ["Sigorta kutunun yerini öğren ve hangi sigortanın neyi beslediğini etiketle", "Kaçak akım rölesinin ‘TEST’ düğmesine bas: devreyi kesiyorsa çalışıyor", "Çoklu prizde ısıtıcı gibi yüksek güçlü iki cihazı birlikte kullanma", "Kablosu ezilmiş ya da ısınan fişleri değiştir"], "tip": "Kaçak akım rölesini yılda birkaç kez test etmek önerilir; test düğmesi tam bunun için var."}
+          ]
+        }
+      ]
+    }
+  ]
+}

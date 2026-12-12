@@ -529,3 +529,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .cezw svg{width:100%;display:block}.cezi{display:flex;flex-direction:column;gap:8px;font-size:14px}.cezi #czs{font-weight:800}
 .cz2{display:flex;gap:10px;margin:6px 0}
 .hcoffee{display:flex;justify-content:center;padding:16px 0 0}.hcoffee .cup{width:130px}
+/* circuit */
+.bdw{position:relative;margin:8px 0}.bd{width:100%;display:block;touch-action:manipulation}
+.bd .wr{stroke:#c0392b;stroke-width:3.2;stroke-linecap:round}
+.bd .flow{stroke:#ffd257;stroke-width:2;stroke-dasharray:3 9;animation:flw 1s linear infinite;opacity:.9}
+@keyframes flw{to{stroke-dashoffset:-24}}
+.bd .edge{stroke:transparent;stroke-width:22;cursor:pointer}.bd .edge:hover{stroke:rgba(0,0,0,.06)}
+.bd .pt.fx .wr{stroke:#8a2a1f}
+.bdmsg{position:absolute;top:8px;left:8px;font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff}.bdmsg:empty{display:none}.bdmsg.bad{background:#c92e48}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pb{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:inherit;font-weight:800;font-size:13px;color:inherit;cursor:pointer}
+.pb i{font-style:normal;opacity:.6;margin-left:3px}.pb[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.hcirc{display:flex;justify-content:center;padding:6px 0 0}.hcirc .wr{stroke:#ffe0c0;stroke-width:3.2}.hcirc .flow{stroke:#ffd257;stroke-width:2;stroke-dasharray:3 9;animation:flw 1s linear infinite}
