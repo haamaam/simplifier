@@ -12,8 +12,9 @@ const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
 let RKK_ = null; const RKK = () => RKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/cube.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RKCORE*/'), src.indexOf('/*RKCORE-END*/')) + ';return {rkNew,rkDo,rkGoal,rkParse};')(); })();
+let RNK_ = null; const RNK = () => RNK_ ||= (() => { const src = readFileSync(new URL('../src/mods/color.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RNCORE*/'), src.indexOf('/*RNCORE-END*/')) + ';return {RNP,rnMix,rnHexIn,rnCR,rnHsl};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -279,6 +280,31 @@ function checkStep(where, s) {
       break; }
     case 'rate': if (!(s.sec >= 20 && s.sec <= 120)) err(where, 'rate: sec 20-120'); break;
     case 'reso': { const a = f => 2 + 12 / (1 + Math.pow((f - 6) / 2.2, 2)); if (!(s.min > 2 && s.min < 14)) err(where, 'reso: min 2-14'); else if (a(s.start || 14) >= s.min) err(where, 'reso: başlangıç zaten hedefte'); break; }
+    case 'mix': {
+      const K = RNK(), pal = s.pal || ['Y', 'R', 'B', 'W', 'K'];
+      if (!s.rec || !Object.keys(s.rec).length) { err(where, 'mix: rec gerekli'); break; }
+      for (const [k, w] of Object.entries(s.rec)) { if (!K.RNP[k]) err(where, `mix: bilinmeyen boya ${k}`); else if (!pal.includes(k)) err(where, `mix: ${k} palette yok`); if (!(Number.isInteger(w) && w > 0)) err(where, 'mix: ölçüler pozitif tam sayı'); }
+      if (!isStr(s.q)) err(where, 'mix: q gerekli');
+      break; }
+    case 'rgb':
+      if (!Array.isArray(s.c) || s.c.length !== 3 || s.c.some(v => !Number.isInteger(v) || v < 0 || v > 255 || v % 5)) err(where, 'rgb: c üç tane 0–255 arası, 5’in katı sayı olmalı');
+      break;
+    case 'contrast': {
+      const K = RNK(); if (!/^#[0-9a-f]{6}$/i.test(s.bg || '')) { err(where, 'contrast: bg #rrggbb olmalı'); break; }
+      const bg = K.rnHexIn(s.bg), min = s.min || 4.5, cr = l => K.rnCR(K.rnHsl(s.hue || 0, s.sat || 0, l), bg);
+      let any = false; for (let l = 0; l <= 100; l += 2) if (cr(l) >= min + 0.3) any = true;
+      if (!any) err(where, 'contrast: hiçbir yazı açıklığı yeterli kontrastı vermiyor');
+      if (cr(s.L0 != null ? s.L0 : 50) >= min) err(where, 'contrast: başlangıç zaten okunur');
+      break; }
+    case 'wheel':
+      if (!(Number.isInteger(s.base) && s.base >= 0 && s.base < 12)) err(where, 'wheel: base 0–11');
+      if (!['comp', 'analog', 'triad'].includes(s.ask)) err(where, 'wheel: ask comp|analog|triad');
+      break;
+    case 'kelvin': {
+      if (!(s.lo >= 2200 && s.hi <= 6500 && s.lo < s.hi)) err(where, 'kelvin: 2200 ≤ lo < hi ≤ 6500');
+      const k0 = s.k0 || 6500; if (k0 >= s.lo && k0 <= s.hi) err(where, 'kelvin: başlangıç zaten doğru aralıkta');
+      if (!isStr(s.q)) err(where, 'kelvin: q gerekli');
+      break; }
     case 'cube': {
       const K = RKK();
       try {
@@ -475,7 +501,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

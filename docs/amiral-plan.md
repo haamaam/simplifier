@@ -36,7 +36,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 | Olasılık deney masası | Şans mı, sezgi mi? ✓ (tahmin et, 1000 kez çalıştır: seri, kumarbaz yanılgısı, zar ve tavla, üç kapı, doğum günü, pozitif test, beklenen değer) | olasilik, monty-hall, poker-olasilik, istatistik-yanilgi |
 | Kod / tablo kum havuzu | Elektronik tablo ✓ (Türkçe fonksiyonlar, aşağı doldur, $, EĞER, ETOPLA, DÜŞEYARA, bütçe) · İlk programın (robot/kaplumbağa dili) · SQL | excel-temel, excel-formul, excel-pivot, programlama-ilk, python-giris, sql-giris |
 | Alfabe izleme | Kana · Hangıl · Kiril · Arap harfleri (parmakla çiz + dinle) | japonca-kana, korece-hangul, kiril, arapca-alfabe, yunan-alfabesi |
-| Renk tekerleği | Renk ve çizim: renk karıştırma, perspektif, tipografi | renk-teorisi, cizim, tipografi, akvarel |
+| Renk tekerleği | Renk ✓ (boya karıştırma motoru, ışık kaydırıcıları, renk çarkı, kontrast ölçer, ampul Kelvin) · Çizim, perspektif, tipografi ○ | renk-teorisi, cizim, tipografi, akvarel |
 | Küp | Rubik küp ✓ (çevrilebilir küp, iki açıdan görünüm, katman katman yöntem; her görev node ile doğrulanıyor) | rubik |
 | Harita | Dünya haritası (dokunarak bul) | baskentler-*, bayraklar, kitalar, turkiye-bolgeler, saat-dilimleri |
 | Oyun tahtaları | Tavla · Sudoku teknikleri | tavla, sudoku |

@@ -273,6 +273,15 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t in ('mix', 'rgb', 'contrast', 'kelvin'):
+        pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];s._set(s._ans)}')
+        click('#rnok' if t == 'mix' else '#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'wheel':
+        for i in pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}'): click(f'.rnseg[data-i="{i}"]')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('wheel geçmedi')
+        click('#main')
     elif t == 'cube':
         for m in s['sol'].split():
             if 'good' in (pg.get_attribute('#bar', 'class') or ''): break
