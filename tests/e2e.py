@@ -21,7 +21,7 @@ def step(pg):
 def answer(pg, s):
     t = s['t']
     click = pg.click
-    if t in ('mcq', 'listen', 'fill', 'guess'):
+    if t in ('mcq', 'listen', 'fill', 'guess', 'camq'):
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
@@ -46,6 +46,21 @@ def answer(pg, s):
     elif t == 'estimate':
         pg.eval_on_selector('#er', f'e=>{{e.value="{s["answer"]}";e.dispatchEvent(new Event("input"))}}')
         click('#main'); click('#main')
+    elif t == 'cam':
+        # set the dials to the step's known solution, then shoot: proves every camera task can be solved
+        import math
+        dials = {'f': [1.8, 2.8, 4, 5.6, 8, 11, 16, 22], 'iso': [100, 200, 400, 800, 1600, 3200, 6400, 12800],
+                 's': [1/4000, 1/2000, 1/1000, 1/500, 1/250, 1/125, 1/60, 1/30, 1/15, 1/8, 1/4, 1/2, 1, 2, 4, 8, 15, 30]}
+        for k, arr in dials.items():
+            if k not in s['sol']: continue
+            v = s['sol'][k]; v = (1 / float(v.split('/')[1]) if '/' in str(v) else float(v)) if k == 's' else v
+            i = min(range(len(arr)), key=lambda j: abs(math.log2(arr[j] / v)))
+            pg.eval_on_selector(f'#cd{k}', f'e=>{{e.value="{i}";e.dispatchEvent(new Event("input"))}}')
+        if s['sol'].get('tri') and pg.get_attribute('#tr', 'aria-pressed') != 'true': click('#tr')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''):
+            raise Exception('kamera görevi çözüm ayarıyla geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

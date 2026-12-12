@@ -10,8 +10,27 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf']);
-const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq']);
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam']);
+// camera simulator (src/mods/cam.js): scenes, goals and the dials a step may set
+const SCENES = new Set(['kosu', 'portre', 'selale', 'gece', 'salon', 'manzara']);
+const CAM_GOALS = new Set(['exp', 'freeze', 'silk', 'trail', 'bokeh', 'deep', 'clean', 'steady']);
+const CAM_F = [1.8, 2.8, 4, 5.6, 8, 11, 16, 22], CAM_ISO = [100, 200, 400, 800, 1600, 3200, 6400, 12800];
+const CAM_S = ['1/4000', '1/2000', '1/1000', '1/500', '1/250', '1/125', '1/60', '1/30', '1/15', '1/8', '1/4', '1/2', '1', '2', '4', '8', '15', '30'];
+function checkCamSet(where, v, name) {
+  if (v === undefined) return;
+  if (typeof v !== 'object') return err(where, `${name} bir nesne olmalı`);
+  for (const k of Object.keys(v)) if (!['f', 's', 'iso', 'tri'].includes(k)) err(where, `${name}.${k} bilinmiyor`);
+  if (v.f !== undefined && !CAM_F.includes(v.f)) err(where, `${name}.f=${v.f} kadranda yok`);
+  if (v.s !== undefined && !CAM_S.includes(String(v.s))) err(where, `${name}.s="${v.s}" kadranda yok`);
+  if (v.iso !== undefined && !CAM_ISO.includes(v.iso)) err(where, `${name}.iso=${v.iso} kadranda yok`);
+}
+function checkCam(where, s) {
+  if (!SCENES.has(s.scene)) err(where, `bilinmeyen sahne "${s.scene}"`);
+  if (s.mode !== undefined && !['A', 'S', 'M'].includes(s.mode)) err(where, `mode A, S ya da M olmalı`);
+  checkCamSet(where, s.set, 'set');
+  (s.lock || []).forEach(k => { if (!['f', 's', 'iso'].includes(k)) err(where, `lock="${k}" geçersiz`); });
+}
 const THEMES = new Set(['kirmizi', 'turuncu', 'mavi', 'petrol', 'kahve', 'yesil', 'mor', 'pembe', 'lacivert']);
 const TAGS = new Set(['Öğren', 'Yap', 'İzle']);
 const LANE = /^[x.]{8}$/;
@@ -58,6 +77,19 @@ function checkStep(where, s) {
       if (s.w !== undefined && !WIDGETS.has(s.w)) err(where, `bilinmeyen gösterim w="${s.w}"`);
       if (s.w === 'fretboard') checkChord(where, s);
       if (s.w === 'groove') checkPattern(where, s.pattern);
+      if (s.w === 'cam') checkCam(where, s);
+      break;
+    case 'cam':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, 'cam için h ve b gerekli');
+      checkCam(where, s);
+      if (!Array.isArray(s.goal) || !s.goal.length) err(where, 'cam görevinde goal listesi gerekli');
+      else s.goal.forEach(g => { if (!CAM_GOALS.has(g)) err(where, `bilinmeyen hedef "${g}"`); });
+      if (!s.sol) err(where, 'sol (çözüm ayarı) gerekli: test botu görevin çözülebildiğini bununla dener');
+      checkCamSet(where, s.sol, 'sol');
+      break;
+    case 'camq':
+      checkChoice(where, s);
+      checkCam(where, s);
       break;
     case 'guess':
       checkChoice(where, s);
@@ -151,7 +183,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'none'].includes(c.hero)) err(where, `hero "kit" ya da "none" olmalı`);
+  if (!['kit', 'cam', 'none'].includes(c.hero)) err(where, `hero "kit", "cam" ya da "none" olmalı`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

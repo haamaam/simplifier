@@ -156,7 +156,7 @@ function openCourse(c){C=c;LS=C.units.flatMap(u=>u.lessons);KEY='simplifier-'+C.
   setTheme(C.theme||'kirmizi');
   $('ttl').textContent=C.title;document.title=C.title;
   $('about').textContent=`Bu kurs ${new Set(LS.flatMap(l=>l.steps.map(s=>s.t))).size} alıştırma tipinden oluşan bir veri dosyasından çiziliyor. İlerlemen yalnızca bu tarayıcıda saklanır.`;
-  $('heroArt').innerHTML='';if(C.hero==='kit'){$('heroArt').innerHTML=kit();bindKit($('heroArt'));}else if(C.icon)$('heroArt').innerHTML=`<div class="hemo" aria-hidden="true">${esc(C.icon)}</div>`;
+  $('heroArt').innerHTML='';if(HERO[C.hero]){$('heroArt').innerHTML=HERO[C.hero].html();HERO[C.hero].bind($('heroArt'));}else if(C.icon)$('heroArt').innerHTML=`<div class="hemo" aria-hidden="true">${esc(C.icon)}</div>`;
   $('lib').hidden=true;home();window.scrollTo(0,0);}
 function showLib(){C=null;setTheme(null);document.title='Simplifier';$('home').hidden=true;$('lib').hidden=false;renderLib();}
 function route(){stopAll();cur=null;const id=decodeURIComponent(location.hash.slice(1)),m=CAT.find(x=>x.id===id);$('lesson').hidden=true;
@@ -381,6 +381,8 @@ const R={
  unknown(s){stage.innerHTML=`<h2>Bu adım henüz desteklenmiyor</h2><p class="lead">Tip: ${esc(s.t)}</p>`;bar({main:{l:'Geç',on:pass}});}
 };
 
+const HERO={kit:{html:kit,bind:bindKit}};
+/*@MODS*/
 function finish(){
   stopAll();cur.xp+=cur.rev?0:10;S.xp+=cur.xp;
   if(cur.rev){bumpStreak();save();upd();$('prog').style.width='100%';
@@ -406,7 +408,7 @@ on('snd',()=>{SOUND=!SOUND;try{localStorage.setItem('simplifier-sound',SOUND?'on
 $('search').addEventListener('input',e=>{LF.q=e.target.value;renderLib();});
 window.addEventListener('hashchange',route);
 /* read-only hook for the automated test bot (tests/e2e.py) */
-window.__simp={get cur(){return cur},get S(){return S}};
+window.__simp={get cur(){return cur},get S(){return S},open(i,p){openLesson(i);if(p){cur.pos=p;render();}}};
 const start=()=>route();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 /* installable app (PWA): only where the page is served from its own site; inside a claude.ai artifact this quietly does nothing */

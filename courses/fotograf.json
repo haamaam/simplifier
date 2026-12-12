@@ -1,0 +1,183 @@
+{
+  "id": "fotograf",
+  "title": "Manuel fotoğraf: ışığı yönet",
+  "sub": "Bir kamera simülatöründe enstantane, diyafram ve ISO ile altı farklı sahneyi kendin çek.",
+  "cat": "hobi",
+  "icon": "📷",
+  "theme": "lacivert",
+  "hero": "cam",
+  "review": [
+    {"k": "Enstantane", "v": "Işığın ne kadar süre girdiği. Hızlısı hareketi dondurur, yavaşı akıtır."},
+    {"k": "Diyafram (f sayısı)", "v": "Deliğin genişliği. Küçük f sayısı = geniş delik = flu arka plan."},
+    {"k": "ISO", "v": "Sinyalin ne kadar yükseltildiği. Işık eklemez; yükseldikçe gren artar."},
+    {"k": "1 durak", "v": "Işığı ikiye katlamak ya da yarıya indirmek: 1/250→1/125, f/4→f/2.8, ISO 200→400."},
+    {"k": "Elde güvenli enstantane", "v": "Yaklaşık 1/60 ve daha hızlısı. Daha yavaşı için sehpa ya da destek gerekir."},
+    {"k": "Histogram sağa yapışık", "v": "Beyazlar patlamış: aşırı pozlama, ayrıntı geri gelmez."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Işığın üç musluğu",
+      "desc": "Enstantane, diyafram ve ISO. Her biri ışık getirir ama bir bedeli vardır. Hepsini kendin dene.",
+      "lessons": [
+        {
+          "id": "karanlik",
+          "title": "Fotoğraf neden karanlık çıkar?",
+          "tag": "Öğren",
+          "mins": 3,
+          "steps": [
+            {"t": "guess", "q": "Akşam salonda çektiğin fotoğraflar neden hep karıncalı ve hafif bulanık çıkar?", "o": ["Telefonun lensi kirlidir", "Işık azdır; telefon daha uzun süre ışık toplar ve sinyali yükseltir", "Ampul ışığı fotoğrafa uygun değildir"], "a": 1, "sh": 1, "ex": "Bir fotoğraf, sensöre düşen ışıktan yapılır. Işık azsa makine ya daha uzun bekler (bulanıklık) ya da sinyali yükseltir (karıncalanma). Bu kursta bu iki bedelin kontrolünü eline alacaksın."},
+            {"t": "info", "h": "Bu senin makinen", "b": "Aşağıdaki fotoğraf makinesi gerçek bir makine gibi hesaplıyor. Üç kadranı kaydır, fotoğrafın nasıl değiştiğini izle. Doğru cevap yok, sadece oyna.\nAlttaki çizgi **ışık ölçer**: kırmızı işaret 0’dayken pozlama yerindedir.", "w": "cam", "scene": "salon", "set": {"f": 4, "s": "1/125", "iso": 100}},
+            {"t": "cards", "h": "Üç musluk, üç bedel", "b": "Her kadran ışık getirir ama karşılığında bir şey ister.", "cards": [
+              {"f": "Enstantane", "b": "Perdenin açık kaldığı süre. Uzarsa ışık artar, ama hareket eden her şey iz bırakır."},
+              {"f": "Diyafram", "b": "Lensin içindeki deliğin genişliği. Açılırsa ışık artar, ama net alan daralır: arka plan erir."},
+              {"f": "ISO", "b": "Sensörün sinyalini yükseltme. Işık eklemez, var olanı büyütür; gren de onunla büyür."}
+            ]},
+            {"t": "camq", "q": "Bu kare neden bu kadar karanlık?", "scene": "salon", "set": {"f": 4, "s": "1/125", "iso": 100}, "o": ["Salonun ışığı az; bu üç ayar sensöre yeterince ışık sokmuyor", "Köpek hareket ettiği için ışık dağıldı", "Diyafram fazla açık, ışık taşıyor"], "a": 0, "sh": 1, "ex": "İç mekân, güneşli bir parktan yaklaşık 250 kat daha karanlıktır. Gözün bunu fark etmez, sensör eder."},
+            {"t": "cam", "h": "İlk düzeltmen", "b": "Köpek fotoğrafı karanlık. Diyafram zaten sonuna kadar açık (f/1.8). Kalan iki kadrandan biriyle ölçeri 0’a getir, sonra deklanşöre bas.", "scene": "salon", "set": {"f": 1.8, "s": "1/125", "iso": 100}, "lock": ["f"], "goal": ["exp"], "sol": {"iso": 400}, "hint": "ISO’yu iki kademe yükselt ya da enstantaneyi iki kademe yavaşlat. İkisi de olur; hangisinin bedeli ne, birazdan göreceksin."}
+          ]
+        },
+        {
+          "id": "enstantane",
+          "title": "Enstantane: zamanı dondur",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "info", "h": "Enstantane öncelikli mod", "b": "Bu modda sen yalnızca süreyi seçersin, makine ışığı diyaframla dengeler. Enstantaneyi **1/30**’dan **1/2000**’e kadar kaydır ve koşucunun bacaklarına bak.", "w": "cam", "scene": "kosu", "mode": "S", "set": {"s": "1/30", "iso": 100}},
+            {"t": "cam", "h": "Koşucuyu dondur", "b": "Arkadaşın parkta koşuyor, fotoğrafı bulanık çıkıyor. Ayakları havada, keskin bir kare istiyorsun.", "scene": "kosu", "mode": "S", "set": {"s": "1/60", "iso": 100}, "lock": ["iso"], "goal": ["exp", "freeze"], "sol": {"s": "1/1000"}, "hint": "Koşan biri için 1/500 ve üstü genelde yeter."},
+            {"t": "camq", "q": "Pozlama yerinde ama koşucu yine bulanık. Hangi ayar sorumlu?", "scene": "kosu", "set": {"f": 16, "s": "1/125", "iso": 100}, "o": ["1/125: koşucu bu sürede birkaç piksel yol aldı", "f/16: delik çok küçük", "ISO 100: sinyal çok zayıf"], "a": 0, "sh": 1, "ex": "Bulanıklık hep hareket + süre demektir. Diyafram ve ISO bulanıklık değil, parlaklık ve gren getirir."},
+            {"t": "camq", "q": "Köpeği dondurmak için 1/250 seçtin. Makine diyaframı sonuna kadar açtı ama kare yine karanlık. Neden?", "scene": "salon", "set": {"f": 1.8, "s": "1/250", "iso": 100}, "o": ["1/250 köpek için hâlâ fazla yavaş", "Diyafram f/1.8’den fazla açılamıyor; eksik ışık kapatılamadı", "Köpeğin rengi koyu olduğu için"], "a": 1, "sh": 1, "ex": "Öncelikli modlarda makinenin bir sınırı vardır. Lens daha fazla açılamıyorsa üçüncü musluğa, ISO’ya gitmen gerekir. Bu, sıradaki dersin konusu."}
+          ]
+        },
+        {
+          "id": "diyafram",
+          "title": "Diyafram: arka planı erit",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Hangi diyafram daha geniş bir deliktir?", "o": ["f/2.8", "f/11", "İkisi aynı, f sayısı sadece bir kod"], "a": 0, "sh": 1, "ex": "f sayısı bir kesir: f/2.8, lensin odak uzaklığının 2.8’de biri demek. Payda büyüdükçe delik küçülür. Ters gelir; herkes bir kez şaşırır."},
+            {"t": "info", "h": "Diyafram öncelikli mod", "b": "Şimdi sen diyaframı seç, makine süreyi ayarlasın. Diyaframı **f/16**’dan **f/1.8**’e aç. Yüze değil, arkadaki yapraklara ve ışık beneklerine bak.", "w": "cam", "scene": "portre", "mode": "A", "set": {"f": 16, "iso": 100}},
+            {"t": "cam", "h": "Portre", "b": "Arkadaşının portresini çekiyorsun ama arkadaki ağaçlar yüzle yarışıyor. Arka planı yumuşat, yüz öne çıksın.", "scene": "portre", "mode": "A", "set": {"f": 11, "iso": 100}, "lock": ["iso"], "goal": ["exp", "bokeh"], "sol": {"f": 2.8}, "hint": "f/4 ya da daha küçük bir f sayısı dene."},
+            {"t": "guess", "q": "Aynı numara manzarada işe yarar mı? f/1.8 ile dağ manzarası çekersen ne olur?", "o": ["Her şey daha keskin olur", "Odaklandığın yer dışında her şey, öndeki çiçekler ve uzak dağlar yumuşar", "Fark etmez, manzara zaten uzakta"], "a": 1, "sh": 1, "ex": "Geniş diyafram net alanı daraltır. Portrede istediğin şey, manzarada istemediğin şeydir."},
+            {"t": "cam", "h": "Manzara", "b": "Öndeki çiçeklerden uzaktaki karlı tepeye kadar her şey net olsun.", "scene": "manzara", "mode": "A", "set": {"f": 2.8, "iso": 100}, "lock": ["iso"], "goal": ["exp", "deep"], "sol": {"f": 11}, "hint": "Manzaracıların sevdiği aralık f/8–f/11’dir."},
+            {"t": "estimate", "q": "Diyaframı f/2.8’den f/5.6’ya kıstın; ışık 4’te birine düştü. Aynı parlaklık için enstantaneyi kaç kat uzatmalısın?", "min": 1, "max": 8, "step": 1, "answer": 4, "tol": 0, "unit": "kat", "ex": "f/2.8 → f/4 → f/5.6: iki kademe, her biri ışığı yarıya indirir. 2 × 2 = 4. Örneğin 1/500 yerine 1/125."}
+          ]
+        },
+        {
+          "id": "iso",
+          "title": "ISO: son çare",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "tf", "items": [
+              {"s": "ISO’yu yükseltmek sensöre daha çok ışık düşürür.", "v": false, "ex": "Işık aynı kalır; ISO yalnızca gelen sinyali büyütür. Gürültü de onunla büyür. Bu yüzden ‘son çare’."},
+              {"s": "ISO 400’den 800’e çıkmak, enstantaneyi 1/250’den 1/125’e yavaşlatmakla aynı parlaklığı verir.", "v": true, "ex": "İkisi de 1 durak. Fark bedelde: biri gren, öteki hareket bulanıklığı."},
+              {"s": "Modern telefonlar karanlıkta birden çok kare çekip birleştirerek greni azaltır.", "v": true, "ex": "Gece modu böyle çalışır; bu yüzden birkaç saniye kıpırdamaman istenir."}
+            ]},
+            {"t": "cam", "h": "Salonda koşan köpek", "b": "Üç kadran da senin. Köpek donsun, pozlama doğru olsun, gren kabul edilebilir kalsın (ISO en fazla 1600).", "scene": "salon", "set": {"f": 4, "s": "1/60", "iso": 100}, "goal": ["exp", "freeze", "clean"], "isoMax": 1600, "sol": {"f": 1.8, "s": "1/250", "iso": 800}, "hint": "Önce hareketi dondur (1/250), sonra diyaframı sonuna kadar aç, eksik kalanı ISO ile tamamla."},
+            {"t": "camq", "q": "Pozlama doğru, köpek donmuş ama kare karıncalı. Daha temiz bir kare için ne değiştirirsin?", "scene": "salon", "set": {"f": 8, "s": "1/250", "iso": 12800}, "o": ["Enstantaneyi 1/2000’e çıkarırdım", "Diyaframı f/8’den f/2’ye açıp ISO’yu o kadar düşürürdüm", "Pozlamayı biraz karanlık bırakıp sonra parlatırdım"], "a": 1, "sh": 1, "ex": "f/8’den f/2’ye 4 durak ışık var: ISO 12800 yerine 800 yeter. Karanlık çekip parlatmak greni daha da büyütür."}
+          ]
+        },
+        {
+          "id": "durak",
+          "title": "Durak: ışığın para birimi",
+          "tag": "Öğren",
+          "mins": 3,
+          "steps": [
+            {"t": "info", "h": "Her şey durakla ödenir", "b": "Fotoğrafçılar ışığı **durak** ile sayar. 1 durak, ışığı ikiye katlamak ya da yarıya indirmektir.\n• Enstantane: 1/250 → 1/125\n• Diyafram: f/4 → f/2.8\n• ISO: 200 → 400\nBirinden bir durak alırsan, ötekine bir durak vermelisin. Parlaklık aynı kalır, karakter değişir."},
+            {"t": "order", "q": "En çok ışık alan ayardan en aza doğru sırala (ISO hepsinde aynı).", "items": ["1/30 · f/2.8", "1/125 · f/2.8", "1/125 · f/5.6", "1/500 · f/8"], "ex": "Her adım arası 2–3 durak. 1/30 · f/2.8, 1/500 · f/8’den yaklaşık 128 kat fazla ışık alır."},
+            {"t": "estimate", "q": "Doğru pozlanmış kare: 1/500 · f/4 · ISO 200. Diyaframı f/8’e kıstın (2 durak az ışık), enstantaneye dokunmuyorsun. ISO kaç olmalı?", "min": 100, "max": 3200, "step": 100, "answer": 800, "tol": 0, "unit": "ISO", "ex": "2 durak = 4 kat. 200 × 4 = 800."},
+            {"t": "order", "q": "Bir sahneye bakarken düşünme sırasını kur.", "items": ["Bu karede neyi göstermek istiyorum: hareket mi, derinlik mi?", "Önceliği ona ver: enstantane ya da diyafram", "Kalan ışığı ISO ile tamamla", "Çek, histograma bak, gerekirse düzelt"], "ex": "Ayarlar bir hikâye kararından sonra gelir. Çoğu kötü fotoğraf, önce rakamlarla başlamaktan çıkar."},
+            {"t": "mission", "h": "Telefonundaki gizli makine", "b": "Telefonunun kamera uygulamasında **Pro**, **Manuel** ya da **Uzman** modunu bul. Çoğu telefonda ‘Daha fazla’ menüsünün içindedir.", "list": ["S (enstantane) ve ISO ayarlarını bul", "Musluğun altında akan suyu 1/1000 ve 1/15 ile çek", "İki kareyi yan yana koy ve farkı gör"], "tip": "Pro mod yoksa ücretsiz bir manuel kamera uygulaması da olur."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Zor sahneler",
+      "desc": "Şelale, gece trafiği ve yanıltıcı ekranlar. Artık kurallar çatışıyor; hangisinden vazgeçeceğine sen karar veriyorsun.",
+      "lessons": [
+        {
+          "id": "selale",
+          "title": "Şelale: zamanı uzat",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Su ipek gibi akıyor, kayalar jilet gibi keskin. Bu fotoğraflar nasıl çekilir?", "o": ["Yazılımla suya bulanıklık filtresi uygulanır", "Makine sabitken uzun pozlama yapılır; su akar, kaya kıpırdamaz", "Çok yüksek ISO ile çekilir"], "a": 1, "sh": 1, "ex": "Yarım saniye boyunca su yüzlerce kez yer değiştirir ve izi pürüzsüz bir perdeye döner. Kaya ise yerinde durur; tabii makine de durursa."},
+            {"t": "cam", "h": "İpeksi şelale", "b": "Bulutlu bir günde ormandasın. Suyu ipek gibi, kayaları keskin çek. Yanında bir sehpa var.", "scene": "selale", "set": {"f": 4, "s": "1/500", "iso": 400}, "goal": ["exp", "silk", "steady"], "sol": {"f": 11, "s": "1/15", "iso": 100, "tri": true}, "hint": "Sehpayı aç. ISO’yu en düşüğe al, enstantaneyi 1/15’e yavaşlat, sonra ışık ölçeri diyaframla 0’a getir."},
+            {"t": "camq", "q": "Su ipeksi ama kayalar da bulanık. Neden?", "scene": "selale", "set": {"f": 16, "s": "1/8", "iso": 100}, "o": ["Diyafram fazla kısık", "Makine elde 1/8 saniye titredi, sabit kayalar da kaydı", "Şelale çok hızlı akıyor"], "a": 1, "sh": 1, "ex": "Elde güvenli sınır yaklaşık 1/60. Altına inince makine sabit bir şeye dayanmalı: sehpa, duvar, çanta."},
+            {"t": "estimate", "q": "Güneşli bir günde ISO 100, f/16 ile doğru enstantane 1/125 çıkıyor. Sen ipeksi su için 1/15 istiyorsun. Lensin önüne kaç duraklık ND (karartma) filtre takmalısın?", "min": 0, "max": 10, "step": 1, "answer": 3, "tol": 0, "unit": "durak", "ex": "1/125 → 1/60 → 1/30 → 1/15: üç durak. ND filtre lensin güneş gözlüğüdür; gündüz uzun pozlamanın tek yolu budur."}
+          ]
+        },
+        {
+          "id": "gece",
+          "title": "Gece: ışık izleri",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "Gece trafiği", "b": "Sehpa kurulu. Enstantaneyi 1/60’tan birkaç saniyeye kadar yavaşlat. Arabalara ne olduğuna bak.\nKaranlık kalırsa diyaframı ya da ISO’yu da kullan.", "w": "cam", "scene": "gece", "set": {"f": 2.8, "s": "1/60", "iso": 1600, "tri": true}},
+            {"t": "cam", "h": "Kırmızı ve beyaz çizgiler", "b": "Köprüden şehre bakıyorsun. Farlar uzun ışık çizgilerine dönüşsün, binalar temiz ve keskin kalsın (ISO en fazla 400).", "scene": "gece", "set": {"f": 2.8, "s": "1/60", "iso": 3200}, "goal": ["exp", "trail", "steady", "clean"], "isoMax": 400, "sol": {"f": 8, "s": "2", "iso": 100, "tri": true}, "hint": "Sehpayı aç ve ISO 100’e in. Enstantane 1–2 saniye; ışık ölçeri diyaframla dengele."},
+            {"t": "camq", "q": "Telefonla elde çekilmiş bu karede arabalar neden çizgi değil de nokta olarak çıktı?", "scene": "gece", "set": {"f": 1.8, "s": "1/60", "iso": 800}, "o": ["1/60 çok kısa: arabalar o sürede neredeyse hiç ilerlemedi", "ISO 800 çizgileri siler", "f/1.8 farları küçültür"], "a": 0, "sh": 1, "ex": "Işık izi, saniyelerce açık kalan bir perdenin işidir. Elde ise uzun pozlama titremeye döner; bu yüzden telefonlar gece modunda kısa kareleri üst üste koyar."},
+            {"t": "tf", "items": [
+              {"s": "Sehpan yoksa makineyi bir duvara ya da çantaya yaslamak da işe yarar.", "v": true, "ex": "Amaç kıpırdamayan bir dayanak. Fotoğrafçılar bere ve kum torbasıyla bile çeker."},
+              {"s": "Sehpa üstünde deklanşöre parmakla basmak kareyi hiç etkilemez.", "v": false, "ex": "Basış anındaki sarsıntı ilk kesirde görünür. 2 saniyelik zamanlayıcı ya da uzaktan deklanşör kullanılır."},
+              {"s": "Gece çekiminde en iyi yol her zaman ISO’yu sonuna kadar açmaktır.", "v": false, "ex": "Sehpan varsa zaman bedavadır: düşük ISO ve uzun pozlama çok daha temiz sonuç verir."}
+            ]}
+          ]
+        },
+        {
+          "id": "histogram",
+          "title": "Histogram: ekrana güvenme",
+          "tag": "Öğren",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "Ekran yalan söyler", "b": "Güneşin altında telefon ekranı karanlık, karanlık odada parlak görünür. **Histogram** yalan söylemez: fotoğraftaki her parlaklıktan kaç piksel olduğunu gösterir. Sol uç siyah, sağ uç beyaz.\n• Sağ kenara yapışık bir dağ: beyazlar patlamış.\n• Sol kenara yapışık bir dağ: gölgeler gömülmüş."},
+            {"t": "camq", "q": "Ayarlar gizli, sadece fotoğraf ve histogramı var. Ne söylersin?", "scene": "manzara", "set": {"f": 5.6, "s": "1/125", "iso": 100}, "hide": true, "hist": true, "o": ["Aşırı pozlanmış: gökyüzünde ve bulutlarda ayrıntı kaybolmuş", "Az pozlanmış: gölgeler gömülmüş", "Pozlama yerinde"], "a": 0, "sh": 1, "ex": "Histogram sağ kenara dayanmış. Patlamış beyaz, sonradan düzenlemeyle geri gelmez; çünkü o piksellerde kayıtlı bir bilgi yok."},
+            {"t": "camq", "q": "Peki bu?", "scene": "portre", "set": {"f": 8, "s": "1/250", "iso": 100}, "hide": true, "hist": true, "o": ["Aşırı pozlanmış", "Az pozlanmış: dağ sola yığılmış, yüzde ayrıntı karanlığa gömülmüş", "Pozlama yerinde"], "a": 1, "sh": 1, "ex": "Az pozlamayı kurtarmak mümkün ama bedeli gren: gölgeleri parlatmak gürültüyü de parlatır."},
+            {"t": "cam", "h": "Ölçersiz çek", "b": "Işık ölçer bozuldu, elinde sadece histogram var. Manzarayı doğru pozla ve her şey net olsun.", "scene": "manzara", "meter": false, "hist": true, "set": {"f": 8, "s": "1/30", "iso": 400}, "goal": ["exp", "deep"], "sol": {"f": 8, "s": "1/250", "iso": 100}, "hint": "Dağ sağ kenardan ayrılıp ortaya yayılana kadar ışığı kıs. Önce ISO’yu 100’e indir."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Tam manuel",
+      "desc": "Mod yok, ipucu az, ölçer kapalı. Sahneye bakıp kararı sen veriyorsun.",
+      "lessons": [
+        {
+          "id": "sinav1",
+          "title": "Gün ışığında",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "cam", "kicker": "Görev 1/3", "h": "Bitiş çizgisi", "b": "Koşucu son metrelerde. Keskin, temiz (ISO en fazla 400) ve doğru pozlanmış bir kare.", "scene": "kosu", "meter": false, "hist": true, "set": {"f": 16, "s": "1/60", "iso": 1600}, "goal": ["exp", "freeze", "clean"], "isoMax": 400, "sol": {"f": 4, "s": "1/2000", "iso": 100}, "hint": "Güneşli günde ISO 100 · f/16 · 1/125 doğru pozlamadır (‘güneşli 16’ kuralı). Oradan durak takası yap."},
+            {"t": "cam", "kicker": "Görev 2/3", "h": "Gölgede portre", "b": "Yüz öne çıksın, arka plan erisin, titreme olmasın.", "scene": "portre", "meter": false, "hist": true, "set": {"f": 11, "s": "1/30", "iso": 400}, "goal": ["exp", "bokeh", "steady"], "sol": {"f": 2.8, "s": "1/500", "iso": 100}, "hint": "Önce diyaframı aç (f/2.8). Işık çok artacak: ISO’yu 100’e indir, enstantaneyi hızlandır."},
+            {"t": "cam", "kicker": "Görev 3/3", "h": "Kartpostal", "b": "Göl, dağlar ve ön plandaki çiçekler: hepsi net, gökyüzü patlamasın.", "scene": "manzara", "meter": false, "hist": true, "set": {"f": 2.8, "s": "1/60", "iso": 800}, "goal": ["exp", "deep", "clean"], "isoMax": 200, "sol": {"f": 11, "s": "1/125", "iso": 100}, "hint": "f/11’den başla, ISO 100’e in, sonra histogram ortaya gelene kadar enstantaneyi ayarla."}
+          ]
+        },
+        {
+          "id": "sinav2",
+          "title": "Az ışıkta",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "cam", "kicker": "Görev 1/3", "h": "Doğum günü partisi", "b": "Köpek pastanın etrafında koşuyor. Hareketi dondur ama grenden de kaçın (ISO en fazla 1600). Ölçer kapalı.", "scene": "salon", "meter": false, "hist": true, "set": {"f": 8, "s": "1/30", "iso": 100}, "goal": ["exp", "freeze", "clean"], "isoMax": 1600, "sol": {"f": 2.8, "s": "1/250", "iso": 1600}},
+            {"t": "cam", "kicker": "Görev 2/3", "h": "Gece köprüsü", "b": "Uzun ışık izleri ve keskin binalar. ISO en fazla 200.", "scene": "gece", "meter": false, "hist": true, "set": {"f": 4, "s": "1/30", "iso": 1600}, "goal": ["exp", "trail", "steady", "clean"], "isoMax": 200, "sol": {"f": 5.6, "s": "1", "iso": 100, "tri": true}},
+            {"t": "cam", "kicker": "Görev 3/3", "h": "Akan su", "b": "Şelaleyi ipek gibi çek, kayalar keskin kalsın. Bu sefer ipucu yok.", "scene": "selale", "meter": false, "hist": true, "set": {"f": 2.8, "s": "1/1000", "iso": 800}, "goal": ["exp", "silk", "steady"], "sol": {"f": 16, "s": "1/8", "iso": 100, "tri": true}}
+          ]
+        },
+        {
+          "id": "sahada",
+          "title": "Sahada",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "guess", "q": "Profesyoneller Pro moddayken çoğu zaman hangi modu kullanır?", "o": ["Her zaman tam manuel", "Diyafram ya da enstantane öncelikli mod, gerekirse pozlama telafisiyle", "Tam otomatik"], "a": 1, "sh": 1, "ex": "Önemli tek ayarı sen tutarsın, gerisini makine hızlıca yapar. Tam manuel; sabit ışıkta, gecede ve stüdyoda parlar. Sen artık ikisini de biliyorsun."},
+            {"t": "mission", "h": "Üç karelik ödev", "b": "Bu hafta Pro modla üç kare çek. Her birinde önce hikâyeyi söyle, sonra ayarı seç.", "list": ["Hareket eden bir şeyi dondur: bisiklet, çocuk, kedi", "Arka planı erit: f sayısını en küçüğe al ve konuya yaklaş", "Gece bir ışık izi yakala: telefonu bir yere yasla ve 1–2 saniye dene"], "tip": "Her karenin ayarlarını not et. Bir ay sonra ayarlara bakmadan doğru tahmin ettiğini göreceksin."}
+          ]
+        }
+      ]
+    }
+  ]
+}

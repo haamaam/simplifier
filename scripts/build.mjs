@@ -1,7 +1,7 @@
 // Builds dist/: index.html (styles, code and a small course catalog inlined), one JSON file per course
 // under dist/c/ (loaded when the course is opened), and the PWA files.
 // Course files carry a content hash in their name, so a phone never keeps a stale copy.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +34,9 @@ for (const c of courses) {
 const html = read('src/index.html')
   .replace('/*@STYLE*/', () => read('src/styles.css').trim())
   .replace('/*@DATA*/', () => safe(JSON.stringify({ cats: CATS, courses: catalog })))
-  .replace('/*@APP*/', () => read('src/app.js').trim());
+  .replace('/*@APP*/', () => read('src/app.js').trim()
+    // feature modules (src/mods/*.js) run inside the app's scope, after the step table R exists
+    .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f).trim()).join('\n')));
 writeFileSync(join(root, 'dist/index.html'), html);
 
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) copyFileSync(join(root, 'src/pwa', f), join(root, 'dist', f));
