@@ -58,7 +58,9 @@ const html = read('src/index.html')
   .replace('/*@DATA*/', () => safe(JSON.stringify({ cats: CATS, courses: catalog, feed: { files: feedFiles, n: feed.length } })))
   .replace('/*@APP*/', () => read('src/app.js').trim()
     // feature modules (src/mods/*.js) run inside the app's scope, after the step table R exists
-    .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f).trim()).join('\n')));
+    .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f).trim()).join('\n'))
+    // page notes: write-only GitHub token from the NOTE_TOKEN Actions secret; never in the repo, empty in local builds
+    .replace("/*@NOTETOKEN*/''", () => JSON.stringify(process.env.NOTE_TOKEN || '')));
 // parse the joined script once: a name declared twice (app + a module) only fails at runtime otherwise
 { const js = read('src/app.js').replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f)).join('\n'));
   try { new Function(js); } catch (e) { console.error('Betik hatası (app.js + src/mods):', e.message); process.exit(1); } }

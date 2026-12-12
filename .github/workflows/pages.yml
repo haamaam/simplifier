@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: 22
       - run: npm run build
+        env:
+          NOTE_TOKEN: ${{ secrets.NOTE_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
