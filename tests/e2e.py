@@ -179,6 +179,19 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('geçiş sırası geçmedi')
         click('#main')
+    elif t in ('phase', 'season', 'eclipse'):
+        sol = {'pday': s.get('day')} if t == 'phase' else s.get('sol') or {}
+        for k, v in sol.items():
+            pg.eval_on_selector(f'#{k}', f'e=>{{e.value="{v}";e.dispatchEvent(new Event("input"))}}')
+        click('#main')
+        if t != 'season' or s.get('q'):
+            if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+            click('#main')
+    elif t == 'stars':
+        xy = pg.evaluate('(()=>{const c=window.__simp.cur;document.getElementById("sk").scrollIntoView({block:"center"});return c.L.steps[c.q[c.pos]]._tp()})()')
+        pg.mouse.click(xy[0], xy[1])
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yıldız bulunamadı: ' + pg.inner_text('#bar')[:120].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

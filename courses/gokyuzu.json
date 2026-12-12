@@ -1,0 +1,651 @@
+{
+  "id": "gokyuzu",
+  "title": "Gökyüzünü oku",
+  "sub": "Ay’ı yörüngesinde döndür, mevsimleri tarih ve enlemle oynayarak keşfet, tutulmayı kendin yakala, gece Kutup Yıldızı’nı bul.",
+  "cat": "doga",
+  "icon": "🌙",
+  "theme": "lacivert",
+  "hero": "sky",
+  "flag": true,
+  "review": [
+    {
+      "k": "Ay’ın evreleri neden olur?",
+      "v": "Ay’ın hep yarısı Güneş’ten ışık alır. Biz o aydınlık yarının ne kadarını gördüğümüze göre evreyi görürüz. Dünya’nın gölgesiyle ilgisi yoktur."
+    },
+    {
+      "k": "Dolunay ne zaman doğar?",
+      "v": "Güneş batarken. İlk dördün öğlen, son dördün gece yarısı doğar."
+    },
+    {
+      "k": "Mevsimlerin sebebi",
+      "v": "Dünya’nın 23,4° eğik ekseni. Güneş’e uzaklık değil: Dünya Güneş’e en çok Ocak başında yaklaşır."
+    },
+    {
+      "k": "Neden her ay tutulma olmaz?",
+      "v": "Ay’ın yörüngesi 5° eğik. Yeni ay ve dolunay çoğu ay Güneş–Dünya çizgisinin üstünden ya da altından geçer."
+    },
+    {
+      "k": "Kutup Yıldızı’nı bulmak",
+      "v": "Büyük Kepçe’nin ucundaki iki yıldızı (Merak → Dubhe) birleştir, bu mesafenin ~5 katı uzat."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Ay",
+      "desc": "Her gece biraz farklı.",
+      "lessons": [
+        {
+          "id": "evre",
+          "title": "Ay neden değişir?",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Ay neden bazen hilal, bazen dolunay görünür?",
+              "o": [
+                "Dünya’nın gölgesi Ay’ın bir kısmını örter",
+                "Ay’ın Güneş’ten aydınlanan yarısını farklı açılardan görürüz",
+                "Ay kendi ekseni etrafında dönerken karanlık yüzü bize döner"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Ay’ın her zaman yarısı aydınlıktır. Ay, Dünya’nın etrafında dönerken o aydınlık yarının bize bakan kısmı büyüyüp küçülür. Dünya’nın gölgesi sadece ay tutulmasında devreye girer."
+            },
+            {
+              "t": "info",
+              "h": "Bir ayda sekiz görünüş",
+              "b": "29,5 günde bir tur. Kuzey yarımkürede büyüyen Ay’ın **sağ** tarafı aydınlıktır.",
+              "w": "moon"
+            },
+            {
+              "t": "phase",
+              "h": "Dolunay yap",
+              "b": "Sürgüyle Ay’ı yörüngesinde döndür. Soldaki şemada Güneş ışığı soldan geliyor; sağda Ay’ı Dünya’dan nasıl gördüğün var. **Dolunay** olsun.",
+              "day": 14.8,
+              "tol": 1.5,
+              "start": 3,
+              "hint": "Ay, Dünya’nın Güneş’e göre tam arkasında olmalı.",
+              "ex": "Dolunayda Ay, Dünya’nın Güneş’e göre arka tarafında. Güneş’in aydınlattığı yarıyı tam karşıdan görüyoruz."
+            },
+            {
+              "t": "phase",
+              "h": "İlk dördün",
+              "b": "Şimdi Ay’ın **sağ yarısı** aydınlık olsun: ilk dördün.",
+              "day": 7.4,
+              "tol": 1.5,
+              "start": 20,
+              "hint": "Yeni aydan bir hafta sonrası.",
+              "ex": "Ay, Dünya’nın etrafında çeyrek tur attı. Adı ‘dördün’ ama aydınlık olan, yuvarlağın yarısı: Ay’ın dörtte birini görüyoruz demek, çünkü görünmeyen arka yarısını da sayıyoruz."
+            }
+          ]
+        },
+        {
+          "id": "dogus",
+          "title": "Ay ne zaman doğar?",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Dolunay hangi saatlerde doğar?",
+              "o": [
+                "Sabah, Güneş’le birlikte",
+                "Akşam, Güneş batarken",
+                "Gece yarısı"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Dolunay, Güneş’in tam karşısındadır: biri batarken öteki doğar. Bu yüzden dolunay bütün gece gökyüzündedir."
+            },
+            {
+              "t": "phase",
+              "h": "Gece yarısı doğan Ay",
+              "b": "Bu gece Ay tam gece yarısı doğdu. Hangi evrede? Sürgüyü ayarla, şemadaki **Ay doğuşu** saatine bak.",
+              "day": 22.1,
+              "tol": 1.5,
+              "start": 5,
+              "hint": "Ay her gün yaklaşık 50 dakika geç doğar. Dolunay 18:00 civarı doğuyorsa, 24:00’te doğan Ay dolunaydan bir hafta sonradır.",
+              "ex": "Son dördün: gece yarısı doğar, öğlene doğru batar. Sabah okula ya da işe giderken gökyüzünde gördüğün yarım Ay budur."
+            },
+            {
+              "t": "phase",
+              "h": "Akşam hilali",
+              "b": "Güneş battıktan hemen sonra, batı ufkunda ince bir hilal görüyorsun. Ay’ı o evreye getir.",
+              "day": 3,
+              "tol": 2,
+              "start": 15,
+              "hint": "Akşam görünen hilal, Güneş’in hemen ardından batan genç Ay’dır.",
+              "ex": "Yeni aydan 2–4 gün sonra Ay, Güneş’in biraz doğusundadır. Güneş batınca kısa bir süre görünür, sonra o da batar. Ramazan ve bayram başlangıçlarında aranan hilal budur."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Ay’ın hep aynı yüzünü görürüz.",
+                  "v": true,
+                  "ex": "Ay kendi ekseni etrafında, Dünya etrafında döndüğü sürede (27,3 gün) bir tur atar. Bu yüzden bir yüzü hep bize dönüktür."
+                },
+                {
+                  "s": "Ay’ın arka yüzü hep karanlıktır.",
+                  "v": false,
+                  "ex": "Arka yüz, yeni ayda tamamen aydınlıktır. ‘Karanlık taraf’ değil, ‘görmediğimiz taraf’ demek daha doğru."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Mevsimler",
+      "desc": "Eğik bir eksen, bütün bir yıl.",
+      "lessons": [
+        {
+          "id": "neden",
+          "title": "Yaz neden sıcak?",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Dünya Güneş’e yılın hangi zamanında en çok yaklaşır?",
+              "o": [
+                "Temmuz başında, yazın",
+                "Ocak başında, kışın",
+                "Mart ve Eylül’de"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Dünya Güneş’e Ocak başında en yakındır. Mevsimleri uzaklık yapsaydı tüm Dünya’da aynı anda kış olurdu. Oysa Ocak’ta Avustralya’da yaz yaşanır."
+            },
+            {
+              "t": "season",
+              "h": "En uzun gün",
+              "b": "İstanbul’dasın (41° K). Tarihi değiştir: günün **en uzun** olduğu zamanı bul.",
+              "start": {
+                "doy": 30,
+                "lat": 41
+              },
+              "lock": [
+                "lat"
+              ],
+              "q": "len",
+              "min": 14.92,
+              "sol": {
+                "sd": 172
+              },
+              "miss": "Gündüz daha da uzayabilir.",
+              "hint": "Sağdaki şemada Güneş’in en yüksek olduğu zamana bak.",
+              "ex": "21 Haziran civarı: gündüz yaklaşık 15 saat, öğlen Güneş 72° yükseklikte. Güneş ışığı dik geldikçe aynı ışık daha küçük bir alana düşer ve zemini daha çok ısıtır."
+            },
+            {
+              "t": "season",
+              "h": "Güney yarımküre",
+              "b": "Şimdi Sidney’desin (34° G). Aynı soru: gündüzün en uzun olduğu tarih?",
+              "start": {
+                "doy": 172,
+                "lat": -34
+              },
+              "lock": [
+                "lat"
+              ],
+              "q": "len",
+              "min": 14.24,
+              "sol": {
+                "sd": 355
+              },
+              "miss": "Gündüz daha da uzayabilir.",
+              "hint": "Güney yarımkürede mevsimler tersine döner.",
+              "ex": "21 Aralık. Avustralyalılar Noel’i plajda kutlar. Aynı gün İstanbul’da gündüz 9 saat 20 dakika kadardır."
+            },
+            {
+              "t": "mcq",
+              "q": "Eksen eğikliği 23,4° değil de 0° olsaydı ne olurdu?",
+              "o": [
+                "Mevsimler daha belirgin olurdu",
+                "Mevsim olmazdı; her yerde her gün 12 saat gündüz olurdu",
+                "Dünya Güneş’e daha yakın olurdu"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Eğiklik olmadan Güneş her gün aynı yükseklikten geçerdi. Ekvator hep sıcak, kutuplar hep soğuk, aradaki her yer hep aynı mevsimde olurdu."
+            }
+          ]
+        },
+        {
+          "id": "kutup",
+          "title": "Batmayan güneş",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "season",
+              "h": "Gece yarısı güneşi",
+              "b": "Tarih 21 Haziran’da sabit. Kuzeye doğru git: **Güneş’in hiç batmadığı** ilk enlemi bul.",
+              "start": {
+                "doy": 172,
+                "lat": 41
+              },
+              "lock": [
+                "doy"
+              ],
+              "q": "len",
+              "min": 23.99,
+              "sol": {
+                "sl": 67
+              },
+              "miss": "Güneş burada hâlâ batıyor.",
+              "hint": "Kutup dairesi, ekvatordan 90 − 23,4 = 66,6° uzakta.",
+              "ex": "Kuzey Kutup Dairesi’nin (66,6° K) kuzeyinde, yaz ortasında Güneş hiç batmaz. Norveç’in kuzeyinde buna ‘gece yarısı güneşi’ denir. Kışın da tersine, Güneş günlerce hiç doğmaz."
+            },
+            {
+              "t": "season",
+              "h": "Tepedeki Güneş",
+              "b": "Hem tarih hem enlem serbest. Öğlen Güneş’in **neredeyse tam tepede** (en az 89°) olduğu bir yer ve tarih bul.",
+              "start": {
+                "doy": 30,
+                "lat": 41
+              },
+              "q": "alt",
+              "min": 89,
+              "sol": {
+                "sd": 172,
+                "sl": 23
+              },
+              "miss": "Güneş henüz tam tepede değil.",
+              "hint": "Haziran’da Güneş tam tepeye en kuzeyde Yengeç Dönencesi’nde (23,4° K) çıkar.",
+              "ex": "Güneş’in tam tepeye çıkabildiği yerler, iki dönence (23,4° K ve G) arasındaki kuşaktır. İstanbul’da Güneş öğlen bile hiçbir zaman tam tepede olmaz."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Ekinokslarda (21 Mart, 23 Eylül) gece ve gündüz her yerde yaklaşık eşittir.",
+                  "v": true,
+                  "ex": "Sürgüyü 80. güne (21 Mart) getirip enlemi değiştir: gündüz her enlemde 12 saate yakın kalır."
+                },
+                {
+                  "s": "Ekvatorda yaz ve kış belirgindir.",
+                  "v": false,
+                  "ex": "Ekvatorda Güneş yıl boyu çok yüksektir, gündüz hep ~12 saattir. Mevsimler yağışlı ve kurak dönemler olarak yaşanır."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "golge",
+          "title": "Gölgenin boyu",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Öğlen gölgen boyundan kısaysa Güneş en az kaç derece yüksektedir?",
+              "o": [
+                "30°",
+                "45°",
+                "60°"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "45°’de gölge tam boyun kadardır. Güneş yükseldikçe gölge kısalır. Gölge boyundan kısaysa Güneş 45°’nin üstündedir ve güneş yanığı riski hızla artar."
+            },
+            {
+              "t": "season",
+              "h": "Uzun gölgeler",
+              "b": "İstanbul’dasın. Öğlen Güneş’in **en fazla 30°** yükseldiği, gölgelerin boyunun neredeyse iki katı olduğu bir tarih bul.",
+              "start": {
+                "doy": 172,
+                "lat": 41
+              },
+              "lock": [
+                "lat"
+              ],
+              "q": "alt",
+              "max": 30,
+              "sol": {
+                "sd": 355
+              },
+              "miss": "Güneş öğlen hâlâ 30°’nin üstünde.",
+              "hint": "Kış gündönümüne (21 Aralık) yaklaş.",
+              "ex": "Kasım sonundan Ocak sonuna kadar İstanbul’da öğlen Güneş 30°’yi geçmez. Kışın soğuk olmasının ikinci nedeni bu: alçaktan gelen ışık yere daha geniş bir alana yayılarak düşer."
+            },
+            {
+              "t": "estimate",
+              "q": "21 Aralık öğlen İstanbul’da Güneş 25,6° yükseklikte. 1,7 m boyundaki birinin gölgesi kaç metredir?",
+              "min": 0.5,
+              "max": 6,
+              "step": 0.1,
+              "answer": 3.6,
+              "tol": 0.3,
+              "unit": "m",
+              "ex": "Gölge = boy ÷ tan(yükseklik) = 1,7 ÷ 0,48 ≈ 3,6 m. Yazın (72°) aynı kişinin gölgesi sadece ~55 cm’dir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Tutulmalar",
+      "desc": "Üç gök cismi, tek bir çizgi.",
+      "lessons": [
+        {
+          "id": "tutulma",
+          "title": "Tutulmayı yakala",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Güneş tutulması her yeni ayda olmaz. Neden?",
+              "o": [
+                "Ay o sırada Dünya’nın arkasında kalır",
+                "Ay’ın yörüngesi Dünya’nınkine göre 5° eğik; çoğu yeni ayda Ay, Güneş’in üstünden ya da altından geçer",
+                "Güneş tutulması her ay olur, sadece fark edilmez"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Ay ile Güneş’in tam hizalanması için yeni ayın, Ay yörüngesinin Dünya’nın düzlemini kestiği noktaya (düğüme) denk gelmesi gerekir. Bu yılda yaklaşık iki kez olur."
+            },
+            {
+              "t": "eclipse",
+              "h": "Güneş tutulması",
+              "b": "İki sürgün var: Ay’ın evresi ve yılın ayı. Bu yıl Ay’ın yörüngesi, Güneş–Dünya çizgisini Mart ve Eylül’de kesiyor. Bir **güneş tutulması** yakala.",
+              "want": "gunes",
+              "start": {
+                "ed": 10,
+                "em": 5
+              },
+              "sol": {
+                "ed": 0,
+                "em": 2.5
+              },
+              "hint": "Önce evreyi yeni aya getir, sonra yılın ayını Mart’a.",
+              "ex": "Yeni ay + Ay düğümde = Güneş tutulması. Ay’ın gölgesi Dünya’ya düşer; gölgenin geçtiği dar şeritte gündüz birkaç dakikalığına gece olur."
+            },
+            {
+              "t": "eclipse",
+              "h": "Ay tutulması",
+              "b": "Şimdi bir **ay tutulması** yakala: Ay, Dünya’nın gölgesine girsin.",
+              "want": "ay",
+              "start": {
+                "ed": 0,
+                "em": 2.5
+              },
+              "sol": {
+                "ed": 15,
+                "em": 8.5
+              },
+              "hint": "Ay tutulması dolunayda olur. Yılın ayını düğüm aylarından birine getir.",
+              "ex": "Dolunay + düğüm = Ay tutulması. Ay kararmaz, kızıla döner: Dünya’nın atmosferi, Güneş ışığının kırmızı kısmını gölgeye büker. Dünya’daki bütün gün batımları o an Ay’ı aydınlatır."
+            },
+            {
+              "t": "mcq",
+              "q": "Ay tutulmasını gece tarafındaki herkes görebilir, güneş tutulmasını ise çok dar bir şerit. Neden?",
+              "o": [
+                "Ay tutulması daha uzun sürdüğü için",
+                "Ay tutulmasında Ay’ın kendisi kararır; güneş tutulmasında ise Ay’ın küçük gölgesi Dünya’nın küçük bir bölgesine düşer",
+                "Güneş tutulması sadece ekvatordan görünür"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Ay tutulmasında olay Ay’ın üzerinde olur; Ay’ı gören herkes görür. Güneş tutulmasında ise Ay’ın tam gölgesi Dünya’da en fazla birkaç yüz km genişliğinde bir iz bırakır."
+            }
+          ]
+        },
+        {
+          "id": "izle",
+          "title": "Tutulmayı güvenle izle",
+          "tag": "Öğren",
+          "mins": 4,
+          "steps": [
+            {
+              "t": "scene",
+              "h": "Tutulma günü",
+              "nodes": {
+                "a": {
+                  "time": "10:40",
+                  "img": "🌘",
+                  "t": "Bugün parçalı güneş tutulması var. Güneş’in %70’i örtülü, gökyüzü hâlâ oldukça aydınlık.",
+                  "o": [
+                    {
+                      "l": "Koyu güneş gözlüğümle bakarım",
+                      "bad": "Güneş gözlüğü, Güneş’e doğrudan bakmak için yeterli değildir. Göz merceği ışığı retinaya odaklar ve acısız, kalıcı hasar bırakabilir."
+                    },
+                    {
+                      "l": "ISO 12312-2 sertifikalı tutulma gözlüğüyle bakarım",
+                      "go": "b",
+                      "ok": "Tutulma gözlükleri ışığın yaklaşık yüz binde birini geçirir. Çizik ya da delik varsa kullanma."
+                    },
+                    {
+                      "l": "Telefon kamerasının ekranından bakarım",
+                      "bad": "Ekrandan bakmak gözüne zarar vermez ama telefonun kamerası yanabilir. Asıl risk, bu arada Güneş’e doğrudan göz atmaktır."
+                    }
+                  ]
+                },
+                "b": {
+                  "time": "10:55",
+                  "img": "🕳️",
+                  "t": "Arkadaşının gözlüğü yok.",
+                  "o": [
+                    {
+                      "l": "Bir kartona iğneyle delik açıp Güneş’in görüntüsünü yere düşürürüz",
+                      "go": "end",
+                      "ok": "İğne deliği kamerası: Güneş’e sırtını dön, karton deliğinden geçen ışık yere küçük bir hilal düşürür. Ağaç yaprakları arasından düşen ışık da yüzlerce küçük hilal yapar."
+                    },
+                    {
+                      "l": "Gözlerini kısarak kısa kısa bakmasını söylerim",
+                      "bad": "Kısa bakışlar da birikerek hasar verir. Göz kısmak koruma sağlamaz."
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Tam tutulmanın kısa ‘tam’ anında, sadece o birkaç dakikada, çıplak gözle bakmak güvenlidir.",
+                  "v": true,
+                  "ex": "Güneş tamamen örtüldüğünde korona görünür ve bakmak güvenlidir. Ama ilk ışık parladığı an gözlüğü geri tak."
+                },
+                {
+                  "s": "Parçalı tutulmada Güneş’e bakmak, normal günde bakmaktan daha az tehlikelidir.",
+                  "v": false,
+                  "ex": "Tersine: ortalık kararınca göz bebeği büyür, ama Güneş’in açıkta kalan parçası hâlâ aynı yoğunlukta. Gözüne daha çok ışık girer."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Yıldızlar",
+      "desc": "Gece kuzeye bak.",
+      "lessons": [
+        {
+          "id": "kutupy",
+          "title": "Kutup Yıldızı’nı bul",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Kutup Yıldızı neden yön bulmada kullanılır?",
+              "o": [
+                "Gökyüzündeki en parlak yıldız olduğu için",
+                "Gece boyunca neredeyse hiç yer değiştirmediği ve hep kuzeyi gösterdiği için",
+                "Her mevsim aynı saatte doğduğu için"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Kutup Yıldızı, Dünya’nın ekseninin gökyüzünü deldiği noktaya çok yakın. Bütün gökyüzü onun etrafında döner, o yerinde kalır. Parlaklıkta ise ancak 48. sıradadır."
+            },
+            {
+              "t": "stars",
+              "h": "Kepçeyi izle",
+              "b": "Büyük Ayı’nın kepçe şeklini ve Küçük Ayı’yı çizgilerle görüyorsun. Kepçenin ucundaki iki yıldızın gösterdiği yöne git ve **Kutup Yıldızı**’na dokun.",
+              "lines": [
+                "uma",
+                "umi"
+              ],
+              "lst": 9,
+              "target": "polaris",
+              "show": [
+                [
+                  "merak",
+                  "polaris"
+                ]
+              ],
+              "seed": 3,
+              "hint": "Kepçenin ‘ağız’ kısmındaki iki yıldızı birleştiren çizgiyi, ağzın açık olduğu yöne 5 katı kadar uzat.",
+              "ex": "Merak’tan Dubhe’ye çizgi çek ve aynı yönde yaklaşık 5 kat uzat. Kutup Yıldızı, Küçük Ayı’nın kuyruğunun ucundadır."
+            },
+            {
+              "t": "stars",
+              "h": "Çizgisiz",
+              "b": "Saatler geçti: gökyüzü Kutup Yıldızı’nın etrafında döndü. Bu sefer çizgi yok.",
+              "lst": 16,
+              "target": "polaris",
+              "show": [
+                [
+                  "merak",
+                  "polaris"
+                ]
+              ],
+              "seed": 8,
+              "hint": "Önce yedi parlak yıldızdan oluşan kepçeyi bul. Kepçenin ağzındaki iki yıldız yine aynı yeri gösterir.",
+              "ex": "Kepçe dönmüş ama kural aynı. Gökyüzü saatte 15° döner; Kutup Yıldızı merkezde sabit kalır."
+            },
+            {
+              "t": "stars",
+              "h": "Kepçe ufkun altında",
+              "b": "Sonbahar akşamı: Büyük Ayı ufka çok yakın, görünmüyor. Gökyüzündeki **W** şeklini (Kraliçe) kullanarak Kutup Yıldızı’nı bul.",
+              "hide": [
+                "uma"
+              ],
+              "lst": 1,
+              "target": "polaris",
+              "seed": 11,
+              "hint": "W’nin ortasındaki yıldızdan, W’nin açık tarafının tersine, yaklaşık W’nin genişliğinin iki katı kadar git.",
+              "ex": "Kraliçe (Kassiopeia), Kutup Yıldızı’nın Büyük Ayı’ya göre karşı tarafındadır. Biri alçaktayken öteki yüksektedir: ikisini birlikte bilen, kuzeyi her gece bulur."
+            },
+            {
+              "t": "mission",
+              "h": "Bu gece",
+              "b": "Açık bir gecede dışarı çık:",
+              "list": [
+                "Kuzeye dön ve Büyük Ayı’yı ya da W şeklindeki Kraliçe’yi bul",
+                "Kutup Yıldızı’nı bul; altındaki ufuk noktası tam kuzeydir",
+                "Ay’ın evresine bak ve ne zaman doğduğunu tahmin et",
+                "Bir saat sonra tekrar bak: yıldızlar Kutup Yıldızı’nın etrafında ne kadar döndü?"
+              ],
+              "tip": "Gözlerinin karanlığa alışması 15–20 dakika sürer. Telefon ekranına baktıkça bu süre sıfırlanır; kırmızı ekran modu kullan."
+            }
+          ]
+        },
+        {
+          "id": "sap",
+          "title": "Kepçenin sapı",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {
+              "t": "stars",
+              "h": "Sapın ortası",
+              "b": "Büyük Kepçe’yi çizgisiz bul. Sapın **ortasındaki** yıldıza (Mizar) dokun.",
+              "lst": 12.5,
+              "target": "mizar",
+              "seed": 21,
+              "hint": "Kepçenin yedi yıldızından dördü ‘kase’, üçü ‘sap’. Sapın ortadaki yıldızı.",
+              "ex": "Mizar’ın hemen yanında sönük bir yıldız daha var: Alcor. Eskiden askerlerin göz keskinliği bu ikiliyi ayırt edip edemedikleriyle sınanırmış."
+            },
+            {
+              "t": "mcq",
+              "q": "Büyük Kepçe’nin yıldızları gerçekten birbirine yakın mıdır?",
+              "o": [
+                "Evet, hepsi aynı uzaklıkta, bir aile gibidir",
+                "Hayır; aynı yöne düşen ama farklı uzaklıklardaki yıldızlardır",
+                "Hepsi aslında tek bir yıldızın yansımasıdır"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Takımyıldızlar bizim bakış açımızdan çizilmiş şekillerdir. Kepçenin beş yıldızı gerçekten bir grup olarak birlikte hareket eder, ama Dubhe ve Alkaid farklı uzaklıklardadır. Binlerce yıl sonra kepçenin şekli bozulacak."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Ölçek",
+      "desc": "Uzay büyük. Sandığından daha büyük.",
+      "lessons": [
+        {
+          "id": "olcek",
+          "title": "Masaüstü Güneş sistemi",
+          "tag": "Öğren",
+          "mins": 5,
+          "steps": [
+            {
+              "t": "estimate",
+              "q": "Güneş’ten çıkan ışık Dünya’ya kaç dakikada ulaşır? (Uzaklık 150 milyon km, ışık hızı saniyede 300.000 km)",
+              "min": 0,
+              "max": 30,
+              "step": 0.1,
+              "answer": 8.3,
+              "tol": 0.5,
+              "unit": "dk",
+              "ex": "150.000.000 ÷ 300.000 = 500 saniye ≈ 8,3 dakika. Şu an gördüğün Güneş, 8 dakika önceki Güneş."
+            },
+            {
+              "t": "estimate",
+              "q": "Güneş’i 22 cm çaplı bir futbol topu kadar küçültürsek (Güneş’in çapı 1,39 milyon km), Dünya toptan kaç metre uzakta olur?",
+              "min": 1,
+              "max": 100,
+              "step": 1,
+              "answer": 24,
+              "tol": 3,
+              "unit": "m",
+              "ex": "150 ÷ 1,39 ≈ 108 top çapı: ~24 m. Dünya ise bu ölçekte 2 mm’lik bir karabiber tanesi. Arada koca bir boşluk."
+            },
+            {
+              "t": "mcq",
+              "q": "Aynı ölçekte (Güneş futbol topu, Dünya 24 m ötede) en yakın yıldız nerede olurdu?",
+              "o": [
+                "Yan sokakta, ~1 km ötede",
+                "Başka bir şehirde, ~100 km ötede",
+                "Yaklaşık 6.500 km ötede, başka bir kıtada"
+              ],
+              "a": 2,
+              "sh": 1,
+              "ex": "En yakın yıldız Proxima Centauri 4,2 ışık yılı uzakta. Bu ölçekte, İstanbul’daki bir futbol topunun en yakın komşusu, Çin’de duran bir bilye olurdu."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Gece gördüğümüz yıldızların ışığı yıllar, hatta yüzyıllar önce yola çıkmıştır.",
+                  "v": true,
+                  "ex": "Kutup Yıldızı ~430 ışık yılı uzakta: bu gece gördüğün ışık, 1500’lerin sonunda yola çıktı."
+                },
+                {
+                  "s": "Ay, Dünya ile Güneş’in tam ortasındadır.",
+                  "v": false,
+                  "ex": "Ay sadece 384.000 km uzakta: Güneş’e olan uzaklığın 400’de biri. Futbol topu ölçeğinde Ay, karabiberin 6 cm yanındaki bir toz tanesi."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
