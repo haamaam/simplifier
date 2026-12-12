@@ -32,8 +32,8 @@ function nWrite(){const x=nCtx();
     if(nDirect()){nSheet(`<h3>Gönderiliyor…</h3><p class="nctx">${esc(nWhere(x))}</p>`);nPost().then(ok=>{if(!$('nsh'))return;
       if(ok){nSheet(`<h3>Gönderildi ✓</h3><p class="nctx">Notun bana ulaştı. Teşekkürler!</p>`);setTimeout(nClose,1300);}
       else nSheet(`<h3>Not kaydedildi</h3><p class="nctx">${nBroken?'Doğrudan gönderilemedi; Notlar düğmesinden GitHub sayfasıyla gönderebilirsin.':'Şu an internet yok gibi. Bağlantı gelince kendiliğinden gönderilecek.'}</p><div class="nrow"><button class="btn" id="ncl">Tamam</button></div>`),on('ncl',nClose);});return;}
-    const n=nOpenCount();nSheet(`<h3>Not kaydedildi</h3><p class="nctx">Gönderilmeyi bekleyen ${n} not var. İstersen şimdi gönder, istersen birkaç not biriktirip kütüphanedeki <b>Notlar</b> düğmesinden toplu gönder.</p>
-      <div class="nrow"><button class="btn ghost" id="ncl">Tamam</button><button class="btn" id="ngo">Şimdi gönder</button></div>`);on('ncl',nClose);on('ngo',nSend);});}
+    const n=nOpenCount();nSheet(`<h3>Not kaydedildi</h3><p class="nctx">Bekleyen ${n} not var. Birikince kütüphanenin üstündeki sarı <b>Notlar</b> düğmesinden hepsini tek seferde gönderebilirsin.</p>
+      <div class="nrow"><button class="btn ghost" id="ngo">Şimdi gönder</button><button class="btn" id="ncl">Tamam</button></div>`);on('ncl',nClose);on('ngo',nSend);});}
 function nList(){const a=nGet().filter(n=>!n.sent);
   nSheet(`<h3>Notların</h3>${a.length?`<ul class="nls">${a.map(n=>`<li><div><small>${esc(nWhere(n))}</small><p>${esc(n.txt)}</p></div><button class="icon ndel" data-id="${n.id}" aria-label="Notu sil">×</button></li>`).join('')}</ul>
     <p class="nctx">${nDirect()?'Bunlar henüz gönderilemedi (internet yoktu). Gönder’e bas ya da bağlantı gelince kendiliğinden gider.':'Gönder’e basınca GitHub’da notlarınla dolu bir sayfa açılır; orada <b>Create</b> düğmesine bas.'} Notlar herkese açık depoda görünür.</p>`:'<p class="nctx">Bekleyen not yok. Her ders sayfasının üstündeki ya da kısa bilgi kartlarının sağ altındaki konuşma balonuna basarak not bırakabilirsin.</p>'}
