@@ -541,3 +541,36 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .pb{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:inherit;font-weight:800;font-size:13px;color:inherit;cursor:pointer}
 .pb i{font-style:normal;opacity:.6;margin-left:3px}.pb[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
 .hcirc{display:flex;justify-content:center;padding:6px 0 0}.hcirc .wr{stroke:#ffe0c0;stroke-width:3.2}.hcirc .flow{stroke:#ffd257;stroke-width:2;stroke-dasharray:3 9;animation:flw 1s linear infinite}
+/* mental math */
+.mmw{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px 16px;margin:6px 0 12px;text-align:center}
+.mmtop{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:20px}
+.mdots{display:flex;flex-wrap:wrap;gap:5px}.mdots i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.mdots i.mc{background:var(--red)}.mdots i.mg{background:var(--ok)}.mdots i.mb{background:#d9443a}
+.mtm{font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
+.mq{font-size:44px;font-weight:900;letter-spacing:.5px;margin:14px 0 2px;font-variant-numeric:tabular-nums;line-height:1.15}
+.mq.rc{font-size:17px;font-weight:600;letter-spacing:0;margin:10px 0 0}
+.mq.mres{font-size:40px}.mq.mres small{font-size:18px;color:var(--mute);font-weight:700}
+.mrc{max-width:260px;margin:0 auto;background:#fffdf6;color:#2b2b2b;border-radius:6px;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;box-shadow:0 2px 0 #0002;text-align:left}
+.mrc div{display:flex;justify-content:space-between;padding:2px 0}.mrc .mrt{border-top:2px dashed #999;margin-top:6px;padding-top:6px;font-weight:800}
+.msub{color:var(--mute);font-weight:700;font-size:15px;min-height:20px}
+.ma{font-size:30px;font-weight:900;min-height:44px;margin-top:6px;font-variant-numeric:tabular-nums}
+.ma.mgd{color:var(--ok)}.ma.mbd{color:#d9443a;font-size:22px}.ma.mcmp{font-size:16px;font-weight:600;line-height:1.45}
+.kpd{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:340px;margin:0 auto}
+.kp{font:inherit;font-size:23px;font-weight:800;padding:9px 0;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 3px 0 var(--line2);cursor:pointer;touch-action:manipulation}
+.kp:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line2)}
+.kp.ko{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 3px 0 var(--red2)}.kp.kx{color:var(--mute)}
+.marea{width:100%;max-width:330px;margin:8px auto 4px;display:block}.marea text{font:700 14px Nunito,sans-serif;fill:currentColor}
+.marea rect{fill:var(--bg);stroke:var(--line2);stroke-width:2}.marea rect.on{fill:color-mix(in srgb,var(--red) 22%,var(--bg));stroke:var(--red)}
+.marea .mct{font-size:17px}.marea .mside{font-size:15px}
+.mrows{display:flex;flex-direction:column;gap:6px;margin-top:10px;text-align:left}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;border:2px solid transparent;font-weight:700;font-size:18px;color:var(--mute)}
+.mrow b{font-size:22px;font-variant-numeric:tabular-nums;min-width:60px;text-align:right}
+.mrow.cur{border-color:var(--red);color:var(--ink);background:var(--bg)}.mrow.done{color:var(--ink)}.mrow.done b{color:var(--ok)}
+.mrow.shk{animation:mshk .3s}@keyframes mshk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hmm{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 4px;color:#fff}
+.hmq{font-size:42px;font-weight:900}.hmr{display:flex;gap:14px;font-size:16px;opacity:.85}.hma{font-size:30px;font-weight:900;color:#ffe08a}
+.hmt{font-size:14px;font-weight:800;background:#fff3;border-radius:999px;padding:2px 10px;margin-top:2px}
+.mch .mq{font-size:34px;margin:4px 0 0}.mch .mrow{padding:5px 12px;font-size:17px}.mch .mrows{gap:3px;margin-top:6px}.mch .marea{margin:2px auto 0}
+.mrc{font-size:14px;line-height:1.35}.mmw:has(.mrc){padding-top:10px}.mq.rc{margin-top:6px}.kpd[hidden]{display:none}
+.kpd.kw{grid-template-columns:repeat(6,1fr);max-width:420px;gap:6px}.kpd.kw .kp{font-size:21px;padding:10px 0}.mch .mrc{}#mh:empty{display:none}
+.mch .mq.sm{font-size:26px}

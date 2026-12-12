@@ -227,6 +227,16 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('board geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t in ('drill', 'chain'):
+        S = 'window.__simp.cur.L.steps[window.__simp.cur.q[window.__simp.cur.pos]]'
+        rounds = s['n'] if t == 'drill' else len(s['parts'])
+        for i in range(rounds):
+            pg.wait_for_function(f'(()=>{{const s={S};return s._k=={i}&&document.querySelector(".kp")}})()', timeout=8000, polling=30)
+            pg.wait_for_timeout(30)
+            for ch in str(pg.evaluate(f'{S}._ans')): click(f'.kp[data-k="{ch}"]')
+            click('.kp[data-k="ok"]')
+        pg.wait_for_function('document.getElementById("bar").className.includes("good")', timeout=8000)
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

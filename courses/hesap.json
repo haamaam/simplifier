@@ -1,0 +1,201 @@
+{
+  "id": "hesap",
+  "title": "Zihinden hesap",
+  "sub": "Önce hızını ölç, sonra hesapçıların kısa yollarını öğren: soldan toplama, yuvarlayıp düzeltme, 11 ile çarpma, 5’le biten kareler, yüzde ve market sepeti. Sonunda yeniden ölç.",
+  "cat": "matematik",
+  "icon": "🧮",
+  "theme": "petrol",
+  "hero": "mental",
+  "flag": true,
+  "review": [
+    {"k": "Soldan topla", "v": "47 + 38: önce onlar (40 + 30 = 70), sonra birler (7 + 8 = 15): 85."},
+    {"k": "Yuvarla, düzelt", "v": "67 + 29 = 67 + 30 − 1 = 96. 98 × 7 = 700 − 14 = 686."},
+    {"k": "1000’den çıkar", "v": "Her basamağı 9’a, sonuncuyu 10’a tamamla: 1000 − 374 → 6, 2, 6 → 626."},
+    {"k": "11 ile çarp", "v": "53 × 11: uçlar 5 ve 3, ortaya 5 + 3 = 8 → 583. Toplam 10’u geçerse eldeyi sola ekle."},
+    {"k": "5’le biten kare", "v": "35²: 3 × 4 = 12, sonuna 25 → 1225."},
+    {"k": "5 ile çarp", "v": "×5 = ×10 ÷ 2. 86 × 5 = 860 ÷ 2 = 430."},
+    {"k": "Yüzde takası", "v": "50’nin %8’i = 8’in %50’si = 4. Kolay olan tarafı seç."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Neredesin?",
+      "desc": "İlerlemeyi görmek için önce ölç.",
+      "lessons": [
+        {
+          "id": "olc",
+          "title": "Hızını ölç",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "info", "h": "Başlamadan önce bir ölçüm", "b": "Şimdi 10 karışık soru gelecek: toplama, çıkarma, çarpım tablosu. Bildiğin gibi çöz, kâğıt kullanma.\nSüreni kaydedeceğiz. Kursun sonunda aynı türden sorularla yeniden ölçüp farkı göreceksin."},
+            {"t": "drill", "h": "İlk ölçüm", "kind": "base", "n": 10, "need": 6, "bench": "start", "ex": "Kaydedildi. Bu sayı kursun sonunda karşına çıkacak."},
+            {"t": "guess", "q": "47 + 38’i kafanda yaparken çoğu insan sağdan başlar: 7 + 8 = 15, elde 1… Hızlı hesapçılar nereden başlar?", "o": ["Onlardan: 40 + 30 = 70, sonra 15 eklenir", "Yine sağdan, sadece daha hızlı yaparlar", "Sayıları alt alta hayal ederler"], "a": 0, "sh": 1, "ex": "Kâğıtta sağdan başlamak mantıklı: sonucu soldan sağa yazamazsın. Kafada ise soldan başlamak, sonucun büyük kısmını hemen verir ve eldeyi aklında tutmak zorunda kalmazsın."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Toplama ve çıkarma",
+      "desc": "Soldan başla, yuvarla, tamamla.",
+      "lessons": [
+        {
+          "id": "soldan",
+          "title": "Soldan topla",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "chain", "h": "Önce onlar", "q": "47 + 38", "parts": [{"l": "40 + 30", "a": 70}, {"l": "7 + 8", "a": 15}, {"l": "70 + 15", "a": 85}], "ex": "Kafada sağdan gitmek, eldeyi tutarken sonucu da hatırlamayı gerektirir. Soldan gidince her adımda tek bir sayı aklında kalır."},
+            {"t": "chain", "h": "Çıkarmada da", "q": "83 − 46", "parts": [{"l": "83 − 40", "a": 43}, {"l": "43 − 6", "a": 37}], "ex": "Çıkarılanı parçala: önce onlar, sonra birler. Ödünç alma derdi kalmaz."},
+            {"t": "drill", "h": "Toplama turu", "kind": "add2", "n": 8, "need": 6, "ex": "Hepsinde birler toplamı 10’u geçiyordu, yani klasik yöntemde elde vardı."}
+          ]
+        },
+        {
+          "id": "yuvarla",
+          "title": "Yuvarla, düzelt",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Kasada 146 TL’ye 39 TL daha eklendi. En kolay nasıl toplarsın?", "o": ["146 + 40, sonra 1 çıkar", "6 + 9, sonra 4 + 3, sonra 1", "39’u 30 ve 9 diye ayır"], "a": 0, "sh": 1, "ex": "39 neredeyse 40. Yuvarlak sayıyı eklemek tek adım; sonra fazladan eklediğin 1’i geri al: 186 − 1 = 185."},
+            {"t": "chain", "h": "Fiyat etiketi gibi", "q": "274 + 198", "parts": [{"l": "274 + 200", "a": 474}, {"l": "474 − 2", "a": 472}], "ex": "‘…98’, ‘…99’ ile biten her sayı bir yuvarlak sayının kılık değiştirmiş hâlidir. Mağazaların 199 TL demesinin sebebi tam da bu: beyin ilk basamağa bakıp ‘yüz küsur’ diye okuyor."},
+            {"t": "drill", "h": "Yuvarlama turu", "kind": "addnear", "n": 8, "need": 6, "ex": "Önce yuvarla, sonra farkı geri al. Bu iki adım, eldeli toplamadan neredeyse her zaman hızlıdır."}
+          ]
+        },
+        {
+          "id": "paraustu",
+          "title": "Para üstü",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "1.000 TL verdin, hesap 374 TL. Kasiyer saymaya başlamadan para üstünü sen bilmek istiyorsun. En hızlı yol?", "o": ["Her basamağı 9’a, son basamağı 10’a tamamla: 6, 2, 6", "1000’den 374’ü alt alta çıkar", "374’e 600 ekle, sonra 26 daha"], "a": 0, "sh": 1, "ex": "3’ü 9’a tamamlayan 6, 7’yi 9’a tamamlayan 2, 4’ü 10’a tamamlayan 6: 626. Ödünç alma yok, soldan sağa söylenir."},
+            {"t": "chain", "h": "9, 9, 10", "q": "1.000 − 587", "parts": [{"l": "9 − 5", "a": 4}, {"l": "9 − 8", "a": 1}, {"l": "10 − 7", "a": 3}, {"l": "Para üstü", "a": 413}], "ex": "100’den çıkarırken de aynı: 100 − 37 → 9 − 3 = 6, 10 − 7 = 3 → 63. 500 ya da 200 ise önce 100’lük kısmı ayır: 500 − 374 = 100 + 26 → 126."},
+            {"t": "drill", "h": "Kasa turu", "kind": "change", "n": 8, "need": 6, "ex": "Bu yöntem çıkarılan sayının sıfırla bitmediği her durumda çalışır."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Çarpma",
+      "desc": "Parçala, kısa yolları tanı.",
+      "lessons": [
+        {
+          "id": "parcala",
+          "title": "Parçala",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "chain", "h": "Dikdörtgeni böl", "b": "47 × 6, eni 47 boyu 6 olan bir dikdörtgenin alanıdır. 47’yi 40 ve 7 diye bölersen iki kolay dikdörtgen olur.", "q": "47 × 6", "area": [40, 7, 6], "parts": [{"l": "40 × 6", "a": 240}, {"l": "7 × 6", "a": 42}, {"l": "240 + 42", "a": 282}], "ex": "Okulda alt alta yaptığın çarpma da aslında bu: önce birler, sonra onlar. Kafada sırayı ters çevirip büyük parçayla başlıyorsun."},
+            {"t": "chain", "h": "Bir tane daha", "q": "68 × 7", "area": [60, 8, 7], "parts": [{"l": "60 × 7", "a": 420}, {"l": "8 × 7", "a": 56}, {"l": "420 + 56", "a": 476}], "ex": "İki adım, her biri çarpım tablosu kadar kolay."},
+            {"t": "drill", "h": "Çarpma turu", "kind": "mul1", "n": 8, "need": 6, "ex": "Her soruda aynı iki adım: onlar × sayı, birler × sayı, topla."}
+          ]
+        },
+        {
+          "id": "onbir",
+          "title": "11 ile çarp",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "53 × 11 = 583, 27 × 11 = 297, 44 × 11 = 484. Ortadaki rakam nereden geliyor?", "o": ["İki rakamın toplamı: 5+3, 2+7, 4+4", "İki rakamın çarpımı", "Her seferinde 8, 9, 8 tesadüf"], "a": 0, "sh": 1, "ex": "53 × 11 = 53 × 10 + 53 = 530 + 53. Toplarken 5 ve 3 yan yana gelir, ortada 5 + 3 oluşur. Uçlar aynı kalır, ortaya toplam girer."},
+            {"t": "chain", "h": "Elde varsa", "q": "78 × 11", "parts": [{"l": "7 + 8", "a": 15}, {"l": "Ortaya 5, elde 1 sola: 7 + 1", "a": 8}, {"l": "78 × 11", "a": 858}], "ex": "Toplam 10’u geçince 1’i soldaki rakama ekle: 7|15|8 → 858."},
+            {"t": "drill", "h": "11 turu", "kind": "x11", "n": 8, "need": 6, "ex": "Bunu bir kez öğrendin; artık hiç unutmazsın."}
+          ]
+        },
+        {
+          "id": "kisayol",
+          "title": "5’ler ve kareler",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "chain", "h": "5 ile çarpmak", "b": "5, 10’un yarısıdır. Önce 10’la çarp, sonra ikiye böl.", "q": "86 × 5", "parts": [{"l": "86 × 10", "a": 860}, {"l": "860 ÷ 2", "a": 430}], "ex": "Tek sayılarda da çalışır: 47 × 5 = 470 ÷ 2 = 235."},
+            {"t": "drill", "h": "5 turu", "kind": "x5", "n": 6, "need": 5, "ex": "Aynı fikir 25 için de geçerli: ×25 = ×100 ÷ 4."},
+            {"t": "guess", "q": "15² = 225, 25² = 625, 35² = 1225. Baştaki 2, 6, 12 nereden geliyor?", "o": ["Onlar basamağı × bir fazlası: 1×2, 2×3, 3×4", "Onlar basamağının karesi", "Onlar basamağı × 5"], "a": 0, "sh": 1, "ex": "Kural: 5’le biten bir sayının karesi, ‘onlar × (onlar + 1)’ ve ardına 25. 75² → 7 × 8 = 56 → 5625."},
+            {"t": "drill", "h": "Kare turu", "kind": "sq5", "n": 6, "need": 5, "ex": "(10a + 5)² = 100·a(a + 1) + 25. Hile değil, cebir."}
+          ]
+        },
+        {
+          "id": "yakin",
+          "title": "Yuvarlak sayıya yakın",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "chain", "h": "Biraz eksik", "q": "98 × 7", "parts": [{"l": "100 × 7", "a": 700}, {"l": "2 × 7", "a": 14}, {"l": "700 − 14", "a": 686}], "ex": "98, 100’den 2 eksik; yani 7 tane 2 fazla saydın. Geri al."},
+            {"t": "mcq", "q": "Etiketinde 49 TL yazan üründen 6 tane alıyorsun. Kafada hangisi en hızlı?", "o": ["50 × 6 = 300, sonra 6 çıkar: 294", "40 × 6 + 9 × 6", "49 + 49 + 49 + 49 + 49 + 49"], "a": 0, "sh": 1, "ex": "Üçü de doğru sonucu verir, ama ilki iki kolay adım."},
+            {"t": "drill", "h": "Yakın sayılar turu", "kind": "near", "n": 8, "need": 6, "ex": "101 × 6 gibi fazlalıklarda da aynı: 600 + 6."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Günlük hayat",
+      "desc": "Yüzde, indirim, market fişi.",
+      "lessons": [
+        {
+          "id": "yuzde",
+          "title": "Yüzdeyi kafadan bul",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "info", "h": "Üç yapı taşı", "b": "**%10**: virgülü bir sola kaydır. 340’ın %10’u 34.\n**%5**: %10’un yarısı. 17.\n**%1**: virgülü iki sola. 3,4.\nGerisi bunlardan kurulur: %15 = %10 + %5, %20 = %10 × 2, %25 = dörtte biri, %50 = yarısı."},
+            {"t": "chain", "h": "Bahşiş", "b": "Restoranda hesap 340 TL, %15 bahşiş bırakmak istiyorsun.", "q": "340 TL’nin %15’i", "parts": [{"l": "%10", "a": 34}, {"l": "%5 (yarısı)", "a": 17}, {"l": "34 + 17", "a": 51}], "ex": "İki adım, hesap makinesi yok."},
+            {"t": "guess", "q": "25 TL’nin %16’sını mı hesaplamak daha kolay, 16 TL’nin %25’ini mi?", "o": ["İkisi aynı sonucu verir: 4", "25’in %16’sı daha büyük", "16’nın %25’i daha büyük"], "a": 0, "sh": 1, "ex": "a’nın %b’si = a × b ÷ 100 = b’nin %a’sı. Zor görünen yüzdeyi takasla kolaya çevir: 50’nin %8’i = 8’in yarısı = 4."},
+            {"t": "drill", "h": "Yüzde turu", "kind": "pct", "n": 8, "need": 6, "ex": "Bazı sorularda takas işe yarıyordu: %12 ile 50 → 12’nin yarısı."}
+          ]
+        },
+        {
+          "id": "indirim",
+          "title": "İndirim tuzağı",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Vitrinde ‘%30 indirim, kasada %20 daha!’ yazıyor. Toplam indirim kaç?", "o": ["%44", "%50", "%25"], "a": 0, "sh": 1, "ex": "İkinci indirim, indirimli fiyat üzerinden yapılır. 100 TL → %30 indirimle 70 → 70’in %20’si 14 → 56 TL. Toplam indirim %44."},
+            {"t": "chain", "h": "Adım adım", "q": "800 TL, %30 + %20", "parts": [{"l": "800’ün %30’u", "a": 240}, {"l": "800 − 240", "a": 560}, {"l": "560’ın %20’si", "a": 112}, {"l": "Ödenecek", "a": 448}], "ex": "Tek indirimli fiyat için kısa yol: %30 indirim = %70’ini ödemek. 800 × 0,7 = 560."},
+            {"t": "drill", "h": "Kasada", "kind": "disc", "n": 6, "need": 5, "ex": "%25 indirim: dörtte birini çıkar. %40: %10’u bul, 4’le çarp, çıkar ya da %60’ını hesapla."}
+          ]
+        },
+        {
+          "id": "sepet",
+          "title": "Market fişi",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Sepette 5 ürün var: 34,90 · 12,50 · 58,75 · 7,95 · 21,90. Kasaya gelmeden toplamı tahmin etmek istiyorsun. En iyi yol?", "o": ["Her birini en yakın 5’e yuvarla, sonra topla", "Kuruşları atıp sadece lirayı topla", "En pahalı ürünü 5’le çarp"], "a": 0, "sh": 1, "ex": "35 + 10 + 60 + 10 + 20 = 135; gerçek toplam 136. Yuvarlarken bazıları yukarı, bazıları aşağı gider, hatalar birbirini götürür. Kuruşları atarsan hep aşağı yuvarlamış olursun ve tahminin sistemli olarak düşük kalır."},
+            {"t": "drill", "h": "Fiş turu", "b": "Fişin toplamını %5 içinde tahmin et.", "kind": "cart", "n": 4, "need": 3, "tol": 0.05, "ex": "Kasada fazla çekilmiş bir ürünü fark etmenin en kolay yolu bu tahmindir."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Yeniden ölç",
+      "desc": "Ne kadar ilerledin?",
+      "lessons": [
+        {
+          "id": "karma",
+          "title": "Karışık tur",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "drill", "h": "Hepsi bir arada", "b": "Hangi kısa yolu kullanacağına sen karar ver.", "kind": "mix", "n": 10, "need": 7, "ex": "Asıl beceri bu: soruya bakınca hangi yolun kısa olduğunu görmek."},
+            {"t": "tf", "items": [
+              {"s": "‘Matematik kafası’ doğuştandır; zihinden hesap pratikle pek gelişmez.", "v": false, "ex": "Zihinden hesap hızı kısa yollar ve tekrarla belirgin şekilde artar. Hızlı hesapçıların çoğu sadece daha çok kalıp tanır."},
+              {"s": "Kafada hesap yaparken ara sonuçları sesli söylemek hataları azaltır.", "v": true, "ex": "Çalışan bellek aynı anda birkaç sayıyı tutabilir. Ara sonucu söylemek onu ‘kaydeder’ ve sonraki adıma yer açar."}
+            ]}
+          ]
+        },
+        {
+          "id": "sonolcum",
+          "title": "Son ölçüm",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "drill", "h": "Aynı türden 10 soru", "b": "İlk derstekiyle aynı karışım: toplama, çıkarma, çarpım tablosu, iki basamaklı × tek basamaklı.", "kind": "base", "n": 10, "need": 6, "bench": "end", "ex": "Hız, öğrendiğin kısa yolları her gün birkaç dakika kullanınca kalıcı olur."},
+            {"t": "mission", "h": "Günlük 5 dakika", "b": "Bir hafta boyunca:", "list": ["Markette sepetin toplamını kasadan önce tahmin et", "Restoranda bahşişi ve kişi başı payı kafadan hesapla", "Gördüğün iki basamaklı plakaları 11 ile çarp", "Bu kursun karışık turunu günde bir kez yap"], "tip": "Bir hafta sonra son ölçümü tekrar yap: süren kaydedilmeye devam ediyor."}
+          ]
+        }
+      ]
+    }
+  ]
+}
