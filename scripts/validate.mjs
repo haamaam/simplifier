@@ -13,8 +13,9 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
 let RKK_ = null; const RKK = () => RKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/cube.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RKCORE*/'), src.indexOf('/*RKCORE-END*/')) + ';return {rkNew,rkDo,rkGoal,rkParse};')(); })();
 let RNK_ = null; const RNK = () => RNK_ ||= (() => { const src = readFileSync(new URL('../src/mods/color.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RNCORE*/'), src.indexOf('/*RNCORE-END*/')) + ';return {RNP,rnMix,rnHexIn,rnCR,rnHsl};')(); })();
+let RBK_ = null; const RBK = () => RBK_ ||= (() => { const src = readFileSync(new URL('../src/mods/robot.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RBCORE*/'), src.indexOf('/*RBCORE-END*/')) + ';return {rbWorld,rbRun,rbCount};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -280,6 +281,21 @@ function checkStep(where, s) {
       break; }
     case 'rate': if (!(s.sec >= 20 && s.sec <= 120)) err(where, 'rate: sec 20-120'); break;
     case 'reso': { const a = f => 2 + 12 / (1 + Math.pow((f - 6) / 2.2, 2)); if (!(s.min > 2 && s.min < 14)) err(where, 'reso: min 2-14'); else if (a(s.start || 14) >= s.min) err(where, 'reso: başlangıç zaten hedefte'); break; }
+    case 'robot': {
+      const K = RBK();
+      if (!Array.isArray(s.map) || !s.map.length) { err(where, 'robot: map gerekli'); break; }
+      const all = s.map.join('');
+      if ((all.match(/S/g) || []).length !== 1 || (all.match(/G/g) || []).length !== 1) err(where, 'robot: tam bir S ve bir G olmalı');
+      if (/[^#.SG*]/.test(all)) err(where, 'robot: haritada bilinmeyen karakter');
+      const W = K.rbWorld(s.map, s.dir), cmds = s.cmds || ['F', 'L', 'R'];
+      const used = P => P.flatMap(n => [n.k, ...[n.b, n.a, n.e].filter(Boolean).flatMap(used)]);
+      if (!Array.isArray(s.sol)) { err(where, 'robot: sol gerekli'); break; }
+      const u = [...new Set(used(s.sol))].filter(k => !cmds.includes(k)); if (u.length) err(where, `robot: sol izin verilmeyen blok kullanıyor: ${u}`);
+      const r = K.rbRun(W, s.sol); if (!r.ok) err(where, `robot: sol çalışmıyor (${r.fail})`);
+      if (s.max && K.rbCount(s.sol) > s.max) err(where, `robot: sol ${K.rbCount(s.sol)} blok, max ${s.max}`);
+      if (s.prog && K.rbRun(W, s.prog).ok) err(where, 'robot: düzeltilecek program zaten çalışıyor');
+      const R0 = []; s.map.forEach(r2 => { if (r2.length !== s.map[0].length) R0.push(1); }); if (R0.length) err(where, 'robot: satırlar aynı uzunlukta olmalı');
+      break; }
     case 'mix': {
       const K = RNK(), pal = s.pal || ['Y', 'R', 'B', 'W', 'K'];
       if (!s.rec || !Object.keys(s.rec).length) { err(where, 'mix: rec gerekli'); break; }
@@ -501,7 +517,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

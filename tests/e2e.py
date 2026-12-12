@@ -273,6 +273,11 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t == 'robot':
+        pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];s._fast=1;s._set(s.sol)}')
+        click('#rbrun')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('robot geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t in ('mix', 'rgb', 'contrast', 'kelvin'):
         pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];s._set(s._ans)}')
         click('#rnok' if t == 'mix' else '#main')

@@ -1,0 +1,949 @@
+{
+  "id": "program",
+  "title": "İlk programın",
+  "sub": "Bir robotu bloklarla programla: sıra, hata ayıklama, döngü, iç içe döngü, koşul ve labirentten çıkan tek bir kural. Her programın ilk düşünce yolu bu.",
+  "cat": "teknoloji",
+  "icon": "🤖",
+  "theme": "petrol",
+  "hero": "robot",
+  "flag": true,
+  "review": [
+    {
+      "k": "Sıra",
+      "v": "Bilgisayar komutları tam yazıldığı sırayla, hiç yorum katmadan yapar."
+    },
+    {
+      "k": "Hata ayıklama",
+      "v": "Programı adım adım izle; ilk yanlış hamleyi bul ve sadece onu düzelt."
+    },
+    {
+      "k": "Döngü",
+      "v": "Tekrar eden kısmı bir kez yaz, kaç kez olacağını söyle."
+    },
+    {
+      "k": "Koşul",
+      "v": "“Eğer önü duvarsa…”: program haritayı bilmeden karar verir."
+    },
+    {
+      "k": "Genel çözüm",
+      "v": "İyi bir program tek bir haritayı değil, benzer bütün haritaları çözer."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Sıra ve hata",
+      "desc": "Komutlar ve hata ayıklama",
+      "lessons": [
+        {
+          "id": "sira",
+          "title": "Sırayla",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Robot doğuya (sağa) bakıyor. “Sağa dön, sağa dön” dersen nereye bakar?",
+              "o": [
+                "Batıya (sola)",
+                "Güneye (aşağı)",
+                "Doğuya"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "İki kez sağa dönmek geri dönmektir. Robotun yönünü takip etmek, programlamadaki ilk beceri: bilgisayarın “durumunu” kafanda tutmak."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S...G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "cmds": [
+                "F"
+              ],
+              "b": "Robot okun gösterdiği yöne bakıyor. Bloklara dokunarak program yaz, sonra Çalıştır.",
+              "ex": "Dört komut, dört adım. Bilgisayar ne yazdıysan onu yapar: ne eksik, ne fazla."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S.#",
+                "#.#",
+                "#.G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "L"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R"
+              ],
+              "b": "Dönüşler robotun kendi yönüne göre: “sağa dön”, robotun sağına.",
+              "hint": "Robotun yerine kendini koy: aşağı inerken robotun sağı ekranın soluna düşer.",
+              "ex": "Yön, programın “durumu”: her komut onu değiştirir."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S.*.",
+                "##.#",
+                "G..#"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R"
+              ],
+              "b": "Yıldızı topla, sonra bayrağa git.",
+              "ex": "Hedefe gitmek yetmiyor: programın her işi yapması gerekiyor."
+            }
+          ]
+        },
+        {
+          "id": "hata",
+          "title": "Hata ayıkla",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Hata, bilgisayarın değil",
+              "b": "Program çalışmazsa bilgisayar “yanlış anlamış” değildir: tam yazdığını yapmıştır. Çalıştır, robotu izle ve **ilk** yanlış hareketi bul. Sadece onu düzelt, yeniden dene."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S.#",
+                "#.#",
+                "#.G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "L"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R"
+              ],
+              "prog": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "q": "Bu program çalışmıyor",
+              "b": "Çalıştır, robotun nerede şaştığını gör ve o bloğu düzelt. Silmek için ✕.",
+              "hint": "Son dönüşe bak. Robot aşağıya inerken hangi yöne dönmesi gerekir?",
+              "ex": "Tek bir blok. Gerçek programlarda da hataların çoğu küçük ve tek yerde."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S..#",
+                "##.#",
+                "##.G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "L"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R"
+              ],
+              "prog": [
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "F"
+                },
+                {
+                  "k": "L"
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "q": "Bir adım eksik",
+              "b": "Bu programda bir blok eksik. Robotu izle.",
+              "hint": "Robot aşağı inerken kaç adım atıyor, kaç adım atması gerekiyor? Eksik bloğu yerine eklemek için önce silip yeniden yazabilirsin.",
+              "ex": "Eksik bir adım robotu duvara çarptırdı."
+            },
+            {
+              "t": "mcq",
+              "q": "Arkadaşının programı çalışmıyor. En iyi ilk adım hangisi?",
+              "o": [
+                "Programı adım adım izleyip ilk yanlış olan adımı bulmak",
+                "Programı baştan yazmak",
+                "Rastgele bir yeri değiştirip denemek"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Baştan yazmak doğru kısımları da çöpe atar; rastgele değiştirmek yeni hatalar ekler."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Döngüler",
+      "desc": "Tekrarla ve iç içe",
+      "lessons": [
+        {
+          "id": "dongu",
+          "title": "Döngü",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "robot",
+              "map": [
+                "S........G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "rep",
+                  "n": 9,
+                  "b": [
+                    {
+                      "k": "F"
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "rep"
+              ],
+              "max": 2,
+              "b": "Uzun koridor ama en fazla **2 blok** kullanabilirsin.",
+              "hint": "Tekrarla bloğunu ekle, içine İleri koy, sonra sayıya dokunarak kaç kez olacağını ayarla.",
+              "ex": "Tek bir “İleri” ve onu kaç kez yapacağını söyleyen bir döngü."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S.####",
+                "#..###",
+                "##..##",
+                "###..#",
+                "####.G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "rep",
+                  "n": 4,
+                  "b": [
+                    {
+                      "k": "F"
+                    },
+                    {
+                      "k": "R"
+                    },
+                    {
+                      "k": "F"
+                    },
+                    {
+                      "k": "L"
+                    }
+                  ]
+                },
+                {
+                  "k": "F"
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "rep"
+              ],
+              "max": 6,
+              "b": "Merdiven. Tekrar eden kalıbı bul.",
+              "hint": "Bir basamak: ileri, sağa dön, ileri, sola dön. Bunu tekrarla, sonra bir adım daha.",
+              "ex": "Kalıbı görmek, döngünün yarısı. Döngüden sonra gelen bloğa da dikkat: dışarıda kalmalı."
+            },
+            {
+              "t": "mcq",
+              "q": "Neden aynı bloğu 9 kez yazmak yerine döngü kullanılır?",
+              "o": [
+                "Kısa olur ve değişince tek yerden değiştirirsin",
+                "Robot daha hızlı gider",
+                "Döngüsüz program çalışmaz"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "10 adımlık koridor için tek sayıyı değiştirmek yeter. 9 kez kopyalanmış bir kodda bir tanesini unutmak çok kolay."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S.*.*.*.G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "rep",
+                  "n": 4,
+                  "b": [
+                    {
+                      "k": "F"
+                    },
+                    {
+                      "k": "F"
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "rep"
+              ],
+              "max": 3,
+              "b": "Yıldızları topla.",
+              "ex": "Döngünün içinde birden fazla blok olabilir."
+            }
+          ]
+        },
+        {
+          "id": "icice",
+          "title": "İç içe döngü",
+          "tag": "Yap",
+          "mins": 10,
+          "steps": [
+            {
+              "t": "mcq",
+              "q": "“Tekrarla 3 kez { Tekrarla 4 kez { İleri } }” robotu kaç adım ilerletir?",
+              "o": [
+                "12",
+                "7",
+                "4"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "İçteki döngü her seferinde baştan 4 kez çalışır: 3 × 4."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S***",
+                "****",
+                "****",
+                "****",
+                "G###"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "rep",
+                  "n": 2,
+                  "b": [
+                    {
+                      "k": "rep",
+                      "n": 3,
+                      "b": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    },
+                    {
+                      "k": "R"
+                    },
+                    {
+                      "k": "F"
+                    },
+                    {
+                      "k": "R"
+                    },
+                    {
+                      "k": "rep",
+                      "n": 3,
+                      "b": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    },
+                    {
+                      "k": "L"
+                    },
+                    {
+                      "k": "F"
+                    },
+                    {
+                      "k": "L"
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "rep"
+              ],
+              "max": 11,
+              "b": "Bütün yıldızları topla. Bir satırı sağa, bir satırı sola gidiyorsun.",
+              "hint": "Bir tur: 3 ileri, sağ, ileri, sağ, 3 ileri, sol, ileri, sol. Bunu 2 kez tekrarla. İç döngüyle “3 ileri”yi tek blok yap.",
+              "ex": "İç içe döngü: büyük kalıbın içindeki küçük kalıp."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S...##....##G",
+                "###.##.##.##.",
+                "###....##...."
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "rep",
+                  "n": 2,
+                  "b": [
+                    {
+                      "k": "rep",
+                      "n": 3,
+                      "b": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    },
+                    {
+                      "k": "R"
+                    },
+                    {
+                      "k": "rep",
+                      "n": 2,
+                      "b": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    },
+                    {
+                      "k": "L"
+                    },
+                    {
+                      "k": "rep",
+                      "n": 3,
+                      "b": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    },
+                    {
+                      "k": "L"
+                    },
+                    {
+                      "k": "rep",
+                      "n": 2,
+                      "b": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    },
+                    {
+                      "k": "R"
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "rep"
+              ],
+              "max": 13,
+              "b": "Kare dalga gibi bir yol. En fazla 13 blok.",
+              "hint": "Bir dalga: 3 ileri, sağ, 2 ileri, sol, 3 ileri, sol, 2 ileri, sağ. Dalga iki kez tekrar ediyor; “3 ileri”yi de bir iç döngüyle tek blok yap.",
+              "ex": "Büyük kalıp (dalga) ve içindeki küçük kalıp (3 ileri)."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Bir döngünün içine başka bir döngü koyabilirsin.",
+                  "v": true,
+                  "ex": "Takvim gibi: 12 ay, her ayda yaklaşık 30 gün."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Koşullar",
+      "desc": "Eğer ve labirent",
+      "lessons": [
+        {
+          "id": "kosul",
+          "title": "Eğer",
+          "tag": "Yap",
+          "mins": 10,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Robotun gözü",
+              "b": "Robot önündeki kareye bakabilir. **Eğer** bloğu bir soruyla başlar: “önü duvarsa…”. Cevap evetse ilk kutudakini, değilse “değilse” kutusundakini yapar. **Hedefe kadar tekrarla** bloğu robot bayrağa varana kadar içindekini tekrarlar. Soruya dokunarak başka bir soru seçebilirsin."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S....",
+                "####.",
+                "..G#.",
+                ".###.",
+                "....."
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "until",
+                  "b": [
+                    {
+                      "k": "if",
+                      "c": "wall",
+                      "a": [
+                        {
+                          "k": "R"
+                        }
+                      ],
+                      "e": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "until",
+                "if"
+              ],
+              "max": 4,
+              "b": "Uzun, dönen bir yol. Ama en fazla **4 blok**. Saymak yerine robota baktır.",
+              "hint": "Hedefe kadar tekrarla { Eğer önü duvarsa { sağa dön } değilse { ileri } }.",
+              "ex": "Program yolun uzunluğunu bilmiyor; her adımda bakıp karar veriyor."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S....",
+                "####.",
+                "G...."
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "until",
+                  "b": [
+                    {
+                      "k": "if",
+                      "c": "wall",
+                      "a": [
+                        {
+                          "k": "R"
+                        }
+                      ],
+                      "e": [
+                        {
+                          "k": "F"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "until",
+                "if"
+              ],
+              "max": 4,
+              "q": "Başka bir harita",
+              "b": "Aynı programı bu haritada dene.",
+              "ex": "Aynı program farklı haritada da çalıştı. Koşullu program genel bir çözüm: sayılara değil, duruma bakıyor."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "“Tekrarla 9 kez” ile yazılmış bir program, yolu 12 kare olan bir koridorda da çalışır.",
+                  "v": false,
+                  "ex": "Sabit sayılı döngü haritayı bilmeyi gerektirir. “Hedefe kadar” ve “eğer” bunu gerektirmez."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "labirent",
+          "title": "Labirent",
+          "tag": "Yap",
+          "mins": 10,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Sağ el kuralı",
+              "b": "Bir labirentte **sağ elini duvara koy ve hiç kaldırma**: çıkışa varırsın (duvarları birbirine bağlı labirentlerde). Robot için:\n**Eğer sağı boşsa** sağa dön ve ilerle,\n**değilse eğer önü duvarsa** sola dön,\n**değilse** ilerle."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S..#G",
+                "#.#..",
+                "#.#.#",
+                "#...#",
+                "###.#"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "until",
+                  "b": [
+                    {
+                      "k": "if",
+                      "c": "rfree",
+                      "a": [
+                        {
+                          "k": "R"
+                        },
+                        {
+                          "k": "F"
+                        }
+                      ],
+                      "e": [
+                        {
+                          "k": "if",
+                          "c": "wall",
+                          "a": [
+                            {
+                              "k": "L"
+                            }
+                          ],
+                          "e": [
+                            {
+                              "k": "F"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "until",
+                "if"
+              ],
+              "max": 8,
+              "b": "Sağ el kuralını yaz.",
+              "hint": "Hedefe kadar tekrarla { Eğer sağı boşsa { sağa dön, ileri } değilse { Eğer önü duvarsa { sola dön } değilse { ileri } } }. Eğer bloğunun sorusuna dokunarak “sağı boşsa”yı seç.",
+              "ex": "Robot çıkmaz sokaklara da girdi ama hep geri çıktı: kural kaybolmayı imkânsız kılıyor."
+            },
+            {
+              "t": "robot",
+              "map": [
+                "S.#...",
+                ".##.#.",
+                "......",
+                "#.##.#",
+                "#..#.G"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "until",
+                  "b": [
+                    {
+                      "k": "if",
+                      "c": "rfree",
+                      "a": [
+                        {
+                          "k": "R"
+                        },
+                        {
+                          "k": "F"
+                        }
+                      ],
+                      "e": [
+                        {
+                          "k": "if",
+                          "c": "wall",
+                          "a": [
+                            {
+                              "k": "L"
+                            }
+                          ],
+                          "e": [
+                            {
+                              "k": "F"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "until",
+                "if"
+              ],
+              "max": 8,
+              "q": "Daha büyük bir labirent",
+              "b": "Aynı kural burada da çalışır mı?",
+              "ex": "Aynı yedi blok, başka bir labirent. Algoritma: her durumda çalışan adım adım yöntem."
+            },
+            {
+              "t": "mcq",
+              "q": "Sağ el kuralı her zaman en kısa yolu bulur mu?",
+              "o": [
+                "Hayır: çıkışı bulur ama çoğu zaman dolanarak",
+                "Evet, her zaman en kısa yol",
+                "Sadece kare labirentlerde"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Garanti bir yöntem ile en iyi yöntem farklı şeyler. Harita uygulamaları en kısa yolu bulmak için başka algoritmalar kullanır."
+            }
+          ]
+        },
+        {
+          "id": "sinav",
+          "title": "Sınav",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "robot",
+              "map": [
+                "S..*..",
+                "#####.",
+                "G*...*"
+              ],
+              "dir": "E",
+              "sol": [
+                {
+                  "k": "rep",
+                  "n": 5,
+                  "b": [
+                    {
+                      "k": "F"
+                    }
+                  ]
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "rep",
+                  "n": 2,
+                  "b": [
+                    {
+                      "k": "F"
+                    }
+                  ]
+                },
+                {
+                  "k": "R"
+                },
+                {
+                  "k": "rep",
+                  "n": 5,
+                  "b": [
+                    {
+                      "k": "F"
+                    }
+                  ]
+                }
+              ],
+              "cmds": [
+                "F",
+                "L",
+                "R",
+                "rep",
+                "until",
+                "if"
+              ],
+              "max": 8,
+              "b": "İpucu yok. Yıldızları topla.",
+              "ex": "Sayılı döngüyle de, koşulla da çözülebilir."
+            },
+            {
+              "t": "mcq",
+              "q": "Bu program ne yapar? “Hedefe kadar tekrarla { İleri }” ve önde bir duvar var.",
+              "o": [
+                "Robot duvara çarpar ve program durur",
+                "Robot duvarı görüp döner",
+                "Hiçbir şey yapmaz"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Programda “dön” diye bir şey yok: bilgisayar sağduyu kullanmaz, sadece yazılanı yapar."
+            },
+            {
+              "t": "mcq",
+              "q": "Bir döngünün hiç bitmemesine ne denir ve neden tehlikelidir?",
+              "o": [
+                "Sonsuz döngü: program donar, başka bir şey yapamaz",
+                "Hata ayıklama: program yavaşlar",
+                "Koşul: program durur"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Uygulamalar “yanıt vermiyor” dediğinde çoğu zaman içeride bitmeyen bir döngü vardır."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
