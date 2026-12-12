@@ -17,17 +17,18 @@
 </head>
 <body>
 <div id="lib">
-  <header class="hero libhero"><div class="wrap"><h1>Simplifier</h1><p class="sub">Herhangi bir konuyu sıfırdan, adım adım öğren.</p>
+  <header class="hero libhero"><div class="wrap"><h1>Simplifier</h1><p class="sub">Herhangi bir konuyu sıfırdan, adım adım öğren.</p><button class="nout" id="nout" hidden></button>
     <input id="search" type="search" placeholder="Ne öğrenmek istersin?" aria-label="Kurs ara" autocomplete="off"></div></header>
   <section class="wrap" id="flag"></section>
   <nav class="chips" id="chips" aria-label="Kategoriler"></nav>
   <main class="wrap"><p class="loadmsg" id="loadmsg" hidden></p><div id="cont"></div><div class="cl" id="clist"></div></main>
-  <footer class="wrap foot"><p id="libabout"></p><button class="link" id="snd"></button></footer>
+  <footer class="wrap foot"><p id="libabout"></p><button class="link" id="snd"></button> · <button class="link" id="nall">Notlarım</button></footer>
 </div>
 <div id="feed" hidden><button class="icon fclose" id="fclose" aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="fd" id="fd"></div></div>
 <div id="home" hidden>
   <header class="hero">
     <div class="wrap">
+      <button class="icon hnote" id="hnote" aria-label="Bu kursa not bırak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
       <a class="back" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Kurslar</a>
       <h1 id="ttl"></h1>
       <p class="sub" id="sub"></p>
@@ -42,7 +43,7 @@
   </footer>
 </div>
 <div id="lesson" hidden>
-  <div class="ltop"><button class="icon" id="close" aria-label="Dersten çık"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="track"><i id="prog"></i></div><span class="xp" id="lxp"></span></div>
+  <div class="ltop"><button class="icon" id="close" aria-label="Dersten çık"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="track"><i id="prog"></i></div><span class="xp" id="lxp"></span><button class="icon lnote" id="lnote" aria-label="Bu sayfaya not bırak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button></div>
   <section class="stage" id="stage" aria-live="polite"></section>
   <div class="lbar" id="bar"></div>
 </div>
