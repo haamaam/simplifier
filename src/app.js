@@ -151,11 +151,14 @@ function renderLib(){
   $('snd').textContent='Sesler: '+(SOUND?'açık':'kapalı');}
 
 /* short-facts feed: full-screen cards, swiped vertically; facts, guess questions and true/false */
-const FEED={cards:[],next:0,busy:false};
-function feedPos(v){try{if(v===undefined)return +localStorage.getItem('simplifier-feed')||0;localStorage.setItem('simplifier-feed',v);}catch(e){return 0;}}
+const FEED={cards:[],src:[],next:0,busy:false,at:0,jump:-1};
+/* position = the card on screen: its file and its place in that file, so the feed resumes there */
+function feedPos(v){try{if(v===undefined)return [+localStorage.getItem('simplifier-feed')||0,+localStorage.getItem('simplifier-feed-k')||0];localStorage.setItem('simplifier-feed',v[0]);localStorage.setItem('simplifier-feed-k',v[1]);}catch(e){return [0,0];}}
 function feedLoad(){if(FEED.busy)return;const fs=DATA.feed.files;if(!fs.length)return;FEED.busy=true;
-  const f=fs[FEED.next%fs.length];FEED.next++;
-  fetch('k/'+f).then(r=>r.json()).then(cs=>{FEED.busy=false;feedAdd(cs);}).catch(()=>{FEED.busy=false;});}
+  const fi=FEED.next%fs.length;FEED.next++;
+  fetch('k/'+fs[fi]).then(r=>r.json()).then(cs=>{FEED.busy=false;FEED.src.push(...cs.map((_,k)=>[fi,k]));feedAdd(cs);
+    if(FEED.jump>0){const el=$('fd').children[FEED.jump];if(el)$('fd').scrollTop=el.offsetTop;}FEED.jump=-1;}).catch(()=>{FEED.busy=false;});}
+function feedGo(d){const el=$('fd').children[FEED.at+d];if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function feedCard(c,n){const th=THEME[c.th]||THEME.mor;
   let body='';
   if(c.t==='i')body=`<h3>${esc(c.h)}</h3><p>${fmt(c.b)}</p>`;
@@ -172,9 +175,9 @@ function feedAdd(cs){const fd=$('fd'),start=FEED.cards.length;FEED.cards.push(..
     FEED.io.observe(el);});}
 function showFeed(){$('lib').hidden=true;$('home').hidden=true;$('feed').hidden=false;document.title='Kısa bilgiler';
   if(FEED.io)return;
-  FEED.next=feedPos()%Math.max(1,DATA.feed.files.length);
-  FEED.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=+e.target.dataset.n;
-    if(n>=FEED.cards.length-4)feedLoad();if(n%150===149)feedPos(FEED.next);}),{root:$('fd'),threshold:0.6});
+  const [f,k]=feedPos();FEED.next=f%Math.max(1,DATA.feed.files.length);FEED.jump=k;
+  FEED.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=+e.target.dataset.n;FEED.at=n;$('fprev').hidden=!n;
+    if(FEED.src[n])feedPos(FEED.src[n]);if(n>=FEED.cards.length-4)feedLoad();}),{root:$('fd'),threshold:0.6});
   feedLoad();}
 function setTheme(t){const r=document.documentElement;[...r.classList].forEach(k=>{if(k.startsWith('t-'))r.classList.remove(k)});if(t)r.classList.add('t-'+t);}
 function loadCourse(meta){if(LOADED[meta.id])return Promise.resolve(LOADED[meta.id]);
@@ -426,12 +429,12 @@ function finish(){
   bar({main:{l:finished?'Yola dön':'Devam',on:home}});
 }
 
-document.addEventListener('keydown',e=>{if(e.repeat||$('lesson').hidden)return;const k=e.key.toLowerCase();
+document.addEventListener('keydown',e=>{if(!$('feed').hidden&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();feedGo(e.key==='ArrowUp'?-1:1);return;}if(e.repeat||$('lesson').hidden)return;const k=e.key.toLowerCase();
   if(e.key==='Escape'){home();return;}
   if(e.code==='Space'&&$('pad')){e.preventDefault();hitPad($('pad'),'tap');}
   else if(k==='f'&&$('pk'))hitPad($('pk'),'kk');else if(k==='j'&&$('ps'))hitPad($('ps'),'sn');});
 on('close',home);
-on('fclose',()=>{feedPos(FEED.next);location.hash='';});
+on('fclose',()=>{location.hash='';});on('fprev',()=>feedGo(-1));
 let armed=0;
 on('reset',()=>{const b=$('reset');if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='İlerlemeyi sıfırla';},3000);b.textContent='Emin misin? Tekrar dokun';return;}
   clearTimeout(armed);armed=0;S.done=[];S.xp=0;S.last='';S.streak=0;S.rev={};save();b.textContent='İlerlemeyi sıfırla';renderHome();});

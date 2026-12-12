@@ -17,7 +17,7 @@ const { courses: all, errs } = loadCourses(root);
 // (facts, guess questions, true/false) for the swipeable "Kısa bilgiler" feed.
 const courses = all.filter(c => c.flag);
 function feedCards(c) {
-  const out = [], base = { c: c.title, i: c.icon || '', th: c.theme };
+  const out = [], base = { c: c.title, id: c.id, i: c.icon || '', th: c.theme };
   for (const l of c.units.flatMap(u => u.lessons)) for (const s of l.steps) {
     if (s.t === 'info' && s.h && s.b && !s.w) out.push({ ...base, t: 'i', h: s.h, b: s.b });
     else if ((s.t === 'guess' || s.t === 'mcq' || s.t === 'fill') && s.o && s.ex) out.push({ ...base, t: 'q', q: s.q.replace('___', '…'), o: s.o, a: s.a, ex: s.ex });

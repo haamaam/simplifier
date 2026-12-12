@@ -266,7 +266,14 @@ try:
             ok(q.locator('.fx').is_visible(), 'akışta soru cevaplanınca açıklama çıkıyor')
             before = pg.locator('#fd .fcard').count(); pg.locator('#fd .fcard').last.scroll_into_view_if_needed(); pg.wait_for_timeout(800)
             ok(pg.locator('#fd .fcard').count() > before, 'kaydırınca yeni kartlar geliyor')
+            cardAt = "(()=>{const fd=document.getElementById('fd');return Math.round(fd.scrollTop/fd.clientHeight)})()"
+            a0 = pg.evaluate(cardAt); pg.click('#fprev'); pg.wait_for_timeout(900)
+            ok(pg.evaluate(cardAt) == a0 - 1, 'akışta önceki karta dönülüyor')
+            pg.click('#fnote'); ok('Kısa bilgiler' in pg.inner_text('.nctx'), 'akış kartına not: kart bilgisi görünüyor')
+            pg.fill('#ntx', 'bot notu'); pg.click('#nsv'); pg.click('#ncl')
             pg.click('#fclose'); pg.wait_for_selector('#lib:not([hidden])')
+            ok(pg.is_visible('#nout') and '1 not' in pg.inner_text('#nout'), 'bekleyen not rozeti kütüphanede')
+            pg.evaluate("localStorage.removeItem('simplifier-notes')")
             # spaced repetition on fotograf
             pg.evaluate("localStorage.setItem('simplifier-fotograf-v2', JSON.stringify({done:['karanlik','enstantane','diyafram','iso','durak','selale','gece','histogram','sinav1','sinav2'],xp:50}))")
             pg.goto(URL + '#fotograf'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
