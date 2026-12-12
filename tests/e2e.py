@@ -21,7 +21,7 @@ def step(pg):
 def answer(pg, s):
     t = s['t']
     click = pg.click
-    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'chessq', 'soapq'):
+    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'chessq', 'soapq', 'breadq'):
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
@@ -191,6 +191,18 @@ def answer(pg, s):
         xy = pg.evaluate('(()=>{const c=window.__simp.cur;document.getElementById("sk").scrollIntoView({block:"center"});return c.L.steps[c.q[c.pos]]._tp()})()')
         pg.mouse.click(xy[0], xy[1])
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yıldız bulunamadı: ' + pg.inner_text('#bar')[:120].replace('\n', ' '))
+        click('#main')
+    elif t in ('dough', 'starter', 'ferment', 'oven', 'loaf'):
+        sol = dict(s.get('sol') or {})
+        if t == 'starter':
+            click(f'.sgb[data-i="{sol.pop("ri")}"]'); sol = {'stt': sol['T']}
+        steam = sol.pop('steam', None)
+        for k, v in sol.items():
+            pg.eval_on_selector(f'#{k}', f'e=>{{e.value="{v}";e.dispatchEvent(new Event("input"))}}')
+        if steam and t == 'oven': click('#osm')
+        if steam and t == 'loaf': click('#lsm')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
     elif t == 'mission':
         click('#did'); click('#main')

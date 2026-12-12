@@ -10,7 +10,7 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -214,6 +214,19 @@ function checkStep(where, s) {
       if (!isStr(s.target)) err(where, 'stars için target gerekli');
       if ((s.hide || []).includes('umi') && s.target === 'polaris') err(where, 'hedef gizli');
       break;
+    case 'dough': case 'starter': case 'ferment': case 'oven': case 'loaf': {
+      const sol = s.sol || {}, hy = (f, w, st) => (w + st / 2) / (f + st / 2) * 100;
+      const dbl = (T, st) => 4 * Math.pow(2, (24 - T) / 7) * Math.sqrt(20 / Math.max(5, st)), rise = (T, h, st) => Math.pow(2, h / dbl(T, st));
+      const ov = (T, m) => ({ core: Math.min(99, T - (T - 25) * Math.exp(-m / 80)), brown: m * Math.max(0, T - 150) / 700 });
+      let ok = true;
+      if (s.t === 'dough') { const F = s.flour || 500, st = s.noStarter ? 0 : sol.dst, H = hy(F, sol.dw, st), S = sol.dsa / (F + st / 2) * 100, M = st / F * 100;
+        ok = H >= s.hmin - 0.5 && H <= s.hmax + 0.5 && S >= 1.75 && S <= 2.25 && (s.noStarter || (M >= (s.smin || 0) - 0.5 && M <= (s.smax || 100) + 0.5)); }
+      if (s.t === 'starter') { const r = [1, 2, 5, 10][sol.ri], p = (2.5 + Math.log2(1 + 2 * r) * 2.2) * Math.pow(2, (26 - sol.T) / 8); ok = p >= s.lo && p <= s.hi; }
+      if (s.t === 'ferment') { const h = s.fixH || sol.fh, r = rise(sol.ft, h, s.starter ?? 20); ok = r >= s.lo && r <= s.hi && (!s.maxH || h <= s.maxH); }
+      if (s.t === 'oven') { const o = ov(sol.ot, sol.om), c = s.crust || [2, 5]; ok = o.core >= 96 && o.brown >= c[0] && o.brown <= c[1] && (!s.needSteam || sol.steam); }
+      if (s.t === 'loaf') { const H = hy(500, sol.lw, 100), r = rise(sol.lt, sol.lh, 20), o = ov(sol.lo, sol.lm); ok = H >= 68 && H <= 78 && r >= 1.5 && r <= 2.3 && o.core >= 96 && o.brown >= 2 && o.brown <= 5 && sol.steam && sol.lh <= (s.maxH || 99); }
+      if (!ok) err(where, `${s.t}: sol hedefi tutmuyor`);
+      break; }
     case 'scene': {
       const N = s.nodes || {}, start = s.start || 'a';
       if (!N[start]) { err(where, `başlangıç düğümü "${start}" yok`); break; }
@@ -231,7 +244,7 @@ function checkStep(where, s) {
       if (!ends) err(where, 'hiçbir seçenek senaryoyu bitirmiyor (go: "end")');
       break;
     }
-    case 'soapq':
+    case 'soapq': case 'breadq':
       checkChoice(where, s);
       break;
     case 'chessq':
@@ -334,7 +347,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];
