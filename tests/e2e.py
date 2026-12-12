@@ -158,7 +158,12 @@ def answer(pg, s):
                 pg.wait_for_timeout(1000)
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
-    elif t == 'park':
+    elif t == 'mirror':
+        pg.eval_on_selector('#mang', 'e=>{e.value=String(window.__simp.cur.L.steps[window.__simp.cur.q[window.__simp.cur.pos]]._ans);e.dispatchEvent(new Event("input"))}')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('mirror geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t in ('park', 'refpark'):
         okp = pg.evaluate('(seq)=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._run(seq)}', s['sol'])
         if not okp: raise Exception('park çözümü çarptı')
         click('#main')

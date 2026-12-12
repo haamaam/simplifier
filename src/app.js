@@ -154,20 +154,27 @@ function renderLib(){
 const FEED={cards:[],src:[],next:0,busy:false,at:0,jump:-1};
 /* position = the card on screen: its file and its place in that file, so the feed resumes there */
 function feedPos(v){try{if(v===undefined)return [+localStorage.getItem('simplifier-feed')||0,+localStorage.getItem('simplifier-feed-k')||0];localStorage.setItem('simplifier-feed',v[0]);localStorage.setItem('simplifier-feed-k',v[1]);}catch(e){return [0,0];}}
-function feedLoad(){if(FEED.busy)return;const fs=DATA.feed.files;if(!fs.length)return;FEED.busy=true;
-  const fi=FEED.next%fs.length;FEED.next++;
+function feedLoad(){if(FEED.busy||FEED.end)return;const fs=DATA.feed.files;if(!fs.length)return;
+  if(FEED.next>=fs.length){FEED.end=true;FEED.src.push([fs.length-1,9999]);feedAdd([{t:'end',th:'lacivert'}]);return;}
+  FEED.busy=true;const fi=FEED.next;FEED.next++;
   fetch('k/'+fs[fi]).then(r=>r.json()).then(cs=>{FEED.busy=false;FEED.src.push(...cs.map((_,k)=>[fi,k]));feedAdd(cs);
     if(FEED.jump>0){const el=$('fd').children[FEED.jump];if(el)$('fd').scrollTop=el.offsetTop;}FEED.jump=-1;}).catch(()=>{FEED.busy=false;});}
 function feedGo(d){const el=$('fd').children[FEED.at+d];if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function feedCard(c,n){const th=THEME[c.th]||THEME.mor;
   let body='';
   if(c.t==='i')body=`<h3>${esc(c.h)}</h3><p>${fmt(c.b)}</p>`;
-  else if(c.t==='q')body=`<p class="fk">Tahmin et</p><h3>${esc(c.q)}</h3><div class="fo">${c.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fx" hidden>${fmt(c.ex)}</p>`;
+  else if(c.t==='q')body=`<h3>${esc(c.q)}</h3><div class="fo">${c.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fx" hidden>${fmt(c.ex)}</p>`;
+  else if(c.t==='m')body=`<h3 class="fmyth">${fmt(c.s)}</h3><button class="fbt frev">Gerçek ne?</button><p class="fx" hidden><b>Aslında:</b> ${fmt(c.ex)}</p>`;
+  else if(c.t==='c')body=`<div class="fhero">${HERO[c.hero]?HERO[c.hero].html():''}</div><h3>${esc(c.c)}</h3><p>${esc(c.hook)}</p><button class="fbt fgo" data-id="${esc(c.id)}">Kursa git →</button>`;
+  else if(c.t==='end')body=`<h3>Şimdilik hepsi bu</h3><p>Buradaki her kart elle seçildi: çoğu kişinin bilmediği ya da yanlış bildiği şeyler. Yenileri ekledikçe burada görünecek.</p><button class="fbt fgo" data-id="">Kurslara dön</button>`;
   else body=`<p class="fk">Doğru mu, yanlış mı?</p><h3>${fmt(c.s)}</h3><div class="fo two"><button data-v="0">Yanlış</button><button data-v="1">Doğru</button></div><p class="fx" hidden>${fmt(c.ex)}</p>`;
-  return `<section class="fcard" style="--c:${th}" data-n="${n}"><div class="fin2"><span class="ftop">${esc(c.i)} ${esc(c.c)}</span>${body}</div></section>`;}
+  return `<section class="fcard f${c.t}" style="--c:${th}" data-n="${n}"><div class="fin2">${c.t==='end'?'':`<span class="ftop">${esc(c.i)} ${c.t==='c'?'Amiral kurs':esc(c.c)}</span>`}${body}</div></section>`;}
 function feedAdd(cs){const fd=$('fd'),start=FEED.cards.length;FEED.cards.push(...cs);
   fd.insertAdjacentHTML('beforeend',cs.map((c,i)=>feedCard(c,start+i)).join(''));
   fd.querySelectorAll('.fcard:not(.on)').forEach(el=>{el.classList.add('on');const c=FEED.cards[+el.dataset.n];
+    const rv=el.querySelector('.frev');if(rv)rv.onclick=()=>{rv.hidden=true;el.querySelector('.fx').hidden=false;el.querySelector('.fmyth').classList.add('done');};
+    const go=el.querySelector('.fgo');if(go)go.onclick=()=>{location.hash=go.dataset.id;};
+    if(c.t==='c'&&HERO[c.hero]&&HERO[c.hero].bind)HERO[c.hero].bind(el.querySelector('.fhero'));
     el.querySelectorAll('.fo button').forEach(b=>b.onclick=()=>{if(el.classList.contains('done'))return;el.classList.add('done');
       const ok=c.t==='q'?+b.dataset.i===c.a:!!+b.dataset.v===c.v;b.classList.add(ok?'ok':'no');
       if(c.t==='q')el.querySelectorAll('.fo button')[c.a].classList.add('ok');else el.querySelector(`.fo button[data-v="${c.v?1:0}"]`).classList.add('ok');
@@ -175,7 +182,7 @@ function feedAdd(cs){const fd=$('fd'),start=FEED.cards.length;FEED.cards.push(..
     FEED.io.observe(el);});}
 function showFeed(){$('lib').hidden=true;$('home').hidden=true;$('feed').hidden=false;document.title='Kısa bilgiler';
   if(FEED.io)return;
-  const [f,k]=feedPos();FEED.next=f%Math.max(1,DATA.feed.files.length);FEED.jump=k;
+  let [f,k]=feedPos();if(f>=DATA.feed.files.length||k>=9999){f=0;k=0;}FEED.next=f;FEED.jump=k;
   FEED.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=+e.target.dataset.n;FEED.at=n;$('fprev').hidden=!n;
     if(FEED.src[n])feedPos(FEED.src[n]);if(n>=FEED.cards.length-4)feedLoad();}),{root:$('fd'),threshold:0.6});
   feedLoad();}

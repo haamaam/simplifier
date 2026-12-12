@@ -13,20 +13,16 @@ const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const safe = s => s.replace(/</g, '\\u003c'); // no course text can close a <script> early
 
 const { courses: all, errs } = loadCourses(root);
-// Only flagship courses are courses. Every other course file is mined for short, self-contained cards
-// (facts, guess questions, true/false) for the swipeable "Kısa bilgiler" feed.
+// Only flagship courses are courses. The short courses (courses/src) are no longer shown anywhere: the
+// "Kısa bilgiler" feed is a hand-curated deck (courses/akis/kartlar.json), see its _doc for the bar a card must pass.
 const courses = all.filter(c => c.flag);
-// "X is a good habit / can help" + true teaches nothing (user feedback, issue #1): such cards stay out of the feed
-const OBVIOUS = /(iyi bir alışkanlık|iyi bir fikir|faydalı|yardımcı olabilir|yardımcı olur|önemlidir|önemli bir|işe yarar|işe yarayabilir|daha hoş|etkili olabilir|önerilir|iyi gelir|iyi gelebilir|mantıklıdır|akıllıca|dikkat etmek gerekir|gerekir\.|gereklidir|kolaylaştırır|kolaylaştırabilir|azaltabilir|artırabilir)/;
-function feedCards(c) {
-  const out = [], base = { c: c.title, id: c.id, i: c.icon || '', th: c.theme };
-  for (const l of c.units.flatMap(u => u.lessons)) for (const s of l.steps) {
-    if (s.t === 'info' && s.h && s.b && !s.w) out.push({ ...base, t: 'i', h: s.h, b: s.b });
-    else if ((s.t === 'guess' || s.t === 'mcq' || s.t === 'fill') && s.o && s.ex) out.push({ ...base, t: 'q', q: s.q.replace('___', '…'), o: s.o, a: s.a, ex: s.ex });
-    else if (s.t === 'tf') for (const it of s.items || []) if (it.ex && !(it.v && OBVIOUS.test(it.s))) out.push({ ...base, t: 'tf', s: it.s, v: it.v, ex: it.ex });
-  }
-  return out;
-}
+const AK = JSON.parse(read('courses/akis/kartlar.json'));
+{ const bad = [];
+  AK.myth.forEach(([s, ex], k) => { if (!s || !ex) bad.push(`myth ${k}: metin eksik`); });
+  AK.tip.forEach(([h, b], k) => { if (!h || !b) bad.push(`tip ${k}: metin eksik`); });
+  AK.guess.forEach((g, k) => { if (!g.q || !g.ex || !Array.isArray(g.o) || g.o.length < 2 || !(g.a >= 0 && g.a < g.o.length)) bad.push(`guess ${k}: q/o/a/ex hatalı`); });
+  for (const id in AK.show) if (!courses.some(c => c.id === id)) bad.push(`show: "${id}" diye amiral kurs yok`);
+  if (bad.length) { console.error('courses/akis/kartlar.json:\n' + bad.join('\n')); process.exit(1); } }
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 
 rmSync(join(root, 'dist'), { recursive: true, force: true });
@@ -45,11 +41,22 @@ for (const c of courses) {
   catalog.push({ id: c.id, title: c.title, sub: c.sub, icon: c.icon || '', cat: c.cat || '', ...(cat && cat.theme === c.theme ? {} : { theme: c.theme || 'kirmizi' }), ...(c.flag ? { flag: 1, u: c.units.length } : {}), n: ls.length, mins: ls.reduce((a, l) => a + l.mins, 0), f: fileOf[c.id] });
 }
 
-// feed: interleave courses so neighbouring cards are about different things; fixed seed keeps builds stable
+// feed: the three card kinds shuffled and evenly interleaved, a flagship showcase every 7th card; fixed seed keeps builds stable
 let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-const decks = all.filter(c => !c.flag).map(feedCards).filter(d => d.length).map(d => d.sort(() => rnd() - 0.5));
-decks.sort(() => rnd() - 0.5);
-const feed = []; for (let k = 0; decks.some(d => d.length); k++) for (const d of decks) if (d.length) feed.push(d.shift());
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const FTH = ['lacivert', 'petrol', 'mor', 'kahve', 'turuncu', 'yesil', 'pembe', 'mavi', 'kirmizi'];
+const decks = [
+  mix(AK.myth.map(([s, ex], k) => ({ t: 'm', c: 'Yaygın inanış', id: 'mit' + k, i: '🤔', s, ex }))),
+  mix(AK.guess.map((g, k) => ({ t: 'q', c: 'Tahmin et', id: 'tahmin' + k, i: '🎯', q: g.q, o: g.o, a: g.a, ex: g.ex }))),
+  mix(AK.tip.map(([h, b], k) => ({ t: 'i', c: 'Bilmeye değer', id: 'bilgi' + k, i: '💡', h, b }))),
+];
+decks.forEach(d => { d.n0 = d.length; }); const show = mix(Object.entries(AK.show));
+const feed = [];
+for (let n = 0; decks.some(d => d.length); n++) {
+  if (n % 7 === 6 && show.length) { const [id, hook] = show.shift(), c = courses.find(x => x.id === id); feed.push({ t: 'c', c: c.title, id, i: c.icon || '', th: c.theme, hero: c.hero, hook }); continue; }
+  const d = decks.reduce((best, x) => x.length / x.n0 > best.length / best.n0 ? x : best);   // the deck with the largest share left
+  feed.push({ ...d.shift(), th: FTH[n % FTH.length] });
+}
 mkdirSync(join(root, 'dist/k'), { recursive: true });
 const feedFiles = [];
 for (let i = 0; i < feed.length; i += 150) { const json = JSON.stringify(feed.slice(i, i + 150)), f = `k${i / 150}.${hash(json)}.json`; writeFileSync(join(root, 'dist/k', f), json); feedFiles.push(f); }

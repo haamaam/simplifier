@@ -16,7 +16,7 @@ function nCtx(){
   if(cur&&!$('lesson').hidden){const k=cur.q[cur.pos],s=cur.L.steps[k]||{},L=cur.i>=0?LS[cur.i]:null;
     return {c:C?C.id:'',ct:C?C.title:'',l:L?L.id:'tekrar',lt:cur.L.title||'',li:cur.i+1,si:k+1,sn:cur.L.steps.length,t:s.t||'son',h:nTxt(s.h||s.q||(s.items&&s.items[0]&&s.items[0].s))};}
   if(C&&!$('home').hidden)return {c:C.id,ct:C.title,lt:'Kurs sayfası'};
-  if(!$('feed').hidden){const n=FEED.at,c=FEED.cards[n]||{},sr=FEED.src[n]||[0,0];return {c:'akis',ct:'Kısa bilgiler',l:c.id||'',lt:c.c||'',k:`k${sr[0]}#${sr[1]}`,t:{i:'bilgi',q:'tahmin',tf:'doğru-yanlış'}[c.t]||c.t,h:nTxt(c.h||c.q||c.s)};}
+  if(!$('feed').hidden){const n=FEED.at,c=FEED.cards[n]||{},sr=FEED.src[n]||[0,0];return {c:'akis',ct:'Kısa bilgiler',l:c.id||'',lt:c.c||'',k:`k${sr[0]}#${sr[1]}`,t:{i:'bilgi',q:'tahmin',tf:'doğru-yanlış',m:'mit',c:'kurs vitrini',end:'son kart'}[c.t]||c.t,h:nTxt(c.h||c.q||c.s)};}
   return {c:'',ct:'Kütüphane',lt:''};}
 const nWhere=x=>[x.ct,x.li?`${x.li}. ders: ${x.lt}`:x.lt,x.si?`sayfa ${x.si}/${x.sn}`:'',x.k?`kart ${x.k} (${x.t})`:''].filter(Boolean).join(' › ');
 function nSheet(inner){nClose();const el=document.createElement('div');el.className='nsh';el.id='nsh';el.innerHTML=`<div class="nbox" role="dialog" aria-modal="true">${inner}</div>`;

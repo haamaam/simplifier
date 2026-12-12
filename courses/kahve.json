@@ -103,9 +103,9 @@
         },
         {
           "id": "oran",
-          "title": "Oran ve gövde",
+          "title": "Oran ve su sıcaklığı",
           "tag": "Yap",
-          "mins": 4,
+          "mins": 7,
           "steps": [
             {
               "t": "guess",
@@ -151,15 +151,7 @@
               "tol": 1,
               "unit": "g",
               "ex": "500 ÷ 16 ≈ 31 g. Telve bir miktar suyu tutar; fincana yaklaşık 440 ml kahve düşer."
-            }
-          ]
-        },
-        {
-          "id": "sicaklik",
-          "title": "Su sıcaklığı",
-          "tag": "Yap",
-          "mins": 4,
-          "steps": [
+            },
             {
               "t": "brew",
               "h": "Ilık su",
@@ -267,6 +259,21 @@
                 ]
               ],
               "ex": "Temas süresi uzadıkça öğütme irileşir. Türk kahvesi istisna: telve fincanda kalır ve içilmez."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "French press bitince kalan kahveyi pres içinde bekletmek sorun değildir.",
+                  "v": false,
+                  "ex": "Piston telveyi dibe iter ama kahve onunla temas etmeye devam eder: 10 dakika sonra kalan acı ve buruk olur. Hepsini hemen bir sürahiye ya da fincanlara boşalt."
+                },
+                {
+                  "s": "Pistonu sonuna kadar sertçe bastırmak kahveyi daha güçlü yapar.",
+                  "v": false,
+                  "ex": "Sert basmak ince telveyi süzgeçten geçirip fincanı çamurlaştırır. Yavaşça, dirençle karşılaşınca durarak bas; son yudumları fincana dökme."
+                }
+              ]
             }
           ]
         }
@@ -409,6 +416,18 @@
                   "ex": "Tatlılık 55–65 °C civarında en çok hissedilir. Daha sıcak süt pişmiş tat alır, dili de yakar."
                 }
               ]
+            },
+            {
+              "t": "mcq",
+              "q": "Termometren yok, sütü köpürtüyorsun. Ne zaman durursun?",
+              "o": [
+                "Sürahiye avucunu dayayamayacak kadar ısındığında",
+                "Süt fokurdayıp kaynamaya başladığında",
+                "Köpük sürahiden taşınca"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Avucunu 2–3 saniyeden fazla tutamadığın an yaklaşık 60 °C’dir: süt en tatlı hâlindedir. 70 °C’yi geçince proteinler bozulur, tat düzleşir, köpük dağılır."
             }
           ]
         }
@@ -463,9 +482,9 @@
               "t": "tf",
               "items": [
                 {
-                  "s": "Türk kahvesinin yanında su ikram etmek eski bir gelenektir; kahveden önce içilir.",
-                  "v": true,
-                  "ex": "Su ağzı temizler, kahvenin tadının daha iyi alınmasını sağlar."
+                  "s": "Türk kahvesini cezvede ikinci kez kaynatmak köpüğü artırır.",
+                  "v": false,
+                  "ex": "İkinci kaynama köpüğü söndürür ve kahveyi acılaştırır. Köpük bir kez kalktığında alınır; kalabalık için önce köpüğü fincanlara paylaştır, sonra kısa bir ısıtma yeter."
                 },
                 {
                   "s": "Türk kahvesinde kahve suya göre iri öğütülür.",
@@ -532,11 +551,6 @@
                   "s": "Kahveyi buzdolabında saklamak en iyisidir.",
                   "v": false,
                   "ex": "Buzdolabında kahve nem ve koku çeker. Serin, karanlık bir dolapta, hava almayan bir kapta sakla."
-                },
-                {
-                  "s": "Arabica ve robusta aynı bitkinin iki farklı kavurma şeklidir.",
-                  "v": false,
-                  "ex": "İkisi ayrı türdür. Robusta yaklaşık iki kat kafein içerir, daha acı ve topraksıdır; arabica daha asidik ve aromatiktir."
                 }
               ]
             },

@@ -10,7 +10,7 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -180,6 +180,13 @@ function checkStep(where, s) {
     case 'park':
       if (!['isinma', 'paralel', 'dik'].includes(s.lvl)) err(where, `park seviyesi ${s.lvl}?`);
       if (!Array.isArray(s.sol) || !s.sol.every(x => Array.isArray(x) && x.length === 3)) err(where, 'park için sol [[direksiyon, yön, saniye], ...] gerekli');
+      break;
+    case 'refpark':
+      if (!['paralel', 'dar'].includes(s.lvl)) err(where, `refpark seviyesi ${s.lvl}?`);
+      if (!Array.isArray(s.sol) || !s.sol.every(x => Array.isArray(x) && x.length === 3)) err(where, 'refpark için sol [[direksiyon, yön, saniye], ...] gerekli');
+      break;
+    case 'mirror':
+      if (s.max !== undefined && !(s.max > 0.5 && s.max < 6)) err(where, 'max 0,5-6 m olmalı');
       break;
     case 'brake':
       if (s.mode === 'speed') { const mu = { kuru: 0.8, islak: 0.5, kar: 0.25, buz: 0.1 }[s.road]; if (!mu) { err(where, `yol ${s.road}?`); break; }

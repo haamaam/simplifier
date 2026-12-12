@@ -41,9 +41,9 @@
       "lessons": [
         {
           "id": "yuzde",
-          "title": "Fırıncı yüzdesi",
+          "title": "Fırıncı yüzdesi ve pide hamuru",
           "tag": "Yap",
-          "mins": 4,
+          "mins": 6,
           "steps": [
             {
               "t": "guess",
@@ -86,6 +86,37 @@
               "tol": 5,
               "unit": "g",
               "ex": "1.000 × 0,72 = 720 g. Fırıncı yüzdesinin güzelliği: hesap tek çarpma."
+            },
+            {
+              "t": "guess",
+              "q": "Ramazan pidesi hamuru, köy ekmeğine göre neden daha sıkıdır?",
+              "o": [
+                "Daha ucuz olsun diye",
+                "İnce açılıp şekil tutması, üstüne desen basılabilmesi için",
+                "Fırında daha çabuk pişsin diye"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "Sulu hamur açılınca akar, parmakla basılan desen kaybolur. Pide ve simit gibi şekilli hamurlar %60–65 hidrasyonda daha kolay çalışılır."
+            },
+            {
+              "t": "dough",
+              "h": "1 kg unla pide",
+              "b": "Bu sefer 1 kg un. Hidrasyon **%62–66**, tuz %1,8–2,2.",
+              "flour": 1000,
+              "noStarter": true,
+              "hmin": 62,
+              "hmax": 66,
+              "start": {
+                "w": 700,
+                "salt": 30
+              },
+              "sol": {
+                "dw": 640,
+                "dsa": 20
+              },
+              "hint": "1.000 g’ın %64’ü 640 g su; tuz 20 g.",
+              "ex": "640 g su ve 20 g tuz. Fırıncı yüzdesiyle aynı hamur her miktarda tek hesapla kurulur."
             }
           ]
         },
@@ -162,56 +193,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "pide",
-          "title": "Pide hamuru",
-          "tag": "Yap",
-          "mins": 4,
-          "steps": [
-            {
-              "t": "guess",
-              "q": "Ramazan pidesi hamuru, köy ekmeğine göre neden daha sıkıdır?",
-              "o": [
-                "Daha ucuz olsun diye",
-                "İnce açılıp şekil tutması, üstüne desen basılabilmesi için",
-                "Fırında daha çabuk pişsin diye"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Sulu hamur açılınca akar, parmakla basılan desen kaybolur. Pide ve simit gibi şekilli hamurlar %60–65 hidrasyonda daha kolay çalışılır."
-            },
-            {
-              "t": "dough",
-              "h": "1 kg unla pide",
-              "b": "Bu sefer 1 kg un. Hidrasyon **%62–66**, tuz %1,8–2,2.",
-              "flour": 1000,
-              "noStarter": true,
-              "hmin": 62,
-              "hmax": 66,
-              "start": {
-                "w": 700,
-                "salt": 30
-              },
-              "sol": {
-                "dw": 640,
-                "dsa": 20
-              },
-              "hint": "1.000 g’ın %64’ü 640 g su; tuz 20 g.",
-              "ex": "640 g su ve 20 g tuz. Fırıncı yüzdesiyle aynı hamur her miktarda tek hesapla kurulur."
-            },
-            {
-              "t": "estimate",
-              "q": "Fırıncı 25 kg’lık bir çuval unla %64 hidrasyonlu hamur yapacak. Kaç litre su gerekir?",
-              "min": 5,
-              "max": 25,
-              "step": 0.5,
-              "answer": 16,
-              "tol": 0.5,
-              "unit": "L",
-              "ex": "25 × 0,64 = 16 kg su, yani 16 litre. Ölçek büyüdükçe yüzdeler hata payını küçültür."
-            }
-          ]
         }
       ]
     },
@@ -222,9 +203,9 @@
       "lessons": [
         {
           "id": "canli",
-          "title": "Ekşi maya nedir?",
+          "title": "Ekşi maya: canlı bir kavanoz",
           "tag": "Yap",
-          "mins": 5,
+          "mins": 7,
           "steps": [
             {
               "t": "guess",
@@ -278,15 +259,7 @@
               },
               "hint": "Kısa süre için az besle ve sıcak tut.",
               "ex": "1:1:1 ve ılık bir mutfak, maya için ‘hızlı vites’tir. Aynı maya, oran ve sıcaklıkla istediğin saate ayarlanabilir."
-            }
-          ]
-        },
-        {
-          "id": "bakim",
-          "title": "Ekşi maya bakımı",
-          "tag": "Öğren",
-          "mins": 4,
-          "steps": [
+            },
             {
               "t": "scene",
               "h": "Bir hafta tatil",
@@ -377,7 +350,7 @@
               "b": "Hamur %20 ekşi mayalı. **En fazla 4 saatte** 1,6–2 katına çıkmalı. Hamurun sıcaklığını ve süreyi ayarla.",
               "starter": 20,
               "lo": 1.6,
-              "hi": 2.0,
+              "hi": 2,
               "maxH": 4,
               "start": {
                 "T": 20,
@@ -396,7 +369,7 @@
               "b": "Bu sefer çok az maya (%5) koydun ve hamur gece **10 saat** bekleyecek. Sabah 1,6–2 katında olsun: mutfak kaç derece olmalı?",
               "starter": 5,
               "lo": 1.6,
-              "hi": 2.0,
+              "hi": 2,
               "fixH": 10,
               "start": {
                 "T": 26,
@@ -407,6 +380,18 @@
               },
               "hint": "Az maya yavaş başlar. 22 °C’nin üstü fazla olur.",
               "ex": "Az maya ve serin bir ortam, mayalanmayı geceye yayar: ekmek saatine sen değil, saat sana uyar. Uzun mayalanma daha derin tat verir."
+            },
+            {
+              "t": "mcq",
+              "q": "Mayalanmış hamura unlu parmağınla 1 cm bastırdın. Çukur bir saniyede tamamen doldu, iz kalmadı. Bu ne demek?",
+              "o": [
+                "Daha erken: hamur hâlâ çok gergin, biraz daha beklesin",
+                "Tam kıvamında: hemen fırına",
+                "Fazla mayalanmış: çukur hiç geri gelmezdi"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Parmak testi: hemen dolarsa erken; yavaşça, birkaç saniyede yarısına kadar dolarsa hazır; hiç geri gelmeyip hamur sönerse fazla mayalanmış. Saate değil hamura bak."
             }
           ]
         },
@@ -451,6 +436,21 @@
               "a": 1,
               "sh": 1,
               "ex": "İyi gelişmiş gluten, gazı tutacak kadar esnek bir zar oluşturur. Yırtılıyorsa bir katlama daha yap ya da biraz daha dinlendir."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Sulu hamur ellerine yapışıyorsa biraz daha un eklemek en iyi çözümdür.",
+                  "v": false,
+                  "ex": "Un eklemek hidrasyonu düşürür ve gözeneği sıkılaştırır. Ellerini ıslat; birkaç katlamadan sonra gluten güçlenince yapışkanlık kendiliğinden azalır."
+                },
+                {
+                  "s": "Çek-katla yaparken ellerini ıslatmak hamurun yapışmasını önler.",
+                  "v": true,
+                  "ex": "Su ince bir kayganlık katmanı olur, un ise hamura karışıp tarifi değiştirir."
+                }
+              ]
             }
           ]
         },
@@ -509,6 +509,18 @@
               "a": 0,
               "sh": 1,
               "ex": "Merkez 96 °C’ye ulaşmadan çıkan ekmeğin içi yapışkan ve hamurumsu kalır. Kabuk rengi de genelde pişme konusunda iyi bir ipucudur."
+            },
+            {
+              "t": "mcq",
+              "q": "Fırında ekmeğin bıçakla çizdiğin yeri açılmadı; ekmek yan tarafından yırtılarak patladı. En olası sebep?",
+              "o": [
+                "Az mayalanmıştı: fırında hâlâ çok güçlü kabardı ve en zayıf yerden yırtıldı",
+                "Fazla mayalanmıştı",
+                "Tuz fazlaydı"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Az mayalanan hamur fırında patlarcasına kabarır. Sığ çizik ve buharsız fırın da kabuğu erken sertleştirip aynı yırtılmayı yapar: bir dahaki sefere biraz daha bekle, 1 cm derin ve kararlı çiz."
             }
           ]
         }
@@ -642,6 +654,18 @@
                 "En az bir saat soğut, sonra kes"
               ],
               "ex": "Toplamda bir günü bulur ama aktif çalışma 30 dakikayı geçmez. Ekmek çoğunlukla kendi kendine yapılır."
+            },
+            {
+              "t": "mcq",
+              "q": "İlk somunun fırında yassı bir pide gibi yayıldı, yukarı kalkmadı. Bir sonraki denemede ilk neyi değiştirirsin?",
+              "o": [
+                "Suyu birkaç puan azaltır, şekil verirken yüzeyi iyice gererim",
+                "Mayayı iki katına çıkarırım",
+                "Fırını 50 °C düşürürüm"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Yayılmanın en sık iki sebebi: hamur fırıncının elinin kaldıramayacağı kadar sulu ve yüzeyi gerilmemiş. İlk ekmeklerde %68–70’le başla; el alıştıkça artır. Fazla mayalanma da yaydırır, o yüzden maya artırmak işi kötüleştirir."
             },
             {
               "t": "mission",
