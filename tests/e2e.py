@@ -90,31 +90,31 @@ try:
         cat = pg.evaluate("JSON.parse(document.getElementById('courses').textContent)")
         n = len(cat['courses'])
         if not only:
-            from collections import Counter
-            per = Counter(c['cat'] for c in cat['courses'])
-            ok(pg.locator('#clist .cc').count() == sum(min(6, v) for v in per.values()), f'kütüphane: {n} kurs, kategori başına en çok 6 görünür')
-            ok(pg.locator('#clist .more').count() == sum(1 for v in per.values() if v > 6), '"tümünü gör" düğmeleri')
-            big = max(per, key=per.get); pg.click(f'#clist .more[data-c="{big}"]')
-            ok(pg.locator('#clist .cc').count() == per[big], f'{big}: tüm {per[big]} kurs açıldı')
-            pg.click('.fchip[data-c=""]')
-            pg.fill('#search', 'pilav'); ok(pg.locator('#clist .cc').count() >= 1 and 'pilav' in pg.inner_text('#clist').lower(), 'arama çalışıyor')
-            pg.fill('#search', 'zzzqqq'); ok('bulunamadı' in pg.inner_text('#clist'), 'boş arama mesajı')
+            ok(pg.locator('#flag .amc').count() == n, f'kütüphane: {n} amiral kurs kartı')
+            pg.fill('#search', 'satranç'); ok(pg.locator('#flag .amc').count() == 1, 'arama çalışıyor')
+            pg.fill('#search', 'zzzqqq'); ok('bulunamadı' in pg.inner_text('#flag'), 'boş arama mesajı')
             pg.fill('#search', '')
-            pg.click('.fchip[data-c="bilim"]'); ok(all(c['cat'] == 'bilim' for c in cat['courses'] if c['title'] in pg.inner_text('#clist')), 'kategori filtresi')
-            pg.click('.fchip[data-c=""]')
             pg.screenshot(path=str(shots / '1-kutuphane.png'))
-            # spaced repetition on pilav
-            pg.evaluate("localStorage.setItem('simplifier-pilav-v2', JSON.stringify({done:['olcu','hazirlik','pisirme'],xp:50}))")
-            pg.goto(URL + '#pilav'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
+            # short-facts feed: cards load, a question can be answered, more cards load on scroll
+            pg.click('#feedgo'); pg.wait_for_selector('#fd .fcard')
+            ok(pg.locator('#fd .fcard').count() >= 100, 'kısa bilgiler akışı yüklendi')
+            q = pg.locator('#fd .fcard:has(.fo button)').first; q.scroll_into_view_if_needed(); q.locator('.fo button').first.click()
+            ok(q.locator('.fx').is_visible(), 'akışta soru cevaplanınca açıklama çıkıyor')
+            before = pg.locator('#fd .fcard').count(); pg.locator('#fd .fcard').last.scroll_into_view_if_needed(); pg.wait_for_timeout(800)
+            ok(pg.locator('#fd .fcard').count() > before, 'kaydırınca yeni kartlar geliyor')
+            pg.click('#fclose'); pg.wait_for_selector('#lib:not([hidden])')
+            # spaced repetition on fotograf
+            pg.evaluate("localStorage.setItem('simplifier-fotograf-v2', JSON.stringify({done:['karanlik','enstantane','diyafram','iso','durak','selale','gece','histogram','sinav1','sinav2'],xp:50}))")
+            pg.goto(URL + '#fotograf'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
             while step(pg): answer(pg, step(pg)['s'])
             ok('Kursu bitirdin' in pg.inner_text('.fin h2'), 'kurs bitişi ve tekrar planı')
-            st = pg.evaluate("JSON.parse(localStorage.getItem('simplifier-pilav-v2'))")
-            ok(len(st.get('rev', {})) == 4, 'tekrar kartları planlandı')
-            pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('simplifier-pilav-v2'));for(const k in s.rev)s.rev[k].due='2000-01-01';localStorage.setItem('simplifier-pilav-v2',JSON.stringify(s))})()")
-            pg.goto(URL); ok('Devam et' in pg.inner_text('#cont') and '4 tekrar' in pg.inner_text('#cont'), '"Devam et" satırında tekrar rozeti')
-            pg.goto(URL + '#pilav'); pg.wait_for_selector('#revgo'); pg.click('#revgo')
-            for i in range(4): pg.click('#main'); pg.click('#alt' if i == 0 else '#main')
-            ok('3/4' in pg.inner_text('.fin'), 'tekrar oturumu 3/4')
+            st = pg.evaluate("JSON.parse(localStorage.getItem('simplifier-fotograf-v2'))")
+            ok(len(st.get('rev', {})) == 6, 'tekrar kartları planlandı')
+            pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('simplifier-fotograf-v2'));for(const k in s.rev)s.rev[k].due='2000-01-01';localStorage.setItem('simplifier-fotograf-v2',JSON.stringify(s))})()")
+            pg.goto(URL); ok('Devam et' in pg.inner_text('#cont') and '6 tekrar' in pg.inner_text('#cont'), '"Devam et" satırında tekrar rozeti')
+            pg.goto(URL + '#fotograf'); pg.wait_for_selector('#revgo'); pg.click('#revgo')
+            for i in range(6): pg.click('#main'); pg.click('#alt' if i == 0 else '#main')
+            ok('5/6' in pg.inner_text('.fin'), 'tekrar oturumu 5/6')
         # bot: every lesson of every course
         played = 0
         for c in cat['courses']:
@@ -141,9 +141,8 @@ try:
         print(f'Bot: {played} ders oynandı.')
         if only and not played: fails.append(f'filtre "{only}" hiçbir kursla eşleşmedi')
         if not only:
-            pg.goto(URL + '#gunes-sistemi'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
+            pg.evaluate('localStorage.clear()'); pg.goto(URL + '#'); pg.goto(URL + '#fotograf'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
             pg.click('.opt'); pg.click('#main'); pg.screenshot(path=str(shots / '2-tahmin.png'))
-            pg.click('#main'); pg.click('#td'); pg.screenshot(path=str(shots / '3-dogru-yanlis.png'))
         b.close()
 finally:
     srv.terminate()

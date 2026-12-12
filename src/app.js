@@ -139,20 +139,43 @@ function card(c,small){const {d,due}=progOf(c);
 function fcard(c){const {d}=progOf(c);
   return `<a class="amc" href="#${esc(c.id)}" style="--c:${THEME[c.theme]||THEME.kirmizi}"><span class="ami">${esc(c.icon||'')}</span><b>${esc(c.title)}</b><span class="ams">${esc(c.sub)}</span><span class="amm">${c.u} bölüm · ${c.n} ders · ${c.mins} dk${d?` · ${d}/${c.n} tamam`:''}</span><span class="cp"><i style="width:${c.n?d/c.n*100:0}%"></i></span></a>`;}
 function renderLib(){
-  const nl=CAT.reduce((a,c)=>a+c.n,0),used=CATS.filter(k=>CAT.some(c=>c.cat===k.id));
-  $('chips').innerHTML=[['','Hepsi'],...used.map(k=>[k.id,k.name])].map(([id,n])=>`<button class="fchip" data-c="${id}" aria-pressed="${LF.cat===id}">${esc(n)}</button>`).join('');
-  $('chips').querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{LF.cat=b.dataset.c;renderLib();});
+  const nl=CAT.reduce((a,c)=>a+c.n,0),q=lower(LF.q.trim());
   const go=CAT.filter(c=>{const p=progOf(c);return (p.touched&&p.d<c.n)||p.due;});
-  $('cont').innerHTML=go.length&&!LF.q&&!LF.cat?`<h2 class="sh">Devam et</h2><div class="row2">${go.map(c=>card(c,true)).join('')}</div>`:'';
-  const FL=CAT.filter(c=>c.flag),plain=!LF.q.trim()&&!LF.cat;
-  $('flag').innerHTML=plain&&FL.length?`<h2 class="sh">Amiral kurslar</h2><p class="shs">Bölüm bölüm ilerleyen, kendi simülatörüyle öğreten uzun kurslar.</p><div class="amg">${FL.map(fcard).join('')}</div><h2 class="sh">Kısa notlar <small>${CAT.length-FL.length}</small></h2><p class="shs">Birkaç dakikalık konu özetleri. En iyileri zamanla amiral kursa dönüşüyor.</p>`:'';
-  const q=lower(LF.q.trim()),hit=CAT.filter(c=>(!LF.cat||c.cat===LF.cat)&&(!q||lower(c.title+' '+c.sub).includes(q))&&(!plain||!c.flag));
-  const groups=(LF.cat?used.filter(k=>k.id===LF.cat):used).map(k=>[k,hit.filter(c=>c.cat===k.id)]).filter(g=>g[1].length);
-  const cap=!LF.cat&&!q?6:1e9; // "Hepsi" shows a taste of each category; a chip or search shows everything
-  $('clist').innerHTML=groups.length?groups.map(([k,cs])=>`<h2 class="sh">${esc(k.name)} <small>${cs.length}</small></h2><div class="grid">${cs.slice(0,cap).map(c=>card(c)).join('')}</div>${cs.length>cap?`<button class="more" data-c="${k.id}">${esc(k.name)}: tüm ${cs.length} kursu gör</button>`:''}`).join(''):`<p class="empty">“${esc(LF.q)}” için kurs bulunamadı.</p>`;
-  $('clist').querySelectorAll('.more').forEach(b=>b.onclick=()=>{LF.cat=b.dataset.c;renderLib();$('chips').scrollIntoView({block:'start'});});
-  $('libabout').textContent=`${CAT.length} kurs, ${nl} ders. İlerlemen yalnızca bu cihazda saklanır.`;
+  $('cont').innerHTML=go.length&&!q?`<h2 class="sh">Devam et</h2><div class="row2">${go.map(c=>card(c,true)).join('')}</div>`:'';
+  const hit=CAT.filter(c=>!q||lower(c.title+' '+c.sub+' '+((CATS.find(k=>k.id===c.cat)||{}).name||'')).includes(q));
+  $('flag').innerHTML=(q?'':`<button class="feedgo" id="feedgo"><span class="fgi">⚡</span><b>Kısa bilgiler</b><span>${DATA.feed.n} kart · yukarı kaydırarak öğren</span></button>`)+
+    `<h2 class="sh">${q?'Sonuçlar':'Kurslar'}</h2>${hit.length?`<div class="amg">${hit.map(fcard).join('')}</div>`:`<p class="empty">“${esc(LF.q)}” için kurs bulunamadı.</p>`}`;
+  on('feedgo',()=>{location.hash='akis';});
+  $('chips').innerHTML='';$('clist').innerHTML='';
+  $('libabout').textContent=`${CAT.length} kurs, ${nl} ders, ${DATA.feed.n} kısa bilgi. İlerlemen yalnızca bu cihazda saklanır.`;
   $('snd').textContent='Sesler: '+(SOUND?'açık':'kapalı');}
+
+/* short-facts feed: full-screen cards, swiped vertically; facts, guess questions and true/false */
+const FEED={cards:[],next:0,busy:false};
+function feedPos(v){try{if(v===undefined)return +localStorage.getItem('simplifier-feed')||0;localStorage.setItem('simplifier-feed',v);}catch(e){return 0;}}
+function feedLoad(){if(FEED.busy)return;const fs=DATA.feed.files;if(!fs.length)return;FEED.busy=true;
+  const f=fs[FEED.next%fs.length];FEED.next++;
+  fetch('k/'+f).then(r=>r.json()).then(cs=>{FEED.busy=false;feedAdd(cs);}).catch(()=>{FEED.busy=false;});}
+function feedCard(c,n){const th=THEME[c.th]||THEME.mor;
+  let body='';
+  if(c.t==='i')body=`<h3>${esc(c.h)}</h3><p>${fmt(c.b)}</p>`;
+  else if(c.t==='q')body=`<p class="fk">Tahmin et</p><h3>${esc(c.q)}</h3><div class="fo">${c.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fx" hidden>${fmt(c.ex)}</p>`;
+  else body=`<p class="fk">Doğru mu, yanlış mı?</p><h3>${fmt(c.s)}</h3><div class="fo two"><button data-v="0">Yanlış</button><button data-v="1">Doğru</button></div><p class="fx" hidden>${fmt(c.ex)}</p>`;
+  return `<section class="fcard" style="--c:${th}" data-n="${n}"><div class="fin2"><span class="ftop">${esc(c.i)} ${esc(c.c)}</span>${body}</div></section>`;}
+function feedAdd(cs){const fd=$('fd'),start=FEED.cards.length;FEED.cards.push(...cs);
+  fd.insertAdjacentHTML('beforeend',cs.map((c,i)=>feedCard(c,start+i)).join(''));
+  fd.querySelectorAll('.fcard:not(.on)').forEach(el=>{el.classList.add('on');const c=FEED.cards[+el.dataset.n];
+    el.querySelectorAll('.fo button').forEach(b=>b.onclick=()=>{if(el.classList.contains('done'))return;el.classList.add('done');
+      const ok=c.t==='q'?+b.dataset.i===c.a:!!+b.dataset.v===c.v;b.classList.add(ok?'ok':'no');
+      if(c.t==='q')el.querySelectorAll('.fo button')[c.a].classList.add('ok');else el.querySelector(`.fo button[data-v="${c.v?1:0}"]`).classList.add('ok');
+      el.querySelector('.fx').hidden=false;if(ok)ding(1);else buzz();});
+    FEED.io.observe(el);});}
+function showFeed(){$('lib').hidden=true;$('home').hidden=true;$('feed').hidden=false;document.title='Kısa bilgiler';
+  if(FEED.io)return;
+  FEED.next=feedPos()%Math.max(1,DATA.feed.files.length);
+  FEED.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=+e.target.dataset.n;
+    if(n>=FEED.cards.length-4)feedLoad();if(n%150===149)feedPos(FEED.next);}),{root:$('fd'),threshold:0.6});
+  feedLoad();}
 function setTheme(t){const r=document.documentElement;[...r.classList].forEach(k=>{if(k.startsWith('t-'))r.classList.remove(k)});if(t)r.classList.add('t-'+t);}
 function loadCourse(meta){if(LOADED[meta.id])return Promise.resolve(LOADED[meta.id]);
   const f=meta.f,p=BUNDLE[f]||(BUNDLE[f]=fetch('c/'+f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{delete BUNDLE[f];throw e;}));
@@ -163,8 +186,10 @@ function openCourse(c){C=c;LS=C.units.flatMap(u=>u.lessons);KEY='simplifier-'+C.
   $('about').textContent=`Bu kurs ${new Set(LS.flatMap(l=>l.steps.map(s=>s.t))).size} alıştırma tipinden oluşan bir veri dosyasından çiziliyor. İlerlemen yalnızca bu tarayıcıda saklanır.`;
   $('heroArt').innerHTML='';if(HERO[C.hero]){$('heroArt').innerHTML=HERO[C.hero].html();HERO[C.hero].bind($('heroArt'));}else if(C.icon)$('heroArt').innerHTML=`<div class="hemo" aria-hidden="true">${esc(C.icon)}</div>`;
   $('lib').hidden=true;home();window.scrollTo(0,0);}
-function showLib(){C=null;setTheme(null);document.title='Simplifier';$('home').hidden=true;$('lib').hidden=false;renderLib();}
+function showLib(){$('feed').hidden=true;C=null;setTheme(null);document.title='Simplifier';$('home').hidden=true;$('lib').hidden=false;renderLib();}
 function route(){stopAll();cur=null;const id=decodeURIComponent(location.hash.slice(1)),m=CAT.find(x=>x.id===id);$('lesson').hidden=true;
+  if(id==='akis'){showFeed();return;}
+  $('feed').hidden=true;
   if(!m){showLib();window.scrollTo(0,0);return;}
   if(!LOADED[id]){$('lib').hidden=false;$('home').hidden=true;$('loadmsg').textContent=`“${m.title}” açılıyor…`;$('loadmsg').hidden=false;}
   loadCourse(m).then(c=>{$('loadmsg').hidden=true;if(decodeURIComponent(location.hash.slice(1))===id)openCourse(c);})
@@ -406,6 +431,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||$('lesson').hidden)return;c
   if(e.code==='Space'&&$('pad')){e.preventDefault();hitPad($('pad'),'tap');}
   else if(k==='f'&&$('pk'))hitPad($('pk'),'kk');else if(k==='j'&&$('ps'))hitPad($('ps'),'sn');});
 on('close',home);
+on('fclose',()=>{feedPos(FEED.next);location.hash='';});
 let armed=0;
 on('reset',()=>{const b=$('reset');if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='İlerlemeyi sıfırla';},3000);b.textContent='Emin misin? Tekrar dokun';return;}
   clearTimeout(armed);armed=0;S.done=[];S.xp=0;S.last='';S.streak=0;S.rev={};save();b.textContent='İlerlemeyi sıfırla';renderHome();});

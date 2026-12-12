@@ -12,7 +12,19 @@ const read = p => readFileSync(join(root, p), 'utf8');
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const safe = s => s.replace(/</g, '\\u003c'); // no course text can close a <script> early
 
-const { courses, errs } = loadCourses(root);
+const { courses: all, errs } = loadCourses(root);
+// Only flagship courses are courses. Every other course file is mined for short, self-contained cards
+// (facts, guess questions, true/false) for the swipeable "Kısa bilgiler" feed.
+const courses = all.filter(c => c.flag);
+function feedCards(c) {
+  const out = [], base = { c: c.title, i: c.icon || '', th: c.theme };
+  for (const l of c.units.flatMap(u => u.lessons)) for (const s of l.steps) {
+    if (s.t === 'info' && s.h && s.b && !s.w) out.push({ ...base, t: 'i', h: s.h, b: s.b });
+    else if ((s.t === 'guess' || s.t === 'mcq' || s.t === 'fill') && s.o && s.ex) out.push({ ...base, t: 'q', q: s.q.replace('___', '…'), o: s.o, a: s.a, ex: s.ex });
+    else if (s.t === 'tf') for (const it of s.items || []) if (it.ex) out.push({ ...base, t: 'tf', s: it.s, v: it.v, ex: it.ex });
+  }
+  return out;
+}
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 
 rmSync(join(root, 'dist'), { recursive: true, force: true });
@@ -31,19 +43,26 @@ for (const c of courses) {
   catalog.push({ id: c.id, title: c.title, sub: c.sub, icon: c.icon || '', cat: c.cat || '', ...(cat && cat.theme === c.theme ? {} : { theme: c.theme || 'kirmizi' }), ...(c.flag ? { flag: 1, u: c.units.length } : {}), n: ls.length, mins: ls.reduce((a, l) => a + l.mins, 0), f: fileOf[c.id] });
 }
 
+// feed: interleave courses so neighbouring cards are about different things; fixed seed keeps builds stable
+let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+const decks = all.filter(c => !c.flag).map(feedCards).filter(d => d.length).map(d => d.sort(() => rnd() - 0.5));
+decks.sort(() => rnd() - 0.5);
+const feed = []; for (let k = 0; decks.some(d => d.length); k++) for (const d of decks) if (d.length) feed.push(d.shift());
+mkdirSync(join(root, 'dist/k'), { recursive: true });
+const feedFiles = [];
+for (let i = 0; i < feed.length; i += 150) { const json = JSON.stringify(feed.slice(i, i + 150)), f = `k${i / 150}.${hash(json)}.json`; writeFileSync(join(root, 'dist/k', f), json); feedFiles.push(f); }
 const html = read('src/index.html')
   .replace('/*@STYLE*/', () => read('src/styles.css').trim())
-  .replace('/*@DATA*/', () => safe(JSON.stringify({ cats: CATS, courses: catalog })))
+  .replace('/*@DATA*/', () => safe(JSON.stringify({ cats: CATS, courses: catalog, feed: { files: feedFiles, n: feed.length } })))
   .replace('/*@APP*/', () => read('src/app.js').trim()
     // feature modules (src/mods/*.js) run inside the app's scope, after the step table R exists
     .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f).trim()).join('\n')));
 writeFileSync(join(root, 'dist/index.html'), html);
-
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) copyFileSync(join(root, 'src/pwa', f), join(root, 'dist', f));
-const files = [...new Set(catalog.map(c => './c/' + c.f))];
+const files = [...new Set(catalog.map(c => './c/' + c.f)), ...feedFiles.map(f => './k/' + f)];
 writeFileSync(join(root, 'dist/sw.js'), read('src/pwa/sw.js')
   .replace('__VERSION__', hash(html + files.join()))
   .replace('/*@COURSES*/', () => JSON.stringify(files)));
 
 const lessons = catalog.reduce((a, c) => a + c.n, 0);
-console.log(`dist/: ${catalog.length} kurs, ${lessons} ders, sayfa ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
+console.log(`dist/: ${catalog.length} amiral kurs, ${lessons} ders, ${feed.length} kısa bilgi kartı, sayfa ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);

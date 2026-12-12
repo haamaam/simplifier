@@ -333,3 +333,21 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .cmsg{text-align:center;font-weight:800;color:var(--mute);margin:12px 0 0}
 .hchess{width:min(100%,300px);margin:0 auto 14px}
 .hchess .sq{cursor:default}
+/* short-facts feed */
+.chips:empty{display:none}
+.feedgo{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;width:100%;margin:22px 0 4px;padding:16px 18px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 55%,#000)}
+.feedgo .fgi{grid-row:span 2;font-size:34px;text-align:center}.feedgo b{font-size:20px;font-weight:900}.feedgo span:last-child{font-size:14px;opacity:.8}
+#feed{position:fixed;inset:0;z-index:6;background:#111}
+.fclose{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2;color:#fff;background:rgba(0,0,0,.25)}
+.fd{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.fcard{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:24px 22px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));color:#fff}
+.fin2{width:min(100%,560px)}
+.ftop{display:inline-block;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-weight:800;font-size:14px;margin-bottom:18px}
+.fcard h3{font-size:clamp(24px,6.4vw,32px);line-height:1.18;font-weight:900;margin:0 0 14px;text-wrap:balance}
+.fcard p{font-size:19px;line-height:1.5;margin:0}
+.fk{font-size:14px!important;font-weight:900;opacity:.75;margin-bottom:6px!important;text-transform:uppercase;letter-spacing:.04em}
+.fo{display:grid;gap:10px;margin-top:8px}.fo.two{grid-template-columns:1fr 1fr}
+.fo button{min-height:52px;padding:10px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:800 17px/1.3 inherit;text-align:left;cursor:pointer}
+.fo.two button{text-align:center}
+.fo button.ok{background:#fff;color:#14693a;border-color:#fff}.fo button.no{background:rgba(0,0,0,.3);border-color:#ff9a8f;text-decoration:line-through}
+.fx{margin-top:16px!important;font-size:17px!important;opacity:.95}
