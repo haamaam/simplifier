@@ -1,0 +1,373 @@
+{
+  "id": "sudoku-teknik",
+  "title": "Sudoku teknikleri",
+  "sub": "Tahmin etmeden çöz: son aday, gizli tek, not alma ve ikili. Her teknik gerçek bir bulmacada denenir; sonunda koca bir sudokuyu baştan sona çözersin.",
+  "cat": "oyun",
+  "icon": "🔢",
+  "theme": "lacivert",
+  "hero": "sudoku",
+  "flag": true,
+  "review": [
+    {
+      "k": "Kural",
+      "v": "Her satır, sütun ve kutuda her rakam bir kez."
+    },
+    {
+      "k": "Son aday",
+      "v": "Bir hücreden başla: satırı, sütunu ve kutusundaki rakamları ele. Tek rakam kalırsa o."
+    },
+    {
+      "k": "Gizli tek",
+      "v": "Bir rakamdan başla: bu kutuda nereye gidebilir? Tek bir yer kaldıysa o."
+    },
+    {
+      "k": "İkili",
+      "v": "Bir bölgede iki hücreye sadece aynı iki rakam girebiliyorsa, o iki rakam bölgenin başka hücresine giremez."
+    },
+    {
+      "k": "Tahmin yok",
+      "v": "İyi bir sudokunun tek çözümü vardır ve mantıkla bulunur."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Temel",
+      "desc": "Kurallar ve iki temel teknik",
+      "lessons": [
+        {
+          "id": "kural",
+          "title": "Kurallar",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Tek kural",
+              "b": "Her **satırda**, her **sütunda** ve her **kutuda** her rakam tam bir kez bulunur. Küçük bir 4×4 ile başla: rakamlar 1–4, kutular 2×2."
+            },
+            {
+              "t": "sudoku",
+              "g": "...32.1..24.1...",
+              "mode": "solve",
+              "q": "4×4",
+              "b": "Bir hücreye dokun, sonra alttan rakam seç.",
+              "ex": "Büyük sudoku da aynı kural, sadece daha çok hücre."
+            },
+            {
+              "t": "mcq",
+              "q": "İyi hazırlanmış bir sudokuda bir hücreye tahminle rakam koymak gerekir mi?",
+              "o": [
+                "Hayır: tek çözümü vardır ve her adım mantıkla bulunur",
+                "Evet, zor olanlarda mutlaka",
+                "Evet, ilk hamlede"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Takıldığında tahmin yerine daha güçlü bir teknik ara. Bu kurs o teknikleri öğretiyor."
+            },
+            {
+              "t": "sudoku",
+              "g": "641....3..46.......1..53.6..2.3.2461",
+              "mode": "solve",
+              "q": "6×6",
+              "notes": 1,
+              "b": "Rakamlar 1–6, kutular 2×3. Emin olmadığın hücrelere **Not al** ile küçük adaylar yazabilirsin.",
+              "ex": "Not almak, kafanda tutamadığını kâğıda yazmak demek."
+            }
+          ]
+        },
+        {
+          "id": "tek",
+          "title": "Son aday",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Hücreden başla",
+              "b": "Bir boş hücre seç. Satırında, sütununda ve kutusunda hangi rakamlar var? Hepsini ele. **Tek bir rakam kalırsa** cevap odur. Sarı bölgeler hücrenin satırı, sütunu ve kutusu."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "find",
+              "cell": [
+                0,
+                0
+              ],
+              "tech": "naked",
+              "hl": [
+                "r0",
+                "c0",
+                "b0"
+              ],
+              "q": "Sol üst köşe",
+              "b": "İşaretli hücreye hangi rakam girer?",
+              "ex": "Satır, sütun ve kutu birlikte sekiz rakamı eledi."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "find",
+              "cell": [
+                3,
+                5
+              ],
+              "tech": "naked",
+              "hl": [
+                "r3",
+                "c5",
+                "b4"
+              ],
+              "q": "Ortadaki kutu",
+              "b": "İşaretli hücreye ne gelir?",
+              "ex": "Önce kutudaki rakamları, sonra satırı ve sütunu ele."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "find",
+              "cell": [
+                5,
+                4
+              ],
+              "tech": "naked",
+              "hl": [
+                "r5",
+                "c4",
+                "b4"
+              ],
+              "q": "Bir tane daha",
+              "b": "Satır, sütun, kutu.",
+              "ex": "Bu tarama gözünü bir yerden bir yere zıplatmayı alıştırır."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Son aday tekniğinde bir hücrenin satırında 4, sütununda 3, kutusunda 1 farklı rakam varsa (toplam 8 farklı rakam) cevap kalan tek rakamdır.",
+                  "v": true,
+                  "ex": "9 rakamdan 8’i elenirse kalan biri kesin."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gizli",
+          "title": "Gizli tek",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Rakamdan başla",
+              "b": "Bir rakam seç, mesela 5. Bir kutuda 5 yoksa, o kutunun hangi hücrelerine 5 **gidemez**? Komşu satır ve sütunlardaki 5’ler o hücreleri keser. **Tek bir yer kalırsa** 5 oraya gider, o hücreye başka rakamlar da sığabilse bile."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "pick",
+              "unit": "b0",
+              "d": 5,
+              "q": "5 nereye?",
+              "b": "İşaretli kutuda 5 sadece bir yere gidebilir. Oraya dokun.",
+              "ex": "O hücreye başka rakamlar da sığıyordu: son aday tekniği burada işe yaramazdı."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "pick",
+              "unit": "b3",
+              "d": 7,
+              "q": "7 nereye?",
+              "b": "Bu kutuda 7 nereye gider?",
+              "ex": "Yan kutulardaki aynı rakamlardan çizgi çekip kesişmeyen hücreyi aradın."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "pick",
+              "unit": "r7",
+              "d": 9,
+              "q": "Satırda ara",
+              "b": "Gizli tek sadece kutuda değil, satırda da olur. Bu satırda 9 nereye gider?",
+              "ex": "Satırdaki boş hücrelerin sütunlarına bak: hangisinde zaten bu rakam var?"
+            },
+            {
+              "t": "mcq",
+              "q": "Gazetedeki bir sudokuya başlarken hangisi genelde en hızlıdır?",
+              "o": [
+                "Her rakam için kutuları tarayıp gizli tekleri bulmak",
+                "Her hücre için 9 rakamı tek tek denemek",
+                "Rastgele bir yerden başlamak"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Kolay ve orta bulmacaların çoğu sadece bu taramayla biter. Hücre hücre aday saymak daha yavaştır, takılınca devreye girer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Takılınca",
+      "desc": "Not alma, ikili, tam bulmaca",
+      "lessons": [
+        {
+          "id": "ikili",
+          "title": "Not al, ikiliyi bul",
+          "tag": "Yap",
+          "mins": 10,
+          "steps": [
+            {
+              "t": "info",
+              "h": "İkili",
+              "b": "Bir bölgede **iki hücreye sadece aynı iki rakam** girebiliyorsa (mesela ikisi de {1, 2}), hangisinin 1 hangisinin 2 olduğunu bilmesen de bu iki rakam o iki hücreye kilitlidir. Aynı bölgedeki diğer hücrelerden **1 ve 2’yi silebilirsin**."
+            },
+            {
+              "t": "sudoku",
+              "g": "6.8....5734.6...18..198..63.86..952493..426814.286.739..34768958..2...46.64.98.72",
+              "mode": "find",
+              "cell": [
+                8,
+                0
+              ],
+              "tech": "pair",
+              "notes": 1,
+              "hl": [
+                "r6",
+                "b6"
+              ],
+              "q": "Takıldın",
+              "b": "Tekniklerin hiçbiri yeni rakam vermiyor. Sarı satırdaki iki boş hücreye bak: ikisine de sadece aynı iki rakam girebilir. Bunu kullanarak işaretli hücreyi bul.",
+              "ex": "Satırın iki boş hücresine sadece 1 ve 2 girebiliyor. Bu ikisi aynı kutuda, yani kutudaki diğer hücrelere 1 gelemez. İşaretli hücrede 5 kaldı."
+            },
+            {
+              "t": "mcq",
+              "q": "Bir kutuda üç hücrenin adayları {3, 7}, {3, 7}, {3, 7, 9}. Üçüncü hücre için ne dersin?",
+              "o": [
+                "9 olmalı: 3 ve 7 ilk iki hücreye kilitli",
+                "3 olmalı",
+                "Bilinemez"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "İlk iki hücre 3 ve 7’yi paylaşıyor; üçüncüye sadece 9 kalır."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "İkili tekniği için iki hücrenin aynı satır, sütun ya da kutuda olması gerekir.",
+                  "v": true,
+                  "ex": "Kilit sadece ortak bölge içinde işler: iki hücre farklı bölgelerdeyse birbirini etkilemez."
+                },
+                {
+                  "s": "Not almak sadece yeni başlayanlar içindir.",
+                  "v": false,
+                  "ex": "İleri seviye çözücüler de zor bulmacalarda not alır: ikili, üçlü gibi teknikler notlar olmadan görünmez."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coz",
+          "title": "Tam bulmaca",
+          "tag": "Yap",
+          "mins": 14,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Çözüm sırası",
+              "b": "1. Her rakam için kutuları tara (gizli tek).\n2. Boş hücresi az olan satır, sütun ve kutulara bak (son aday).\n3. Takılırsan şüpheli hücrelere not al, ikili ara.\nBir rakam koyduğunda o rakamı yeniden tara: yeni bir yer açmış olabilir."
+            },
+            {
+              "t": "sudoku",
+              "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+              "mode": "solve",
+              "q": "Kolay sudoku",
+              "notes": 1,
+              "b": "Baştan sona çöz. Yanlış rakam kırmızı yanar ve yerleşmez.",
+              "ex": "Bir sudoku bitti. Bu bulmaca sadece son aday ve gizli tekle çözülüyordu."
+            },
+            {
+              "t": "mcq",
+              "q": "Bir rakam yerleştirdin. En verimli sonraki hamle?",
+              "o": [
+                "Aynı rakamın diğer kutularda yeni bir yeri açılıp açılmadığına bakmak",
+                "Rastgele başka bir hücreye geçmek",
+                "Baştan taramaya başlamak"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Her yeni rakam aynı rakam için en çok bilgiyi değiştirir: zincirleme ilerlersin."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Bir satırda 8 rakam doluysa son boşluk hemen bulunur.",
+                  "v": true,
+                  "ex": "Az boşluklu bölgeler en kolay kazanımlardır: onları önce bitir."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buyuk",
+          "title": "Daha boş bir bulmaca",
+          "tag": "Yap",
+          "mins": 16,
+          "steps": [
+            {
+              "t": "sudoku",
+              "g": "1...8....6.2....91.7.1256..98.36...5.43...9.22........4.5....79..62.7.84798..13..",
+              "mode": "solve",
+              "q": "46 boşluk",
+              "notes": 1,
+              "b": "Daha az ipucu, aynı teknikler.",
+              "ex": "Gazetelerin “orta” seviyesindeki bir bulmacayı çözdün."
+            },
+            {
+              "t": "mcq",
+              "q": "Bir sudokuda en az kaç ipucu olmalı ki tek çözümü olsun?",
+              "o": [
+                "17",
+                "9",
+                "30"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "2012’de bilgisayarla kanıtlandı: 16 ipuçlu hiçbir sudokunun tek çözümü yok. 17 ipuçlu binlerce bulmaca var."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Bir sudokunun zorluğu ipucu sayısıyla değil, hangi teknikleri gerektirdiğiyle belirlenir.",
+                  "v": true,
+                  "ex": "Bazı 30 ipuçlu bulmacalar 25 ipuçlulardan zordur."
+                }
+              ]
+            },
+            {
+              "t": "mission",
+              "h": "Kâğıtta dene",
+              "b": "Bir gazete ya da uygulamada orta seviye bir sudoku bul:",
+              "list": [
+                "Önce her rakam için kutuları tara",
+                "Takılınca boş hücresi az olan bölgelere bak",
+                "Hâlâ takıldıysan not al ve ikili ara"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

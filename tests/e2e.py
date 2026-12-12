@@ -273,6 +273,15 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t == 'sudoku':
+        m = s.get('mode', 'solve'); a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
+        if m == 'pick': click(f'.dkc[data-i="{a}"]')
+        elif m == 'find': click(f'.dkd[data-d="{a}"]')
+        else:
+            for i, ch in enumerate(s['g']):
+                if ch == '.': click(f'.dkc[data-i="{i}"]'); click(f'.dkd[data-d="{a[i]}"]')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('sudoku geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'robot':
         pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];s._fast=1;s._set(s.sol)}')
         click('#rbrun')
