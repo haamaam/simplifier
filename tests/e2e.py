@@ -263,6 +263,16 @@ def answer(pg, s):
             pg.click(f'.hfg[data-w="{w}"]' if t == 'palace' else f'.opt[data-w="{w}"]')
         pg.wait_for_function('document.getElementById("bar").className.includes("good")', timeout=8000)
         click('#main')
+    elif t in ('pace', 'rate'):
+        S = 'window.__simp.cur.L.steps[window.__simp.cur.q[window.__simp.cur.pos]]'
+        click('#main'); pg.wait_for_function(f'!!{S}._skip', timeout=8000); pg.evaluate(f'{S}._skip()')
+        pg.wait_for_function('document.getElementById("bar").className.includes("good")', timeout=8000)
+        click('#main')
+    elif t == 'reso':
+        pg.eval_on_selector('#brf', 'e=>{e.value="6";e.dispatchEvent(new Event("input"))}')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
+        click('#main')
     elif t == 'spaced':
         for d in s['sol']: click(f'.hfd[data-d="{d}"]')
         click('#main')

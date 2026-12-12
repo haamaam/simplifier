@@ -637,3 +637,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .hfln{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linejoin:round}.hfrv{fill:var(--red)}.hflost{fill:#d33}.hfgood{fill:#2f9a3a;stroke:#fff;stroke-width:2}.hfbad{fill:#d33;stroke:#fff;stroke-width:2}
 .hfval{font-size:11px;font-weight:900;fill:var(--ink)}.hfwarn{color:#d33}
 .hhf{position:relative;width:100%;max-width:330px;margin:0 auto}.hhf .hfplan{max-width:none}.hhfi span{position:absolute;transform:translate(-50%,-50%);font-size:20px}
+/* breathing */
+.brw{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px 16px;margin:6px 0 12px;text-align:center}
+.brc{width:min(100%,260px);display:block;margin:0 auto}.brg{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:4 6}
+.brf{fill:color-mix(in srgb,var(--red) 30%,transparent);stroke:var(--red);stroke-width:3}
+.brl{font-size:19px;font-weight:900;text-anchor:middle;fill:var(--ink)}.brt{font-size:15px;font-weight:800;text-anchor:middle;fill:var(--mute)}
+.brm{display:flex;justify-content:center;gap:16px;font-weight:800;color:var(--mute);font-size:14px;margin:4px 0 10px}
+.brb{font:inherit;font-weight:900;font-size:17px;width:100%;max-width:340px;padding:22px 10px;border-radius:20px;border:3px solid var(--red);background:var(--bg);color:var(--red);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.brb.on{background:var(--red);color:#fff;transform:scale(.98)}.brb:disabled{opacity:.45}
+.brbig{font-size:64px;font-weight:900;line-height:1.1;margin:6px 0}
+.brv{width:100%;display:block}.brhr{fill:none;stroke:var(--red);stroke-width:2.5}.brbr{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4}
+.hbr svg{width:150px;display:block;margin:0 auto}.hbrc{transform-origin:100px 100px;animation:hbr 10s ease-in-out infinite}
+@keyframes hbr{0%,100%{transform:scale(.6)}40%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.hbrc{animation:none}}
+.hbr .brg{stroke:rgba(255,255,255,.55)}.hbr .brf{fill:rgba(255,255,255,.22);stroke:#fff}.hbr .brl{fill:#fff}
