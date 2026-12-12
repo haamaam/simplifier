@@ -21,7 +21,7 @@ def step(pg):
 def answer(pg, s):
     t = s['t']
     click = pg.click
-    if t in ('mcq', 'listen', 'fill', 'guess', 'camq'):
+    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'chessq'):
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
@@ -60,6 +60,18 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''):
             raise Exception('kamera görevi çözüm ayarıyla geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'chess':
+        # play the solution by tapping squares; the other side's replies come from the app itself
+        sq = lambda u: (8 - int(u[1])) * 8 + 'abcdefgh'.index(u[0])
+        mine = s['sol'] if s.get('goal') in ('reach', 'clear') else s['sol'][::2]
+        for u in mine:
+            pg.click(f'#cb .sq[data-i="{sq(u[:2])}"]'); pg.click(f'#cb .sq[data-i="{sq(u[2:4])}"]')
+            pg.wait_for_timeout(700 if s.get('goal') not in ('reach', 'clear') else 60)
+            if 'bad' in (pg.get_attribute('#bar', 'class') or ''):
+                raise Exception('satranç çözümü kabul edilmedi (' + u + '): ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''):
+            raise Exception('satranç görevi bitmedi: ' + pg.inner_text('#bar')[:120].replace('\n', ' '))
         click('#main')
     elif t == 'mission':
         click('#did'); click('#main')

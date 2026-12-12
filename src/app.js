@@ -135,13 +135,18 @@ let LF={cat:'',q:''};
 function progOf(c){const p=readP(c.id),d=Math.min(c.n,(p.done||[]).length),due=Object.values(p.rev||{}).filter(r=>r.due<=iso(0)).length;return {d,due,touched:d>0||(p.xp||0)>0};}
 function card(c,small){const {d,due}=progOf(c);
   return `<a class="cc${small?' sm':''}" href="#${esc(c.id)}"><span class="ci" style="background:${THEME[c.theme]||THEME.kirmizi}">${esc(c.icon||[...c.title][0])}</span><span class="ct"><b>${esc(c.title)}</b>${small?'':`<span>${esc(c.sub)}</span>`}<span>${d}/${c.n} ders · ${c.mins} dk${due?` · <em class="due">${due} tekrar</em>`:''}</span><span class="cp"><i style="width:${c.n?d/c.n*100:0}%"></i></span></span></a>`;}
+/* flagship courses: long, multi-unit, built around their own simulator; shown big and first */
+function fcard(c){const {d}=progOf(c);
+  return `<a class="amc" href="#${esc(c.id)}" style="--c:${THEME[c.theme]||THEME.kirmizi}"><span class="ami">${esc(c.icon||'')}</span><b>${esc(c.title)}</b><span class="ams">${esc(c.sub)}</span><span class="amm">${c.u} bölüm · ${c.n} ders · ${c.mins} dk${d?` · ${d}/${c.n} tamam`:''}</span><span class="cp"><i style="width:${c.n?d/c.n*100:0}%"></i></span></a>`;}
 function renderLib(){
   const nl=CAT.reduce((a,c)=>a+c.n,0),used=CATS.filter(k=>CAT.some(c=>c.cat===k.id));
   $('chips').innerHTML=[['','Hepsi'],...used.map(k=>[k.id,k.name])].map(([id,n])=>`<button class="fchip" data-c="${id}" aria-pressed="${LF.cat===id}">${esc(n)}</button>`).join('');
   $('chips').querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{LF.cat=b.dataset.c;renderLib();});
   const go=CAT.filter(c=>{const p=progOf(c);return (p.touched&&p.d<c.n)||p.due;});
   $('cont').innerHTML=go.length&&!LF.q&&!LF.cat?`<h2 class="sh">Devam et</h2><div class="row2">${go.map(c=>card(c,true)).join('')}</div>`:'';
-  const q=lower(LF.q.trim()),hit=CAT.filter(c=>(!LF.cat||c.cat===LF.cat)&&(!q||lower(c.title+' '+c.sub).includes(q)));
+  const FL=CAT.filter(c=>c.flag),plain=!LF.q.trim()&&!LF.cat;
+  $('flag').innerHTML=plain&&FL.length?`<h2 class="sh">Amiral kurslar</h2><p class="shs">Bölüm bölüm ilerleyen, kendi simülatörüyle öğreten uzun kurslar.</p><div class="amg">${FL.map(fcard).join('')}</div><h2 class="sh">Kısa notlar <small>${CAT.length-FL.length}</small></h2><p class="shs">Birkaç dakikalık konu özetleri. En iyileri zamanla amiral kursa dönüşüyor.</p>`:'';
+  const q=lower(LF.q.trim()),hit=CAT.filter(c=>(!LF.cat||c.cat===LF.cat)&&(!q||lower(c.title+' '+c.sub).includes(q))&&(!plain||!c.flag));
   const groups=(LF.cat?used.filter(k=>k.id===LF.cat):used).map(k=>[k,hit.filter(c=>c.cat===k.id)]).filter(g=>g[1].length);
   const cap=!LF.cat&&!q?6:1e9; // "Hepsi" shows a taste of each category; a chip or search shows everything
   $('clist').innerHTML=groups.length?groups.map(([k,cs])=>`<h2 class="sh">${esc(k.name)} <small>${cs.length}</small></h2><div class="grid">${cs.slice(0,cap).map(c=>card(c)).join('')}</div>${cs.length>cap?`<button class="more" data-c="${k.id}">${esc(k.name)}: tüm ${cs.length} kursu gör</button>`:''}`).join(''):`<p class="empty">“${esc(LF.q)}” için kurs bulunamadı.</p>`;

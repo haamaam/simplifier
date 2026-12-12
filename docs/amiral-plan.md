@@ -1,0 +1,66 @@
+# Amiral kurs planı
+
+## Amiral kurs nedir
+
+Bir amiral kurs şu özellikleri taşır:
+- Birkaç bölümden ve 10'dan fazla dersten oluşur.
+- Konusuna özel bir simülatörü ya da etkileşimli aracı vardır.
+- Kolaydan zora açık bir ilerleme izler: öğren → araçta dene → zor durum → ipucusuz sınav → gerçek hayatta görev.
+- Google'ın ilk sonucunun veremeyeceği şeyi öğretir: karar vermeyi, el becerisini, sonuçları görerek denemeyi.
+
+Bir konu üç sorunun cevabına göre amiral kurs olur ya da kısa not olarak kalır:
+1. **Öğrenen bunu yapacak mı?** Evde, elinde ya da hayatında yapacağı bir şey mi (sabun yapmak, park etmek, bütçe kurmak), yoksa sadece merak mı (kibrit fabrikası, Hindenburg)?
+2. **Simüle edilebilir mi?** Parametreler değiştikçe sonucun görselleşmesi öğretici mi?
+3. **İçinde karar ve ödünleşim var mı?** Birden çok doğru yol ve her birinin bir bedeli var mı?
+
+Üçüne de "evet" diyen konu amiral kursa yükseltilir. Aynı aracı paylaşan ince kurslar tek bir amiral kursta birleşir. Amiral kurs çıkınca birleşen ince kurslar kaldırılır.
+
+## Araç aileleri ve kurslar
+
+Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
+
+| Araç | Amiral kurs | İçine katılacak ince kurslar |
+|---|---|---|
+| Kamera simülatörü ✓ | Manuel fotoğraf ✓ · Fotoğraf düzenleme ○ (eğriler, beyaz dengesi, kırpma) | kamera-manuel, foto-duzenleme, yemek-fotograf |
+| Satranç tahtası ✓ | Satranç: taşlardan taktiğe ✓ · Dama ○ | satranc, dama |
+| Atölye: oran + süreç laboratuvarı ▶ | **Sabun yapımı** (yağ seçimi, kostik hesabı, iz aşaması, kür) · Ekşi maya ve ekmek (hidrasyon, sıcaklık → mayalanma) · Kahve (öğütme/oran/süre → ekstraksiyon) · Fermente mutfak (yoğurt, kefir, kombucha) · Şeker evreleri (reçel, lokum) | sabun, mum, kozmetik-krem, eksi-maya, ekmek, mayalama, pizza-hamuru, kek-kabarma, ekmek-makinesi, kahve-demleme, espresso, turk-kahvesi, kahve-kavurma, yogurt, kefir, kombucha, fermente, sirke-yapimi, peynir, recel-yapimi, lokum |
+| Ritim motoru (var) | İlk yardım: CPR ritim antrenörü + olay yeri senaryoları · Darbuka (düm-tek usulleri) | kalp-masaji, bogulma, bebek-ilk-yardim, yanik, darbuka, tef |
+| Klavye + kulak | Piyano ve kulak eğitimi (çalınabilir klavye, aralık/akor duyma) | piyano-temel, nota-okuma, akor-teorisi |
+| Perde (gitar motoru var) | Ukulele · Bağlama | ukulele, baglama |
+| Para simülatörü | Paranı yönet: 12 aylık hayat simülasyonu, bileşik faiz, kredi kartı asgari ödeme tuzağı | butce, acil-fon, kredi-karti, bilesik-faiz, enflasyon, yatirim-temel, emeklilik, borsa-temel |
+| Sürüş simülatörü | Direksiyon başında: paralel park, döner kavşak önceliği, fren mesafesi, vites | paralel-park, doner-kavsak, kis-surusu, fren, vites, trafik-isaret |
+| Diyalog / senaryo | Pazarlık ve zor konuşmalar (maaş, mülakat, zor müşteri) · Dolandırıcılığı tanı · Haklarını bil (kiracı, tüketici, işçi) | maas-pazarligi, is-mulakati, zor-musteri, telefon-dolandirici, oltalama, kira-hukuku, tuketici-haklari, is-hukuku |
+| Gökyüzü / yörünge | Gökyüzünü oku: Ay evreleri, mevsimler, tutulma, gelgit, takımyıldızları | ay-evreleri, mevsimler, gunes-tutulmasi, gelgit, gece-gokyuzu, yildiz-gozlem |
+| Devre tahtası | Elektrik ve devreler: pil-ampul-anahtar, seri/paralel, sigorta, lehim | elektrik-nasil, sigorta-atti, lehim |
+| Pratik motorları (ölçülebilir ilerleme) | On parmak klavye · Zihinden hesap · Hızlı okuma · Hafıza sarayı · Nefes ritmi | hiz-yazma, zihinden-hesap, hiz-okuma, hafiza-teknik, isim-hatirlama, nefes-teknikleri |
+| Olasılık deney masası | Şans mı, sezgi mi? (Monty Hall'u 1000 kez oyna, poker olasılıkları) | olasilik, monty-hall, poker-olasilik, istatistik-yanilgi |
+| Kod / tablo kum havuzu | Elektronik tablo (canlı formüller) · İlk programın (robot/kaplumbağa dili) · SQL | excel-temel, excel-formul, excel-pivot, programlama-ilk, python-giris, sql-giris |
+| Alfabe izleme | Kana · Hangıl · Kiril · Arap harfleri (parmakla çiz + dinle) | japonca-kana, korece-hangul, kiril, arapca-alfabe, yunan-alfabesi |
+| Renk tekerleği | Renk ve çizim: renk karıştırma, perspektif, tipografi | renk-teorisi, cizim, tipografi, akvarel |
+| Küp | Rubik küp: 3B küp ve yeni başlayan yöntemi | rubik |
+| Harita | Dünya haritası (dokunarak bul) | baskentler-*, bayraklar, kitalar, turkiye-bolgeler, saat-dilimleri |
+| Oyun tahtaları | Tavla · Sudoku teknikleri | tavla, sudoku |
+
+## Kısa not olarak kalacaklar
+
+Kısa not, tek bir merakı birkaç dakikada gideren bir kurstur. Bu gruptakilerin kısa not olarak kalması doğru:
+- Tarih olayları, efsaneler, yapılar (Titanik, Petra, Hindenburg…).
+- Hayvan ve doğa bilgileri (ahtapot, kutup, kuzey ışıkları…).
+- Fabrika süreçleri (kibrit, çelik, kot pantolon…).
+- Beyin ve psikoloji merakları (déjà vu, Barnum etkisi…).
+- Tek bir sağlık sorusu (hıçkırık, beyin donması…).
+
+Bunlar silinmez. Ama yeni kısa not üretilmez; emek amiral kurslara gider.
+
+## Sıra
+
+1. Satranç
+2. Sabun yapımı (atölye motoru)
+3. İlk yardım (CPR antrenörü)
+4. Paranı yönet
+5. Piyano ve kulak
+6. Direksiyon başında
+7. Gökyüzü
+8. Ekmek
+9. Kahve
+10. Sonra tabloda kalanlar

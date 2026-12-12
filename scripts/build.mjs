@@ -28,7 +28,7 @@ for (const [cat, b] of Object.entries(bundles)) {
 }
 for (const c of courses) {
   const ls = c.units.flatMap(u => u.lessons), cat = CATS.find(k => k.id === c.cat);
-  catalog.push({ id: c.id, title: c.title, sub: c.sub, icon: c.icon || '', cat: c.cat || '', ...(cat && cat.theme === c.theme ? {} : { theme: c.theme || 'kirmizi' }), n: ls.length, mins: ls.reduce((a, l) => a + l.mins, 0), f: fileOf[c.id] });
+  catalog.push({ id: c.id, title: c.title, sub: c.sub, icon: c.icon || '', cat: c.cat || '', ...(cat && cat.theme === c.theme ? {} : { theme: c.theme || 'kirmizi' }), ...(c.flag ? { flag: 1, u: c.units.length } : {}), n: ls.length, mins: ls.reduce((a, l) => a + l.mins, 0), f: fileOf[c.id] });
 }
 
 const html = read('src/index.html')

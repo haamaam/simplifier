@@ -10,8 +10,15 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq']);
-const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq']);
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess']);
+// chess board (src/mods/chess.js); the chess itself is checked by tests/chess_check.py
+const FEN = /^([pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+ [wb] (-|[KQkq]+) (-|[a-h][36])( \d+ \d+)?$/, UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
+function checkChess(where, s) {
+  if (!FEN.test(s.fen || '')) return err(where, `FEN geçersiz: "${s.fen}"`);
+  for (const k of ['hl']) (s[k] || []).forEach(q => { if (!/^[a-h][1-8]$/.test(q)) err(where, `kare "${q}" geçersiz`); });
+  (s.arrows || []).forEach(u => { if (!UCI.test(u)) err(where, `ok "${u}" geçersiz`); });
+}
 // camera simulator (src/mods/cam.js): scenes, goals and the dials a step may set
 const SCENES = new Set(['kosu', 'portre', 'selale', 'gece', 'salon', 'manzara']);
 const CAM_GOALS = new Set(['exp', 'freeze', 'silk', 'trail', 'bokeh', 'deep', 'clean', 'steady']);
@@ -78,6 +85,7 @@ function checkStep(where, s) {
       if (s.w === 'fretboard') checkChord(where, s);
       if (s.w === 'groove') checkPattern(where, s.pattern);
       if (s.w === 'cam') checkCam(where, s);
+      if (s.w === 'chess') checkChess(where, s);
       break;
     case 'cam':
       if (!isStr(s.h) || !isStr(s.b)) err(where, 'cam için h ve b gerekli');
@@ -86,6 +94,19 @@ function checkStep(where, s) {
       else s.goal.forEach(g => { if (!CAM_GOALS.has(g)) err(where, `bilinmeyen hedef "${g}"`); });
       if (!s.sol) err(where, 'sol (çözüm ayarı) gerekli: test botu görevin çözülebildiğini bununla dener');
       checkCamSet(where, s.sol, 'sol');
+      break;
+    case 'chess':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, 'chess için h ve b gerekli');
+      checkChess(where, s);
+      if (!['line', 'mate', 'reach', 'clear'].includes(s.goal || 'line')) err(where, `bilinmeyen hedef "${s.goal}"`);
+      if (!Array.isArray(s.sol) || !s.sol.length || s.sol.some(u => !UCI.test(u))) err(where, 'sol: UCI hamle listesi gerekli (örn. e2e4)');
+      if (s.goal === 'reach' && !/^[a-h][1-8]$/.test(s.target || '')) err(where, 'reach için target karesi gerekli');
+      if (['reach', 'clear'].includes(s.goal) && !Number.isInteger(s.max)) err(where, 'max gerekli');
+      if (s.goal === 'mate' && (s.n || 1) > 2 && !Number.isInteger(s.max)) err(where, 'uzun mat için max gerekli');
+      break;
+    case 'chessq':
+      checkChoice(where, s);
+      checkChess(where, s);
       break;
     case 'camq':
       checkChoice(where, s);
@@ -183,7 +204,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'none'].includes(c.hero)) err(where, `hero "kit", "cam" ya da "none" olmalı`);
+  if (!['kit', 'cam', 'chess', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];
