@@ -273,6 +273,11 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t in ('yog', 'brine'):
+        pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];s._set(s.t==="yog"?s.sol:s._ans)}')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'sudoku':
         m = s.get('mode', 'solve'); a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
         if m == 'pick': click(f'.dkc[data-i="{a}"]')

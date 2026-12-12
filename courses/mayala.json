@@ -1,0 +1,366 @@
+{
+  "id": "mayala",
+  "title": "Yoğurt ve turşu",
+  "sub": "Evde yoğurt mayalamayı ve turşu kurmayı bir kavanoz simülatöründe dene: sütü kaç dereceye kadar ısıtmalı, maya ne zaman eklenir, gece mayalayınca neden ekşir, turşu suyuna ne kadar tuz girer, neyi atmalısın.",
+  "cat": "mutfak",
+  "icon": "🫙",
+  "theme": "kahve",
+  "hero": "ferment",
+  "flag": true,
+  "review": [
+    {
+      "k": "Yoğurt",
+      "v": "Sütü 85–90 °C’ye ısıt, 43–45 °C’ye soğut, litreye 1 kaşık maya, örtüp 4–6 saat. Sonra buzdolabı."
+    },
+    {
+      "k": "50 °C üstü",
+      "v": "Maya bakterileri ölür: yoğurt tutmaz."
+    },
+    {
+      "k": "Uzun bekletme",
+      "v": "Tuttuktan sonra da ekşimeye devam eder; çok bekleyince su salar."
+    },
+    {
+      "k": "Turşu suyu",
+      "v": "Su ağırlığının %3–5’i kadar tuz: litreye 30–50 g."
+    },
+    {
+      "k": "At",
+      "v": "Renkli, tüylü küf; kötü koku; kapağı şişmiş konserve."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Yoğurt",
+      "desc": "Isı, maya, süre",
+      "lessons": [
+        {
+          "id": "yogurt",
+          "title": "Ev yoğurdu",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Sütü yoğurda çeviren nedir?",
+              "o": [
+                "Ilık sütte çoğalan bakteriler: sütün şekerini aside çevirip sütü pıhtılaştırırlar",
+                "Sütün ısıtılması",
+                "Mayaya eklenen tuz"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Bir kaşık yoğurt milyarlarca bakteri taşır. Uygun sıcaklıkta birkaç saatte sayıları katlanır ve sütün şekerini (laktoz) laktik aside çevirir. Asit, süt proteinlerini pıhtılaştırır."
+            },
+            {
+              "t": "info",
+              "h": "Dört adım",
+              "b": "**1.** Sütü **85–90 °C**’ye kadar ısıt (kaynama noktasının biraz altı ya da kısaca kaynat).\n**2.** **43–45 °C**’ye soğut: parmağını sokunca sıcak ama 10’a kadar sayabiliyorsan.\n**3.** Litreye **1 yemek kaşığı** yoğurt (maya) ekle, karıştır.\n**4.** Üstünü örtüp **4–6 saat** ılık yerde beklet, sonra buzdolabına al."
+            },
+            {
+              "t": "yog",
+              "q": "Kıvamlı, az ekşi bir yoğurt",
+              "want": {
+                "set": 1,
+                "thick": 2,
+                "sour": [
+                  0,
+                  1.5
+                ]
+              },
+              "sol": {
+                "heat": 90,
+                "temp": 43,
+                "spoon": 1,
+                "hours": 5
+              },
+              "b": "Kaydırıcıları ayarla, sonra kavanozu aç.",
+              "why": "Dört adımı hatırla: ısıtma, soğutma, maya, süre.",
+              "ex": "Isıtma kıvamı, mayalama sıcaklığı hızı, süre ekşiliği belirliyor."
+            },
+            {
+              "t": "mcq",
+              "q": "Termometren yok. Mayayı eklemek için sütün yeterince soğuduğunu nasıl anlarsın?",
+              "o": [
+                "Serçe parmağımı sokunca sıcak ama 10’a kadar tutabiliyorsam",
+                "Süt tamamen soğuyunca",
+                "Buharı kesilince"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Bu eski usul test aşağı yukarı 43–45 °C’ye denk gelir. Parmağını tutamıyorsan fazla sıcak, rahatsa fazla soğuk."
+            }
+          ]
+        },
+        {
+          "id": "sicaklik",
+          "title": "Sıcaklık ve zaman",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "yog",
+              "q": "Mayayı ne zaman eklemeli?",
+              "want": {
+                "set": 1,
+                "sour": [
+                  0,
+                  1.5
+                ]
+              },
+              "sol": {
+                "temp": 44
+              },
+              "fix": {
+                "heat": 90,
+                "spoon": 1,
+                "hours": 5
+              },
+              "b": "Süt 90 °C’ye kadar ısıtıldı ve soğuyor. Mayayı kaç derecede eklersen 5 saatte güzel bir yoğurt olur?",
+              "why": "Mayayı fazla sıcak süte eklersen bakteriler ölür; fazla soğukta çok yavaş çalışırlar.",
+              "ex": "40–46 °C arası bakterilerin en sevdiği aralık."
+            },
+            {
+              "t": "mcq",
+              "q": "Acele ettin ve mayayı 60 °C’lik süte ekledin. Ne olur?",
+              "o": [
+                "Bakteriler ölür, yoğurt tutmaz",
+                "Daha hızlı mayalanır",
+                "Daha kıvamlı olur"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "50 °C’nin üstünde maya bakterileri ölür. Kurtarmak için sütü 45 °C’ye soğutup yeni maya ekleyebilirsin."
+            },
+            {
+              "t": "yog",
+              "q": "Gece mayala, sabah kalk",
+              "want": {
+                "set": 1,
+                "sour": [
+                  0,
+                  1.5
+                ]
+              },
+              "sol": {
+                "temp": 38,
+                "spoon": 1
+              },
+              "fix": {
+                "heat": 90,
+                "hours": 8
+              },
+              "b": "Akşam 11’de mayalayıp sabah 7’de, yani **8 saat** sonra buzdolabına koyacaksın. Ama ekşi olmasın.",
+              "why": "8 saat, normal mayalamadan uzun: bakterileri biraz yavaşlatman gerekiyor. Sıcaklığı ya da maya miktarını azalt.",
+              "ex": "Biraz daha serin süt ya da daha az maya, bakterileri yavaşlatıp 8 saate yayar."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Mayalanan yoğurdu sık sık açıp karıştırmak daha iyi tutmasını sağlar.",
+                  "v": false,
+                  "ex": "Pıhtı oluşurken sarsmak onu bozar, su salmasına yol açar. Örtüp hiç dokunma."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eksi",
+          "title": "Kıvam ve ekşilik",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "yog",
+              "q": "Kıvamlı yoğurt",
+              "want": {
+                "set": 1,
+                "thick": 2,
+                "sour": [
+                  0,
+                  1.5
+                ]
+              },
+              "sol": {
+                "heat": 90
+              },
+              "fix": {
+                "temp": 43,
+                "spoon": 1,
+                "hours": 5
+              },
+              "b": "Diğer her şey doğru ama yoğurt hep sulu çıkıyor. Ne değişmeli?",
+              "why": "Kıvamı mayalama değil, sütün başta ne kadar ısıtıldığı belirliyor.",
+              "ex": "85 °C üstünde süt proteinleri açılıp yeniden düzenlenir: yoğurt daha sıkı bir ağ kurar ve su salmaz."
+            },
+            {
+              "t": "yog",
+              "q": "Ekşi seven için",
+              "want": {
+                "set": 1,
+                "sour": [
+                  1.5,
+                  4
+                ],
+                "nowhey": 1
+              },
+              "sol": {
+                "heat": 90,
+                "temp": 43,
+                "spoon": 1,
+                "hours": 7.5
+              },
+              "b": "Ev halkı ekşi yoğurt seviyor ama yoğurt su salmasın.",
+              "why": "Ekşilik, yoğurt tuttuktan sonra beklettiğin süreyle artar. Çok beklersen su salar.",
+              "ex": "Tuttuktan sonra her saat biraz daha ekşi."
+            },
+            {
+              "t": "mcq",
+              "q": "Yoğurdun üstünde sarımsı bir su birikmiş. Bu ne?",
+              "o": [
+                "Peynir altı suyu: fazla bekleyince pıhtı sıkışıp su salar; yenir",
+                "Bozulma: atılmalı",
+                "Maya fazlası"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Karıştırıp yiyebilir ya da dökebilirsin. Daha az su için daha kısa beklet ve sütü iyice ısıt."
+            },
+            {
+              "t": "mcq",
+              "q": "Süzme yoğurt nasıl yapılır?",
+              "o": [
+                "Normal yoğurdu tülbentle birkaç saat süzerek suyunu almak",
+                "Daha çok maya ekleyerek",
+                "Süte un ekleyerek"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Suyu gittikçe protein oranı artar: 1 kg yoğurttan yaklaşık yarım kg süzme çıkar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Turşu ve güvenlik",
+      "desc": "Salamura, küf, atılacaklar",
+      "lessons": [
+        {
+          "id": "tursu",
+          "title": "Turşu suyu",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Tuzun işi",
+              "b": "Turşuda da işi bakteriler yapar: sebzenin üstünde zaten varlar. Doğru miktarda **tuz** zararlı mikropları ve küfü durdurur ama iyi bakterilerin çalışmasına izin verir. Ölçü: suyun ağırlığının **%3–5**’i kadar tuz. 1 litre su 1000 gramdır."
+            },
+            {
+              "t": "brine",
+              "q": "1 litre su",
+              "water": 1,
+              "lo": 3,
+              "hi": 5,
+              "ex": "Litreye 30–50 g, yaklaşık 2–3 yemek kaşığı. Çoğu ev tarifindeki ölçü bu."
+            },
+            {
+              "t": "brine",
+              "q": "Büyük kavanoz: 3 litre",
+              "water": 3,
+              "lo": 3,
+              "hi": 5,
+              "g0": 50,
+              "b": "Aynı oran, üç kat su.",
+              "ex": "Oran aynı kaldıkça miktar suyla birlikte büyür: 90–150 g."
+            },
+            {
+              "t": "mcq",
+              "q": "Turşu tarifinde neden genelde iyotsuz kaya tuzu önerilir?",
+              "o": [
+                "İyotlu ve katkılı tuz suyu bulandırıp sebzenin rengini koyulaştırabilir",
+                "İyot turşuyu zehirler",
+                "Kaya tuzu daha az tuzludur"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "İyotlu tuzla da turşu olur ama görünüşü bozulabilir; topaklanmayı önleyen katkılar suyu bulandırır."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Turşu kurduktan sonraki ilk günlerde suyun bulanması ve kabarcık çıkması normaldir.",
+                  "v": true,
+                  "ex": "Bakteriler çalışırken gaz çıkarır ve su bulanır. Kapağı ara sıra hafifçe açmak basıncı alır."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "guvenli",
+          "title": "Neyi atmalı?",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "mcq",
+              "q": "Turşu suyunun yüzeyinde ince, beyaz, düz bir zar oluştu. Ne yaparsın?",
+              "o": [
+                "Zarı alırım; sebze suyun altındaysa turşu genelde kurtulur",
+                "Bütün kavanozu atarım",
+                "Karıştırıp suya dağıtırım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Bu çoğu zaman zararsız bir maya zarı (kahm). Renkli (yeşil, siyah, pembe), tüylü küf ise farklı: o zaman at. Sebzeyi hep suyun altında tut."
+            },
+            {
+              "t": "mcq",
+              "q": "Kapağı şişmiş, açınca fışkıran bir sebze konservesi buldun. Ne yaparsın?",
+              "o": [
+                "Tatmadan atarım",
+                "Kaynatıp kullanırım",
+                "Kokusu iyiyse yerim"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Şişmiş kapak, içeride gaz üreten mikropların çoğaldığını gösterir. Asitsiz konservelerde bu tehlikeli bir zehirlenmenin (botulizm) işareti olabilir. Tadına bakmak bile riskli."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Ev yoğurdundan bir kaşık ayırıp bir sonraki yoğurdun mayası olarak kullanabilirsin.",
+                  "v": true,
+                  "ex": "Birkaç kez tekrar edilebilir. Tadı zamanla değişirse marketten taze bir yoğurtla yeniden başla."
+                },
+                {
+                  "s": "Kefir, yoğurtla aynı bakterilerle yapılır.",
+                  "v": false,
+                  "ex": "Kefir “kefir daneleri”yle yapılır: içinde hem bakteriler hem mayalar olan küçük topaklar. Oda sıcaklığında çalışır ve hafif gazlı olur."
+                }
+              ]
+            },
+            {
+              "t": "mission",
+              "h": "Bu hafta",
+              "b": "Mutfakta dene:",
+              "list": [
+                "1 litre sütle yoğurt mayala: 90 °C, serçe parmak testi, 1 kaşık maya, 5 saat",
+                "Bir kavanoz salatalık ya da lahana turşusu kur: litreye 40 g tuz",
+                "Turşunu her gün kontrol et: sebze suyun altında mı, yüzeyde ne var?"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
