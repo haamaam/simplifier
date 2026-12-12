@@ -162,9 +162,9 @@ function feedLoad(){if(FEED.busy||FEED.end)return;const fs=DATA.feed.files;if(!f
 function feedGo(d){const el=$('fd').children[FEED.at+d];if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function feedCard(c,n){const th=THEME[c.th]||THEME.mor;
   let body='';
-  if(c.t==='i')body=`<h3>${esc(c.h)}</h3><p>${fmt(c.b)}</p>`;
+  if(c.t==='i')body=`<p class="fk">Bilmeye değer</p><h3>${esc(c.h)}</h3><p>${fmt(c.b)}</p>`;
   else if(c.t==='q')body=`<h3>${esc(c.q)}</h3><div class="fo">${c.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fx" hidden>${fmt(c.ex)}</p>`;
-  else if(c.t==='m')body=`<h3 class="fmyth">${fmt(c.s)}</h3><button class="fbt frev">Gerçek ne?</button><p class="fx" hidden><b>Aslında:</b> ${fmt(c.ex)}</p>`;
+  else if(c.t==='m')body=`<p class="fk">Çoğu kişi şuna inanır:</p><h3 class="fmyth">${fmt(c.s)}</h3><button class="fbt frev">Gerçek ne?</button><p class="fx" hidden><b>Aslında:</b> ${fmt(c.ex)}</p>`;
   else if(c.t==='c')body=`<div class="fhero">${HERO[c.hero]?HERO[c.hero].html():''}</div><h3>${esc(c.c)}</h3><p>${esc(c.hook)}</p><button class="fbt fgo" data-id="${esc(c.id)}">Kursa git →</button>`;
   else if(c.t==='end')body=`<h3>Şimdilik hepsi bu</h3><p>Buradaki her kart elle seçildi: çoğu kişinin bilmediği ya da yanlış bildiği şeyler. Yenileri ekledikçe burada görünecek.</p><button class="fbt fgo" data-id="">Kurslara dön</button>`;
   else body=`<p class="fk">Doğru mu, yanlış mı?</p><h3>${fmt(c.s)}</h3><div class="fo two"><button data-v="0">Yanlış</button><button data-v="1">Doğru</button></div><p class="fx" hidden>${fmt(c.ex)}</p>`;

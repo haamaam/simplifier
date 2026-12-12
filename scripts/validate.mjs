@@ -10,8 +10,8 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark']);
-const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced']);
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
 // chess board (src/mods/chess.js); the chess itself is checked by tests/chess_check.py
@@ -245,6 +245,28 @@ function checkStep(where, s) {
       if (!(ey >= b[0] && ey <= b[1] && tds >= b[2] && tds <= b[3] && (!esp || (t >= 24 && t <= 32)))) err(where, `sol kutuda değil: EY ${ey.toFixed(1)}, TDS ${tds.toFixed(2)}${esp ? ', ' + t.toFixed(0) + ' sn' : ''}`);
       break; }
     case 'cezve': break;
+    case 'mlist': {
+      if (!Number.isInteger(s.n) || s.n < 4 || s.n > 16) err(where, 'n 4-16 arası olmalı');
+      if (!['free', 'order'].includes(s.mode)) err(where, 'mode free ya da order');
+      if (!Number.isInteger(s.need) || s.need < 1 || s.need > s.n) err(where, 'need 1..n olmalı');
+      if (!(s.sec >= 1 && s.sec <= 8)) err(where, 'sec 1-8 sn olmalı');
+      if (s.pool && !['all', 'market'].includes(s.pool)) err(where, 'pool all ya da market');
+      if (s.bench !== undefined && !['start', 'end'].includes(s.bench)) err(where, 'bench start ya da end');
+      break; }
+    case 'mdigits': {
+      if (!Number.isInteger(s.len) || s.len < 3 || s.len > 16) err(where, 'len 3-16 olmalı');
+      if ((s.group || [s.len]).reduce((a, b) => a + b, 0) !== s.len) err(where, 'group toplamı len etmiyor');
+      if (!Number.isInteger(s.need) || s.need < 1 || s.need > s.len) err(where, 'need 1..len olmalı');
+      if (s.lead && !/^\d+$/.test(s.lead)) err(where, 'lead sadece rakam');
+      break; }
+    case 'palace': if (!Number.isInteger(s.n) || s.n < 3 || s.n > 10 || !(s.need >= 1 && s.need <= s.n)) err(where, 'palace: n 3-10, need 1..n'); break;
+    case 'faces': if (!Number.isInteger(s.n) || s.n < 3 || s.n > 8 || !(s.need >= 1 && s.need <= s.n)) err(where, 'faces: n 3-8, need 1..n'); break;
+    case 'spaced': {
+      const S0 = 1.2, G = 3.0, at = (days, t) => { let S = S0, l = 0; for (const d of days) { if (d > t) break; const R = Math.exp(-(d - l) / S); S = R < 0.3 ? Math.max(S0, S * 0.7) : S * (1 + G * (1 - R)); l = d; } return Math.exp(-(t - l) / S); };
+      const sol = (s.sol || []).slice().sort((a, b) => a - b);
+      if (!sol.length || sol.length > s.max || sol.some(d => !Number.isInteger(d) || d < 1 || d >= s.exam)) err(where, 'spaced: sol günleri 1..exam-1, en fazla max tane');
+      else if (at(sol, s.exam) < s.t1 || at(sol, 2 * s.exam) < s.t2) err(where, `spaced: sol hedefi tutmuyor (${at(sol, s.exam).toFixed(2)}, ${at(sol, 2 * s.exam).toFixed(2)})`);
+      break; }
     case 'drill': {
       const K = ['add2', 'sub2', 'tbl', 'mul1', 'addnear', 'change', 'x11', 'sq5', 'x5', 'near', 'pct', 'disc', 'cart', 'base', 'mix'];
       if (!K.includes(s.kind)) err(where, `bilinmeyen soru türü "${s.kind}"`);
@@ -397,7 +419,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

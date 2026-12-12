@@ -36,14 +36,14 @@
   "units": [
     {
       "id": "u1",
-      "title": "Bölüm 1: Ekstraksiyon",
+      "title": "Bölüm 1: Tadı ayarla",
       "desc": "Kahve aslında bir çözünme deneyidir.",
       "lessons": [
         {
           "id": "eksi",
           "title": "Ekşi mi, acı mı?",
           "tag": "Yap",
-          "mins": 5,
+          "mins": 7,
           "steps": [
             {
               "t": "guess",
@@ -59,13 +59,19 @@
             },
             {
               "t": "info",
-              "h": "Demleme tablosu",
-              "b": "Yatay eksen **ekstraksiyon**: çekirdeğin ne kadarının suya geçtiği. %18–22 tatlı ve dengeli; altı ekşi, üstü acı.\nDikey eksen **yoğunluk**: fincandaki kahvenin ne kadar ‘koyu’ olduğu. Oranla ayarlanır.\nYeşil kutu, kahve ustalarının ‘ideal’ dediği bölge."
+              "h": "Kahve yapmanın dört yolu",
+              "b": "☕ **Filtre kahve**: kahvenin üstüne sıcak su dökülür, su kâğıt filtreden süzülüp fincana akar. Kahve kum gibi öğütülür.\n🫖 **French press**: kahve sıcak suda 4 dakika bekler, sonra metal süzgeçli bir piston bastırılıp telve dibe itilir. İri öğütülür.\n⚙️ **Espresso**: makine çok ince kahveden 25–30 saniyede basınçla küçük, yoğun bir shot çeker. Latte, cappuccino ve americano bunun üstüne kurulur.\n🔥 **Türk kahvesi**: un gibi kahve suyla cezvede yavaşça ısıtılır, telve fincana gelir.\nHepsinde aynı kural geçerli: ince öğütme ve uzun temas daha çok demler."
+            },
+            {
+              "t": "info",
+              "h": "Kahvenin tadını iki şey belirler",
+              "b": "**1. Ne kadar demlendi?** Sıcak su öğütülmüş kahveden önce ekşi, sonra tatlı, en son acı tatları çeker. Su erken ayrılırsa kahve ekşi, fazla kalırsa acı olur.\n**2. Ne kadar koyu?** Bu, kahve ile suyun oranına bağlıdır: kahve azsa sulu, çoksa ağır bir kahve çıkar.\nTablodaki yeşil kutu ikisinin de tam kıvamında olduğu bölge. Bu kursta kaydırıcıları oynatıp noktayı o kutuya sokacaksın.",
+              "w": "brewmap"
             },
             {
               "t": "brew",
               "h": "Sadece öğütme",
-              "b": "15 g kahve, 250 g su, 93 °C. Bu kahve ekşi. **Sadece öğütmeyi** değiştirerek yeşil kutuya gir.",
+              "b": "**Filtre kahve**: öğütülmüş kahvenin üstüne sıcak su dökülür, kâğıt filtreden süzülür. 15 g kahve, 250 g su. Bu kahve ekşi çıktı. Sadece **öğütme** kaydırıcısını oynat: kahveyi daha ince ya da daha iri öğüt ve noktayı yeşil kutuya sok.",
               "method": "v60",
               "lock": [
                 "dose",
@@ -82,7 +88,7 @@
                 "cgrind": 5
               },
               "hint": "Daha ince öğütünce su kahveyle daha uzun ve daha geniş yüzeyde temas eder.",
-              "ex": "İnce öğütme hem yüzeyi artırır hem suyun filtreden geçişini yavaşlatır. İkisi birlikte ekstraksiyonu yükseltir."
+              "ex": "İnce öğütme hem yüzeyi artırır hem suyun filtreden geçişini yavaşlatır. İkisi birlikte demlenmeyi artırır."
             },
             {
               "t": "tf",
@@ -90,7 +96,7 @@
                 {
                   "s": "Acı kahveyi düzeltmek için daha ince öğütmek gerekir.",
                   "v": false,
-                  "ex": "Tersine: acılık fazla ekstraksiyondan gelir. Daha iri öğüt."
+                  "ex": "Tersine: acılık fazla demlenmeden gelir. Daha iri öğüt."
                 },
                 {
                   "s": "Kahveyi tartmak, kaşıkla ölçmekten çok daha tutarlı sonuç verir.",
@@ -117,7 +123,7 @@
               ],
               "a": 1,
               "sh": 1,
-              "ex": "Yoğunluk, oranla ayarlanır. Ekstraksiyon (tat dengesi) yerinde ise öğütmeye dokunma, sadece kahve/su oranını değiştir."
+              "ex": "Koyuluk, oranla ayarlanır. Demlenme (tat dengesi) yerinde ise öğütmeye dokunma, sadece kahve/su oranını değiştir."
             },
             {
               "t": "brew",
@@ -250,7 +256,7 @@
                   "Çok ince"
                 ],
                 [
-                  "V60 / filtre",
+                  "Filtre kahve",
                   "Orta (kum gibi)"
                 ],
                 [
@@ -300,7 +306,7 @@
               ],
               "a": 0,
               "sh": 1,
-              "ex": "Espressoda öğütme hem akış hızını hem ekstraksiyonu belirler. Hızlı akan shot az demlenmiştir."
+              "ex": "Espressoda öğütme hem akış hızını hem ne kadar demleneceğini belirler. Hızlı akan shot az demlenmiştir."
             },
             {
               "t": "espresso",

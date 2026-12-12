@@ -11,19 +11,17 @@ function espCalc(v){const t=27*Math.pow(2.5/v.grind,1.5)*(v.yield/(v.dose*2)),k=
 function taste(ey,tds,box){const u=ey<box[0],o=ey>box[1],w=tds<box[2],s=tds>box[3];
   const e=u?'ekşi, tuzlu, yavan bitiş':o?'acı, kuru, burukluk bırakan':'dengeli, tatlı, temiz bitiş';const st=w?'sulu, ince gövde':s?'ağır, yoğun':'dolgun ama yormuyor';return `<b>${u?'Az demlenmiş':o?'Fazla demlenmiş':'Demlenme iyi'}</b>: ${e}. Gövde ${st}.`;}
 function chart(ey,tds,m,trail){const b=COF[m].box,[y0,y1]=COF[m].ty,X=x=>30+(x-10)/(26-10)*280,Y=y=>170-(y-y0)/(y1-y0)*150;
-  const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="8" text-anchor="middle" fill="currentColor" opacity=".55">${t}</text>`;
+  const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".55">${t}</text>`;
   let g=`<svg viewBox="0 0 320 196" class="cchart"><rect x="30" y="20" width="280" height="150" fill="var(--card)" stroke="var(--line)"/>`;
   g+=`<rect x="${X(b[0])}" y="${Y(b[3])}" width="${X(b[1])-X(b[0])}" height="${Y(b[2])-Y(b[3])}" fill="rgba(47,154,58,.16)" stroke="#2f9a3a" stroke-dasharray="4 3"/>`;
   g+=lab(X(14),Y(y1)+12,'güçlü, ekşi')+lab(X(20),Y(y1)+12,'güçlü')+lab(X(24.2),Y(y1)+12,'güçlü, acı')+lab(X(14),Y(y0)-6,'sulu, ekşi')+lab(X(20),Y(y0)-6,'sulu')+lab(X(24.2),Y(y0)-6,'sulu, acı')+lab(X(14),Y((b[2]+b[3])/2)+3,'ekşi')+lab(X(24.2),Y((b[2]+b[3])/2)+3,'acı')+lab(X(20),Y((b[2]+b[3])/2)+3,'ideal');
-  for(let x=10;x<=26;x+=2)g+=`<text x="${X(x)}" y="182" font-size="8" text-anchor="middle" fill="currentColor">%${x}</text>`;
-  for(const y of [y0,(y0+y1)/2,y1])g+=`<text x="26" y="${Y(y)+3}" font-size="8" text-anchor="end" fill="currentColor">${fmtN(Math.round(y*100)/100)}</text>`;
-  g+=`<text x="170" y="194" font-size="8" text-anchor="middle" fill="currentColor" opacity=".7">Ekstraksiyon (çözünen kısım) →</text><text x="8" y="100" font-size="8" fill="currentColor" opacity=".7" transform="rotate(-90 8 100)" text-anchor="middle">Yoğunluk % →</text>`;
+    g+=`<text x="170" y="194" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">Az demlendi ← → Çok demlendi</text><text x="10" y="100" font-size="10" fill="currentColor" opacity=".8" transform="rotate(-90 8 100)" text-anchor="middle">Sulu ← → Koyu</text>`;
   if(trail)g+=trail.map(([a,c])=>`<circle cx="${X(Math.max(10,Math.min(26,a)))}" cy="${Y(Math.max(y0,Math.min(y1,c)))}" r="3" fill="#8a6a4a" opacity=".35"/>`).join('');
   const inb=ey>=b[0]&&ey<=b[1]&&tds>=b[2]&&tds<=b[3];
   return g+`<circle cx="${X(Math.max(10,Math.min(26,ey)))}" cy="${Y(Math.max(y0,Math.min(y1,tds)))}" r="7" fill="${inb?'#2f9a3a':'#c9581a'}" stroke="#fff" stroke-width="2"/></svg>`;}
 const cupSvg=(tds,m)=>{const k=Math.max(0,Math.min(1,(tds-(m==='esp'?5:0.8))/(m==='esp'?10:1.0))),c=`rgb(${Math.round(150-110*k)},${Math.round(95-75*k)},${Math.round(50-40*k)})`;
   return `<svg viewBox="0 0 90 70" class="cup"><path d="M14 18 L76 18 L70 60 Q45 68 20 60Z" fill="#fff" stroke="#cbb"/><ellipse cx="45" cy="20" rx="29" ry="5" fill="${c}"/>${m==='esp'?`<ellipse cx="45" cy="20" rx="22" ry="3.5" fill="rgba(210,150,90,.75)"/>`:''}<path d="M76 26 q12 2 8 14 q-3 8 -11 8" fill="none" stroke="#cbb" stroke-width="3"/></svg>`;};
-const GRL=g=>g<=1.5?'toz (Türk kahvesi)':g<=3?'çok ince (espresso)':g<=4.5?'ince':g<=6?'orta (V60)':g<=7.5?'orta-iri':'iri (French press)';
+const GRL=g=>g<=1.5?'un gibi toz':g<=3?'pudra şekeri gibi':g<=4.5?'ince tuz gibi':g<=6?'kum gibi':g<=7.5?'iri kum gibi':'kaba tuz gibi';
 let CSID=0;
 function brewUI(s,esp){const m=esp?'esp':s.method||'v60',L=s.lock||[],st=Object.assign(esp?{grind:3.2,dose:18,yield:36}:{dose:15,water:250,grind:5,temp:93,time:4},s.start);let tries=0;const trail=[];
   const SL=esp?[['grind','Öğütme',1,6,0.1,v=>fmtN(v)+' · '+GRL(v)],['dose','Kahve',14,22,0.5,v=>fmtN(v)+' g'],['yield','Fincandaki espresso',20,60,1,v=>v+' g']]
@@ -32,7 +30,7 @@ function brewUI(s,esp){const m=esp?'esp':s.method||'v60',L=s.lock||[],st=Object.
   SL.forEach(([k])=>{if(L.includes(k))$('c'+k).disabled=true;});
   const get=()=>{const v={};SL.forEach(([k,,,,,f])=>{v[k]=+$('c'+k).value;$('c'+k+'v').textContent=f(v[k]);});if(!esp)v.temp=v.temp??93;return Object.assign({},st,v);};
   const draw=()=>{const v=get(),r=esp?espCalc(v):brewCalc(m,v);$('cc').innerHTML=chart(r.ey,r.tds,m,trail);$('cu').innerHTML=cupSvg(r.tds,m);$('ct').innerHTML=taste(r.ey,r.tds,COF[m].box);
-    $('cs').innerHTML=`<span>Oran <b>1:${fmtN(Math.round((esp?v.yield:v.water)/v.dose*10)/10)}</b></span><span>${esp?'Shot süresi':'Demleme'} <b>${esp?Math.round(r.t)+' sn':fmtN(Math.round(r.t*10)/10)+' dk'}</b></span><span>Ekstraksiyon <b>%${fmtN(Math.round(r.ey*10)/10)}</b></span><span>Yoğunluk <b>%${fmtN(Math.round(r.tds*100)/100)}</b></span>`;return {v,r};};
+    $('cs').innerHTML=`<span>Oran <b>1 g kahveye ${fmtN(Math.round((esp?v.yield:v.water)/v.dose*10)/10)} g ${esp?'espresso':'su'}</b></span><span>${esp?'Shot süresi':'Süre'} <b>${esp?Math.round(r.t)+' sn':fmtN(Math.round(r.t*10)/10)+' dk'}</b></span><span>Demlenme <b>%${fmtN(Math.round(r.ey*10)/10)}</b> <small>(ideal 18–22)</small></span>`;return {v,r};};
   SL.forEach(([k])=>$('c'+k).addEventListener('input',draw));draw();
   const check=()=>{tries++;const {r}=draw(),b=COF[m].box;trail.push([r.ey,r.tds]);draw();const bad=[];
     if(r.ey<b[0])bad.push('Az demlenmiş (ekşi): daha ince öğüt'+(esp?'.':', daha sıcak su ya da daha uzun süre.'));else if(r.ey>b[1])bad.push('Fazla demlenmiş (acı): daha iri öğüt'+(esp?'.':' ya da süreyi kısalt.'));
@@ -41,6 +39,10 @@ function brewUI(s,esp){const m=esp?'esp':s.method||'v60',L=s.lock||[],st=Object.
     if(!bad.length){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'Kupa tamam',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
     if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:'Tadına bak',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden demle',on:check}});};
   bar({main:{l:esp?'Shot çek':'Demle ve tat',on:check}});}
+W.brewmap={html:()=>{const P=[[15,1.21,'Ekşi'],[20,1.21,'Dengeli'],[24.5,1.21,'Acı']];const b=COF.v60.box;let svg=chart(20,1.3,'v60');svg=svg.replace(/<circle[^>]*r="7"[^>]*\/>/,'');
+  const X=x=>30+(x-10)/(26-10)*280,Y=y=>170-(y-0.8)/(1.0)*150;
+  svg=svg.replace('</svg>',P.map(([e,d,l],i)=>`<circle cx="${X(e)}" cy="${Y(d)}" r="7" fill="${i===1?'#2f9a3a':'#c9581a'}" stroke="#fff" stroke-width="2"/>`).join('')+'</svg>');
+  return `<div class="cmap">${svg}<div class="cmapc">${P.map(([e,d,l])=>`<div>${cupSvg(d,'v60')}<b>${l}</b><small>${e<18?'su erken ayrıldı':e>22?'su fazla çekti':'tatlı, temiz'}</small></div>`).join('')}</div></div>`;},bind:()=>{}};
 Object.assign(R,{
  brew(s){brewUI(s,false);},
  espresso(s){brewUI(s,true);},

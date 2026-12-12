@@ -242,6 +242,32 @@ def answer(pg, s):
             click('.kp[data-k="ok"]')
         pg.wait_for_function('document.getElementById("bar").className.includes("good")', timeout=8000)
         click('#main')
+    elif t in ('mlist', 'mdigits'):
+        S = 'window.__simp.cur.L.steps[window.__simp.cur.q[window.__simp.cur.pos]]'
+        click('#main'); pg.wait_for_function(f'!!{S}._skip', timeout=8000); pg.evaluate(f'{S}._skip()')
+        ans = pg.evaluate(f'{S}._ans')
+        if t == 'mlist':
+            for w in ans: pg.click(f'.hfg[data-w="{w}"]')
+            click('#main')
+        else:
+            for ch in ans: click(f'.kp[data-k="{ch}"]')
+            click('.kp[data-k="ok"]')
+        pg.wait_for_function('document.getElementById("bar").className.includes("good")', timeout=8000)
+        click('#main')
+    elif t in ('palace', 'faces'):
+        S = 'window.__simp.cur.L.steps[window.__simp.cur.q[window.__simp.cur.pos]]'
+        for _ in range(s['n']): click('#main')
+        for i in range(s['n']):
+            pg.wait_for_function(f'{S}._k=={i}', timeout=8000, polling=30)
+            w = pg.evaluate(f'{S}._ans')
+            pg.click(f'.hfg[data-w="{w}"]' if t == 'palace' else f'.opt[data-w="{w}"]')
+        pg.wait_for_function('document.getElementById("bar").className.includes("good")', timeout=8000)
+        click('#main')
+    elif t == 'spaced':
+        for d in s['sol']: click(f'.hfd[data-d="{d}"]')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('spaced geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):
