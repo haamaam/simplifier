@@ -16,12 +16,14 @@ const { courses: all, errs } = loadCourses(root);
 // Only flagship courses are courses. Every other course file is mined for short, self-contained cards
 // (facts, guess questions, true/false) for the swipeable "Kısa bilgiler" feed.
 const courses = all.filter(c => c.flag);
+// "X is a good habit / can help" + true teaches nothing (user feedback, issue #1): such cards stay out of the feed
+const OBVIOUS = /(iyi bir alışkanlık|iyi bir fikir|faydalı|yardımcı olabilir|yardımcı olur|önemlidir|önemli bir|işe yarar|işe yarayabilir|daha hoş|etkili olabilir|önerilir|iyi gelir|iyi gelebilir|mantıklıdır|akıllıca|dikkat etmek gerekir|gerekir\.|gereklidir|kolaylaştırır|kolaylaştırabilir|azaltabilir|artırabilir)/;
 function feedCards(c) {
   const out = [], base = { c: c.title, id: c.id, i: c.icon || '', th: c.theme };
   for (const l of c.units.flatMap(u => u.lessons)) for (const s of l.steps) {
     if (s.t === 'info' && s.h && s.b && !s.w) out.push({ ...base, t: 'i', h: s.h, b: s.b });
     else if ((s.t === 'guess' || s.t === 'mcq' || s.t === 'fill') && s.o && s.ex) out.push({ ...base, t: 'q', q: s.q.replace('___', '…'), o: s.o, a: s.a, ex: s.ex });
-    else if (s.t === 'tf') for (const it of s.items || []) if (it.ex) out.push({ ...base, t: 'tf', s: it.s, v: it.v, ex: it.ex });
+    else if (s.t === 'tf') for (const it of s.items || []) if (it.ex && !(it.v && OBVIOUS.test(it.s))) out.push({ ...base, t: 'tf', s: it.s, v: it.v, ex: it.ex });
   }
   return out;
 }
