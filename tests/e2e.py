@@ -140,6 +140,24 @@ def answer(pg, s):
         for k in s['sol']: click(f'.lopt[data-i="{k}"]')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yıl simülasyonu geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t in ('keys', 'staff', 'ear', 'chord'):
+        M = lambda n: 12 * (int(n[-1]) + 1) + {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}[n[0]] + (1 if '#' in n else -1 if n[1] == 'b' else 0)
+        press = lambda m: pg.dispatch_event(f'#stage .pk[data-m="{m}"]', 'pointerdown')
+        ans = lambda: pg.evaluate('(()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans})()')
+        if t == 'keys':
+            pg.wait_for_timeout(700)
+            for n in s['seq']: press(M(n)); pg.wait_for_timeout(40)
+        elif t == 'chord':
+            for n in s['sol']: press(M(n))
+            click('#main')
+        else:
+            for _ in range(s.get('n', 8)):
+                pg.wait_for_timeout(500)
+                if t == 'ear': click(f'.eo[data-i="{ans()}"]')
+                else: press(ans())
+                pg.wait_for_timeout(1000)
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

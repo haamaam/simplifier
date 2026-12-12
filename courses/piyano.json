@@ -1,0 +1,213 @@
+{
+  "id": "piyano",
+  "title": "Piyano ve kulak",
+  "sub": "Ekrandaki klavyede ilk melodilerini çal, notayı okumayı öğren, kulağını aralık ve akorlarla eğit.",
+  "cat": "muzik",
+  "icon": "🎹",
+  "theme": "lacivert",
+  "hero": "piano",
+  "flag": true,
+  "review": [
+    {"k": "Do nerede?", "v": "İkili siyah tuş grubunun hemen solundaki beyaz tuş."},
+    {"k": "Oktav", "v": "Aynı isimli bir sonraki nota: frekansı tam iki katı. Kulağa ‘aynı nota, daha tiz’ gelir."},
+    {"k": "Yarım ses", "v": "Klavyede yan yana iki tuş (siyah ya da beyaz). Mi–Fa ve Si–Do arasında siyah tuş yok: onlar zaten yarım ses."},
+    {"k": "Majör akor", "v": "Kök + 4 yarım ses + 3 yarım ses. Do majör: Do–Mi–Sol."},
+    {"k": "Minör akor", "v": "Kök + 3 yarım ses + 4 yarım ses. La minör: La–Do–Mi."},
+    {"k": "Majör gam formülü", "v": "T T Y T T T Y (T: tam ses = 2 tuş, Y: yarım ses = 1 tuş)."},
+    {"k": "Sol anahtarında çizgiler", "v": "Alttan yukarı Mi, Sol, Si, Re, Fa. Aralar: Fa, La, Do, Mi."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Klavyeyle tanışma",
+      "desc": "88 tuş, ama sadece 12 isim.",
+      "lessons": [
+        {
+          "id": "do",
+          "title": "Do’yu bul",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Piyanoda 88 tuş var ama notaların sadece 12 farklı adı var. Bu nasıl olabilir?", "o": ["Bazı tuşlar süs için konmuştur", "Aynı 12 nota, her seferinde iki kat tiz olarak tekrar eder", "Her ismi birden fazla tuş aynı anda çalar"], "a": 1, "sh": 1, "ex": "Bir Do’dan sonraki Do’nun frekansı tam iki katıdır. Kulak bu ikisini ‘aynı nota, farklı yükseklik’ diye duyar. Bu aralığa **oktav** denir."},
+            {"t": "info", "h": "Siyah tuşlar harita gibidir", "b": "Siyah tuşlar ikili ve üçlü gruplar hâlinde dizilir. **İkili grubun hemen solundaki beyaz tuş Do’dur.** Klavyeyi biraz çal, grupları gör.", "w": "piano"},
+            {"t": "keys", "h": "İki Do", "b": "Bu klavyede iki Do var. İkisine de bas, soldan sağa.", "seq": ["C4", "C5"], "mode": "name", "maxErr": 2, "ex": "Sağdaki Do, soldakinin bir oktav üstü: aynı nota, daha tiz."},
+            {"t": "keys", "h": "Merdiven", "b": "Do’dan başla, beyaz tuşlarla yukarı çık, sonra geri in. Yanan tuşu izle.", "seq": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4"], "mode": "guide", "maxErr": 3, "ex": "Do Re Mi Fa Sol La Si Do: bu, **Do majör gamı**. Tüm beyaz tuşlar."},
+            {"t": "keys", "h": "Bakmadan", "b": "Şimdi isim ve ışık yok. Sol’den başla, beyaz tuşlarla 5 nota aşağı in: Sol, Fa, Mi, Re, Do.", "seq": ["G4", "F4", "E4", "D4", "C4"], "mode": "blind", "labels": false, "maxErr": 3, "ex": "Sol, ikili gruptan sonraki üçlü grubun ilk iki siyah tuşu arasındaki beyaz tuştur. Klavyeyi isim değil şekil olarak görmeye başladın."}
+          ]
+        },
+        {
+          "id": "nese",
+          "title": "İlk melodi",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Beethoven’ın Neşeye Övgü melodisinin dünyada en çok çalınan ilk melodilerden biri olmasının nedeni ne olabilir?", "o": ["Çok hızlı olması", "Neredeyse tamamen yan yana notalarla, beş parmakla çalınması", "Siyah tuşlarla çalınması"], "a": 1, "sh": 1, "ex": "Melodi Do’dan Sol’e beş notanın içinde kalır ve hep komşu notalara gider. Elini hiç kaydırmadan, her parmak bir tuşta çalınır."},
+            {"t": "keys", "h": "Neşeye Övgü: 1. cümle", "b": "Yanan tuşa bas. Önce nasıl duyulması gerektiğini dinleyebilirsin.", "seq": ["E4", "E4", "F4", "G4", "G4", "F4", "E4", "D4", "C4", "C4", "D4", "E4", "E4", "D4", "D4"], "dur": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 0.5, 2], "bpm": 120, "mode": "guide", "maxErr": 3, "ex": "Bu cümle **Re**’de bitiyor: kulağa ‘devam edecek’ gibi gelir. Müzikte soru cümlesi gibidir."},
+            {"t": "keys", "h": "Neşeye Övgü: 2. cümle", "b": "Şimdi ışık yok, sadece nota isimleri var. Neredeyse aynı cümle, sonu farklı.", "seq": ["E4", "E4", "F4", "G4", "G4", "F4", "E4", "D4", "C4", "C4", "D4", "E4", "D4", "C4", "C4"], "dur": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 0.5, 2], "bpm": 120, "mode": "name", "maxErr": 3, "ex": "Bu sefer **Do**’da bitti: cevap cümlesi. Melodiler sık sık böyle soru–cevap çiftlerinden kurulur. Do burada ‘ev’ notasıdır."},
+            {"t": "mcq", "q": "İki cümle de aynı başlıyor. Neden ikincisi ‘bitti’ hissi veriyor?", "o": ["Daha yavaş çalındığı için", "Ev notası Do’ya döndüğü için", "Daha uzun olduğu için"], "a": 1, "sh": 1, "ex": "Bir melodinin dayandığı nota (burada Do) kulakta merkez olur. Ona dönünce gerilim çözülür. Bu merkeze **tonik** denir."}
+          ]
+        },
+        {
+          "id": "annemizin",
+          "title": "Daha dün annemizin",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "keys", "h": "Tanıdık bir şarkı", "b": "Bu Alman halk ezgisini Türkiye’de ‘Daha dün annemizin’ sözleriyle biliriz. Nota isimlerini takip et.", "seq": ["G4", "E4", "E4", "F4", "D4", "D4", "C4", "D4", "E4", "F4", "G4", "G4", "G4"], "dur": [1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2], "bpm": 132, "mode": "name", "maxErr": 3, "ex": "Melodi Sol’den başlayıp aşağı iniyor, sonra merdiven gibi geri çıkıyor. Notaların yönünü görmek, ezberden daha kalıcıdır."},
+            {"t": "keys", "h": "Kulaktan çal", "b": "Şimdi isim yok. Dinle ve aynısını çal. İlk nota Sol. Takılırsan her 3 yanlışta bir ipucu gelecek.", "seq": ["G4", "E4", "E4", "F4", "D4", "D4", "C4", "E4", "G4", "G4", "C4"], "dur": [1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 4], "bpm": 132, "mode": "ear", "maxErr": 5, "ex": "Kulaktan çalmak, müzisyenliğin en değerli becerisidir. Her notayı bulmak için sorduğun soru aynı: ‘Bir öncekinden yukarı mı, aşağı mı, ne kadar?’"},
+            {"t": "tf", "items": [
+              {"s": "Kulaktan çalarken en önemli ipucu, notanın bir öncekinden yukarı mı aşağı mı gittiğidir.", "v": true, "ex": "Melodinin yönü ve adım büyüklüğü, ‘hangi nota?’ sorusundan çok daha kolay duyulur."},
+              {"s": "Mutlak kulağı olmayan biri kulaktan çalamaz.", "v": false, "ex": "Mutlak kulak (bir notayı tek başına tanımak) nadirdir. Müzisyenlerin çoğu **göreli kulakla** çalar: notalar arasındaki mesafeyi duyar. Göreli kulak eğitilebilir."}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Kulak",
+      "desc": "Duyduğunu adlandırmak, çalmanın yarısıdır.",
+      "lessons": [
+        {
+          "id": "tiz",
+          "title": "Tiz mi, pes mi?",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "ear", "h": "Isınma", "b": "İki nota duyacaksın. Hangisi daha tiz (daha ince, daha yüksek)?", "kind": "hilo", "gap": [3, 7], "n": 8, "need": 7, "ex": "Aradaki mesafe büyükken kolay. Şimdi daraltıyoruz."},
+            {"t": "ear", "h": "Daha yakın", "b": "Bu sefer notalar birbirine çok yakın: bazen sadece bir yarım ses (klavyede yan yana iki tuş).", "kind": "hilo", "gap": [1, 2], "n": 10, "need": 7, "ex": "Bir yarım ses, Batı müziğindeki en küçük adımdır. Bunu ayırt edebiliyorsan melodileri kulaktan çıkarmanın temeli sende var."},
+            {"t": "guess", "q": "Bir şarkıcı ‘falso’ okuyorsa genelde ne oluyordur?", "o": ["Çok yüksek sesle söylüyordur", "Notaya tam oturmuyor, biraz altında ya da üstünde kalıyordur", "Ritmi kaçırıyordur"], "a": 1, "sh": 1, "ex": "Falso, perdenin kayması demektir. Az önce ayırt ettiğin yarım ses farkının çok daha küçüğünü bile kulak ‘yanlış’ diye algılar."}
+          ]
+        },
+        {
+          "id": "aralik",
+          "title": "Aralıkları tanı",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {"t": "info", "h": "Aralık nedir?", "b": "İki nota arasındaki mesafeye **aralık** denir ve yarım sesle ölçülür. Her aralığın kendine has bir rengi var. Tanımak için bildiğin bir melodiye bağla:\n**Büyük 3’lü** (4 yarım ses): ‘Oh When the Saints’in ilk sıçrayışı\n**Tam 5’li** (7 yarım ses): ‘Twinkle Twinkle’ın ilk sıçrayışı, Do → Sol\n**Oktav** (12 yarım ses): ‘Somewhere Over the Rainbow’un ilk iki notası"},
+            {"t": "ear", "h": "Üç aralık", "b": "Önce aşağıdaki düğmelerle her aralığı dinle. Sonra duyduğun aralığı seç.", "kind": "int", "set": [4, 7, 12], "demo": true, "n": 8, "need": 6, "ex": "Büyük 3’lü tatlı, tam 5’li güçlü ve boş, oktav ‘aynı notanın yankısı’ gibi gelir."},
+            {"t": "ear", "h": "Küçük mü, büyük mü?", "b": "Şimdi zor olanı: **küçük 3’lü** (3 yarım ses) ile **büyük 3’lü** (4 yarım ses) arasında sadece bir tuş fark var. Ama renkleri çok farklı.", "kind": "int", "set": [3, 4], "demo": true, "n": 10, "need": 7, "ex": "Küçük 3’lü hüzünlü, büyük 3’lü aydınlık. Bu tek yarım ses, bir sonraki derste minör ve majör akoru ayıracak."},
+            {"t": "match", "q": "Aralığı, kaç yarım ses olduğuyla eşleştir.", "pairs": [["Küçük 2’li", "1"], ["Büyük 3’lü", "4"], ["Tam 4’lü", "5"], ["Tam 5’li", "7"], ["Oktav", "12"]], "ex": "Klavyede saymak kolay: başladığın tuşu sayma, sonraki her tuş (siyah ya da beyaz) bir yarım ses."}
+          ]
+        },
+        {
+          "id": "renk",
+          "title": "Majör mü, minör mü?",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Bir film sahnesinde müzik aniden ‘hüzünlü’ oluyor. Besteci büyük ihtimalle ne değiştirdi?", "o": ["Akorların ortadaki notasını yarım ses indirdi", "Çok daha yavaş çalmaya başladı", "Daha alçak sesli çalgılara geçti"], "a": 0, "sh": 1, "ex": "Majör akorun ortadaki notası (3’lüsü) yarım ses inince akor minöre döner. Tempo ve çalgı da hissi etkiler, ama ‘hüzün rengi’ çoğunlukla bu tek yarım sesten gelir."},
+            {"t": "ear", "h": "Akorun rengi", "b": "Üç nota birlikte çalınacak. Aydınlık mı, hüzünlü mü? Önce düğmelerle ikisini dinle.", "kind": "chord", "set": ["maj", "min"], "demo": true, "n": 10, "need": 8, "ex": "Majör ve minör, Batı müziğinin iki ana rengi. Duyduğun her pop şarkının akorları çoğunlukla bu iki türden."},
+            {"t": "ear", "h": "Dört renk", "b": "İki yeni renk ekliyoruz: **eksik** (gergin, tedirgin) ve **artık** (askıda, rüya gibi). Bunlar daha nadir ama film müziğinde çok kullanılır.", "kind": "chord", "set": ["maj", "min", "dim", "aug"], "demo": true, "n": 10, "need": 6, "ex": "Eksik akor korku filmlerinin, artık akor rüya sahnelerinin klasik rengidir."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Nota okuma",
+      "desc": "Beş çizgi, notaların adresidir.",
+      "lessons": [
+        {
+          "id": "porte",
+          "title": "Çizgiler ve aralar",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "info", "h": "Porte", "b": "Notalar beş çizgiye ve aralarına yazılır. Baştaki işaret **sol anahtarı**: ikinci çizgiyi Sol yapar.\nAlttan yukarı **çizgiler**: Mi, Sol, Si, Re, Fa.\n**Aralar**: Fa, La, Do, Mi.\nOrta Do, portenin altındaki küçük ek çizginin üstünde oturur."},
+            {"t": "staff", "h": "İlk beş nota", "b": "Portede bir nota göreceksin. Klavyede o tuşa bas. Başlangıç için tuşlarda isimler var.", "pool": ["C4", "D4", "E4", "F4", "G4"], "labels": true, "n": 8, "need": 7, "ex": "Do ek çizgide, Re çizginin hemen altında, Mi ilk çizgide. Her adım: çizgi, ara, çizgi, ara."},
+            {"t": "staff", "h": "İsimsiz", "b": "Şimdi isimler yok ve aralık geniş: Do’dan bir üst oktavın Fa’sına kadar.", "pool": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "D5", "E5", "F5"], "n": 10, "need": 8, "ex": "Hızlı okumanın sırrı: her notayı baştan saymak yerine birkaç ‘çapa’ notayı (orta Do, Sol, üst Do) ezbere bil, gerisini onlardan say."}
+          ]
+        },
+        {
+          "id": "notadan",
+          "title": "Notadan çal",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "keys", "h": "Twinkle Twinkle", "b": "Bu Fransız halk ezgisini portede oku ve çal. Tuşlarda isim yok.", "seq": ["C4", "C4", "G4", "G4", "A4", "A4", "G4"], "dur": [1, 1, 1, 1, 1, 1, 2], "bpm": 110, "mode": "staff", "labels": false, "maxErr": 3, "ex": "Do’dan Sol’e büyük sıçrama: tam 5’li. Kulak dersindeki aralığın ta kendisi."},
+            {"t": "keys", "h": "Tembel çocuk", "b": "‘Frère Jacques’ ezgisi. Portede iki kez tekrar eden kalıpları bul: okumayı yarıya indirirler.", "seq": ["C4", "D4", "E4", "C4", "C4", "D4", "E4", "C4"], "dur": [1, 1, 1, 1, 1, 1, 1, 1], "bpm": 110, "mode": "staff", "labels": false, "maxErr": 3, "ex": "Müzik tekrardan oluşur. İyi okuyucular notaları tek tek değil, kalıp kalıp okur."},
+            {"t": "keys", "h": "Devamı", "b": "Aynı ezginin ikinci kısmı. Bu sefer daha yukarıda.", "seq": ["E4", "F4", "G4", "E4", "F4", "G4"], "dur": [1, 1, 2, 1, 1, 2], "bpm": 110, "mode": "staff", "labels": false, "maxErr": 3, "ex": "Mi–Fa–Sol: ilk çizgi, ilk ara, ikinci çizgi. Okuduğun her notayı artık klavyede bulabiliyorsun."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Akorlar",
+      "desc": "Üç nota birlikte: şarkıların zemini.",
+      "lessons": [
+        {
+          "id": "majakor",
+          "title": "Üç nota, bir akor",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "info", "h": "Majör akor formülü", "b": "Bir notadan başla (**kök**), 4 yarım ses yukarı say, oradan 3 yarım ses daha. Bu üç nota birlikte majör akordur.\nDo majör: **Do** → (4) → **Mi** → (3) → **Sol**.\nYani beyaz tuşlarda ‘bir atla, bir bas’."},
+            {"t": "chord", "h": "Do majör", "b": "Do majör akorunun üç notasını seç, sonra kontrol et.", "root": "C4", "q": "maj", "sol": ["C4", "E4", "G4"], "ex": "Do–Mi–Sol. Piyanoda başparmak, orta parmak, serçe parmakla çalınır."},
+            {"t": "chord", "h": "Fa majör", "b": "Aynı formül, Fa’dan başla: 4 yarım ses, sonra 3.", "root": "F4", "q": "maj", "sol": ["F4", "A4", "C5"], "ex": "Fa–La–Do. Yine ‘bir atla, bir bas’ çalıştı."},
+            {"t": "chord", "h": "Re majör", "b": "Re’den başla. Dikkat: formül bu sefer bir siyah tuşa çıkıyor.", "root": "D4", "q": "maj", "sol": ["D4", "F#4", "A4"], "hint": "Re’den 4 yarım ses: Re#, Mi, Fa, **Fa#**.", "ex": "Re–Fa#–La. Formül her notada çalışır; sadece hangi tuşlara denk geldiği değişir. Bu yüzden ezber değil, formül öğreniyoruz."}
+          ]
+        },
+        {
+          "id": "minakor",
+          "title": "Minör akor",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Do majör (Do–Mi–Sol) akorunu Do minöre çevirmek için hangi notayı değiştirirsin?", "o": ["Do’yu yarım ses indiririm", "Mi’yi yarım ses indiririm", "Sol’ü yarım ses yükseltirim"], "a": 1, "sh": 1, "ex": "Ortadaki nota (3’lü) yarım ses iner: Do–Mi♭–Sol. Formül de tersine döner: önce 3, sonra 4 yarım ses."},
+            {"t": "chord", "h": "La minör", "b": "La’dan başla: önce **3** yarım ses, sonra **4**.", "root": "A4", "q": "min", "sol": ["A4", "C5", "E5"], "ex": "La–Do–Mi: tamamen beyaz tuşlar. La minör, Do majörün ‘hüzünlü kardeşi’dir: aynı tuşları paylaşırlar."},
+            {"t": "chord", "h": "Re minör", "b": "Re’den başla, minör formülle.", "root": "D4", "q": "min", "sol": ["D4", "F4", "A4"], "ex": "Re–Fa–La. Az önceki Re majörden tek fark: Fa# yerine Fa."},
+            {"t": "chord", "h": "Mi minör", "b": "Mi’den başla, minör formülle.", "root": "E4", "q": "min", "sol": ["E4", "G4", "B4"], "ex": "Mi–Sol–Si. Gitarda ilk öğrenilen akorlardan biridir."}
+          ]
+        },
+        {
+          "id": "dortakor",
+          "title": "Dört akor, yüzlerce şarkı",
+          "tag": "Öğren",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "Pop’un sırrı", "b": "Do, Sol, La minör, Fa. Bu dört akor sırayla tekrar edince yüzlerce pop şarkısının altyapısı çıkar. Akorlara dokunarak tek tek dinle, sonra sırayla çal.", "w": "prog", "chords": [["Do", ["C4", "E4", "G4"]], ["Sol", ["G4", "B4", "D5"]], ["Lam", ["A4", "C5", "E5"]], ["Fa", ["F4", "A4", "C5"]]]},
+            {"t": "mcq", "q": "Do majör tonunda bir şarkıda en ‘eve dönmüş’ hissi veren akor hangisidir?", "o": ["Sol", "Do", "Fa"], "a": 1, "sh": 1, "ex": "Tonun kendi adını taşıyan akor (I. derece) tonik akorudur. Sol (V) en çok ‘eve dönmek ister’ gerilimini taşır; bu yüzden şarkılar çoğu zaman Sol → Do ile biter."},
+            {"t": "tf", "items": [
+              {"s": "Do majör tonunun ana akorları Do, Fa ve Sol’dür.", "v": true, "ex": "I, IV ve V. dereceler. Halk şarkılarının çoğu sadece bu üç akorla çalınabilir."},
+              {"s": "Aynı akor dizisini kullanan iki şarkı aynı şarkıdır.", "v": false, "ex": "Melodi, ritim ve söz bambaşka olabilir. Akor dizileri telif konusu da olmaz: herkesin ortak malıdır."}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Gamlar ve siyah tuşlar",
+      "desc": "Formülü bilen her tonda çalar.",
+      "lessons": [
+        {
+          "id": "gam",
+          "title": "Majör gam formülü",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Mi ile Fa arasında neden siyah tuş yok?", "o": ["Tasarım hatası", "Mi ile Fa arası zaten yarım ses, araya nota sığmaz", "Siyah tuş orada çalınması zor olduğu için kaldırılmış"], "a": 1, "sh": 1, "ex": "Beyaz tuşların çoğu arasında tam ses (2 yarım ses) vardır, ortadaki siyah tuş o boşluğu doldurur. Mi–Fa ve Si–Do zaten yarım ses: siyah tuşa gerek yok."},
+            {"t": "info", "h": "T T Y T T T Y", "b": "Do majör gamını beyaz tuşlarla çaldın. Adımlarını sayarsan: **Tam, Tam, Yarım, Tam, Tam, Tam, Yarım**.\nBu formülü hangi notadan başlarsan başla uygularsan o notanın majör gamını çalarsın. Gereken yerde siyah tuşa geçersin."},
+            {"t": "keys", "h": "Sol majör", "b": "Sol’den başla, T T Y T T T Y formülüyle bir oktav yukarı çık. Hangi notada siyah tuşa geçmen gerekiyor?", "seq": ["G4", "A4", "B4", "C5", "D5", "E5", "F#5", "G5"], "mode": "blind", "maxErr": 3, "ex": "Sol majörde tek siyah tuş var: **Fa#**. Mi’den Fa’ya yarım ses olurdu ama formül orada tam ses istiyor."},
+            {"t": "keys", "h": "Re majör", "b": "Bu sefer Re’den başla. Formül aynı.", "seq": ["D4", "E4", "F#4", "G4", "A4", "B4", "C#5", "D5"], "mode": "blind", "maxErr": 3, "ex": "Re majörde iki siyah tuş: Fa# ve Do#. Her yeni tonda bir diyez daha eklenir; buna **beşliler çemberi** denir."}
+          ]
+        },
+        {
+          "id": "elise",
+          "title": "Für Elise",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "keys", "h": "Ünlü giriş", "b": "Beethoven’ın Für Elise’inin girişi. Mi ile Re# arasında gidip gel. Önce dinle.", "seq": ["E5", "D#5", "E5", "D#5", "E5", "B4", "D5", "C5", "A4"], "dur": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.5], "bpm": 90, "mode": "guide", "maxErr": 3, "ex": "Mi–Re# yarım ses: klavyede yan yana bir beyaz ve bir siyah tuş. Bu titreşen hareket parçanın imzasıdır."},
+            {"t": "keys", "h": "Devamı", "b": "Girişin ardından gelen cevap. Nota isimlerini takip et.", "seq": ["C4", "E4", "A4", "B4", "E4", "G#4", "B4", "C5"], "dur": [0.5, 0.5, 0.5, 1.5, 0.5, 0.5, 0.5, 1.5], "bpm": 90, "mode": "name", "maxErr": 3, "ex": "Önce La minör akorunu (La–Do–Mi), sonra Mi majör akorunu (Mi–Sol#–Si) yukarı doğru çaldın. Akorların notalarını sırayla çalmaya **arpej** denir."},
+            {"t": "keys", "h": "Hepsi bir arada", "b": "Girişi bu sefer ışıksız çal.", "seq": ["E5", "D#5", "E5", "D#5", "E5", "B4", "D5", "C5", "A4"], "dur": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.5], "bpm": 90, "mode": "name", "labels": false, "maxErr": 4, "ex": "Klasik bir piyano eserinin girişini çaldın. Gerçek bir piyanoda sağ elin parmak sırası: 5-4-5-4-5-2-4-3-1."},
+            {"t": "mission", "h": "Gerçek bir klavyede", "b": "Bir piyano, org ya da telefonundaki bir piyano uygulamasıyla dene:", "list": ["İkili siyah tuşlardan tüm Do’ları bul", "Neşeye Övgü’yü baştan sona çal", "Do, Sol, La minör, Fa akorlarını sırayla bas", "Sol majör gamını yukarı ve aşağı çal"], "tip": "Günde 10 dakika, haftada bir saatten çok daha etkilidir: parmak hafızası tekrarla oluşur."}
+          ]
+        }
+      ]
+    }
+  ]
+}

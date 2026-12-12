@@ -57,6 +57,9 @@ const html = read('src/index.html')
   .replace('/*@APP*/', () => read('src/app.js').trim()
     // feature modules (src/mods/*.js) run inside the app's scope, after the step table R exists
     .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f).trim()).join('\n')));
+// parse the joined script once: a name declared twice (app + a module) only fails at runtime otherwise
+{ const js = read('src/app.js').replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f)).join('\n'));
+  try { new Function(js); } catch (e) { console.error('Betik hatası (app.js + src/mods):', e.message); process.exit(1); } }
 writeFileSync(join(root, 'dist/index.html'), html);
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) copyFileSync(join(root, 'src/pwa', f), join(root, 'dist', f));
 const files = [...new Set(catalog.map(c => './c/' + c.f)), ...feedFiles.map(f => './k/' + f)];
