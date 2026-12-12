@@ -1,0 +1,301 @@
+{
+  "id": "para",
+  "title": "Paranı yönet",
+  "sub": "Bir yılı simülasyonda yaşa: bütçe kur, beklenmedik masraflara dayan, kart borcundan çık, bileşik getiriyi kendi grafiğinde gör.",
+  "cat": "para",
+  "icon": "💰",
+  "theme": "yesil",
+  "hero": "money",
+  "flag": true,
+  "review": [
+    {"k": "Bütçenin ilk kuralı", "v": "Maaş gelince önce birikimi ayır, kalanını harca. Ay sonunda kalanı biriktirmeye çalışmak genelde işe yaramaz."},
+    {"k": "Acil durum fonu", "v": "3–6 aylık zorunlu gider kadar, kolay çekilebilir bir yerde. Amacı getiri değil, borca düşmemek."},
+    {"k": "Kredi kartında asgari ödeme", "v": "Borcu kapatmaz, faizi döndürür. Borcun azalması için ödemenin aylık faizden belirgin şekilde büyük olması gerekir."},
+    {"k": "Bileşik getiri", "v": "Getiri de getiri kazanır. En büyük kaldıraç süre: erken başlamak, daha çok yatırmaktan çoğu zaman daha güçlüdür."},
+    {"k": "72 kuralı", "v": "72 ÷ yıllık getiri (%) ≈ paranın ikiye katlanma süresi (yıl). Aynı kural enflasyonda paranın yarıya inme süresini verir."},
+    {"k": "Reel getiri", "v": "Getiri eksi enflasyon (yaklaşık). %40 faiz, %50 enflasyonda alım gücünü küçültür."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Paranın yolu",
+      "desc": "Maaş hesaba yattığı an başlayan yarış.",
+      "lessons": [
+        {
+          "id": "nereye",
+          "title": "Para nereye gidiyor?",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Aynı maaşı alan iki kişiden biri her ay biriktirebiliyor, öteki biriktiremiyor. Aradaki farkı en çok ne açıklar?", "o": ["Biriktiren daha az harcamayı seven biri", "Biriktiren, maaş gelir gelmez birikimi ayırıyor; öteki ay sonunda ne kalırsa biriktirmeye çalışıyor", "Biriktiren her harcamayı deftere yazıyor"], "a": 1, "sh": 1, "ex": "Ay sonunda kalan para neredeyse her zaman sıfırdır: harcama, eldeki paraya göre genişler. Önce kendine öde, sonra harca."},
+            {"t": "budget", "h": "Bozuk bir ayı düzelt", "b": "Gelir 30.000 ₺. Şu anki dağılım geliri aşıyor ve birikime hiç yer yok. Sürgüleri oynat: her lira bir yere gitsin, birikim en az %20 olsun.", "income": 30000, "step": 500, "save": 20,
+              "cats": [
+                {"k": "kira", "n": "Kira", "min": 11000, "why": "kira sözleşmede yazıyor"},
+                {"k": "mutfak", "n": "Mutfak", "min": 5000, "why": "yemek yemek zorundasın"},
+                {"k": "ulasim", "n": "Ulaşım", "min": 1500, "why": "işe gitmek zorundasın"},
+                {"k": "fatura", "n": "Fatura ve telefon", "min": 2000, "why": "faturalar sabit"},
+                {"k": "keyif", "n": "Dışarıda yemek, eğlence"},
+                {"k": "birikim", "n": "Birikim", "save": 1}
+              ],
+              "start": {"kira": 11000, "mutfak": 8000, "ulasim": 3000, "fatura": 2000, "keyif": 7000, "birikim": 0},
+              "sol": {"kira": 11000, "mutfak": 6000, "ulasim": 2000, "fatura": 2000, "keyif": 3000, "birikim": 6000},
+              "hint": "Kira ve faturayı oynatamazsın. %20 birikim 6.000 ₺ eder: onu önce ayır, sonra mutfak ve eğlenceyi kalan paraya sığdır.",
+              "ex": "Kesilen yerler esnek kalemler oldu: eğlence ve mutfak. Sabit giderler kolay küçülmez. Bu yüzden tasarrufun asıl kaldıracı kira, araba, abonelik gibi **büyük ve tekrar eden** kararlardır."},
+            {"t": "tf", "items": [
+              {"s": "Bütçede birikim de bir harcama kalemi gibi yazılmalı.", "v": true, "ex": "Kalem olarak yazılmayan birikim, ay içinde başka bir kaleme akar."},
+              {"s": "Gelir artınca birikim kendiliğinden artar.", "v": false, "ex": "Genelde yaşam standardı da aynı hızda yükselir. Zamdan sonraki ilk ay, artışın bir kısmını doğrudan birikime yönlendirmek en etkili alışkanlıktır."},
+              {"s": "200 ₺’lik dört abonelik, yılda neredeyse 10.000 ₺ eder.", "v": true, "ex": "4 × 200 × 12 = 9.600 ₺. Küçük ve otomatik ödemeler, fark edilmeden en çok sızan kalemlerdir."}
+            ]},
+            {"t": "mcq", "q": "Hangi kesinti yıllık bütçeyi en çok rahatlatır?", "o": ["Haftada iki kahveden vazgeçmek (2 × 90 ₺)", "Kullanılmayan iki aboneliği kapatmak (2 × 180 ₺/ay)", "Kirası 3.000 ₺ düşük bir eve taşınmak"], "a": 2, "sh": 1, "ex": "Kahve yılda ~9.400 ₺, abonelikler ~4.300 ₺, kira ise 36.000 ₺ eder. Küçük kesintiler iyi bir alışkanlık ama büyük kalemler oyunu belirler."}
+          ]
+        },
+        {
+          "id": "sizinti",
+          "title": "Sızıntıları bul",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Bir ayın kart ekstresinde 17 tane 50–150 ₺’lik harcama var. Toplamı en olası hangi aralıktadır?", "o": ["500 ₺ civarı", "1.500 ₺ civarı", "4.000 ₺’den fazla"], "a": 1, "sh": 1, "ex": "17 × ortalama 100 ₺ ≈ 1.700 ₺. Tek tek bakınca ‘önemsiz’ görünen harcamalar toplanınca bir kalem olur. İnsanlar bunları genelde yarı yarıya küçük tahmin eder."},
+            {"t": "match", "q": "Harcama tuzağını adıyla eşleştir.", "pairs": [["Ücretsiz deneme bitince otomatik ücretlenen üyelik", "Unutulan abonelik"], ["‘3 al 2 öde’ için ihtiyacından fazlasını almak", "Toplu alım yanılgısı"], ["Kargo bedava olsun diye sepete 150 ₺ daha eklemek", "Eşik tuzağı"], ["Taksitler küçük görünsün diye pahalı telefonu almak", "Taksit yanılgısı"]], "ex": "Hepsinde dikkatin toplam tutardan başka bir yere çekiliyor: deneme süresine, ‘bedava’ olana, aylık küçük rakama."},
+            {"t": "budget", "h": "Zam geldi", "b": "Maaşın 30.000 ₺’den 36.000 ₺’ye çıktı. Bu sefer hedef: birikim en az %25, eğlence 4.000 ₺’yi geçmesin. Gerisi önceki ayın gibi.", "income": 36000, "step": 500, "save": 25,
+              "cats": [
+                {"k": "kira", "n": "Kira", "min": 11000, "why": "kira sözleşmede yazıyor"},
+                {"k": "mutfak", "n": "Mutfak", "min": 6000, "why": "geçen ayki gerçekçi seviye"},
+                {"k": "ulasim", "n": "Ulaşım", "min": 2000, "why": "geçen ayki gerçekçi seviye"},
+                {"k": "fatura", "n": "Fatura ve telefon", "min": 2000, "why": "faturalar sabit"},
+                {"k": "keyif", "n": "Dışarıda yemek, eğlence", "max": 4000},
+                {"k": "birikim", "n": "Birikim", "save": 1}
+              ],
+              "start": {"kira": 11000, "mutfak": 7000, "ulasim": 2000, "fatura": 2000, "keyif": 8000, "birikim": 6000},
+              "sol": {"kira": 11000, "mutfak": 6500, "ulasim": 2000, "fatura": 2000, "keyif": 4000, "birikim": 10500},
+              "hint": "%25’i 9.000 ₺ eder. Eğlenceyi 4.000’e çek, artan parayı birikime ve biraz da mutfağa ver.",
+              "ex": "6.000 ₺’lik zammın 4.500 ₺’si birikime gitti ve yaşam standardın yine de biraz yükseldi. Zammın yarısından fazlasını birikime bağlarsan hem bugünkü sen hem gelecekteki sen kazanır."},
+            {"t": "mcq", "q": "Arkadaşın ‘Ay sonu hep eksiye düşüyorum ama nereye gittiğini bilmiyorum’ diyor. İlk ne önerirsin?", "o": ["Daha çok kazanmanın yolunu bulmasını", "Son iki ayın banka ve kart dökümünü kategorilere ayırıp toplamasını", "Kredi kartını kesip atmasını"], "a": 1, "sh": 1, "ex": "Ölçemediğin şeyi düzeltemezsin. İki aylık döküm, genelde 2–3 sürpriz kalemi ortaya çıkarır: yemek siparişi, abonelikler, küçük market alışverişleri."}
+          ]
+        },
+        {
+          "id": "yil",
+          "title": "Bir yıl yaşa",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {"t": "info", "h": "Simülasyon kuralları", "b": "Bir yılı ay ay yaşayacaksın. Her ay nasıl yaşayacağını seç: **Sıkı**, **Dengeli** ya da **Keyifli**.\nAy içinde beklenmedik olaylar olacak. Paran yetmezse fark **kredi kartına** yazılır ve kart her ay faiz işletir. Artan para önce kart borcunu kapatır, sonra acil durum fonuna gider.\nKeyif puanı da önemli: hiç nefes almadığın bir plan gerçek hayatta iki ay sürer."},
+            {"t": "life", "h": "Yıl 1", "b": "Maaş 40.000 ₺, kira ve faturalar 26.000 ₺. Yıl sonunda borçsuz ol, fonda en az 30.000 ₺ olsun, keyif en az 4 olsun.", "income": 40000, "fixed": 26000, "cardRate": 4, "fund": 30000, "joy": 4,
+              "opts": [{"n": "Sıkı", "v": 7000, "j": -1}, {"n": "Dengeli", "v": 10000, "j": 1}, {"n": "Keyifli", "v": 15000, "j": 2}],
+              "events": {
+                "3": {"n": "Telefonun ekranı kırıldı", "v": -8000},
+                "5": {"n": "Diş dolgusu", "v": -6000},
+                "7": {"n": "Yarıyıl ikramiyesi", "v": 10000},
+                "9": {"n": "Kombi arızalandı", "v": -12000},
+                "11": {"n": "Yakın arkadaşının düğünü", "v": -5000}
+              },
+              "sol": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+              "hint": "Her ay Dengeli yaşamak 27.000 ₺ biriktiriyor: 3.000 ₺ eksik. Bir ay Sıkı geç, tercihen yılın başında, ilk büyük masraftan önce.",
+              "ex": "Yılda beş ‘beklenmedik’ masraf çıktı ve toplamı 31.000 ₺ etti. Aslında beklenmedik değiller: hangi ay geleceği belli değil ama **geleceği kesin**. Acil durum fonu tam da bunun için var."},
+            {"t": "guess", "q": "Yıl boyunca her ay Keyifli yaşasaydın yıl sonunda ne olurdu?", "o": ["Fon sıfır, ama borç da yok", "Yaklaşık 41.000 ₺ kart borcu; bunun 7.800 ₺’si sadece faiz", "Yaklaşık 15.000 ₺ borç"], "a": 1, "sh": 1, "ex": "Keyifli ay her seferinde 1.000 ₺ açık veriyor, masraflar da üstüne biniyor. Kart borcu %4 aylık faizle kendini besliyor: yıl sonunda ödenen faiz bir aylık kirana yaklaşıyor."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Borç",
+      "desc": "Faiz senin için de çalışabilir, sana karşı da.",
+      "lessons": [
+        {
+          "id": "kart",
+          "title": "Kredi kartı tuzağı",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Kartında 30.000 ₺ borç var, aylık faiz %4. Her ay 1.250 ₺ ödersen borç ne zaman biter?", "o": ["2 yılda", "4–5 yılda", "Neredeyse 7 yılda; faiz borcun kendisinden fazla tutar"], "a": 2, "sh": 1, "ex": "İlk ay faiz 1.200 ₺. 1.250 ₺’nin sadece 50 ₺’si borçtan düşer. Borç çok yavaş eridiği için ödemelerin büyük kısmı yıllarca faize gider."},
+            {"t": "card", "h": "Borçtan çık", "b": "Sürgüyle aylık ödemeni seç. Grafik borcun nasıl eridiğini, altındaki rakam toplam ödeyeceğin faizi gösteriyor. Hedef: borç **en fazla 24 ayda** bitsin.", "balance": 30000, "rate": 4, "start": 1250, "pmin": 1000, "pmax": 6000, "step": 250, "months": 24,
+              "sol": {"cp": 2000},
+              "ex": "Ödemeyi 1.250’den 2.000 ₺’ye çıkarmak süreyi 83 aydan 24 aya indiriyor, ödenen faizi de 72.600 ₺’den 16.700 ₺’ye, dörtte birinden azına düşürüyor. Faizin üstündeki her lira doğrudan borcu eritir; bu yüzden küçük bir artışın etkisi orantısız büyüktür."},
+            {"t": "tf", "items": [
+              {"s": "Asgari ödemeyi yaparsan karttan faiz işlemez.", "v": false, "ex": "Asgari ödeme sadece gecikmeyi ve sicil kaydını önler. Kalan borca faiz işlemeye devam eder."},
+              {"s": "Aylık ödeme, aylık faizden azsa borç hiç bitmez.", "v": true, "ex": "Sürgüyü en sola çekip dene: 1.000 ₺, 1.200 ₺’lik faizi bile karşılamıyor. Borç her ay büyüyor."},
+              {"s": "Birden fazla borcun varsa, önce faizi en yüksek olanı kapatmak en az toplam faizi ödetir.", "v": true, "ex": "Buna ‘çığ yöntemi’ denir. Diğer borçlarda asgariyi öde, kalan her lirayı en pahalı borca yığ."}
+            ]},
+            {"t": "mcq", "q": "Elinde 20.000 ₺ birikim, kartta 20.000 ₺ borç var (aylık %4). Birikim mevduatta aylık %3 kazanıyor. Ne yapmak mantıklı?", "o": ["Birikime dokunma, kartı yavaş yavaş öde", "Birikimin çoğuyla kartı kapat, küçük bir acil fon bırak", "Birikimi daha yüksek getirili bir yere taşı"], "a": 1, "sh": 1, "ex": "Kart borcunu kapatmak, risksiz %4 aylık getiri gibidir: mevduatın kazandırdığından fazla. Yine de birkaç bin lira acil fon bırak; yoksa ilk masrafta karta geri dönersin."}
+          ]
+        },
+        {
+          "id": "taksit",
+          "title": "Taksit mi, peşin mi?",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Bir buzdolabı peşin 30.000 ₺, ya da 12 × 2.900 ₺ taksitle satılıyor. Taksitli fiyat aslında yüzde kaç pahalı?", "o": ["%4", "%16", "%35"], "a": 1, "sh": 1, "ex": "12 × 2.900 = 34.800 ₺; 4.800 ₺ fark, %16 eder. Aylık 2.900 ₺ küçük görünür. Tutarı her zaman **toplam** olarak hesapla."},
+            {"t": "estimate", "q": "Aynı buzdolabı peşin 30.000, ‘vade farksız’ 6 × 5.000 ₺. Yıllık enflasyon %36 (ayda ~%2,6). Taksitle alıp parayı bankada tutarsan, bugünün parasıyla ne kadar tasarruf edersin?", "min": 0, "max": 5000, "step": 100, "answer": 2000, "tol": 500, "unit": "₺", "ex": "Sonraki ayların 5.000’leri enflasyonla eridiği için, bugünün parasıyla toplam ödemen ~28.000 ₺ eder. Vade farksız taksit, yüksek enflasyonda alıcının lehinedir; ama sadece o parayı zaten harcayacaksan."},
+            {"t": "scene", "h": "Telefon mağazasında", "nodes": {
+              "a": {"time": "", "img": "📱", "t": "Telefonun bozuldu, yenisine ihtiyacın var. Satıcı en yeni modeli gösteriyor: ‘Ayda sadece 3.300 ₺, 24 taksit!’ Bütçende telefon için ayda 1.500 ₺ yer var.", "o": [
+                {"l": "Ayda 3.300 ₺ kaldırabilirim, alırım", "bad": "24 × 3.300 = 79.200 ₺. Bütçende olmayan 1.800 ₺’yi her ay başka bir kalemden kesmek zorunda kalacaksın, iki yıl boyunca."},
+                {"l": "Peşin fiyatını ve toplam taksit tutarını sorarım", "go": "b", "ok": "Aylık tutar dikkatini dağıtmak içindir. Karar toplam fiyatla verilir."},
+                {"l": "Hemen kredi çekerim", "bad": "İhtiyaç kredisi de faizli bir taksittir; sadece tutarı karşılaştırmak zorlaşır."}]},
+              "b": {"time": "", "img": "🧾", "t": "Peşin 60.000 ₺, taksitli toplam 79.200 ₺. Bir alt model peşin 28.000 ₺, 12 taksitte toplam 30.000 ₺.", "o": [
+                {"l": "Üst modeli alırım, iki yıl kullanırım", "bad": "19.200 ₺ fark sadece vade farkı. İhtiyacın olan şey çalışan bir telefon."},
+                {"l": "Alt modeli 12 taksitle alırım: ayda 2.500 ₺", "bad": "Hâlâ bütçende yer olan 1.500 ₺’nin üstünde. Biraz daha düşün."},
+                {"l": "Alt modeli alırım; birikimden 12.000 ₺ öder, kalanı 12 × 1.430 ₺ taksitle kapatırım", "go": "end", "ok": "Bütçeye sığan, vade farkı düşük, işini gören bir karar. Birikimden kullandığını sonraki aylarda yeniden doldurursun."}]}
+            }},
+            {"t": "tf", "items": [
+              {"s": "‘Şimdi al, sonra öde’ hizmetleri her zaman faizsizdir.", "v": false, "ex": "Bir kısmı faizsiz başlar ama gecikmede yüksek ücret keser. Ayrıca harcamayı görünmez yaptıkları için toplam harcamayı artırırlar."},
+              {"s": "Aynı anda çok sayıda küçük taksit, büyük tek bir borçtan daha zor takip edilir.", "v": true, "ex": "Beş ayrı 900 ₺’lik taksit, ayda 4.500 ₺’lik sabit bir gider demektir. Taksitleri bütçede tek satırda topla."}
+            ]}
+          ]
+        },
+        {
+          "id": "fonsuz",
+          "title": "Fonsuz bir yıl",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {"t": "guess", "q": "Acil durum fonu ne kadar olmalı?", "o": ["Bir maaş", "3–6 aylık zorunlu gider", "Yıllık gelirin yarısı"], "a": 1, "sh": 1, "ex": "Ölçü maaş değil, zorunlu giderdir: kira, fatura, mutfak, ulaşım. İşini kaybetsen ya da büyük bir masraf çıksa bu süreyi borçsuz geçirebilmelisin."},
+            {"t": "life", "h": "Yıl 2: sıfırdan", "b": "Bu sefer kenarda hiç para yok ve maaş daha düşük: 32.000 ₺, sabit gider 21.000 ₺. Araba ikinci ay bozulacak. Yıl sonunda borçsuz ol, fon en az 12.000 ₺, keyif en az 3.", "income": 32000, "fixed": 21000, "cardRate": 4.5, "fund": 12000, "joy": 3,
+              "opts": [{"n": "Sıkı", "v": 5000, "j": -1}, {"n": "Dengeli", "v": 8000, "j": 1}, {"n": "Keyifli", "v": 12000, "j": 2}],
+              "events": {
+                "2": {"n": "Araban yolda kaldı, tamir", "v": -14000},
+                "4": {"n": "Kira artış farkı", "v": -3000},
+                "6": {"n": "Bayram ikramiyesi", "v": 6000},
+                "8": {"n": "Dizüstü bilgisayar bozuldu", "v": -10000},
+                "10": {"n": "Kedinin veteriner masrafı", "v": -7000},
+                "12": {"n": "Yılbaşı alışverişi", "v": -4000}
+              },
+              "sol": [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+              "hint": "Faiz, borç ne kadar uzun yaşarsa o kadar büyür. Kartı olabildiğince erken kapat: ilk ayları Sıkı geç, sonra Dengeli’ye dön.",
+              "ex": "Önce kemer sıkıp borcu hızla kapatmak, sonra nefes almak: faiz sadece ~90 ₺ tuttu. Aynı Sıkı ayları yılın sonuna bıraksaydın kart aylarca faiz işletecekti. **Ne kadar** sıkı yaşadığın kadar **ne zaman** sıkı yaşadığın da önemli."},
+            {"t": "order", "q": "Sıfırdan başlayan biri için doğru sırayı kur.", "items": ["1 aylık giderlik küçük bir tampon biriktir", "Yüksek faizli borçları (kart, KMH) kapat", "Fonu 3–6 aylık gidere tamamla", "Uzun vadeli yatırıma başla"], "ex": "Küçük tampon olmadan borç kapatmaya girişirsen ilk masrafta karta geri dönersin. Borç kapanmadan yatırım yapmak da, %4 aylık borç varken daha düşük getiri kovalamak olur."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Bileşik getiri",
+      "desc": "Getirinin getirisi ve zamanın gücü.",
+      "lessons": [
+        {
+          "id": "zaman",
+          "title": "Zaman en büyük kaldıraç",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Ayşe 25 yaşında başlıyor, 10 yıl boyunca ayda 2.000 ₺ biriktirip duruyor. Mehmet 35’inde başlıyor, 30 yıl boyunca ayda 2.000 ₺ biriktiriyor. Getiri ikisinde de yıllık %7 (enflasyon üstü). 65 yaşında kimin parası çok?", "o": ["Mehmet: üç kat fazla yatırdı", "Ayşe: üçte biri kadar yatırmasına rağmen", "Tam olarak eşitler"], "a": 1, "sh": 1, "ex": "Ayşe 240.000 ₺ yatırdı, Mehmet 720.000 ₺. 65’te Ayşe’de ~2,8 milyon, Mehmet’te ~2,4 milyon ₺ var. Ayşe’nin ilk 10 yılda biriktirdiği, 30 yıl boyunca dokunulmadan getiri kazandı."},
+            {"t": "grow", "h": "Grafikle oyna", "b": "Gri alan senin yatırdığın para, yeşil çizgi toplam. Aradaki boşluk, getirinin kazandırdığı. Ayda 2.000 ₺, yıllık %5 reel getiriyle **1 milyon ₺**’ye kaç yılda ulaşırsın? Sadece süreyi değiştirebilirsin.", "start": {"monthly": 2000, "rate": 5, "years": 10}, "lock": ["monthly", "rate"], "target": 1000000,
+              "sol": {"gyears": 23},
+              "ex": "23 yıl. Yatırdığın 552.000 ₺, kalanı getiri. Grafiğin sonlara doğru dikleştiğine bak: son 5 yılda kazanılan getiri, ilk 15 yıldakinden fazla. Bileşik getiri sabır ister."},
+            {"t": "grow", "h": "Geç başlayan", "b": "Hedef yine 1 milyon ₺ ve %5, ama artık sadece **15 yılın** var. Ayda en az ne kadar ayırman gerekiyor?", "start": {"monthly": 2000, "rate": 5, "years": 15}, "lock": ["rate", "years"], "target": 1000000,
+              "sol": {"gmonthly": 3750},
+              "ex": "Süre 23 yıldan 15 yıla inince aylık tutar 2.000’den 3.750 ₺’ye çıkıyor: yaklaşık iki katı. Kaybedilen 8 yıl, aylık tutarla ancak pahalıya telafi edilir."},
+            {"t": "mcq", "q": "Bileşik getiride en büyük etkiyi genelde hangisi yapar?", "o": ["Başlangıçta yatırılan büyük bir tutar", "Süre", "Her yıl yatırımı değiştirmek"], "a": 1, "sh": 1, "ex": "Getiri, süre arttıkça üstel büyür. Küçük tutarla erken başlamak, büyük tutarla geç başlamayı çoğu zaman yener."}
+          ]
+        },
+        {
+          "id": "kural72",
+          "title": "Kafadan hesap: 72 kuralı",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "72 kuralı", "b": "Paranın ikiye katlanma süresi yaklaşık **72 ÷ yıllık getiri (%)** yıldır.\n%6 getiri: 72 ÷ 6 = 12 yılda iki kat. %12 getiri: 6 yılda iki kat.\nTersi de çalışır: enflasyon %24 ise paranın alım gücü 72 ÷ 24 = 3 yılda yarıya iner."},
+            {"t": "estimate", "q": "Yıllık %8 getiriyle 100.000 ₺ kaç yılda 400.000 ₺ olur?", "min": 5, "max": 40, "step": 1, "answer": 18, "tol": 1, "unit": "yıl", "ex": "72 ÷ 8 = 9 yılda iki kat (200.000), 9 yıl daha iki kat (400.000): 18 yıl. Gerçek hesap 18,0 yıl çıkıyor."},
+            {"t": "estimate", "q": "Yıllık enflasyon %36 ise, bugünkü 1.000 ₺’nin alım gücü kaç yılda 250 ₺’ye düşer?", "min": 1, "max": 15, "step": 1, "answer": 4, "tol": 1, "unit": "yıl", "ex": "72 ÷ 36 = 2 yılda yarıya (500), 2 yıl daha yarıya (250): ~4 yıl. Kesin hesap 4,5 yıl; kural kabaca doğru sonucu kafadan verir. Bu yüzden yüksek enflasyonda nakit tutmak, kesin bir kayıptır."},
+            {"t": "mcq", "q": "Bir uygulama ‘ayda %10 kazanç’ vaat ediyor. 72 kuralıyla bakınca paran ne kadar sürede ikiye katlanırdı?", "o": ["Yaklaşık 7 ayda, yani yılda 3 kattan fazla", "Yaklaşık 7 yılda", "Yaklaşık 2 yılda"], "a": 0, "sh": 1, "ex": "72 ÷ 10 ≈ 7 ay. Bu, yılda %200’ü aşan bir getiri demek. Dünyanın en iyi yatırımcıları uzun vadede yılda %20’yi zor görür. Böyle vaatler neredeyse her zaman saadet zinciridir."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Enflasyon",
+      "desc": "Rakam aynı kalırken eriyen para.",
+      "lessons": [
+        {
+          "id": "eriyen",
+          "title": "Paran eriyor",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Yıllık enflasyon %40. Yastık altındaki 10.000 ₺, 2 yıl sonra bugünün parasıyla kaç lira eder?", "o": ["~8.000 ₺", "~5.100 ₺", "~2.000 ₺"], "a": 1, "sh": 1, "ex": "10.000 ÷ 1,4 ÷ 1,4 ≈ 5.100 ₺. Kayıp her yıl kalan parayı vurur. Bu yüzden ‘yarıdan biraz fazlası’ eder, %80’i değil."},
+            {"t": "info", "h": "Sepet küçülüyor", "b": "Sürgülerle oyna: enflasyonu ve geçen yılı değiştir. Bugün 1.000 ₺’ye aldığın sepet nasıl küçülüyor?", "w": "infl", "rate": 40},
+            {"t": "estimate", "q": "Mevduat yıllık %42 faiz veriyor, enflasyon %50. Gerçek (reel) getirin yüzde kaç?", "min": -20, "max": 20, "step": 1, "answer": -5, "tol": 1.5, "unit": "%", "ex": "1,42 ÷ 1,50 = 0,947: yaklaşık **%−5,3**. Kabaca ‘42 − 50 = −8’ de denir ama yüksek oranlarda bölerek hesaplamak daha doğrudur. Faiz kazanıyorsun ama alım gücün azalıyor."},
+            {"t": "tf", "items": [
+              {"s": "Maaşın %30 arttı, enflasyon %45. Daha zengin oldun.", "v": false, "ex": "1,30 ÷ 1,45 ≈ 0,90. Alım gücün yaklaşık %10 azaldı. Rakam büyüdü, sepet küçüldü."},
+              {"s": "Enflasyon borçlunun lehine, alacaklının aleyhine işler.", "v": true, "ex": "Sabit tutarlı bir borcu ödemek her ay daha kolaylaşır. Bu yüzden yüksek enflasyonda sabit faizli, uzun vadeli borçlar değer kazanır; değişken faizliler kazanmaz."},
+              {"s": "%3 enflasyon önemsizdir.", "v": false, "ex": "72 ÷ 3 = 24 yılda paranın alım gücü yarıya iner. Emeklilik gibi uzun hedeflerde düşük enflasyon bile büyük fark yaratır."}
+            ]},
+            {"t": "grow", "h": "Reel düşün", "b": "Bu kurstaki tüm grafikler **reel getiriyle** çiziliyor: yani enflasyon zaten düşülmüş. Getiriyi 0’a çek ve 30 yıl için ayda 2.000 ₺’ye bak. Sonra %4’e çıkar. Fark, bugünün parasıyla senin.", "start": {"monthly": 2000, "rate": 0, "years": 30}, "lock": ["monthly", "years"],
+              "ex": "%0 reel getiri: 720.000 ₺, yani sadece kendi yatırdığın. %4: ~1,39 milyon ₺. Aradaki fark, birikimini enflasyonu yenen bir yerde tutmanın değeri."}
+          ]
+        },
+        {
+          "id": "nerede",
+          "title": "Birikimi nerede tutmalı?",
+          "tag": "Öğren",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Hangisi yatırımda ‘risk’ kelimesinin en doğru anlamıdır?", "o": ["Paranın tamamını kaybetme ihtimali", "Sonucun beklenenden ne kadar farklı çıkabileceği, yani belirsizlik", "Yasadışı olma ihtimali"], "a": 1, "sh": 1, "ex": "Risk, oynaklıktır: bir yıl %40 kazanıp ertesi yıl %30 kaybedebilmek. Yüksek beklenen getiri, neredeyse her zaman daha yüksek oynaklıkla gelir."},
+            {"t": "match", "q": "Amacı, uygun yerle eşleştir.", "pairs": [["3 ay sonra ödenecek kira depozitosu", "Vadesiz ya da kısa vadeli mevduat"], ["Acil durum fonu", "Hemen çekilebilen, değeri az oynayan bir hesap"], ["20 yıl sonraki emeklilik", "Çeşitlendirilmiş, uzun vadeli yatırım"], ["Arkadaşın ‘kesin kazandıran’ coin tüyosu", "Kaybetmeyi göze alabileceğin tutar kadar, hiç ya da çok az"]], "ex": "Yatırım yerini getiri değil, **paraya ne zaman ihtiyacın olacağı** belirler. Kısa vadeli para oynak bir yerde durmamalı."},
+            {"t": "mcq", "q": "Tüm birikimini tek bir şirketin hissesine yatıran biri için en büyük tehlike nedir?", "o": ["Komisyon ödemesi", "O şirkete özgü kötü bir haber birikimin çoğunu silebilir", "Vergi"], "a": 1, "sh": 1, "ex": "Çeşitlendirme, tek bir şirketin, sektörün ya da varlığın çöküşünün seni batırmamasını sağlar. ‘Bütün yumurtaları aynı sepete koyma’nın finanstaki karşılığı budur."},
+            {"t": "tf", "items": [
+              {"s": "Geçmişte çok kazandırmış bir yatırım, gelecekte de kazandırır.", "v": false, "ex": "Geçmiş getiri, geleceğin garantisi değildir. Hızla yükselmiş varlıklar çoğu zaman en çok herkes konuşurken alınır, sonra düşer."},
+              {"s": "Her ay düzenli küçük tutarlar yatırmak, ‘doğru zamanı’ kollamaktan genelde daha iyi sonuç verir.", "v": true, "ex": "Düzenli alım, ucuzken çok, pahalıyken az almanı sağlar. Profesyoneller bile piyasanın zamanlamasını tutturmakta zorlanır."}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Tuzaklar",
+      "desc": "Paranı en hızlı kaybettiren şeyler hesap hatası değil, ikna teknikleridir.",
+      "lessons": [
+        {
+          "id": "dolandirici",
+          "title": "Telefondaki ses",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Telefon dolandırıcılarının neredeyse hepsinin kullandığı ortak teknik nedir?", "o": ["Çok resmî bir dil kullanmak", "Acele ettirmek: ‘hemen yapmazsanız paranız gidecek’", "Yabancı numaradan aramak"], "a": 1, "sh": 1, "ex": "Acele, düşünmeyi kapatır. Gerçek bir banka ya da kurum seni asla dakikalar içinde para göndermeye ya da şifre vermeye zorlamaz."},
+            {"t": "scene", "h": "Bankadan aranıyorsun", "nodes": {
+              "a": {"time": "14:02", "img": "📞", "t": "‘Merhaba, X Bankası güvenlik biriminden arıyorum. Kartınızdan şüpheli bir işlem yapılıyor. Durdurmak için telefonunuza gelen kodu okur musunuz?’ Numara, bankanın gerçek numarası gibi görünüyor.", "o": [
+                {"l": "Kodu okurum, numara bankanın numarası", "bad": "Arayan numara taklit edilebilir. O kod, büyük ihtimalle senin adına yapılan bir işlemin onay kodu."},
+                {"l": "Teşekkür eder, kapatırım; kartın arkasındaki numarayı kendim ararım", "go": "b", "ok": "Altın kural: gelen aramaya bilgi verme. Kapat ve kurumu bildiğin numaradan sen ara."},
+                {"l": "Önce kimlik bilgilerimi doğrulamasını isterim", "bad": "Dolandırıcının elinde zaten adın, TC numaran, hatta kartının son dört hanesi olabilir. Doğru bildiği bilgiler onu gerçek yapmaz."}]},
+              "b": {"time": "14:05", "img": "🏦", "t": "Bankanın kendisi kartında şüpheli bir işlem olmadığını söylüyor. On dakika sonra telefon yine çalıyor: ‘Hesabınız terör soruşturmasına karıştı. Ben savcıyım. Paranızı korumak için güvenli hesaba aktarmanız gerek.’", "o": [
+                {"l": "Korkarım, hemen aktarırım", "bad": "Hiçbir savcı, polis ya da asker telefonla para istemez. ‘Güvenli hesap’ diye bir şey yoktur."},
+                {"l": "Kapatır, aileme ve 155’e haber veririm", "go": "c", "ok": "Devlet kurumları telefonla para ya da şifre istemez. Paniğe kapılınca biriyle konuşmak, büyüyü bozar."}]},
+              "c": {"time": "18:30", "img": "💬", "t": "Akşam kuzeninin numarasından mesaj geliyor: ‘Telefonum bozuldu, bu yeni numaram. Acil 8.000 ₺ lazım, yarın veririm, şu IBAN’a atar mısın?’", "o": [
+                {"l": "Kuzenimse yardım ederim, atarım", "bad": "Hesabı ele geçirilmiş ya da taklit edilmiş biri olabilir. IBAN da kuzeninin adına olmayabilir."},
+                {"l": "Kuzenimi bildiğim eski numarasından ararım ya da sesli konuşmak isterim", "go": "end", "ok": "Para isteyen her mesajı ikinci bir kanaldan doğrula: arama, yüz yüze ya da ortak bir tanıdık."}]}
+            }},
+            {"t": "match", "q": "Sinyali, ne anlama geldiğiyle eşleştir.", "pairs": [["‘Kimseye söylemeyin, soruşturma gizli’", "Seni yardım alabileceğin kişilerden ayırmak"], ["‘10 dakika içinde yapmazsanız hesabınız kapanır’", "Düşünmene fırsat vermemek"], ["‘Kodu okuyun, işlemi iptal edelim’", "Senin adına yapılan işlemin onayını almak"], ["‘Kargonuz gümrükte, 49 ₺ ödeyin’ linki", "Kart bilgilerini çalan sahte sayfa"]], "ex": "Gizlilik, acele, kod ve küçük ödeme isteği: dördü de dolandırıcılığın ana malzemeleri."}
+          ]
+        },
+        {
+          "id": "zengin",
+          "title": "Çabuk zengin ol",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Saadet zinciri (Ponzi) ilk yatırımcılara söz verdiği yüksek getiriyi nereden öder?", "o": ["Gerçek ama gizli tutulan bir yatırımdan", "Sonradan gelen yatırımcıların parasından", "Devlet desteğinden"], "a": 1, "sh": 1, "ex": "İlk katılanlar gerçekten para kazanır; zincirin en güçlü reklamı da budur. Yeni para girişi durduğu an sistem çöker ve son girenler her şeyini kaybeder."},
+            {"t": "scene", "h": "Arkadaşının teklifi", "nodes": {
+              "a": {"time": "", "img": "☕", "t": "Eski bir arkadaşın kahveye çağırıyor. ‘Bir platform var, ayda %15 kazandırıyor. Ben 3 aydır içindeyim, al bak ekran görüntüleri. Sen de 20.000 ile gir, birini getirirsen ekstra prim.’", "o": [
+                {"l": "Arkadaşım kazanıyor, güveniyorum, girerim", "bad": "Arkadaşın büyük ihtimalle samimi; o da kandırılmış olabilir. Ayda %15, yılda %435 eder: böyle bir getiri gerçek bir işten çıkmaz."},
+                {"l": "Paranın neyle kazanıldığını ve şirketin lisansı olup olmadığını sorarım", "go": "b", "ok": "Gerçek bir yatırım, getirinin nereden geldiğini açıklayabilir ve denetlenen bir kurumun kaydında görünür."},
+                {"l": "Az bir parayla deneyip bakarım", "bad": "Zincirler küçük yatırımlara ilk aylarda bilerek kazandırır. Güveni kazanınca daha büyük para istenir."}]},
+              "b": {"time": "", "img": "🤔", "t": "‘Yapay zekâ ile arbitraj yapıyorlar, detayları gizli. Lisans meselesine takılma, yurt dışı şirketi. Ama acele et, kontenjan doluyor.’", "o": [
+                {"l": "Yurt dışındaysa daha güvenilirdir, girerim", "bad": "Yurt dışı ve lisanssız, sorun çıkınca paranı arayabileceğin hiçbir merci olmadığı anlamına gelir."},
+                {"l": "Teşekkür eder, girmem; arkadaşıma da işaretleri anlatırım", "go": "end", "ok": "Gizli yöntem, lisans yok, aciliyet, yeni üye getirme primi: dört sinyal birden. Arkadaşını da kaybetmeden uyarmak, onun parasını da kurtarabilir."}]}
+            }},
+            {"t": "tf", "items": [
+              {"s": "Bir yatırımın lisanslı olup olmadığını denetleyici kurumun sitesinden kontrol edebilirsin.", "v": true, "ex": "Türkiye’de sermaye piyasası kuruluşlarının listesini SPK yayımlar. Listede yoksa ‘yatırım kuruluşu’ değildir."},
+              {"s": "Gerçek getiri ekran görüntüleri, sistemin güvenilir olduğunu kanıtlar.", "v": false, "ex": "Ekran görüntüsü çok kolay taklit edilir. Üstelik zincirlerin erken üyeleri gerçekten kazanır; bu sistemi sağlam yapmaz."},
+              {"s": "Yeni üye getirdikçe kazandıran yatırımlar genelde yatırım değil, piramittir.", "v": true, "ex": "Gelir ürünün kendisinden değil yeni katılımdan geliyorsa, sistem büyümeyi durdurduğu gün çöker."}
+            ]},
+            {"t": "mission", "h": "Bu hafta", "b": "Kursu gerçek hayata taşı. Bir hafta içinde şunları yap:", "list": ["Son iki ayın kart ve banka dökümünü kategorilere ayır", "Kullanmadığın abonelikleri kapat", "Maaş günü otomatik çalışan bir birikim talimatı kur", "Ailene telefon dolandırıcılığının dört işaretini anlat"], "tip": "Otomatik talimat, irade gücüne hiç ihtiyaç bırakmaz: para sen görmeden ayrılır."}
+          ]
+        }
+      ]
+    }
+  ]
+}

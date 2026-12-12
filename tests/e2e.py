@@ -123,6 +123,23 @@ def answer(pg, s):
             click(f'.opt[data-i="{k}"]'); click('#main')
             if opts[k]['go'] == 'end': break
             node = opts[k]['go']
+    elif t == 'budget':
+        for i, c in enumerate(s['cats']):
+            pg.eval_on_selector(f'#bc{i}', f'e=>{{e.value="{s["sol"][c["k"]]}";e.dispatchEvent(new Event("input"))}}')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('bütçe çözümle geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t in ('grow', 'card'):
+        for k, v in (s.get('sol') or {}).items():
+            pg.eval_on_selector(f'#{k}', f'e=>{{e.value="{v}";e.dispatchEvent(new Event("input"))}}')
+        click('#main')
+        if s.get('target') or t == 'card':
+            if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' çözümle geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+            click('#main')
+    elif t == 'life':
+        for k in s['sol']: click(f'.lopt[data-i="{k}"]')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yıl simülasyonu geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

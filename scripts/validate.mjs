@@ -10,8 +10,8 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene']);
-const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life']);
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
 // chess board (src/mods/chess.js); the chess itself is checked by tests/chess_check.py
@@ -129,6 +129,36 @@ function checkStep(where, s) {
       if (!['torso', 'baby', 'arm'].includes(s.fig)) err(where, `bilinmeyen çizim "${s.fig}"`);
       if (!Array.isArray(s.target) || s.target.length !== 3 || !s.target.every(isNum)) err(where, 'target [x, y, yarıçap] olmalı');
       break;
+    case 'budget': {
+      if (!isNum(s.income) || !Array.isArray(s.cats) || s.cats.length < 2) { err(where, 'budget için income ve cats gerekli'); break; }
+      const st = s.step || 500, sol = s.sol || {};
+      let sum = 0;
+      for (const c of s.cats) { if (!isStr(c.k) || !isStr(c.n)) err(where, 'kategori k ve n gerekli'); const v = sol[c.k]; if (!isNum(v)) { err(where, `sol.${c.k} yok`); continue; }
+        if (v % st) err(where, `sol.${c.k} adımla (${st}) uyuşmuyor`); if (c.min && v < c.min) err(where, `sol.${c.k} min altında`); if (c.max !== undefined && v > c.max) err(where, `sol.${c.k} max üstünde`); sum += v; }
+      if (sum !== s.income) err(where, `sol toplamı ${sum}, gelir ${s.income}`);
+      const sv = s.cats.filter(c => c.save).reduce((a, c) => a + (sol[c.k] || 0), 0);
+      if (s.save && sv < s.income * s.save / 100) err(where, 'sol birikim şartını sağlamıyor');
+      break; }
+    case 'grow': {
+      const st = Object.assign({ monthly: 2000, rate: 4, years: 20, init: 0 }, s.start);
+      for (const [k, v] of Object.entries(s.sol || {})) { const key = k.slice(1); if ((s.lock || []).includes(key)) err(where, `kilitli ${key} sol içinde`); st[key] = v; }
+      if (s.target) { let b = st.init; for (let k = 1; k <= st.years * 12; k++) b = b * (1 + st.rate / 1200) + st.monthly;
+        if (b < s.target) err(where, `sol hedefe ulaşmıyor: ${Math.round(b)} < ${s.target}`); if (s.mmaxGoal && st.monthly > s.mmaxGoal) err(where, 'sol aylık sınırı aşıyor'); }
+      break; }
+    case 'card': {
+      if (!isNum(s.balance) || !isNum(s.rate) || !isNum(s.months)) { err(where, 'card için balance, rate, months gerekli'); break; }
+      const p = (s.sol || {}).cp; if (!isNum(p)) { err(where, 'sol.cp yok'); break; }
+      let b = s.balance, k = 0; while (b > 0.5 && k < 600) { b = b * (1 + s.rate / 100) - p; k++; }
+      if (k > s.months) err(where, `sol ${k} ayda bitiriyor, hedef ${s.months}`);
+      break; }
+    case 'life': {
+      if (!Array.isArray(s.opts) || !Array.isArray(s.sol) || s.sol.length !== (s.months || 12)) { err(where, 'life için opts ve ay sayısı kadar sol gerekli'); break; }
+      let fund = s.fund0 || 0, debt = 0, joy = 0;
+      s.sol.forEach((c, m) => { const ch = s.opts[c], ev = (s.events || {})[m + 1]; let net = s.income - s.fixed - ch.v + (ev ? ev.v : 0);
+        if (debt > 0) debt *= 1 + s.cardRate / 100; if (net < 0) { const t = Math.min(fund, -net); fund -= t; net += t; debt += -net; net = 0; }
+        const pay = Math.min(debt, net); debt -= pay; net -= pay; fund += net; joy += ch.j; });
+      if (debt > 0.5 || fund < s.fund || joy < s.joy) err(where, `sol hedefi tutmuyor: fon ${Math.round(fund)}, borç ${Math.round(debt)}, keyif ${joy}`);
+      break; }
     case 'scene': {
       const N = s.nodes || {}, start = s.start || 'a';
       if (!N[start]) { err(where, `başlangıç düğümü "${start}" yok`); break; }
@@ -249,7 +279,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

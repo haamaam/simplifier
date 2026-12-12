@@ -27,7 +27,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 | Ritim motoru (var) | İlk yardım ✓: CPR ritim antrenörü + olay yeri senaryoları · Darbuka (düm-tek usulleri) | kalp-masaji, bogulma, bebek-ilk-yardim, yanik, darbuka, tef |
 | Klavye + kulak | Piyano ve kulak eğitimi (çalınabilir klavye, aralık/akor duyma) | piyano-temel, nota-okuma, akor-teorisi |
 | Perde (gitar motoru var) | Ukulele · Bağlama | ukulele, baglama |
-| Para simülatörü | Paranı yönet: 12 aylık hayat simülasyonu, bileşik faiz, kredi kartı asgari ödeme tuzağı | butce, acil-fon, kredi-karti, bilesik-faiz, enflasyon, yatirim-temel, emeklilik, borsa-temel |
+| Para simülatörü ✓ | Paranı yönet ✓: 12 aylık hayat simülasyonu, bütçe pastası, bileşik faiz, kredi kartı asgari ödeme tuzağı | butce, acil-fon, kredi-karti, bilesik-faiz, enflasyon, yatirim-temel, emeklilik, borsa-temel |
 | Sürüş simülatörü | Direksiyon başında: paralel park, döner kavşak önceliği, fren mesafesi, vites | paralel-park, doner-kavsak, kis-surusu, fren, vites, trafik-isaret |
 | Diyalog / senaryo | Pazarlık ve zor konuşmalar (maaş, mülakat, zor müşteri) · Dolandırıcılığı tanı · Haklarını bil (kiracı, tüketici, işçi) | maas-pazarligi, is-mulakati, zor-musteri, telefon-dolandirici, oltalama, kira-hukuku, tuketici-haklari, is-hukuku |
 | Gökyüzü / yörünge | Gökyüzünü oku: Ay evreleri, mevsimler, tutulma, gelgit, takımyıldızları | ay-evreleri, mevsimler, gunes-tutulmasi, gelgit, gece-gokyuzu, yildiz-gozlem |
