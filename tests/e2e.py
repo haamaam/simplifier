@@ -273,6 +273,17 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t == 'phish':
+        a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
+        for f in a['f']: click(f'.phs[data-i="{f}"]')
+        click(f'.phv button[data-v="{1 if a["v"] else 0}"]')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('phish geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'url':
+        i = pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];return [...document.querySelectorAll(".phl")].findIndex(b=>b.textContent===s._ans)}')
+        click(f'.phl[data-i="{i}"]')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('url geçmedi')
+        click('#main')
     elif t == 'sheet':
         pg.evaluate('(sol)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._set(sol)}', s['sol'])
         click('#main')

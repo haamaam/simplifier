@@ -1,0 +1,772 @@
+{
+  "id": "dolandiricilik",
+  "title": "Dolandırıcılığı tanı",
+  "sub": "Sahte SMS, e-posta, WhatsApp ve aramalarda tuzak işaretlerini yakala, bir adresin gerçekte kime ait olduğunu oku, kandırıldıysan ilk dakikalarda ne yapacağını bil.",
+  "cat": "teknoloji",
+  "icon": "🎣",
+  "theme": "turuncu",
+  "hero": "phish",
+  "flag": true,
+  "review": [
+    {
+      "k": "Adresin sahibi",
+      "v": "Uzantının (.com, .com.tr) hemen solundaki ad. Solundakiler alt ad: herkes yazabilir."
+    },
+    {
+      "k": "Üç işaret",
+      "v": "Acele, korku ya da ödül + bir link ya da kod isteği = dur."
+    },
+    {
+      "k": "Asla",
+      "v": "SMS kodu, şifre, kart bilgisi telefonda ya da linkte verilmez. Banka, polis, savcı bunu istemez."
+    },
+    {
+      "k": "Doğrula",
+      "v": "Mesajdaki linke ya da numaraya değil, kendi bildiğin kapıya git: uygulama, kartın arkasındaki numara, eski numara."
+    },
+    {
+      "k": "Kandırıldıysan",
+      "v": "Hemen bankayı ara, kartı kapattır, şifreleri değiştir, ekran görüntülerini sakla, suç duyurusunda bulun."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Adresi oku",
+      "desc": "Bir linkin gerçekte nereye gittiğini anla",
+      "lessons": [
+        {
+          "id": "alan",
+          "title": "Adres kimin?",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Bir web adresinin gerçekte kime ait olduğunu adresin neresi söyler?",
+              "o": [
+                "Uzantının (.com, .com.tr) hemen solundaki ad",
+                "En baştaki kelime",
+                "Adreste geçen en tanıdık isim"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Dolandırıcılar tanıdık ismi adresin başına ya da ortasına koyar. Sahibi ise hep sondaki .com, .net, .com.tr gibi uzantının hemen solundadır."
+            },
+            {
+              "t": "url",
+              "u": "https://www.turkiye.gov.tr/giris",
+              "ex": "e-Devlet’in gerçek adresi turkiye.gov.tr. “gov.tr” iki parçalı bir uzantıdır: sahibini onun solunda ararsın."
+            },
+            {
+              "t": "url",
+              "u": "https://turkiye.gov.tr.giris-dogrula.com/e-devlet",
+              "ex": "Başta “turkiye.gov.tr” yazıyor ama adres giris-dogrula.com’a ait. Baştaki kısım sahibin istediği gibi yazdığı bir alt addır."
+            },
+            {
+              "t": "url",
+              "u": "https://kampanya.yildizbank.com.tr/kart",
+              "ex": "Bu güvenli: sahibi yildizbank.com.tr. Soldaki “kampanya” bankanın kendi alt adı. Alt ad solda olur, sahip sağda."
+            },
+            {
+              "t": "mcq",
+              "q": "Bir linkin adresini telefonda tıklamadan nasıl görürsün?",
+              "o": [
+                "Linke basılı tutarım: açılan menüde tam adres görünür",
+                "Göremem, açmak zorundayım",
+                "Mesajın göndericisine sorarım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Basılı tutunca linkin tamamı görünür, açılmaz. Kısaltılmış linklerde (bit.ly gibi) gerçek adres görünmez: bunları hiç açmamak en güvenlisi."
+            }
+          ]
+        },
+        {
+          "id": "tuzak",
+          "title": "Tuzak adresler",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "url",
+              "u": "https://www.yildizbank-guvenlik.com/sifre",
+              "ex": "Tire ile eklenen her kelime yepyeni bir ad yapar: yildizbank-guvenlik.com’un bankayla hiçbir ilgisi yok. Bunu 5 dakikada herkes satın alabilir."
+            },
+            {
+              "t": "url",
+              "u": "https://yi1dizbank.com.tr/kampanya",
+              "ex": "“l” yerine “1”: yi1dizbank. Göz bunu okurken düzeltir. Harf harf okumadıkça fark edilmez."
+            },
+            {
+              "t": "url",
+              "u": "https://yildizbank.com.tr.hesap-guvenlik.net/login",
+              "ex": "Banka adı ve com.tr bile başta. Sahibi hesap-guvenlik.net."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Adres çubuğunda kilit simgesi varsa site güvenilirdir.",
+                  "v": false,
+                  "ex": "Kilit sadece bağlantının şifreli olduğunu söyler: senden çalınan bilgi de şifreli gider. Sahte sitelerin çoğunda kilit vardır."
+                },
+                {
+                  "s": "Bankanın ya da e-Devlet’in adresini her seferinde kendin yazmak ya da uygulamayı kullanmak, mesajdaki linke basmaktan güvenlidir.",
+                  "v": true,
+                  "ex": "Kendi açtığın kapıdan girersen sahte adres riskini sıfırlarsın."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Mesajı oku",
+      "desc": "SMS, e-posta ve WhatsApp",
+      "lessons": [
+        {
+          "id": "sms",
+          "title": "SMS",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Dolandırıcı mesajlarının neredeyse hepsinde ortak olan nedir?",
+              "o": [
+                "Acele, korku ya da ödül ile birlikte bir link ya da kod isteği",
+                "Yazım hataları",
+                "Yabancı numaradan gelmeleri"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Yazım hatası artık güvenilir bir işaret değil: mesajlar düzgün yazılıyor ve yerli numaralardan da gelebiliyor. Asıl kalıp: “hemen” + “şuna tıkla / kodu söyle”."
+            },
+            {
+              "t": "phish",
+              "kind": "sms",
+              "from": [
+                "+44 7700 900461",
+                "Yurt dışı numara: kargo firmaları sana yabancı cep numarasından yazmaz."
+              ],
+              "parts": [
+                [
+                  "HizliKargo: "
+                ],
+                [
+                  "Gönderiniz adres eksikliği nedeniyle depoda bekletilmektedir. "
+                ],
+                [
+                  "24 saat içinde",
+                  "Acele ettirme: düşünmeden tıklaman isteniyor."
+                ],
+                [
+                  " "
+                ],
+                [
+                  "4,90 TL ödeme yapılmazsa",
+                  "Küçük tutar: kart bilgini almak için yem."
+                ],
+                [
+                  " iade edilecektir: "
+                ],
+                [
+                  "hizlikargo.teslimat-tr.info",
+                  "Adresin sahibi teslimat-tr.info, kargo firması değil."
+                ]
+              ],
+              "fake": true,
+              "ex": "Asıl hedef 4,90 TL değil, o sayfaya girdiğin kart bilgileri ve ardından gelecek onay kodu. Siparişin varsa kargo firmasının kendi uygulamasından takip numarasıyla bak."
+            },
+            {
+              "t": "phish",
+              "kind": "sms",
+              "from": [
+                "YILDIZBANK"
+              ],
+              "parts": [
+                [
+                  "Kartınızla yapılan 1.250,00 TL tutarındaki internet alışverişi için doğrulama kodunuz: 482915. "
+                ],
+                [
+                  "Bu kodu bankamız çalışanları dahil kimseyle paylaşmayın."
+                ]
+              ],
+              "fake": false,
+              "need": 0,
+              "ex": "Bu gerçek bir doğrulama mesajı: link yok, bir şey istemiyor, kodu kimseyle paylaşma diyor. Ama dikkat: bu alışverişi sen yapmadıysan, birisi kart bilgini ele geçirmiş demektir. Bankayı kartının arkasındaki numaradan ara."
+            },
+            {
+              "t": "mcq",
+              "q": "Gerçek bir doğrulama kodu SMS’i geldi, hemen ardından “bankadan” biri arayıp “yanlışlıkla size kod gitti, okur musunuz?” diyor. Ne yaparsın?",
+              "o": [
+                "Kapatırım; kodu isteyen kişi dolandırıcıdır",
+                "Bankadan aradığı için okurum",
+                "Kodun yarısını söylerim"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Doğrulama kodu, kart bilgilerini zaten ele geçirmiş birinin önündeki son kilit. Banka bu kodu asla sormaz."
+            }
+          ]
+        },
+        {
+          "id": "eposta",
+          "title": "E-posta",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "phish",
+              "kind": "mail",
+              "from": [
+                "Yıldız Bank Güvenlik <guvenlik@yildizbank-destek.com>",
+                "Görünen ad “Yıldız Bank” ama adresin sahibi yildizbank-destek.com: bankanın adresi değil."
+              ],
+              "sub": "Hesabınız askıya alındı",
+              "parts": [
+                [
+                  "Sayın müşterimiz,"
+                ],
+                [
+                  "\n"
+                ],
+                [
+                  "Hesabınızda olağandışı bir giriş tespit edildi. "
+                ],
+                [
+                  "Hesabınız 2 saat içinde kalıcı olarak kapatılacaktır.",
+                  "Korku ve acele birlikte."
+                ],
+                [
+                  "\n"
+                ],
+                [
+                  "Kimliğinizi doğrulamak için ekteki formu doldurunuz.",
+                  "Banka kimlik doğrulamasını e-postadaki bir formla yapmaz."
+                ]
+              ],
+              "att": [
+                "Dogrulama_Formu.html",
+                "Ekteki .html dosyası açılınca sahte bir giriş sayfası gösterir; .zip, .exe, .scr da aynı tehlike."
+              ],
+              "fake": true,
+              "ex": "Görünen ada değil gönderen adresine bak. Bankanla ilgili bir şüphen varsa e-postadaki hiçbir şeye dokunmadan uygulamadan gir."
+            },
+            {
+              "t": "phish",
+              "kind": "mail",
+              "from": [
+                "Kütüphane <bildirim@kutuphane.bel.tr>"
+              ],
+              "sub": "İade hatırlatması",
+              "parts": [
+                [
+                  "Merhaba, ödünç aldığınız “Simyacı” kitabının iade tarihi 18 Mart. "
+                ],
+                [
+                  "Süreyi uzatmak için kütüphane uygulamanıza ya da şubeye başvurabilirsiniz."
+                ]
+              ],
+              "fake": false,
+              "need": 0,
+              "ex": "Link yok, para ya da bilgi istemiyor, acele ettirmiyor ve seni kendi kanalına (uygulama, şube) yönlendiriyor. Her e-posta tuzak değil: kalıba bak."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "E-postada görünen gönderen adı (ör. “Yıldız Bank”) herkes tarafından istenen şekilde yazılabilir.",
+                  "v": true,
+                  "ex": "Görünen ad bir etikettir. Asıl adresi görmek için adın üstüne dokun."
+                },
+                {
+                  "s": "Tanıdığından gelen bir e-postadaki ek her zaman güvenlidir.",
+                  "v": false,
+                  "ex": "Tanıdığının hesabı ele geçirilmiş olabilir. Beklemediğin bir eki önce ona başka yoldan sor."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wa",
+          "title": "WhatsApp",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "phish",
+              "kind": "wa",
+              "from": [
+                "+90 552 418 77 03",
+                "Kayıtlı olmayan yeni bir numara."
+              ],
+              "parts": [
+                [
+                  "Anne merhaba, "
+                ],
+                [
+                  "telefonum bozuldu bu yeni numaram",
+                  "Klasik giriş: eski numarayı aramanı engellemek için."
+                ],
+                [
+                  ", eskisini sil. "
+                ],
+                [
+                  "Acil bir ödeme yapmam lazım",
+                  "Acele ve para."
+                ],
+                [
+                  ", bankam açılmıyor. "
+                ],
+                [
+                  "Şu IBAN’a 8.500 TL atabilir misin, akşam veririm",
+                  "Başkasının adına bir hesap: para geri gelmez."
+                ],
+                [
+                  " 🙏 "
+                ],
+                [
+                  "Arama, şu an konuşamıyorum",
+                  "Sesli doğrulamayı engelliyor."
+                ]
+              ],
+              "fake": true,
+              "ex": "Tek yapman gereken eski numarayı aramak ya da sadece ikinizin bileceği bir şey sormak. Gerçek çocuğun telefonu açar ya da ses mesajı atar."
+            },
+            {
+              "t": "phish",
+              "kind": "wa",
+              "from": [
+                "Ayşe (komşu)"
+              ],
+              "parts": [
+                [
+                  "Akşam toplantı 8’de bizde, gelirken o tatlı tarifini de getir 😊"
+                ]
+              ],
+              "fake": false,
+              "need": 0,
+              "ex": "Kayıtlı bir kişi, beklenen bir konu, link ya da para yok."
+            },
+            {
+              "t": "mcq",
+              "q": "Kayıtlı arkadaşının numarasından “Bu sen misin? 😮 [link]” diye bir mesaj geldi. Ne yaparsın?",
+              "o": [
+                "Linke basmam; arkadaşımı arayıp sorarım, hesabı ele geçirilmiş olabilir",
+                "Arkadaşımdan geldiği için açarım",
+                "Linke basıp ne olduğuna bakarım, sonra kapatırım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Ele geçirilen hesaplar rehberdeki herkese aynı mesajı atar. Merak uyandırmak bu tuzakların en eski yemi."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "WhatsApp’a gelen 6 haneli doğrulama kodunu, “yanlışlıkla sana gitti” diyen bir arkadaşına göndermek zararsızdır.",
+                  "v": false,
+                  "ex": "O kod senin hesabının anahtarı: gönderirsen hesabın onun telefonuna geçer ve rehberindekileri dolandırmak için kullanılır."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Telefon ve ilan",
+      "desc": "Arayan ses ve ikinci el alışveriş",
+      "lessons": [
+        {
+          "id": "arama",
+          "title": "Telefondaki ses",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Polis ya da savcı olduğunu söyleyen biri parana “güvenli hesaba” almak için telefonda talimat verebilir mi?",
+              "o": [
+                "Hayır, hiçbir zaman",
+                "Sadece terör soruşturmasında",
+                "Kimlik numaranı doğru söylerse evet"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Polis, jandarma ve savcılık telefonda para, altın ya da “güvenli hesaba aktarma” istemez. Kimlik numaranı bilmeleri bir şey kanıtlamaz: bu bilgiler sızıntılardan alınır."
+            },
+            {
+              "t": "phish",
+              "kind": "call",
+              "from": [
+                "Gizli numara"
+              ],
+              "parts": [
+                [
+                  "“İyi günler, ben Ankara Cumhuriyet Başsavcılığından Komiser Murat. "
+                ],
+                [
+                  "Adınız bir terör örgütü soruşturmasında geçiyor.",
+                  "Korku: seni düşünemez hâle getirmek için."
+                ],
+                [
+                  " "
+                ],
+                [
+                  "Kimseye söylememeniz gerekiyor, soruşturma gizli.",
+                  "Seni yardım alabileceğin kişilerden ayırıyor."
+                ],
+                [
+                  " Hesabınızdaki paranın temiz olduğunu kanıtlamak için "
+                ],
+                [
+                  "parayı devletin güvenli hesabına aktaracaksınız",
+                  "Böyle bir hesap yoktur."
+                ],
+                [
+                  ", "
+                ],
+                [
+                  "telefonu kapatmadan bankaya gidin.",
+                  "Hattı açık tutarak düşünmeni ve birine danışmanı engelliyor."
+                ],
+                [
+                  "”"
+                ]
+              ],
+              "fake": true,
+              "ex": "Kapat. Emin olmak istersen 155’i (polis) kendin ara. Gerçek bir soruşturmada yazılı tebligat gelir, telefonda para istenmez."
+            },
+            {
+              "t": "mcq",
+              "q": "Annen “polis aradı, altınları kapıya gelecek görevliye vermem lazım” diyor. Ne yaparsın?",
+              "o": [
+                "Durdururum: bu bilinen bir dolandırıcılık; birlikte 155’i ararız",
+                "Görevlinin kimliğini kontrol etmesini söylerim",
+                "Altınların bir kısmını vermesini öneririm"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Bu senaryo özellikle yaşlıları hedef alıyor. Ailendeki yaşlılara önceden anlat: “Polis telefonda para ya da altın istemez.”"
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Arayanın ekranda görünen numarası, aramanın gerçekten o kurumdan geldiğini kanıtlar.",
+                  "v": false,
+                  "ex": "İnternet üzerinden yapılan aramalarda istenen herhangi bir numara gösterilebilir. Şüphen varsa kapat, kurumu kendin ara."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ilan",
+          "title": "İkinci el ilan",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "phish",
+              "kind": "wa",
+              "from": [
+                "Alıcı (ilan mesajı)"
+              ],
+              "parts": [
+                [
+                  "Merhaba, ilandaki bisikleti "
+                ],
+                [
+                  "görmeden alıyorum",
+                  "Ürünü görmeden, pazarlıksız almak gerçek alıcı davranışı değil."
+                ],
+                [
+                  ", ödemeyi yaptım. "
+                ],
+                [
+                  "Parayı almak için bu linke girip kart bilgilerinizi onaylayın:",
+                  "Para almak için kart bilgisi ya da şifre gerekmez."
+                ],
+                [
+                  " "
+                ],
+                [
+                  "ilan-odeme-guvence.com",
+                  "Sahibi ilan-odeme-guvence.com: ilan sitesi değil."
+                ]
+              ],
+              "fake": true,
+              "ex": "Para almak için IBAN’ın yeter; kart numarası, son kullanma tarihi, CVV ya da SMS kodu asla gerekmez. Bu sayfa kartından para çeker."
+            },
+            {
+              "t": "mcq",
+              "q": "Ünlü bir markanın yeni telefonu ilanda piyasanın yarı fiyatına; satıcı “kapora gönder, kargoyla yollarım” diyor. En güvenlisi?",
+              "o": [
+                "Ya elden, görerek alırım ya da sitenin kendi güvenli ödeme sistemini kullanırım",
+                "Kaporayı gönderirim, az bir para",
+                "Satıcının kimlik fotoğrafını isterim"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Kimlik fotoğrafı da çalıntı olabilir. Fiyat gerçek olamayacak kadar iyiyse büyük ihtimalle değildir."
+            },
+            {
+              "t": "phish",
+              "kind": "sms",
+              "from": [
+                "İLANSİTESİ"
+              ],
+              "parts": [
+                [
+                  "İlanınız yayına alındı. İlanınızı uygulamanızdaki “İlanlarım” bölümünden yönetebilirsiniz."
+                ]
+              ],
+              "fake": false,
+              "need": 0,
+              "ex": "Bilgi veriyor, link ya da bilgi istemiyor ve seni uygulamaya yönlendiriyor."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Alıcı “dekontu gönderdim” diyorsa para hesabına geçmiştir.",
+                  "v": false,
+                  "ex": "Sahte dekont hazırlamak çok kolay. Ürünü göndermeden önce kendi bankacılık uygulamanda paranın geldiğini gör."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Korun ve toparla",
+      "desc": "Önceden önlem, olunca yapılacaklar",
+      "lessons": [
+        {
+          "id": "olursa",
+          "title": "Kandırıldıysan",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Kart bilgilerini sahte bir sayfaya girdiğini fark ettin. İlk ne yaparsın?",
+              "o": [
+                "Hemen bankayı kartın arkasındaki numaradan arayıp kartı kapattırırım",
+                "Bir gün bekleyip hesabıma bakarım",
+                "Sahte siteye “bilgilerimi silin” diye yazarım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Dakikalar önemli: çoğu dolandırıcı bilgileri hemen kullanır. Kartı kapattırmak ve yapılan işlemlere itiraz etmek için ilk birkaç saat çok değerlidir."
+            },
+            {
+              "t": "order",
+              "q": "Kandırıldığını fark ettin. Adımları sırala.",
+              "items": [
+                "Bankayı ara: kartı kapattır, işlemlere itiraz et",
+                "Aynı şifreyi kullandığın her yerde şifreni değiştir",
+                "Mesajların, numaraların ve dekontların ekran görüntülerini sakla",
+                "Polise ya da savcılığa suç duyurusunda bulun",
+                "Yakınlarını uyar: aynı kişiler onları da deneyebilir"
+              ],
+              "ex": "Önce kanamayı durdur (kart), sonra kapıları kilitle (şifreler), sonra kanıtla (görüntüler) ve bildir."
+            },
+            {
+              "t": "mcq",
+              "q": "Utandığın için kimseye anlatmamak ister misin?",
+              "o": [
+                "Hayır: anlatmak hem yardım almanı hem başkalarının uyarılmasını sağlar",
+                "Evet, kimse bilmemeli",
+                "Sadece banka bilsin yeter"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Dolandırıcılık zekâ eksikliği değil: profesyonel ekipler, iyi hazırlanmış senaryolar ve doğru zaman. Her yaştan ve meslekten insan kandırılıyor."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Dolandırıcıdan parayı geri almak için “para kurtarma hizmeti” sunan biri ulaşırsa güvenilir olabilir.",
+                  "v": false,
+                  "ex": "Bu ikinci dalgadır: kandırılanlar listesi satılır ve “paranı geri alırız, önce masraf öde” denir."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "koru",
+          "title": "Önceden korun",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Üç kalkan",
+              "b": "**1. İki adımlı doğrulama:** e-posta, WhatsApp ve sosyal medyada aç. Şifren çalınsa bile ikinci kilit kalır.\n**2. Her yere ayrı şifre:** bir sitede sızan şifre diğerlerini açmasın. Bir şifre yöneticisi bunu kolaylaştırır.\n**3. Kendi kapın:** bankaya, e-Devlet’e, kargoya mesajdaki linkten değil, kendi uygulamandan ya da kendi yazdığın adresten gir."
+            },
+            {
+              "t": "mcq",
+              "q": "WhatsApp’ta iki adımlı doğrulama ne işe yarar?",
+              "o": [
+                "Biri SMS kodunu ele geçirse bile senin belirlediğin PIN olmadan hesabını alamaz",
+                "Mesajları şifreler",
+                "Gelen dolandırıcı mesajlarını engeller"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Ayarlar → Hesap → İki adımlı doğrulama. Bir dakika sürer."
+            },
+            {
+              "t": "match",
+              "q": "Durumu doğru hamleyle eşleştir.",
+              "pairs": [
+                [
+                  "Kargo SMS’i ve link",
+                  "Kargo uygulamasından takip numarasıyla bak"
+                ],
+                [
+                  "“Anne yeni numaram”",
+                  "Eski numarayı ara"
+                ],
+                [
+                  "“Bankadan” arayan kod istiyor",
+                  "Kapat, kartın arkasındaki numarayı ara"
+                ],
+                [
+                  "Savcı “güvenli hesap” diyor",
+                  "Kapat, 155’i ara"
+                ],
+                [
+                  "Alıcı kart bilgisi istiyor",
+                  "Sadece IBAN ver, link açma"
+                ]
+              ]
+            },
+            {
+              "t": "mission",
+              "h": "Bu hafta",
+              "b": "Kendini ve aileni koru:",
+              "list": [
+                "WhatsApp’ta iki adımlı doğrulamayı aç",
+                "E-posta şifren başka bir yerde de kullanılıyorsa değiştir",
+                "Ailendeki yaşlılara anlat: polis, savcı, banka telefonda para, altın ya da kod istemez",
+                "Aileyle bir “güvenlik sorusu” belirleyin: acil para isteyen mesajda sorulacak"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sinav",
+          "title": "Sınav",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "url",
+              "u": "https://www.yildizbank.com.tr.kart-iade.com/",
+              "ex": "Sahibi kart-iade.com. Banka adının tamamı başta: tam da dikkat edilmesi gereken kalıp.",
+              "h": "Bu adres kimin?"
+            },
+            {
+              "t": "phish",
+              "kind": "sms",
+              "h": "Bu mesaj gerçek mi?",
+              "b": "İpucu yok: işaretlere dokun ve karar ver.",
+              "from": [
+                "e-DEVLET",
+                "Gönderici adı da taklit edilebilir; tek başına bir şey kanıtlamaz."
+              ],
+              "parts": [
+                [
+                  "Adınıza tanımlı "
+                ],
+                [
+                  "2.340 TL vergi iadesi",
+                  "Ödül yemi."
+                ],
+                [
+                  " bulunmaktadır. "
+                ],
+                [
+                  "Son başvuru bugün:",
+                  "Acele."
+                ],
+                [
+                  " "
+                ],
+                [
+                  "edevlet-iade.com/basvuru",
+                  "Sahibi edevlet-iade.com: devletin adresi turkiye.gov.tr."
+                ]
+              ],
+              "fake": true,
+              "ex": "Devlet iade için SMS’le link göndermez. Merak ediyorsan kendin turkiye.gov.tr’ye gir."
+            },
+            {
+              "t": "phish",
+              "kind": "mail",
+              "h": "Peki bu?",
+              "b": "İpucu yok.",
+              "from": [
+                "Yıldız Bank <bilgi@yildizbank.com.tr>"
+              ],
+              "sub": "Aylık hesap özetiniz hazır",
+              "parts": [
+                [
+                  "Kasım ayı hesap özetiniz hazırlanmıştır. "
+                ],
+                [
+                  "Özetinizi Yıldız Bank mobil uygulamasından ya da internet şubesinden görüntüleyebilirsiniz."
+                ]
+              ],
+              "fake": false,
+              "need": 0,
+              "ex": "Adres bankanın kendi adresi, link yok, seni kendi kanalına yönlendiriyor."
+            },
+            {
+              "t": "phish",
+              "kind": "wa",
+              "h": "Son olarak",
+              "b": "İpucu yok.",
+              "from": [
+                "+1 (415) 555-0142",
+                "Yabancı numara."
+              ],
+              "parts": [
+                [
+                  "Merhaba! "
+                ],
+                [
+                  "Evden günde 2.000 TL kazanabileceğiniz",
+                  "Gerçek olamayacak kadar iyi."
+                ],
+                [
+                  " bir iş var: sadece ürünlere beğeni yapacaksınız. "
+                ],
+                [
+                  "Başlamak için 500 TL’lik görev paketini alın.",
+                  "İş için önce para isteyen “iş” iş değildir."
+                ]
+              ],
+              "fake": true,
+              "ex": "“Beğeni ve görev” tuzağı: ilk birkaç küçük ödeme gerçekten yapılır, güven kazanılır, sonra büyük para istenir ve kaybolur."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
