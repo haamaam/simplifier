@@ -273,6 +273,13 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t == 'cube':
+        for m in s['sol'].split():
+            if 'good' in (pg.get_attribute('#bar', 'class') or ''): break
+            b = m[0] + ("'" if m.endswith("'") else '')
+            for _ in range(2 if m.endswith('2') else 1): click('.rkb[data-m="' + b + '"]')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('cube çözülmedi')
+        click('#main')
     elif t in ('pexp', 'rgen', 'monty'):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
