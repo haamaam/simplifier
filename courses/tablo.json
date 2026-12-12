@@ -1,0 +1,1589 @@
+{
+  "id": "tablo",
+  "title": "Elektronik tablo: ilk formülden bütçeye",
+  "sub": "Telefonunda gerçek formüller yaz: TOPLA, $ ile sabit hücre, EĞER, ETOPLA, DÜŞEYARA. Sonunda kendi bütçeni ve taksit karşılaştırmanı kur.",
+  "cat": "teknoloji",
+  "icon": "📊",
+  "theme": "yesil",
+  "hero": "sheet",
+  "flag": true,
+  "review": [
+    {
+      "k": "Formül",
+      "v": "= ile başlar. =B2*C2: B2 ile C2’yi çarp."
+    },
+    {
+      "k": "Aşağı doldur",
+      "v": "Kopyalanan formülde hücre adları kayar: B2 → B3."
+    },
+    {
+      "k": "$",
+      "v": "$F$1 kopyalanınca değişmez: oran, kur, KDV gibi tek hücreler."
+    },
+    {
+      "k": "EĞER",
+      "v": "EĞER(koşul; doğruysa; yanlışsa). Yazılar tırnak içinde."
+    },
+    {
+      "k": "ETOPLA / EĞERSAY",
+      "v": "ETOPLA(kategoriler; \"Market\"; tutarlar), EĞERSAY(aralık; \">500\")."
+    },
+    {
+      "k": "DÜŞEYARA",
+      "v": "DÜŞEYARA(aranan; $tablo$; sütun no; 0). Sondaki 0 tam eşleşme demek."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Hücre ve formül",
+      "desc": "İlk formül ve aşağı doldurmak",
+      "lessons": [
+        {
+          "id": "ilk",
+          "title": "İlk formül",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "Bir alışveriş listesinin toplamını hesap makinesiyle değil de tabloda formülle yapmanın asıl faydası ne?",
+              "o": [
+                "Bir fiyat değişince bütün tutarlar ve toplam kendiliğinden güncellenir",
+                "Hesap makinesinden daha doğru toplar",
+                "Daha profesyonel görünür"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Formül bir sonucu değil bir hesap yolunu kaydeder. Veriyi değiştirince sonuç kendiliğinden değişir; asıl güç bu."
+            },
+            {
+              "t": "info",
+              "h": "Hücre ve formül",
+              "b": "Her kutu bir **hücre**dir. Adı sütun harfi ile satır numarasından oluşur: **B2**, B sütununun 2. satırı.\nFormül **=** ile başlar. **=B2*C2**, “B2 ile C2’yi çarp” demektir.\nTelefonda kolay yol: önce sonucun gideceği hücreye dokun, **=** tuşuna bas, sonra B2’ye dokun (adı formüle eklenir), **×** tuşuna bas, C2’ye dokun ve **✓** ile onayla."
+            },
+            {
+              "t": "sheet",
+              "h": "Sütün tutarı",
+              "b": "D2’ye sütün tutarını formülle yaz: adet × fiyat.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Adet",
+                  "Fiyat",
+                  "Tutar"
+                ],
+                [
+                  "Süt",
+                  "2",
+                  "35",
+                  ""
+                ],
+                [
+                  "Ekmek",
+                  "3",
+                  "15",
+                  ""
+                ],
+                [
+                  "Peynir",
+                  "1",
+                  "180",
+                  ""
+                ]
+              ],
+              "want": {
+                "D2": 70
+              },
+              "sol": {
+                "D2": "=B2*C2"
+              },
+              "ex": "D2 artık 70 gösteriyor ama içinde 70 değil, bir hesap yolu var."
+            },
+            {
+              "t": "sheet",
+              "h": "Hepsini doldur",
+              "b": "D3 ve D4’ü de formülle doldur.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Adet",
+                  "Fiyat",
+                  "Tutar"
+                ],
+                [
+                  "Süt",
+                  "2",
+                  "35",
+                  "=B2*C2"
+                ],
+                [
+                  "Ekmek",
+                  "3",
+                  "15",
+                  ""
+                ],
+                [
+                  "Peynir",
+                  "1",
+                  "180",
+                  ""
+                ]
+              ],
+              "want": {
+                "D3": 45,
+                "D4": 180
+              },
+              "sol": {
+                "D3": "=B3*C3",
+                "D4": "=B4*C4"
+              },
+              "ex": "Üç satır için üç kez yazdın. Yüz satır olsaydı? Bir sonraki ders bunun içindir."
+            },
+            {
+              "t": "mcq",
+              "q": "Sütün fiyatı 35’ten 40’a çıktı. Formüllü tabloda ne yaparsın?",
+              "o": [
+                "Sadece C2’yi 40 yaparım; tutar kendiliğinden değişir",
+                "Tutarı da elle düzeltirim",
+                "Tabloyu baştan kurarım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Veriyi değiştir, hesabı tablo yapsın. Bir sonucu elle yazdığın an bu bağ kopar."
+            }
+          ]
+        },
+        {
+          "id": "doldur",
+          "title": "Aşağı doldur ve topla",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "D2’de =B2*C2 var. Bu formülü kopyalayıp D3’e yapıştırırsan D3’te ne yazar?",
+              "o": [
+                "=B3*C3",
+                "=B2*C2",
+                "Hata verir"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Formüldeki adresler göreli kayar: bir satır aşağı inince B2, B3 olur. Bu yüzden bir formülü bir kez yazıp bütün sütuna yayabilirsin."
+            },
+            {
+              "t": "sheet",
+              "h": "Bir kez yaz, aşağı doldur",
+              "b": "D2’ye formülü yaz, ✓ ile onayla, sonra **Aşağı doldur**’a bas.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Adet",
+                  "Fiyat",
+                  "Tutar"
+                ],
+                [
+                  "Süt",
+                  "2",
+                  "35",
+                  ""
+                ],
+                [
+                  "Ekmek",
+                  "3",
+                  "15",
+                  ""
+                ],
+                [
+                  "Peynir",
+                  "1",
+                  "180",
+                  ""
+                ],
+                [
+                  "Yumurta",
+                  "2",
+                  "95",
+                  ""
+                ],
+                [
+                  "Domates",
+                  "3",
+                  "28",
+                  ""
+                ],
+                [
+                  "Çay",
+                  "1",
+                  "165",
+                  ""
+                ]
+              ],
+              "want": {
+                "D2": 70,
+                "D3": 45,
+                "D4": 180,
+                "D5": 190,
+                "D6": 84,
+                "D7": 165
+              },
+              "sol": {
+                "D2": "=B2*C2",
+                "D3": "=B3*C3",
+                "D4": "=B4*C4",
+                "D5": "=B5*C5",
+                "D6": "=B6*C6",
+                "D7": "=B7*C7"
+              },
+              "fill": true,
+              "ex": "Altı satır, tek formül. D5’e dokunup formülüne bak: =B5*C5."
+            },
+            {
+              "t": "sheet",
+              "h": "Toplam",
+              "b": "D8’de bütün tutarları topla. **TOPLA(D2:D7)** “D2’den D7’ye kadar hepsini topla” demek; iki nokta “arası” anlamına gelir.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Adet",
+                  "Fiyat",
+                  "Tutar"
+                ],
+                [
+                  "Süt",
+                  "2",
+                  "35",
+                  "=B2*C2"
+                ],
+                [
+                  "Ekmek",
+                  "3",
+                  "15",
+                  "=B3*C3"
+                ],
+                [
+                  "Peynir",
+                  "1",
+                  "180",
+                  "=B4*C4"
+                ],
+                [
+                  "Yumurta",
+                  "2",
+                  "95",
+                  "=B5*C5"
+                ],
+                [
+                  "Domates",
+                  "3",
+                  "28",
+                  "=B6*C6"
+                ],
+                [
+                  "Çay",
+                  "1",
+                  "165",
+                  "=B7*C7"
+                ],
+                [
+                  "",
+                  "",
+                  "Toplam",
+                  ""
+                ]
+              ],
+              "want": {
+                "D8": 734
+              },
+              "sol": {
+                "D8": "=TOPLA(D2:D7)"
+              },
+              "fx": [
+                "TOPLA"
+              ],
+              "ex": "Fişin toplamı. Bir adet değişirse tutarı da toplamı da değişir."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "=D2+D3+D4+D5+D6+D7 ile =TOPLA(D2:D7) aynı sonucu verir.",
+                  "v": true,
+                  "ex": "Evet. Ama araya yeni bir satır eklenince TOPLA aralığı kendiliğinden büyür; tek tek yazılan toplam o satırı kaçırabilir."
+                },
+                {
+                  "s": "Formülleri küçük harfle yazarsan çalışmaz.",
+                  "v": false,
+                  "ex": "Tablo programları formülü büyük harfe çevirir: =topla(d2:d7) de olur."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Fonksiyonlar ve sabit hücre",
+      "desc": "TOPLA, ORTALAMA, MAK, MİN ve $",
+      "lessons": [
+        {
+          "id": "fonk",
+          "title": "Altı ayın özeti",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Dört temel fonksiyon",
+              "b": "**TOPLA(B2:B7)**: hepsini toplar.\n**ORTALAMA(B2:B7)**: ortalamasını alır.\n**MAK(B2:B7)** / **MİN(B2:B7)**: en büyüğü / en küçüğü bulur.\nHepsi bir aralık alır: ilk hücre, iki nokta, son hücre."
+            },
+            {
+              "t": "sheet",
+              "h": "Toplam ve ortalama",
+              "b": "Market harcamalarının toplamını B8’e, ortalamasını B9’a yaz.",
+              "grid": [
+                [
+                  "Ay",
+                  "Market",
+                  "Fatura"
+                ],
+                [
+                  "Ocak",
+                  "7200",
+                  "3900"
+                ],
+                [
+                  "Şubat",
+                  "6800",
+                  "4300"
+                ],
+                [
+                  "Mart",
+                  "7900",
+                  "3100"
+                ],
+                [
+                  "Nisan",
+                  "8400",
+                  "2600"
+                ],
+                [
+                  "Mayıs",
+                  "7100",
+                  "2400"
+                ],
+                [
+                  "Haziran",
+                  "9300",
+                  "2200"
+                ],
+                [
+                  "Toplam",
+                  "",
+                  ""
+                ],
+                [
+                  "Ortalama",
+                  "",
+                  ""
+                ],
+                [
+                  "En yüksek",
+                  "",
+                  ""
+                ],
+                [
+                  "En düşük",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "B8": 46700,
+                "B9": 7783.333
+              },
+              "sol": {
+                "B8": "=TOPLA(B2:B7)",
+                "B9": "=ORTALAMA(B2:B7)"
+              },
+              "fx": [
+                "TOPLA",
+                "ORTALAMA"
+              ],
+              "ex": "Ayda ortalama 7.783 TL. Bütçe yaparken tek bir ayın değil ortalamanın üstüne kurmak daha gerçekçidir."
+            },
+            {
+              "t": "sheet",
+              "h": "En yüksek, en düşük",
+              "b": "Faturalarda en yüksek ayı C10’a, en düşüğü C11’e yaz.",
+              "grid": [
+                [
+                  "Ay",
+                  "Market",
+                  "Fatura"
+                ],
+                [
+                  "Ocak",
+                  "7200",
+                  "3900"
+                ],
+                [
+                  "Şubat",
+                  "6800",
+                  "4300"
+                ],
+                [
+                  "Mart",
+                  "7900",
+                  "3100"
+                ],
+                [
+                  "Nisan",
+                  "8400",
+                  "2600"
+                ],
+                [
+                  "Mayıs",
+                  "7100",
+                  "2400"
+                ],
+                [
+                  "Haziran",
+                  "9300",
+                  "2200"
+                ],
+                [
+                  "Toplam",
+                  "",
+                  ""
+                ],
+                [
+                  "Ortalama",
+                  "",
+                  ""
+                ],
+                [
+                  "En yüksek",
+                  "",
+                  ""
+                ],
+                [
+                  "En düşük",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "C10": 4300,
+                "C11": 2200
+              },
+              "sol": {
+                "C10": "=MAK(C2:C7)",
+                "C11": "=MİN(C2:C7)"
+              },
+              "fx": [
+                "MAK",
+                "MİN"
+              ],
+              "ex": "Kış faturası yazınkinin neredeyse iki katı: kış ayları için kenara para ayırmanın nedeni."
+            },
+            {
+              "t": "mcq",
+              "q": "Temmuz satırını ekledin ama harcamayı henüz girmedin, hücre boş. Ortalama ne olur?",
+              "o": [
+                "ORTALAMA boş hücreyi saymaz; ama 0 yazarsan sayar ve ortalama düşer",
+                "Hata verir",
+                "Boş hücre 0 sayılır, ortalama düşer"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Bu yüzden bilmediğin değere 0 yazma, boş bırak. 0 “hiç harcamadım” demektir."
+            }
+          ]
+        },
+        {
+          "id": "sabit",
+          "title": "Yüzde ve $ ile sabit hücre",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "C2’ye =B2*(1+F1) yazdın (F1’de KDV oranı var) ve aşağı doldurdun. C3’te ne olur?",
+              "o": [
+                "=B3*(1+F2) olur; F2 boş olduğu için KDV eklenmez",
+                "=B3*(1+F1) olur, doğru",
+                "Hata verir"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Aşağı doldurunca F1 de kayıp F2 oldu. Tek bir hücreye hep bakması gereken formüllerde adresi çivilemek gerekir."
+            },
+            {
+              "t": "info",
+              "h": "$ ile çivile",
+              "b": "**$F$1** yazınca sütun da satır da sabitlenir; formülü nereye kopyalarsan kopyala F1’e bakar.\nKDV, döviz kuru, faiz oranı gibi tek bir hücrede duran değerler hep $’la kullanılır.\nYüzde: %20 = 0,2. KDV dahil fiyat = fiyat × (1 + 0,2)."
+            },
+            {
+              "t": "sheet",
+              "h": "KDV ekle",
+              "b": "F1’de KDV oranı var. C2’ye KDV dahil fiyatı yaz (F1’i $F$1 olarak kullan), sonra aşağı doldur.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Fiyat",
+                  "KDV dahil",
+                  "",
+                  "KDV",
+                  "0,2"
+                ],
+                [
+                  "Kulaklık",
+                  "1200",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Kılıf",
+                  "250",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Şarj aleti",
+                  "600",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Kablo",
+                  "180",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Hoparlör",
+                  "2400",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "C2": 1440,
+                "C3": 300,
+                "C4": 720,
+                "C5": 216,
+                "C6": 2880
+              },
+              "sol": {
+                "C2": "=B2*(1+$F$1)",
+                "C3": "=B3*(1+$F$1)",
+                "C4": "=B4*(1+$F$1)",
+                "C5": "=B5*(1+$F$1)",
+                "C6": "=B6*(1+$F$1)"
+              },
+              "fill": true,
+              "fx": [],
+              "ex": "Şimdi F1’i 0,1 yapsan bütün fiyatlar bir anda yeniden hesaplanırdı."
+            },
+            {
+              "t": "sheet",
+              "h": "Toplamdaki payı",
+              "b": "Her harcamanın toplamın yüzde kaçı olduğunu C sütununa yaz: tutar ÷ toplam × 100. Toplam B7’de; $ kullan ve aşağı doldur.",
+              "grid": [
+                [
+                  "Kalem",
+                  "Tutar",
+                  "Pay (%)"
+                ],
+                [
+                  "Kira",
+                  "15000",
+                  ""
+                ],
+                [
+                  "Market",
+                  "8000",
+                  ""
+                ],
+                [
+                  "Fatura",
+                  "3500",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "2500",
+                  ""
+                ],
+                [
+                  "Eğlence",
+                  "4000",
+                  ""
+                ],
+                [
+                  "Toplam",
+                  "=TOPLA(B2:B6)",
+                  ""
+                ]
+              ],
+              "want": {
+                "C2": 45.455,
+                "C3": 24.242,
+                "C4": 10.606,
+                "C5": 7.576,
+                "C6": 12.121
+              },
+              "sol": {
+                "C2": "=B2/$B$7*100",
+                "C3": "=B3/$B$7*100",
+                "C4": "=B4/$B$7*100",
+                "C5": "=B5/$B$7*100",
+                "C6": "=B6/$B$7*100"
+              },
+              "fill": true,
+              "ex": "Kira toplam giderin neredeyse yarısı. Bir bütçede ilk bakılacak yer en büyük pay."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Formüldeki $ işareti tutarın para birimi olduğunu gösterir.",
+                  "v": false,
+                  "ex": "Para birimiyle ilgisi yok: $ sadece “kopyalayınca bu adresi değiştirme” demek."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Karar veren tablolar",
+      "desc": "EĞER, ETOPLA, EĞERSAY, DÜŞEYARA",
+      "lessons": [
+        {
+          "id": "eger",
+          "title": "EĞER",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Tablo karar verirse",
+              "b": "**EĞER(koşul; doğruysa; yanlışsa)**\n=EĞER(B2>=50;\"Geçti\";\"Kaldı\"): not 50 ya da üstüyse “Geçti”, değilse “Kaldı”.\nKarşılaştırmalar: >, <, >=, <=, = ve eşit değil için <>.\nYazılar tırnak içinde yazılır, sayılar tırnaksız."
+            },
+            {
+              "t": "sheet",
+              "h": "Geçti mi?",
+              "b": "C sütununa not 50 ve üstüyse \"Geçti\", değilse \"Kaldı\" yazdır. C2’ye yaz, aşağı doldur.",
+              "grid": [
+                [
+                  "Öğrenci",
+                  "Not",
+                  "Durum"
+                ],
+                [
+                  "Ada",
+                  "72",
+                  ""
+                ],
+                [
+                  "Can",
+                  "45",
+                  ""
+                ],
+                [
+                  "Ece",
+                  "50",
+                  ""
+                ],
+                [
+                  "Mert",
+                  "38",
+                  ""
+                ],
+                [
+                  "Zeynep",
+                  "91",
+                  ""
+                ]
+              ],
+              "want": {
+                "C2": "Geçti",
+                "C3": "Kaldı",
+                "C4": "Geçti",
+                "C5": "Kaldı",
+                "C6": "Geçti"
+              },
+              "sol": {
+                "C2": "=EĞER(B2>=50;\"Geçti\";\"Kaldı\")",
+                "C3": "=EĞER(B3>=50;\"Geçti\";\"Kaldı\")",
+                "C4": "=EĞER(B4>=50;\"Geçti\";\"Kaldı\")",
+                "C5": "=EĞER(B5>=50;\"Geçti\";\"Kaldı\")",
+                "C6": "=EĞER(B6>=50;\"Geçti\";\"Kaldı\")"
+              },
+              "fill": true,
+              "fx": [
+                "EĞER"
+              ],
+              "ex": "Ece tam 50: >= sayesinde geçti. > yazsaydın kalırdı; sınırda kim ne alıyor, her zaman kontrol et."
+            },
+            {
+              "t": "sheet",
+              "h": "Kargo bedava mı?",
+              "b": "500 TL ve üstü siparişte kargo 0, altında 49,90. C sütununa kargoyu, D sütununa ödenecek toplamı yaz. Her sütunu ayrı ayrı aşağı doldur.",
+              "grid": [
+                [
+                  "Sipariş",
+                  "Tutar",
+                  "Kargo",
+                  "Ödenecek"
+                ],
+                [
+                  "#101",
+                  "620",
+                  "",
+                  ""
+                ],
+                [
+                  "#102",
+                  "480",
+                  "",
+                  ""
+                ],
+                [
+                  "#103",
+                  "500",
+                  "",
+                  ""
+                ],
+                [
+                  "#104",
+                  "135",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "C2": 0,
+                "C3": 49.9,
+                "C4": 0,
+                "C5": 49.9,
+                "D2": 620,
+                "D3": 529.9,
+                "D4": 500,
+                "D5": 184.9
+              },
+              "sol": {
+                "C2": "=EĞER(B2>=500;0;49,9)",
+                "C3": "=EĞER(B3>=500;0;49,9)",
+                "C4": "=EĞER(B4>=500;0;49,9)",
+                "C5": "=EĞER(B5>=500;0;49,9)",
+                "D2": "=B2+C2",
+                "D3": "=B3+C3",
+                "D4": "=B4+C4",
+                "D5": "=B5+C5"
+              },
+              "fill": true,
+              "fx": [
+                "EĞER"
+              ],
+              "ex": "480 TL’lik sipariş 529,90 ödüyor; 500 TL’lik ise 500. Sınırın hemen altındaysan 20 TL’lik bir ürün eklemek kârlı."
+            },
+            {
+              "t": "mcq",
+              "q": "=EĞER(B2>=50;Geçti;Kaldı) yazdın, #AD? hatası çıktı. Neden?",
+              "o": [
+                "Yazılar tırnak içinde olmalı: \"Geçti\"",
+                "Noktalı virgül yerine virgül olmalı",
+                "50 yerine %50 yazmalıydın"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Tırnaksız Geçti’yi program bir fonksiyon ya da ad sanar, bulamayınca #AD? der."
+            }
+          ]
+        },
+        {
+          "id": "say",
+          "title": "ETOPLA ve EĞERSAY",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "guess",
+              "q": "100 satırlık harcama listesinde “Market” kalemlerinin toplamını en hızlı nasıl bulursun?",
+              "o": [
+                "ETOPLA ile: kategorisi Market olanların tutarlarını topla",
+                "Tek tek bulup toplarım",
+                "Listeyi elle sıralayıp bir kısmını seçerim"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "ETOPLA(kategoriler; \"Market\"; tutarlar). Liste uzadıkça elle yapmakla arasındaki fark büyür."
+            },
+            {
+              "t": "sheet",
+              "h": "Market toplamı",
+              "b": "F1’e market harcamalarının toplamını, F2’ye kaç kez markete gidildiğini yaz.",
+              "grid": [
+                [
+                  "Kalem",
+                  "Tutar",
+                  "",
+                  "",
+                  "Market toplamı",
+                  ""
+                ],
+                [
+                  "Market",
+                  "850",
+                  "",
+                  "",
+                  "Market sayısı",
+                  ""
+                ],
+                [
+                  "Fatura",
+                  "1200",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Market",
+                  "420",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "300",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Market",
+                  "1310",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Fatura",
+                  "640",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "300",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Market",
+                  "95",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "F1": 2675,
+                "F2": 4
+              },
+              "sol": {
+                "F1": "=ETOPLA(A2:A9;\"Market\";B2:B9)",
+                "F2": "=EĞERSAY(A2:A9;\"Market\")"
+              },
+              "fx": [
+                "ETOPLA",
+                "EĞERSAY"
+              ],
+              "ex": "Dört market alışverişi, 2.675 TL."
+            },
+            {
+              "t": "sheet",
+              "h": "Büyük harcamalar",
+              "b": "F3’e 500 TL’den büyük kaç harcama olduğunu, F4’e ulaşım toplamını yaz.",
+              "grid": [
+                [
+                  "Kalem",
+                  "Tutar",
+                  "",
+                  "",
+                  "Market toplamı",
+                  "=ETOPLA(A2:A9;\"Market\";B2:B9)"
+                ],
+                [
+                  "Market",
+                  "850",
+                  "",
+                  "",
+                  "Market sayısı",
+                  "=EĞERSAY(A2:A9;\"Market\")"
+                ],
+                [
+                  "Fatura",
+                  "1200",
+                  "",
+                  "",
+                  "500 TL üstü",
+                  ""
+                ],
+                [
+                  "Market",
+                  "420",
+                  "",
+                  "",
+                  "Ulaşım",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "300",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Market",
+                  "1310",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Fatura",
+                  "640",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "300",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Market",
+                  "95",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "F3": 4,
+                "F4": 600
+              },
+              "sol": {
+                "F3": "=EĞERSAY(B2:B9;\">500\")",
+                "F4": "=ETOPLA(A2:A9;\"Ulaşım\";B2:B9)"
+              },
+              "fx": [
+                "EĞERSAY",
+                "ETOPLA"
+              ],
+              "hint": "Büyüktür işareti tırnağın içinde: \">500\".",
+              "ex": "Koşul yazarken işaret ve sayı birlikte tırnak içinde: \">500\"."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "EĞERSAY(A2:A9;\"market\") küçük harfle de “Market”leri sayar.",
+                  "v": true,
+                  "ex": "Büyük-küçük harf farkı gözetilmez. Ama “Market ” (sonda boşluk) farklı bir yazıdır: verideki gizli boşluklar en sık hata kaynağıdır."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ara",
+          "title": "DÜŞEYARA",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Başka tablodan getir",
+              "b": "**DÜŞEYARA(aranan; tablo; sütun no; 0)**\nTablonun ilk sütununda arananı bulur, aynı satırdaki istenen sütunu getirir.\n=DÜŞEYARA(E2;$A$2:$C$6;3;0): E2’deki kodu A2:C6’nın ilk sütununda bul, 3. sütunu (fiyatı) getir.\nTabloyu $ ile çivile ki aşağı doldurunca kaymasın. Sondaki **0**, “tam eşleşme” demek."
+            },
+            {
+              "t": "sheet",
+              "h": "Sipariş fişi",
+              "b": "Solda fiyat listesi var. F sütununa ürün adını (2. sütun), G sütununa fiyatı (3. sütun) DÜŞEYARA ile getir. F2 ve G2’yi yaz, ikisini de aşağı doldur.",
+              "grid": [
+                [
+                  "Kod",
+                  "Ürün",
+                  "Fiyat",
+                  "",
+                  "Kod",
+                  "Ürün",
+                  "Fiyat"
+                ],
+                [
+                  "K10",
+                  "Kalem",
+                  "25",
+                  "",
+                  "K30",
+                  "",
+                  ""
+                ],
+                [
+                  "K20",
+                  "Defter",
+                  "60",
+                  "",
+                  "K10",
+                  "",
+                  ""
+                ],
+                [
+                  "K30",
+                  "Silgi",
+                  "15",
+                  "",
+                  "K50",
+                  "",
+                  ""
+                ],
+                [
+                  "K40",
+                  "Cetvel",
+                  "40",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "K50",
+                  "Makas",
+                  "85",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "F2": "Silgi",
+                "F3": "Kalem",
+                "F4": "Makas",
+                "G2": 15,
+                "G3": 25,
+                "G4": 85
+              },
+              "sol": {
+                "F2": "=DÜŞEYARA(E2;$A$2:$C$6;2;0)",
+                "F3": "=DÜŞEYARA(E3;$A$2:$C$6;2;0)",
+                "F4": "=DÜŞEYARA(E4;$A$2:$C$6;2;0)",
+                "G2": "=DÜŞEYARA(E2;$A$2:$C$6;3;0)",
+                "G3": "=DÜŞEYARA(E3;$A$2:$C$6;3;0)",
+                "G4": "=DÜŞEYARA(E4;$A$2:$C$6;3;0)"
+              },
+              "fill": true,
+              "fx": [
+                "DÜŞEYARA"
+              ],
+              "ex": "Fiyat listesi değişince sipariş fişi de kendiliğinden güncellenir."
+            },
+            {
+              "t": "mcq",
+              "q": "DÜŞEYARA #YOK hatası verdi. En olası sebep?",
+              "o": [
+                "Aranan kod listede yok ya da yazımı farklı (ör. sonda fazladan boşluk)",
+                "Formülde fonksiyon adı yanlış",
+                "Sıfıra bölme var"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "#YOK “bulamadım” demek. Önce kodu listede gözle ara, sonra gizli boşluk ve harf farkına bak."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "DÜŞEYARA’da sondaki 0’ı yazmazsan bazen yanlış satırdan sonuç getirebilir.",
+                  "v": true,
+                  "ex": "0 yazılmazsa yaklaşık eşleşme yapar: liste sıralı değilse ya da kod yoksa, sessizce yanlış bir satır getirebilir. Hata vermemesi daha tehlikeli."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Gerçek hayat",
+      "desc": "Bütçe, taksit ve hatalar",
+      "lessons": [
+        {
+          "id": "butce",
+          "title": "Aylık bütçe",
+          "tag": "Yap",
+          "mins": 9,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Üç satırlık bütçe",
+              "b": "Bir bütçe tablosu üç şey söyler: ne geliyor, nereye gidiyor, ne kalıyor.\nGelir en üstte, giderler altında, en altta **kalan = gelir − toplam gider**. Sonra her giderin gelirdeki payına bak: en büyük pay, en çok kazanacağın yer."
+            },
+            {
+              "t": "sheet",
+              "h": "Toplam ve kalan",
+              "b": "B8’e toplam gideri (B3:B7), B9’a kalanı (maaş − toplam gider) yaz.",
+              "grid": [
+                [
+                  "Kalem",
+                  "Tutar",
+                  "Gelirdeki pay (%)"
+                ],
+                [
+                  "Maaş",
+                  "40000",
+                  ""
+                ],
+                [
+                  "Kira",
+                  "15000",
+                  ""
+                ],
+                [
+                  "Market",
+                  "8000",
+                  ""
+                ],
+                [
+                  "Fatura",
+                  "3500",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "2500",
+                  ""
+                ],
+                [
+                  "Eğlence",
+                  "4000",
+                  ""
+                ],
+                [
+                  "Toplam gider",
+                  "",
+                  ""
+                ],
+                [
+                  "Kalan",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "B8": 33000,
+                "B9": 7000
+              },
+              "sol": {
+                "B8": "=TOPLA(B3:B7)",
+                "B9": "=B2-B8"
+              },
+              "fx": [
+                "TOPLA"
+              ],
+              "ex": "Ayda 7.000 TL kalıyor."
+            },
+            {
+              "t": "sheet",
+              "h": "Gelirdeki pay",
+              "b": "C3’e kiranın maaştaki payını yüzde olarak yaz (B3 ÷ maaş × 100, maaşı $ ile çivile), C7’ye kadar aşağı doldur.",
+              "grid": [
+                [
+                  "Kalem",
+                  "Tutar",
+                  "Gelirdeki pay (%)"
+                ],
+                [
+                  "Maaş",
+                  "40000",
+                  ""
+                ],
+                [
+                  "Kira",
+                  "15000",
+                  ""
+                ],
+                [
+                  "Market",
+                  "8000",
+                  ""
+                ],
+                [
+                  "Fatura",
+                  "3500",
+                  ""
+                ],
+                [
+                  "Ulaşım",
+                  "2500",
+                  ""
+                ],
+                [
+                  "Eğlence",
+                  "4000",
+                  ""
+                ],
+                [
+                  "Toplam gider",
+                  "=TOPLA(B3:B7)",
+                  ""
+                ],
+                [
+                  "Kalan",
+                  "=B2-B8",
+                  ""
+                ]
+              ],
+              "want": {
+                "C3": 37.5,
+                "C4": 20,
+                "C5": 8.75,
+                "C6": 6.25,
+                "C7": 10
+              },
+              "sol": {
+                "C3": "=B3/$B$2*100",
+                "C4": "=B4/$B$2*100",
+                "C5": "=B5/$B$2*100",
+                "C6": "=B6/$B$2*100",
+                "C7": "=B7/$B$2*100"
+              },
+              "fill": true,
+              "ex": "Kira gelirin %37,5’i. Genel bir ölçü olarak barınmaya gelirin üçte birinden fazlası gidiyorsa bütçe zorlanır."
+            },
+            {
+              "t": "mission",
+              "h": "Kendi bütçen",
+              "b": "Telefonunda Google E-Tablolar ya da Excel aç:",
+              "list": [
+                "A sütununa gelir ve gider kalemlerini, B’ye tutarları yaz",
+                "Toplam gideri TOPLA ile, kalanı çıkarma ile hesapla",
+                "C sütununa her kalemin gelirdeki payını $ ile yazıp aşağı doldur",
+                "Bir ay boyunca gerçek harcamalarını girip tahmininle karşılaştır"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taksit",
+          "title": "Taksit mi peşin mi?",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Rakamları yan yana koy",
+              "b": "Satıcı taksiti çoğu zaman “aynı fiyat” gibi sunar. Tabloda toplamı ve farkı yan yana koyunca gerçek fiyat ortaya çıkar."
+            },
+            {
+              "t": "sheet",
+              "h": "Buzdolabı",
+              "b": "B4’e taksitle toplam ödemeyi, B5’e peşinle farkı, B6’ya farkın peşin fiyata oranını yüzde olarak yaz.",
+              "grid": [
+                [
+                  "",
+                  "Tutar"
+                ],
+                [
+                  "Peşin fiyat",
+                  "30000"
+                ],
+                [
+                  "Aylık taksit",
+                  "2900"
+                ],
+                [
+                  "Taksitle toplam",
+                  ""
+                ],
+                [
+                  "Fark",
+                  ""
+                ],
+                [
+                  "Fark (%)",
+                  ""
+                ],
+                [
+                  "Ay sayısı",
+                  "12"
+                ]
+              ],
+              "want": {
+                "B4": 34800,
+                "B5": 4800,
+                "B6": 16
+              },
+              "sol": {
+                "B4": "=B3*B7",
+                "B5": "=B4-B2",
+                "B6": "=B5/B2*100"
+              },
+              "ex": "Taksitli fiyat %16 pahalı. Kenardaki parayla bir yılda %16’dan fazla kazanamıyorsan peşin daha iyi."
+            },
+            {
+              "t": "sheet",
+              "h": "Üç teklif",
+              "b": "D sütununa her teklifin toplamını yaz (aylık × ay, aşağı doldur), F1’e en ucuz toplamı bul.",
+              "grid": [
+                [
+                  "Teklif",
+                  "Aylık",
+                  "Ay",
+                  "Toplam",
+                  "En ucuz",
+                  ""
+                ],
+                [
+                  "Mağaza A",
+                  "2900",
+                  "12",
+                  ""
+                ],
+                [
+                  "Mağaza B",
+                  "5200",
+                  "6",
+                  ""
+                ],
+                [
+                  "Mağaza C",
+                  "1350",
+                  "24",
+                  ""
+                ]
+              ],
+              "want": {
+                "F1": 31200,
+                "D2": 34800,
+                "D3": 31200,
+                "D4": 32400
+              },
+              "sol": {
+                "F1": "=MİN(D2:D4)",
+                "D2": "=B2*C2",
+                "D3": "=B3*C3",
+                "D4": "=B4*C4"
+              },
+              "fill": true,
+              "fx": [
+                "MİN"
+              ],
+              "ex": "En düşük aylık taksit (C) en ucuzu değil: toplamda B daha ucuz. Aylığa değil toplama bak."
+            },
+            {
+              "t": "mcq",
+              "q": "Mağaza peşine %10 indirim yapıyor, taksitte indirim yok ve taksit toplamı etiket fiyatına eşit. Taksit, peşine göre ne kadar pahalı?",
+              "o": [
+                "Yaklaşık %11",
+                "%10",
+                "Fark yok, “taksit farkı yok” deniyor"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Etiket 1.000 ise peşin 900, taksit 1.000: 1.000 ÷ 900 ≈ 1,11. “Taksit farkı yok” cümlesi peşin indirimini görmezden gelir."
+            }
+          ]
+        },
+        {
+          "id": "hata",
+          "title": "Hataları oku",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "match",
+              "q": "Hatayı anlamıyla eşleştir.",
+              "pairs": [
+                [
+                  "#SAYI/0!",
+                  "Sıfıra ya da boş hücreye bölme"
+                ],
+                [
+                  "#AD?",
+                  "Tanınmayan ad: yazım ya da tırnak hatası"
+                ],
+                [
+                  "#DEĞER!",
+                  "Sayı beklenen yerde yazı var"
+                ],
+                [
+                  "#YOK",
+                  "Aranan değer bulunamadı"
+                ],
+                [
+                  "####",
+                  "Sütun sayıya dar geliyor"
+                ]
+              ]
+            },
+            {
+              "t": "sheet",
+              "h": "Bozuk formüller",
+              "b": "D3 ve D5 hatalı. Düzelt: hepsi adet × fiyat olmalı.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Adet",
+                  "Fiyat",
+                  "Ciro"
+                ],
+                [
+                  "Kalem",
+                  "40",
+                  "25",
+                  "=B2*C2"
+                ],
+                [
+                  "Defter",
+                  "12",
+                  "60",
+                  "=B3*C"
+                ],
+                [
+                  "Silgi",
+                  "30",
+                  "15",
+                  "=B4*C4"
+                ],
+                [
+                  "Makas",
+                  "5",
+                  "85",
+                  "B5*C5"
+                ]
+              ],
+              "want": {
+                "D3": 720,
+                "D5": 425
+              },
+              "sol": {
+                "D3": "=B3*C3",
+                "D5": "=B5*C5"
+              },
+              "hint": "D5’in başında = yok: program onu yazı sanıyor.",
+              "ex": "Başında = olmayan formül sadece bir yazıdır; tablo hesaplamaz. En sık görülen hatalardan biri."
+            },
+            {
+              "t": "sheet",
+              "h": "Ortalama fiyat",
+              "b": "F2’deki formül #SAYI/0! veriyor. Ortalama fiyatı doğru hesaplayacak şekilde düzelt.",
+              "grid": [
+                [
+                  "Ürün",
+                  "Adet",
+                  "Fiyat",
+                  "",
+                  "Ortalama fiyat",
+                  ""
+                ],
+                [
+                  "Kalem",
+                  "40",
+                  "25",
+                  "",
+                  "",
+                  "=TOPLA(C2:C5)/F3"
+                ],
+                [
+                  "Defter",
+                  "12",
+                  "60",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Silgi",
+                  "30",
+                  "15",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Makas",
+                  "5",
+                  "85",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "want": {
+                "F2": 46.25
+              },
+              "sol": {
+                "F2": "=ORTALAMA(C2:C5)"
+              },
+              "fx": [
+                "ORTALAMA"
+              ],
+              "ex": "Boş bir hücreye bölmek sıfıra bölmektir. ORTALAMA sayıyı kendisi sayar."
+            },
+            {
+              "t": "mcq",
+              "q": "Bir hücrede #### görüyorsun. Ne yaparsın?",
+              "o": [
+                "Sütunu genişletirim: sayı sığmıyor",
+                "Formülü silerim",
+                "Dosyayı yeniden açarım"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Hesap doğru, sadece sayı kutuya sığmıyor. Sütun başlığının kenarını çekip genişlet."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

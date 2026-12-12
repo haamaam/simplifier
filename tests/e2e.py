@@ -273,6 +273,11 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('reso geçmedi')
         click('#main')
+    elif t == 'sheet':
+        pg.evaluate('(sol)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._set(sol)}', s['sol'])
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('sheet geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'spaced':
         for d in s['sol']: click(f'.hfd[data-d="{d}"]')
         click('#main')
