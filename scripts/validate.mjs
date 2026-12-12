@@ -10,8 +10,10 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq']);
-const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq']);
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure']);
+const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
+const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
 // chess board (src/mods/chess.js); the chess itself is checked by tests/chess_check.py
 const FEN = /^([pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+ [wb] (-|[KQkq]+) (-|[a-h][36])( \d+ \d+)?$/, UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 function checkChess(where, s) {
@@ -103,6 +105,24 @@ function checkStep(where, s) {
       if (s.goal === 'reach' && !/^[a-h][1-8]$/.test(s.target || '')) err(where, 'reach için target karesi gerekli');
       if (['reach', 'clear'].includes(s.goal) && !Number.isInteger(s.max)) err(where, 'max gerekli');
       if (s.goal === 'mate' && (s.n || 1) > 2 && !Number.isInteger(s.max)) err(where, 'uzun mat için max gerekli');
+      break;
+    case 'soap':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, 'soap için h ve b gerekli');
+      (s.oils || []).forEach(k => { if (!OILS.has(k)) err(where, `bilinmeyen yağ "${k}"`); });
+      for (const k of ['start', 'sol', 'min', 'max']) checkOils(where, s[k], k);
+      if (!s.sol || Object.values(s.sol).reduce((a, b) => a + b, 0) !== 100) err(where, 'sol yüzdeleri toplamı 100 olmalı');
+      if (s.sol && s.oils && Object.keys(s.sol).some(k => !s.oils.includes(k))) err(where, 'sol, tezgâhta olmayan bir yağ kullanıyor');
+      break;
+    case 'lye':
+      if (!isStr(s.h)) err(where, 'lye için h gerekli');
+      checkOils(where, s.recipe, 'recipe');
+      break;
+    case 'temp': case 'trace':
+      if (!isStr(s.h) || !isStr(s.b)) err(where, `${s.t} için h ve b gerekli`);
+      if (s.t === 'trace' && s.want && !['hafif', 'orta', 'kalin'].includes(s.want)) err(where, `want="${s.want}" geçersiz`);
+      break;
+    case 'soapq':
+      checkChoice(where, s);
       break;
     case 'chessq':
       checkChoice(where, s);
@@ -204,7 +224,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

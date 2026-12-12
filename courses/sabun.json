@@ -1,0 +1,207 @@
+{
+  "id": "sabun",
+  "title": "Sabun yapımı: soğuk işlem",
+  "sub": "Yağları seç, kostiği kendin hesapla, izi yakala, kesip kürle. Evde kendi sabununu yap.",
+  "cat": "uretim",
+  "icon": "🧼",
+  "theme": "petrol",
+  "hero": "soap",
+  "flag": true,
+  "review": [
+    {"k": "Sabunlaşma", "v": "Yağ + sodyum hidroksit (kostik) → sabun + gliserin."},
+    {"k": "Kostik ve su", "v": "Kostik suya dökülür, asla su kostiğe dökülmez."},
+    {"k": "SAP değeri", "v": "1 g yağı sabunlaştıran kostik (g). Kostik = Σ(yağ g × SAP) × (1 − süper yağ)."},
+    {"k": "Süper yağ", "v": "Genelde %5: hesap hatasına karşı güvenlik payı ve daha nemlendirici sabun."},
+    {"k": "İz (trace)", "v": "Damlanın yüzeyde iz bıraktığı kıvam: sabun kalıba dökülmeye hazır."},
+    {"k": "Kür", "v": "Kesilen sabun 4–6 hafta hava alan bir yerde dinlenir: su uçar, sertleşir, yumuşar."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Kimya ve güvenlik",
+      "desc": "Sabun nasıl oluşur ve kostikle neden saygılı çalışılır.",
+      "lessons": [
+        {
+          "id": "nedir",
+          "title": "Yağ nasıl sabuna döner?",
+          "tag": "Öğren",
+          "mins": 3,
+          "steps": [
+            {"t": "guess", "q": "Dükkânda satılan ‘kostiksiz el yapımı sabun’ etiketi için hangisi doğru?", "o": ["Gerçekten hiç kostik kullanılmamıştır", "Her gerçek sabun kostikle yapılır; iyi yapılmışında bitmiş üründe kostik kalmaz", "Kostik yerine sirke kullanılmıştır"], "a": 1, "sh": 1, "ex": "Kostik olmadan yağ sabuna dönmez. ‘Eritip dök’ bazları bile fabrikada kostikle yapılmıştır. Doğru hesaplanmış sabunda kostiğin tamamı yağla tepkimeye girip tükenir."},
+            {"t": "info", "h": "Sabunlaşma", "b": "Yağ molekülü, üç yağ asidi kuyruğunun bir gliserin omurgasına bağlanmasıdır. **Kostik** (sodyum hidroksit) bu bağları koparır:\n**yağ + kostik → sabun + gliserin**\nSabun molekülünün bir ucu suyu, öteki ucu yağı sever. Kiri bu yüzden suyla birlikte söküp götürür. Gliserin de sabunda kalır ve cildi nemlendirir."},
+            {"t": "tf", "items": [
+              {"s": "Her yağ aynı miktar kostikle sabunlaşır.", "v": false, "ex": "Her yağın kendi ‘SAP’ sayısı var. Hindistan cevizi yağı zeytinyağından yaklaşık %35 daha fazla kostik ister."},
+              {"s": "Hangi yağı seçtiğin sabunun sertliğini ve köpüğünü belirler.", "v": true, "ex": "Bu kursun en büyük kısmı bu: yağları karakterlerine göre karıştırmak."},
+              {"s": "Sıvı sabun da aynı kostikle yapılır.", "v": false, "ex": "Sıvı sabunda potasyum hidroksit kullanılır. Bu kurs sodyum hidroksitle yapılan kalıp sabun hakkında."}
+            ]}
+          ]
+        },
+        {
+          "id": "guvenlik",
+          "title": "Kostikle güvenli çalışmak",
+          "tag": "Öğren",
+          "mins": 3,
+          "steps": [
+            {"t": "info", "h": "Kostik şakaya gelmez", "b": "Kostik çözeltisi gözü kalıcı olarak yakabilir, cilde değerse yakar. Ama kurallar basit, her seferinde aynı sırayla uygulanır. **Gözlük ve eldiven takmadan şişeyi açma.**"},
+            {"t": "order", "q": "Kostik çözeltisi hazırlama sırasını kur.", "items": ["Gözlük, eldiven ve uzun kol giy, pencereyi aç", "Soğuk suyu ısıya dayanıklı plastik ya da paslanmaz kaba tart", "Kostiği ayrı bir kaba tart", "Kostiği yavaşça suya dök ve karıştır", "Buharı solumadan, çocuk ve hayvanlardan uzakta soğumaya bırak"], "ex": "Kostik suya dökülür. Tersi yapılırsa (suyu kostiğin üstüne dökmek) karışım bir anda kaynayıp sıçrayabilir."},
+            {"t": "tf", "items": [
+              {"s": "Alüminyum tencere kostik için uygundur.", "v": false, "ex": "Kostik alüminyumla tepkimeye girer, yanıcı hidrojen gazı çıkar. Paslanmaz çelik, cam ya da 5 numaralı (PP) plastik kullan."},
+              {"s": "Kostik cilde sıçrarsa hemen sirke dökülmelidir.", "v": false, "ex": "Önce bol suyla en az 15 dakika yıka. Sirkeyle nötrleştirmek ısı açığa çıkarır ve ilk yardım değildir."},
+              {"s": "Sabun yaparken kullandığın kapları yemek için kullanmamak gerekir.", "v": true, "ex": "Sabun malzemeleri ayrı bir kutuda dursun, mutfak eşyalarına karışmasın."}
+            ]},
+            {"t": "mission", "h": "Atölye çantası", "b": "İlk sabunundan önce bunları hazırla. Hepsi bir hırdavat ve markette bulunur.", "list": ["Koruyucu gözlük ve nitril eldiven", "Hassas mutfak terazisi (1 g)", "El blenderı (sadece sabun için)", "Paslanmaz kap ve PP plastik sürahi", "Silikon kalıp ya da yağlı kâğıt serilmiş karton kutu", "Dijital termometre"], "tip": "Kostiği ‘sodyum hidroksit, %99 saflıkta’ olarak satın al. Lavabo açıcıların içinde başka maddeler olabilir."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Formül",
+      "desc": "Her yağın bir karakteri var. Karıştır, ölç, sabunun nasıl çıkacağını önceden gör.",
+      "lessons": [
+        {
+          "id": "yaglar",
+          "title": "Yağların karakteri",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Sadece hindistan cevizi yağından yapılan sabun nasıl olur?", "o": ["Çok yumuşak ve kremsi", "Taş gibi sert, bol köpüklü ama cildi kurutacak kadar güçlü temizleyen", "Köpürmeyen, yağlı bir kalıp"], "a": 1, "sh": 1, "ex": "Hindistan cevizinin laurik asidi kiri de, cildin kendi yağını da söker. Bu yüzden formüllerde genelde %15–30 arasında tutulur."},
+            {"t": "info", "h": "Formül tezgâhı", "b": "Kaydırıcılarla yağları karıştır. Çubuklar sabunun beş özelliğini gösterir; yeşil bant, el yapımı sabun için önerilen aralık. Sabunun görünüşü ve köpük testi de değişir.\nÖnce tek bir yağı %100 yap, sonra ikisini karıştır.", "w": "bench", "start": {"zeytin": 100}},
+            {"t": "soapq", "q": "Bu formül %100 zeytinyağı. Sabun ilk haftasında neden böyle yumuşak ve köpüksüz?", "look": {"col": "#e7e0a8", "soft": 0.7}, "o": ["Zeytinyağının neredeyse hiç laurik ve miristik asidi yok: sertlik ve köpük düşük kalır", "Kostik eksik konmuştur", "Zeytinyağı sabuna dönmez"], "a": 0, "sh": 1, "ex": "Saf zeytinyağı sabunu (‘Kastilya’) çok yumuşak ama nazik bir sabundur. Sertleşmesi için 3–6 ay beklenir."}
+          ]
+        },
+        {
+          "id": "dengele",
+          "title": "Zeytinyağı sabununu dengele",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "soap", "h": "Sertlik ve köpük kat", "b": "Zeytinyağı sabununu seviyorsun ama daha sert ve daha köpüklü olsun. Zeytinyağı en az %50 kalsın. Beş özelliğin hepsi yeşil bantta olsun.", "oils": ["zeytin", "hindistan", "shea", "hint"], "start": {"zeytin": 100}, "goal": ["hard", "clean", "cond", "bubbly", "creamy"], "min": {"zeytin": 50}, "sol": {"zeytin": 60, "hindistan": 20, "shea": 15, "hint": 5}, "hint": "Hindistan cevizi yağı köpük ve sertlik, shea yağı sertlik ve kremsilik getirir. %20 hindistan cevizi ve %15 shea ile başla.", "ex": "Hindistan cevizi temizleme ve köpüğü, shea sertliği getirdi. Hint yağı ise köpüğü kremsi ve kalıcı yapar."},
+            {"t": "soapq", "q": "Bir arkadaşın %60 hindistan cevizi yağıyla sabun yapmış. Kullananlar ‘ellerim gerildi’ diyor. Neden?", "look": {"col": "#fbf8ef"}, "o": ["Temizleme gücü çok yüksek: cildin kendi yağını da söküyor", "Sabun fazla yumuşak", "Hiç köpürmüyor"], "a": 0, "sh": 1, "ex": "Temizleme değeri 12–22 arası önerilir. %60 hindistan cevizi bunu 40’ın üstüne çıkarır. Çözüm: oranı düşür ya da süper yağı %15–20’ye çıkar."}
+          ]
+        },
+        {
+          "id": "palmsiz",
+          "title": "Kendi formülün",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "soap", "kicker": "Görev 1/2", "h": "Klasik dörtlü", "b": "Sabuncuların en çok kullandığı dörtlüyle dengeli bir formül kur: beş özellik de yeşil bantta.", "oils": ["zeytin", "hindistan", "palm", "hint"], "start": {"zeytin": 50, "hindistan": 50}, "goal": ["hard", "clean", "cond", "bubbly", "creamy"], "sol": {"zeytin": 30, "hindistan": 30, "palm": 30, "hint": 10}, "hint": "Üç ana yağı eşit oranda dene, kalan %10’u hint yağına ver."},
+            {"t": "soap", "kicker": "Görev 2/2", "h": "Palmsız ve hayvansal yağsız", "b": "Palm yağının ormanlara etkisi yüzünden palmsız bir sabun istiyorsun, hayvansal yağ da yok. Ayçiçeği yağı çabuk acıdığı için en fazla %20. Beş özellik yine yeşil bantta olsun.", "oils": ["zeytin", "hindistan", "kakao", "shea", "aycicek", "hint"], "start": {"zeytin": 50, "aycicek": 50}, "goal": ["hard", "clean", "cond", "bubbly", "creamy"], "max": {"aycicek": 20}, "sol": {"zeytin": 50, "hindistan": 25, "kakao": 20, "hint": 5}, "hint": "Palmın sertliğini kakao ya da shea yağı verebilir. Zeytin %50, hindistan cevizi %25, kakao %20, hint yağı %5 dene.", "ex": "Kakao yağının palmitik ve stearik asidi palmın yerini tuttu. Linoleik asidi yüksek yağlar (ayçiçeği gibi) sabunda zamanla turuncu lekeler yapar; az kullanılır."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Kostik hesabı",
+      "desc": "Sabunun güvenliği bir çarpma işlemine bağlı. Kendin hesapla, teraziyle tart.",
+      "lessons": [
+        {
+          "id": "sap",
+          "title": "SAP: her yağın kostik ihtiyacı",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "Tek bir çarpma", "b": "Her yağın **SAP** sayısı, 1 gramını sabunlaştırmak için kaç gram kostik gerektiğini söyler. Zeytinyağı **0,135**, hindistan cevizi yağı **0,183**.\n**Kostik = her yağın gramı × kendi SAP’ı, hepsinin toplamı.**"},
+            {"t": "estimate", "q": "500 g zeytinyağı (SAP 0,135) için kaç gram kostik gerekir?", "min": 30, "max": 100, "step": 0.5, "answer": 67.5, "tol": 1, "unit": "g", "ex": "500 × 0,135 = 67,5 g. Bu, yağın tamamını sabunlaştıran miktar; bir sonraki derste bunu bilerek biraz azaltacağız."},
+            {"t": "lye", "h": "Teraziye geç", "b": "Bu küçük tarif için kostiği tart. Süper yağ yok.", "recipe": {"zeytin": 400, "hindistan": 100}, "sf": 0, "ex": "Çok yağlı formüllerde bile hesap aynı: her satırı çarp, topla."}
+          ]
+        },
+        {
+          "id": "superyag",
+          "title": "Süper yağ: güvenlik payı",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Neredeyse bütün sabuncular hesapladıkları kostiği bilerek %5 kadar azaltır. Neden?", "o": ["Kostik pahalı olduğu için", "Yağların SAP değerleri ve terazi hassasiyeti kesin değil; az fazla kostik cildi yakar, az fazla yağ ise sabunu daha nemlendirici yapar", "Sabun daha hızlı donsun diye"], "a": 1, "sh": 1, "ex": "Buna **süper yağ** denir. %5 güvenlik payı; %8–10 kuru ciltler için, %15–20 saf hindistan cevizi sabunu için kullanılır."},
+            {"t": "lye", "h": "Klasik tarifin kostiği", "b": "1 kg’lık klasik tarif, %5 süper yağla. Kostiği tart.", "recipe": {"zeytin": 300, "hindistan": 300, "palm": 300, "hint": 100}, "sf": 5, "ex": "Su için kostiğin yaklaşık iki katı kullanılır: burada ~290 g."},
+            {"t": "soapq", "q": "Kesilen sabunun içinde sert, beyaz cepler var ve dile değince ‘çarpıyor’. Ne olmuş?", "look": {"col": "#efe3c4", "pocket": 1}, "o": ["Fazla kostik ya da kostiğin iyi karışmaması: bu sabun kullanılmaz", "Soda külü: zararsız", "Fazla süper yağ"], "a": 0, "sh": 1, "ex": "Kostik cepleri tehlikelidir; sabun atılır ya da rendelenip yeniden işlenir. Tarifi bir sabun hesaplayıcısıyla mutlaka iki kez kontrol et."}
+          ]
+        },
+        {
+          "id": "sicaklik",
+          "title": "Sıcaklık",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "info", "h": "İki kabın buluşması", "b": "Kostik suya karışınca su 80 °C’yi geçer. Katı yağlar ise erimek için ısınmalı. İkisini **35–45 °C** aralığında ve birbirine yakın sıcaklıkta buluşturursan iz rahat gelir, sabun kalıpta aşırı ısınmaz."},
+            {"t": "temp", "h": "Sıcaklıkları eşitle", "b": "Ocağı açıp kapatarak yağları ısıt, kostikli suyun soğumasını bekle. İkisi de yeşile dönünce ve aralarında en fazla 5 °C fark varken ‘Karıştır’a bas.", "ex": "Usta sabuncular bunu ‘oda sıcaklığında soğuk işlem’e kadar götürür; ama ilk sabunlar için 35–45 °C en affedici aralıktır."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Yapım ve kür",
+      "desc": "Blender, iz, kalıp, kesim ve sabrın en uzun kısmı: kür.",
+      "lessons": [
+        {
+          "id": "iz",
+          "title": "İzi yakala",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "info", "h": "İz nedir?", "b": "Blenderla karıştırdıkça yağ ve kostik emülsiyon olur, karışım koyulaşır. Çubuktan damlattığın karışım yüzeyde bir an çizgi bırakıyorsa bu **iz**dir.\n• **Hafif iz**: akışkan; desen ve renk girdabı için.\n• **Orta iz**: muhallebi; katmanlı sabun için.\n• **Kalın iz**: puding; üst yüzeye doku vermek için."},
+            {"t": "trace", "h": "Hafif iz", "b": "Bu sabuna renk girdabı yapacaksın, yani **hafif izde** dökmelisin. Blendera basılı tut, arada bırakıp ‘Damlat ve bak’ ile kontrol et.", "want": "hafif", "ex": "Kısa blender vuruşları, ara ara elle karıştırma: izi kaçırmamanın sırrı bu."},
+            {"t": "trace", "h": "Orta iz", "b": "Şimdi iki katmanlı bir sabun: alt katman üstündekini taşıyabilmeli. **Orta ize** kadar karıştır.", "want": "orta", "ex": "Muhallebi kıvamındaki alt katmanın üzerine ikinci renk kaşıkla yavaşça dökülür."},
+            {"t": "soapq", "q": "Esans ekledin ve karışım birkaç saniyede kaşıkla kesilecek kadar katılaştı. Bunun adı ne?", "look": {"col": "#efe3c4", "lumpy": 1}, "o": ["Donma (seizing): bazı esanslar, özellikle çiçeksi ve baharatlı olanlar, sabunlaşmayı hızlandırır", "Soda külü", "Jel fazı"], "a": 0, "sh": 1, "ex": "Kaşıkla hızlıca kalıba bastır, sabun yine olur ama görüntüsü rustik kalır. Yeni bir esansı önce küçük bir partide dene."}
+          ]
+        },
+        {
+          "id": "kalip",
+          "title": "Kalıp, jel ve kesim",
+          "tag": "Öğren",
+          "mins": 3,
+          "steps": [
+            {"t": "order", "q": "Kalıba döktükten sonraki adımları sırala.", "items": ["Kalıbın üstünü kapat, bir havluya sar", "24–48 saat dokunmadan beklet", "Eldivenle kalıptan çıkar", "Bıçak ya da tel kesiciyle kalıplara böl", "Kür için havalı bir rafa diz"], "ex": "Havluya sarmak sabunun kendi ısısını korur; buna jel fazı denir ve renkleri canlı, sabunu yarı saydam yapar."},
+            {"t": "soapq", "q": "Kesince ortada koyu bir daire, kenarlarda açık renk var. Sorun mu?", "look": {"col": "#efe3c4", "gel": 1}, "o": ["Kısmi jel: ortası ısınıp jel fazına girmiş, kenarlar girmemiş. Sadece görünüş farkı, güvenli", "Kostik cebi: atılmalı", "Sabun bozulmuş"], "a": 0, "sh": 1, "ex": "Tamamen jel istiyorsan kalıbı daha iyi sar; hiç istemiyorsan buzdolabına koy. İkisi de iyi sabundur."},
+            {"t": "soapq", "q": "Ertesi sabah sabunun üstü beyaz, tozlu bir tabakayla kaplı. Ne yaparsın?", "look": {"col": "#e9dba0", "ash": 1}, "o": ["Soda külü: zararsız, buharla ya da ince bir dilim keserek temizlenir", "Kostik fazla: sabunu at", "Küflenmiş"], "a": 0, "sh": 1, "ex": "Soda külü, yüzeydeki kostiğin havadaki karbondioksitle tepkimesidir. Döktükten sonra yüzeye alkol püskürtmek oluşmasını azaltır."}
+          ]
+        },
+        {
+          "id": "kur",
+          "title": "Kür",
+          "tag": "Öğren",
+          "mins": 3,
+          "steps": [
+            {"t": "info", "h": "Sabır haftaları", "b": "Kesilen sabun hâlâ su dolu ve serttir. Hava alan bir rafta dururken su uçar, kristal yapısı oturur, pH’ı biraz düşer. Kaydırıcıyla haftaları ilerlet.", "w": "cure"},
+            {"t": "guess", "q": "Hangi sabun en uzun kürü ister?", "o": ["Klasik dörtlü formül", "%100 zeytinyağı (Kastilya)", "Hindistan cevizi ağırlıklı sabun"], "a": 1, "sh": 1, "ex": "Kastilya 6 haftada kullanılabilir ama en güzel hâline 6 ay–1 yılda ulaşır: giderek sertleşir ve köpüğü kremsileşir."},
+            {"t": "soapq", "q": "Kürdeki sabunların yüzeyinde sarı damlacıklar birikti. Ne olabilir?", "look": {"col": "#efe3c4", "sweat": 1}, "o": ["Terleme: havadaki nemi çeken gliserin. Kuru bir yere al, sil", "Fazla kostik", "Sabun çürüyor"], "a": 0, "sh": 1, "ex": "Gliserin havadaki nemi çeker. Nemli banyoda değil, kuru ve havadar bir dolapta kürle; bitince kâğıda sar."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Bölüm 5: Senin sabunun",
+      "desc": "Koku, renk ve ilk partinin kontrol listesi.",
+      "lessons": [
+        {
+          "id": "koku-renk",
+          "title": "Koku ve renk",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "estimate", "q": "Uçucu yağlar genelde yağ ağırlığının %3’ü kadar kullanılır. 800 g yağlık bir tarife kaç gram lavanta yağı koyarsın?", "min": 5, "max": 60, "step": 1, "answer": 24, "tol": 1, "unit": "g", "ex": "800 × 0,03 = 24 g. Tarçın ve karanfil gibi cildi tahriş eden yağlarda oran çok daha düşüktür; tedarikçinin güvenli kullanım oranına bak."},
+            {"t": "match", "q": "Doğal renklendiricileri verdikleri renkle eşleştir.", "pairs": [["Zerdeçal", "Sarı–turuncu"], ["Spirulina", "Yeşil"], ["Aktif kömür", "Siyah–gri"], ["Pembe kil", "Yumuşak pembe"], ["Kakao tozu", "Kahverengi"]], "ex": "Toz renkleri önce biraz yağda aç, sonra hafif izde ekle. Bitki renkleri ışıkta zamanla solar."},
+            {"t": "tf", "items": [
+              {"s": "Narenciye uçucu yağlarının kokusu sabunda çabuk kaybolur.", "v": true, "ex": "Kostik ve zaman narenciye kokusunu siler. Litsea ya da bir ‘sabitleyici’ (kil, paçuli) ile kalıcılığı artırılır."},
+              {"s": "Mum için satılan her koku sabunda da güvenle kullanılabilir.", "v": false, "ex": "Sadece ‘cilt için uygun’ etiketli kokular. Mum kokuları cilde temas için test edilmemiştir."}
+            ]}
+          ]
+        },
+        {
+          "id": "ilk-parti",
+          "title": "İlk partin",
+          "tag": "Yap",
+          "mins": 3,
+          "steps": [
+            {"t": "soap", "h": "Kendi tarifin", "b": "İlk partin için sana ait bir formül kur: içinde palm olmasın ve en az üç farklı yağ kullan. Beş özellik de yeşil bantta olsun.", "oils": ["zeytin", "hindistan", "shea", "kakao", "badem", "ic", "hint"], "start": {}, "minOils": 3, "goal": ["hard", "clean", "cond", "bubbly", "creamy"], "sol": {"zeytin": 60, "hindistan": 20, "shea": 15, "hint": 5}, "ex": "Bu formülü yaz: şimdi gerçek gramlara çevirme zamanı."},
+            {"t": "mission", "h": "Sabun günü", "b": "Formülünü 500 g yağa göre gramlara çevir, kostiği bir sabun hesaplayıcısıyla ikinci kez kontrol et ve ilk partini yap.", "list": ["Gözlük, eldiven, açık pencere", "Kostiği suya dök, soğumaya bırak", "Yağları erit, sıcaklıkları 35–45 °C’de buluştur", "Hafif-orta ize kadar kısa blender vuruşları", "Kalıba dök, sar, 24–48 saat bekle", "Kes, 4–6 hafta kürle; takvime işaretle"], "tip": "İlk partide koku ve renk ekleme. Önce temel tekniği otur, süsü ikinci partiye bırak."}
+          ]
+        }
+      ]
+    }
+  ]
+}

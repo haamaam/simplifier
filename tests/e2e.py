@@ -21,7 +21,7 @@ def step(pg):
 def answer(pg, s):
     t = s['t']
     click = pg.click
-    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'chessq'):
+    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'chessq', 'soapq'):
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
@@ -72,6 +72,38 @@ def answer(pg, s):
                 raise Exception('satranç çözümü kabul edilmedi (' + u + '): ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''):
             raise Exception('satranç görevi bitmedi: ' + pg.inner_text('#bar')[:120].replace('\n', ' '))
+        click('#main')
+    elif t == 'soap':
+        for k in s.get('oils') or []:
+            pg.eval_on_selector(f'#o{k}', f'e=>{{e.value="{s["sol"].get(k, 0)}";e.dispatchEvent(new Event("input"))}}')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('sabun formülü çözümle geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'lye':
+        need = round(pg.evaluate('(()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._need})()'))
+        for _ in range(need // 10): click('.sbtn button[data-d="10"]')
+        for _ in range(need % 10): click('.sbtn button[data-d="1"]')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('kostik tartımı geçmedi')
+        click('#main')
+    elif t == 'temp':
+        for _ in range(120):
+            lt, ot = [float(pg.inner_text(x).split()[0]) for x in ('#vl', '#vo')]
+            heat = pg.get_attribute('#ht', 'aria-pressed') == 'true'
+            if (ot < 39) != heat: click('#ht')
+            if 36 <= lt <= 44 and 36 <= ot <= 44 and abs(lt - ot) <= 4: break
+            pg.wait_for_timeout(250)
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('sıcaklık görevi geçmedi')
+        click('#main')
+    elif t == 'trace':
+        key = {'hafif': 'Hafif iz', 'orta': 'Orta iz', 'kalin': 'Kalın iz'}[s.get('want', 'hafif')]
+        pg.dispatch_event('#bl', 'pointerdown')
+        for _ in range(400):
+            if pg.inner_text('#sg').startswith(key): break
+            pg.wait_for_timeout(50)
+        pg.dispatch_event('#bl', 'pointerup'); click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('iz görevi geçmedi: ' + pg.inner_text('#sg'))
         click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
