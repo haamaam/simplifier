@@ -1,0 +1,214 @@
+{
+  "id": "direksiyon",
+  "title": "Direksiyon başında",
+  "sub": "Gerçek araç fiziğiyle park et, kendi tepki süreni ölç, durma mesafesini hissederek öğren, kavşakta kimin geçeceğine karar ver.",
+  "cat": "arac",
+  "icon": "🚗",
+  "theme": "turuncu",
+  "hero": "drive",
+  "flag": true,
+  "review": [
+    {"k": "Paralel park", "v": "Öndeki araçla hizalan, geri giderken direksiyonu kaldırıma doğru tam kır; araç ~45° olunca ters yöne tam kır; düzelince dur."},
+    {"k": "Durma mesafesi", "v": "Tepki mesafesi (hız × tepki süresi) + fren mesafesi (hızın karesiyle büyür)."},
+    {"k": "Hız iki katına çıkarsa", "v": "Fren mesafesi dört katına çıkar."},
+    {"k": "Telefona bakmak", "v": "Tepki süresini 1 saniyeden 2–3 saniyeye çıkarır: 50 km/s’te ~35 m kör yol."},
+    {"k": "Kontrolsüz kavşak", "v": "Sağdan gelene yol ver. Sola dönen, karşıdan düz gelene yol verir."},
+    {"k": "Takip mesafesi", "v": "En az 2 saniye; ıslakta 4, karda ve buzda daha fazla."}
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Aracını hisset",
+      "desc": "Direksiyon ön tekerleri çevirir, arka tekerler onları izler.",
+      "lessons": [
+        {
+          "id": "tanis",
+          "title": "Araçla tanış",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "guess", "q": "Dar bir sokakta sağa dönerken arka sağ tekerlek kaldırıma çarptı. Neden?", "o": ["Arka tekerlek de dönerken ön tekerleği tam takip eder, sürücü yanlış yere bakmıştır", "Arka tekerlekler, ön tekerleklerden daha içeriden döner", "Arka tekerleklerin lastiği daha geniştir"], "a": 1, "sh": 1, "ex": "Dönüşte arka tekerlekler ön tekerleklerin izinin içinden geçer. Kamyon ve otobüslerin geniş dönmesi bu yüzdendir. Köşeyi ön tekerle sıyırarak dönersen arka teker kaldırıma çıkar."},
+            {"t": "park", "lvl": "isinma", "h": "Şerit değiştir", "b": "Sürgüyle direksiyonu çevir, **İleri** düğmesini basılı tut. Sol şeritteki yeşil kutuya gir ve aracı düz bırak.", "tip": "Önce az direksiyonla şeride kay, sonra aynı kadar ters yöne çevirip düzleş. Bilgisayarda ok tuşları da çalışır.", "sol": [[0, 1, 2.5], [-0.5, 1, 3.75], [0.5, 1, 3.5]], "ex": "Şerit değiştirmek bir **S** çizmektir: bir yöne ne kadar kırarsan, düzelmek için o kadar ters kırman gerekir."},
+            {"t": "tf", "items": [
+              {"s": "Araç dururken direksiyon çevirmek lastiğe ve direksiyon sistemine ek yük bindirir.", "v": true, "ex": "Lastik asfalta sürtünerek döner. Park ederken direksiyonu araç hafifçe hareket ederken çevirmek daha iyidir."},
+              {"s": "Geri giderken direksiyonu sağa çevirirsen aracın arkası sola gider.", "v": false, "ex": "Geri giderken arkayı yönlendirdiğini düşün: direksiyon sağa, arka sağa gider. Ön taraf ise ters yöne savrulur."}
+            ]}
+          ]
+        },
+        {
+          "id": "paralel",
+          "title": "Paralel park",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {"t": "guess", "q": "Paralel park yerine neden ileri değil de geri girilir?", "o": ["Kural öyle olduğu için", "İleri girerken ön köşe kaldırıma ya da öndeki araca çarpar; geri giderken arka uç dar bir yayla cebe girer", "Geri vites daha güçlü olduğu için"], "a": 1, "sh": 1, "ex": "Ön tekerlekler yön değiştirir; geri giderken aracın arka ucu dar bir yaya oturur ve araç cebe ‘süzülür’. İleri girmeye çalışan ön tamponla kaldırıma ya da öndeki araca vurur."},
+            {"t": "info", "h": "Klasik yöntem", "b": "1. Öndeki aracın yanına, ona paralel ve yaklaşık yarım metre uzakta dur. Arka tamponlarınız hizalı olsun.\n2. Geri giderken direksiyonu **kaldırım tarafına tam kır**.\n3. Araç yaklaşık **45°** olunca direksiyonu **ters yöne tam kır**.\n4. Araç düzleşince dur, gerekirse biraz ileri giderek ortala."},
+            {"t": "park", "lvl": "paralel", "h": "Cebe gir", "b": "İki araç arasındaki yeşil alana geri geri park et. Kaldırım aşağıda.", "tip": "Aracın arka ucunu izle. Çarpmak üzereysen dur, biraz ileri git, düzelt. Gerçekte de en az bir düzeltme hamlesi normaldir.", "hint": "Önce direksiyonu tam sağa (kaldırım tarafı) çekip geri git; araç çapraz olunca tam sola çevirip geri gitmeye devam et.", "sol": [[0, -1, 0.25], [1, -1, 2.5], [-1, -1, 2.5], [0, 1, 0.5]], "ex": "İki ters yay: önce arka cebe girer, sonra ön tarafı içeri alırsın. Yöntem her araçta aynı; değişen sadece ne zaman direksiyonu ters çevireceğin."},
+            {"t": "mcq", "q": "Park ederken arka tamponla öndeki aracın arka tamponu hizalıyken başlamak yerine çok geriden başlarsan ne olur?", "o": ["Fark etmez", "Aracın arkası cebe çok geç girer ve ön taraf yolda kalır", "Araç cebe daha kolay girer"], "a": 1, "sh": 1, "ex": "Hizalanma, iki yayın cebin içine sığmasını sağlar. Geriden başlayan ya arkadaki araca çarpar ya da cebe yamuk girer."}
+          ]
+        },
+        {
+          "id": "dik",
+          "title": "Geri geri cebe",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Otopark yerine geri geri girmek neden daha güvenli sayılır?", "o": ["Geri girerken manevra alanı daha geniştir ve çıkarken trafiği önden görürsün", "Geri vites daha az yakıt harcar", "Kameralar sadece geri viteste çalıştığı için"], "a": 0, "sh": 1, "ex": "Park yerine girerken manevra yaptığın koridor geniş ve tanıdık. Çıkarken ise burnun önde olur: yaya ve araçları görerek çıkarsın, kör bir geri çıkış yapmazsın."},
+            {"t": "park", "lvl": "dik", "h": "Otopark", "b": "Aracı aşağıdaki boş yere geri geri park et.", "tip": "Önce park yerini biraz geçip direksiyonu sola kırarak ileri git, böylece aracın arkası yere bakar. Sonra direksiyonu sağa kırıp geri gir.", "hint": "Yerin ilerisine kadar düz git, sola kırarak biraz ilerle, sonra tam sağa kırıp geri git; araç dikleşince direksiyonu düzelt.", "sol": [[0, 1, 3.75], [-1, 1, 1.5], [1, -1, 3], [0, -1, 3.25]], "ex": "Önce aracın arkasını park yerine doğru açtın, sonra arkayı içeri yönlendirdin. Dik parkta en sık hata, direksiyonu çok erken kırıp yan araca sürtmektir."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Durma mesafesi",
+      "desc": "Gördüğün an ile durduğun an arasında geçen metreler.",
+      "lessons": [
+        {
+          "id": "tepki",
+          "title": "Tepki süren",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "brake", "mode": "react", "h": "Top yola fırladı", "b": "Yolu izle. Top göründüğü an **FREN**’e bas. Üç deneme yapacağız.", "n": 3},
+            {"t": "guess", "q": "50 km/s hızla giderken 1 saniyelik tepki süresinde araç kaç metre yol alır?", "o": ["~5 m", "~14 m", "~30 m"], "a": 1, "sh": 1, "ex": "50 km/s = saniyede ~13,9 m. Ayağın frene dokunmadan önce araç neredeyse üç araç boyu ilerler. Buna **tepki mesafesi** denir."},
+            {"t": "tf", "items": [
+              {"s": "Yorgunluk tepki süresini, alkol kadar uzatabilir.", "v": true, "ex": "18 saatten uzun uyanık kalmak, tepkiyi hafif alkollü sürüşe benzer şekilde yavaşlatır. Uykulu sürüş ciddi kazaların önde gelen nedenlerindendir."},
+              {"s": "Deneyimli sürücünün tepki süresi her koşulda yarım saniyenin altındadır.", "v": false, "ex": "Tehlike beklenmediğinde, iyi bir sürücünün bile tepkisi 1 saniyeyi rahatça bulur. Deneyim, tehlikeyi **erken görmeyi** sağlar; refleksi pek hızlandırmaz."}
+            ]}
+          ]
+        },
+        {
+          "id": "hiz",
+          "title": "Hız ve fren",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {"t": "guess", "q": "Hızın 50’den 100 km/s’e çıkınca fren mesafesi ne olur?", "o": ["İki katına çıkar", "Dört katına çıkar", "Aynı kalır, fren aynı fren"], "a": 1, "sh": 1, "ex": "Fren mesafesi hızın **karesiyle** büyür: hareket enerjisi ½·m·v². İki kat hız, dört kat enerji, dört kat fren mesafesi."},
+            {"t": "brake", "mode": "speed", "h": "Okul geçidi", "b": "40 m ileride okul geçidi var ve bir çocuk yola çıkacak. Kuru yol, dikkatli bir sürücüsün (1 s tepki). Duramadan geçmeyecek **en yüksek** hızı bul: en az 60 km/s.", "road": "kuru", "react": 1, "dist": 40, "atLeast": 60, "start": 80, "sol": {"bv": 65}, "ex": "65 km/s’te durabildin; 70’te 3–4 m geç kalıyorsun. Aradaki 5 km/s, bir çocuk için hayat demek."},
+            {"t": "brake", "mode": "speed", "h": "Yağmur başladı", "b": "Aynı geçit, aynı 40 m. Ama yol ıslak: lastik asfaltı daha az tutuyor. En az 50 km/s, durabileceğin en yüksek hız?", "road": "islak", "react": 1, "dist": 40, "atLeast": 50, "start": 65, "sol": {"bv": 55}, "ex": "Islak yolda güvenli hız 65’ten 55’e indi. Yağmurda hızı düşürmenin sebebi kayma korkusu değil, bu basit fizik."},
+            {"t": "mcq", "q": "Islak yolda kuruya göre neden takip mesafesini iki katına çıkarmak önerilir?", "o": ["Görüş azaldığı için", "Fren mesafesi kabaca iki katına çıktığı için", "Yağmurda frenler ısındığı için"], "a": 1, "sh": 1, "ex": "Lastik ile ıslak asfalt arasındaki tutunma yaklaşık yarıya iner. Aynı hızdan durmak için iki kat yol gerekir. Bu yüzden 2 saniye kuralı ıslakta 4 saniye olur."}
+          ]
+        },
+        {
+          "id": "telefon",
+          "title": "Telefon ve buz",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "brake", "mode": "speed", "h": "Mesaja bakarken", "b": "Kuru yol, 40 m ileride geçit. Ama bu sefer telefonuna bakıyorsun: tepki süren **2,5 saniye**. En az 40 km/s, durabileceğin en yüksek hız?", "road": "kuru", "react": 2.5, "dist": 40, "atLeast": 40, "start": 65, "sol": {"bv": 40}, "ex": "Dikkatliyken 65 km/s güvenliydi; telefona bakarken 40. Ekrana bakılan 2–3 saniye, gözü kapalı bir futbol sahası boyu yol demektir."},
+            {"t": "brake", "mode": "speed", "h": "Buzlu yol", "b": "Sabah ayazı, yol buz tutmuş. 40 m ileride bir araç duruyor. En az 25 km/s, durabileceğin en yüksek hız?", "road": "buz", "react": 1, "dist": 40, "atLeast": 25, "start": 50, "sol": {"bv": 25}, "ex": "Buzda tutunma kuru asfaltın sekizde biri kadar. 25 km/s bile sınırda. Buzlu yolda tek gerçek güvenlik önlemi çok düşük hız ve çok uzun mesafedir."},
+            {"t": "tf", "items": [
+              {"s": "ABS fren mesafesini her zaman kısaltır.", "v": false, "ex": "ABS’in asıl işi tekerlerin kilitlenmesini önleyip fren yaparken **direksiyon hâkimiyetini** korumaktır. Gevşek kar ve çakılda mesafe biraz uzayabilir."},
+              {"s": "Köprüler ve viyadükler, yolun geri kalanından önce buz tutar.", "v": true, "ex": "Köprü altından da soğuk hava aldığı için daha hızlı soğur. Kışın köprü girişlerinde ayağını gazdan çek."}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Geçiş hakkı",
+      "desc": "Kavşakta kim önce geçer?",
+      "lessons": [
+        {
+          "id": "sagdan",
+          "title": "Sağdan gelen",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Levhasız, ışıksız bir kavşağa iki araç aynı anda geliyor. Hangisi önce geçer?", "o": ["Daha büyük olan", "Diğerinin sağından gelen", "Daha hızlı gelen"], "a": 1, "sh": 1, "ex": "Kontrolsüz kavşakta kural: **sağdan gelene yol ver**. Sağındaki yolu kontrol eden sürücü kimin geçeceğini hemen anlar."},
+            {"t": "yield", "h": "İki araç", "b": "Kavşakta levha ve ışık yok. Araçlara geçiş sırasıyla dokun.", "cars": [{"id": "a", "n": "A (aşağıdan, düz)", "from": "s", "turn": "s"}, {"id": "b", "n": "B (sağdan, düz)", "from": "e", "turn": "s"}], "sol": ["b", "a"], "hint1": "A’nın sağında hangi araç var?", "hint": "B, A’nın sağından geliyor.", "ex": "A’nın sağı, kavşağın doğu kolu. Oradan gelen B önce geçer."},
+            {"t": "yield", "h": "Üç araç", "b": "Yine levha yok. C sola dönecek.", "cars": [{"id": "a", "n": "A (aşağıdan, düz)", "from": "s", "turn": "s"}, {"id": "b", "n": "B (soldan, düz)", "from": "w", "turn": "s"}, {"id": "c", "n": "C (yukarıdan, sola dönüyor)", "from": "n", "turn": "l"}], "sol": ["a", "b", "c"], "hint1": "Her aracın sağına bak. Sağı boş olan önce geçer.", "hint": "A’nın sağı boş. B’nin sağında A var. C’nin sağında B var; üstelik C sola dönüyor.", "ex": "A’nın sağı boş, ilk o geçer. B, A’yı bekledi. C hem sağındaki B’yi bekledi hem de sola döndüğü için karşıdan düz gelene zaten yol vermek zorundaydı."}
+          ]
+        },
+        {
+          "id": "levha",
+          "title": "Levhalar ve ışıklar",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "match", "q": "Levhayı anlamıyla eşleştir.", "pairs": [["Kırmızı sekizgen ‘DUR’", "Tam dur, sonra yol ver"], ["Ters üçgen, kırmızı kenarlı", "Yol ver: gerekirse dur"], ["Sarı eşkenar dörtgen", "Ana yol: geçiş üstünlüğü sende"], ["Polis memurunun işareti", "Işık ve levhalardan önce gelir"]], "ex": "Öncelik sırası: trafik polisi > ışıklar > levhalar > genel kurallar (sağdan gelen)."},
+            {"t": "yield", "h": "Ana yol", "b": "A’nın önünde DUR levhası, B ana yolda.", "signs": {"s": "dur", "w": "ana"}, "cars": [{"id": "a", "n": "A (DUR levhalı yol)", "from": "s", "turn": "s"}, {"id": "b", "n": "B (ana yol)", "from": "w", "turn": "s"}], "sol": ["b", "a"], "hint1": "Levha, ‘sağdan gelen’ kuralından önce gelir.", "hint": "A, sağdan geliyor ama DUR levhası var.", "ex": "A, B’nin sağından geliyor; levha olmasa önce A geçerdi. Ama DUR levhası bu kuralı ezer: A tamamen durur, ana yoldaki B’yi geçirir."},
+            {"t": "yield", "h": "Yeşil ışıkta sola dönüş", "b": "A ve C’ye yeşil yanıyor, B’ye kırmızı. A sola dönecek.", "signs": {"s": "yesil", "n": "yesil", "e": "kirmizi"}, "cars": [{"id": "a", "n": "A (yeşil, sola dönüyor)", "from": "s", "turn": "l"}, {"id": "c", "n": "C (yeşil, düz)", "from": "n", "turn": "s"}, {"id": "b", "n": "B (kırmızı)", "from": "e", "turn": "s"}], "sol": ["c", "a", "b"], "hint1": "Yeşil ışık, sola dönene geçiş üstünlüğü vermez.", "hint": "Sola dönen, karşıdan düz gelene yol verir.", "ex": "Yeşil, ‘geçebilirsin’ demektir, ‘önceliklisin’ değil. Sola dönen A, karşıdan düz gelen C’yi bekler; kırmızıdaki B en son geçer."}
+          ]
+        },
+        {
+          "id": "donel",
+          "title": "Dönel kavşak ve ambulans",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "yield", "h": "Dönel kavşak", "b": "Kavşağın tüm girişlerinde ‘Yol ver’ levhası var. A kavşağın içinde dönüyor, B girmek üzere.", "kind": "round", "signs": {"s": "yolver", "e": "yolver", "n": "yolver", "w": "yolver"}, "cars": [{"id": "a", "n": "A (kavşağın içinde)", "from": "n", "inside": true}, {"id": "b", "n": "B (girişte)", "from": "s", "turn": "s"}], "sol": ["a", "b"], "hint1": "Levha kime ‘yol ver’ diyor?", "hint": "Yol ver levhası girişte, yani B’ye bakıyor.", "ex": "Girişte ‘Yol ver’ levhası varsa kavşağa giren, içerdeki trafiğe yol verir. Bu levhalar dönel kavşakların neredeyse hepsinde vardır."},
+            {"t": "yield", "h": "Siren sesi", "b": "Arkandan sirenini ve ışıklarını açmış bir ambulans geliyor. Sen B’sin ve ana yoldasın.", "signs": {"e": "ana", "s": "yolver"}, "cars": [{"id": "amb", "n": "Ambulans", "from": "s", "kind": "amb", "turn": "s"}, {"id": "b", "n": "B (ana yol)", "from": "e", "turn": "s"}], "sol": ["amb", "b"], "hint1": "Görevdeki geçiş üstünlüğü olan araçlar her kuralın önünde gelir.", "hint": "Siren ve tepe lambası açık ambulans.", "ex": "Görevdeki ambulans, itfaiye ve polis aracına levhadan ve ışıktan bağımsız olarak yol verilir. Yavaşla, sağa yanaş, gerekirse dur."},
+            {"t": "scene", "h": "Kırmızıda ambulans", "nodes": {
+              "a": {"time": "", "img": "🚑", "t": "Kırmızı ışıkta en öndesin. Arkandan siren sesi geliyor, ambulans geçemiyor.", "o": [
+                {"l": "Kırmızıda dikkatle, yavaşça kavşağa girip yol açarım", "go": "b", "ok": "Geçiş üstünlüğü olan araca yol açmak için kırmızıda kontrollü şekilde ilerlemek kabul edilen bir davranıştır. Ama önce sağı solu kontrol et."},
+                {"l": "Kural kuraldır, ışık yanana kadar beklerim", "bad": "Ambulans, senin yüzünden dakikalar kaybedebilir. Güvenli şekilde yol açmak gerekir."},
+                {"l": "Hızla kavşağa dalarım", "bad": "Siren sesi kavşaktaki diğer sürücülerin de dikkatini dağıtır. Yavaş ve kontrollü ilerle; ikinci bir kaza ambulansın işini zorlaştırır."}]},
+              "b": {"time": "", "img": "↗️", "t": "Kavşağın kenarına çekildin, ambulans geçti.", "o": [
+                {"l": "Ambulansın arkasına takılıp trafiği hızlı geçerim", "bad": "Hem yasak hem tehlikeli: ambulansın arkasından gelenler, diğer sürücülerin beklemediği bir anda kavşağa dalmış olur."},
+                {"l": "Işığa uygun şekilde yerime dönüp normal sürüşe devam ederim", "go": "end", "ok": "Görevli araç geçti, kurallar geri döndü."}]}
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Bölüm 4: Zor anlar",
+      "desc": "Panik, en kötü yardımcı pilottur.",
+      "lessons": [
+        {
+          "id": "hava",
+          "title": "Kötü hava",
+          "tag": "Yap",
+          "mins": 5,
+          "steps": [
+            {"t": "guess", "q": "Önündeki araçla aranda kaç saniye olmalı?", "o": ["En az 2 saniye, kötü havada daha fazla", "Yarım saniye, yeter ki dikkatli ol", "Mesafe metreyle ölçülür, saniyeyle değil"], "a": 0, "sh": 1, "ex": "Öndeki araç bir direği geçtiğinde say: ‘bin bir, bin iki’. Sen o direğe gelmeden saymayı bitirmelisin. Saniye kuralı her hızda çalışır."},
+            {"t": "estimate", "q": "90 km/s’te 2 saniyelik takip mesafesi kaç metredir?", "min": 10, "max": 120, "step": 5, "answer": 50, "tol": 5, "unit": "m", "ex": "90 km/s = saniyede 25 m. 2 saniye: 50 m. Otoyoldaki şerit çizgileri genelde 4–5 m çizgi, 8–10 m boşluk aralıklıdır: yaklaşık dört çizgi."},
+            {"t": "scene", "h": "Su birikintisi", "nodes": {
+              "a": {"time": "", "img": "🌧️", "t": "Otoyolda 110 km/s hızla gidiyorsun, sağanak yağmur var. Bir anda direksiyon hafifliyor, motor devri yükseliyor: araç suyun üstünde kayıyor.", "o": [
+                {"l": "Sert fren yaparım", "bad": "Tekerler yere değmezken fren onları kilitler. Araç tekrar tutunduğunda savrulur."},
+                {"l": "Ayağımı yavaşça gazdan çeker, direksiyonu düz tutarım", "go": "b", "ok": "Buna ‘suda kızaklama’ (aquaplaning) denir. Yavaşlamak, lastiğin suyu yarıp asfalta değmesini sağlar."},
+                {"l": "Direksiyonu sağa sola çevirerek tutunmaya çalışırım", "bad": "Tekerler tutunduğu an hangi yöne bakıyorsa araç oraya fırlar. Direksiyonu düz tut."}]},
+              "b": {"time": "", "img": "🛞", "t": "Lastikler yeniden yolu tuttu. Yağmur sürüyor.", "o": [
+                {"l": "Hızımı 80’e düşürür, takip mesafemi 4 saniyeye çıkarırım", "go": "end", "ok": "Suda kızaklama hızla artar, lastik dişi azaldıkça daha düşük hızda başlar. Aşınmış lastikle yağmurda otoyol, en riskli kombinasyonlardan biridir."},
+                {"l": "Atlattım, hızımı korurum", "bad": "Aynı koşul aynı hızda yine olur ve bir dahaki sefere şanslı olmayabilirsin."}]}
+            }},
+            {"t": "scene", "h": "Yoğun sis", "nodes": {
+              "a": {"time": "", "img": "🌫️", "t": "Şehirlerarası yolda yoğun sise girdin. Görüş 50 metreye düştü.", "o": [
+                {"l": "Uzun farlarımı yakarım", "bad": "Uzun far, sisteki su damlacıklarından sana geri yansır: beyaz bir duvar görürsün. Kısa far ve sis farı kullan."},
+                {"l": "Kısa farları ve arka sis lambasını yakar, hızımı görüş mesafemde durabileceğim kadar düşürürüm", "go": "b", "ok": "50 m’de durabileceğin hız kuru yolda ~75, ıslak yolda ~65 km/s. Sis çoğu zaman yolu da ıslatır."},
+                {"l": "Dörtlüleri yakıp aynı hızla devam ederim", "bad": "Dörtlüler hareket hâlinde ‘duruyorum’ mesajı verir ve sinyallerini gizler. Hızın görüşe uymuyorsa ışıklar seni kurtarmaz."}]},
+              "b": {"time": "", "img": "🚗", "t": "Öndeki aracın arka lambalarını görüyorsun. Onu takip etmek cazip.", "o": [
+                {"l": "Lambaları kaybetmemek için yakın takip ederim", "bad": "Öndeki ani fren yaparsa durma şansın yok. Sisteki zincirleme kazaların klasik sebebi budur."},
+                {"l": "Mesafemi korur, sağ şerit çizgisini kılavuz alırım", "go": "end", "ok": "Sağdaki kenar çizgisi, yolu kaybetmeden ilerlemenin en güvenli kılavuzudur."}]}
+            }}
+          ]
+        },
+        {
+          "id": "patlak",
+          "title": "Lastik patladı",
+          "tag": "Yap",
+          "mins": 4,
+          "steps": [
+            {"t": "scene", "h": "Otoyolda patlak", "nodes": {
+              "a": {"time": "", "img": "💥", "t": "Otoyolda bir patlama sesi, araç sert şekilde sağa çekiyor.", "o": [
+                {"l": "Hemen frene basarım", "bad": "Patlak lastikle ani fren, aracı patlak tarafa doğru savurur."},
+                {"l": "Direksiyonu sıkı tutar, aracı düz tutar, gazı yavaşça bırakırım", "go": "b", "ok": "Önce kontrol, sonra yavaşlama. Araç düz giderken hız kendiliğinden düşer."},
+                {"l": "Hemen sola, sol şeride kaçarım", "bad": "Ani direksiyon, patlak lastikle aracı devirebilir ya da sol şeritteki araca çarptırır."}]},
+              "b": {"time": "", "img": "🛣️", "t": "Hız 50 km/s’e düştü, araç kontrolde.", "o": [
+                {"l": "Sinyal verip emniyet şeridine yanaşır, dörtlüleri yakarım", "go": "c", "ok": "Yavaşça ve sinyalle sağa geç. Fren artık hafifçe kullanılabilir."},
+                {"l": "Olduğum şeritte durup lastiği değiştiririm", "bad": "Otoyol şeridinde duran araca arkadan çarpılma riski çok yüksek."}]},
+              "c": {"time": "", "img": "🔺", "t": "Emniyet şeridindesin.", "o": [
+                {"l": "Reflektif yeleği giyer, sağ kapıdan iner, üçgen reflektörü aracın 30 m kadar gerisine koyarım", "go": "end", "ok": "Trafiğe dönük taraftan inmemek ve görünür olmak hayat kurtarır. Otoyolda lastik değiştirmek yerine yardım çağırmak çoğu zaman daha güvenlidir."},
+                {"l": "Hemen inip lastiği değiştirmeye başlarım", "bad": "Önce görünür ol ve uyarı koy. Emniyet şeridinde, trafiğe yarım metre uzakta çalışmak çok tehlikeli."}]}
+            }},
+            {"t": "mission", "h": "Bir sonraki sürüşünden önce", "b": "Aracında şunları kontrol et:", "list": ["Lastik diş derinliği (en az 1,6 mm; kışın 4 mm önerilir) ve basınç", "Bagajda üçgen reflektör, reflektif yelek, ilk yardım çantası", "Yedek lastik ya da tamir kiti çalışır durumda", "Telefonunda yol yardım numarası kayıtlı"], "tip": "Lastik basıncını lastikler soğukken, sürüşten önce ölç. Doğru değer genelde sürücü kapısının kenarındaki etikette yazar."}
+          ]
+        }
+      ]
+    }
+  ]
+}

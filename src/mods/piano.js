@@ -23,7 +23,8 @@ function kbd(lo,hi,lab){const ws=[];for(let m=lo;m<=hi;m++)if(!isBlk(m))ws.push(
 function kbdBind(root,on){root.querySelectorAll('.pk').forEach(k=>k.addEventListener('pointerdown',e=>{e.preventDefault();const m=+k.dataset.m;tap1(m);k.classList.add('on');setTimeout(()=>k.classList.remove('on'),180);on&&on(m,k);}));}
 const keyEl=m=>stage.querySelector(`.pk[data-m="${m}"]`);
 function flashKey(m,c,ms){const k=keyEl(m);if(!k)return;k.classList.add(c);setTimeout(()=>k.classList.remove(c),ms||400);}
-let PSID=0;const pAlive=id=>id===PSID&&cur;
+let PSID=0;const pAlive=id=>id===PSID&&cur&&!!stage.querySelector(`[data-ps="${id}"]`);
+const pMark=id=>{const h=stage.querySelector('h2');if(h)h.dataset.ps=id;};
 /* treble staff: bottom line E4; diatonic position */
 const DIA={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
 function staffSvg(notes){const pos=n=>{const r=/^([A-G])[#b]?(-?\d)$/.exec(n);return DIA[r[1]]+7*(+r[2])-(2+7*4);};
@@ -39,7 +40,7 @@ const CHQ={maj:[[0,4,7],'Majör (aydınlık)'],min:[[0,3,7],'Minör (hüzünlü)
 Object.assign(R,{
  keys(s){const id=++PSID,seq=s.seq.map(midi),lo=midi(s.lo||'C4'),hi=midi(s.hi||'B5'),mode=s.mode||'guide',maxE=s.maxErr??3;let i=0,err=0,heard=mode!=='ear';
    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${mode==='staff'?`<div class="stw sscroll">${staffSvg(s.seq)}</div><div class="nseq"><span class="cnt" id="kc">0 / ${seq.length}</span></div>`:mode!=='blind'?`<div class="nseq">${seq.map((m,k)=>`<span data-k="${k}">${mode==='ear'?'•':nm(m)}</span>`).join('')}</div>`:`<div class="nseq"><span class="cnt" id="kc">0 / ${seq.length}</span></div>`}
-     ${s.bpm||mode==='ear'?`<button class="btn ghost lis" id="ls">${ico('play','f')} ${mode==='ear'?'Dinle':'Nasıl duyulmalı?'}</button>`:''}${kbd(lo,hi,s.labels!==false)}<p class="note" id="kn"></p>`;
+     ${s.bpm||mode==='ear'?`<button class="btn ghost lis" id="ls">${ico('play','f')} ${mode==='ear'?'Dinle':'Nasıl duyulmalı?'}</button>`:''}${kbd(lo,hi,s.labels!==false)}<p class="note" id="kn"></p>`;pMark(id);
    const seqPlay=()=>playSeq(seq.map((m,k)=>[m,(s.dur||[])[k]||1]),s.bpm||100,k=>{flashKey(seq[k],'lit2',300);});
    const mark=()=>{stage.querySelectorAll('.nseq span[data-k]').forEach(e=>{const k=+e.dataset.k;e.className=k<i?'done':k===i?'now':'';if(k<i&&mode==='ear')e.textContent=nm(seq[k]);});
      if($('kc'))$('kc').textContent=i+' / '+seq.length;stage.querySelectorAll('.pk.lit').forEach(e=>e.classList.remove('lit'));if(mode==='guide'&&i<seq.length){const k=keyEl(seq[i]);if(k)k.classList.add('lit');}};
@@ -56,7 +57,7 @@ Object.assign(R,{
    const kind=s.kind;const set=kind==='hilo'?null:s.set;
    const labels=kind==='hilo'?['İlki daha tiz','İkincisi daha tiz']:kind==='int'?set.map(k=>PINT[k]):set.map(k=>CHQ[k][1]);
    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="erow"><button class="btn ghost lis" id="ep">${ico('speaker','f')} Tekrar dinle</button><span id="er" class="cnt"></span></div><div class="dots" id="ed"></div>
-     <div class="opts eo2">${labels.map((l,k)=>`<button class="opt eo" data-i="${k}">${esc(l)}</button>`).join('')}</div>${s.demo?`<div class="edemo">${s.set.map(k=>`<button class="echip" data-d="${k}">${esc(kind==='int'?PINT[k]:CHQ[k][1].split(' ')[0])}</button>`).join('')}</div>`:''}<p class="note" id="en"></p>`;
+     <div class="opts eo2">${labels.map((l,k)=>`<button class="opt eo" data-i="${k}">${esc(l)}</button>`).join('')}</div>${s.demo?`<div class="edemo">${s.set.map(k=>`<button class="echip" data-d="${k}">${esc(kind==='int'?PINT[k]:CHQ[k][1].split(' ')[0])}</button>`).join('')}</div>`:''}<p class="note" id="en"></p>`;pMark(id);
    const playR=()=>{if(!notes)return;if(notes.h)playSeq([[notes.m,2]],80);else playSeq(notes.m.map(m=>[m,1]),kind==='hilo'?90:84);};
    const mk=()=>{const root=base+Math.floor(rnd()*(s.spread??7));
      if(kind==='hilo'){const g=(s.gap?s.gap[0]+Math.floor(rnd()*(s.gap[1]-s.gap[0]+1)):1+Math.floor(rnd()*4));const up=rnd()<0.5;notes={m:up?[root,root+g]:[root+g,root]};ans=up?1:0;}
@@ -76,7 +77,7 @@ Object.assign(R,{
      else bar({fb:{ok:false,t:`${n} turda ${right} doğru`,x:`Geçmek için ${need} gerekiyor. Kulak tekrarla açılır: bir tur daha.`},alt:{l:'Şimdilik geç',on:pass},main:{l:'Yeni tur',on:()=>{r=0;right=0;hist.length=0;bar({main:{l:'Seçerek ilerle',dis:true,on:()=>{}}});round();}}});});
    bar({main:{l:'Seçerek ilerle',dis:true,on:()=>{}}});round();},
  staff(s){const id=++PSID,pool=s.pool,n=s.n||8,need=s.need||n-1;let r=0,right=0,note='',lock=false;const rnd=rng(11+Date.now()%997);
-   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="stw" id="sw"></div><div class="erow"><span id="sr" class="cnt"></span></div>${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),!!s.labels)}<p class="note" id="sn"></p>`;
+   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="stw" id="sw"></div><div class="erow"><span id="sr" class="cnt"></span></div>${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),!!s.labels)}<p class="note" id="sn"></p>`;pMark(id);
    const show=()=>{let p;do{p=pool[Math.floor(rnd()*pool.length)];}while(p===note&&pool.length>1);note=p;s._ans=midi(p);$('sw').innerHTML=staffSvg([p]);$('sr').textContent=`${right} doğru · ${r}/${n}`;lock=false;};
    kbdBind(stage,m=>{if(lock||r>=n||!pAlive(id))return;lock=true;const ok=m===s._ans;r++;if(ok){right++;flashKey(m,'good',500);}else{flashKey(m,'bad',600);flashKey(s._ans,'good',900);buzz();}
      $('sn').innerHTML=ok?'':`Bu nota <b>${nm(s._ans)}</b>${Math.abs(m-s._ans)%12===0?' (doğru nota, yanlış oktav)':''}.`;
@@ -86,7 +87,7 @@ Object.assign(R,{
      else bar({fb:{ok:false,t:`${n} notadan ${right} doğru`,x:`Geçmek için ${need} gerekiyor.`},alt:{l:'Şimdilik geç',on:pass},main:{l:'Yeni tur',on:()=>{r=0;right=0;show();bar({main:{l:'Tuşa basarak ilerle',dis:true,on:()=>{}}});}}});});
    show();bar({main:{l:'Tuşa basarak ilerle',dis:true,on:()=>{}}});},
  chord(s){const id=++PSID,want=CHQ[s.q][0].map(x=>(midi(s.root)+x)%12).sort((a,b)=>a-b),sel=new Set();let tries=0;
-   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="nseq" id="cs"></div><button class="btn ghost lis" id="cpl">${ico('play','f')} Seçtiklerimi çal</button>${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),s.labels!==false)}<p class="note" id="cn"></p>`;
+   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="nseq" id="cs"></div><button class="btn ghost lis" id="cpl">${ico('play','f')} Seçtiklerimi çal</button>${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),s.labels!==false)}<p class="note" id="cn"></p>`;pMark(id);
    const draw=()=>{stage.querySelectorAll('.pk').forEach(k=>k.classList.toggle('sel',sel.has(+k.dataset.m)));$('cs').innerHTML=sel.size?[...sel].sort((a,b)=>a-b).map(m=>`<span class="now">${nm(m)}</span>`).join(''):'<span>Tuşlara dokunarak seç</span>';$('main').disabled=sel.size<3;};
    kbdBind(stage,m=>{if(!pAlive(id))return;sel.has(m)?sel.delete(m):sel.add(m);draw();});
    $('cpl').onclick=()=>{const c=[...sel].sort((a,b)=>a-b);if(c.length)playSeq(c.map(m=>[m,0.5]).concat([[c,2]]),120);};
@@ -99,7 +100,7 @@ Object.assign(R,{
    bar({main:{l:'Akoru kontrol et',dis:true,on:check}});draw();}
 });
 W.prog={html:s=>`<div class="prog">${s.chords.map((c,i)=>`<button class="opt pc2" data-i="${i}"><b>${esc(c[0])}</b><span>${c[1].map(x=>nm(midi(x))).join(' · ')}</span></button>`).join('')}</div><button class="btn ghost lis" id="pall">${ico('play','f')} Sırayla çal (iki tur)</button>${kbd(midi('C4'),midi('B5'),true)}`,
-  bind:s=>{const id=++PSID,ch=s.chords.map(c=>c[1].map(midi));const lite=(i)=>{stage.querySelectorAll('.prog .pc2').forEach((b,k)=>b.classList.toggle('on2',k===i));stage.querySelectorAll('.pk').forEach(k=>k.classList.toggle('lit',i>=0&&ch[i].includes(+k.dataset.m)));};
+  bind:s=>{const id=++PSID,ch=s.chords.map(c=>c[1].map(midi));pMark(id);const lite=(i)=>{stage.querySelectorAll('.prog .pc2').forEach((b,k)=>b.classList.toggle('on2',k===i));stage.querySelectorAll('.pk').forEach(k=>k.classList.toggle('lit',i>=0&&ch[i].includes(+k.dataset.m)));};
     stage.querySelectorAll('.prog .pc2').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;lite(i);playSeq([[ch[i],2]],90);});
     $('pall').onclick=()=>{const seq=[];for(let r=0;r<2;r++)ch.forEach(c=>{seq.push([[c[0]-12].concat(c),2]);});playSeq(seq,s.bpm||96,k=>{if(pAlive(id))lite(k%ch.length);});};kbdBind(stage);}};
 W.piano={html:s=>`<div class="wpiano">${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),s.labels!==false)}</div>`,bind:()=>{stage.querySelectorAll('.wpiano').forEach(r=>kbdBind(r));}};

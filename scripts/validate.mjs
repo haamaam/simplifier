@@ -10,7 +10,7 @@ const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -177,6 +177,22 @@ function checkStep(where, s) {
       if (s.kind === 'chord' && !(s.set || []).every(k => ['maj', 'min', 'dim', 'aug'].includes(k))) err(where, 'akor türü maj/min/dim/aug');
       if ((s.need || 0) > (s.n || 8)) err(where, 'need > n');
       break;
+    case 'park':
+      if (!['isinma', 'paralel', 'dik'].includes(s.lvl)) err(where, `park seviyesi ${s.lvl}?`);
+      if (!Array.isArray(s.sol) || !s.sol.every(x => Array.isArray(x) && x.length === 3)) err(where, 'park için sol [[direksiyon, yön, saniye], ...] gerekli');
+      break;
+    case 'brake':
+      if (s.mode === 'speed') { const mu = { kuru: 0.8, islak: 0.5, kar: 0.25, buz: 0.1 }[s.road]; if (!mu) { err(where, `yol ${s.road}?`); break; }
+        const v = (s.sol || {}).bv / 3.6, d = v * (s.react || 1) + v * v / (2 * mu * 9.81);
+        if (!(d <= s.dist) || (s.sol.bv < (s.atLeast || 0))) err(where, `sol durmuyor ya da çok yavaş: ${d.toFixed(1)} m`);
+        const v2 = (s.sol.bv + 5) / 3.6; if (v2 * (s.react || 1) + v2 * v2 / (2 * mu * 9.81) <= s.dist) warn(where, 'sol en yüksek güvenli hız değil');
+      } else if (s.mode !== 'react') err(where, `brake modu ${s.mode}?`);
+      break;
+    case 'yield': {
+      const ids = (s.cars || []).map(c => c.id);
+      if (!Array.isArray(s.sol) || s.sol.length !== ids.length || !ids.every(i => s.sol.includes(i))) err(where, 'sol tüm araçları bir kez içermeli');
+      for (const c of s.cars || []) if (!['n', 's', 'e', 'w'].includes(c.from)) err(where, `araç ${c.id} yönü?`);
+      break; }
     case 'scene': {
       const N = s.nodes || {}, start = s.start || 'a';
       if (!N[start]) { err(where, `başlangıç düğümü "${start}" yok`); break; }
@@ -297,7 +313,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

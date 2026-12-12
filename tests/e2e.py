@@ -158,6 +158,27 @@ def answer(pg, s):
                 pg.wait_for_timeout(1000)
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t == 'park':
+        okp = pg.evaluate('(seq)=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._run(seq)}', s['sol'])
+        if not okp: raise Exception('park çözümü çarptı')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('park geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'brake':
+        if s.get('mode') == 'react':
+            for _ in range(s.get('n', 3)):
+                pg.wait_for_selector('#hz.on:not(.hit)', timeout=8000); pg.wait_for_timeout(150); pg.dispatch_event('#bk', 'pointerdown')
+        else:
+            pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._fast=true}')
+            pg.eval_on_selector('#bv', f'e=>{{e.value="{s["sol"]["bv"]}";e.dispatchEvent(new Event("input"))}}')
+            click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('fren görevi geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'yield':
+        for cid in s['sol']: pg.dispatch_event(f'.ycar[data-id="{cid}"]', 'click')
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('geçiş sırası geçmedi')
+        click('#main')
     elif t == 'mission':
         click('#did'); click('#main')
     elif t in ('compare', 'accent', 'sound'):

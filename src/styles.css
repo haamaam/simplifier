@@ -475,3 +475,25 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .pc2{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px}
 .pc2 b{font-size:17px}.pc2 span{font-size:10.5px;opacity:.7}
 .pc2.on2{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+/* driving */
+.pkw{position:relative;margin:8px 0;border-radius:14px;overflow:hidden;line-height:0}
+.pkw canvas{width:100%;display:block}
+.pmsg{position:absolute;top:8px;left:8px;line-height:1.2;font-size:13px;font-weight:800;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.5);color:#fff}
+.pmsg:empty{display:none}.pmsg.bad{background:#c92e48}.pmsg.good{background:#2f8a35}
+.pctl{display:grid;grid-template-columns:82px 1fr 82px;gap:10px;align-items:center;margin:6px 0}
+.pbtn{height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.pbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
+.steer input{width:100%;accent-color:var(--red)}
+.slab{display:flex;justify-content:space-between;font-size:12px;opacity:.8}.slab b{opacity:1}
+.rx{position:relative;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(#9cc6ea,#cfe3f2 45%,#6d737b 45%);margin:8px 0;display:flex;align-items:center;justify-content:center}
+.rx .road{position:absolute;left:0;right:0;bottom:0;height:55%;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(255,255,255,.7) 30px 50px) center/100% 4px no-repeat}
+.rx p{position:relative;color:#1d1514;font-weight:800;margin:0;background:rgba(255,255,255,.75);padding:4px 10px;border-radius:8px}
+.rx p:empty{display:none}
+.hz{position:absolute;font-size:44px;left:-60px;bottom:16px;opacity:0}
+.hz.on{opacity:1;left:58%;transition:left .25s ease-out}.hz.hit{filter:grayscale(.4)}
+.btn.big.brk{width:100%;height:76px;font-size:22px;letter-spacing:.08em;background:#c92e48;color:#fff;box-shadow:0 5px 0 #8e1d30;touch-action:none;user-select:none;-webkit-user-select:none}
+.bkw{margin:8px 0;border-radius:14px;overflow:hidden;line-height:0}.bkw canvas{width:100%}
+.ywrap{max-width:330px;margin:8px auto}.ysvg{width:100%;display:block;border-radius:14px}
+.ycar.pk2 rect:first-of-type{stroke:#fff;stroke-width:3}
+.hdrive{padding:12px 10px 0;display:flex;justify-content:center}.hdrive canvas{border-radius:12px}
+.ycar.pk2 .yb{fill:var(--red)}
