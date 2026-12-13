@@ -1,0 +1,513 @@
+{
+ "id": "pazarlik-masa",
+ "title": "Pazarlık",
+ "sub": "Çarşıda, ikinci el arabada, maaş görüşmesinde. Karşındakinin gizli bir sınırı var; teklif ver, adımlarını ayarla, gerekirse kalk git. Kararlarının sonucunu rakamla görürsün.",
+ "cat": "para",
+ "icon": "🤝",
+ "theme": "turuncu",
+ "hero": "haggle",
+ "flag": true,
+ "review": [
+  {
+   "k": "İlk fiyat",
+   "v": "Satıcının ilk fiyatında pay vardır. Senin ilk teklifin de pay bırakmalı ama hakaret gibi durmamalı."
+  },
+  {
+   "k": "Küçük adımlar",
+   "v": "Tekliflerini küçük ve giderek küçülen adımlarla artır; büyük sıçrama daha çok taviz verebileceğini gösterir."
+  },
+  {
+   "k": "Adımlarını oku",
+   "v": "Karşı tarafın indirimleri küçülüyorsa sınırına yaklaşıyordur."
+  },
+  {
+   "k": "Alternatif",
+   "v": "Masaya oturmadan, anlaşmazsan ne yapacağını ve en fazla ne vereceğini bil."
+  },
+  {
+   "k": "Kalk git",
+   "v": "Gerçekten gidebilecek durumdaysan kalkmak, son fiyatı ortaya çıkarır."
+  },
+  {
+   "k": "Paket",
+   "v": "Fiyat inmiyorsa başka şey iste: teslimat, garanti, izin günü."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Çarşı",
+   "desc": "İlk teklif, adımlar, kalkıp gitmek",
+   "lessons": [
+    {
+     "id": "ilk",
+     "title": "İlk teklif",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Çarşıda bir bakır cezveye 1.200 TL dendi. İlk teklifin ne olsun?",
+       "o": [
+        "600–700 TL civarı",
+        "1.100 TL",
+        "200 TL"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Satıcının ilk fiyatında pazarlık payı vardır. Çok yakın teklif (1.100) o payı ona bırakır. Gülünç düşük teklif (200) ise ciddiye alınmaz, satıcıyı kızdırır. Arada, gerekçesi olan düşük bir rakam en iyisi."
+      },
+      {
+       "t": "info",
+       "h": "Masa nasıl çalışır?",
+       "b": "Satıcının kafasında **inebileceği en düşük fiyat** var ama sana söylemez. Sen kaydırıcıyla teklif verirsin; o bir adım iner. İstediğin an onun fiyatını **kabul edebilir** ya da **kalkıp gidebilirsin**. Satıcının **sabrı** sınırlı: noktalar bitince o da masadan kalkar.\n\nÇok düşük teklif sabrını iki nokta birden azaltır."
+      },
+      {
+       "t": "haggle",
+       "q": "Bakır cezve",
+       "b": "Satıcı 1.200 TL istiyor. Cezveyi **900 TL ya da daha ucuza** al.",
+       "role": "buy",
+       "who": "Bakırcı",
+       "ask": 1200,
+       "res": 750,
+       "r": 50,
+       "goal": 900,
+       "pat": 6,
+       "sol": [
+        600,
+        650,
+        700,
+        "a"
+       ],
+       "ex": "Düşük başlayıp küçük adımlarla yükselmek, satıcıyı her seferinde biraz daha indirdi.",
+       "why": "900 TL’nin üstünde kaldın. Düşük başla, adımlarını küçük tut."
+      },
+      {
+       "t": "mcq",
+       "q": "Satıcı 1.200 dedi, sen 600 dedin, o 1.000’e indi. Şimdi 950 desen ne olur?",
+       "o": [
+        "Bir anda çok yükseldin: satıcı daha da inebileceğini anlar, adımları küçülür",
+        "Satıcı hemen kabul eder",
+        "Hiçbir şey değişmez"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Büyük bir sıçrama “bu adam daha da verir” mesajı verir. 600’den 650’ye gibi küçük adımlar sınırına yaklaştığını gösterir."
+      }
+     ]
+    },
+    {
+     "id": "adim",
+     "title": "Adımları oku",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Adımlar konuşur",
+       "b": "Pazarlıkta rakamlar kadar **adımların büyüklüğü** de bir şey söyler. Satıcı 1.200 → 1.000 → 900 → 850 diye iniyorsa adımları küçülüyor: sınırına yaklaşıyor. Senin adımların da aynı şeyi anlatır: 600 → 650 → 680 → 690, “artık sınırımdayım” demektir."
+      },
+      {
+       "t": "mcq",
+       "q": "Satıcının indirimleri şöyle: 9.000 → 8.000 → 7.500 → 7.250. Bir sonraki adımı hangisi olabilir?",
+       "o": [
+        "Yaklaşık 7.150: adımlar her seferinde yarıya iniyor",
+        "6.000: hızlanıyor",
+        "Yine 1.000 lira"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "1.000, 500, 250: her adım öncekinin yarısı. Satıcı sınırına yaklaştığını söylüyor; sınırı muhtemelen 7.000 civarında."
+      },
+      {
+       "t": "haggle",
+       "q": "El dokuması kilim",
+       "b": "Satıcı 9.000 TL istiyor. **7.000 TL ya da daha ucuza** al. Büyük sıçramalar satıcıyı yavaşlatır.",
+       "role": "buy",
+       "who": "Kilimci",
+       "ask": 9000,
+       "res": 6300,
+       "r": 250,
+       "goal": 7000,
+       "pat": 7,
+       "sol": [
+        5000,
+        5250,
+        5500,
+        5750,
+        6000,
+        "a"
+       ],
+       "ex": "Küçük adımlar satıcının da adımlarını büyük tuttu. Sınırına yaklaşınca indirimleri küçüldü.",
+       "why": "7.000 TL’nin üstünde kaldın. Adımlarını küçült; büyük sıçrama satıcının adımlarını yavaşlatır."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Teklifini her seferinde aynı miktar artırmak, sınırına yaklaştığını karşı tarafa göstermenin iyi bir yoludur.",
+         "v": false,
+         "ex": "Hep aynı adım “daha devam ederim” der. Giderek küçülen adımlar ise sınıra geldiğini anlatır."
+        },
+        {
+         "s": "Karşı tarafın büyük bir indirim yapması, daha da inebileceğinin işaretidir.",
+         "v": true,
+         "ex": "Büyük adım, sınırdan hâlâ uzak olduğunu gösterir."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yuru",
+     "title": "Kalk, git",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Gitmek bir hamle",
+       "b": "Satıcı hâlâ inebilecekken kalkarsan çoğu zaman arkandan seslenir: “Dur, son fiyat…”. Ama bu **bir kez** işler. İkinci kez kalkarsan gerçekten gidersin. Satıcı zaten sınırındaysa da seni bırakır.\n\nBu yüzden kalkmak, gerçekten gidebileceğin durumda kullanılır."
+      },
+      {
+       "t": "haggle",
+       "q": "Aceleci satıcı",
+       "b": "Antika bir lamba: 2.000 TL. Satıcı aceleci, sabrı az. **1.450 TL ya da daha ucuza** al.",
+       "role": "buy",
+       "who": "Antikacı",
+       "ask": 2000,
+       "res": 1400,
+       "r": 50,
+       "goal": 1450,
+       "pat": 3,
+       "sol": [
+        1000,
+        1100,
+        "w",
+        "a"
+       ],
+       "ex": "İki teklif yetti; sabrı bitmeden kalkınca satıcı arkandan son fiyatını söyledi.",
+       "why": "Bu satıcı uzun pazarlığa dayanmıyor. Sabrı bitmeden başka bir hamle dene.",
+       "whyNo": "Satıcının sabrı tükendi. Sabır noktaları bitmeden farklı bir hamle var."
+      },
+      {
+       "t": "mcq",
+       "q": "Kalktın, satıcı “Dur, son fiyat 1.500” dedi. Yine kalkarsan ne olur?",
+       "o": [
+        "Büyük ihtimalle gerçekten gidersin: aynı hamle iki kez işlemez",
+        "Daha da iner",
+        "Fiyatı yükseltir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "“Son fiyat” dediği yerde sınırına çok yakındır. İkinci kalkış blöf gibi görünür; çoğu satıcı bırakır."
+      }
+     ]
+    },
+    {
+     "id": "alternatif",
+     "title": "Alternatifin",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Masaya oturmadan önce",
+       "b": "En güçlü pazarlık kozu **alternatifin**: anlaşmazsan ne yapacağın. Başka bir dükkân, başka bir iş teklifi, başka bir araba. Alternatifini bilirsen **sınırını** da bilirsin: ondan kötü anlaşmayı reddedersin."
+      },
+      {
+       "t": "haggle",
+       "q": "Aynı kulaklık, iki dükkân",
+       "b": "Bu dükkânda kulaklık 1.300 TL. Yan dükkânda aynısı **950 TL**. Ondan iyi bir anlaşma yapamazsan anlaşma yapma.",
+       "role": "buy",
+       "who": "Satıcı",
+       "ask": 1300,
+       "res": 1000,
+       "r": 50,
+       "alt": 950,
+       "altT": "Yan dükkân",
+       "pat": 5,
+       "sol": [
+        800,
+        850,
+        "w",
+        "w"
+       ],
+       "ex": "Bu satıcı 1.000’in altına inmiyordu. Ondan almak, yan dükkânın 950’sinden kötü olurdu; kalkmak doğru karardı.",
+       "why": "Yan dükkân 950 TL’ye satıyor. Bundan pahalıya almak kayıp."
+      },
+      {
+       "t": "mcq",
+       "q": "Bir iş için görüşüyorsun. Elinde başka şirketten yazılı bir teklif var. Bunu nasıl kullanırsın?",
+       "o": [
+        "Kibarca belirtirim: “Başka bir teklifim var, ama sizinle çalışmayı tercih ederim”",
+        "Tehdit ederim: “Vermezseniz giderim”",
+        "Hiç söylemem"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Gerçek bir alternatif seni güçlü kılar. Tehdit gibi söylemek karşı tarafı köşeye sıkıştırır; tercihini belirtip alternatifi bilgi olarak vermek işe yarar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Büyük pazarlıklar",
+   "desc": "Maaş, araba, paket",
+   "lessons": [
+    {
+     "id": "maas",
+     "title": "Maaş görüşmesi",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "mcq",
+       "q": "İşveren “Şu anki maaşın ne kadar?” diye sordu. En iyi cevap hangisi?",
+       "o": [
+        "Bu pozisyon için piyasa araştırmamı ve beklentimi söylerim",
+        "Mevcut maaşımı tam söylerim",
+        "Hiç cevap vermem"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Mevcut maaşın yeni teklifin çapası olur. Bunun yerine pozisyonun piyasa aralığını araştırıp beklentini söylemek, konuşmayı işin değerine taşır."
+      },
+      {
+       "t": "info",
+       "h": "Rolleri değiştir",
+       "b": "Şimdi sen satıyorsun: emeğini. İşveren düşük başlar, sen yüksek. Kurallar aynı: ilk rakam pay bırakmalı, adımlar küçülmeli, çok uçuk rakam görüşmeyi gerer."
+      },
+      {
+       "t": "haggle",
+       "q": "Maaş teklifi",
+       "b": "İşveren aylık 40.000 TL öneriyor. Araştırmana göre bu pozisyon 45–55 bin arası. **En az 48.000 TL** ile anlaş.",
+       "role": "sell",
+       "who": "İK müdürü",
+       "ask": 40000,
+       "res": 52000,
+       "r": 500,
+       "goal": 48000,
+       "pat": 6,
+       "sol": [
+        56000,
+        55000,
+        54000,
+        "a"
+       ],
+       "ex": "Araştırmanın üst ucundan başladın ve yavaşça indin; işveren her adımda yükseldi.",
+       "why": "48.000 TL’nin altında anlaştın. Daha yüksek başla, adımlarını küçült.",
+       "whyNo": "Görüşme anlaşmasız bitti. Rakamın çok yüksek olabilir ya da sabrı tükendi."
+      },
+      {
+       "t": "mcq",
+       "q": "İşveren “Maaşı artıramıyoruz” dedi ve gerçekten sınırında görünüyor. Ne istersin?",
+       "o": [
+        "Haftada bir gün uzaktan çalışma, eğitim bütçesi ya da 6 ay sonra maaş değerlendirmesi",
+        "Hiçbir şey istemem, kabul ederim",
+        "Görüşmeyi sert bir şekilde bitiririm"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Maaş tek kalem değil. İşverene ucuz, sana değerli şeyler iste: esnek çalışma, eğitim, yazılı bir değerlendirme tarihi."
+      }
+     ]
+    },
+    {
+     "id": "araba",
+     "title": "İkinci el araba",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Gerekçeli teklif",
+       "b": "Arabada pazarlık rakamla değil **gerekçeyle** güçlenir: ekspertiz raporundaki boyalı parça, değişmesi gereken lastikler, hasar kaydı, aynı model ilanların fiyatı. Gerekçeli düşük teklif, gerekçesiz olandan çok daha kolay kabul görür."
+      },
+      {
+       "t": "mcq",
+       "q": "Ekspertizde arka tamponun boyalı ve lastiklerin bitmek üzere olduğu çıktı. Hangisi en güçlü cümle?",
+       "o": [
+        "“Lastikler 12 bin tutuyor, tampon da boyalı. Bu yüzden 760 bin teklif ediyorum.”",
+        "“Bana pahalı geldi.”",
+        "“Daha ucuzunu bulurum.”"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Somut maliyetli kusurlar, teklifinin gerekçesi olur. Satıcı rakamla değil raporla tartışmak zorunda kalır."
+      },
+      {
+       "t": "haggle",
+       "q": "İkinci el araba",
+       "b": "Satıcı 850.000 TL istiyor; ekspertizde kusurlar çıktı. **760.000 TL ya da daha ucuza** al.",
+       "role": "buy",
+       "who": "Satıcı",
+       "ask": 850000,
+       "res": 720000,
+       "r": 5000,
+       "goal": 760000,
+       "pat": 6,
+       "unit": "TL",
+       "sol": [
+        650000,
+        670000,
+        690000,
+        700000,
+        "a"
+       ],
+       "ex": "Düşük ve gerekçeli başladın, küçük adımlarla yükseldin.",
+       "why": "760.000 TL’nin üstünde kaldın."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Arabayı çok beğendiğini satıcıya belli etmek pazarlıkta işine yarar.",
+         "v": false,
+         "ex": "Çok istediğini gösterirsen satıcı gitmeyeceğini anlar; kalkma hamlen boşa düşer."
+        },
+        {
+         "s": "Pazarlığa başlamadan aynı model ve yıl için ilanlara bakmak, sınırını belirlemenin yoludur.",
+         "v": true,
+         "ex": "İlanlar senin alternatifin: aynı arabayı başka yerde kaça bulabileceğini gösterir."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "paket",
+     "title": "Fiyattan fazlası",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Pastayı büyüt",
+       "b": "Bazen fiyat gerçekten inmez. O zaman başka şeyler masaya gelir: teslimat, kurulum, garanti, taksit, ek parça. Satıcıya ucuz ama sana değerli olanı iste."
+      },
+      {
+       "t": "mcq",
+       "q": "Bir buzdolabında mağaza fiyattan inmiyor. Hangisini istemek en mantıklı?",
+       "o": [
+        "Ücretsiz teslimat ve eski dolabın alınması",
+        "Fiyatı yarıya indirmesini",
+        "Hiçbir şey"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Teslimat mağazaya az, sana çok değerlidir. Fiyat kilitliyken paket genişletilir."
+      },
+      {
+       "t": "mcq",
+       "q": "Kiran yüksek bir oranla artırılacak. Ev sahibine hangi teklif ikiniz için de iyi olabilir?",
+       "o": [
+        "Daha uzun süreli sözleşme karşılığında daha düşük artış",
+        "Kirayı hiç ödememek",
+        "Hemen taşınmakla tehdit etmek"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ev sahibi için boş kalmayan, sorunsuz bir kiracı değerlidir. Uzun sözleşme ona güvence, sana düşük artış getirir."
+      },
+      {
+       "t": "mcq",
+       "q": "Karşı taraf “Bu son fiyat” dedi. Hangisi pazarlığı açık tutar?",
+       "o": [
+        "“Anlıyorum. Bu fiyata teslimatı da ekleyebilir misiniz?”",
+        "“O zaman almıyorum.”",
+        "“Herkes son fiyat der.”"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Son fiyatı kabul edip başka bir kalem istemek, karşı tarafın yüzünü kurtarır ve sana bir şey kazandırır."
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Sınav",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "haggle",
+       "q": "Deri çanta",
+       "b": "Satıcı 3.000 TL istiyor. **2.300 TL ya da daha ucuza** al.",
+       "role": "buy",
+       "who": "Satıcı",
+       "ask": 3000,
+       "res": 2000,
+       "r": 100,
+       "goal": 2300,
+       "pat": 5,
+       "sol": [
+        1500,
+        1600,
+        1700,
+        "a"
+       ],
+       "ex": "",
+       "why": "Hedefin gerisinde kaldın."
+      },
+      {
+       "t": "haggle",
+       "q": "Serbest iş",
+       "b": "Müşteri bir logo için 8.000 TL öneriyor. **En az 11.000 TL** ile anlaş.",
+       "role": "sell",
+       "who": "Müşteri",
+       "ask": 8000,
+       "res": 12000,
+       "r": 250,
+       "goal": 11000,
+       "pat": 5,
+       "sol": [
+        15000,
+        14500,
+        14000,
+        "a"
+       ],
+       "ex": "",
+       "why": "11.000 TL’nin altında kaldın."
+      },
+      {
+       "t": "haggle",
+       "q": "Telaşlı satıcı",
+       "b": "İkinci el bisiklet: 6.000 TL. Satıcının sabrı az. **4.500 TL ya da daha ucuza** al.",
+       "role": "buy",
+       "who": "Satıcı",
+       "ask": 6000,
+       "res": 4200,
+       "r": 100,
+       "goal": 4500,
+       "pat": 3,
+       "sol": [
+        3200,
+        3400,
+        "w",
+        "a"
+       ],
+       "ex": "",
+       "why": "Hedefin gerisinde kaldın.",
+       "whyNo": "Satıcının sabrı tükendi."
+      },
+      {
+       "t": "mcq",
+       "q": "Pazarlıkta sınırını ne zaman belirlemelisin?",
+       "o": [
+        "Masaya oturmadan, alternatiflerine bakarak",
+        "Pazarlığın ortasında, havaya göre",
+        "Satıcı son fiyatı söyleyince"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Sınırı masada belirlemek, o anın baskısına teslim olmaktır. Önceden bilirsen “hayır” demek kolaylaşır."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
