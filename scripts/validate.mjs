@@ -15,6 +15,7 @@ let RKK_ = null; const RKK = () => RKK_ ||= (() => { const src = readFileSync(ne
 let RNK_ = null; const RNK = () => RNK_ ||= (() => { const src = readFileSync(new URL('../src/mods/color.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RNCORE*/'), src.indexOf('/*RNCORE-END*/')) + ';return {RNP,rnMix,rnHexIn,rnCR,rnHsl};')(); })();
 let RBK_ = null; const RBK = () => RBK_ ||= (() => { const src = readFileSync(new URL('../src/mods/robot.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RBCORE*/'), src.indexOf('/*RBCORE-END*/')) + ';return {rbWorld,rbRun,rbCount};')(); })();
 let DKK_ = null; const DKK = () => DKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sudoku.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*DKCORE*/'), src.indexOf('/*DKCORE-END*/')) + ';return {dkUnits,dkPeers,dkCands,dkCount,dkParse};')(); })();
+let DMK_ = null; const DMK = () => DMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/dama.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*DMCORE*/'), src.indexOf('/*DMCORE-END*/')) + ';return {dmMoves,dmApply,dmCheck};')(); })();
 let PXK_ = null; const PXK = () => PXK_ ||= (() => { const src = readFileSync(new URL('../src/mods/photo.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*PXCORE*/'), src.indexOf('/*PXCORE-END*/')) + ';return {pxOk,PXRNG};')(); })();
 let QLK_ = null; const QLK = () => QLK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sql.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*QLCORE*/'), src.indexOf('/*QLCORE-END*/')) + ';return {QLDB,qlRun,qlSame,qlCols};')(); })();
 let PZK_ = null; const PZK = () => PZK_ ||= (() => { const src = readFileSync(new URL('../src/mods/haggle.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*PZCORE*/'), src.indexOf('/*PZCORE-END*/')) + ';return {pzRun,pzWin};')(); })();
@@ -22,7 +23,7 @@ let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(ne
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -288,6 +289,16 @@ function checkStep(where, s) {
       break; }
     case 'rate': if (!(s.sec >= 20 && s.sec <= 120)) err(where, 'rate: sec 20-120'); break;
     case 'reso': { const a = f => 2 + 12 / (1 + Math.pow((f - 6) / 2.2, 2)); if (!(s.min > 2 && s.min < 14)) err(where, 'reso: min 2-14'); else if (a(s.start || 14) >= s.min) err(where, 'reso: başlangıç zaten hedefte'); break; }
+    case 'dama': {
+      const K = DMK(), mode = s.mode || 'play';
+      if (mode === 'game') { if (s.pos && !/^[.wbWB]{64}$/.test(s.pos)) err(where, 'dama: pos 64 karakter'); break; }
+      if (typeof s.pos !== 'string' || !/^[.wbWB]{64}$/.test(s.pos)) { err(where, 'dama: pos 64 karakter'); break; }
+      if (/[w]/.test(s.pos.slice(0, 8)) || /[b]/.test(s.pos.slice(56))) err(where, 'dama: son sırada taş (dama olmalı)');
+      if (mode === 'ask') { if (!Array.isArray(s.o) || !(s.a >= 0 && s.a < s.o.length)) err(where, 'dama ask: o, a'); break; }
+      const r = K.dmCheck(s.pos, s.goal, s.sol || []); if (!r.ok) { err(where, 'dama: sol hedefi tutmuyor ' + (r.err || '')); break; }
+      if (!s.easy) { const all = K.dmMoves(s.pos, 'w'); const good = all.filter(m => { const first = [m.f, ...m.path]; if (String(s.goal).startsWith('net')) { const B1 = K.dmApply(s.pos, m), rep = K.dmMoves(B1, 'b'); if (rep.length !== 1) return false; const B2 = K.dmApply(B1, rep[0]); return K.dmMoves(B2, 'w').some(m2 => K.dmCheck(s.pos, s.goal, [first, [m2.f, ...m2.path]]).ok); } return K.dmCheck(s.pos, s.goal, [first]).ok; });
+        if (good.length === all.length) err(where, 'dama: her hamle hedefi tutuyor (görev boş)'); }
+      break; }
     case 'pxedit': case 'pxcrop': {
       const K = PXK();
       if (!['beach', 'room', 'portrait', 'city'].includes(s.scene)) { err(where, 'photo: scene beach|room|portrait|city'); break; }
@@ -599,7 +610,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

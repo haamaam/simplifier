@@ -26,6 +26,16 @@ def answer(pg, s):
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
         click('#main'); click('#main')
+    elif t == 'dama' and s.get('mode') == 'ask':
+        right = s['o'][s['a']]
+        for b in pg.query_selector_all('.opt'):
+            if b.inner_text().strip() == right: b.click(); break
+        click('#main'); click('#main')
+    elif t == 'dama':
+        if s.get('mode') == 'game': pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
+        else: pg.evaluate('(sol)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._play(sol)}', s['sol'])
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('dama geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'pxcrop' or (t == 'pxedit' and s.get('mode') == 'ask'):
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
