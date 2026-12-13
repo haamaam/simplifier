@@ -1,0 +1,555 @@
+{
+ "id": "topraksiz-tarim",
+ "title": "Topraksız tarım: evde hidroponik",
+ "sub": "Kökler toprakta değil, besinli suda. Tankı kur, çözeltiyi hazırla, pH ve EC’yi ölç, sararan yaprağın sebebini bul; bir sezon boyunca marul yetiştir.",
+ "cat": "doga",
+ "icon": "🥬",
+ "theme": "yesil",
+ "hero": "hydro",
+ "flag": true,
+ "review": [
+  {
+   "k": "Kök",
+   "v": "Su, çözünmüş mineral ve oksijen ister. Durgun, ılık su = çürük kök."
+  },
+  {
+   "k": "Çözelti",
+   "v": "Suya önce A, karıştır, sonra B; eşit miktar. Konsantreleri asla birbirine dökme."
+  },
+  {
+   "k": "EC",
+   "v": "Çözeltinin ne kadar besinli olduğu. Marul 1,0–1,6; domates 2,0–3,0 mS/cm."
+  },
+  {
+   "k": "pH",
+   "v": "5,5–6,5 arası. En son ayarlanır; her gün yükselir. 7’nin üstünde demir alınamaz."
+  },
+  {
+   "k": "Su azalınca",
+   "v": "Bitki sudan çok su içer: EC yükselir. Düz su ekle; 1–2 haftada bir tankı tazele."
+  },
+  {
+   "k": "Işık, ısı",
+   "v": "Marul için günde 14–16 saat ışık, su 18–22 °C."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Kök ve çözelti",
+   "desc": "Oksijen, besin, pH, EC",
+   "lessons": [
+    {
+     "id": "kok",
+     "title": "Kök ne ister?",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Bir fesleğeni kökleriyle su dolu bir kavanoza koydun. Bir hafta sonra kökler kahverengi ve kaygan. En olası sebep?",
+       "o": [
+        "Su fazla geldi, bitki boğuldu: durgun suda kök oksijensiz kaldı",
+        "Suda besin vardı, kökleri yaktı",
+        "Kavanoz cam olduğu için ışık köke vurdu",
+        "Fesleğen suda yaşayamayan bir bitki"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kök hücreleri nefes alır. Toprakta havayı gözenekten alır; durgun suda oksijen birkaç günde biter, kök çürür. Hidroponiğin ilk kuralı: köke hava."
+      },
+      {
+       "t": "info",
+       "h": "Tank böyle çalışır",
+       "b": "**Derin su kültürü (DWC)**: köpük bir sal suyun üstünde yüzer, marullar saldaki deliklerde. Kökler aşağıda besinli suya sarkar. Bir **hava pompası** suyun dibindeki taştan kabarcık verir.\n\nBitkinin istediği beş şey: **su, çözünmüş mineral, köke oksijen, ışık, doğru sıcaklık**. Toprak bunların ilk üçünü kendi yapıyordu; şimdi sen yapacaksın."
+      },
+      {
+       "t": "hydro",
+       "q": "Kökler kararmaya başladı. Kurtar.",
+       "b": "Pompa bir haftadır kapalı, su ılık. 6 gün içinde kökler toparlanmalı. **3 gün ilerle** ile zamanı ilerlet.",
+       "st": {
+        "ec": 1.3,
+        "ph": 5.9,
+        "a": 35,
+        "b": 35,
+        "air": false,
+        "T": 25,
+        "B": 60,
+        "rot": 0.32
+       },
+       "days": 6,
+       "allow": [
+        "air",
+        "cool"
+       ],
+       "goal": {
+        "rot": 0.25,
+        "ok": true
+       },
+       "ex": "Pompa ile su oksijen alır; serin su da daha çok oksijen tutar. Çürük yeni beyaz köklerle yer değiştirdi."
+      },
+      {
+       "t": "mcq",
+       "q": "Elektrik kesildi, pompa 2 saat çalışmayacak. Ne olur?",
+       "o": [
+        "Bitkiler hemen ölür",
+        "DWC tankında su derin olduğu için birkaç saat sorun olmaz; günlerce sürerse çürüme başlar",
+        "Besinler dibe çöker, çözelti çöpe gider",
+        "Hiçbir şey: pompa sadece süs"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Derin su biraz oksijen depolar. Kökleri ince bir su filminden beslenen NFT sistemlerinde ise pompa durunca kökler bir saatte kurur."
+      }
+     ]
+    },
+    {
+     "id": "cozelti",
+     "title": "Besin çözeltisi",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Besinler neden A ve B diye iki ayrı şişede satılıyor?",
+       "o": [
+        "Biri büyüme, biri çiçek dönemi için",
+        "Koyu hâlde karışırlarsa kalsiyum, sülfat ve fosfatla çöker: dibe beyaz çamur olur, bitki alamaz",
+        "Biri bitkiye, biri suya",
+        "Fiyatı artırmak için"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Seyreltik suda yan yana dururlar, şişede değil. Kural: suya A’yı kat, karıştır, sonra B’yi. Konsantreleri asla aynı bardağa dökme."
+      },
+      {
+       "t": "info",
+       "h": "EC ve pH",
+       "b": "**EC** (elektriksel iletkenlik), suda ne kadar çözünmüş tuz yani besin olduğunu söyler. Musluk suyu ~0,3; marul için **1,0–1,6 mS/cm**.\n\n**pH**, bitkinin besini **alabilip alamayacağını** belirler. Musluk suyu ~7,4; hedef **5,6–6,2**. Besin eklemek pH’ı biraz düşürür; bu yüzden **pH en son** ayarlanır.\n\nSıra: su → A → B → EC ölç → pH ayarla."
+      },
+      {
+       "t": "hydro",
+       "mode": "mix",
+       "q": "Marul tankını hazırla",
+       "b": "20 litre musluk suyu. Hedef: **EC 1,1–1,4**, **pH 5,6–6,2**, A ve B eşit.",
+       "st": {},
+       "goal": {
+        "ec": [
+         1.1,
+         1.4
+        ],
+        "ph": [
+         5.6,
+         6.2
+        ],
+        "ab": true
+       },
+       "allow": [
+        "A",
+        "B",
+        "dn",
+        "up",
+        "w",
+        "fresh"
+       ],
+       "ex": "Etiketlerdeki ml/L değeri bir başlangıç. Asıl ölçü EC metresi: musluk suyu bölgeden bölgeye değişir."
+      },
+      {
+       "t": "mcq",
+       "q": "EC 1,3’e ulaştın ama pH 6,8. Ne eklersin?",
+       "o": [
+        "Biraz daha A ve B: besin pH’ı düşürür",
+        "pH düşürücü, azar azar, her seferinde karıştırıp ölçerek",
+        "Sirke, bir bardak",
+        "Hiçbir şey: 6,8 yeterince yakın"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Daha fazla besin EC’yi hedeften çıkarır. pH düşürücü (genelde fosforik asit) çok güçlü: 20 litrede 1 ml bile 0,3 oynatır."
+      },
+      {
+       "t": "hydro",
+       "mode": "mix",
+       "q": "Domates tankı",
+       "b": "Meyve veren bitkiler daha tuzlu çözelti ister. 20 L, hedef **EC 2,0–2,5**, **pH 5,8–6,3**.",
+       "st": {},
+       "goal": {
+        "ec": [
+         2,
+         2.5
+        ],
+        "ph": [
+         5.8,
+         6.3
+        ],
+        "ab": true
+       },
+       "allow": [
+        "A",
+        "B",
+        "dn",
+        "up",
+        "w",
+        "fresh"
+       ],
+       "ex": "Marul yaprak verir, düşük EC ile yetinir. Domates, biber, çilek meyve için daha çok potasyum ve kalsiyum çeker: EC 2–3."
+      }
+     ]
+    },
+    {
+     "id": "ph",
+     "title": "pH: besin var ama alınamıyor",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Marulların yeni yaprakları sararıyor, damarları yeşil kalıyor. Tankta besin bol. Sebep ne olabilir?",
+       "o": [
+        "Besin çok, bitki yanıyor",
+        "pH yükselmiş: demir suda var ama bitki onu alamıyor",
+        "Işık fazla",
+        "Su çok soğuk"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Demir 7’nin üstünde çözünmez hâle geçer. Besin eklemek işe yaramaz; pH’ı düzeltmek yarar. Önce ölç, sonra müdahale et."
+      },
+      {
+       "t": "hydro",
+       "q": "Sararmanın sebebini bul ve düzelt",
+       "b": "Göstergeler gizli: her birine dokunarak ölç. 6 gün içinde yeni yapraklar yeşermeli.",
+       "st": {
+        "ec": 1.3,
+        "ph": 7.4,
+        "a": 35,
+        "b": 35,
+        "B": 80
+       },
+       "hide": true,
+       "days": 6,
+       "goal": {
+        "ok": true
+       },
+       "ex": "Ölçmeden tahmin, çoğu zaman yanlış ilaç. Besin ekleseydin EC yükselir, sorun sürerdi."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Hidroponikte pH genelde zamanla yükselir.",
+         "v": true,
+         "ex": "Bitki nitrat aldıkça suyu bazikleştirir: her gün biraz yukarı kayar."
+        },
+        {
+         "s": "pH 4,5’e düşerse daha hızlı besin alınır.",
+         "v": false,
+         "ex": "Çok düşük pH kök uçlarını yakar, bazı mineraller zehirli seviyede çözünür."
+        },
+        {
+         "s": "pH’ı ayarlarken tek seferde büyük doz vermek doğrudur.",
+         "v": false,
+         "ex": "Azar azar, karıştırıp ölçerek. Aşırı düzeltme, ilk hatadan kötü olabilir."
+        }
+       ]
+      },
+      {
+       "t": "hydro",
+       "q": "Aşırı düzeltme",
+       "b": "Biri pH düşürücüyü bol koymuş. Kök uçları kararıyor. 6 günde toparla.",
+       "st": {
+        "ec": 1.3,
+        "ph": 4,
+        "a": 35,
+        "b": 35,
+        "B": 70
+       },
+       "hide": true,
+       "days": 6,
+       "goal": {
+        "ok": true
+       },
+       "ex": "pH yükseltici (potasyum hidroksit) de güçlüdür: ml ml, ölçerek."
+      }
+     ]
+    },
+    {
+     "id": "ec",
+     "title": "EC ve su seviyesi",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Bir hafta sonra su %70’e indi, EC 1,3’ten 1,7’ye çıktı. Ne yaparsın?",
+       "o": [
+        "Daha çok A ve B ekle",
+        "Düz su ekle: bitki tuzdan çok su içti, çözelti koyulaştı",
+        "Tankı boşalt, at",
+        "pH yükselt"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Bitkiler suyu besinden hızlı çeker. Su eksildikçe kalan çözelti koyulaşır. Seviyeyi düz suyla tamamlamak EC’yi geri indirir."
+      },
+      {
+       "t": "hydro",
+       "q": "Yaprak uçları yanıyor",
+       "b": "Tatile gidip döndün. 6 günde yanığı durdur.",
+       "st": {
+        "ec": 2.7,
+        "ph": 6,
+        "V": 13,
+        "a": 35,
+        "b": 35,
+        "B": 130
+       },
+       "hide": true,
+       "days": 6,
+       "goal": {
+        "ok": true
+       },
+       "ex": "Yüksek EC kökten su çekilmesini zorlaştırır: bitki “susuz” kalır, önce yaprak uçları kavrulur."
+      },
+      {
+       "t": "hydro",
+       "q": "Soluk marullar",
+       "b": "Komşunun tankı. Bitkiler soluk, alt yapraklar sararıyor. 6 günde toparla.",
+       "st": {
+        "ec": 0.45,
+        "ph": 6,
+        "a": 10,
+        "b": 10,
+        "B": 90
+       },
+       "hide": true,
+       "days": 6,
+       "goal": {
+        "ok": true
+       },
+       "ex": "Aç bitki önce yaşlı yapraklardaki azotu yeni yapraklara taşır: sararma alttan başlar. pH sorununda ise üstten."
+      },
+      {
+       "t": "mcq",
+       "q": "EC hep hedefte tutulsa bile tank neden 1–2 haftada bir tamamen tazelenir?",
+       "o": [
+        "Su bayatlar, kokar",
+        "Bitki bazı mineralleri daha hızlı tüketir; EC toplamı gösterir, hangisinin eksildiğini göstermez",
+        "Pompa temizliği için",
+        "Gereksiz; yalnız alışkanlık"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "EC 1,3 dese de içerik kaymıştır: potasyum bitmiş, sodyum birikmiş olabilir. Tazelemek dengeyi sıfırlar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Sezon",
+   "desc": "Işık, sıcaklık, hasat, sistem seçimi",
+   "lessons": [
+    {
+     "id": "isik",
+     "title": "Işık ve sıcaklık",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Işık = gıda",
+       "b": "Bitki ışıktan şeker yapar. Kapalı alanda marul için **LED altında günde 14–16 saat** ister. Az ışıkta bitki ışığa uzanır: gövde uzar, yaprak incelir, hasat hafifler.\n\nSu sıcaklığı **18–22 °C**. Isındıkça su daha az oksijen tutar, kök çürüklüğü yapan mantarlar çoğalır."
+      },
+      {
+       "t": "hydro",
+       "q": "Cılız fideler",
+       "b": "Pencere kenarında, ışık günde 8 saat. 12 günde fideleri **75 g**’a çıkar.",
+       "st": {
+        "ec": 1.3,
+        "ph": 5.9,
+        "a": 35,
+        "b": 35,
+        "light": 8,
+        "B": 20
+       },
+       "days": 12,
+       "goal": {
+        "g": 75,
+        "ok": true
+       },
+       "allow": [
+        "light",
+        "A",
+        "B",
+        "dn",
+        "up",
+        "w"
+       ],
+       "ecT": 1.3,
+       "ex": "Işık süresini 8’den 16 saate çıkarmak büyümeyi neredeyse ikiye katlar. 18 saatten sonra kazanç azalır."
+      },
+      {
+       "t": "guess",
+       "q": "Temmuzda balkondaki tankın suyu 29 °C oldu. En büyük tehlike?",
+       "o": [
+        "Su buharlaşır, biraz eksilir",
+        "Sıcak su oksijen tutmaz; kök çürüklüğü hızla başlar",
+        "Bitki daha hızlı büyür, sorun yok",
+        "Besinler bozulur"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Tankı gölgeye al, dışını beyaza boya ya da içine donmuş su şişesi koy. Pompa yaz aylarında asla kapanmaz."
+      },
+      {
+       "t": "hydro",
+       "q": "Sıcak hafta",
+       "b": "Hava dalgası: su 28 °C. 9 gün boyunca kökleri koru.",
+       "st": {
+        "ec": 1.3,
+        "ph": 5.9,
+        "a": 35,
+        "b": 35,
+        "T": 28,
+        "B": 100,
+        "air": false
+       },
+       "days": 9,
+       "goal": {
+        "rot": 0.15,
+        "ok": true
+       },
+       "ex": "Hava + serinlik birlikte: pompa tek başına sıcak suyu kurtarmaya yetmeyebilir."
+      }
+     ]
+    },
+    {
+     "id": "sezon",
+     "title": "Tohumdan hasada",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Bir sezon",
+       "b": "Fideler tanka kondu. Önünde 35 gün var. Her 3 günde bir:\n- **Ölç**: pH, EC, seviye, su sıcaklığı\n- **Su ekle**, EC yüksekse düz su\n- **pH** 5,6–6,2’ye\n- İki haftada bir **tazele** (sonra yeniden A + B + pH)\n\nHedef: 4 marulun her biri **200 g**, kökler beyaz."
+      },
+      {
+       "t": "hydro",
+       "q": "Sezon: 35 gün",
+       "b": "Fideler yeni dikildi; çözelti hazır.",
+       "st": {
+        "ec": 1.3,
+        "ph": 5.9,
+        "a": 35,
+        "b": 35,
+        "B": 3
+       },
+       "days": 35,
+       "ev": {
+        "20": {
+         "T": 28
+        }
+       },
+       "evt": {
+        "20": "Hava dalgası geldi: su 28 °C’ye çıktı."
+       },
+       "goal": {
+        "g": 200,
+        "rot": 0.2
+       },
+       "ex": "Ticari seralar da aynısını yapar: düzenli ölçüm, küçük düzeltmeler. Hidroponikte bitkiyi değil suyu yönetirsin."
+      },
+      {
+       "t": "mcq",
+       "q": "Hasat yaklaşırken marul acılaşıp ortadan uzun bir sap çıkarmaya başladı. Ne oldu?",
+       "o": [
+        "Besin fazlası",
+        "Tohuma kaçtı: sıcak ve uzun günler marulu çiçeğe zorlar; hemen hasat et",
+        "pH düştü",
+        "Işık az"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Yazın marul yerine roka ya da fesleğen daha rahat yetişir."
+      }
+     ]
+    },
+    {
+     "id": "sistem",
+     "title": "Hangi sistem?",
+     "tag": "Öğren",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Dört temel düzen",
+       "b": "**Kratky**: pompa yok, kavanozda durgun çözelti; su düştükçe kökün üstü havada kalır, oksijeni oradan alır. Tek hasat için.\n**DWC**: tank + hava pompası. Ucuz, affedici.\n**NFT**: eğimli borularda ince akan çözelti. Az su, çok bitki; pompa durursa kökler hızla kurur.\n**Damla/kova**: torf ya da perlit dolu kovalara çözelti damlar. Domates gibi büyük bitkiler için."
+      },
+      {
+       "t": "mcq",
+       "q": "Elektriğin olmadığı bir yazlıkta mutfak penceresine üç marul yetiştirmek istiyorsun.",
+       "o": [
+        "NFT",
+        "Kratky kavanozları",
+        "Damla sistemi",
+        "DWC"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Pompasız. Kavanozu kökler değene kadar doldur, sonra eklemeden bırak: su düştükçe kökün üst kısmı havada kalır."
+      },
+      {
+       "t": "mcq",
+       "q": "Seradaki domatesler 1,5 metre boy atacak.",
+       "o": [
+        "Kratky",
+        "NFT borusu",
+        "Perlitli kova ve damla sulama",
+        "Küçük DWC kutusu"
+       ],
+       "a": 2,
+       "sh": 1,
+       "ex": "Büyük bitkinin kökü ve gövdesi tutunacak bir ortam ister. Kovalar bunu verir, çözelti yine sen hazırlarsın."
+      },
+      {
+       "t": "mcq",
+       "q": "Kratky kavanozunda su eksildi. Kavanozu tepeye kadar doldurursan ne olur?",
+       "o": [
+        "Daha hızlı büyür",
+        "Havada kalan kökler suya gömülür, oksijensiz kalır; bitki pörsür",
+        "Hiçbir şey",
+        "EC düşer, o kadar"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Kratky’de havadaki kök bölgesi bitkinin nefes yeri. Dolduracaksan yalnız kök ucunu ıslatacak kadar."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Hidroponikte toprağa göre çok daha az su harcanır.",
+         "v": true,
+         "ex": "Su sistem içinde kalır, yalnız bitkinin içtiği ve buharlaşan kadar eksilir."
+        },
+        {
+         "s": "Hidroponik bitki ışığa ihtiyaç duymaz.",
+         "v": false,
+         "ex": "Topraksız, ışıksız değil."
+        },
+        {
+         "s": "Musluk suyu yerine damıtılmış su ile başlamak EC hesabını kolaylaştırır.",
+         "v": true,
+         "ex": "EC 0’dan başlar; sert sularda kireç birikmesini de önler."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

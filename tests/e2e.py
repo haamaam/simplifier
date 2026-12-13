@@ -40,6 +40,10 @@ def answer(pg, s):
             else: pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
             if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('darb geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
             click('#main')
+    elif t == 'hydro':
+        pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('hydro geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'dama' and s.get('mode') == 'ask':
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
