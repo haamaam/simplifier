@@ -35,7 +35,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 | Pratik motorları (ölçülebilir ilerleme) | On parmak klavye · Zihinden hesap ✓ (başta ve sonda hız ölçümü, adım adım çözüm, alan modeli, market fişi) · Hafıza ✓ (ölçüm, zincir, hafıza sarayı, sayı-şekil, yüz-isim, aralıklı tekrar planlayıcısı) · Nefes ✓ (ritim simülatörü, senkron puanı, nefes sayacı, rezonans dalgası) · Hızlı okuma (dikkat: çoğu iddia bilimsel değil; ancak gerçekçi bir okuma kursu olarak) | hiz-yazma, zihinden-hesap, hiz-okuma, hafiza-teknik, isim-hatirlama, nefes-teknikleri |
 | Olasılık deney masası | Şans mı, sezgi mi? ✓ (tahmin et, 1000 kez çalıştır: seri, kumarbaz yanılgısı, zar ve tavla, üç kapı, doğum günü, pozitif test, beklenen değer) | olasilik, monty-hall, poker-olasilik, istatistik-yanilgi |
 | Kod / tablo kum havuzu | Elektronik tablo ✓ (Türkçe fonksiyonlar, aşağı doldur, $, EĞER, ETOPLA, DÜŞEYARA, bütçe) · İlk programın ✓ (blok editörlü robot: sıra, hata ayıklama, döngü, iç içe, eğer, sağ el kuralı) · SQL ✓ (dokunarak sorgu kurucu, canlı SQL metni ve sonuç: WHERE, ORDER BY, LIMIT, COUNT/SUM/AVG, GROUP BY, JOIN) | excel-temel, excel-formul, excel-pivot, programlama-ilk, python-giris, sql-giris |
-| Alfabe izleme | Kiril alfabesi ✓ (harf harf okuma kurucusu, sahte dost tuzakları, harf hızı ölçümü, tabela, menü, kalkış panosu) · Kana · Hangıl · Arap harfleri (parmakla çiz + dinle) | japonca-kana, korece-hangul, kiril, arapca-alfabe, yunan-alfabesi |
+| Alfabe izleme | Kiril alfabesi ✓ (harf harf okuma kurucusu, sahte dost tuzakları, harf hızı ölçümü, tabela, menü, kalkış panosu) · Yunan alfabesi ✓ (aynı okuyucu, iki harfli sesler tek kutuda, bilimdeki harfler) · Kana · Hangıl · Arap harfleri (parmakla çiz + dinle) | japonca-kana, korece-hangul, kiril, arapca-alfabe, yunan-alfabesi |
 | Renk tekerleği | Renk ✓ (boya karıştırma motoru, ışık kaydırıcıları, renk çarkı, kontrast ölçer, ampul Kelvin) · Çizim, perspektif, tipografi ○ | renk-teorisi, cizim, tipografi, akvarel |
 | Küp | Rubik küp ✓ (çevrilebilir küp, iki açıdan görünüm, katman katman yöntem; her görev node ile doğrulanıyor) | rubik |
 | Harita | Dünya haritası (dokunarak bul) | baskentler-*, bayraklar, kitalar, turkiye-bolgeler, saat-dilimleri |
@@ -64,3 +64,21 @@ Bunlar silinmez. Ama yeni kısa not üretilmez; emek amiral kurslara gider.
 8. Ekmek
 9. Kahve
 10. Sonra tabloda kalanlar
+
+## 100’e giden yol
+
+2026-12-13’te hedef 100 amiral kursa çıkarıldı. Her kurs yine kendi etkileşimiyle ve doğrulamasıyla yapılır; var olan motorlar yeni konulara taşınır, gerekirse yeni motor yazılır. Aday liste (sıra esnek):
+
+- **Okuyucu motoru (cyr)**: Hangıl, Hiragana, Katakana, Arap harfleri, Gürcü alfabesi, Mors alfabesi (ses ve dokunuşla).
+- **Satranç tahtası**: oyun sonları, açılış ilkeleri, mat kalıpları.
+- **Tahta oyunları**: Mangala, Reversi, Go’ya giriş (esir alma), Pişti (kart sayma), Batak.
+- **Mantık bulmacaları**: Nonogram, KenKen, Mayın tarlası mantığı, Kakuro.
+- **Bilim simülatörleri**: eğik atış, kaldıraç ve denge, kimyasal denklem denkleştirme, molekül kur, optik (mercek), ses dalgaları, sarkaç.
+- **Matematik**: kesirler, yüzdeler ve indirim, oran-orantı, geometri (alan, Pisagor), birim çember, ikilik sayılar, grafik okuma ve yanıltıcı grafikler.
+- **Bilgisayar**: algoritmalar (sıralama, ikili arama), şifreleme (Sezar, frekans analizi), regex, Python çıktısı tahmini, ağ ve internet.
+- **Para**: konut kredisi, enflasyon, portföy çeşitlendirme, fatura ve enerji tasarrufu.
+- **Ev ve yaşam**: tarif ölçekleme, pilav ve makarna oranları, çay demleme, bitki bakımı, akvaryum azot döngüsü, deprem hazırlığı, yangın söndürücü.
+- **Yön bulma**: pusula ve harita okuma, saat dilimleri, hava durumu okuma.
+- **Müzik**: ukulele, bağlama, gitar akorları, nota okuma hızı.
+- **Tasarım**: tipografi (harf aralığı oyunu), perspektif çizimi, ızgara ve yerleşim.
+- **İş**: proje planı (kritik yol), Eisenhower matrisi, zor konuşmalar.
