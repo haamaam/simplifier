@@ -1,0 +1,582 @@
+{
+ "id": "kana-oku",
+ "title": "Japonca kana: hiragana ve katakana",
+ "sub": "Tokyo’da bilet makinesini, menüyü, market rafını oku. Hiragana Japonca kelimeler için, katakana yabancı kelimeler için: ikisini birden çöz, benzer harf tuzaklarına düşme.",
+ "cat": "dil",
+ "icon": "🗾",
+ "theme": "kirmizi",
+ "hero": "kana",
+ "flag": true,
+ "review": [
+  {
+   "k": "Hece harfi",
+   "v": "Her kana bir hece: か ka, し shi. Ünlüler あ い う え お: a i u e o."
+  },
+  {
+   "k": "İki takım",
+   "v": "Hiragana (yuvarlak) Japonca kelimeler, katakana (köşeli) yabancı kelimeler ve markalar."
+  },
+  {
+   "k": "゛ işareti",
+   "v": "か ka → が ga, さ sa → ざ za, は ha → ば ba; ゜ ile ぱ pa."
+  },
+  {
+   "k": "Küçük harfler",
+   "v": "き + ゃ = きゃ kya; küçük っ arkadaki ünsüzü ikiler: きっぷ kippu."
+  },
+  {
+   "k": "ー",
+   "v": "Katakanada sesi uzatır: コーヒー koohii."
+  },
+  {
+   "k": "Tuzaklar",
+   "v": "シ shi / ツ tsu, ソ so / ン n, さ sa / ち chi, ぬ nu / め me, わ wa / れ re / ね ne."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Hiragana",
+   "desc": "Ünlüler, satırlar, işaretler",
+   "lessons": [
+    {
+     "id": "ilk",
+     "title": "İlk hiragana",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Japonca bir cümlede genellikle kaç farklı yazı sistemi birlikte kullanılır?",
+       "o": [
+        "1",
+        "2",
+        "3: kanji, hiragana, katakana",
+        "5"
+       ],
+       "a": 2,
+       "sh": 1,
+       "ex": "Kanji (Çince karakterler) anlamı, hiragana ekleri ve Japonca kelimeleri, katakana yabancı kelimeleri yazar. Kana 46’şar harf, kanjiyse binlerce: tabela ve menüde kana ile çok yol alınır."
+      },
+      {
+       "t": "info",
+       "h": "Harf değil, hece",
+       "b": "Kana’da her işaret bir hecedir. Önce beş ünlü: **あ a · い i · う u · え e · お o**.\nSonra k satırı: **か ka · き ki · く ku · け ke · こ ko**.\nS satırında bir istisna: **さ sa · し shi · す su · せ se · そ so**."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "drill",
+       "L": "あいうえおかきくけこ",
+       "n": 12,
+       "need": 0.75,
+       "q": "Ünlüler ve k",
+       "b": "Kanayı gör, sesine dokun.",
+       "ex": "あ ile お karışır: お’nun sağ üstünde fazladan küçük çizgi var."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "あお",
+       "m": "mavi",
+       "q": "Oku",
+       "ex": "İki ünlü: a-o."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "えき",
+       "m": "istasyon",
+       "q": "Tabelada",
+       "ex": "え e + き ki: eki. Tabelalarda çok görürsün."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "すし",
+       "m": "suşi",
+       "q": "Restoranda",
+       "ex": "す su + し shi. し “si” değil, shi."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "さけ",
+       "m": "sake (pirinç içkisi); somon",
+       "q": "Dikkat: さ",
+       "ex": "さ sa: ち chi ile karıştırma, ayna görüntüleri."
+      }
+     ]
+    },
+    {
+     "id": "satir",
+     "title": "Satırlar",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Tablo düzeni",
+       "b": "Kana bir tablo: ünsüz × ünlü. Satırlar: **t** た ち つ て と (ta **chi tsu** te to), **n** な に ぬ ね の, **h** は ひ **ふ fu** へ ほ, **m** ま み む め も, **y** や ゆ よ, **r** ら り る れ ろ, sonra **わ wa** ve tek başına ünsüz **ん n**."
+      },
+      {
+       "t": "guess",
+       "q": "た satırında neden ti ve tu yok?",
+       "o": [
+        "Unutulmuş harfler",
+        "Japoncada bu sesler doğal olarak chi ve tsu’ya kayar; harf sesi izler",
+        "Yalnız eski yazıda var",
+        "Ünlüleri uzun okunur"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Kana, Japonların gerçekten söylediği sesi yazar. Aynı nedenle し shi, ふ fu."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "drill",
+       "L": "たちつてとなにぬねのはひふへほ",
+       "n": 14,
+       "need": 0.7,
+       "q": "t, n, h satırları",
+       "b": "Sesine dokun.",
+       "ex": "ぬ nu (sonunda halka), め me (halkasız)."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "drill",
+       "L": "まみむめもやゆよらりるれろわん",
+       "n": 14,
+       "need": 0.7,
+       "q": "m, y, r, w ve ん",
+       "b": "Sesine dokun.",
+       "ex": "る ru (halkalı), ろ ro (halkasız). わ wa, れ re, ね ne üçü benzer: sağ uçlarına bak."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "さくら",
+       "m": "kiraz çiçeği",
+       "q": "Oku",
+       "ex": "sa-ku-ra. ら r ile l arasında bir ses: Japoncada ikisi tek ses."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "ちかてつ",
+       "m": "metro",
+       "q": "İstasyonda",
+       "ex": "ち chi, つ tsu: chi-ka-te-tsu."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "やきとり",
+       "m": "tavuk şiş",
+       "q": "Izgarada",
+       "ex": "ya-ki-to-ri."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "おんせん",
+       "m": "kaplıca",
+       "q": "Oku",
+       "ex": "ん tek başına n: o-n-se-n."
+      }
+     ]
+    },
+    {
+     "id": "isaret",
+     "title": "Küçük işaretler",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Nokta, halka, küçük harf",
+       "b": "**゛** (iki nokta) sesi yumuşatır: か ka → **が ga**, さ → **ざ za**, た → **だ da**, は → **ば ba**. **゜** (halka) は’yı **ぱ pa** yapar.\n\nKüçük **ゃ ゅ ょ** önceki harfle birleşir: き + ゃ = **きゃ kya**, し + ょ = **しょ sho**.\n\nKüçük **っ** arkadaki ünsüzü ikiler: きっぷ = **kippu**."
+      },
+      {
+       "t": "guess",
+       "q": "きよう ile きょう aynı okunur mu?",
+       "o": [
+        "Evet",
+        "Hayır: büyük よ ayrı hece (ki-yo-u), küçük ょ birleşir (kyou)",
+        "Yalnız el yazısında fark var",
+        "きょう hiç okunmaz"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Boyut fark yaratır. きょう kyou “bugün”; 京都 Kyoto da きょうと."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "きっぷ",
+       "m": "bilet",
+       "q": "Bilet makinesi",
+       "ex": "っ arkadaki ぷ’nun p’sini ikiler: kip-pu. Bilet makinesinde hiragana yazar."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "きょうと",
+       "m": "Kyoto",
+       "q": "Oku",
+       "ex": "きょ tek kutu: kyo. Sonra u, to."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "おちゃ",
+       "m": "çay",
+       "q": "Kafede",
+       "ex": "ちゃ = cha: o-cha."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "まっちゃ",
+       "m": "matcha (toz yeşil çay)",
+       "q": "Oku",
+       "ex": "っ, ch’den önce t olur: mat-cha."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "ふじさん",
+       "m": "Fuji Dağı",
+       "q": "Oku",
+       "ex": "じ = し + ゛: ji."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "ぎゅうにく",
+       "m": "sığır eti",
+       "q": "Menüde",
+       "ex": "ぎゅ = gyu: gyu-u-ni-ku. Menüde etin cinsini buradan anlarsın."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "が, か’nın ゛ almış hâlidir.",
+         "v": true,
+         "ex": "ka → ga."
+        },
+        {
+         "s": "っ büyük つ gibi tsu okunur.",
+         "v": false,
+         "ex": "Küçük っ okunmaz; arkadaki ünsüzü ikiler."
+        },
+        {
+         "s": "ぱ, は’ya halka eklenmiş hâlidir.",
+         "v": true,
+         "ex": "ha → pa."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Katakana",
+   "desc": "Yabancı kelimeler, tuzaklar, sokak",
+   "lessons": [
+    {
+     "id": "kata",
+     "title": "Katakana",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Köşeli kardeş",
+       "b": "Katakana aynı sesleri köşeli harflerle yazar: **ア a · イ i · ウ u · エ e · オ o · カ ka · サ sa · タ ta · ナ na · ハ ha · マ ma · ラ ra**. Yabancı kelimeler, markalar, ses taklitleri katakanadır.\n\n**ー** çizgisi önceki ünlüyü uzatır: **コーヒー koohii** (kahve)."
+      },
+      {
+       "t": "guess",
+       "q": "Menüde ビール gördün. Ne olabilir?",
+       "o": [
+        "Bira (beer)",
+        "Pilav",
+        "Şiş",
+        "Çorba"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "ビ bi + ー uzatma + ル ru: biiru, İngilizce beer. Katakana kelimelerin çoğu İngilizceden: sesli oku, tanırsın."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "drill",
+       "L": "アイウエオカキクケコサシスセソタチツテト",
+       "n": 14,
+       "need": 0.7,
+       "q": "Katakana: a – t",
+       "b": "Sesine dokun.",
+       "ex": "チ chi, テ te: çizgilerin sayısına bak."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "コーヒー",
+       "m": "kahve",
+       "q": "Kafede",
+       "ex": "ko-o-hi-i: ー ünlüyü uzatır."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "ホテル",
+       "m": "otel",
+       "q": "Oku",
+       "ex": "ho-te-ru: Japoncada sonda ünsüz olmaz, l → ru."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "タクシー",
+       "m": "taksi",
+       "q": "Oku",
+       "ex": "ta-ku-shi-i."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "トイレ",
+       "m": "tuvalet",
+       "q": "Acil",
+       "ex": "to-i-re: İngilizce toilet. Tabelada en çok aranan kelime."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "ラーメン",
+       "m": "ramen",
+       "q": "Oku",
+       "ex": "ra-a-me-n."
+      }
+     ]
+    },
+    {
+     "id": "tuzak",
+     "title": "Katakana tuzakları",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Dört kötü ikili",
+       "b": "**シ shi / ツ tsu**: シ’nin çizgileri soldan, alttan yukarı; ツ’ninkiler üstten aşağı.\n**ソ so / ン n**: ソ’nin kısa çizgisi dik, ン’ninki yatık.\n**ク ku / タ ta**: タ’nın ortasında fazladan çizgi.\n**ノ no / メ me**: メ çaprazlanmış ノ."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "drill",
+       "L": "シツソンクタノメ",
+       "n": 14,
+       "need": 0.75,
+       "q": "Tuzak turu",
+       "b": "Benzer çiftler: sesine dokun.",
+       "ex": "Çizginin yönü: シ ン yataya yakın, ツ ソ dikeye yakın."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "ソース",
+       "m": "sos",
+       "q": "Masada",
+       "ex": "ソ so (ン n değil) + ー + ス su: so-o-su."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "チケット",
+       "m": "bilet",
+       "q": "Oku",
+       "ex": "ッ küçük: t ikilenir. chi-ket-to."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "カレー",
+       "m": "köri",
+       "q": "Menüde",
+       "ex": "ka-re-e."
+      },
+      {
+       "t": "guess",
+       "q": "Japonlar “McDonald’s”ı nasıl söyler? (Japoncada ünsüz yan yana gelmez, sonda ünsüz olmaz.)",
+       "o": [
+        "makudonarudo",
+        "mcdonalds",
+        "makdonald",
+        "madonaru"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Her ünsüz kendi ünlüsünü alır: マクドナルド ma-ku-do-na-ru-do. Bu kuralı bilince katakana kelimeleri tahmin etmek kolaylaşır."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "マクドナルド",
+       "m": "McDonald’s",
+       "q": "Oku",
+       "ex": "ma-ku-do-na-ru-do."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "イスタンブール",
+       "m": "İstanbul",
+       "q": "Oku",
+       "ex": "i-su-ta-n-bu-u-ru: st kümesi su-ta olur, l → ru."
+      }
+     ]
+    },
+    {
+     "id": "sokak",
+     "title": "Sokakta ve menüde",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Gerçek dünyada",
+       "b": "İstasyon adları ve tabelaların çoğunda kanji vardır; ama bilet makinesi, menü, market rafı, kafe tabelası ve yabancı kelimelerin hepsi kanadır. Kana okuyabilmek ilk gün işini çözer."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "sign",
+       "w": "トイレ",
+       "style": "white",
+       "q": "Bu ok neyi gösteriyor?",
+       "o": [
+        "Tuvalet",
+        "Taksi durağı",
+        "Otel",
+        "Bilet gişesi"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "to-i-re = toilet."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "sign",
+       "w": "きっぷうりば",
+       "style": "blue",
+       "q": "Tren için bu tabelaya mı gitmelisin?",
+       "o": [
+        "Evet: bilet satış yeri",
+        "Hayır: kayıp eşya",
+        "Hayır: çıkış",
+        "Hayır: bekleme salonu"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "きっぷ kippu bilet + うりば uriba satış yeri."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "menu",
+       "q": "Kahve istiyorsun.",
+       "items": [
+        [
+         "ジュース",
+         "meyve suyu"
+        ],
+        [
+         "コーラ",
+         "kola"
+        ],
+        [
+         "コーヒー",
+         "kahve"
+        ],
+        [
+         "ビール",
+         "bira"
+        ]
+       ],
+       "a": 2,
+       "ex": "koohii. コーラ koora ile karıştırma: ラ ra."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "menu",
+       "q": "Acıkmıştın; pilavlı köri.",
+       "items": [
+        [
+         "カレーライス",
+         "köri pilav"
+        ],
+        [
+         "サラダ",
+         "salata"
+        ],
+        [
+         "ケーキ",
+         "pasta"
+        ],
+        [
+         "アイス",
+         "dondurma"
+        ]
+       ],
+       "a": 0,
+       "ex": "ka-re-e ra-i-su: curry rice."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "mode": "menu",
+       "q": "Domuz eti yemiyorsun. Hangisi domuz DEĞİL?",
+       "items": [
+        [
+         "とんかつ",
+         "domuz pirzola"
+        ],
+        [
+         "ぶたにく",
+         "domuz eti"
+        ],
+        [
+         "とりにく",
+         "tavuk eti"
+        ],
+        [
+         "ぶたどん",
+         "domuzlu pilav"
+        ]
+       ],
+       "a": 2,
+       "ex": "とり tori kuş, にく niku et. ぶた buta domuz, とん ton da domuz."
+      },
+      {
+       "t": "cyr",
+       "sc": "ja",
+       "w": "しんかんせん",
+       "m": "hızlı tren",
+       "q": "Perona",
+       "ex": "shi-n-ka-n-se-n."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
