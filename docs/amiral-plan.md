@@ -39,7 +39,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 | Renk tekerleği | Renk ✓ (boya karıştırma motoru, ışık kaydırıcıları, renk çarkı, kontrast ölçer, ampul Kelvin) · Çizim, perspektif, tipografi ○ | renk-teorisi, cizim, tipografi, akvarel |
 | Küp | Rubik küp ✓ (çevrilebilir küp, iki açıdan görünüm, katman katman yöntem; her görev node ile doğrulanıyor) | rubik |
 | Harita | Dünya haritası (dokunarak bul) | baskentler-*, bayraklar, kitalar, turkiye-bolgeler, saat-dilimleri |
-| Oyun tahtaları | Tavla ○ · Sudoku teknikleri ✓ (çözücüyle üretilmiş bulmacalar: son aday, gizli tek, not, ikili, tam çözüm) | tavla, sudoku |
+| Oyun tahtaları | Tavla ✓ (dokunarak oynanan tahta, yasal hamle motoru, 36 atışta vurulma sayacı, toplama, pip, bilgisayara karşı tam oyun) · Sudoku teknikleri ✓ (çözücüyle üretilmiş bulmacalar: son aday, gizli tek, not, ikili, tam çözüm) | tavla, sudoku |
 
 ## Kısa not olarak kalacaklar
 
