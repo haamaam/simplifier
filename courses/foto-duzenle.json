@@ -1,0 +1,493 @@
+{
+ "id": "foto-duzenle",
+ "title": "Fotoğraf düzenleme",
+ "sub": "Karanlık, sararmış, soluk, eğik fotoğrafları kurtar. Histogramı oku, beyaz dengesini gri bir noktadan ayarla, kadrajı üçler kuralıyla kes; kırpılmış ışığın neden geri gelmediğini kendin gör.",
+ "cat": "hobi",
+ "icon": "🖼️",
+ "theme": "mavi",
+ "hero": "photo",
+ "flag": true,
+ "review": [
+  {
+   "k": "Histogram",
+   "v": "Soldan sağa karanlıktan aydınlığa. Kenara dayanan dik sütun, kaybolmuş detay demek."
+  },
+  {
+   "k": "Patlak beyaz",
+   "v": "Çekerken bembeyaz olan yer düzenlemede geri gelmez; çekimde parlaklığı biraz kıs."
+  },
+  {
+   "k": "Beyaz dengesi",
+   "v": "Sarıysa sıcaklığı düşür, maviyse artır. En kolayı: gri ya da beyaz olması gereken yere pipetle dokun."
+  },
+  {
+   "k": "Kontrast",
+   "v": "Soluk, sisli fotoğrafa kontrast; ama abartı gölgeleri karartır."
+  },
+  {
+   "k": "Düzleştir",
+   "v": "Ufuk ve binalar düz olmalı; döndürünce kenarlar kırpılır."
+  },
+  {
+   "k": "Kadraj",
+   "v": "Ufku ve konuyu üçte bir çizgilerine koy, ortaya değil."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Işık",
+   "desc": "Histogram, pozlama, patlak beyaz",
+   "lessons": [
+    {
+     "id": "histogram",
+     "title": "Histogram",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Fotoğrafın röntgeni",
+       "b": "Fotoğrafın altındaki grafik **histogram**: soldan sağa karanlıktan aydınlığa, her sütun o parlaklıkta kaç nokta olduğunu gösterir. Yığın solda ise fotoğraf karanlık, sağda ise parlak. Kenarlarda **kırmızı sütun** çıkarsa o kısımlar simsiyah ya da bembeyaz olmuş: orada detay yok."
+      },
+      {
+       "t": "pxedit",
+       "mode": "ask",
+       "q": "Bu fotoğrafın sorunu ne?",
+       "b": "Ekranın parlaklığı yanıltabilir; histograma bak.",
+       "scene": "room",
+       "fault": {
+        "ev": -1.8
+       },
+       "o": [
+        "Karanlık: histogram sola yığılmış",
+        "Fazla parlak",
+        "Renkler yanlış"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Yığın sol tarafta. Telefon ekranı çok parlaksa karanlık fotoğraf sana normal görünebilir; histogram yanılmaz."
+      },
+      {
+       "t": "pxedit",
+       "q": "Salonu aydınlat",
+       "b": "Pozlamayı ayarla: histogram ortaya yayılsın, pencere bembeyaz olmasın.",
+       "scene": "room",
+       "fault": {
+        "ev": -1.5
+       },
+       "sol": {
+        "ev": 1.5
+       },
+       "ex": "Pozlamayı yükseltince histogram sağa kaydı ve odanın detayları çıktı.",
+       "hint": "Pozlamayı +1,5 civarına getir."
+      },
+      {
+       "t": "pxedit",
+       "q": "Fazla parlak",
+       "b": "Bu fotoğraf biraz fazla pozlanmış. Düzelt.",
+       "scene": "portrait",
+       "fault": {
+        "ev": 1
+       },
+       "sol": {
+        "ev": -1
+       },
+       "ex": "Yüzdeki ten rengi ve beyaz gömleğin dokusu geri geldi."
+      }
+     ]
+    },
+    {
+     "id": "patlak",
+     "title": "Patlak beyaz",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Gökyüzü bembeyaz çıkmış bir fotoğrafta pozlamayı düşürürsen gökyüzünün mavisi geri gelir mi?",
+       "o": [
+        "Hayır: bembeyaz kısımda renk bilgisi hiç kaydedilmedi",
+        "Evet, tamamen",
+        "Evet ama biraz griye döner"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kamera her noktada sınırlı bir parlaklık kaydedebilir. Sınırı aşan her şey aynı beyaza dönüşür; içindeki mavi kaybolur. Pozlamayı düşürmek o beyazı griye çevirir, maviyi geri getirmez."
+      },
+      {
+       "t": "pxedit",
+       "q": "Dene ve gör",
+       "b": "Fotoğraf fazla pozlanmış. Pozlamayı düzelt ve gökyüzüne bak.",
+       "scene": "beach",
+       "fault": {
+        "ev": 1.3
+       },
+       "sol": {
+        "ev": -1.3
+       },
+       "ex": "Kumsal ve deniz düzeldi ama bulut ve güneşin çevresi gri bir leke olarak kaldı: o bilgi çekimde kayboldu."
+      },
+      {
+       "t": "mcq",
+       "q": "Gün batımı çekiyorsun ve gökyüzü ekranda bembeyaz görünüyor. Çekmeden önce ne yaparsın?",
+       "o": [
+        "Ekrana dokunup parlaklığı biraz kısarım; karanlık kısmı sonra açarım",
+        "Hiçbir şey, sonra düzeltirim",
+        "Flaşı açarım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Karanlık bölgedeki detay düzenlemede çoğu zaman açılır, patlak beyaz ise geri gelmez. Kararsız kalınca biraz karanlık çek."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "RAW formatı, JPEG’e göre parlak kısımlarda biraz daha fazla detay kurtarmaya izin verir.",
+         "v": true,
+         "ex": "RAW daha çok bilgi saklar; yine de sensörün sınırını aşan yer RAW’da da beyazdır."
+        },
+        {
+         "s": "Histogramın sağ kenarında yüksek bir kırmızı sütun varsa fotoğrafın bir kısmı bembeyaz olmuştur.",
+         "v": true,
+         "ex": "Kenara dayanan sütun, o kısımda detayın kesildiği yer."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Renk ve biçim",
+   "desc": "Beyaz dengesi, kontrast, düzleştirme, kadraj",
+   "lessons": [
+    {
+     "id": "beyaz",
+     "title": "Beyaz dengesi",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Işığın rengi",
+       "b": "Ampul ışığı turuncu, gölge ve bulutlu hava mavidir. Gözün bunu fark etmez ama kamera fark eder. **Sıcaklık** kaydırıcısı sarı-mavi, **ton** kaydırıcısı yeşil-macenta dengesini düzeltir. Ölçü: beyaz duvar beyaz, gri kart gri görünmeli."
+      },
+      {
+       "t": "pxedit",
+       "q": "Ampul ışığı",
+       "b": "Akşam ampul ışığında çekilmiş: her şey turuncu. Beyaz duvarı beyaz yap.",
+       "scene": "room",
+       "fault": {
+        "temp": 35
+       },
+       "sol": {
+        "temp": -35
+       },
+       "ex": "Sıcaklığı düşürünce turuncu gitti; duvar yine beyaz.",
+       "hint": "Sıcaklığı sola, maviye doğru çek."
+      },
+      {
+       "t": "pxedit",
+       "q": "Gölgede portre",
+       "b": "Gölgede çekilmiş: yüz soğuk, mavimsi. Gömleğin beyazına bak.",
+       "scene": "portrait",
+       "fault": {
+        "temp": -30
+       },
+       "sol": {
+        "temp": 30
+       },
+       "ex": "Gölge mavi ışık verir; sıcaklığı artırınca ten rengi canlandı."
+      },
+      {
+       "t": "pxedit",
+       "q": "Pipet",
+       "b": "Floresan ışık hem sarı hem yeşil yapmış. Kaydırıcılar yerine **gri kartın** üstüne dokun (masanın solundaki gri kare).",
+       "scene": "room",
+       "fault": {
+        "temp": 25,
+        "tint": -25
+       },
+       "sol": {
+        "temp": -25,
+        "tint": 25
+       },
+       "ex": "Gri olması gereken bir noktayı gösterdin; program iki ayarı birden hesapladı. Düzenleme uygulamalarındaki pipet aracı tam olarak bunu yapar.",
+       "pick": 1,
+       "keys": [
+        "temp",
+        "tint"
+       ],
+       "hint": "Masanın solundaki koyu gri kareye dokun."
+      },
+      {
+       "t": "mcq",
+       "q": "Pipetle beyaz dengesi yaparken bir yüze dokunursan ne olur?",
+       "o": [
+        "Yüzün rengi “gri” sayılır; bütün fotoğraf maviye kayar",
+        "Ten rengi mükemmel olur",
+        "Hiçbir şey değişmez"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Pipet dokunduğun yeri renksiz kabul eder. Teni renksiz yapmak için her şeyi tersine, maviye boyar. Hep gri ya da beyaz bir yer seç."
+      }
+     ]
+    },
+    {
+     "id": "kontrast",
+     "title": "Kontrast",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Soluk fotoğraf",
+       "b": "Pus, kirli lens ya da camın arkasından çekim fotoğrafı soluk, grimsi yapar: histogram ortada dar bir tepe olur. **Kontrast** karanlıkları koyulaştırıp aydınlıkları açar; histogram iki yana yayılır."
+      },
+      {
+       "t": "pxedit",
+       "q": "Sisli portre",
+       "b": "Bu portre soluk ve grimsi. Canlandır.",
+       "scene": "portrait",
+       "fault": {
+        "con": -35
+       },
+       "sol": {
+        "con": 35
+       },
+       "ex": "Histogram yayıldı: saçlar koyulaştı, gömlek parladı."
+      },
+      {
+       "t": "pxedit",
+       "q": "Soluk ve karanlık",
+       "b": "Hem karanlık hem soluk. İki ayarı da yap.",
+       "scene": "city",
+       "fault": {
+        "ev": -1,
+        "con": -30
+       },
+       "sol": {
+        "ev": 1,
+        "con": 30
+       },
+       "ex": "Önce pozlama, sonra kontrast. Sıra değişse de sonuç aynı yere varır."
+      },
+      {
+       "t": "mcq",
+       "q": "Kontrastı sonuna kadar açarsan ne olur?",
+       "o": [
+        "Gölgeler simsiyah, aydınlıklar bembeyaz olur; detay kaybolur",
+        "Fotoğraf her zaman daha iyi olur",
+        "Renkler solar"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Histogramın kenarlarında kırmızı sütunlar belirir. Kontrastı, kenarlara dayanmadan yayılacak kadar artır."
+      }
+     ]
+    },
+    {
+     "id": "duz",
+     "title": "Düzleştir",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Eğik ufuk",
+       "b": "Eğik ufuk ya da yatık binalar fotoğrafa hemen “yanlışlıkla çekilmiş” havası verir. **Düzleştir** ile döndürürsün; boş köşeler oluşmasın diye fotoğraf biraz büyür, kenarlardan bir parça kaybolur."
+      },
+      {
+       "t": "pxedit",
+       "q": "Yatık şehir",
+       "b": "Deniz çizgisi ve binalar eğik. Düzleştir.",
+       "scene": "city",
+       "fault": {
+        "rot": 4
+       },
+       "sol": {
+        "rot": -4
+       },
+       "ex": "Deniz çizgisi düz. Fotoğrafın kenarları biraz kırpıldı; çekerken kenarlarda biraz boşluk bırakmak bu yüzden işe yarar.",
+       "grid": 1,
+       "hint": "Izgaradaki yatay çizgiyi deniz çizgisiyle karşılaştır."
+      },
+      {
+       "t": "pxedit",
+       "q": "Ters yöne",
+       "b": "Bu sefer öbür yöne yatık ve biraz karanlık.",
+       "scene": "beach",
+       "fault": {
+        "rot": -3,
+        "ev": -0.8
+       },
+       "sol": {
+        "rot": 3,
+        "ev": 0.8
+       },
+       "ex": "Ufuk düz, ışık yerinde.",
+       "grid": 1
+      }
+     ]
+    },
+    {
+     "id": "kadraj",
+     "title": "Kadraj",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Üçler kuralı",
+       "b": "Kırparken fotoğrafı akılda üçe üç bölersin. **Ufku** ortadan değil, üst ya da alt üçte bir çizgisine; **konuyu** çizgilerin kesiştiği noktalardan birine koyarsın. Fotoğraf daha dengeli ve hareketli görünür."
+      },
+      {
+       "t": "pxcrop",
+       "q": "Kumsal",
+       "b": "Hangi kırpma en dengeli?",
+       "scene": "beach",
+       "crops": [
+        [
+         0.05,
+         0.3,
+         0.9,
+         0.5
+        ],
+        [
+         0.25,
+         0.05,
+         0.75,
+         0.75
+        ],
+        [
+         0.1,
+         0.45,
+         0.8,
+         0.5
+        ]
+       ],
+       "o": [
+        "A",
+        "B",
+        "C"
+       ],
+       "a": 1,
+       "ex": "B’de ufuk alt üçte birde, güneş sağ üstteki kesişime yakın. A’da ufuk tam ortada, C’de gökyüzü ve güneş kesilmiş."
+      },
+      {
+       "t": "pxcrop",
+       "q": "Portre",
+       "b": "Hangi kırpma daha iyi?",
+       "scene": "portrait",
+       "crops": [
+        [
+         0.2,
+         0,
+         0.6,
+         0.62
+        ],
+        [
+         0.3,
+         0.05,
+         0.62,
+         0.95
+        ],
+        [
+         0.1,
+         0.3,
+         0.8,
+         0.7
+        ]
+       ],
+       "o": [
+        "A",
+        "B",
+        "C"
+       ],
+       "a": 1,
+       "ex": "B’de yüz üst üçte bir çizgisinde ve çene kesilmemiş. A’da çene kesilmiş, C’de baş kesilmiş: insanları eklem yerlerinden (boyun, bilek, diz) kesme."
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Sınav",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "pxedit",
+       "q": "Salon fotoğrafı",
+       "b": "Ampul ışığında, karanlık ve soluk. Üçünü de düzelt.",
+       "scene": "room",
+       "fault": {
+        "ev": -1.2,
+        "temp": 30,
+        "con": -25
+       },
+       "sol": {
+        "ev": 1.2,
+        "temp": -30,
+        "con": 25
+       },
+       "ex": "Pozlama, sıcaklık, kontrast."
+      },
+      {
+       "t": "pxedit",
+       "q": "Kumsal",
+       "b": "Eğik ve fazla mavi.",
+       "scene": "beach",
+       "fault": {
+        "rot": 3.5,
+        "temp": -25
+       },
+       "sol": {
+        "rot": -3.5,
+        "temp": 25
+       },
+       "ex": "Düzleştir ve ısıt.",
+       "grid": 1
+      },
+      {
+       "t": "pxedit",
+       "q": "Portre",
+       "b": "Parlak ve yeşilimsi.",
+       "scene": "portrait",
+       "fault": {
+        "ev": 0.9,
+        "tint": -30
+       },
+       "sol": {
+        "ev": -0.9,
+        "tint": 30
+       },
+       "ex": "Pozlama ve ton."
+      },
+      {
+       "t": "pxedit",
+       "mode": "ask",
+       "q": "Bu fotoğrafta ne yaparsın?",
+       "b": "Histograma ve gökyüzüne bak.",
+       "scene": "beach",
+       "fault": {
+        "ev": 1.6
+       },
+       "o": [
+        "Pozlamayı düşürürüm ama bembeyaz kısımlar geri gelmez; bir dahaki çekimde parlaklığı kısarım",
+        "Pozlamayı düşürünce her şey düzelir",
+        "Kontrastı artırırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Sağ kenardaki sütun kırpılmış ışığı gösteriyor. O kısım çekimde kayboldu."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
