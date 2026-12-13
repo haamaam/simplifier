@@ -1,0 +1,606 @@
+{
+ "id": "muzik-grubu",
+ "title": "Müzik grubu kurmak",
+ "sub": "Kadroyu topla, bütçeyle ekipmanı çıkar, provayı verimli geçir. Küçük bir mekânda sesi kendin dengele: vokal duyulsun, mikrofon ötmesin. Konser parasını ve şarkı haklarını baştan konuş.",
+ "cat": "muzik",
+ "icon": "🎸",
+ "theme": "mor",
+ "hero": "band",
+ "flag": true,
+ "review": [
+  {
+   "k": "Kadro",
+   "v": "Yetenek kadar düzen: provaya gelen, aynı müziği seven insanlar. Davul + bas = grubun omurgası."
+  },
+  {
+   "k": "Ekipman",
+   "v": "Başta prova stüdyosu kirala. Kendi mikrofonun, kabloların ve kulak tıkacın olsun."
+  },
+  {
+   "k": "Prova",
+   "v": "Dağılan yeri ayrı ve yavaş çalış; provayı telefonla kaydet."
+  },
+  {
+   "k": "Sahne sesi",
+   "v": "Vokali açmak yerine sahnedeki amfileri kıs. Monitörü mikrofonun arkasına koy."
+  },
+  {
+   "k": "Para",
+   "v": "Kapı anlaşmasını hesapla; masraf çıktıktan sonra eşit bölün. Anlaşmayı yazıya dökün."
+  },
+  {
+   "k": "Haklar",
+   "v": "Şarkıyı kim yazdıysa onun; paylaşımı en başta konuşun."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Kurulum",
+   "desc": "Kadro, ekipman, prova",
+   "lessons": [
+    {
+     "id": "kadro",
+     "title": "Kadro",
+     "tag": "Öğren",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "İlk grubunu kuruyorsun. Üye seçerken en çok neye bakarsın?",
+       "o": [
+        "En iyi çalana",
+        "Düzenli gelen, aynı müziği seven, sözünü tutan birine",
+        "En çok ekipmanı olana",
+        "Sosyal medyada en çok takipçisi olana"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Grupların çoğu yetenek yüzünden değil, provaya gelmeyen ya da başka müzik isteyen üye yüzünden dağılır. Orta seviye ama düzenli bir müzisyen, parlak ama gelmeyen birinden iyidir."
+      },
+      {
+       "t": "info",
+       "h": "Roller",
+       "b": "**Davul + bas**: ritim bölümü, grubun omurgası. İkisi birlikte otururlarsa grup “sıkı” duyulur.\n**Gitar / klavye**: armoni ve ana figürler.\n**Vokal**: şarkının kendisi; seyircinin takip ettiği ses.\n\nİlk dört-beş kişide biri **organizatör** olsun: prova saatini, stüdyoyu, iletişimi o tutsun."
+      },
+      {
+       "t": "mcq",
+       "q": "Prova ortasında davulcu ile basçı aynı yerde hep ayrışıyor. Önce ne yaparsınız?",
+       "o": [
+        "Gitarlar daha yüksek çalsın, kapatsın",
+        "Davul ve bas o bölümü yalnız, yavaş ve metronomla çalsın",
+        "Şarkıyı setten çıkarın",
+        "Basçı davula değil vokale baksın"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Ritim bölümü oturmadan üstüne eklenen her şey sallanır. İkisi tek başına kilitlenince grup da kilitlenir."
+      },
+      {
+       "t": "mcq",
+       "q": "Davulcu adayıyla ilk buluşmada en iyi deneme?",
+       "o": [
+        "Ondan uzun bir davul solosu istemek",
+        "Önceden belirlenmiş 2-3 şarkıyı birlikte çalmak",
+        "Sadece sohbet",
+        "Hangi markayı çaldığını sormak"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Solo, grup içinde çalmayı göstermez. Birlikte çalınca hem tempo tutmayı hem dinlemeyi hem de anlaşmayı görürsün."
+      }
+     ]
+    },
+    {
+     "id": "ekipman",
+     "title": "Ekipman ve bütçe",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "guess",
+       "q": "Yeni grubun ilk ayında en mantıklı prova yeri?",
+       "o": [
+        "Hemen davul seti ve ses sistemi alıp garajda başlamak",
+        "Saatlik prova stüdyosu kiralamak: davul, amfi ve ses sistemi içinde",
+        "Evde kulaklıkla, ayrı ayrı",
+        "Mekân bulana kadar beklemek"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Grup tutar mı belli değilken on binlerce liralık ekipman riskli. Stüdyo; yalıtım, davul, amfi ve ses sistemi demek."
+      },
+      {
+       "t": "bnkit",
+       "q": "İlk ayın listesi",
+       "b": "4 prova yapacaksınız, herkes kendi enstrümanını getiriyor. Bütçe **12.000 ₺**. Gerekenlerin hepsini karşıla. (Fiyatlar örnek.)",
+       "goal": {
+        "budget": 12000,
+        "need": [
+         "yer",
+         "davul",
+         "pa",
+         "gamp",
+         "bamp",
+         "mik",
+         "kablo",
+         "kulak"
+        ]
+       },
+       "needNames": {
+        "yer": "Prova yeri",
+        "davul": "Davul",
+        "pa": "Ses sistemi",
+        "gamp": "Gitar amfisi",
+        "bamp": "Bas amfisi",
+        "mik": "Vokal mikrofonu",
+        "kablo": "Kablolar",
+        "kulak": "Kulak koruması"
+       },
+       "items": [
+        {
+         "n": "Prova stüdyosu, 4 × 3 saat",
+         "p": 6000,
+         "tags": [
+          "yer",
+          "davul",
+          "pa",
+          "gamp",
+          "bamp"
+         ],
+         "d": "Davul seti, ses sistemi, gitar ve bas amfisi içinde"
+        },
+        {
+         "n": "Garaj (ücretsiz)",
+         "p": 0,
+         "tags": [
+          "yer"
+         ],
+         "d": "Elektrik var; yalıtım ve ekipman yok"
+        },
+        {
+         "n": "İkinci el davul seti",
+         "p": 18000,
+         "tags": [
+          "davul"
+         ]
+        },
+        {
+         "n": "Gitar amfisi, 40 W",
+         "p": 8000,
+         "tags": [
+          "gamp"
+         ]
+        },
+        {
+         "n": "Bas amfisi, 100 W",
+         "p": 9500,
+         "tags": [
+          "bamp"
+         ]
+        },
+        {
+         "n": "Küçük ses sistemi (mikser + 2 hoparlör)",
+         "p": 15000,
+         "tags": [
+          "pa"
+         ]
+        },
+        {
+         "n": "Dinamik vokal mikrofonu",
+         "p": 2500,
+         "tags": [
+          "mik"
+         ],
+         "d": "Sahne ve prova için"
+        },
+        {
+         "n": "Kondenser stüdyo mikrofonu",
+         "p": 7000,
+         "tags": [
+          "mik"
+         ],
+         "d": "Kayıt stüdyosu için"
+        },
+        {
+         "n": "3 enstrüman kablosu",
+         "p": 1200,
+         "tags": [
+          "kablo"
+         ]
+        },
+        {
+         "n": "Müzisyen kulak tıkacı, 4 kişi",
+         "p": 2000,
+         "tags": [
+          "kulak"
+         ],
+         "d": "Sesi kısar ama tınıyı bozmaz"
+        }
+       ],
+       "why": "Davul, ses sistemi ve amfileri tek tek almak bütçeyi kat kat aşar. Kiralanan stüdyo bunları içerir; kendinize ait olması gereken küçük şeyler kalır.",
+       "ex": "Mikrofonu kişisel tutmak hijyen için de iyi. Stüdyo mikrofonları çok kişi kullanır.",
+       "sol": [
+        0,
+        6,
+        8,
+        9
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Sahnede vokal için hangi mikrofon?",
+       "o": [
+        "Kondenser: daha hassas, daha iyi",
+        "Dinamik: yalnız ağzının önündeki sesi alır, gürültülü sahnede ötmeye karşı dirençli",
+        "Fark etmez",
+        "Telefon mikrofonu"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Kondenser stüdyoda harika; sahnede davulu, amfiyi, monitörü de toplar ve kolay öter."
+      },
+      {
+       "t": "guess",
+       "q": "Prova odasında ses 100 dB civarı. Korumasız kulak ne kadar sürede hasar riskine girer?",
+       "o": [
+        "8 saat",
+        "2 saat",
+        "Yaklaşık 15 dakika",
+        "Hiç girmez, alışılır"
+       ],
+       "a": 2,
+       "sh": 1,
+       "ex": "İş sağlığı sınırları 85 dB’de 8 saati verir; her 3 dB süreyi yarıya indirir. 100 dB’de yaklaşık 15 dakika. Kulak çınlaması hasarın işaretidir; kalıcı olabilir."
+      }
+     ]
+    },
+    {
+     "id": "prova",
+     "title": "Verimli prova",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "order",
+       "q": "İyi bir 3 saatlik provanın sırası?",
+       "items": [
+        "Kurulum ve aynı akort cihazıyla akort",
+        "Isınma: herkesin bildiği bir parça",
+        "Dağılan bölümleri tek tek, yavaş çalışmak",
+        "Parçaları baştan sona, durmadan çalmak",
+        "Son parçayı telefonla kaydetmek"
+       ],
+       "ex": "Isınmadan zor yere girmek moral bozar; sona hiç tam çalma bırakmamak da sahne alışkanlığını öldürür."
+      },
+      {
+       "t": "mcq",
+       "q": "Şarkıyı on kez baştan çaldınız; hep köprüye geçişte dağılıyor. Ne yaparsınız?",
+       "o": [
+        "On kez daha baştan",
+        "Yalnız geçişin iki ölçüsünü, metronomla yavaştan hızlanarak tekrar",
+        "Köprüyü çıkarın",
+        "Herkes evde çalışsın, provada başka şarkıya geçin"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Zor yer her baştan çalışta yalnız bir kez geliyor. Döngü kurunca on dakikada yüzlerce tekrar olur."
+      },
+      {
+       "t": "guess",
+       "q": "Provayı telefonla kaydetmek neden bu kadar işe yarar?",
+       "o": [
+        "Sosyal medya için",
+        "Çalarken kendini başka duyuyorsun: tempo kayması, kimin bastırdığı, yanlış akorlar kayıtta belli olur",
+        "Hatıra",
+        "Yasal zorunluluk"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Çalan kişi kendi partisine odaklanır, bütünü duyamaz. Kayıt, grubun dışarıdan nasıl duyulduğunu gösterir."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Herkesin kendi akort cihazıyla akort etmesi yeterlidir.",
+         "v": false,
+         "ex": "Farklı cihazlar az da olsa farklı referans tutabilir; tek cihaz, tek referans."
+        },
+        {
+         "s": "Metronom, sahnede değil yalnız provada işe yarar.",
+         "v": false,
+         "ex": "Davulcu sahnede de kulakta metronomla çalabilir; heyecanla hızlanmayı önler."
+        },
+        {
+         "s": "Provaya hazırlıksız gelmek tüm grubun saatini harcar.",
+         "v": true,
+         "ex": "Partisini evde çalışmak provayı bir araya gelme yeri yapar."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Sahne ve iş",
+   "desc": "Ses, para, haklar, ilk konser",
+   "lessons": [
+    {
+     "id": "ses",
+     "title": "Küçük mekânda ses",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Küçük sahne fiziği",
+       "b": "Küçük bir mekânda **davul** zaten yüksek: mikrofonsuz bile salonu doldurur. **Gitar ve bas amfileri** sahnede, salona doğrudan çalar. **Vokal** ise yalnız salon hoparlöründen gelir.\n\nVokali açtıkça bir sınıra gelirsin: hoparlörün sesi mikrofona girip döner ve **öter** (geri besleme). Yani vokal sınırlı; dengeyi **sahnedeki sesi kısarak** kurarsın."
+      },
+      {
+       "t": "bnmix",
+       "q": "Sözler duyulmuyor",
+       "b": "Gitarcı amfisini 10’a açmış. Salon sınırı 104 dB. Vokal anlaşılsın, gitar ve bas da duyulsun.",
+       "st": {
+        "gt": 10,
+        "bs": 5,
+        "ky": 80,
+        "vo": 92,
+        "mon": 85
+       },
+       "goal": {
+        "clar": 1,
+        "max": 104,
+        "hear": [
+         "gt",
+         "bs",
+         "dr"
+        ]
+       },
+       "allow": [
+        "gt",
+        "vo"
+       ],
+       "tips": {
+        "fb": "Vokali daha fazla açamazsın. Başka bir şeyi kıs.",
+        "clar": "Vokal mi az, gitar mı çok? Sahnedeki amfiyi kısmayı dene.",
+        "hear": "Fazla kıstın: enstrüman da duyulmalı.",
+        "loud": "Salon çok yüksek: bir şeyi kıs."
+       },
+       "ex": "Küçük mekânda kural: önce sahne sesini kıs, sonra vokali aç. Gitarcı kendini duyamıyorsa amfiyi kulağına çevirir ya da yükseltir; sesini açmaz.",
+       "sol": {
+        "gt": 4,
+        "vo": 95
+       }
+      },
+      {
+       "t": "bnmix",
+       "q": "Solist kendini duyamıyor",
+       "b": "Solist “monitörü aç” diyor. Monitör mikrofonun yanında duruyor.",
+       "st": {
+        "gt": 5,
+        "bs": 5,
+        "ky": 80,
+        "vo": 98,
+        "mon": 92
+       },
+       "goal": {
+        "clar": 1,
+        "mon": 0,
+        "max": 104
+       },
+       "allow": [
+        "mon",
+        "wedge"
+       ],
+       "tips": {
+        "fb": "Monitör mikrofonun önünde ses veriyor. Mikrofonun duymadığı bir yer var mı?",
+        "mon": "Solist hâlâ kendini duymuyor."
+       },
+       "ex": "Sahne mikrofonları kalp şeklinde (kardioid) duyar: önü hassas, arkası sağır. Monitörü tam arkaya koyunca çok daha fazla açabilirsin.",
+       "sol": {
+        "mon": 100,
+        "wedge": "back"
+       }
+      },
+      {
+       "t": "bnmix",
+       "q": "Tam sound check",
+       "b": "Mekânın ses sınırı 100 dB, komşular var. Davulcu çok sert çalıyor. Her şey duyulsun, vokal net olsun, solist kendini duysun.",
+       "st": {
+        "gt": 9,
+        "bs": 8,
+        "ky": 78,
+        "vo": 90,
+        "mon": 88,
+        "drum": 100
+       },
+       "goal": {
+        "clar": 1,
+        "mon": 0,
+        "max": 100,
+        "hear": [
+         "gt",
+         "bs",
+         "ky",
+         "dr"
+        ]
+       },
+       "allow": [
+        "rods",
+        "gt",
+        "bs",
+        "ky",
+        "vo",
+        "mon",
+        "wedge"
+       ],
+       "tips": {
+        "loud": "Davul tek başına 100 dB. Davulcunun elinde ne var?",
+        "fb": "Ötüyor: vokal ya da monitör sınırı aştı.",
+        "clar": "Vokal enstrümanların altında kaldı.",
+        "mon": "Solist kendini duymuyor.",
+        "hear": "Bir enstrüman kayboldu."
+       },
+       "ex": "Hot rod (çubuk demeti) davulu yaklaşık 7 dB kısar: küçük mekânın en ucuz ses çözümü.",
+       "sol": {
+        "rods": true,
+        "gt": 4,
+        "bs": 5,
+        "ky": 88.5,
+        "vo": 95,
+        "mon": 100,
+        "wedge": "back"
+       }
+      }
+     ]
+    },
+    {
+     "id": "para",
+     "title": "Para ve anlaşmalar",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "estimate",
+       "q": "Kapı anlaşması: bilet 300 ₺. Mekân ilk 50 bileti alıyor, sonrasının %70’i grubun. 120 kişi geldi. Grup kaç ₺ alır?",
+       "min": 0,
+       "max": 40000,
+       "step": 100,
+       "answer": 14700,
+       "tol": 300,
+       "unit": "₺",
+       "ex": "(120 − 50) × 300 × 0,7 = 14.700 ₺. İlk 50 kişi mekânın masrafını karşılıyor."
+      },
+      {
+       "t": "mcq",
+       "q": "Aynı mekân seçenek de sunuyor: kapı anlaşması yerine sabit 10.000 ₺. Gerçekçi tahminin 80 kişi. Hangisi?",
+       "o": [
+        "Kapı anlaşması, her zaman daha çok kazandırır",
+        "Sabit ücret: 80 kişide kapıdan (80 − 50) × 300 × 0,7 = 6.300 ₺ çıkar",
+        "Fark etmez",
+        "Hiçbiri, ücretsiz çalınır"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
+      },
+      {
+       "t": "mcq",
+       "q": "Konserden 14.700 ₺ geldi. Stüdyo ve taşıma 4.700 ₺ tuttu. Dört kişi nasıl paylaşır?",
+       "o": [
+        "Şarkıları yazan daha çok alır, masrafları diğerleri öder",
+        "Önce masraf düşülür, kalan 10.000 ₺ eşit: kişi başı 2.500 ₺; kural önceden yazılır",
+        "Organizatör hepsini tutar",
+        "Herkes kendi getirdiği seyirci kadar alır"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Ortak kasa ve yazılı kural sonradan kavgayı önler. Şarkı yazarlığı ise ayrı bir gelirdir."
+      },
+      {
+       "t": "guess",
+       "q": "Bir şarkının sözünü ve melodisini gitarist yazdı; diğerleri düzenlemede çok katkı verdi. Şarkının telif hakkı kimin?",
+       "o": [
+        "Grubun, eşit",
+        "Yazanın; diğerleri ancak önceden anlaşılırsa pay alır",
+        "Mekânın",
+        "İlk çalanın"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Telif, eseri yaratana aittir. Birçok grup “her şarkı eşit bölünür” diye anlaşır; ama bunu yazılı yapmak gerekir. Eserleri bir meslek birliğine (Türkiye’de MESAM, MSG) kaydettirmek, çalındıkça gelir getirir."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Grup adını seçmeden önce aynı adı kullanan başka grup var mı bakmak gerekir.",
+         "v": true,
+         "ex": "Dijital platformlarda ve sosyal medyada karışıklık, ileride ad değiştirme zorunluluğu getirebilir."
+        },
+        {
+         "s": "Sözlü anlaşma yeter, arkadaşız.",
+         "v": false,
+         "ex": "Ayrılan üye, ekipman, ortak kasa, şarkı payı: yazılı kısa bir metin dostluğu korur."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "konser",
+     "title": "İlk konser",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "mcq",
+       "q": "Sound check sırası nasıl olmalı?",
+       "o": [
+        "Önce vokal, en son davul",
+        "Önce davul, sonra bas, gitarlar, klavye; en son vokal ve tüm grup",
+        "Herkes aynı anda",
+        "Sound check gereksiz"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Temelden yukarı: en yüksek ve en çok kanallı olan davul önce oturur, vokal en son onun üstüne yerleşir."
+      },
+      {
+       "t": "mcq",
+       "q": "45 dakikalık ilk konserin setlistini nasıl kurarsın?",
+       "o": [
+        "En yavaş şarkıyla aç, en hızlıyla kapa",
+        "Güçlü ve tanıdık bir parçayla aç, ortada tempoyu bir kez düşür, en güçlüsünü sona sakla",
+        "Rastgele",
+        "Tüm yeni şarkıları arka arkaya"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "İlk 2 dakika seyircinin kalıp kalmayacağını belirler. Sona en iyi şarkı: insanlar onu hatırlar."
+      },
+      {
+       "t": "match",
+       "q": "Sahne öncesi mekâna gönderilen giriş listesini eşleştir.",
+       "pairs": [
+        [
+         "Vokal",
+         "Dinamik mikrofon + monitör"
+        ],
+        [
+         "Klavye",
+         "DI kutusu, iki hat (stereo)"
+        ],
+        [
+         "Bas",
+         "Amfiden DI çıkışı"
+        ],
+        [
+         "Kick davul",
+         "Kick mikrofonu"
+        ]
+       ],
+       "ex": "Giriş listesi ve sahne planı ses teknisyeninin işini yarıya indirir; sound check süreniz kısalır."
+      },
+      {
+       "t": "mcq",
+       "q": "Mekân sahibi “kaç kişi getirirsiniz?” diye soruyor. İlk konser için doğru yaklaşım?",
+       "o": [
+        "Abartılı bir sayı söylemek",
+        "Gerçekçi sayı + afiş, etkinlik sayfası, her üyenin kendi çevresine kişisel davet",
+        "Hiç tanıtım yapmamak, mekânın işi",
+        "Ücretsiz bilet dağıtmak, kimse gelmezse olur"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Küçük mekânlar gelecek konserleri, getirdiğiniz seyirciye göre verir. Sözünü tutan grup tekrar çağrılır."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
