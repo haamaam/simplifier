@@ -26,6 +26,20 @@ def answer(pg, s):
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
         click('#main'); click('#main')
+    elif t == 'darb':
+        m = s.get('mode', 'play')
+        if m == 'listen' and s.get('o'):
+            right = s['o'][s['a']]
+            for b in pg.query_selector_all('.opt'):
+                if b.inner_text().strip() == right: b.click(); break
+            click('#main'); click('#main')
+        elif m == 'listen': pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
+        else:
+            if m == 'build':
+                pg.evaluate('()=>{const c=window.__simp.cur,s=c.L.steps[c.q[c.pos]];s._set(s.p)}'); click('#main')
+            else: pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
+            if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('darb geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+            click('#main')
     elif t == 'dama' and s.get('mode') == 'ask':
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):

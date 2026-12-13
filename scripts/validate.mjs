@@ -23,7 +23,7 @@ let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(ne
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -289,6 +289,14 @@ function checkStep(where, s) {
       break; }
     case 'rate': if (!(s.sec >= 20 && s.sec <= 120)) err(where, 'rate: sec 20-120'); break;
     case 'reso': { const a = f => 2 + 12 / (1 + Math.pow((f - 6) / 2.2, 2)); if (!(s.min > 2 && s.min < 14)) err(where, 'reso: min 2-14'); else if (a(s.start || 14) >= s.min) err(where, 'reso: başlangıç zaten hedefte'); break; }
+    case 'darb': {
+      const sub = s.sub || 2, m = s.mode || 'play';
+      if (typeof s.p !== 'string' || !/^[DTk.]+$/.test(s.p) || s.p.length % sub || !s.p.includes('D')) { err(where, 'darb: p D/T/k/. ve sub katı'); break; }
+      if (s.bpm && !(s.bpm >= 40 && s.bpm <= 220)) err(where, 'darb: bpm 40-220');
+      if (!['play', 'listen', 'build'].includes(m)) err(where, 'darb: mode');
+      if (m === 'listen' && s.o && !(s.a >= 0 && s.a < s.o.length)) err(where, 'darb: a');
+      if (m === 'play' && !(s.need > 0 && s.need <= 1)) err(where, 'darb: need 0-1');
+      break; }
     case 'dama': {
       const K = DMK(), mode = s.mode || 'play';
       if (mode === 'game') { if (s.pos && !/^[.wbWB]{64}$/.test(s.pos)) err(where, 'dama: pos 64 karakter'); break; }
@@ -610,7 +618,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'darbuka', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];
