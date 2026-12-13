@@ -1,0 +1,615 @@
+{
+ "id": "kiril-oku",
+ "title": "Kiril alfabesi",
+ "sub": "Rusya’da, Bulgaristan’da ya da Sırbistan’da tabelaları, menüleri, peron panolarını oku. Harf harf çözersin; sonunda bir menüden sipariş verir, kalkış panosunda trenini bulursun.",
+ "cat": "dil",
+ "icon": "🔤",
+ "theme": "kirmizi",
+ "hero": "cyr",
+ "flag": true,
+ "review": [
+  {
+   "k": "Aynı",
+   "v": "А К М О Т Е bildiğin gibi okunur."
+  },
+  {
+   "k": "Sahte dostlar",
+   "v": "В = v, Н = n, Р = r, С = s, У = u, Х = h."
+  },
+  {
+   "k": "Yeni",
+   "v": "Б b, Г g, Д d, З z, И i, Й y, Л l, П p, Ф f."
+  },
+  {
+   "k": "Tek harfte iki ses",
+   "v": "Ж j, Ц ts, Ч ç, Ш ş, Щ şç, Ю yu, Я ya, Ё yo."
+  },
+  {
+   "k": "Işaretler",
+   "v": "Ы ı, Э e; Ь ve Ъ okunmaz (Bulgarcada Ъ = ı)."
+  },
+  {
+   "k": "Taktik",
+   "v": "Uluslararası kelimeleri yakala: АПТЕКА, ТУАЛЕТ, БАНК, ТАКСИ."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Harfler",
+   "desc": "Tanıdıklar, sahte dostlar, yeniler",
+   "lessons": [
+    {
+     "id": "tanidik",
+     "title": "Tanıdık harfler",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Zaten bildiğin altı harf",
+       "b": "Kiril alfabesi Rusça, Ukraynaca, Bulgarca, Sırpça, Kazakça, Kırgızca gibi pek çok dilde kullanılır. İyi haber: **А К М О Т Е** bizdeki gibi okunur. Bu altı harfle bile kelime çözebilirsin.\n\nAltta her harfin sesine dokun; harf harf okursun."
+      },
+      {
+       "t": "cyr",
+       "w": "АТОМ",
+       "m": "atom",
+       "q": "İlk kelime",
+       "ex": "Dört harf, dördü de tanıdık."
+      },
+      {
+       "t": "cyr",
+       "w": "ТОМАТ",
+       "m": "domates",
+       "q": "Mutfaktan",
+       "ex": "Rusçada domatese tomat denir; birçok Avrupa dilindeki “tomato” ile aynı kökten."
+      },
+      {
+       "t": "cyr",
+       "w": "КОМЕТА",
+       "m": "kuyruklu yıldız",
+       "q": "Gökyüzünden",
+       "ex": "Bilimsel kelimeler çoğu dilde benzerdir. Kiril okuyunca anlamı çoğu zaman kendiliğinden çıkar."
+      }
+     ]
+    },
+    {
+     "id": "sahte",
+     "title": "Sahte dostlar",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Benziyor ama değil",
+       "b": "Altı harf Latin harflerine benzer ama **başka** okunur: **В = v**, **Н = n**, **Р = r**, **С = s**, **У = u**, **Х = h**. Tabela okurken en çok bunlar yanıltır: РЕСТОРАН “pectopah” değil."
+      },
+      {
+       "t": "cyr",
+       "w": "РЕСТОРАН",
+       "m": "restoran",
+       "q": "Tabela",
+       "ex": "Р = r, С = s, Н = n: üç sahte dost birden."
+      },
+      {
+       "t": "cyr",
+       "w": "МЕТРО",
+       "m": "metro",
+       "q": "Yer altı",
+       "ex": "Moskova metrosunun girişinde kırmızı büyük bir М vardır."
+      },
+      {
+       "t": "cyr",
+       "w": "МОСКВА",
+       "m": "Moskova",
+       "q": "Şehir",
+       "ex": "В = v. Şehir Rusçada Moskva diye okunur."
+      },
+      {
+       "t": "cyr",
+       "w": "САХАР",
+       "m": "şeker",
+       "q": "Kafede",
+       "ex": "Х = h, kalın bir h: “sahar”. Kafede şeker isterken işe yarar."
+      },
+      {
+       "t": "cyr",
+       "mode": "sign",
+       "w": "КАССА",
+       "style": "white",
+       "q": "Bu pencerenin ardında ne var?",
+       "o": [
+        "Bilet satışı, ödeme (gişe)",
+        "Bekleme salonu",
+        "Tuvalet"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "К-А-С-С-А: kassa, yani gişe ya da kasa. Sinemada, istasyonda, markette ödemeyi burada yaparsın.",
+       "b": "İstasyonda bir camın üstünde bu yazıyor."
+      }
+     ]
+    },
+    {
+     "id": "yeni1",
+     "title": "Yeni harfler: Б Г Д З И Й Л П Ф",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Dokuz yeni harf",
+       "b": "**Б b · Г g · Д d · З z · И i · Й y · Л l · П p · Ф f**\n\nП iki direkli bir kapı gibi: p. И ters dönmüş bir N gibi görünür ama i okunur. Й, И’nin üstüne kısa bir çizgi: y."
+      },
+      {
+       "t": "cyr",
+       "w": "БАНК",
+       "m": "banka",
+       "q": "Para",
+       "ex": "Б = b. Döviz için en güvenilir yer."
+      },
+      {
+       "t": "cyr",
+       "w": "АПТЕКА",
+       "m": "eczane",
+       "q": "Sağlık",
+       "ex": "П = p. Apteka: eczane. Tabelada genellikle yeşil haç da olur."
+      },
+      {
+       "t": "cyr",
+       "w": "ТАКСИ",
+       "m": "taksi",
+       "q": "Ulaşım",
+       "ex": "И = i. Resmî taksilerin üstünde bu yazar."
+      },
+      {
+       "t": "cyr",
+       "w": "БИЛЕТ",
+       "m": "bilet",
+       "q": "Gişede",
+       "ex": "Л = l. Gişede bilet istersin."
+      },
+      {
+       "t": "cyr",
+       "w": "ВОДА",
+       "m": "su",
+       "q": "Menüde",
+       "ex": "В = v, Д = d. Gazsız su: вода без газа (voda bez gaza)."
+      },
+      {
+       "t": "cyr",
+       "w": "ФУТБОЛ",
+       "m": "futbol",
+       "q": "Spor",
+       "ex": "Ф = f. Kökü tanıdık kelimeler hızla çözülür."
+      }
+     ]
+    },
+    {
+     "id": "yeni2",
+     "title": "İki sesli harfler ve işaretler",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Bir harf, iki ses",
+       "b": "Kiril bazı sesleri tek harfle yazar:\n**Ж j · Ц ts · Ч ç · Ш ş · Щ şç · Ю yu · Я ya · Ё yo**\n\nBir de okunmayan işaretler var: **Ь** (yumuşatır) ve **Ъ** sessizdir. **Ы** bizim ı’mıza benzer, **Э** e okunur."
+      },
+      {
+       "t": "cyr",
+       "w": "ЧАЙ",
+       "m": "çay",
+       "q": "İçecek",
+       "ex": "Ч = ç, Й = y. Türkçedeki çay ile aynı kelime."
+      },
+      {
+       "t": "cyr",
+       "w": "ШОКОЛАД",
+       "m": "çikolata",
+       "q": "Tatlı",
+       "ex": "Ш = ş."
+      },
+      {
+       "t": "cyr",
+       "w": "ПИЦЦА",
+       "m": "pizza",
+       "q": "Menüde",
+       "ex": "Ц = ts: “pitsa”. Yabancı kelimeler sese göre yazılır."
+      },
+      {
+       "t": "cyr",
+       "w": "ЖУРНАЛ",
+       "m": "dergi",
+       "q": "Bayide",
+       "ex": "Ж = j: “jurnal”. Gazete bayisinde."
+      },
+      {
+       "t": "cyr",
+       "w": "СОФИЯ",
+       "m": "Sofya",
+       "q": "Şehir",
+       "ex": "Я = ya. Bulgaristan’ın başkenti; Bulgarca da Kiril yazılır."
+      },
+      {
+       "t": "cyr",
+       "w": "ВЫХОД",
+       "m": "çıkış",
+       "q": "Kapı",
+       "ex": "Ы = ı: “vıhod”. Bu kelimeyi bilmek her binada işine yarar."
+      },
+      {
+       "t": "cyr",
+       "w": "КОНЬЯК",
+       "m": "konyak",
+       "q": "İşaret",
+       "ex": "Ь okunmaz, öndeki n’yi yumuşatır: “konyak”."
+      }
+     ]
+    },
+    {
+     "id": "hiz",
+     "title": "Harf hızı",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Hız ölçümü",
+       "b": "Okumak, harfleri düşünmeden tanımakla hızlanır. Ekranda bir harf çıkacak; sesine dokun. Önce sahte dostlar ve yeni harfler, sonra hepsi karışık. Yanlış yaptığında doğru ses görünür."
+      },
+      {
+       "t": "cyr",
+       "mode": "drill",
+       "L": "ВНРСУХБГДЗИЙЛПФ",
+       "n": 15,
+       "need": 0.8,
+       "q": "Sahte dostlar ve yeniler",
+       "b": "15 harf. Sesine dokun.",
+       "ex": "Bunları sık karıştırıyorsan tabelada yavaşla: Р ve Н en sık yanıltanlar."
+      },
+      {
+       "t": "cyr",
+       "mode": "drill",
+       "L": "ЖЦЧШЩЫЭЮЯЁБГДЗИЙЛПФВНРСУХ",
+       "n": 20,
+       "need": 0.8,
+       "q": "Hepsi karışık",
+       "b": "20 harf, hepsi bir arada.",
+       "ex": "Gerçek tabelada da harfler karışık gelir. %80 üstü, sokakta yavaş yavaş okuyabileceğin anlamına gelir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Sokakta",
+   "desc": "Tabela, menü, kalkış panosu",
+   "lessons": [
+    {
+     "id": "tabela",
+     "title": "Tabelalar",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Kelimenin içindeki ipucu",
+       "b": "Rusçada **ВХОД** giriş, **ВЫХОД** çıkış demek: ВЫ- ön eki “dışarı” anlamı verir. Aynı şekilde **ОТКРЫТО** açık, **ЗАКРЫТО** kapalı.\n\nBirçok tabela ise uluslararası kelimedir: okuyunca anlarsın."
+      },
+      {
+       "t": "cyr",
+       "mode": "sign",
+       "w": "ЗАПАСНЫЙ|ВЫХОД",
+       "style": "green",
+       "q": "Yangın alarmı çaldı",
+       "o": [
+        "Bu tabelanın gösterdiği yöne gidersin",
+        "Bu kapıdan uzak durursun: içeri giriş kapısı",
+        "Bu yazı tuvaleti gösteriyor"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Zapasnıy vıhod: yedek çıkış, yani acil çıkış. ВЫХОД kelimesini tanıdın; yeşil renk de çoğu ülkede kaçış yolunu gösterir.",
+       "b": "Koridorda bu tabelayı görüyorsun."
+      },
+      {
+       "t": "cyr",
+       "mode": "sign",
+       "w": "ЗАКРЫТО",
+       "style": "red",
+       "q": "Mağaza kapısında",
+       "o": [
+        "Mağaza şu an kapalı",
+        "Mağaza açık, buyurun",
+        "İndirim var"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "ЗА-КРЫТО: zakrıto, kapalı. Açık olsaydı ОТКРЫТО yazardı.",
+       "b": "Kapıda kırmızı bir levha asılı."
+      },
+      {
+       "t": "cyr",
+       "mode": "sign",
+       "w": "ТУАЛЕТ",
+       "style": "blue",
+       "q": "Okuyabildin mi?",
+       "o": [
+        "Tuvalet",
+        "Telefon",
+        "Tiyatro"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Т-У-А-Л-Е-Т: tualet. Kelimeyi okuyabilmek, anlamını tahmin etmenin çoğu zaman yeterli olduğunu gösterir."
+      },
+      {
+       "t": "guess",
+       "q": "Tuvaletin iki kapısında М ve Ж yazıyor. Erkekler hangisine girer?",
+       "o": [
+        "М",
+        "Ж",
+        "İkisine de girilebilir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "М: мужской (mujskoy, erkek). Ж: женский (jenskiy, kadın). Tahmin değil okuma: Ж = j, “jenskiy”."
+      },
+      {
+       "t": "cyr",
+       "mode": "sign",
+       "w": "ВОКЗАЛ",
+       "style": "brown",
+       "q": "Taksiciye bu tabelanın olduğu yeri gösteriyorsun. Nereye gitmek istiyorsun?",
+       "o": [
+        "Tren istasyonu",
+        "Havalimanı",
+        "Otel"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Vokzal: büyük tren istasyonu. Havalimanı АЭРОПОРТ (aeroport), otel ГОСТИНИЦА (gostinitsa) ya da ОТЕЛЬ olur."
+      }
+     ]
+    },
+    {
+     "id": "menu",
+     "title": "Menü ve pano",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Okuyarak sipariş",
+       "b": "Menüde ve kalkış panosunda yapacağın şey aynı: kelimeleri harf harf oku, tanıdığın kökü yakala. Şimdi gerçek gibi bir menü ve bir peron panosu."
+      },
+      {
+       "t": "cyr",
+       "mode": "menu",
+       "q": "Kahve istiyorsun",
+       "items": [
+        [
+         "КОФЕ",
+         "kahve",
+         "150 ₽"
+        ],
+        [
+         "ЧАЙ",
+         "çay",
+         "90 ₽"
+        ],
+        [
+         "СОК",
+         "meyve suyu",
+         "120 ₽"
+        ],
+        [
+         "ВОДА",
+         "su",
+         "70 ₽"
+        ]
+       ],
+       "a": 0,
+       "ex": "К-О-Ф-Е: kofe. Kahve.",
+       "b": "Garsona menüden göster.",
+       "title": "НАПИТКИ"
+      },
+      {
+       "t": "cyr",
+       "mode": "menu",
+       "q": "Çorba istiyorsun",
+       "items": [
+        [
+         "САЛАТ",
+         "salata",
+         "280 ₽"
+        ],
+        [
+         "СУП",
+         "çorba",
+         "250 ₽"
+        ],
+        [
+         "ПИЦЦА",
+         "pizza",
+         "450 ₽"
+        ],
+        [
+         "ПЕЛЬМЕНИ",
+         "mantı",
+         "390 ₽"
+        ]
+       ],
+       "a": 1,
+       "ex": "С-У-П: sup, yani çorba. Пельмени (pelmeni) de Rus mantısıdır.",
+       "title": "МЕНЮ"
+      },
+      {
+       "t": "cyr",
+       "mode": "menu",
+       "q": "Soçi trenin hangisi?",
+       "items": [
+        [
+         "МОСКВА",
+         "Moskova",
+         "08:15"
+        ],
+        [
+         "КАЗАНЬ",
+         "Kazan",
+         "09:40"
+        ],
+        [
+         "СОЧИ",
+         "Soçi",
+         "10:05"
+        ],
+        [
+         "САМАРА",
+         "Samara",
+         "11:30"
+        ]
+       ],
+       "a": 2,
+       "ex": "С-О-Ч-И: soçi. Saat 10:05.",
+       "b": "İstasyonda kalkış panosu. Soçi’ye gideceksin.",
+       "title": "ОТПРАВЛЕНИЕ"
+      },
+      {
+       "t": "cyr",
+       "mode": "menu",
+       "q": "İstasyondan çıkmak istiyorsun",
+       "items": [
+        [
+         "ПЛАТФОРМА 1",
+         "1. peron",
+         ""
+        ],
+        [
+         "ВЫХОД В ГОРОД",
+         "şehre çıkış",
+         ""
+        ],
+        [
+         "КАССА",
+         "gişe",
+         ""
+        ],
+        [
+         "ВХОД",
+         "giriş",
+         ""
+        ]
+       ],
+       "a": 1,
+       "ex": "В ГОРОД: şehre. Город (gorod) şehir demek; Novgorod “yeni şehir”.",
+       "b": "Hangi yön tabelasını izlersin?",
+       "title": "ВОКЗАЛ"
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Bulgaristan’da tabelalar da Kiril harfleriyle yazılır.",
+         "v": true,
+         "ex": "Bulgarca, Sırpça, Makedonca, Ukraynaca, Kazakça, Kırgızca, Moğolca da Kiril kullanır. Bazı harfler dile göre değişir: Bulgarcada Ъ, ı gibi okunur (БЪЛГАРИЯ: bılgariya)."
+        },
+        {
+         "s": "Kiril okuyabiliyorsan Rusça konuşabilirsin.",
+         "v": false,
+         "ex": "Okumak anlamak değildir. Ama uluslararası kelimeler, şehir adları ve tabelalar için okumak çoğu zaman yeter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Sınav",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "cyr",
+       "w": "АЭРОПОРТ",
+       "m": "havalimanı",
+       "q": "Yolculuk",
+       "ex": "Э = e: aeroport."
+      },
+      {
+       "t": "cyr",
+       "w": "ГОСТИНИЦА",
+       "m": "otel",
+       "q": "Konaklama",
+       "ex": "Г = g, Ц = ts: gostinitsa."
+      },
+      {
+       "t": "cyr",
+       "w": "ПАСПОРТ",
+       "m": "pasaport",
+       "q": "Sınır",
+       "ex": "П = p, Р = r: pasport."
+      },
+      {
+       "t": "cyr",
+       "mode": "sign",
+       "w": "ОТКРЫТО",
+       "style": "green",
+       "q": "Kapıda bu yazıyor",
+       "o": [
+        "Açık",
+        "Kapalı",
+        "Mola"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "ОТКРЫТО: otkrıto, açık."
+      },
+      {
+       "t": "cyr",
+       "mode": "menu",
+       "q": "Bira istiyorsun",
+       "items": [
+        [
+         "ВОДА",
+         "su",
+         "70 ₽"
+        ],
+        [
+         "ПИВО",
+         "bira",
+         "220 ₽"
+        ],
+        [
+         "МОЛОКО",
+         "süt",
+         "90 ₽"
+        ],
+        [
+         "КВАС",
+         "kvas",
+         "110 ₽"
+        ]
+       ],
+       "a": 1,
+       "ex": "П-И-В-О: pivo.",
+       "title": "НАПИТКИ"
+      },
+      {
+       "t": "cyr",
+       "mode": "drill",
+       "L": "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЭЮЯ",
+       "n": 20,
+       "need": 0.85,
+       "q": "Son tur",
+       "b": "Bütün alfabe, 20 harf.",
+       "ex": "Bu hızla tabelaları sokakta okuyabilirsin."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

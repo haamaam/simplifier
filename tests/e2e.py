@@ -26,6 +26,18 @@ def answer(pg, s):
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
         click('#main'); click('#main')
+    elif t == 'cyr':
+        m = s.get('mode', 'build')
+        if m == 'sign':
+            right = s['o'][s['a']]
+            for b in pg.query_selector_all('.opt'):
+                if b.inner_text().strip() == right: b.click(); break
+            click('#main')
+        elif m == 'menu': click(f'.krm[data-i="{s["a"]}"]')
+        elif m == 'drill': pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
+        else: pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._fill()}')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('cyr geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'tavla' and s.get('mode') == 'ask':
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
