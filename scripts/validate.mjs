@@ -337,7 +337,8 @@ function checkStep(where, s) {
       if (K.pzWin(K.pzRun(s, ['a']), s)) err(where, 'haggle: ilk fiyatı kabul etmek zaten yetiyor');
       break; }
     case 'cyr': {
-      const K = KRK(), mode = s.mode || 'build', SC = K.KRS[s.sc || 'ru']; if (!SC) { err(where, 'cyr: sc ru|gr'); break; } const MAP = SC.map, cyrOk = w => typeof w === 'string' && [...w].some(c => MAP[c] != null) && [...w].every(c => MAP[c] != null || /[ \-|.0-9!]/.test(c));
+      const K = KRK(), mode = s.mode || 'build', SC = K.KRS[s.sc || 'ru']; if (!SC) { err(where, 'cyr: sc ru|gr'); break; } const MAP = SC.map, isKo = c => c >= '\uAC00' && c <= '\uD7A3', cyrOk = w => typeof w === 'string' && (s.sc === 'ko' ? [...w].some(isKo) && [...w].every(c => isKo(c) || /[ \-|.0-9!]/.test(c)) : [...w].some(c => MAP[c] != null) && [...w].every(c => MAP[c] != null || /[ \-|.0-9!]/.test(c)));
+      if (mode === 'compose' && (s.sc !== 'ko' || !cyrOk(s.w) || !isStr(s.m))) err(where, 'cyr compose: sc ko, w, m');
       if (mode === 'build' || mode === 'sign') { if (!cyrOk(s.w)) err(where, 'cyr: w büyük Kiril harfleriyle olmalı'); }
       if (mode === 'build' && !isStr(s.m)) err(where, 'cyr: m (anlam) gerekli');
       if (mode === 'sign' && (!Array.isArray(s.o) || !(s.a >= 0 && s.a < s.o.length))) err(where, 'cyr sign: o ve a');
@@ -618,7 +619,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'darbuka', 'greek', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'darbuka', 'greek', 'hangul', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];
