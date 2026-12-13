@@ -26,6 +26,16 @@ def answer(pg, s):
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
         click('#main'); click('#main')
+    elif t == 'sql':
+        pg.evaluate('(sol)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._set(sol)}', s['sol'])
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('sql geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'sqlq':
+        right = s['o'][s['a']]
+        for b in pg.query_selector_all('.opt'):
+            if b.inner_text().strip() == right: b.click(); break
+        click('#main'); click('#main')
     elif t == 'haggle':
         pg.evaluate('(sol)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._run(sol)}', s['sol'])
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('haggle geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))

@@ -1,0 +1,757 @@
+{
+ "id": "sql-sorgu",
+ "title": "SQL: veriye soru sor",
+ "sub": "Bir şirketin müşteri, ürün ve sipariş tabloları önünde. Dokunarak sorgu kur, SQL metni canlı yazılsın, sonuç anında gelsin: süz, sırala, say, grupla, tabloları birleştir.",
+ "cat": "teknoloji",
+ "icon": "🗃️",
+ "theme": "lacivert",
+ "hero": "sql",
+ "flag": true,
+ "review": [
+  {
+   "k": "SELECT … FROM",
+   "v": "Hangi sütunlar, hangi tablodan."
+  },
+  {
+   "k": "WHERE",
+   "v": "Satırları süzer: sehir = 'Ankara' AND yas > 30."
+  },
+  {
+   "k": "ORDER BY … DESC, LIMIT",
+   "v": "Sırala, ilk birkaçını al: “en pahalı 3”."
+  },
+  {
+   "k": "COUNT, SUM, AVG",
+   "v": "Satırları tek sayıya indirir."
+  },
+  {
+   "k": "GROUP BY",
+   "v": "Her grup için ayrı hesap: şehir başına müşteri sayısı."
+  },
+  {
+   "k": "JOIN … ON",
+   "v": "İki tabloyu ortak sütundan birleştirir: siparisler.musteri_id = musteriler.id."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Süz ve sırala",
+   "desc": "SELECT, WHERE, ORDER BY",
+   "lessons": [
+    {
+     "id": "select",
+     "title": "Tablo ve SELECT",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Veritabanı bir tablo yığını",
+       "b": "Bir şirketin verisi tablolarda durur: **musteriler**, **urunler**, **siparisler**. Her satır bir kayıt, her sütun bir bilgi. SQL bu tablolara soru sormanın dilidir; bankalar, mağazalar, uygulamalar bu dili kullanır.\n\n`SELECT` hangi sütunları istediğini, `FROM` hangi tablodan olduğunu söyler. Sütunlara dokun; üstte SQL yazılır, altta sonuç gelir."
+      },
+      {
+       "t": "sql",
+       "q": "Müşteri listesi",
+       "b": "Sadece müşterilerin **adını** ve **şehrini** göster.",
+       "from": "musteriler",
+       "allow": [],
+       "sol": {
+        "sel": [
+         "ad",
+         "sehir"
+        ],
+        "from": "musteriler"
+       },
+       "ex": "SELECT ad, sehir: büyük tablodan sadece işine yarayan sütunlar."
+      },
+      {
+       "t": "sql",
+       "q": "Fiyat listesi",
+       "b": "Ürünlerin **adını** ve **fiyatını** göster.",
+       "from": "urunler",
+       "allow": [],
+       "sol": {
+        "sel": [
+         "ad",
+         "fiyat"
+        ],
+        "from": "urunler"
+       },
+       "ex": "Aynı sütun adı (ad) farklı tablolarda farklı şeyi anlatabilir: burada ürün adı."
+      },
+      {
+       "t": "guess",
+       "q": "“SELECT * FROM siparisler” kaç satır döndürür?",
+       "o": [
+        "Tablodaki sipariş sayısı kadar: 16",
+        "1",
+        "Sütun sayısı kadar: 6"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "* bütün sütunlar demek; satırları süzmez. Süzmek WHERE’in işi."
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "title": "WHERE ile süz",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Koşul",
+       "b": "`WHERE` satırları süzer: sadece koşulu tutan satırlar kalır. Metinler tırnak içinde yazılır: `sehir = 'Ankara'`. Sayılarla `>`, `<`, `>=`, `<=` kullanırsın. İki koşulu birden istemek için `AND`."
+      },
+      {
+       "t": "sql",
+       "q": "Ankara",
+       "b": "Ankara’daki müşterilerin **adını** göster.",
+       "from": "musteriler",
+       "allow": [
+        "where"
+       ],
+       "sol": {
+        "sel": [
+         "ad"
+        ],
+        "from": "musteriler",
+        "where": [
+         [
+          "sehir",
+          "=",
+          "Ankara"
+         ]
+        ]
+       },
+       "ex": "4 müşteri. Koşul olmadan 12 satır gelirdi."
+      },
+      {
+       "t": "sql",
+       "q": "40 yaş üstü",
+       "b": "**40 yaşından büyük** müşterilerin adını ve yaşını göster.",
+       "from": "musteriler",
+       "allow": [
+        "where"
+       ],
+       "sol": {
+        "sel": [
+         "ad",
+         "yas"
+        ],
+        "from": "musteriler",
+        "where": [
+         [
+          "yas",
+          ">",
+          40
+         ]
+        ]
+       },
+       "ex": "> 40, 40’ın kendisini almaz. 40 dahil olsun isteseydin >= yazardın."
+      },
+      {
+       "t": "sql",
+       "q": "Ucuz elektronik",
+       "b": "**Elektronik** kategorisinde **1.000 TL’den ucuz** ürünlerin adı ve fiyatı.",
+       "from": "urunler",
+       "allow": [
+        "where"
+       ],
+       "sol": {
+        "sel": [
+         "ad",
+         "fiyat"
+        ],
+        "from": "urunler",
+        "where": [
+         [
+          "kategori",
+          "=",
+          "Elektronik"
+         ],
+         [
+          "fiyat",
+          "<",
+          1000
+         ]
+        ]
+       },
+       "ex": "İki koşul AND ile: ikisini birden tutan satırlar kalır.",
+       "hint": "+ koşul ile ikinci bir koşul ekle."
+      },
+      {
+       "t": "sqlq",
+       "q": "Bu sorgu kaç satır döndürür?",
+       "sql": {
+        "sel": [
+         "ad"
+        ],
+        "from": "musteriler",
+        "where": [
+         [
+          "sehir",
+          "=",
+          "İstanbul"
+         ],
+         [
+          "yas",
+          ">=",
+          30
+         ]
+        ]
+       },
+       "o": [
+        "3",
+        "5",
+        "12",
+        "2"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "İstanbul’da 5 müşteri var; 30 ve üstü olanlar kalır. AND, satır sayısını hiç artırmaz, ancak azaltır.",
+       "show": 0,
+       "b": "Tabloya bakmadan düşün: İstanbul’daki müşterilerden 30 ve üstü olanlar."
+      }
+     ]
+    },
+    {
+     "id": "order",
+     "title": "Sırala ve sınırla",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "En…",
+       "b": "“En pahalı 3 ürün”, “en yeni sipariş” gibi sorular iki adımlıdır: `ORDER BY` ile sırala, `LIMIT` ile baştan kes. `DESC` büyükten küçüğe, yoksa küçükten büyüğe (`ASC`)."
+      },
+      {
+       "t": "sql",
+       "q": "En pahalı 3",
+       "b": "**En pahalı 3 ürünün** adı ve fiyatı, pahalıdan ucuza.",
+       "from": "urunler",
+       "allow": [
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "ad",
+         "fiyat"
+        ],
+        "from": "urunler",
+        "order": [
+         "fiyat",
+         "DESC"
+        ],
+        "limit": 3
+       },
+       "ex": "ORDER BY fiyat DESC, LIMIT 3.",
+       "ordered": 1,
+       "hint": "Önce fiyata göre büyükten küçüğe sırala, sonra ilk 3’ü al."
+      },
+      {
+       "t": "sql",
+       "q": "En genç",
+       "b": "**En genç müşterinin** adı ve yaşı.",
+       "from": "musteriler",
+       "allow": [
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "ad",
+         "yas"
+        ],
+        "from": "musteriler",
+        "order": [
+         "yas",
+         "ASC"
+        ],
+        "limit": 1
+       },
+       "ex": "Küçükten büyüğe sıralayıp ilk satırı aldın.",
+       "ordered": 1
+      },
+      {
+       "t": "sql",
+       "q": "Son siparişler",
+       "b": "**En son 5 siparişin** id’si, tutarı ve tarihi, en yeniden eskiye.",
+       "from": "siparisler",
+       "allow": [
+        "order",
+        "limit",
+        "where"
+       ],
+       "sol": {
+        "sel": [
+         "id",
+         "tutar",
+         "tarih"
+        ],
+        "from": "siparisler",
+        "order": [
+         "tarih",
+         "DESC"
+        ],
+        "limit": 5
+       },
+       "ex": "Tarihler yıl-ay-gün yazıldığı için metin olarak bile doğru sıralanır.",
+       "ordered": 1
+      },
+      {
+       "t": "mcq",
+       "q": "LIMIT 3 yazıp ORDER BY yazmazsan ne olur?",
+       "o": [
+        "Veritabanının o an verdiği sırayla rastgele 3 satır gelir; “en” sorusunun cevabı olmaz",
+        "En büyük 3 satır gelir",
+        "Hata verir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "LIMIT sadece keser. Hangi 3 satırın geleceğini ORDER BY belirler."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Hesapla ve birleştir",
+   "desc": "COUNT, SUM, GROUP BY, JOIN",
+   "lessons": [
+    {
+     "id": "agg",
+     "title": "Say, topla, ortala",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Satırlardan tek sayıya",
+       "b": "`COUNT(*)` satırları sayar, `SUM` toplar, `AVG` ortalama alır, `MIN` ve `MAX` en küçüğü ve en büyüğü bulur. “+ hesap ekle” ile seç. WHERE ile birlikte kullanınca önce süzer, sonra hesaplar."
+      },
+      {
+       "t": "sql",
+       "q": "Kaç sipariş?",
+       "b": "Toplam **kaç sipariş** var?",
+       "from": "siparisler",
+       "allow": [
+        "agg"
+       ],
+       "sol": {
+        "sel": [
+         "COUNT(*)"
+        ],
+        "from": "siparisler"
+       },
+       "ex": "COUNT(*): 16 satırı tek sayıya indirdi."
+      },
+      {
+       "t": "sql",
+       "q": "Ciro",
+       "b": "Bütün siparişlerin **toplam tutarı** ne?",
+       "from": "siparisler",
+       "allow": [
+        "agg",
+        "where"
+       ],
+       "sol": {
+        "sel": [
+         "SUM(tutar)"
+        ],
+        "from": "siparisler"
+       },
+       "ex": "SUM(tutar): şirketin bu dönemki cirosu."
+      },
+      {
+       "t": "sql",
+       "q": "Ankara’nın yaş ortalaması",
+       "b": "**Ankara’daki** müşterilerin **ortalama yaşı**.",
+       "from": "musteriler",
+       "allow": [
+        "agg",
+        "where"
+       ],
+       "sol": {
+        "sel": [
+         "AVG(yas)"
+        ],
+        "from": "musteriler",
+        "where": [
+         [
+          "sehir",
+          "=",
+          "Ankara"
+         ]
+        ]
+       },
+       "ex": "Önce Ankara süzüldü, sonra 4 yaşın ortalaması alındı: 33,5."
+      },
+      {
+       "t": "sql",
+       "q": "En pahalı sipariş",
+       "b": "Tek bir siparişte ödenen **en yüksek tutar**.",
+       "from": "siparisler",
+       "allow": [
+        "agg",
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "MAX(tutar)"
+        ],
+        "from": "siparisler"
+       },
+       "ex": "MAX(tutar). ORDER BY tutar DESC LIMIT 1 de aynı sayıyı bulur, ama bütün satırı getirir."
+      }
+     ]
+    },
+    {
+     "id": "group",
+     "title": "GROUP BY",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Her grup için ayrı",
+       "b": "`GROUP BY sehir` satırları şehirlere ayırır; COUNT, SUM, AVG her şehir için ayrı hesaplanır. SELECT’te grup sütunu ve hesaplar olur."
+      },
+      {
+       "t": "sql",
+       "q": "Şehir başına müşteri",
+       "b": "Her **şehirde kaç müşteri** var? Şehir ve sayı.",
+       "from": "musteriler",
+       "allow": [
+        "agg",
+        "group",
+        "order"
+       ],
+       "sol": {
+        "sel": [
+         "sehir",
+         "COUNT(*)"
+        ],
+        "from": "musteriler",
+        "group": "sehir"
+       },
+       "ex": "Dört şehir, dört satır. Excel’deki pivot tablonun yaptığı iş.",
+       "hint": "SELECT’te sehir ve COUNT(*), GROUP BY sehir."
+      },
+      {
+       "t": "sql",
+       "q": "Kategori fiyatları",
+       "b": "Her **kategorinin ortalama fiyatı**.",
+       "from": "urunler",
+       "allow": [
+        "agg",
+        "group",
+        "order"
+       ],
+       "sol": {
+        "sel": [
+         "kategori",
+         "AVG(fiyat)"
+        ],
+        "from": "urunler",
+        "group": "kategori"
+       },
+       "ex": "Kategori ve AVG(fiyat), GROUP BY kategori."
+      },
+      {
+       "t": "sql",
+       "q": "En kalabalık şehir",
+       "b": "**En çok müşterisi olan şehir** ve müşteri sayısı (tek satır).",
+       "from": "musteriler",
+       "allow": [
+        "agg",
+        "group",
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "sehir",
+         "COUNT(*)"
+        ],
+        "from": "musteriler",
+        "group": "sehir",
+        "order": [
+         "COUNT(*)",
+         "DESC"
+        ],
+        "limit": 1
+       },
+       "ex": "Grupla, sayıya göre büyükten küçüğe sırala, ilkini al. Üç adımı birleştirdin.",
+       "ordered": 1
+      },
+      {
+       "t": "mcq",
+       "q": "“SELECT sehir, ad, COUNT(*) FROM musteriler GROUP BY sehir” neden anlamsız?",
+       "o": [
+        "Bir şehirde birçok ad var; tek satıra hangisinin yazılacağı belli değil",
+        "COUNT ve GROUP BY birlikte kullanılmaz",
+        "sehir sütunu yok"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Grup başına tek satır çıkar. Grupta tek değeri olmayan bir sütun (ad) o satıra sığmaz. Çoğu veritabanı bu yüzden hata verir."
+      }
+     ]
+    },
+    {
+     "id": "join",
+     "title": "JOIN: tabloları birleştir",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Neden iki tablo?",
+       "b": "Siparişler tablosunda müşterinin adı yazmaz, sadece **musteri_id** vardır. Adı öğrenmek için siparişi **musteriler** tablosuyla birleştirirsin: `JOIN musteriler ON siparisler.musteri_id = musteriler.id`. Böylece her bilgi tek yerde durur; müşteri adını değiştirirsen her siparişte doğru görünür."
+      },
+      {
+       "t": "sql",
+       "q": "Siparişler ve isimler",
+       "b": "Her siparişin **tutarını** ve siparişi veren **müşterinin adını** göster.",
+       "from": "musteriler",
+       "allow": [
+        "join"
+       ],
+       "sol": {
+        "sel": [
+         "musteriler.ad",
+         "siparisler.tutar"
+        ],
+        "from": "musteriler",
+        "join": {
+         "t": "siparisler",
+         "a": "musteriler.id",
+         "b": "siparisler.musteri_id"
+        }
+       },
+       "ex": "ON koşulu, hangi satırın hangisiyle eşleşeceğini söyler: siparişteki musteri_id, müşterinin id’si.",
+       "hint": "JOIN’de siparisler’i seç; ON’da musteriler.id = siparisler.musteri_id olmalı."
+      },
+      {
+       "t": "sql",
+       "q": "Ayşe ne harcadı?",
+       "b": "**Ayşe’nin** siparişlerinin **toplam tutarı**.",
+       "from": "musteriler",
+       "allow": [
+        "join",
+        "where",
+        "agg"
+       ],
+       "sol": {
+        "sel": [
+         "SUM(siparisler.tutar)"
+        ],
+        "from": "musteriler",
+        "join": {
+         "t": "siparisler",
+         "a": "musteriler.id",
+         "b": "siparisler.musteri_id"
+        },
+        "where": [
+         [
+          "musteriler.ad",
+          "=",
+          "Ayşe"
+         ]
+        ]
+       },
+       "ex": "Birleştir, Ayşe’yi süz, topla: üç sipariş, 1.970 TL."
+      },
+      {
+       "t": "sql",
+       "q": "Kategori satışları",
+       "b": "Her **ürün kategorisinin toplam satış tutarı**.",
+       "from": "siparisler",
+       "allow": [
+        "join",
+        "group",
+        "agg",
+        "order"
+       ],
+       "sol": {
+        "sel": [
+         "urunler.kategori",
+         "SUM(siparisler.tutar)"
+        ],
+        "from": "siparisler",
+        "join": {
+         "t": "urunler",
+         "a": "siparisler.urun_id",
+         "b": "urunler.id"
+        },
+        "group": "urunler.kategori"
+       },
+       "ex": "Siparişleri ürünlerle birleştirip kategoriye göre grupladın. Yöneticilerin en çok sorduğu soru tipi.",
+       "hint": "FROM siparisler, JOIN urunler ON siparisler.urun_id = urunler.id."
+      },
+      {
+       "t": "mcq",
+       "q": "JOIN’de ON koşulunu yanlış sütunlarla yazarsan (ör. siparisler.id = musteriler.id) ne olur?",
+       "o": [
+        "Sorgu çalışır ama siparişler yanlış müşterilerle eşleşir; sonuç sessizce yanlış olur",
+        "Veritabanı hatayı fark eder ve durur",
+        "Hiç satır gelmez"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "En tehlikeli hata budur: sayılar gerçek gibi görünür. Birkaç satırı elle kontrol etmek iyi alışkanlıktır."
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Sınav: yöneticinin soruları",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "sql",
+       "q": "İstanbul cirosu",
+       "b": "**İstanbul’daki** müşterilerin siparişlerinin **toplam tutarı**.",
+       "from": "musteriler",
+       "allow": [
+        "join",
+        "where",
+        "agg",
+        "group",
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "SUM(siparisler.tutar)"
+        ],
+        "from": "musteriler",
+        "join": {
+         "t": "siparisler",
+         "a": "musteriler.id",
+         "b": "siparisler.musteri_id"
+        },
+        "where": [
+         [
+          "musteriler.sehir",
+          "=",
+          "İstanbul"
+         ]
+        ]
+       },
+       "ex": "JOIN + WHERE + SUM."
+      },
+      {
+       "t": "sql",
+       "q": "En iyi müşteri",
+       "b": "**En çok harcayan müşterinin** adı ve toplam harcaması (tek satır).",
+       "from": "musteriler",
+       "allow": [
+        "join",
+        "where",
+        "agg",
+        "group",
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "musteriler.ad",
+         "SUM(siparisler.tutar)"
+        ],
+        "from": "musteriler",
+        "join": {
+         "t": "siparisler",
+         "a": "musteriler.id",
+         "b": "siparisler.musteri_id"
+        },
+        "group": "musteriler.ad",
+        "order": [
+         "SUM(siparisler.tutar)",
+         "DESC"
+        ],
+        "limit": 1
+       },
+       "ex": "JOIN, GROUP BY, ORDER BY … DESC, LIMIT 1: dört parçalı bir rapor.",
+       "ordered": 1
+      },
+      {
+       "t": "sql",
+       "q": "Elektronik siparişleri",
+       "b": "**Elektronik** kategorisinden **kaç sipariş** verilmiş?",
+       "from": "siparisler",
+       "allow": [
+        "join",
+        "where",
+        "agg",
+        "group",
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "COUNT(*)"
+        ],
+        "from": "siparisler",
+        "join": {
+         "t": "urunler",
+         "a": "siparisler.urun_id",
+         "b": "urunler.id"
+        },
+        "where": [
+         [
+          "urunler.kategori",
+          "=",
+          "Elektronik"
+         ]
+        ]
+       },
+       "ex": "Siparişi ürünle birleştir, kategoriyi süz, say."
+      },
+      {
+       "t": "sql",
+       "q": "Şehir şehir harcama",
+       "b": "Her **şehrin** toplam harcaması, **en yüksekten** başlayarak.",
+       "from": "musteriler",
+       "allow": [
+        "join",
+        "where",
+        "agg",
+        "group",
+        "order",
+        "limit"
+       ],
+       "sol": {
+        "sel": [
+         "musteriler.sehir",
+         "SUM(siparisler.tutar)"
+        ],
+        "from": "musteriler",
+        "join": {
+         "t": "siparisler",
+         "a": "musteriler.id",
+         "b": "siparisler.musteri_id"
+        },
+        "group": "musteriler.sehir",
+        "order": [
+         "SUM(siparisler.tutar)",
+         "DESC"
+        ]
+       },
+       "ex": "Bu sorgu, Excel’de saatler sürecek bir raporu tek seferde çıkarır.",
+       "ordered": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

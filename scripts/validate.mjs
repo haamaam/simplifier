@@ -15,12 +15,13 @@ let RKK_ = null; const RKK = () => RKK_ ||= (() => { const src = readFileSync(ne
 let RNK_ = null; const RNK = () => RNK_ ||= (() => { const src = readFileSync(new URL('../src/mods/color.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RNCORE*/'), src.indexOf('/*RNCORE-END*/')) + ';return {RNP,rnMix,rnHexIn,rnCR,rnHsl};')(); })();
 let RBK_ = null; const RBK = () => RBK_ ||= (() => { const src = readFileSync(new URL('../src/mods/robot.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*RBCORE*/'), src.indexOf('/*RBCORE-END*/')) + ';return {rbWorld,rbRun,rbCount};')(); })();
 let DKK_ = null; const DKK = () => DKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sudoku.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*DKCORE*/'), src.indexOf('/*DKCORE-END*/')) + ';return {dkUnits,dkPeers,dkCands,dkCount,dkParse};')(); })();
+let QLK_ = null; const QLK = () => QLK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sql.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*QLCORE*/'), src.indexOf('/*QLCORE-END*/')) + ';return {QLDB,qlRun,qlSame,qlCols};')(); })();
 let PZK_ = null; const PZK = () => PZK_ ||= (() => { const src = readFileSync(new URL('../src/mods/haggle.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*PZCORE*/'), src.indexOf('/*PZCORE-END*/')) + ';return {pzRun,pzWin};')(); })();
 let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(new URL('../src/mods/cyr.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*KRCORE*/'), src.indexOf('/*KRCORE-END*/')) + ';return {KRMAP,krRead};')(); })();
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -286,6 +287,17 @@ function checkStep(where, s) {
       break; }
     case 'rate': if (!(s.sec >= 20 && s.sec <= 120)) err(where, 'rate: sec 20-120'); break;
     case 'reso': { const a = f => 2 + 12 / (1 + Math.pow((f - 6) / 2.2, 2)); if (!(s.min > 2 && s.min < 14)) err(where, 'reso: min 2-14'); else if (a(s.start || 14) >= s.min) err(where, 'reso: başlangıç zaten hedefte'); break; }
+    case 'sql': case 'sqlq': {
+      const K = QLK(), q = s.t === 'sql' ? s.sol : s.sql;
+      if (!q || !K.QLDB[q.from] || (q.join && !K.QLDB[q.join.t])) { err(where, 'sql: sorgu tablosu yok'); break; }
+      const cols = K.qlCols(K.QLDB, q), agg = /^(COUNT|SUM|AVG|MIN|MAX)\((\*|[\w.]+)\)$/;
+      const bad = [...(q.sel || []).map(x => { const m = x.match(agg); return m ? (m[2] === '*' ? null : m[2]) : x; }), ...(q.where || []).map(w => w[0]), q.group].filter(c => c && !cols.includes(c));
+      if (bad.length) { err(where, 'sql: bilinmeyen sütun ' + bad.join(', ')); break; }
+      let R; try { R = K.qlRun(K.QLDB, q); } catch (e) { err(where, 'sql: çalışmadı ' + e.message); break; }
+      if (!R.rows.length) err(where, 'sql: sonuç boş');
+      if (s.t === 'sql') { if (K.qlSame(K.qlRun(K.QLDB, s.start || { sel: [], from: q.from }), R, s.ordered)) err(where, 'sql: başlangıç zaten doğru'); if (s.from !== q.from && !(s.tables || []).includes(q.from)) err(where, 'sql: sol başka tablodan'); }
+      else if (!Array.isArray(s.o) || !(s.a >= 0 && s.a < s.o.length)) err(where, 'sqlq: o ve a');
+      break; }
     case 'haggle': {
       const K = PZK();
       if (!['buy', 'sell'].includes(s.role) || !(s.ask > 0 && s.res > 0 && s.r > 0) || (s.goal == null && s.alt == null)) { err(where, 'haggle: role, ask, res, r, goal ya da alt'); break; }
@@ -575,7 +587,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];
