@@ -41,53 +41,50 @@
    "lessons": [
     {
      "id": "kadro",
-     "title": "Kadro",
-     "tag": "Öğren",
+     "title": "Kim ne iş yapar?",
+     "tag": "Yap",
      "mins": 7,
      "steps": [
       {
-       "t": "guess",
-       "q": "İlk grubunu kuruyorsun. Üye seçerken en çok neye bakarsın?",
+       "t": "info",
+       "h": "Dört iş",
+       "b": "Bir grupta enstrümandan önce **iş** vardır:\n\n- **Davul** zamanı tutar.\n- **Bas** davulla akorların arasını doldurur, zemini verir.\n- **Gitar ya da klavye** akorları çalar, şarkının rengini verir.\n- **Vokal** melodiyi taşır, dinleyen onu takip eder.\n\nBir iş boş kalırsa enstrüman sayısı kaç olursa olsun eksik duyulur."
+      },
+      {
+       "t": "bnloop",
+       "q": "Birini sustur, ne kaybolduğunu dinle",
+       "b": "Grubu çal, sonra üyeleri sırayla sustur."
+      },
+      {
+       "t": "bnloop",
+       "q": "Kim gelmemiş?",
+       "b": "Dinle ve eksik işi bul. Kulaklıkla daha kolay.",
+       "miss": "bs",
        "o": [
-        "En iyi çalana",
-        "Düzenli gelen, aynı müziği seven, sözünü tutan birine",
-        "En çok ekipmanı olana",
-        "Sosyal medyada en çok takipçisi olana"
+        "Davul",
+        "Bas",
+        "Gitar",
+        "Melodi"
        ],
        "a": 1,
-       "sh": 1,
-       "ex": "Grupların çoğu yetenek yüzünden değil, provaya gelmeyen ya da başka müzik isteyen üye yüzünden dağılır. Orta seviye ama düzenli bir müzisyen, parlak ama gelmeyen birinden iyidir."
+       "ex": "Nabız, akor ve melodi yerinde ama altı boş. Basçısız gruplar bu yüzden ince duyulur; klavyecinin sol eli bu işi üstlenebilir."
       },
       {
        "t": "info",
-       "h": "Roller",
-       "b": "**Davul + bas**: ritim bölümü, grubun omurgası. İkisi birlikte otururlarsa grup “sıkı” duyulur.\n**Gitar / klavye**: armoni ve ana figürler.\n**Vokal**: şarkının kendisi; seyircinin takip ettiği ses.\n\nİlk dört-beş kişide biri **organizatör** olsun: prova saatini, stüdyoyu, iletişimi o tutsun."
+       "h": "Davul ve bas kilitlenir",
+       "b": "Bas notaları davulun vuruşlarıyla **aynı anda** gelmeli. Az gecikse bile grup dağınık duyulur, çoğu kişi nedenini bulamaz.\n\nÇözüm: ikisi o bölümü yalnız, yavaş ve metronomla çalar. Üye denerken de uzun solo yerine birlikte 2–3 şarkı çalmak bunu gösterir."
       },
       {
-       "t": "mcq",
-       "q": "Prova ortasında davulcu ile basçı aynı yerde hep ayrışıyor. Önce ne yaparsınız?",
+       "t": "bnloop",
+       "q": "Hangisinde bas geç kalıyor?",
+       "b": "İki kaydı da dinle. Basın davulla aynı anda gelip gelmediğine bak.",
+       "late": "B",
        "o": [
-        "Gitarlar daha yüksek çalsın, kapatsın",
-        "Davul ve bas o bölümü yalnız, yavaş ve metronomla çalsın",
-        "Şarkıyı setten çıkarın",
-        "Basçı davula değil vokale baksın"
+        "A",
+        "B"
        ],
        "a": 1,
-       "sh": 1,
-       "ex": "Ritim bölümü oturmadan üstüne eklenen her şey sallanır. İkisi tek başına kilitlenince grup da kilitlenir."
-      },
-      {
-       "t": "mcq",
-       "q": "Davulcu adayıyla ilk buluşmada en iyi deneme?",
-       "o": [
-        "Ondan uzun bir davul solosu istemek",
-        "Önceden belirlenmiş 2-3 şarkıyı birlikte çalmak",
-        "Sadece sohbet",
-        "Hangi markayı çaldığını sormak"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Solo, grup içinde çalmayı göstermez. Birlikte çalınca hem tempo tutmayı hem dinlemeyi hem de anlaşmayı görürsün."
+       "ex": "Aradaki fark saniyenin onda biri kadar. Prova kaydını dinlerken ilk bakacağın yer burası."
       }
      ]
     },
@@ -98,17 +95,9 @@
      "mins": 8,
      "steps": [
       {
-       "t": "guess",
-       "q": "Yeni grubun ilk ayında en mantıklı prova yeri?",
-       "o": [
-        "Hemen davul seti ve ses sistemi alıp garajda başlamak",
-        "Saatlik prova stüdyosu kiralamak: davul, amfi ve ses sistemi içinde",
-        "Evde kulaklıkla, ayrı ayrı",
-        "Mekân bulana kadar beklemek"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Grup tutar mı belli değilken on binlerce liralık ekipman riskli. Stüdyo; yalıtım, davul, amfi ve ses sistemi demek."
+       "t": "info",
+       "h": "Önce kirala",
+       "b": "Prova stüdyosunun saatlik ücretine davul, amfiler, ses sistemi ve yalıtım dahildir. Bu yüzden yeni gruplar büyük ekipmanı genelde sonra alır.\n\nKendinin olması iyi olanlar küçüktür: **mikrofon, kablo, kulak tıkacı**."
       },
       {
        "t": "bnkit",
@@ -228,30 +217,37 @@
        ]
       },
       {
+       "t": "info",
+       "h": "Sahne mikrofonu, stüdyo mikrofonu",
+       "b": "**Dinamik** mikrofon çoğunlukla yakındaki sesi alır. **Kondenser** çok hassastır, uzaktaki sesi de alır.\n\nSessiz stüdyoda hassasiyet iyidir. Gürültülü odada mikrofon davulu ve hoparlörü de toplar."
+      },
+      {
        "t": "mcq",
-       "q": "Sahnede vokal için hangi mikrofon?",
+       "q": "Evde, sessiz odada fısıltıya yakın bir vokal kaydedeceksiniz. Elinizde ikisi de var.",
        "o": [
-        "Kondenser: daha hassas, daha iyi",
-        "Dinamik: yalnız ağzının önündeki sesi alır, gürültülü sahnede ötmeye karşı dirençli",
-        "Fark etmez",
-        "Telefon mikrofonu"
+        "Dinamik: sahnede işe yaradı, burada da yarar",
+        "Kondenser: ortam sessiz, ince ayrıntıyı yakalar",
+        "İkisi de olmaz, önce amfi gerekir"
        ],
        "a": 1,
        "sh": 1,
-       "ex": "Kondenser stüdyoda harika; sahnede davulu, amfiyi, monitörü de toplar ve kolay öter."
+       "ex": "Doğru mikrofon işe göre değişir. Aynı kondenser prova odasında davulu vokalin üstüne yazardı."
       },
       {
-       "t": "guess",
-       "q": "Prova odasında ses 100 dB civarı. Korumasız kulak ne kadar sürede hasar riskine girer?",
-       "o": [
-        "8 saat",
-        "2 saat",
-        "Yaklaşık 15 dakika",
-        "Hiç girmez, alışılır"
-       ],
-       "a": 2,
-       "sh": 1,
-       "ex": "İş sağlığı sınırları 85 dB’de 8 saati verir; her 3 dB süreyi yarıya indirir. 100 dB’de yaklaşık 15 dakika. Kulak çınlaması hasarın işaretidir; kalıcı olabilir."
+       "t": "info",
+       "h": "Kulağın süresi",
+       "b": "Yaygın iş güvenliği ölçüsü: **85 dB’de günde 8 saat**. Ses her **3 dB** arttığında güvenli süre **yarıya** iner.\n\n88 dB’de 4 saat, 91 dB’de 2 saat. Prova odaları bunun çok üstüne çıkabilir."
+      },
+      {
+       "t": "estimate",
+       "q": "Prova odası 97 dB. Tıkaçsız güvenli süre kaç dakika?",
+       "min": 0,
+       "max": 240,
+       "step": 5,
+       "answer": 30,
+       "tol": 5,
+       "unit": "dk",
+       "ex": "85 → 97 arası 12 dB, yani dört kez yarıya: 8 saat → 4 → 2 → 1 → 30 dakika. 15 dB kısan bir tıkaç, 97’yi 82’ye indirir."
       }
      ]
     },
@@ -259,65 +255,40 @@
      "id": "prova",
      "title": "Verimli prova",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 7,
      "steps": [
       {
-       "t": "order",
-       "q": "İyi bir 3 saatlik provanın sırası?",
-       "items": [
-        "Kurulum ve aynı akort cihazıyla akort",
-        "Isınma: herkesin bildiği bir parça",
-        "Dağılan bölümleri tek tek, yavaş çalışmak",
-        "Parçaları baştan sona, durmadan çalmak",
-        "Son parçayı telefonla kaydetmek"
-       ],
-       "ex": "Isınmadan zor yere girmek moral bozar; sona hiç tam çalma bırakmamak da sahne alışkanlığını öldürür."
+       "t": "info",
+       "h": "Baştan çalma tuzağı",
+       "b": "Şarkı hep aynı geçişte dağılıyorsa baştan çalmak o geçişi turda yalnız **bir kez** çalıştırır. Yalnız o iki ölçüyü döngüye alırsanız on dakikada onlarca kez çalışırsınız.\n\nSıra: akort → bilinen bir parçayla ısınma → zor yerler, yavaş → baştan sona çalma → kayıt."
+      },
+      {
+       "t": "estimate",
+       "q": "Şarkı 4 dakika, sorunlu geçiş 5 saniye. 20 dakikada yalnız geçişi döndürürsen, baştan çalmaya göre kaç kat fazla tekrar olur?",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "answer": 48,
+       "tol": 6,
+       "unit": "kat",
+       "ex": "Baştan çalarak 5 tekrar, döngüyle 240. Yani 48 kat."
+      },
+      {
+       "t": "info",
+       "h": "Kayıt, dışarıdaki kulak",
+       "b": "Çalarken kendi partine odaklanırsın, bütünü duyamazsın. Telefonu odanın karşısına koyup son parçayı kaydetmek, kimin fazla bastırdığını ve temponun nerede kaydığını gösterir."
       },
       {
        "t": "mcq",
-       "q": "Şarkıyı on kez baştan çaldınız; hep köprüye geçişte dağılıyor. Ne yaparsınız?",
+       "q": "Kayıtta şarkı 100 vuruşla başlayıp 112 ile bitiyor. Herkes “ben tam çaldım” diyor. Sonraki provada neyi denersiniz?",
        "o": [
-        "On kez daha baştan",
-        "Yalnız geçişin iki ölçüsünü, metronomla yavaştan hızlanarak tekrar",
-        "Köprüyü çıkarın",
-        "Herkes evde çalışsın, provada başka şarkıya geçin"
+        "Amfilerin sesini açmayı",
+        "Davulcuya kulaklıktan metronom verip aynı parçayı yeniden kaydetmeyi",
+        "Şarkıyı daha hızlı bir tempoda çalmayı"
        ],
        "a": 1,
        "sh": 1,
-       "ex": "Zor yer her baştan çalışta yalnız bir kez geliyor. Döngü kurunca on dakikada yüzlerce tekrar olur."
-      },
-      {
-       "t": "guess",
-       "q": "Provayı telefonla kaydetmek neden bu kadar işe yarar?",
-       "o": [
-        "Sosyal medya için",
-        "Çalarken kendini başka duyuyorsun: tempo kayması, kimin bastırdığı, yanlış akorlar kayıtta belli olur",
-        "Hatıra",
-        "Yasal zorunluluk"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Çalan kişi kendi partisine odaklanır, bütünü duyamaz. Kayıt, grubun dışarıdan nasıl duyulduğunu gösterir."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Herkesin kendi akort cihazıyla akort etmesi yeterlidir.",
-         "v": false,
-         "ex": "Farklı cihazlar az da olsa farklı referans tutabilir; tek cihaz, tek referans."
-        },
-        {
-         "s": "Metronom, sahnede değil yalnız provada işe yarar.",
-         "v": false,
-         "ex": "Davulcu sahnede de kulakta metronomla çalabilir; heyecanla hızlanmayı önler."
-        },
-        {
-         "s": "Provaya hazırlıksız gelmek tüm grubun saatini harcar.",
-         "v": true,
-         "ex": "Partisini evde çalışmak provayı bir araya gelme yeri yapar."
-        }
-       ]
+       "ex": "Birlikte hızlanınca kimse fark etmez, çünkü herkes birbirine uyar. Dışarıdan sabit bir ölçü gerekir."
       }
      ]
     }
@@ -460,9 +431,14 @@
     {
      "id": "para",
      "title": "Para ve anlaşmalar",
-     "tag": "Öğren",
-     "mins": 9,
+     "tag": "Yap",
+     "mins": 8,
      "steps": [
+      {
+       "t": "info",
+       "h": "İki tür anlaşma",
+       "b": "**Sabit ücret**: kaç kişi gelirse gelsin aynı para.\n**Kapı anlaşması**: gelir bilete bağlı. Mekân genelde önce kendi payını (ilk şu kadar bilet) alır, kalanı yüzdeyle bölüşür.\n\nHangisinin iyi olduğu, gerçekte kaç kişi gelebileceğine bağlı."
+      },
       {
        "t": "estimate",
        "q": "Kapı anlaşması: bilet 300 ₺. Mekân ilk 50 bileti alıyor, sonrasının %70’i grubun. 120 kişi geldi. Grup kaç ₺ alır?",
@@ -478,89 +454,54 @@
        "t": "mcq",
        "q": "Aynı mekân seçenek de sunuyor: kapı anlaşması yerine sabit 10.000 ₺. Gerçekçi tahminin 80 kişi. Hangisi?",
        "o": [
-        "Kapı anlaşması, her zaman daha çok kazandırır",
-        "Sabit ücret: 80 kişide kapıdan (80 − 50) × 300 × 0,7 = 6.300 ₺ çıkar",
-        "Fark etmez",
-        "Hiçbiri, ücretsiz çalınır"
+        "Kapı anlaşması: 80 kişiden 16.800 ₺ gelir",
+        "Sabit ücret: kapıdan 6.300 ₺ gelir",
+        "Kapı anlaşması: 80 kişiden 11.700 ₺ gelir"
        ],
        "a": 1,
        "sh": 1,
-       "ex": "Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
+       "ex": "(80 − 50) × 300 × 0,7 = 6.300 ₺. İlk 50 bileti unutursan 16.800 çıkar ve yanlış anlaşmayı seçersin. Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
+      },
+      {
+       "t": "estimate",
+       "q": "Kapı anlaşması, 10.000 ₺ sabit ücreti kaç kişiden sonra geçer?",
+       "min": 50,
+       "max": 200,
+       "step": 1,
+       "answer": 98,
+       "tol": 4,
+       "unit": "kişi",
+       "ex": "Fazladan her kişi 300 × 0,7 = 210 ₺ getirir. 10.000 ÷ 210 ≈ 48; ilk 50 kişiyle birlikte 98. Teklif gelince ilk hesaplanacak sayı bu."
+      },
+      {
+       "t": "info",
+       "h": "Şarkı kimin?",
+       "b": "Söz ve müziği yazan kişi eserin sahibidir. Grupta çalmak tek başına pay vermez; pay için **anlaşma** gerekir. Birçok grup “her şarkı eşit bölünür” diye yazılı bir metin yapar.\n\nTürkiye’de eser sahipleri MESAM ya da MSG gibi meslek birliklerine üye olup eserlerini bildirebilir; eser çalındıkça telif toplanır."
       },
       {
        "t": "mcq",
-       "q": "Konserden 14.700 ₺ geldi. Stüdyo ve taşıma 4.700 ₺ tuttu. Dört kişi nasıl paylaşır?",
+       "q": "Sözü ve müziği Ece yazdı, Can gitar solosunu çaldı. Grup yazılı bir şey yapmadı. Şarkı bir dizide kullanılıyor. Beste payı için kimin güçlü hakkı var?",
        "o": [
-        "Şarkıları yazan daha çok alır, masrafları diğerleri öder",
-        "Önce masraf düşülür, kalan 10.000 ₺ eşit: kişi başı 2.500 ₺; kural önceden yazılır",
-        "Organizatör hepsini tutar",
-        "Herkes kendi getirdiği seyirci kadar alır"
+        "Ece: eseri o yazdı. Can’ın hakkı kayıttaki icrasıyla ilgili",
+        "İkisinin eşit: ikisi de kayıtta",
+        "Dizinin yapımcısının"
        ],
-       "a": 1,
+       "a": 0,
        "sh": 1,
-       "ex": "Ortak kasa ve yazılı kural sonradan kavgayı önler. Şarkı yazarlığı ise ayrı bir gelirdir."
-      },
-      {
-       "t": "guess",
-       "q": "Bir şarkının sözünü ve melodisini gitarist yazdı; diğerleri düzenlemede çok katkı verdi. Şarkının telif hakkı kimin?",
-       "o": [
-        "Grubun, eşit",
-        "Yazanın; diğerleri ancak önceden anlaşılırsa pay alır",
-        "Mekânın",
-        "İlk çalanın"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Telif, eseri yaratana aittir. Birçok grup “her şarkı eşit bölünür” diye anlaşır; ama bunu yazılı yapmak gerekir. Eserleri bir meslek birliğine (Türkiye’de MESAM, MSG) kaydettirmek, çalındıkça gelir getirir."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Grup adını seçmeden önce aynı adı kullanan başka grup var mı bakmak gerekir.",
-         "v": true,
-         "ex": "Dijital platformlarda ve sosyal medyada karışıklık, ileride ad değiştirme zorunluluğu getirebilir."
-        },
-        {
-         "s": "Sözlü anlaşma yeter, arkadaşız.",
-         "v": false,
-         "ex": "Ayrılan üye, ekipman, ortak kasa, şarkı payı: yazılı kısa bir metin dostluğu korur."
-        }
-       ]
+       "ex": "Eser ve icra ayrı haklardır. Can solosuyla besteye gerçekten katkı yaptığını düşünüyorsa bunu önceden yazıya dökmeleri gerekirdi."
       }
      ]
     },
     {
      "id": "konser",
      "title": "İlk konser",
-     "tag": "Öğren",
-     "mins": 8,
+     "tag": "Yap",
+     "mins": 6,
      "steps": [
       {
-       "t": "mcq",
-       "q": "Sound check sırası nasıl olmalı?",
-       "o": [
-        "Önce vokal, en son davul",
-        "Önce davul, sonra bas, gitarlar, klavye; en son vokal ve tüm grup",
-        "Herkes aynı anda",
-        "Sound check gereksiz"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Temelden yukarı: en yüksek ve en çok kanallı olan davul önce oturur, vokal en son onun üstüne yerleşir."
-      },
-      {
-       "t": "mcq",
-       "q": "45 dakikalık ilk konserin setlistini nasıl kurarsın?",
-       "o": [
-        "En yavaş şarkıyla aç, en hızlıyla kapa",
-        "Güçlü ve tanıdık bir parçayla aç, ortada tempoyu bir kez düşür, en güçlüsünü sona sakla",
-        "Rastgele",
-        "Tüm yeni şarkıları arka arkaya"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "İlk 2 dakika seyircinin kalıp kalmayacağını belirler. Sona en iyi şarkı: insanlar onu hatırlar."
+       "t": "info",
+       "h": "Teknisyene bir sayfa",
+       "b": "Konserden önce mekâna tek sayfa yollanır: sahnede **kim nerede** duruyor ve **her enstrüman nasıl bağlanıyor**.\n\nBas ve klavyenin kablosu uzaktaki masaya **DI kutusu** ile gider: sinyali uzun yola uygun hâle getirir. Akustik sesler (vokal, davul) mikrofon ister."
       },
       {
        "t": "match",
@@ -586,17 +527,22 @@
        "ex": "Giriş listesi ve sahne planı ses teknisyeninin işini yarıya indirir; sound check süreniz kısalır."
       },
       {
-       "t": "mcq",
-       "q": "Mekân sahibi “kaç kişi getirirsiniz?” diye soruyor. İlk konser için doğru yaklaşım?",
-       "o": [
-        "Abartılı bir sayı söylemek",
-        "Gerçekçi sayı + afiş, etkinlik sayfası, her üyenin kendi çevresine kişisel davet",
-        "Hiç tanıtım yapmamak, mekânın işi",
-        "Ücretsiz bilet dağıtmak, kimse gelmezse olur"
+       "t": "info",
+       "h": "Sound check aşağıdan yukarı",
+       "b": "Ses alttan kurulur: önce **davul**, üstüne **bas**, sonra **akorlar**, en son **vokal**. Her adımda yeni ses, altındakilere göre ayarlanır. Sonunda hep birlikte bir parça çalınır.\n\nSetlistte de yaygın bir düzen var: güçlü bir açılış, ortada bir nefes, en bilineni sona."
+      },
+      {
+       "t": "order",
+       "q": "Masadasın. Kanalları açma sırasını kur.",
+       "items": [
+        "Kick davul",
+        "Davulun geri kalanı",
+        "Bas",
+        "Gitar ve klavye",
+        "Vokal",
+        "Bütün grup, bir parça"
        ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Küçük mekânlar gelecek konserleri, getirdiğiniz seyirciye göre verir. Sözünü tutan grup tekrar çağrılır."
+       "ex": "Vokal en son gelir, çünkü hepsinin üstünde duyulması gerekir. Küçük mekânda vokal yer bulamazsa alttakiler kısılır."
       }
      ]
     }

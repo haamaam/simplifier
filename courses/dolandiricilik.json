@@ -42,16 +42,9 @@
           "mins": 7,
           "steps": [
             {
-              "t": "guess",
-              "q": "Bir web adresinin gerçekte kime ait olduğunu adresin neresi söyler?",
-              "o": [
-                "Uzantının (.com, .com.tr) hemen solundaki ad",
-                "En baştaki kelime",
-                "Adreste geçen en tanıdık isim"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Dolandırıcılar tanıdık ismi adresin başına ya da ortasına koyar. Sahibi ise hep sondaki .com, .net, .com.tr gibi uzantının hemen solundadır."
+              "t": "info",
+              "h": "Adresin sahibi nerede yazar?",
+              "b": "Bir web adresinin sahibi, **.com, .net, .com.tr gibi uzantının hemen solundaki** addır.\n\nbanka.giris-onay.com adresinin sahibi banka değil, **giris-onay**’dır. Dolandırıcılar tanıdık ismi başa ya da ortaya koyar."
             },
             {
               "t": "url",

@@ -6,7 +6,10 @@
             wedge behind the mic, in the cardioid's null). s.goal {clar, mon, max, hear:[keys]}.
             s.allow the controls shown (gt bs ky vo mon rods wedge).
      bnkit  pick gear from s.items [{n,p,tags,d}] under s.goal.budget covering s.goal.need tags.
-     bot: s._set(state) for bnmix; s._sel(indices) for bnkit.                            */
+     bnloop a synthesised 2-bar band loop. Explore (default): mute each player, read what vanished; Devam
+            opens after all four were muted once. s.miss = the silent player → question with s.o/s.a.
+            s.late: two versions A/B, the bass drags in s.late ('A'|'B'); question with s.o/s.a.
+     bot: bnloop s._skip() explores all; s._set(state) for bnmix; s._sel(indices) for bnkit.                            */
 /*BNCORE*/
 const BNMID={dr:0.3,gt:0.65,bs:0.15,ky:0.5,vo:0.8};
 function bnP(db){return Math.pow(10,db/10);}function bnDb(p){return p>0?10*Math.log10(p):-99;}
@@ -76,4 +79,25 @@ R.bnkit=function(s){const id=++BNSID,G=s.goal,IT=s.items;let sel=new Set(),tries
     if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:r.miss.length?`Eksik: ${r.miss.map(t=>NEED[t]||t).join(', ')}`:`Bütçe ${fmtN(r.tot-G.budget)} ₺ aşıldı`,x:fmt(s.why||'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Listeyi düzelt',on:()=>bar({main:{l:'Bu listeyle başla',on:chk}})}});};
   s._sel=a=>{sel=new Set(a);draw();};
   draw();bar({main:{l:'Bu listeyle başla',on:chk}});};
+/* loop */
+const BNW={dr:['🥁','Davul','Zaman kayboldu: herkes çalıyor ama nabız yok, parça havada duruyor.'],bs:['🎸','Bas','Zemin gitti: ses inceldi, davulla akorların arası boşaldı.'],gt:['🎶','Gitar','Dolgu gitti: melodi tek başına kaldı, şarkının rengi (akorlar) yok.'],vo:['🎤','Melodi','Şarkı altyapıya döndü: akılda kalacak şey yok.']};
+const BNCH=[[45,[57,60,64]],[41,[53,57,60]],[48,[55,60,64]],[43,[55,59,62]]],BNMEL=[76,0,74,72,0,72,74,0,69,0,72,69,0,67,69,0,67,0,72,76,0,74,72,0,74,0,71,67,0,71,74,0];
+const bnHz=m=>440*2**((m-69)/12);
+function bnPlay(el,mute,lag){if(!A())return null;const bus=newBus(),step=60/104/2,G={};for(const k of ['dr','bs','gt','vo']){G[k]=ac.createGain();G[k].gain.value=mute[k]?0:1;G[k].connect(bus);}
+  let i=0,t=ac.currentTime+0.1;const tick=()=>{if(!document.body.contains(el)){stop();return;}while(t<ac.currentTime+0.35){const b=i%8,c=BNCH[Math.floor(i/8)%4];
+      nz(t,7000,0.12,0.04,G.dr);if(b===0||b===3||b===4)osc(t,'sine',130,50,0.75,0.22,G.dr);if(b===2||b===6)nz(t,1500,0.35,0.13,G.dr);
+      if(b!==7){const f=bnHz(c[0]);osc(t+(lag||0),'sawtooth',f,0,0.13,0.2,G.bs);osc(t+(lag||0),'triangle',f*2,0,0.16,0.2,G.bs);}
+      if(b===0||b===3||b===6)c[1].forEach(n=>osc(t,'triangle',bnHz(n),0,0.09,0.3,G.gt));
+      const m=BNMEL[i%32];if(m)osc(t,'square',bnHz(m),0,0.06,0.26,G.vo);i++;t+=step;}};
+  tick();const iv=setInterval(tick,120);let on=true;const stop=()=>{if(!on)return;on=false;clearInterval(iv);bus.gain.value=0;};return{G,stop,set:(k,v)=>{G[k].gain.setTargetAtTime(v?0:1,ac.currentTime,0.01);}};}
+R.bnloop=function(s){const id=++BNSID;let pl=null;const K=['dr','bs','gt','vo'];
+  const head=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}`;
+  if(s.o){const {o,a}=shuf(s),ab=!!s.late;const btn=(l,v)=>`<button class="drl bnp" data-v="${v}">▶ ${l}</button>`;
+    choice(o,a,s.ex,head+(ab?btn('A','A')+btn('B','B'):btn('Dinle','x')),()=>{stage.querySelectorAll('.bnp').forEach(e=>e.onclick=()=>{const was=e.classList.contains('on');if(pl){pl.stop();pl=null;}stage.querySelectorAll('.bnp').forEach(x=>x.classList.remove('on'));if(was)return;pl=bnPlay(e,s.miss?{[s.miss]:1}:{},ab&&e.dataset.v===s.late?0.11:0);e.classList.add('on');});});return;}
+  const mute={},seen=new Set();stage.innerHTML=head+`<button class="drl" id="bnpl">▶ Grubu çal</button><div class="bnpp">${K.map(k=>`<button data-k="${k}"><span>${BNW[k][0]}</span><b>${BNW[k][1]}</b><small>çalıyor</small></button>`).join('')}</div><p class="bnsay" id="bnsay">Önce çal, sonra birine dokunup sustur.</p>`;
+  const done=()=>bar({main:{l:'Devam',on:()=>{if(pl)pl.stop();cur.done++;next();}}});
+  $('bnpl').onclick=()=>{if(pl){pl.stop();pl=null;$('bnpl').textContent='▶ Grubu çal';}else{pl=bnPlay($('bnpl'),mute);$('bnpl').textContent='■ Durdur';}};
+  stage.querySelectorAll('.bnpp button').forEach(b=>b.onclick=()=>{if(BNSID!==id)return;const k=b.dataset.k;if(!pl)$('bnpl').onclick();mute[k]=!mute[k];b.classList.toggle('off',mute[k]);b.querySelector('small').textContent=mute[k]?'sustu':'çalıyor';if(pl)pl.set(k,mute[k]);if(mute[k]){seen.add(k);$('bnsay').textContent=BNW[k][2];}else $('bnsay').textContent=`${BNW[k][1]} geri geldi.`;if(seen.size===4)done();});
+  s._skip=()=>{stage.querySelectorAll('.bnpp button').forEach(b=>b.click());};
+  bar({main:{l:'Dördünü de sustur',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
 HERO.band={html:()=>`<div class="hbn">${bnStage(bnState({rods:false}))}</div>`,bind:()=>{}};

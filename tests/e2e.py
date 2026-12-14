@@ -40,6 +40,15 @@ def answer(pg, s):
             else: pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
             if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('darb geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
             click('#main')
+    elif t == 'bnloop' and not s.get('o'):
+        pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}'); click('#main')
+    elif t == 'bnloop':
+        for e in pg.query_selector_all('.bnp'): e.click()
+        for b in pg.query_selector_all('.opt'):
+            if b.inner_text().strip() == s['o'][s['a']]: b.click(); break
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('bnloop geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t in ('gzmap', 'gzlift', 'gzmkt'):
         if t == 'gzmap': pg.evaluate('(r)=>document.querySelector(`#gzm [data-r="${r}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true}))', s['ask'])
         else:
@@ -501,7 +510,7 @@ try:
         if only and not played: fails.append(f'filtre "{only}" hiçbir kursla eşleşmedi')
         if not only:
             pg.evaluate('localStorage.clear()'); pg.goto(URL + '#'); pg.goto(URL + '#fotograf'); pg.wait_for_selector('.node.now'); pg.click('.node.now')
-            pg.click('.opt'); pg.click('#main'); pg.screenshot(path=str(shots / '2-tahmin.png'))
+            pg.screenshot(path=str(shots / '2-tahmin.png'))
         b.close()
 finally:
     srv.terminate()

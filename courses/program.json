@@ -42,16 +42,9 @@
           "mins": 8,
           "steps": [
             {
-              "t": "guess",
-              "q": "Robot doğuya (sağa) bakıyor. “Sağa dön, sağa dön” dersen nereye bakar?",
-              "o": [
-                "Batıya (sola)",
-                "Güneye (aşağı)",
-                "Doğuya"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "İki kez sağa dönmek geri dönmektir. Robotun yönünü takip etmek, programlamadaki ilk beceri: bilgisayarın “durumunu” kafanda tutmak."
+              "t": "info",
+              "h": "Robotun baktığı yön",
+              "b": "Robot “sağa dön” komutunu senin sağına göre değil, **kendi baktığı yöne göre** yapar. Doğuya bakarken iki kez sağa dönerse batıya bakar.\n\nProgramcının ilk becerisi: bilgisayarın şu anki durumunu kafanda tutmak."
             },
             {
               "t": "robot",
