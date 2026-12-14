@@ -39,6 +39,7 @@ Durum işaretleri: ✓ yapıldı · ▶ sırada · ○ planlandı
 | Topraksız tarım | Topraksız tarım ✓ (DWC tankı: pH, EC, seviye, su sıcaklığı, hava pompası, ışık; bitki modeli belirti veriyor: demir alamama, uç yanığı, kök çürüklüğü; gizli göstergelerle teşhis, 35 günlük sezon) | hidroponik |
 | Araç fiziği | Drift ✓ (gerçek zamanlı üstten araç: lastik eğrisi, arka akstta tutuş dairesi, ağırlık transferi, el freni; dokunmatik direksiyon pedi, gaz, açı göstergesi; tutuş turu, kaydır-yakala, açı tutma, tam tur, geçiş) | — |
 | Grup ve sahne | Müzik grubu kurmak ✓ (küçük mekân ses modeli: davul tabanı, sahne amfileri, vokal netliği, solist monitörü, geri besleme ve kardioid arka sağırlığı, hot rod; bütçeyle ekipman listesi; kapı anlaşması hesabı) | — |
+| Tarih karar masası | Savaş sonrası Almanya ✓ (dokunmalı bölge haritası, hava köprüsü planlama ve darboğaz, para reformu vitrini) | berlin-duvari |
 | Renk tekerleği | Renk ✓ (boya karıştırma motoru, ışık kaydırıcıları, renk çarkı, kontrast ölçer, ampul Kelvin) · Çizim, perspektif, tipografi ○ | renk-teorisi, cizim, tipografi, akvarel |
 | Küp | Rubik küp ✓ (çevrilebilir küp, iki açıdan görünüm, katman katman yöntem; her görev node ile doğrulanıyor) | rubik |
 | Harita | Dünya haritası (dokunarak bul) | baskentler-*, bayraklar, kitalar, turkiye-bolgeler, saat-dilimleri |

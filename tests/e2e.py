@@ -40,6 +40,12 @@ def answer(pg, s):
             else: pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}')
             if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('darb geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
             click('#main')
+    elif t in ('gzmap', 'gzlift', 'gzmkt'):
+        if t == 'gzmap': pg.evaluate('(r)=>document.querySelector(`#gzm [data-r="${r}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true}))', s['ask'])
+        else:
+            pg.evaluate('(o)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._set(o)}', s['sol']); click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t == 'bnmix' or t == 'bnkit':
         if t == 'bnmix': pg.evaluate('(o)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._set(o)}', s['sol'])
         else: pg.evaluate('(o)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._sel(o)}', s['sol'])
