@@ -49,6 +49,22 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('bnloop geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t in ('otbody', 'otcar', 'otgear'):
+        if t == 'otbody' and s.get('o'): click(f'.otgrid button[data-k="{s["o"][s["a"]]}"]')
+        elif t == 'otbody' or s.get('free'):
+            pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._skip()}'); click('#main'); return
+        elif t == 'otcar':
+            for k in ('ff', 'fr', 'fa', 'mr', 'ma', 'rr', 'ra'):
+                pg.evaluate('(k)=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._set(k)}', k); click('#main')
+                if 'good' in (pg.get_attribute('#bar', 'class') or ''): break
+                click('#main')
+        else:
+            for g in '23456':
+                click(f'.otseg button[data-g="{g}"]'); click('#main')
+                if 'good' in (pg.get_attribute('#bar', 'class') or ''): break
+                click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
     elif t in ('gzmap', 'gzlift', 'gzmkt'):
         if t == 'gzmap': pg.evaluate('(r)=>document.querySelector(`#gzm [data-r="${r}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true}))', s['ask'])
         else:

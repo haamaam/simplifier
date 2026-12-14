@@ -1,0 +1,584 @@
+{
+ "id": "araba-dili",
+ "title": "Araba dili ve kültürü",
+ "sub": "Arkadan itiş, tork, hot hatch, JDM: arabacıların konuştuğu dil. Motorun yerini ve çekişi kendin seç, farkı gör; vitesle itişi dene; bir ilanı satır satır oku.",
+ "cat": "arac",
+ "icon": "🚗",
+ "theme": "turuncu",
+ "hero": "oto",
+ "flag": true,
+ "review": [
+  {
+   "k": "Önden çekiş (FWD)",
+   "v": "Motor ön tekerleri çevirir. Ucuz, geniş, karda idare eder; ön tekerler hem çeker hem döner."
+  },
+  {
+   "k": "Arkadan itiş (RWD)",
+   "v": "Motor arka tekerleri çevirir. Direksiyon daha temiz; kaygan yolda arka kayabilir."
+  },
+  {
+   "k": "Dört çeker (AWD, 4x4)",
+   "v": "Dört teker de çeker: kalkışta ve yokuşta üstün. Frende hiçbir katkısı yok."
+  },
+  {
+   "k": "Tork ve beygir",
+   "v": "Tork çevirme kuvveti. Beygir, o kuvvetin ne hızla verildiği: tork × devir ÷ 7024."
+  },
+  {
+   "k": "Önden / arkadan kayma",
+   "v": "Önden: araba dönmez, düz gider. Arkadan: kuyruk savrulur."
+  },
+  {
+   "k": "Şanzıman",
+   "v": "Manuel, tork konvertörlü otomatik, çift kavrama (DCT), CVT."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Gövde ve çekiş",
+   "desc": "Sedan mı hatch mi, önden mi arkadan mı",
+   "lessons": [
+    {
+     "id": "govde",
+     "title": "Siluetten tanımak",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Kutuları say",
+       "b": "Gövde tipini anlamak için yandan bakıp **kutuları** say: motor, kabin, bagaj.\n\nÜç ayrı kutu varsa sedan. Kabin ile bagaj tek kutuysa hatchback ya da station."
+      },
+      {
+       "t": "otbody",
+       "q": "Her gövdeye dokun",
+       "list": [
+        "sedan",
+        "hatch",
+        "station",
+        "coupe",
+        "roadster",
+        "suv",
+        "pickup"
+       ]
+      },
+      {
+       "t": "otbody",
+       "q": "Bisikletini dik koymak istiyorsun ama yüksek araç sevmiyorsun",
+       "b": "Uzun, düz yük alanı; alçak gövde.",
+       "o": [
+        "sedan",
+        "station",
+        "suv",
+        "coupe"
+       ],
+       "a": 1,
+       "no": {
+        "suv": "Yük alanı uygun ama gövde yüksek.",
+        "sedan": "Bagaj ayrı kutu: ağzı dar, tavanı alçak."
+       },
+       "ex": "Station wagon, sedanın yol tutuşunu büyük bagajla birleştirir. Avrupa’da “kombi”, “estate”, “touring” diye de geçer."
+      },
+      {
+       "t": "otbody",
+       "q": "Dar sokakta park ediyorsun, ayda bir dolap taşıyorsun",
+       "b": "Kısa olsun, koltuk yatınca bütün arka açılsın.",
+       "o": [
+        "hatch",
+        "sedan",
+        "roadster",
+        "pickup"
+       ],
+       "a": 0,
+       "no": {
+        "pickup": "Dolabı taşır ama dar sokakta uzun kalır.",
+        "sedan": "Koltuk yatsa da bagaj ağzı dar."
+       },
+       "ex": "Arka cam kapakla birlikte açıldığı için geniş bir ağız oluşur. “5 kapı” denirken beşinci kapı bu kapaktır."
+      }
+     ]
+    },
+    {
+     "id": "cekis",
+     "title": "Önden, arkadan, dörtten",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Kim çekiyor?",
+       "b": "Motorun gücü hangi tekerlere gidiyor?\n\n- **Önden çekiş (FWD)**: ön tekerler arabayı çeker.\n- **Arkadan itiş (RWD)**: arka tekerler iter.\n- **Dört çeker (AWD / 4x4)**: dördü de çalışır.\n\nBir teker ancak **üstünde ağırlık varsa** yola tutunur. Aradaki farkların çoğu buradan çıkar."
+      },
+      {
+       "t": "otcar",
+       "q": "Önce kurcala",
+       "b": "Turuncu: motorun çevirdiği tekerler. Sayılar sade bir modelden, belli bir arabanın değil. En az üç düzen dene.",
+       "k": "ff",
+       "free": true
+      },
+      {
+       "t": "otcar",
+       "q": "Ucuz ve geniş aile arabası",
+       "b": "Beş kişi ve bagaj sığsın, karlı %11 yokuşu çıksın, en az parçayla yapılsın.",
+       "k": "ma",
+       "goal": {
+        "space": 5,
+        "snow": 11,
+        "cost": 1
+       },
+       "ex": "Motor, şanzıman ve çekiş tek pakette önde. Ortadan şaft geçmez, yer kalır. Motorun ağırlığı da çeken tekerlerin üstünde. Bugünkü arabaların çoğu bu yüzden önden çekişli."
+      },
+      {
+       "t": "otcar",
+       "q": "Dağ köyü",
+       "b": "Dört kişi, karlı %18 yokuş.",
+       "k": "ff",
+       "goal": {
+        "snow": 18,
+        "space": 4
+       },
+       "ex": "Dört teker de çektiğinde aracın bütün ağırlığı işe yarar. Bedeli: daha çok parça, ağırlık, yakıt ve bakım."
+      },
+      {
+       "t": "mcq",
+       "q": "Aynı kış lastikli iki araba karlı düzlükte fren yapıyor: biri dört çeker, öbürü önden çekiş. Ağırlıkları eşit. Hangisi önce durur?",
+       "o": [
+        "Dört çeker: dört tekeri de çalışıyor",
+        "Önden çekiş: ağırlığı önde",
+        "Yaklaşık aynı yerde dururlar"
+       ],
+       "a": 2,
+       "sh": 1,
+       "ex": "Frende her araba dört tekeriyle durur. Çekiş yalnız hızlanırken işe yarar. Karda asıl fark lastiktedir; dört çeker, duramayacağın bir hıza kolayca çıkarabilir."
+      }
+     ]
+    },
+    {
+     "id": "yer",
+     "title": "Motor nerede?",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Ağırlığın yeri",
+       "b": "Motor, arabanın en ağır parçalarından biri. **Öndeyse** kabine yer kalır. **Ortadaysa** araba yön değiştirmeye isteklidir: ağırlık dönme merkezine yakındır. **Arkadaysa** kalkışta arka tekerler iyi basar.\n\nGaz verince ağırlık arkaya kayar, bu da arkadan itişe yarar."
+      },
+      {
+       "t": "otcar",
+       "q": "Klasik sürücü arabası",
+       "b": "Ön tekerler yalnız yön versin, dört kişi sığsın.",
+       "k": "ff",
+       "goal": {
+        "free": 1,
+        "space": 4
+       },
+       "ex": "Motor önde, çekiş arkada. Ön lastik tutuşunun tamamını dönüşe ayırır. Ortadaki tümsek, arkaya giden şaftın tüneli."
+      },
+      {
+       "t": "otcar",
+       "q": "Pistin virajlı bölümü",
+       "b": "Yön değiştirmeye istekli olsun, ön tekerler yalnız yön versin. Bagaj önemli değil.",
+       "k": "fr",
+       "goal": {
+        "free": 1,
+        "mid": 1
+       },
+       "ex": "Ortadan motorlu düzen. Süper otomobillerin ve yarış arabalarının çoğu böyle. Bedeli: iki koltuk, az yer, zor bakım."
+      },
+      {
+       "t": "otcar",
+       "q": "Ucuz ama iyi kalkan",
+       "b": "Dört çeker parasını vermeden lastiğin 0–100 sınırı 4,6 saniyenin altına insin.",
+       "k": "fr",
+       "goal": {
+        "launch": 4.6,
+        "cost": 2
+       },
+       "ex": "Arkadan motorlu. Motorun ağırlığı doğrudan iten tekerlerin üstünde. Eski küçük halk arabalarından bugünkü bazı spor arabalara kadar kullanılan bir düzen."
+      }
+     ]
+    },
+    {
+     "id": "kayma",
+     "title": "Önden mi kaydı, arkadan mı?",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "İki kayma",
+       "b": "**Önden kayma (understeer)**: ön lastikler tutunamaz. Direksiyonu çevirirsin, araba düz gider.\n**Arkadan kayma (oversteer)**: arka lastikler tutunamaz. Kuyruk savrulur, araba istediğinden çok döner.\n\nÖnden çekişte gaz ön lastiği, arkadan itişte arka lastiği zorlar."
+      },
+      {
+       "t": "drift",
+       "q": "Arkadan itişi hisset",
+       "b": "Direksiyon sola, bol gaz: kuyruk savrulacak. Açı 25°’yi geçince direksiyonu kaydığı yöne çevir, gazı azalt.",
+       "task": "kick",
+       "b1": 25,
+       "v0": 10,
+       "T": 25,
+       "ex": "Oversteer’ı ve karşı direksiyonu gördün. Devamı Drift kursunda."
+      },
+      {
+       "t": "mcq",
+       "q": "Yağmurda rampadan anayola çıkıyorsun. Gaz veriyorsun, direksiyon kırık ama araba dışa doğru düz gidiyor. Büyük olasılıkla hangi araç ve ne yaparsın?",
+       "o": [
+        "Önden çekiş: gazı azalt, direksiyonu daha fazla kırma",
+        "Arkadan itiş: gazı artır",
+        "Önden çekiş: direksiyonu sonuna kadar kır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ön lastik aynı anda hem çekiyor hem dönüyor. Gazı azaltınca tutuş dönüşe kalır."
+      },
+      {
+       "t": "mcq",
+       "q": "Bir test yazısı: “Araç sınırda hafifçe burnundan kayıyor, güven veriyor.” Üretici bunu neden bilerek böyle ayarlar?",
+       "o": [
+        "Yarışta daha hızlı olduğu için",
+        "Korkan sürücü gazı keser; önden kaymada bu çoğunlukla arabayı toparlar",
+        "Lastik aşınmasın diye"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Arkadan kaymayı toplamak karşı direksiyon ister, çoğu sürücü bunu bilmez. Günlük arabalar bu yüzden önden kaymaya yatkın ayarlanır."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Motor ve şanzıman",
+   "desc": "Tork, beygir, turbo, vites",
+   "lessons": [
+    {
+     "id": "guc",
+     "title": "Beygir mi, tork mu?",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Çevirme ve hız",
+       "b": "**Tork (Nm)**: motorun çevirme kuvveti. Kolu ne kadar güçlü itiyorsun?\n**Beygir**: o kuvveti ne kadar **hızlı** tekrarlıyorsun?\n\nBeygir = tork × devir ÷ 7024\n\nAynı tork iki kat devirde verilirse güç iki katına çıkar."
+      },
+      {
+       "t": "estimate",
+       "q": "Bir motor 3.500 devirde 250 Nm veriyor. O anda kaç beygir?",
+       "min": 50,
+       "max": 250,
+       "step": 5,
+       "answer": 125,
+       "tol": 8,
+       "unit": "bg",
+       "ex": "250 × 3.500 ÷ 7024 ≈ 125. Katalogdaki 150 beygir ise daha yüksek bir devirde ölçülür."
+      },
+      {
+       "t": "info",
+       "h": "Vites, kuvveti büyütür",
+       "b": "Küçük vites, motorun torkunu tekere **çoğaltarak** verir ama devri de yükseltir. Büyük vites tersini yapar: az itiş, düşük devir.\n\nBirazdan mavi çizgi torku, turuncu çizgi gücü gösterecek. Kırmızı bölge motorun izin verilen devrini aşar."
+      },
+      {
+       "t": "otgear",
+       "q": "Sollama: benzinli",
+       "b": "En çok itişi veren vitesi bul.",
+       "eng": "atm",
+       "v": 80,
+       "g": 5,
+       "goal": "max",
+       "ex": "Torkun tepesi 4.200 devirdeydi ama en çok itiş onun üstünde, gücün tepesine yakın çıktı. Hızlanmayı o hızda tekere ulaşan güç belirler."
+      },
+      {
+       "t": "otgear",
+       "q": "Sollama: dizel",
+       "b": "Aynı hız, başka motor.",
+       "eng": "diz",
+       "v": 80,
+       "g": 5,
+       "goal": "max",
+       "ex": "Dizelin devri erken biter, ikinci vitese izin yok. Buna karşılık alçak devirde torku yüksek: 5. viteste bile benzinliden çok iter. “Dizel dipten çekiyor” sözü bu."
+      },
+      {
+       "t": "otgear",
+       "q": "Uzun rampa: 1.500 N yeter",
+       "b": "110 km/sa, benzinli. Hız kaybetmeden en düşük devirde tırman.",
+       "eng": "atm",
+       "v": 110,
+       "g": 6,
+       "goal": {
+        "need": 1500
+       },
+       "ex": "Rampada vites küçültmek motora zarar vermez; kırmızı bölgenin altında olduğun sürece işi budur."
+      }
+     ]
+    },
+    {
+     "id": "motor",
+     "title": "Kaputun altı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "1.6 ne demek?",
+       "b": "**Hacim**: bütün silindirlerin toplamı. 1.6 = yaklaşık 1,6 litre.\n**Atmosferik**: havayı kendi emer. Gaza tepkisi düz, gücü devirle artar.\n**Turbo**: egzoz gazıyla dönen bir pervane motora fazladan hava basar. Daha çok hava, daha çok yakıt, daha çok tork.\n\nPervanenin hızlanması zaman alır: **turbo gecikmesi (turbo lag)**."
+      },
+      {
+       "t": "mcq",
+       "q": "Eski bir turbo arabada gaza basıyorsun: bir an hiçbir şey olmuyor, sonra araba fırlıyor. Viraj ortasında bu neden tehlikeli?",
+       "o": [
+        "Motor stop eder",
+        "Tutuşun sınırındayken güç senin istediğin andan sonra, birden gelir",
+        "Fren tutmaz"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Yeni turbolar küçük ve hızlı döndüğü için gecikme azaldı ama hâlâ var."
+      },
+      {
+       "t": "info",
+       "h": "Silindirler nasıl dizilir?",
+       "b": "**Sıralı (I4, I6)**: yan yana tek sıra. Basit; sıralı altı çok dengeli çalışır.\n**V (V6, V8)**: iki sıra, V biçiminde. Çok silindir kısa yere sığar.\n**Boksör**: silindirler yere yatık ve karşılıklı. Motor alçak, ağırlık merkezi aşağıda."
+      },
+      {
+       "t": "mcq",
+       "q": "Enine yerleşen dar bir motor bölmesine altı silindir sığdırman gerekiyor. Hangisi kolay sığar?",
+       "o": [
+        "Sıralı altı",
+        "V6",
+        "Boksör altı"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Sıralı altı uzun olur, boksör geniş. V6 kısa ve derli toplu; önden çekişli altı silindirlilerin çoğu bu yüzden V6."
+      },
+      {
+       "t": "match",
+       "q": "Elektrik karışınca hangi ad?",
+       "pairs": [
+        [
+         "Fişe takılmaz, frenden geri kazanılan ve motorun ürettiği enerjiyle yer yer elektrikle gider",
+         "Tam hibrit"
+        ],
+        [
+         "Fişten dolar, her gün bir süre yalnız elektrikle gider, sonra benzine döner",
+         "Plug-in hibrit (PHEV)"
+        ],
+        [
+         "Elektrik motoru yalnız yardım eder, tek başına pek yürütmez",
+         "Hafif hibrit (MHEV)"
+        ],
+        [
+         "Benzin deposu yok",
+         "Elektrikli (BEV)"
+        ]
+       ],
+       "ex": "“Hibrit” yazan ilanda hangisi olduğunu sor: hafif hibritin yakıt kazancı küçüktür, fişe takılmayan bir PHEV de ağır bir benzinli gibi yakar."
+      }
+     ]
+    },
+    {
+     "id": "vites",
+     "title": "Dört çeşit şanzıman",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Otomatiklerin hepsi aynı değil",
+       "b": "**Manuel**: debriyaj sende.\n**Tork konvertörlü**: motorla vites kutusu arasında sıvı var. Yumuşak kalkar.\n**Çift kavrama (DCT, DSG)**: iki kavrama; sonraki vites hazır bekler. Geçiş çok hızlı, sıkışık trafikte sarsabilir.\n**CVT**: vites yok, kayışla sürekli değişen oran. Gazda devir sabit kalıp uğuldar."
+      },
+      {
+       "t": "mcq",
+       "q": "Deneme sürüşünde gaza basıyorsun: motor 4.500 devire çıkıp orada uğulduyor, araba ise hızlanmaya devam ediyor. Vites geçişi hissetmiyorsun. Bu hangisi?",
+       "o": [
+        "Çift kavrama",
+        "CVT",
+        "Kaçıran tork konvertörü, arıza"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "CVT motoru en uygun devirde tutar, oranı değiştirir. Arıza sanılır ama normal. Kavraması kaçıran bir kutuda ise devir yükselir, araba aynı oranda hızlanmaz."
+      },
+      {
+       "t": "mcq",
+       "q": "Her gün iki saat dur-kalk trafikte, rampalı bir şehirde gideceksin. Kuru kavramalı bir DCT’nin zayıf yanı ne olur?",
+       "o": [
+        "Sürekli yarım kavrama ısınma ve aşınma yapar",
+        "Yokuşta geri kaçar",
+        "Vites sayısı azdır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "DCT, içinde iki otomatik kavrama olan bir manuel gibidir. Sürünerek ilerlemek debriyajı yarım basılı tutmaya benzer. Öndekiyle ara açıp tek seferde kalkmak ömrünü uzatır."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "DCT, vites değiştirirken gücü neredeyse hiç kesmez.",
+         "v": true,
+         "ex": "Bir kavrama bırakırken öbürü tutar."
+        },
+        {
+         "s": "Otomatik vitesli her araba aynı şekilde kalkar.",
+         "v": false,
+         "ex": "Konvertör sıvıyla yumuşak, DCT kavramayla daha kuru kalkar."
+        },
+        {
+         "s": "CVT’de “6 vites” seçeneği varsa içeride altı dişli takımı vardır.",
+         "v": false,
+         "ex": "Yazılım, belli oranlarda durarak vites varmış hissi verir."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Kültür ve ilan",
+   "desc": "JDM, sleeper, modifiye, ilan okuma",
+   "lessons": [
+    {
+     "id": "kultur",
+     "title": "Arabacıların dili",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Üç ülke, üç iştah",
+       "b": "**Amerikan muscle**: orta boy gövdeye koca V8. Ucuz benzin, düz ve uzun yollar, çeyrek mil yarışları.\n**JDM**: Japonya iç pazarı için yapılan arabalar. Dağ yolları, küçük ve yüksek devirli ya da turbolu motorlar, modifiyeye açık yapı.\n**Hot hatch**: Avrupa’nın cevabı. Aile hatchback’ine güçlü motor: hafta içi iş, hafta sonu viraj."
+      },
+      {
+       "t": "info",
+       "h": "Buluşmada duyacakların",
+       "b": "**Sleeper**: dışı sıradan, içi çok güçlü.\n**Stance**: yere yakın duruş ve jant uyumu öne çıkar, konfor geri planda.\n**Restomod**: klasik gövde, yeni motor ve fren.\n**Stock**: fabrikadan çıktığı gibi.\n**GT**: uzun yolu hızlı ve rahat alan büyük coupe."
+      },
+      {
+       "t": "match",
+       "q": "Buluşmada gördüklerine ad koy.",
+       "pairs": [
+        [
+         "Solmuş 1995 aile sedanı, ışıkta spor arabayı geçiyor",
+         "Sleeper"
+        ],
+        [
+         "1969 coupe, içinde modern motor, klima ve disk fren",
+         "Restomod"
+        ],
+        [
+         "Jantı çamurluğa sıfır, kasisten çapraz geçiyor",
+         "Stance"
+        ],
+        [
+         "Direksiyonu sağda, ithal, etiketleri Japonca",
+         "JDM"
+        ]
+       ],
+       "ex": "Bir markanın Japon olması arabayı JDM yapmaz: Avrupa için üretilmiş bir Japon araba JDM değildir."
+      },
+      {
+       "t": "mcq",
+       "q": "Biri arabasını 5 cm alçaltmış, “yol tutuşu kesin arttı” diyor. Yayları kısaltmış, amortisörler eski. Muhtemel sonuç?",
+       "o": [
+        "Haklı: alçak araba her zaman daha iyi tutar",
+        "Amortisör yolu bittiği için lastik tümsekte yerden kopar, tutuş azalır",
+        "Hiçbir fark olmaz"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Alçak ağırlık merkezi iyidir, ama süspansiyonun çalışacak yolu kalmalı. Yay, amortisör ve geometri birlikte düşünülür."
+      },
+      {
+       "t": "info",
+       "h": "Modifiyenin kâğıt tarafı",
+       "b": "Egzoz, süspansiyon, motor ve renk gibi değişikliklerin bir kısmı Türkiye’de proje, onay ve **ruhsata işletme** ister. İşlenmemişse muayeneden kalabilir, cezası olabilir, kazada sigortayla sorun çıkabilir.\n\nParçayı almadan önce o değişiklik için güncel kuralı bir yetkili mühendislik firmasına ya da muayene istasyonuna sor."
+      }
+     ]
+    },
+    {
+     "id": "ilan",
+     "title": "Bir ilanı okumak",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Satırı parçala",
+       "b": "**1.5 turbo 150 PS 250 Nm DCT FWD HB**\n\nHacim, besleme, en yüksek güç, en yüksek tork, çift kavrama, önden çekiş, hatchback.\n\nPS ile beygir aynı şey (hp %1,4 büyük). kW görürsen **1,36** ile çarp."
+      },
+      {
+       "t": "estimate",
+       "q": "Elektrikli bir aracın ilanında 150 kW yazıyor. Kaç beygir?",
+       "min": 100,
+       "max": 300,
+       "step": 2,
+       "answer": 204,
+       "tol": 4,
+       "unit": "bg",
+       "ex": "150 × 1,36 = 204. Elektrik motoru torkunu dipten verdiği için şehir içinde aynı güçteki benzinliden daha atik hissettirir."
+      },
+      {
+       "t": "info",
+       "h": "Beygirin taşıdığı yük",
+       "b": "Güç tek başına bir şey söylemez, **ağırlığa böl**. Buna güç/ağırlık oranı denir: ton başına beygir.\n\n100 beygirlik 1 tonluk araba ile 200 beygirlik 2 tonluk araba kalkışta birbirine yakındır."
+      },
+      {
+       "t": "mcq",
+       "q": "Hangisi daha atik hızlanır? (Çekiş ve şanzıman benzer.)",
+       "o": [
+        "SUV: 190 bg, 1.900 kg",
+        "Hatchback: 150 bg, 1.200 kg",
+        "Sedan: 170 bg, 1.550 kg"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Ton başına: SUV 100, sedan yaklaşık 110, hatchback 125 beygir. En düşük güçlü olan kazandı."
+      },
+      {
+       "t": "mcq",
+       "q": "Karlı bir ilçedesin, beş kişisiniz, bütçe sınırlı. Parayı nereye koyarsın?",
+       "o": [
+        "Dört çeker, dört mevsim görmüş eski yaz lastikleriyle",
+        "Önden çekişli station ve dört iyi kış lastiği",
+        "Arkadan itişli coupe ve bagaja kum torbası"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Kış lastiği hem çekişi hem freni hem dönüşü iyileştirir; dört çeker yalnız çekişi. Beş kişi ve bagaj da station’a sığar."
+      },
+      {
+       "t": "match",
+       "q": "İlandaki kısaltmayı çöz.",
+       "pairs": [
+        [
+         "AWD",
+         "Dört tekerden çekiş"
+        ],
+        [
+         "DCT",
+         "Çift kavramalı otomatik"
+        ],
+        [
+         "NA",
+         "Atmosferik, turbosuz motor"
+        ],
+        [
+         "LSD",
+         "Sınırlı kaymalı diferansiyel: boşa dönen tekere gücün hepsini vermez"
+        ]
+       ],
+       "ex": "Artık satırı okuyorsun. Kaza, boya ve kilometre kontrolü için “İkinci el araba” kursuna bak."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
