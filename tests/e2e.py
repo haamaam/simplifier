@@ -77,6 +77,16 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t == 'yksail':
+        pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yksail geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'ykpic':
+        a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
+        pg.query_selector_all('.opt')[a].click()
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('ykpic yanlış')
+        click('#main')
     elif t == 'drift':
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('drift geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
