@@ -68,7 +68,7 @@ function mmArea(s){const [a,b,c]=s.area,W=280,wa=Math.max(70,Math.min(W-70,W*a/(
     <text x="${wa/2}" y="${H/2+6}" text-anchor="middle" id="mt0" class="mct">${a} × ${c}</text><text x="${wa+(W-wa)/2}" y="${H/2+6}" text-anchor="middle" id="mt1" class="mct">${b} × ${c}</text>
     <text x="${W+4}" y="${H/2+5}" class="mside">${c}</text></svg>`;}
 R.chain=function(s){const id=++MMSID,P=s.parts;let k=0,buf='',miss=0,first=true;
-  stage.innerHTML=`<h2>${esc(s.h||'Adım adım')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="mmw mch"><div class="mq${s.q.length>11?' sm':''}">${esc(s.q)}</div>${s.area?mmArea(s):''}<div class="mrows">${P.map((p,i)=>`<div class="mrow" id="mr${i}"><span>${esc(p.l)}</span><b id="mv${i}"></b></div>`).join('')}</div><p class="note" id="mh"></p></div>${mmPad(1)}`;
+  stage.innerHTML=`<h2>${esc(s.h||'Adım adım')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="mmw mch"><div class="mq${s.q.length>11?' sm':''}">${esc(s.q)}</div>${s.area?mmArea(s):''}<div class="mhrows">${P.map((p,i)=>`<div class="mhrow" id="mr${i}"><span>${esc(p.l)}</span><b id="mv${i}"></b></div>`).join('')}</div><p class="note" id="mh"></p></div>${mmPad(1)}`;
   const focus=()=>{P.forEach((_,i)=>$('mr'+i).classList.toggle('cur',i===k));s._k=k;s._ans=k<P.length?P[k].a:null;$('mv'+k).textContent='?';};
   bar({main:{l:'Satırları doldur',dis:true,on:()=>{}}});
   const key=c=>{if(k>=P.length)return;

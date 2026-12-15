@@ -23,7 +23,7 @@ Sütunlar: ders sayısı, adım sayısı, adımların yüzde kaçının anlatım
 | Kurs | Ders | Adım | Anlatım % | Soru % | Alıştırma % | Zincir | Sıra | Yaparak | Aktarım | Geri bildirim | Değer | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | mayala | 5 | 21 | 14 | 48 | 38 | 4 | 2 | 1 | 3 | 3 | 3 | 12 |
-| kahve | 7 | 29 | 28 | 45 | 28 | 4 | 2 | 1 | 3 | 3 | 3 | 12 |
+| kahve | 7 | 29 | 28 | 45 | 28 | 4 | 2 | 2 | 3 | 3 | 3 | 13 |
 | para | 12 | 47 | 30 | 45 | 26 | 8 | 2 | 1 | 3 | 2 | 3 | 11 |
 | pazarlik-masa | 8 | 30 | 27 | 43 | 30 | 2 | 2 | 2 | 3 | 3 | 3 | 13 |
 | sans | 8 | 33 | 18 | 42 | 39 | 5 | 2 | 2 | 2 | 3 | 3 | 12 |
@@ -73,7 +73,7 @@ En düşük "Yaparak" puanından başlayarak. Her kursta yapılacak iş: soru zi
 
 1. **para** ✓ (2026-12-15): ekstreyi kategorilere ayırma, yıllık kesinti planı (keyif sınırıyla), 500 olası on yılla çeşitlendirme (10 ve 3 yıllık hedef). Soru zincirleri çıktı.
 2. **mayala** ✓: termometresiz yoğurt (kaydırıcılar elin hissini gösteriyor), mutfakta 8 durumluk ye / temizle / at ayıklaması; 6 soru kaldırıldı ya da anlatıma katıldı.
-3. **kahve**: demleme tablosu var; "acı ve ağır", "15 saniyede aktı" soruları tablo ve espresso aracında düzeltme görevine dönüşmeli.
+3. **kahve** ✓: kör demleme (grafik yok, sadece tat; ne değişeceğine sen karar veriyorsun), kör French press, termometresiz süt köpürtme (latte ve cappuccino; hava alma zamanı, el hissiyle durma). Kavruma sorusu anlatıma katıldı.
 4. **sans**: deney masası var; sorular deneyi çalıştırıp sonucu okumaya dönüşmeli.
 5. **dolandiricilik**: mesajda işarete dokunma aracı var; senaryo soruları sohbet akışında karar vermeye dönüşmeli.
 6. **araba-dili**: garaj ve vites aracı var; kültür ve ilan soruları ilanı satır satır okuma alıştırmasına dönüşmeli.

@@ -29,15 +29,19 @@ function brewUI(s,esp){const m=esp?'esp':s.method||'v60',L=s.lock||[],st=Object.
   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div id="cc"></div><div class="ctaste"><div id="cu"></div><p id="ct"></p></div><div class="gsum" id="cs"></div><div class="msl">${SL.map(([k,l,a,b,stp])=>slider('c'+k,l,a,b,stp,st[k])).join('')}</div>`;
   SL.forEach(([k])=>{if(L.includes(k))$('c'+k).disabled=true;});
   const get=()=>{const v={};SL.forEach(([k,,,,,f])=>{v[k]=+$('c'+k).value;$('c'+k+'v').textContent=f(v[k]);});if(!esp)v.temp=v.temp??93;return Object.assign({},st,v);};
-  const draw=()=>{const v=get(),r=esp?espCalc(v):brewCalc(m,v);$('cc').innerHTML=chart(r.ey,r.tds,m,trail);$('cu').innerHTML=cupSvg(r.tds,m);$('ct').innerHTML=taste(r.ey,r.tds,COF[m].box);
-    $('cs').innerHTML=`<span>Oran <b>1 g kahveye ${fmtN(Math.round((esp?v.yield:v.water)/v.dose*10)/10)} g ${esp?'espresso':'su'}</b></span><span>${esp?'Shot süresi':'Süre'} <b>${esp?Math.round(r.t)+' sn':fmtN(Math.round(r.t*10)/10)+' dk'}</b></span><span>Demlenme <b>%${fmtN(Math.round(r.ey*10)/10)}</b> <small>(ideal 18–22)</small></span>`;return {v,r};};
-  SL.forEach(([k])=>$('c'+k).addEventListener('input',draw));draw();
-  const check=()=>{tries++;const {r}=draw(),b=COF[m].box;trail.push([r.ey,r.tds]);draw();const bad=[];
+  let tasted=false,reveal=false;const BL=s.blind;
+  const draw=()=>{const v=get(),r=esp?espCalc(v):brewCalc(m,v);
+    if(!BL||reveal)$('cc').innerHTML=chart(r.ey,r.tds,m,trail);else $('cc').innerHTML='';
+    if(!BL||tasted){$('cu').innerHTML=cupSvg(r.tds,m);$('ct').innerHTML=BL&&!reveal?taste(r.ey,r.tds,COF[m].box).replace(/^<b>[^<]*<\/b>: (.)/,(x,c)=>'<b>Tadı</b>: '+c):taste(r.ey,r.tds,COF[m].box);}else{$('cu').innerHTML=cupSvg(1.2,'v60').replace(/fill="rgb[^"]*"/,'fill="#d9cfc4"');$('ct').innerHTML='<b>Henüz tatmadın.</b> Ayarla, demle, tadına bak.';}
+    $('cs').innerHTML=`<span>Oran <b>1 g kahveye ${fmtN(Math.round((esp?v.yield:v.water)/v.dose*10)/10)} g ${esp?'espresso':'su'}</b></span><span>${esp?'Shot süresi':'Süre'} <b>${esp?Math.round(r.t)+' sn':fmtN(Math.round(r.t*10)/10)+' dk'}</b></span>${BL&&!reveal?'':`<span>Demlenme <b>%${fmtN(Math.round(r.ey*10)/10)}</b> <small>(ideal 18–22)</small></span>`}`;return {v,r};};
+  SL.forEach(([k])=>$('c'+k).addEventListener('input',()=>{tasted=false;draw();}));draw();
+  const check=()=>{tries++;tasted=true;const {r}=draw(),b=COF[m].box;trail.push([r.ey,r.tds]);draw();const bad=[];
+    if(BL&&tries<3){if(r.ey<b[0])bad.push('Ekşi, tuzumsu, kısa bir bitiş.');else if(r.ey>b[1])bad.push('Acı, ağızda kuruluk bırakıyor.');if(r.tds<b[2])bad.push('Sulu, ince.');else if(r.tds>b[3])bad.push('Ağır, çok yoğun.');}else{
     if(r.ey<b[0])bad.push('Az demlenmiş (ekşi): daha ince öğüt'+(esp?'.':', daha sıcak su ya da daha uzun süre.'));else if(r.ey>b[1])bad.push('Fazla demlenmiş (acı): daha iri öğüt'+(esp?'.':' ya da süreyi kısalt.'));
-    if(r.tds<b[2])bad.push('Sulu: oranı sıkılaştır (daha çok kahve ya da daha az su).');else if(r.tds>b[3])bad.push('Fazla yoğun: daha çok su kullan.');
+    if(r.tds<b[2])bad.push('Sulu: oranı sıkılaştır (daha çok kahve ya da daha az su).');else if(r.tds>b[3])bad.push('Fazla yoğun: daha çok su kullan.');}
     if(esp&&(r.t<24||r.t>32))bad.push(`Shot ${Math.round(r.t)} sn; 24–32 sn olmalı.`);
-    if(!bad.length){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'Kupa tamam',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
-    if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:'Tadına bak',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden demle',on:check}});};
+    if(!bad.length){reveal=true;draw();if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'Kupa tamam',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:BL&&tries<3?'Tadı':'Tadına bak',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden demle',on:check}});};
   bar({main:{l:esp?'Shot çek':'Demle ve tat',on:check}});}
 W.brewmap={html:()=>{const P=[[15,1.21,'Ekşi'],[20,1.21,'Dengeli'],[24.5,1.21,'Acı']];const b=COF.v60.box;let svg=chart(20,1.3,'v60');svg=svg.replace(/<circle[^>]*r="7"[^>]*\/>/,'');
   const X=x=>30+(x-10)/(26-10)*280,Y=y=>170-(y-0.8)/(1.0)*150;
@@ -73,3 +77,45 @@ Object.assign(R,{
    reset();}
 });
 HERO.coffee={html:()=>`<div class="hcoffee">${cupSvg(1.6,'esp')}</div>`,bind:()=>{}};
+/* ckmilk: steaming milk without a thermometer. Real time; the wand tip is either at the surface (draws air, foam grows)
+   or deeper (milk rolls, small bubbles fold in). Air taken after ~40 °C makes big bubbles that do not fold back. */
+/*CKCORE*/
+const CK={rate:1.8,air:0.028,t0:5};
+function ckNew(){return {T:CK.t0,vol:1,sm:0,big:0,t:0};}
+function ckStep(m,dt,mode){m.T+=CK.rate*dt;m.t+=dt;
+  if(mode==='air'){if(m.T<40){m.vol+=CK.air*dt;m.sm+=0.008*dt;}else{m.vol+=CK.air*0.6*dt;m.big+=0.07*dt;}}
+  else if(mode==='sub'){m.sm-=m.sm*0.25*dt;m.big-=m.big*0.02*dt;}return m;}
+function ckFeel(T){return T<15?'sürahi buz gibi':T<30?'serin':T<42?'ılık':T<55?'sıcak, rahatça tutuyorsun':T<67?'avucunu ancak 1–2 saniye tutabiliyorsun':'avucunu hiç dayayamıyorsun';}
+function ckSound(T,mode){return !mode?'sessiz':T>68?'tiz bir çığlık':mode==='air'?'tsss-tsss: kâğıt yırtılır gibi':'alçak, düzgün bir uğultu';}
+function ckJudge(m,w){const bad=[];
+  if(m.T<55)bad.push('Süt ılık kaldı: içeceği soğutur.');else if(m.T>68)bad.push('Süt fazla ısındı: pişmiş tat geldi, tatlılık kayboldu, köpük sönmeye başladı.');
+  if(m.vol<w.vol[0])bad.push(m.vol<1.05?'Hiç köpük yok: ucu yüzeye yaklaştırıp hava almadın.':'Köpük az: istenen içecek için daha uzun hava al.');
+  else if(m.vol>w.vol[1])bad.push('Köpük fazla: sürahi taşacak kadar hava aldın.');
+  if(m.sm+m.big>0.15)bad.push(m.big>0.1?'İri kabarcıklar: süt ısındıktan sonra hava aldın, bunlar artık karışmaz.':'Köpük kabarcıklı: hava aldıktan sonra ucu daldırıp yeterince döndürmedin.');
+  return bad;}
+function ckSim(plan){const m=ckNew();for(const [mo,sec] of plan)for(let i=0;i<Math.round(sec*20);i++)ckStep(m,0.05,mo);return m;}
+function ckBot(w){const tg=(w.vol[0]+w.vol[1])/2,m=ckNew();let a=0,b=0;while(m.vol<tg){ckStep(m,0.05,'air');a+=0.05;}while(m.T<62){ckStep(m,0.05,'sub');b+=0.05;}return [['air',a],['sub',b]];}
+/*CKCORE-END*/
+R.ckmilk=function(s){const w=s.want||{vol:[1.15,1.3]};let m=ckNew(),mode='sub',on=false,raf=0,last=0,tries=0,done=false;
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="ckw"><svg viewBox="0 0 200 190" id="ckj"></svg>
+    <div class="ckinfo"><div class="ckhand"><span>✋ Sürahi elinde</span><b id="ckf"></b></div><div class="ckhand"><span>👂 Ses</span><b id="cks"></b></div><div class="ckhand"><span>⏱</span><b id="ckt">0 sn</b></div></div></div>
+    <div class="row ckpos"><button class="btn ghost" id="ckair">Uç yüzeyde: hava al</button><button class="btn ghost" id="cksub">Uç içeride: döndür</button></div>
+    <button class="btn" id="ckgo">Buharı aç</button>`;
+  const draw=()=>{const lv=Math.min(1.85,m.vol),base=172,h0=60,top=base-h0*lv,foamH=Math.max(0,(m.vol-1)*h0),bub=m.sm+m.big;
+    let dots='';const n=Math.round(Math.min(30,bub*120));for(let i=0;i<n;i++){const x=48+((i*37)%96),y=top+3+((i*13)%Math.max(4,foamH-4)),r=m.big>0.1&&i%2?4:1.6;dots+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#b8a48c" stroke-width="1"/>`;}
+    const tipY=mode==='air'?top+1:top+26,swirl=on&&mode==='sub'?`<path d="M70 ${top+30} q30 -14 60 0" fill="none" stroke="#e6dccf" stroke-width="2" opacity=".8"/>`:'';
+    $('ckj').innerHTML=`<path d="M40 ${base-112} L150 ${base-112} L158 ${base} L32 ${base}Z" fill="#eef0f2" stroke="#9aa3ab" stroke-width="2"/><path d="M152 ${base-96} q30 6 22 46 q-4 18 -18 22" fill="none" stroke="#9aa3ab" stroke-width="5"/>
+      <clipPath id="ckc"><path d="M41 ${base-111} L149 ${base-111} L157 ${base-1} L33 ${base-1}Z"/></clipPath><g clip-path="url(#ckc)"><rect x="20" y="${top}" width="160" height="${base-top}" fill="${m.T>68?'#f4ead8':'#fbf8f1'}"/><rect x="20" y="${top}" width="160" height="${foamH}" fill="#fffdf9" opacity=".9"/>${dots}${swirl}</g>
+      ${m.vol>1.85?`<path d="M40 ${base-112} q-8 30 -4 60" stroke="#fffdf9" stroke-width="6" fill="none"/>`:''}
+      <line x1="120" y1="0" x2="${mode==='air'?100:92}" y2="${tipY}" stroke="#6b737a" stroke-width="5" stroke-linecap="round"/>${on?`<circle cx="${mode==='air'?100:92}" cy="${tipY}" r="4" fill="#fff" stroke="#6b737a"/>`:''}`;
+    $('ckf').textContent=ckFeel(m.T);$('cks').textContent=ckSound(m.T,on&&mode);$('ckt').textContent=Math.floor(m.t)+' sn';
+    $('ckair').classList.toggle('on',mode==='air');$('cksub').classList.toggle('on',mode==='sub');};
+  const fin=()=>{on=false;done=true;cancelAnimationFrame(raf);draw();tries++;$('ckgo').textContent='Baştan';const bad=ckJudge(m,w);
+    if(!bad.length){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'İpeksi köpük',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:'Fincana dökünce',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeni süt',on:reset}});};
+  const loop=ts=>{if(!on)return;const dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;ckStep(m,dt,mode);draw();if(m.T>85){fin();return;}raf=requestAnimationFrame(loop);};
+  const reset=()=>{cancelAnimationFrame(raf);m=ckNew();on=false;done=false;mode='sub';$('ckgo').textContent='Buharı aç';draw();bar({main:{l:'Buharı kapatınca değerlendirilecek',dis:true,on:()=>{}}});};
+  $('ckair').onclick=()=>{mode='air';draw();};$('cksub').onclick=()=>{mode='sub';draw();};
+  $('ckgo').onclick=()=>{if(done){reset();return;}if(!on){on=true;last=0;$('ckgo').textContent='Buharı kapat';raf=requestAnimationFrame(loop);}else fin();};
+  s._auto=()=>{cancelAnimationFrame(raf);m=ckSim(ckBot(w));fin();};
+  reset();};

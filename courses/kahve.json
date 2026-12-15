@@ -159,19 +159,28 @@
                 "ctemp": 93
               },
               "hint": "90–96 °C arası filtre kahve için doğru aralık.",
-              "ex": "Sıcak su daha hızlı çözer. Kaynayan suyu 30 saniye bekletmek ~94 °C verir."
+              "ex": "Sıcak su daha hızlı çözer. Kaynayan suyu 30 saniye bekletmek ~94 °C verir. Kavruma göre de ayarlanır: açık kavrulmuş çekirdek yoğun ve zor çözünür, 94–96 °C ister; koyu kavrulmuş çekirdek gözenekli ve kolay çözünür, 88–90 °C acılığı azaltır."
             },
             {
-              "t": "mcq",
-              "q": "Açık kavrulmuş kahve ile koyu kavrulmuş kahveden hangisine daha sıcak su uygundur?",
-              "o": [
-                "Açık kavruma: yoğun ve zor çözünür",
-                "Koyu kavruma: daha yağlı olduğu için",
-                "İkisi de aynı"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Koyu kavrulmuş çekirdek gözenekli ve kırılgandır, kolay çözünür; çok sıcak su onu acılaştırır. Açık kavrumada sıcak su tatlılığı çıkarmaya yardım eder."
+              "t": "brew",
+              "h": "Kör demleme",
+              "blind": 1,
+              "b": "Arkadaşın kahveyi demlemiş: 22 g kahve, 300 g su, iri öğütme, beklemiş su. Grafik yok, neyin yanlış olduğunu kimse söylemiyor: **demle, tadına bak, ne değiştireceğine sen karar ver.** Her seferinde bir ya da iki şeyi değiştir.",
+              "method": "v60",
+              "lock": [],
+              "start": {
+                "dose": 22,
+                "water": 300,
+                "grind": 7,
+                "temp": 86
+              },
+              "sol": {
+                "cgrind": 5,
+                "ctemp": 93,
+                "cdose": 18
+              },
+              "hint": "Önce tat dengesini düzelt (ekşi ya da acı: öğütme ve sıcaklık), sonra koyuluğu (oran).",
+              "ex": "Sıra önemli: önce demlenmeyi düzelttin, sonra oranı. Tersini yapsaydın, öğütmeyi düzeltince kahve yine yoğunlaşacaktı."
             }
           ]
         }
@@ -239,6 +248,30 @@
                 ]
               ],
               "ex": "Temas süresi uzadıkça öğütme irileşir. Türk kahvesi istisna: telve fincanda kalır ve içilmez."
+            },
+            {
+              "t": "brew",
+              "h": "Kör French press",
+              "blind": 1,
+              "b": "Kalabalığa 500 g su ile French press yapıyorsun. Bu sefer 40 g kahve koydun ve sohbete dalıp 8 dakika beklettin. Tadına bak ve düzelt.",
+              "method": "press",
+              "lock": [
+                "water",
+                "temp"
+              ],
+              "start": {
+                "dose": 40,
+                "water": 500,
+                "grind": 8,
+                "temp": 93,
+                "time": 8
+              },
+              "sol": {
+                "cdose": 30,
+                "ctime": 4
+              },
+              "hint": "French press’te süre de demlenmeyi değiştirir: 4 dakika iyi bir başlangıç. Oran için 1:15–1:17.",
+              "ex": "İki hatayı tat ayırdı: acılık uzun bekletmeden, ağırlık fazla kahveden."
             },
             {
               "t": "tf",
@@ -339,7 +372,33 @@
             {
               "t": "info",
               "h": "İpeksi süt köpüğü",
-              "b": "Latte’nin üstündeki parlak, ince köpüğü kalın ‘sabun köpüğü’nden ayıran nedir?\n\n**Kabarcıkların çok küçük ve eşit olması: hava başta az miktarda katılıp sonra sütün içine karıştırılır.** Buhar çubuğu önce birkaç saniye yüzeye yakın tutulup hava alınır, sonra derine indirilip süt girdap gibi döndürülür. İri kabarcıklar parçalanır, süt ipeksi olur."
+              "b": "Latte’nin üstündeki parlak, ince köpük kalın ‘sabun köpüğü’nden şuyla ayrılır: **kabarcıklar çok küçük ve eşittir.**\n\n1. **Hava al:** buhar çubuğunun ucu yüzeyin hemen altında. ‘Tsss’ diye kâğıt yırtılır gibi bir ses gelir, süt kabarır. Bunu süt **hâlâ soğukken ya da ılıkken** yap. Sıcak sütün aldığı hava iri kabarcık olarak kalır.\n2. **Döndür:** ucu biraz daldır, süt girdap gibi dönsün. Küçük kabarcıklar sütle karışır, yüzey parlaklaşır.\n3. **Dur:** termometre yoksa avucunu sürahinin yanına daya. Avucunu ancak 1–2 saniye tutabiliyorsan süt yaklaşık 60–65 °C’dir: en tatlı hâlidir. 70 °C’yi geçerse pişmiş tat gelir ve köpük söner.\n\nLatte ince köpük ister (süt %15–30 kabarır), cappuccino kalın köpük ister (%40–60)."
+            },
+            {
+              "t": "ckmilk",
+              "h": "Latte sütü",
+              "want": {
+                "vol": [
+                  1.15,
+                  1.3
+                ]
+              },
+              "b": "Buzdolabından çıkan sütü latte için köpürt. Termometre yok: elindeki his ve ses yeter. Süt **%15–30 kabarsın**.",
+              "hint": "Buharı açınca hemen birkaç saniye hava al, sonra ucu daldır ve avucun yanana kadar döndür.",
+              "ex": "Hava erken ve kısa, ısıtma uzun: latte sütü böyle olur."
+            },
+            {
+              "t": "ckmilk",
+              "h": "Cappuccino sütü",
+              "want": {
+                "vol": [
+                  1.4,
+                  1.6
+                ]
+              },
+              "b": "Şimdi cappuccino: süt **%40–60 kabarsın**. Daha çok hava gerekiyor ama süt ısındıkça hava almak iri kabarcık yapar.",
+              "hint": "Hava almayı süt ılıkken bitir (el ‘ılık’ derken), sonra daldırıp ısıt.",
+              "ex": "Kalın köpük için hava almayı uzatırsın ama yine süt ısınmadan bitirirsin."
             },
             {
               "t": "match",
@@ -382,18 +441,6 @@
                   "ex": "Tatlılık 55–65 °C civarında en çok hissedilir. Daha sıcak süt pişmiş tat alır, dili de yakar."
                 }
               ]
-            },
-            {
-              "t": "mcq",
-              "q": "Termometren yok, sütü köpürtüyorsun. Ne zaman durursun?",
-              "o": [
-                "Sürahiye avucunu dayayamayacak kadar ısındığında",
-                "Süt fokurdayıp kaynamaya başladığında",
-                "Köpük sürahiden taşınca"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Avucunu 2–3 saniyeden fazla tutamadığın an yaklaşık 60 °C’dir: süt en tatlı hâlindedir. 70 °C’yi geçince proteinler bozulur, tat düzleşir, köpük dağılır."
             }
           ]
         }
