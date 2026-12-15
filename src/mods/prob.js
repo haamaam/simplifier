@@ -95,3 +95,39 @@ R.monty=function(s){const N=s.n||8,T={kal:[0,0],deg:[0,0]};let r=0;
   s._skip=()=>{r=N;over();};round();};
 
 HERO.prob={html:()=>`<div class="hpq"><div class="pqds"><span class="pqd"><span>🚪</span></span><span class="pqd open"><span>🐐</span></span><span class="pqd"><span>🚪</span></span></div><p>Değiştirir misin?</p></div>`,bind:()=>{}};
+/* pqgrid  the 36 outcomes of two dice as a 6×6 board; tap every outcome that satisfies the rule, the share is k/36.
+           rule sum (s.v), six (at least one 6), hit (tavla: a checker s.v points away is hit: one die, the sum, or a double
+           moved up to four times; points in between are open)
+   pqtree  natural frequencies: of s.N people fill in sick, sick & positive, healthy, healthy & positive, all positives, share */
+/*PQXCORE*/
+function pqxOk(rule,v,a,b){if(rule==='sum')return a+b===v;if(rule==='six')return a===6||b===6;
+  if(rule==='hit'){if(a===v||b===v)return true;if(a!==b)return a+b===v;for(let k=2;k<=4;k++)if(a*k===v)return true;return false;}return false;}
+function pqxSet(rule,v){const r=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(pqxOk(rule,v,a,b))r.push(a*10+b);return r;}
+function pqfVals(s){const sick=Math.round(s.N*s.prev),sp=Math.round(sick*s.sens),hl=s.N-sick,hp=Math.round(hl*s.fp),pos=sp+hp;return {sick,sp,hl,hp,pos,share:Math.round(sp/pos*100)};}
+/*PQXCORE-END*/
+const PQXF=['⚀','⚁','⚂','⚃','⚄','⚅'];
+R.pqgrid=function(s){const ans=pqxSet(s.rule,s.v),A=new Set(ans);let on=new Set(),tries=0,show=false;s._ans=ans;
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="pqx" id="pqx"></div><p class="pqxc" id="pqxc"></p>`;
+  const draw=()=>{let h='<div class="pqxh"></div>'+PQXF.map(f=>`<div class="pqxh">${f}</div>`).join('');
+    for(let a=1;a<=6;a++){h+=`<div class="pqxh">${PQXF[a-1]}</div>`;for(let b=1;b<=6;b++){const k=a*10+b,o=on.has(k),cls=show?(o&&A.has(k)?'y':o?'x':A.has(k)?'m':''):o?'on':'';h+=`<button class="pqxb ${cls}" data-k="${k}">${a}·${b}</button>`;}}
+    $('pqx').innerHTML=h;$('pqxc').innerHTML=`İşaretli: <b>${on.size}</b> / 36 = <b>%${fmtN(Math.round(on.size/36*1000)/10)}</b>`;
+    $('pqx').querySelectorAll('.pqxb').forEach(b=>b.onclick=()=>{if(show)return;const k=+b.dataset.k;on.has(k)?on.delete(k):on.add(k);draw();});};
+  const check=()=>{tries++;const miss=ans.filter(k=>!on.has(k)).length,extra=[...on].filter(k=>!A.has(k)).length;
+    if(!miss&&!extra){show=true;draw();if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:`${ans.length} / 36 = %${fmtN(Math.round(ans.length/36*1000)/10)}`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();if(tries>=3){show=true;draw();}
+    bar({fb:{ok:false,t:'Sayım tutmadı',x:[miss?`${miss} uygun sonuç eksik.`:'',extra?`${extra} işaret kurala uymuyor.`:''].join(' ')+(tries>=2&&s.hint?' '+fmt(s.hint):'')+(tries>=3?' Yeşil doğru, kırmızı fazla, sarı eksik.':'')},alt:tries>=2?{l:'Şimdilik geç',on:pass}:null,main:{l:tries>=3?'Devam':'Kontrol et',on:tries>=3?pass:check}});};
+  draw();bar({main:{l:'Kontrol et',on:check}});
+  s._auto=()=>{on=new Set(ans);draw();check();};};
+R.pqtree=function(s){const V=pqfVals(s),F=[['sick','Hasta'],['sp','Pozitif (hasta)'],['hl','Sağlıklı'],['hp','Yanlış pozitif'],['pos','Pozitiflerin toplamı'],['share','Hasta olanların yüzdesi']];let tries=0;s._ans=V;
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="pqf"><div class="pqfroot">${fmtN(s.N)} kişi</div>
+    <div class="pqf2">${[['sick','sp'],['hl','hp']].map(([a,b])=>`<div class="pqfcol"><label>${a==='sick'?'Hasta':'Sağlıklı'}<input id="pqf_${a}" inputmode="numeric" autocomplete="off"></label><span class="pqfar">↓ testi pozitif</span><label>${a==='sick'?'Pozitif':'Yanlış pozitif'}<input id="pqf_${b}" inputmode="numeric" autocomplete="off"></label></div>`).join('')}</div>
+    <label class="pqfw">Testi pozitif olanların toplamı<input id="pqf_pos" inputmode="numeric" autocomplete="off"></label>
+    <label class="pqfw">Pozitiflerin yüzde kaçı gerçekten hasta?<span class="pqfpc"><input id="pqf_share" inputmode="numeric" autocomplete="off"> %</span></label></div>`;
+  const rd=k=>{const x=$('pqf_'+k).value.replace(',','.').trim();return x===''?NaN:+x;};
+  const check=()=>{tries++;const bad=[];
+    for(const [k,l] of F){const v=rd(k),tol=k==='share'?1:k==='hp'||k==='pos'?1:0,ok=Math.abs(v-V[k])<=tol;$('pqf_'+k).classList.toggle('bad',!ok);$('pqf_'+k).classList.toggle('good',ok);if(!ok)bad.push(l);}
+    if(!bad.length){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:`Pozitiflerin %${V.share}’i hasta`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();
+    bar({fb:{ok:false,t:'Bazı kutular tutmadı',x:esc(bad.join(', '))+'.'+(tries>=2?` İpucu: hasta = ${fmtN(s.N)} × ${fmtN(s.prev)}; yanlış pozitif = sağlıklı × ${fmtN(s.fp)}.`:'')+(tries>=3?` Cevaplar: ${V.sick}, ${V.sp}, ${V.hl}, ${V.hp}, ${V.pos}, %${V.share}.`:'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Kontrol et',on:check}});};
+  bar({main:{l:'Kontrol et',on:check}});
+  s._auto=()=>{for(const [k] of F)$('pqf_'+k).value=V[k];check();};};

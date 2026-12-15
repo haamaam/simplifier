@@ -133,39 +133,65 @@
           "mins": 8,
           "steps": [
             {
-              "t": "pexp",
-              "kind": "dice2",
-              "q": "İki zar atıyorsun. Toplamın 7 gelme olasılığı kaç?",
-              "sum": 7,
-              "tol": 8,
-              "ex": "36 eşit olasılıklı sonuçtan 6’sı 7 eder (1+6, 2+5, 3+4 ve tersleri). En sık toplam 7, en seyrek 2 ve 12."
+              "t": "info",
+              "h": "36 kare",
+              "b": "İki zar attığında **36 eşit olasılıklı sonuç** vardır: birinci zarın 6 yüzü × ikinci zarın 6 yüzü. 2·5 ile 5·2 ayrı sonuçlardır, çünkü zarlar ayrıdır (birini kırmızı düşün).\n\nBir olayın olasılığı = **o olayı veren sonuçların sayısı ÷ 36**. Aşağıdaki tablo bu 36 sonucu gösteriyor: satır birinci zar, sütun ikinci zar."
             },
             {
-              "t": "pexp",
-              "kind": "six",
-              "q": "Tavlada iki zar atıyorsun. En az birinin 6 gelme olasılığı kaç?",
-              "n": 2,
-              "tol": 8,
-              "ex": "36 sonuçtan 11’i: 6 6 bir kez, diğer 6’lı kombinasyonlar ikişer. Üçte bir değil, biraz az."
+              "t": "pqgrid",
+              "h": "Toplam 7",
+              "rule": "sum",
+              "v": 7,
+              "b": "Toplamı **7** eden bütün sonuçlara dokun.",
+              "hint": "Her satırda tam bir tane var.",
+              "ex": "En sık toplam 7: her birinci zar için tam bir uygun ikinci zar var. 2 ve 12 ise yalnız birer sonuçla gelir (%2,8)."
             },
             {
-              "t": "mcq",
-              "q": "Tavlada açık pulun var. Rakibin pulu senin pulundan ya 6 ya da 7 hane geride kalacak. Hangisi daha güvenli?",
-              "o": [
-                "7 hane: vurulma şansı yaklaşık %17",
-                "6 hane: vurulma şansı daha az",
-                "İkisi aynı"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "6 hane uzaktan vurmanın çok yolu var: tek zarda 6, 5+1, 4+2, 3+3, 2’li çift (36’da 17, yaklaşık %47). 7 hane için tek zar yetmez, iki zarın toplamı gerekir: 36’da 6. Kurallar her zaman aynı: 6 haneye kadar tek zar da vurur, ötesinde sadece toplamlar."
+              "t": "pqgrid",
+              "h": "En az bir 6",
+              "rule": "six",
+              "v": 6,
+              "b": "Zarlardan **en az biri 6** olan bütün sonuçlara dokun.",
+              "hint": "Son satır ve son sütun. 6·6 ikisinde de var ama bir kez sayılır.",
+              "ex": "11 sonuç: 6+6 = 12 değil, çünkü 6·6 iki kez sayılmaz. Üçte birden (12) biraz az."
             },
             {
-              "t": "pexp",
-              "kind": "six",
-              "q": "17. yüzyılda bir kumarbaz şuna para basıyordu: tek zarı 4 kez at, en az bir 6 gelsin. Bu bahsi kazanma olasılığı kaç?",
-              "n": 4,
-              "tol": 8,
+              "t": "info",
+              "h": "Tavlada vurmak",
+              "b": "Tavlada açık pulun, rakibin pulundan **6 hane** ilerideyse rakip seni şöyle vurabilir:\n- Zarlardan biri **6** gelir.\n- İki zarın **toplamı** 6 eder (5·1, 4·2…): pul önce birini, sonra öbürünü oynar.\n- **Çift** gelir ve pul aynı sayıyı 2, 3 ya da 4 kez oynayarak 6’ya varır (3·3, 2·2).\n\nAradaki haneler boş sayılsın."
+            },
+            {
+              "t": "pqgrid",
+              "h": "6 hane uzaktan",
+              "rule": "hit",
+              "v": 6,
+              "b": "Rakibin pulu senin pulundan **6 hane** geride. Seni vuran bütün atışlara dokun.",
+              "hint": "Önce 6 içeren 11 sonuç; sonra toplamı 6 olanlar; sonra çiftler: 2·2 dört kez 2 oynar, 8’e kadar gider.",
+              "ex": "17 / 36: neredeyse yarı yarıya. Yakındaki açık pul çok tehlikelidir."
+            },
+            {
+              "t": "pqgrid",
+              "h": "7 hane uzaktan",
+              "rule": "hit",
+              "v": 7,
+              "b": "Şimdi rakip **7 hane** geride. Seni vuran atışlara dokun.",
+              "hint": "Tek zar 7 gelemez; 7 eden hiçbir çift de yok.",
+              "ex": "Yalnız 6 / 36 (%17). Tek zar 7’ye ulaşamadığı için bir hane fark, vurulma şansını üçte birin altına indirir. Tavlacıların “7 ve ötesi güvenli sayılır” demesinin nedeni bu."
+            },
+            {
+              "t": "info",
+              "h": "Tersinden say",
+              "b": "“En az bir 6” saymak uzun sürer; tersini saymak kolaydır. Hiç 6 gelmemesi için her zarın 5 yüzden biri gelmesi gerekir: 5 × 5 = 25 sonuç. **En az bir 6 = 36 − 25 = 11.**\n\nAynı fikir kesirle: bir zarda 6 gelmeme olasılığı 5/6. Dört atışta hiç gelmemesi (5/6)⁴. **En az bir = 1 − hiç.**"
+            },
+            {
+              "t": "estimate",
+              "q": "17. yüzyılda Chevalier de Méré şuna bahse girerdi: tek zarı 4 kez at, en az bir 6 gelsin. Bu bahsi kazanma olasılığı yüzde kaç? (5/6)⁴ ≈ 0,482",
+              "min": 30,
+              "max": 70,
+              "step": 1,
+              "answer": 52,
+              "tol": 1,
+              "unit": "%",
               "ex": "%51,8: yarıdan biraz fazla. Chevalier de Méré bununla yıllarca küçük ama düzenli kazandı. Pascal ile Fermat’nın bu soruları mektuplaşması olasılık hesabının başlangıcı sayılır."
             }
           ]
@@ -227,29 +253,33 @@
           "mins": 7,
           "steps": [
             {
+              "t": "info",
+              "h": "Herhangi iki kişi",
+              "b": "“23 kişilik sınıfta iki kişinin doğum günü aynı mı?” sorusunu duyunca sezgi **benimle aynı gün** doğan birini arar. Ama soru **herhangi iki kişiyi** soruyor.\n\nn kişiden **n × (n − 1) ÷ 2** farklı çift çıkar. Her çiftin ortak günü olma şansı 365’te 1. Çift sayısı kişi sayısından çok daha hızlı büyür."
+            },
+            {
+              "t": "estimate",
+              "q": "23 kişilik bir sınıfta kaç farklı çift var?",
+              "min": 20,
+              "max": 600,
+              "step": 1,
+              "answer": 253,
+              "tol": 0,
+              "unit": "çift",
+              "ex": "23 × 22 ÷ 2 = 253. Her biri küçük bir şans, ama 253 tane."
+            },
+            {
               "t": "pexp",
               "kind": "bday",
-              "q": "23 kişilik bir sınıfta en az iki kişinin aynı gün doğmuş olma olasılığı kaç?",
+              "q": "253 çiftin her biri için şans 365’te 1. 23 kişilik bir sınıfta en az iki kişinin aynı gün doğmuş olma olasılığı kaç?",
               "n": 23,
               "tol": 12,
               "ex": "Yarıdan fazla. 40 kişide %89, 60 kişide %99."
             },
             {
               "t": "info",
-              "h": "Neden bu kadar yüksek?",
-              "b": "Sezgi “benimle aynı gün doğan” birini arar. Ama soru **herhangi iki kişiyi** soruyor. 23 kişiden **253 farklı çift** çıkar ve her çiftin ortak günü olma şansı 365’te 1. Çok sayıda küçük şans hızla büyür."
-            },
-            {
-              "t": "mcq",
-              "q": "Seninle aynı gün doğmuş biri olma ihtimalinin yarı yarıya olması için kaç kişi gerekir?",
-              "o": [
-                "Yaklaşık 253",
-                "23",
-                "183"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Bu sefer çiftler yok: sadece sen ve her yeni kişi. Her biri 365’te 1. Yarıya ulaşmak için 253 kişi gerekir."
+              "h": "Seninle aynı gün",
+              "b": "Soru “**seninle** aynı gün doğan biri” olsaydı çiftler olmazdı: yalnız sen ve her yeni kişi, her biri 365’te 1. Yarı yarıya şans için yaklaşık **253 kişi** gerekir: sınıftaki çift sayısıyla aynı."
             },
             {
               "t": "tf",
@@ -275,29 +305,29 @@
           "mins": 9,
           "steps": [
             {
-              "t": "pexp",
-              "kind": "test",
-              "q": "Bir hastalık her 100 kişiden 1’inde var. Test hastaların %90’ını yakalıyor, sağlıklıların %9’unda da yanlışlıkla pozitif çıkıyor. Testi pozitif çıkan biri gerçekten hasta olma olasılığı kaç?",
+              "t": "info",
+              "h": "1000 kişiyle düşün",
+              "b": "Bir testin sonucunu yorumlamanın en kolay yolu, yüzdeleri **kişi sayısına** çevirmektir.\n\n1. Kaç kişi gerçekten hasta? (toplam × hastalık oranı)\n2. Hastalardan kaçında test pozitif? (hasta × testin yakalama oranı)\n3. Sağlıklılardan kaçında test yanlışlıkla pozitif? (sağlıklı × yanlış alarm oranı)\n4. Pozitiflerin içinde hastaların payı = hasta ve pozitif ÷ bütün pozitifler."
+            },
+            {
+              "t": "pqtree",
+              "h": "Herkese tarama",
+              "N": 1000,
               "prev": 0.01,
               "sens": 0.9,
               "fp": 0.09,
-              "tol": 10,
-              "ex": "Yaklaşık %9. Bu soruyu doktorlara sorduklarında da çoğu %80–90 dedi."
+              "b": "Bir hastalık her **100 kişiden 1’inde** var. Test hastaların **%90’ını** yakalıyor, sağlıklıların **%9’unda** da yanlışlıkla pozitif çıkıyor. 1000 kişiyi kutulara dağıt.",
+              "ex": "Yalnız %9! 98 pozitiften 89’u sağlıklı. Sağlıklı insan çok olduğu için küçük bir yanlış alarm oranı bile çok kişi eder. Bu soru doktorlara sorulduğunda da çoğu %80–90 demişti."
             },
             {
-              "t": "info",
-              "h": "1000 kişiyle düşün",
-              "b": "1000 kişiden **10**’u hasta: testi **9**’unda pozitif. **990** sağlıklı kişiden %9’u, yani **89** kişi de pozitif. Toplam 98 pozitiften sadece 9’u hasta: **%9**. Sağlıklı insan çok olduğu için küçük bir yanlış alarm oranı bile çok kişi eder."
-            },
-            {
-              "t": "pexp",
-              "kind": "test",
-              "q": "Aynı test, ama bu kez sadece belirtisi olduğu için doktorun gönderdiği kişilere yapılıyor; bu grupta her 10 kişiden 1’i hasta. Pozitif çıkan biri gerçekten hasta olma olasılığı şimdi kaç?",
+              "t": "pqtree",
+              "h": "Doktorun gönderdikleri",
+              "N": 1000,
               "prev": 0.1,
               "sens": 0.9,
               "fp": 0.09,
-              "tol": 10,
-              "ex": "Yaklaşık %53. Test aynı, sonuç çok farklı: çünkü teste girenlerin içindeki hasta oranı değişti. Buna taban oranı denir."
+              "b": "Aynı test, ama bu kez yalnız belirtisi olduğu için doktorun gönderdiği kişilere yapılıyor: bu grupta **her 10 kişiden 1’i** hasta.",
+              "ex": "%53. Test aynı, sonuç çok farklı: teste girenlerin içindeki hasta oranı değişti. Buna **taban oranı** denir."
             },
             {
               "t": "mcq",

@@ -74,7 +74,7 @@ En düşük "Yaparak" puanından başlayarak. Her kursta yapılacak iş: soru zi
 1. **para** ✓ (2026-12-15): ekstreyi kategorilere ayırma, yıllık kesinti planı (keyif sınırıyla), 500 olası on yılla çeşitlendirme (10 ve 3 yıllık hedef). Soru zincirleri çıktı.
 2. **mayala** ✓: termometresiz yoğurt (kaydırıcılar elin hissini gösteriyor), mutfakta 8 durumluk ye / temizle / at ayıklaması; 6 soru kaldırıldı ya da anlatıma katıldı.
 3. **kahve** ✓: kör demleme (grafik yok, sadece tat; ne değişeceğine sen karar veriyorsun), kör French press, termometresiz süt köpürtme (latte ve cappuccino; hava alma zamanı, el hissiyle durma). Kavruma sorusu anlatıma katıldı.
-4. **sans**: deney masası var; sorular deneyi çalıştırıp sonucu okumaya dönüşmeli.
+4. **sans** ✓: 36 kareli zar tablosunda sonuçları işaretleyerek sayma (toplam 7, en az bir 6, tavlada 6 ve 7 hane uzaktan vurma), "tersinden say" ve de Méré hesabı; test sorusu 1000 kişilik kutulara dağıtılarak çözülüyor (iki taban oranı); doğum günü çift sayısını hesaplayarak başlıyor. Kalan tahmin (pexp) adımları artık öğretilen bir yöntemin uygulaması ya da sezgi ölçümü (seri, kumarbaz, monty).
 5. **dolandiricilik**: mesajda işarete dokunma aracı var; senaryo soruları sohbet akışında karar vermeye dönüşmeli.
 6. **araba-dili**: garaj ve vites aracı var; kültür ve ilan soruları ilanı satır satır okuma alıştırmasına dönüşmeli.
 7. **pazarlik-masa**, **elektrik**, **gokyuzu**, **sudoku-teknik**, **ilk-yardim**, **nefes**: zincirleri tek tek ele al.
