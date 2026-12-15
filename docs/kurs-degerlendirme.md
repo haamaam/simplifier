@@ -1,0 +1,82 @@
+# Amiral kursların değerlendirmesi
+
+2026-12-15 tarihinde, not #7'den sonra yazıldı. Her kurs aynı ölçütlerle değerlendirilir. Sayılar `courses/*.json` dosyalarından hesaplandı; yorumlar kursların içeriğine bakılarak yazıldı.
+
+## Ölçütler
+
+Her ölçüt 1 (zayıf), 2 (yeterli) ya da 3 (iyi) puan alır.
+
+| Ölçüt | Soru | 3 puan için |
+|---|---|---|
+| **Sıra** | Önce öğretiyor mu? | Hiçbir soru, öğretilmemiş bir şeyi sormuyor. Her soru bağlamını kendisi veriyor. |
+| **Yaparak** | Öğrenme bir alıştırmanın içinde mi oluyor? | Derslerin çoğunda bilgi bir araçta, bir hedefle ve sonucunu görerek kullanılıyor. Soru zinciri yok. |
+| **Aktarım** | Gerçek hayata geçiyor mu? | Alıştırmalar gerçek ortamdaki kararla aynı biçimde. Rakamlar gerçekçi, modelin sınırları söyleniyor. |
+| **Geri bildirim** | Yanlışın nedeni görülüyor mu? | Yanlışın sonucu araçta görülüyor (raf boşalıyor, tekne devriliyor). "Yanlış" demekle yetinilmiyor. |
+| **Değer** | Google'ın ilk sonucunun veremeyeceği bir şey mi? | Karar ve beceri öğretiyor. Ezber ya da bariz bilgi yok. |
+
+Soru tipleri (mcq, doğru-yanlış, eşleştirme, sıralama, tahmin) kötü değildir. Kötü olan, alıştırma yerine **art arda gelen** sorulardır. Bir alıştırmanın içinde kararı ölçen bir soru iyidir.
+
+## Durum
+
+Sütunlar: ders sayısı, adım sayısı, adımların yüzde kaçının anlatım, soru ve alıştırma olduğu, art arda iki ve daha fazla sorunun geldiği yer sayısı (zincir).
+
+| Kurs | Ders | Adım | Anlatım % | Soru % | Alıştırma % | Zincir | Sıra | Yaparak | Aktarım | Geri bildirim | Değer | Toplam |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mayala | 5 | 21 | 14 | 48 | 38 | 4 | 2 | 1 | 3 | 2 | 3 | 11 |
+| kahve | 7 | 29 | 28 | 45 | 28 | 4 | 2 | 1 | 3 | 3 | 3 | 12 |
+| para | 12 | 47 | 30 | 45 | 26 | 8 | 2 | 1 | 3 | 2 | 3 | 11 |
+| pazarlik-masa | 8 | 30 | 27 | 43 | 30 | 2 | 2 | 2 | 3 | 3 | 3 | 13 |
+| sans | 8 | 33 | 18 | 42 | 39 | 5 | 2 | 2 | 2 | 3 | 3 | 12 |
+| dolandiricilik | 10 | 40 | 13 | 38 | 50 | 5 | 2 | 2 | 3 | 2 | 3 | 12 |
+| araba-dili | 9 | 43 | 33 | 37 | 30 | 7 | 2 | 2 | 2 | 3 | 2 | 11 |
+| almanya-1945 | 7 | 31 | 42 | 35 | 23 | 5 | 3 | 2 | 2 | 3 | 2 | 12 |
+| elektrik | 5 | 23 | 22 | 35 | 43 | 3 | 2 | 2 | 2 | 3 | 3 | 12 |
+| sudoku-teknik | 6 | 26 | 19 | 35 | 46 | 3 | 2 | 2 | 3 | 2 | 2 | 11 |
+| muzik-grubu | 6 | 29 | 41 | 34 | 24 | 2 | 3 | 2 | 3 | 3 | 3 | 14 |
+| gokyuzu | 7 | 36 | 19 | 33 | 47 | 4 | 2 | 2 | 2 | 3 | 2 | 11 |
+| nefes | 9 | 36 | 33 | 33 | 33 | 3 | 2 | 2 | 3 | 2 | 2 | 11 |
+| drift | 6 | 25 | 36 | 32 | 32 | 3 | 2 | 3 | 2 | 3 | 2 | 12 |
+| ilk-yardim | 8 | 34 | 24 | 32 | 44 | 4 | 2 | 2 | 3 | 2 | 3 | 12 |
+| ekmek | 8 | 35 | 23 | 31 | 46 | 3 | 2 | 2 | 3 | 3 | 3 | 13 |
+| topraksiz-tarim | 7 | 29 | 34 | 31 | 34 | 3 | 2 | 3 | 3 | 3 | 3 | 14 |
+| direksiyon | 10 | 40 | 20 | 30 | 50 | 2 | 2 | 2 | 2 | 3 | 3 | 12 |
+| program | 7 | 27 | 15 | 30 | 56 | 1 | 2 | 3 | 2 | 3 | 2 | 12 |
+| hafiza | 11 | 46 | 35 | 26 | 39 | 2 | 2 | 3 | 3 | 2 | 3 | 13 |
+| sabun | 8 | 39 | 28 | 26 | 46 | 4 | 2 | 3 | 3 | 3 | 3 | 14 |
+| tablo | 10 | 42 | 26 | 26 | 48 | 1 | 2 | 3 | 3 | 3 | 3 | 14 |
+| fotograf | 11 | 46 | 24 | 24 | 52 | 3 | 2 | 3 | 3 | 3 | 3 | 14 |
+| renk | 7 | 34 | 12 | 21 | 68 | 0 | 2 | 3 | 2 | 3 | 2 | 12 |
+| ritim | 7 | 38 | 34 | 21 | 45 | 2 | 3 | 3 | 2 | 3 | 2 | 13 |
+| kup | 10 | 45 | 22 | 16 | 62 | 1 | 3 | 3 | 3 | 3 | 2 | 14 |
+| foto-duzenle | 7 | 27 | 22 | 15 | 63 | 1 | 2 | 3 | 3 | 3 | 3 | 14 |
+| dama-turk | 6 | 23 | 26 | 13 | 61 | 0 | 3 | 3 | 3 | 3 | 2 | 14 |
+| piyano | 13 | 48 | 25 | 13 | 63 | 2 | 2 | 3 | 2 | 3 | 3 | 13 |
+| tavla-oyna | 9 | 42 | 24 | 12 | 64 | 1 | 2 | 3 | 3 | 3 | 3 | 14 |
+| yelkenli | 10 | 42 | 33 | 12 | 55 | 1 | 3 | 3 | 2 | 3 | 3 | 14 |
+| yunan-oku | 8 | 39 | 15 | 10 | 74 | 3 | 3 | 3 | 3 | 3 | 2 | 14 |
+| sql-sorgu | 7 | 33 | 21 | 9 | 70 | 0 | 3 | 3 | 3 | 3 | 3 | 15 |
+| hangul-oku | 9 | 63 | 25 | 8 | 67 | 0 | 3 | 3 | 3 | 3 | 2 | 14 |
+| hesap | 12 | 39 | 26 | 8 | 67 | 0 | 2 | 3 | 3 | 3 | 3 | 14 |
+| satranc | 11 | 50 | 22 | 6 | 72 | 0 | 3 | 3 | 3 | 3 | 3 | 15 |
+| darbuka-ritim | 7 | 29 | 21 | 3 | 76 | 0 | 3 | 3 | 2 | 3 | 2 | 13 |
+| kana-oku | 6 | 47 | 23 | 2 | 74 | 0 | 3 | 3 | 3 | 3 | 2 | 14 |
+| kiril-oku | 8 | 46 | 17 | 2 | 80 | 0 | 3 | 3 | 3 | 3 | 2 | 14 |
+
+Puanlarla ilgili notlar:
+- Tahmin soruları (2026-12-15'te karta çevrildi) çıktıktan sonra "Sıra" çoğu kursta 2'dir. Kalan sorunlar: anlatımın hemen ardından aynı bilgiyi geri soran sorular.
+- "Görev" kartları (mission) gerçek hayatta yapılacak işi söyler ama uygulamada bir alıştırma değildir. Yaparak puanına katkısı yoktur.
+- Para, mayala ve kahvenin simülatörleri güçlü, ama derslerin çoğu bu simülatörü kullanmayan soru zincirleriyle ilerliyor. En kolay kazanç burada.
+
+## Çevirme sırası
+
+En düşük "Yaparak" puanından başlayarak. Her kursta yapılacak iş: soru zincirlerini, kursun kendi aracında hedefi olan bir göreve ya da yeni, küçük bir alıştırmaya çevirmek.
+
+1. **para** ✓ (2026-12-15): ekstreyi kategorilere ayırma, yıllık kesinti planı (keyif sınırıyla), 500 olası on yılla çeşitlendirme (10 ve 3 yıllık hedef). Soru zincirleri çıktı.
+2. **mayala**: yoğurt ve turşu kavanozu var; "termometresiz", "üstte su", "beyaz zar" soruları kavanozda gözlemle karar görevine dönüşmeli.
+3. **kahve**: demleme tablosu var; "acı ve ağır", "15 saniyede aktı" soruları tablo ve espresso aracında düzeltme görevine dönüşmeli.
+4. **sans**: deney masası var; sorular deneyi çalıştırıp sonucu okumaya dönüşmeli.
+5. **dolandiricilik**: mesajda işarete dokunma aracı var; senaryo soruları sohbet akışında karar vermeye dönüşmeli.
+6. **araba-dili**: garaj ve vites aracı var; kültür ve ilan soruları ilanı satır satır okuma alıştırmasına dönüşmeli.
+7. **pazarlik-masa**, **elektrik**, **gokyuzu**, **sudoku-teknik**, **ilk-yardim**, **nefes**: zincirleri tek tek ele al.
+
+Yeni kurslar bu işle dönüşümlü yapılır. Sıradaki yeni kurslar ağırlıkla tarih olacak (kullanıcı isteği, 2026-12-15).

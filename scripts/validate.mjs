@@ -20,6 +20,7 @@ let DFK_ = null; const DFK = () => DFK_ ||= (() => { const src = readFileSync(ne
 let BNK_ = null; const BNK = () => BNK_ ||= (() => { const src = readFileSync(new URL('../src/mods/band.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*BNCORE*/'), src.indexOf('/*BNCORE-END*/')) + ';return {bnState,bnCheck,bnKitOk};')(); })();
 let GZK_ = null; const GZK = () => GZK_ ||= (() => { const src = readFileSync(new URL('../src/mods/germany.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*GZCORE*/'), src.indexOf('/*GZCORE-END*/')) + ';return {gzLiftOk,gzMktOk};')(); })();
 let OTK_ = null; const OTK = () => OTK_ ||= (() => { const src = readFileSync(new URL('../src/mods/oto.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*OTCORE*/'), src.indexOf('/*OTCORE-END*/')) + ';return {OTW,otMiss,otBest,OTE};')(); })();
+let MNK_ = null; const MNK = () => MNK_ ||= (() => { const src = readFileSync(new URL('../src/mods/money2.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*MNCORE*/'), src.indexOf('/*MNCORE-END*/')) + ';return {mnSpread,mnSpreadOk,mnCut,MNA};')(); })();
 let YKK_ = null; const YKK = () => YKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/yelken.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*YKCORE*/'), src.indexOf('/*YKCORE-END*/')) + ';return {ykSim,ykGive,ykName,ykWrap,YKNAMES};')(); })();
 let DMK_ = null; const DMK = () => DMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/dama.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*DMCORE*/'), src.indexOf('/*DMCORE-END*/')) + ';return {dmMoves,dmApply,dmCheck};')(); })();
 let PXK_ = null; const PXK = () => PXK_ ||= (() => { const src = readFileSync(new URL('../src/mods/photo.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*PXCORE*/'), src.indexOf('/*PXCORE-END*/')) + ';return {pxOk,PXRNG};')(); })();
@@ -29,7 +30,7 @@ let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(ne
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -313,6 +314,29 @@ function checkStep(where, s) {
       const w = Object.keys(K.OTW).filter(k => !K.otMiss(k, s.goal).length);
       if (w.length !== 1) err(where, 'otcar: tek düzen uymalı, uyan ' + w.join());
       if (w[0] === s.k) err(where, 'otcar: başlangıç zaten doğru');
+      break;
+    }
+    case 'mnstmt': {
+      const ks = (s.cats || []).map(c => c.k);
+      if (ks.length < 2 || !Array.isArray(s.rows) || s.rows.length < 6) { err(where, 'mnstmt: cats/rows'); break; }
+      s.rows.forEach((r, i) => { if (!(Array.isArray(r) && r.length === 4 && r[2] > 0 && ks.includes(r[3]))) err(where, 'mnstmt: satır ' + (i + 1)); });
+      ks.forEach(k => { if (!s.rows.some(r => r[3] === k)) err(where, 'mnstmt: boş kategori ' + k); });
+      break;
+    }
+    case 'mncut': {
+      const K = MNK(), it = s.items || [];
+      if (it.length < 4 || !(s.goal > 0) || !(s.pain >= 0)) { err(where, 'mncut: items/goal/pain'); break; }
+      let any = false; for (let m = 0; m < 1 << it.length; m++) { const on = it.map((_, i) => !!(m >> i & 1)), r = K.mnCut(it, on); if (r.y >= s.goal && r.p <= s.pain) { any = true; break; } }
+      if (!any) err(where, 'mncut: çözümü yok');
+      const sol = it.map((_, i) => (s.sol || []).includes(i)), rs = K.mnCut(it, sol); if (!(rs.y >= s.goal && rs.p <= s.pain)) err(where, 'mncut: sol hedefi tutmuyor');
+      if (s.trap) { const on = it.map((_, i) => s.trap.includes(i)), r = K.mnCut(it, on); if (r.y >= s.goal && r.p <= s.pain) err(where, 'mncut: tuzak seçim de geçiyor'); }
+      break;
+    }
+    case 'mnspread': {
+      const K = MNK();
+      if (s.goal) { const sum = Object.values(s.sol || {}).reduce((a, b) => a + b, 0); if (sum !== 100) { err(where, 'mnspread: sol toplamı'); break; }
+        const G = Object.assign({ years: s.years }, s.goal); if (K.mnSpreadOk(s.sol, G)) err(where, 'mnspread: sol hedefi tutmuyor');
+        if (!K.mnSpreadOk(Object.assign({ one: 0, ten: 0, idx: 0, dep: 0 }, s.start || { one: 100 }), G)) err(where, 'mnspread: başlangıç zaten geçiyor'); }
       break;
     }
     case 'gzroute': {

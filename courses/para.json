@@ -127,16 +127,68 @@
               ]
             },
             {
-              "t": "mcq",
-              "q": "Hangi kesinti yıllık bütçeyi en çok rahatlatır?",
-              "o": [
-                "Haftada iki kahveden vazgeçmek (2 × 90 ₺)",
-                "Kullanılmayan iki aboneliği kapatmak (2 × 180 ₺/ay)",
-                "Kirası 3.000 ₺ düşük bir eve taşınmak"
+              "t": "mncut",
+              "h": "Yılda 50.000 ₺ bul",
+              "b": "Bir yıl içinde 50.000 ₺ biriktirmen gerekiyor ve hayatın çekilmez olmasın: **keyif kaybı en fazla 3**. Kesintileri seç. Rakamlar aylık; yıllığı 12 ile çarp.",
+              "goal": 50000,
+              "pain": 3,
+              "items": [
+                {
+                  "n": "Hiç gitmediğin spor salonu üyeliği",
+                  "m": 900,
+                  "pain": 0
+                },
+                {
+                  "n": "İzlemediğin iki dizi aboneliği",
+                  "m": 360,
+                  "pain": 0
+                },
+                {
+                  "n": "Dışarıda kahveyi haftada beşten ikiye indirmek",
+                  "m": 1230,
+                  "pain": 2
+                },
+                {
+                  "n": "Yemek siparişini haftada üçten bire indirmek",
+                  "m": 3200,
+                  "pain": 2
+                },
+                {
+                  "n": "Markete listeyle gitmek",
+                  "m": 600,
+                  "pain": 1
+                },
+                {
+                  "n": "Telefon tarifesini kullandığın pakete indirmek",
+                  "m": 250,
+                  "pain": 0
+                },
+                {
+                  "n": "Kirası 3.000 ₺ düşük bir eve taşınmak",
+                  "m": 3000,
+                  "once": 18000,
+                  "pain": 3
+                },
+                {
+                  "n": "Arabayı satıp toplu taşımaya geçmek",
+                  "m": 4500,
+                  "pain": 4
+                }
               ],
-              "a": 2,
-              "sh": 1,
-              "ex": "Kahve yılda ~9.400 ₺, abonelikler ~4.300 ₺, kira ise 36.000 ₺ eder. Küçük kesintiler iyi bir alışkanlık ama büyük kalemler oyunu belirler."
+              "sol": [
+                0,
+                1,
+                3,
+                5
+              ],
+              "trap": [
+                0,
+                1,
+                2,
+                4,
+                5
+              ],
+              "ex": "Kullanılmayan üyelikler hiç keyif götürmeden yılda 18.000 ₺ eder; önce onlar. Sonra tek bir büyük alışkanlık, birçok küçük fedakârlıktan çok kazandırır. Taşınmak da büyük bir kalem ama ilk yıl taşınma masrafı kazancın yarısını yer."
             }
           ]
         },
@@ -148,31 +200,199 @@
           "steps": [
             {
               "t": "info",
-              "h": "Küçük harcamaların toplamı",
-              "b": "Bir ayın kart ekstresinde 17 tane 50–150 ₺’lik harcama var. Toplamı en olası hangi aralıktadır?\n\n**1.500 ₺ civarı.** 17 × ortalama 100 ₺ ≈ 1.700 ₺. Tek tek bakınca ‘önemsiz’ görünen harcamalar toplanınca bir kalem olur. İnsanlar bunları genelde yarı yarıya küçük tahmin eder."
+              "h": "Ölçmeden düzeltemezsin",
+              "b": "Ay sonu eksiye düşen çoğu kişi paranın nereye gittiğini bilmez. Büyük harcamalar akılda kalır: kira, market, bir mont. Küçükler kalmaz: kahve, sipariş, unutulmuş üyelik. Tek tek önemsiz görünen harcamalar toplanınca bir kalem olur.\n\nİlk adım hep aynı: son ayın dökümünü kategorilere ayırıp **toplamak**. Şimdi bir ayınkini sen ayır."
             },
             {
-              "t": "match",
-              "q": "Harcama tuzağını adıyla eşleştir.",
-              "pairs": [
+              "t": "mnstmt",
+              "h": "Kasım ekstresi",
+              "b": "Her satırı bir kategoriye koy. Toplamlar sen ayırdıkça yukarıda birikiyor.",
+              "cats": [
+                {
+                  "k": "market",
+                  "n": "Market"
+                },
+                {
+                  "k": "yemek",
+                  "n": "Yemek siparişi"
+                },
+                {
+                  "k": "kahve",
+                  "n": "Kahve, atıştırmalık"
+                },
+                {
+                  "k": "ulasim",
+                  "n": "Ulaşım"
+                },
+                {
+                  "k": "abone",
+                  "n": "Üyelik"
+                },
+                {
+                  "k": "giyim",
+                  "n": "Giyim"
+                }
+              ],
+              "rows": [
                 [
-                  "Ücretsiz deneme bitince otomatik ücretlenen üyelik",
-                  "Unutulan abonelik"
+                  "02.11",
+                  "Bereket Market",
+                  1240,
+                  "market"
                 ],
                 [
-                  "‘3 al 2 öde’ için ihtiyacından fazlasını almak",
-                  "Toplu alım yanılgısı"
+                  "02.11",
+                  "Köşe Kahve",
+                  95,
+                  "kahve"
                 ],
                 [
-                  "Kargo bedava olsun diye sepete 150 ₺ daha eklemek",
-                  "Eşik tuzağı"
+                  "03.11",
+                  "Yemekçi sipariş",
+                  385,
+                  "yemek"
                 ],
                 [
-                  "Taksitler küçük görünsün diye pahalı telefonu almak",
-                  "Taksit yanılgısı"
+                  "03.11",
+                  "Ulaşım kartı yükleme",
+                  500,
+                  "ulasim"
+                ],
+                [
+                  "04.11",
+                  "DiziPlus",
+                  179,
+                  "abone"
+                ],
+                [
+                  "05.11",
+                  "Köşe Kahve",
+                  95,
+                  "kahve"
+                ],
+                [
+                  "05.11",
+                  "İstasyon büfesi",
+                  60,
+                  "kahve"
+                ],
+                [
+                  "06.11",
+                  "Yemekçi sipariş",
+                  420,
+                  "yemek"
+                ],
+                [
+                  "07.11",
+                  "Taksi",
+                  240,
+                  "ulasim"
+                ],
+                [
+                  "08.11",
+                  "Bereket Market",
+                  860,
+                  "market"
+                ],
+                [
+                  "09.11",
+                  "Simitçi",
+                  45,
+                  "kahve"
+                ],
+                [
+                  "09.11",
+                  "FitSalon üyelik",
+                  900,
+                  "abone"
+                ],
+                [
+                  "10.11",
+                  "Köşe Kahve",
+                  110,
+                  "kahve"
+                ],
+                [
+                  "11.11",
+                  "Yemekçi sipariş",
+                  310,
+                  "yemek"
+                ],
+                [
+                  "12.11",
+                  "MüzikKutusu",
+                  69,
+                  "abone"
+                ],
+                [
+                  "13.11",
+                  "Kampanya Giyim",
+                  1150,
+                  "giyim"
+                ],
+                [
+                  "14.11",
+                  "İstasyon büfesi",
+                  75,
+                  "kahve"
+                ],
+                [
+                  "15.11",
+                  "Semt manavı",
+                  280,
+                  "market"
+                ],
+                [
+                  "15.11",
+                  "Köşe Kahve",
+                  95,
+                  "kahve"
+                ],
+                [
+                  "16.11",
+                  "Yemekçi sipariş",
+                  455,
+                  "yemek"
+                ],
+                [
+                  "18.11",
+                  "Bulut Depo",
+                  49,
+                  "abone"
+                ],
+                [
+                  "19.11",
+                  "Taksi",
+                  190,
+                  "ulasim"
+                ],
+                [
+                  "20.11",
+                  "Simitçi",
+                  45,
+                  "kahve"
+                ],
+                [
+                  "21.11",
+                  "Köşe Kahve",
+                  120,
+                  "kahve"
+                ],
+                [
+                  "22.11",
+                  "Yemekçi sipariş",
+                  365,
+                  "yemek"
+                ],
+                [
+                  "23.11",
+                  "İstasyon büfesi",
+                  85,
+                  "kahve"
                 ]
               ],
-              "ex": "Hepsinde dikkatin toplam tutardan başka bir yere çekiliyor: deneme süresine, ‘bedava’ olana, aylık küçük rakama."
+              "small": 200,
+              "ex": "Yemek siparişi neredeyse market kadar tutuyor. 10 küçük kahve ve atıştırmalık 825 ₺ ediyor: tek tek hiçbiri dikkat çekmez. Üyeliklerin 900 ₺’si, hiç gidilmeyen spor salonu. Bir ayın dökümü, bütçenin nereden düzeleceğini gösterir."
             },
             {
               "t": "budget",
@@ -235,18 +455,6 @@
               },
               "hint": "%25’i 9.000 ₺ eder. Eğlenceyi 4.000’e çek, artan parayı birikime ve biraz da mutfağa ver.",
               "ex": "6.000 ₺’lik zammın 4.500 ₺’si birikime gitti ve yaşam standardın yine de biraz yükseldi. Zammın yarısından fazlasını birikime bağlarsan hem bugünkü sen hem gelecekteki sen kazanır."
-            },
-            {
-              "t": "mcq",
-              "q": "Arkadaşın ‘Ay sonu hep eksiye düşüyorum ama nereye gittiğini bilmiyorum’ diyor. İlk ne önerirsin?",
-              "o": [
-                "Daha çok kazanmanın yolunu bulmasını",
-                "Son iki ayın banka ve kart dökümünü kategorilere ayırıp toplamasını",
-                "Kredi kartını kesip atmasını"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Ölçemediğin şeyi düzeltemezsin. İki aylık döküm, genelde 2–3 sürpriz kalemi ortaya çıkarır: yemek siparişi, abonelikler, küçük market alışverişleri."
             }
           ]
         },
@@ -629,18 +837,6 @@
                 "gmonthly": 3750
               },
               "ex": "Süre 23 yıldan 15 yıla inince aylık tutar 2.000’den 3.750 ₺’ye çıkıyor: yaklaşık iki katı. Kaybedilen 8 yıl, aylık tutarla ancak pahalıya telafi edilir."
-            },
-            {
-              "t": "mcq",
-              "q": "Bileşik getiride en büyük etkiyi genelde hangisi yapar?",
-              "o": [
-                "Başlangıçta yatırılan büyük bir tutar",
-                "Süre",
-                "Her yıl yatırımı değiştirmek"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Getiri, süre arttıkça üstel büyür. Küçük tutarla erken başlamak, büyük tutarla geç başlamayı çoğu zaman yener."
             }
           ]
         },
@@ -767,8 +963,53 @@
           "steps": [
             {
               "t": "info",
-              "h": "Risk ne demek",
-              "b": "Hangisi yatırımda ‘risk’ kelimesinin en doğru anlamıdır?\n\n**Sonucun beklenenden ne kadar farklı çıkabileceği, yani belirsizlik.** Risk, oynaklıktır: bir yıl %40 kazanıp ertesi yıl %30 kaybedebilmek. Yüksek beklenen getiri, neredeyse her zaman daha yüksek oynaklıkla gelir."
+              "h": "Risk, sonucun ne kadar dağıldığıdır",
+              "b": "Yatırımda risk “para kaybedecek miyim” sorusundan fazlasıdır: sonucun beklenenden ne kadar **farklı çıkabileceği**. Bir yıl %40 kazanıp ertesi yıl %30 kaybedebilen şey risklidir, ortalaması iyi olsa bile.\n\nBirikimini tek bir şirkete koyarsan, o şirkete özgü kötü bir haber birikiminin çoğunu silebilir. Birçok şirkete yayarsan bir şirketin batması seni batırmaz. Buna **çeşitlendirme** denir. Şimdi 100.000 ₺’yi kendin dağıt ve 500 farklı olası on yılı gör."
+            },
+            {
+              "t": "mnspread",
+              "h": "Önce gör",
+              "b": "Başlangıçta paranın hepsi tek bir şirketin hissesinde. Kırmızı çubuklar, 10 yıl sonra başlangıçtan az paranın kaldığı gidişatlar. Kaydırıcılarla dağılımı değiştir, grafiğin nasıl toplandığına bak.",
+              "start": {
+                "one": 100
+              },
+              "years": 10,
+              "ex": "Tek hissede sonuçlar çok dağınık: bazı gidişatlarda para beş katına çıkıyor, yarısından fazlasında ise eriyor. Endeks fonunda ortalama benzer, dağılım çok daha dar."
+            },
+            {
+              "t": "mnspread",
+              "h": "Emeklilik için 10 yıl",
+              "b": "Hedef: en kötü %10’luk durumda bile en az **90.000 ₺** kalsın, ortanca en az **140.000 ₺** olsun.",
+              "start": {
+                "one": 100
+              },
+              "years": 10,
+              "goal": {
+                "p10": 90000,
+                "med": 140000
+              },
+              "sol": {
+                "idx": 100
+              },
+              "ex": "Yüzlerce şirkete yayılan bir fon, tek şirketin batma riskini ortadan kaldırıyor ama büyümeden pek bir şey götürmüyor. Bu, yatırımdaki neredeyse tek “bedava” kazançtır."
+            },
+            {
+              "t": "mnspread",
+              "h": "Ev peşinatı için 3 yıl",
+              "b": "Bu para 3 yıl sonra peşinat olacak. Hedef: en kötü %10’luk durumda en az **94.000 ₺**, ortanca en az **105.000 ₺**.",
+              "start": {
+                "idx": 100
+              },
+              "years": 3,
+              "goal": {
+                "p10": 94000,
+                "med": 105000
+              },
+              "sol": {
+                "idx": 30,
+                "dep": 70
+              },
+              "ex": "Üç yılda piyasanın kötü bir dönemi toparlanmaya vakit bulamayabilir. Yakın tarihte lazım olan para çoğunlukla değeri az oynayan yerde durur; uzak tarihteki para dalgalanmayı göze alabilir."
             },
             {
               "t": "match",
@@ -792,28 +1033,6 @@
                 ]
               ],
               "ex": "Yatırım yerini getiri değil, **paraya ne zaman ihtiyacın olacağı** belirler. Kısa vadeli para oynak bir yerde durmamalı."
-            },
-            {
-              "t": "mcq",
-              "q": "Tüm birikimini tek bir şirketin hissesine yatıran biri için en büyük tehlike nedir?",
-              "o": [
-                "Komisyon ödemesi",
-                "O şirkete özgü kötü bir haber birikimin çoğunu silebilir",
-                "Vergi"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Çeşitlendirme, tek bir şirketin, sektörün ya da varlığın çöküşünün seni batırmamasını sağlar. ‘Bütün yumurtaları aynı sepete koyma’nın finanstaki karşılığı budur."
-            },
-            {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Her ay düzenli küçük tutarlar yatırmak, ‘doğru zamanı’ kollamaktan genelde daha iyi sonuç verir.",
-                  "v": true,
-                  "ex": "Düzenli alım, ucuzken çok, pahalıyken az almanı sağlar. Profesyoneller bile piyasanın zamanlamasını tutturmakta zorlanır."
-                }
-              ]
             }
           ]
         }
