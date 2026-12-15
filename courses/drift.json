@@ -67,8 +67,7 @@
        "o": [
         "Arkadan kayma; gaza basarsın",
         "Önden kayma (understeer); gazı yavaşça azaltıp direksiyonu daha fazla kırmazsın",
-        "Fren arızası; el frenini çekersin",
-        "Lastik patlak; direksiyonu bırakırsın"
+        "Önden kayma; frene sert basıp direksiyonu sonuna kadar kırarsın"
        ],
        "a": 1,
        "sh": 1,
@@ -88,17 +87,9 @@
        "b": "Virajda bol gaz verince arka tekerlekler gücü yola aktaramaz, tutuşu kaybeder ve **arka dışa kayar**: burun virajın içine döner.\n\nYakalamak için direksiyonu **kaydığın yöne** çevir. Arka sağa kayıyorsa direksiyon sağa. Buna **karşı direksiyon** denir. Aynı anda gazı azalt."
       },
       {
-       "t": "guess",
-       "q": "Sola dönerken arka sağa kaydı, burun sola dönüyor. Direksiyonu nereye çevirirsin?",
-       "o": [
-        "Daha çok sola: virajı tamamla",
-        "Sağa: arkanın kaydığı yöne",
-        "Ortada tut, frene bas",
-        "Fark etmez"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Ön tekerlekleri aracın gerçekte gittiği yöne çevirirsin. Sola çevirmek fırıldağı hızlandırır."
+       "t": "info",
+       "h": "Karşı direksiyon",
+       "b": "Sola dönerken arka sağa kaydı, burun sola dönüyor. Direksiyonu nereye çevirirsin?\n\n**Sağa: arkanın kaydığı yöne.** Ön tekerlekleri aracın gerçekte gittiği yöne çevirirsin. Sola çevirmek fırıldağı hızlandırır."
       },
       {
        "t": "drift",
@@ -125,12 +116,11 @@
        "t": "mcq",
        "q": "Yağmurlu virajda araç hafifçe kaymaya başladı. Gazdan ayağını ani çekersen ne olabilir?",
        "o": [
-        "Hiçbir şey",
         "Ağırlık öne kayar, arka hafifler ve daha çok kayabilir",
         "Araç hemen düzelir",
         "Ön lastikler kilitlenir"
        ],
-       "a": 1,
+       "a": 0,
        "sh": 1,
        "ex": "Virajda ani gaz kesmek arkayı hafifletir (lift-off). Gazı yumuşak azalt, direksiyonu kaydığı yöne çevir."
       }
@@ -162,10 +152,8 @@
        "t": "mcq",
        "q": "Önden çekişli bir araçla gazla uzun drift tutmak neden zor?",
        "o": [
-        "Önden çekişliler ağırdır",
-        "Gaz ön tekerleklere gider: arkayı kaydırmaz, önü düz çeker",
-        "Önden çekişlilerde el freni yoktur",
-        "Lastikleri daha geniştir"
+        "Motor önde olduğu için arka fazla hafif kalır, savrulur",
+        "Gaz ön tekerleklere gider: arkayı kaydırmaz, önü düz çeker"
        ],
        "a": 1,
        "sh": 1,
@@ -222,17 +210,9 @@
        "ex": "Gazı aç-kapa yapma; açıyı küçük gaz ayarlarıyla tut."
       },
       {
-       "t": "guess",
-       "q": "Drift sırasında açı yavaş yavaş büyüyor, fırıldağa gidiyorsun. En hızlı düzeltme?",
-       "o": [
-        "Gazı artır",
-        "Gazı biraz azalt, karşı direksiyonu artır",
-        "Frene sert bas",
-        "Direksiyonu virajın içine kır"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Arka tekerleklere daha az güç = arka daha çok tutar, açı küçülür."
+       "t": "info",
+       "h": "Açı büyürse gaz kes",
+       "b": "Drift sırasında açı yavaş yavaş büyüyor, fırıldağa gidiyorsun. En hızlı düzeltme?\n\n**Gazı biraz azalt, karşı direksiyonu artır.** Arka tekerleklere daha az güç = arka daha çok tutar, açı küçülür."
       },
       {
        "t": "drift",
@@ -291,8 +271,7 @@
        "o": [
         "Gece boş sanayi sitesinde denemek",
         "Kapalı pistte, drift okulunda ya da ıslak kayma pistinde, kasklı ve eğitmenle",
-        "Yağmurlu bir günde şehir içinde",
-        "Önce otoyolda hızlanıp denemek"
+        "Yağmurlu bir günde şehir içinde"
        ],
        "a": 1,
        "sh": 1,
@@ -302,10 +281,9 @@
        "t": "mcq",
        "q": "Aracında ESP (denge kontrolü) açıkken gazla kaydırmaya çalıştın; motor gücü kesildi, araç düzeldi. Neden?",
        "o": [
-        "Arıza",
+        "Devir sınırına çarptın, motor kendini korudu",
         "ESP kaymayı algılayıp tek tek fren yapıyor ve gücü kısıyor",
-        "Lastikler yeni",
-        "Benzin az"
+        "Arka lastikler tutuşu kendiliğinden geri kazandı"
        ],
        "a": 1,
        "sh": 1,
@@ -315,27 +293,18 @@
        "t": "mcq",
        "q": "Arkadan itişli araçta gaz verince yalnız içteki arka teker boşa dönüyor, araç kaymıyor. Eksik olan parça?",
        "o": [
-        "Turbo",
+        "Daha güçlü motor: tek teker dönüyorsa güç yetmiyor",
         "Kilitli ya da sınırlı kaymalı diferansiyel",
-        "Daha büyük jant",
-        "Spor egzoz"
+        "Daha geniş arka lastik"
        ],
        "a": 1,
        "sh": 1,
        "ex": "Açık diferansiyel gücü en az tutunan tekere verir: o boşa döner. Kilitli diferansiyel iki arka tekeri birlikte döndürür."
       },
       {
-       "t": "guess",
-       "q": "Kışın buzlu yolda arkası kayan bir araçta ilk refleks ne olmalı?",
-       "o": [
-        "Frene sonuna kadar bas",
-        "Direksiyonu kaydığı yöne çevir, gazı yumuşak bırak, frene sert basma",
-        "Direksiyonu virajın içine kır",
-        "El frenini çek"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Driftte öğrenilen karşı direksiyon, günlük sürüşte bir savrulmayı kurtarır. ABS’li araçta fren gerekiyorsa basılı tut ama önce bakış ve direksiyon."
+       "t": "info",
+       "h": "Buzlu yolda savrulma",
+       "b": "Kışın buzlu yolda arkası kayan bir araçta ilk refleks ne olmalı?\n\n**Direksiyonu kaydığı yöne çevir, gazı yumuşak bırak, frene sert basma.** Driftte öğrenilen karşı direksiyon, günlük sürüşte bir savrulmayı kurtarır. ABS’li araçta fren gerekiyorsa basılı tut ama önce bakış ve direksiyon."
       },
       {
        "t": "tf",

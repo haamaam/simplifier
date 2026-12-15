@@ -157,6 +157,7 @@ r: Push = Yerel commit’leri sunucuya göndermek.
 == Neden Git? | Öğren | 2
 g: “rapor_son.docx, rapor_son_SON.docx, rapor_gercek_son2.docx”… Bu dosyaların sorunu ne? | Hiçbir sorun yok | *Hangisinde neyin değiştiği ve hangisinin geçerli olduğu belirsiz | Dosya adları çok uzun :: Git her değişikliği tarihiyle ve açıklamasıyla saklar; tek bir dosya, tam bir geçmiş.
 i: Commit | Commit, projenin o anki halinin açıklamalı bir fotoğrafıdır. İstediğin zaman o fotoğrafa geri dönebilirsin.
+q: Dün çalışan kodun bugün bozuldu ve neyi değiştirdiğini hatırlamıyorsun. Git kullanıyorsan ne yaparsın? | Bütün dosyaları yeniden yazarım | *Son commit’le bugünkü hâli karşılaştırıp değişeni görürüm, gerekirse o commit’e dönerim | Bilgisayarı dünkü yedekten geri yüklerim :: Her commit bir dönüş noktasıdır. git diff neyin değiştiğini gösterir; bozuk değişikliği bulup geri alırsın.
 == Dallar | Öğren | 2
 q: Çalışan bir uygulamaya riskli yeni bir özellik eklemek istiyorsun. Git’te en mantıklı yol? | Doğrudan ana kodda denemek | *Yeni bir branch açıp orada denemek | Projeyi kopyalayıp başka klasörde denemek :: Branch’te istediğin kadar bozabilirsin; olunca ana dala birleştirirsin.
 o: Tipik akışı sırala. | Dosyayı değiştir > git add ile değişikliği seç > git commit ile açıklamalı kaydet > git push ile sunucuya gönder :: add hangi değişikliğin fotoğrafa gireceğini seçer, commit çeker, push paylaşır.

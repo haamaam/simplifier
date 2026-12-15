@@ -127,16 +127,9 @@
           "mins": 8,
           "steps": [
             {
-              "t": "guess",
-              "q": "Dolandırıcı mesajlarının neredeyse hepsinde ortak olan nedir?",
-              "o": [
-                "Acele, korku ya da ödül ile birlikte bir link ya da kod isteği",
-                "Yazım hataları",
-                "Yabancı numaradan gelmeleri"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Yazım hatası artık güvenilir bir işaret değil: mesajlar düzgün yazılıyor ve yerli numaralardan da gelebiliyor. Asıl kalıp: “hemen” + “şuna tıkla / kodu söyle”."
+              "t": "info",
+              "h": "Dolandırıcı mesajının kalıbı",
+              "b": "Dolandırıcı mesajlarının neredeyse hepsinde ortak olan nedir?\n\n**Acele, korku ya da ödül ile birlikte bir link ya da kod isteği.** Yazım hatası artık güvenilir bir işaret değil: mesajlar düzgün yazılıyor ve yerli numaralardan da gelebiliyor. Asıl kalıp: “hemen” + “şuna tıkla / kodu söyle”."
             },
             {
               "t": "phish",
@@ -198,7 +191,7 @@
               "o": [
                 "Kapatırım; kodu isteyen kişi dolandırıcıdır",
                 "Bankadan aradığı için okurum",
-                "Kodun yarısını söylerim"
+                "Önce arayanın adını ve sicil numarasını sorar, sonra okurum"
               ],
               "a": 0,
               "sh": 1,
@@ -384,16 +377,9 @@
           "mins": 8,
           "steps": [
             {
-              "t": "guess",
-              "q": "Polis ya da savcı olduğunu söyleyen biri parana “güvenli hesaba” almak için telefonda talimat verebilir mi?",
-              "o": [
-                "Hayır, hiçbir zaman",
-                "Sadece terör soruşturmasında",
-                "Kimlik numaranı doğru söylerse evet"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Polis, jandarma ve savcılık telefonda para, altın ya da “güvenli hesaba aktarma” istemez. Kimlik numaranı bilmeleri bir şey kanıtlamaz: bu bilgiler sızıntılardan alınır."
+              "t": "info",
+              "h": "Polis telefonda para istemez",
+              "b": "Polis ya da savcı olduğunu söyleyen biri parana “güvenli hesaba” almak için telefonda talimat verebilir mi?\n\n**Hayır, hiçbir zaman.** Polis, jandarma ve savcılık telefonda para, altın ya da “güvenli hesaba aktarma” istemez. Kimlik numaranı bilmeleri bir şey kanıtlamaz: bu bilgiler sızıntılardan alınır."
             },
             {
               "t": "phish",
@@ -443,7 +429,7 @@
               "o": [
                 "Durdururum: bu bilinen bir dolandırıcılık; birlikte 155’i ararız",
                 "Görevlinin kimliğini kontrol etmesini söylerim",
-                "Altınların bir kısmını vermesini öneririm"
+                "Görevliyle karakolun önünde buluşmasını öneririm"
               ],
               "a": 0,
               "sh": 1,
@@ -552,16 +538,9 @@
           "mins": 7,
           "steps": [
             {
-              "t": "guess",
-              "q": "Kart bilgilerini sahte bir sayfaya girdiğini fark ettin. İlk ne yaparsın?",
-              "o": [
-                "Hemen bankayı kartın arkasındaki numaradan arayıp kartı kapattırırım",
-                "Bir gün bekleyip hesabıma bakarım",
-                "Sahte siteye “bilgilerimi silin” diye yazarım"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Dakikalar önemli: çoğu dolandırıcı bilgileri hemen kullanır. Kartı kapattırmak ve yapılan işlemlere itiraz etmek için ilk birkaç saat çok değerlidir."
+              "t": "info",
+              "h": "İlk dakikalar",
+              "b": "Kart bilgilerini sahte bir sayfaya girdiğini fark ettin. İlk ne yaparsın?\n\n**Hemen bankayı kartın arkasındaki numaradan arayıp kartı kapattırırım.** Dakikalar önemli: çoğu dolandırıcı bilgileri hemen kullanır. Kartı kapattırmak ve yapılan işlemlere itiraz etmek için ilk birkaç saat çok değerlidir."
             },
             {
               "t": "order",
@@ -577,11 +556,11 @@
             },
             {
               "t": "mcq",
-              "q": "Utandığın için kimseye anlatmamak ister misin?",
+              "q": "Annen dolandırıcıya 20.000 ₺ gönderdiğini fark etti ve utandığı için kimseye söylememeni istiyor. Ne yaparsın?",
               "o": [
                 "Hayır: anlatmak hem yardım almanı hem başkalarının uyarılmasını sağlar",
-                "Evet, kimse bilmemeli",
-                "Sadece banka bilsin yeter"
+                "Sözümü tutarım: olan oldu, para geri gelmez",
+                "Yalnız bankayı ararız; polise gitmeye gerek yok"
               ],
               "a": 0,
               "sh": 1,

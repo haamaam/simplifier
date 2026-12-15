@@ -147,16 +147,9 @@
           "mins": 4,
           "steps": [
             {
-              "t": "guess",
-              "q": "Bir ayın kart ekstresinde 17 tane 50–150 ₺’lik harcama var. Toplamı en olası hangi aralıktadır?",
-              "o": [
-                "500 ₺ civarı",
-                "1.500 ₺ civarı",
-                "4.000 ₺’den fazla"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "17 × ortalama 100 ₺ ≈ 1.700 ₺. Tek tek bakınca ‘önemsiz’ görünen harcamalar toplanınca bir kalem olur. İnsanlar bunları genelde yarı yarıya küçük tahmin eder."
+              "t": "info",
+              "h": "Küçük harcamaların toplamı",
+              "b": "Bir ayın kart ekstresinde 17 tane 50–150 ₺’lik harcama var. Toplamı en olası hangi aralıktadır?\n\n**1.500 ₺ civarı.** 17 × ortalama 100 ₺ ≈ 1.700 ₺. Tek tek bakınca ‘önemsiz’ görünen harcamalar toplanınca bir kalem olur. İnsanlar bunları genelde yarı yarıya küçük tahmin eder."
             },
             {
               "t": "match",
@@ -334,16 +327,9 @@
               "ex": "Yılda beş ‘beklenmedik’ masraf çıktı ve toplamı 31.000 ₺ etti. Aslında beklenmedik değiller: hangi ay geleceği belli değil ama **geleceği kesin**. Acil durum fonu tam da bunun için var."
             },
             {
-              "t": "guess",
-              "q": "Yıl boyunca her ay Keyifli yaşasaydın yıl sonunda ne olurdu?",
-              "o": [
-                "Fon sıfır, ama borç da yok",
-                "Yaklaşık 41.000 ₺ kart borcu; bunun 7.800 ₺’si sadece faiz",
-                "Yaklaşık 15.000 ₺ borç"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Keyifli ay her seferinde 1.000 ₺ açık veriyor, masraflar da üstüne biniyor. Kart borcu %4 aylık faizle kendini besliyor: yıl sonunda ödenen faiz bir aylık kirana yaklaşıyor."
+              "t": "info",
+              "h": "Keyifli yılın sonu",
+              "b": "Yıl boyunca her ay Keyifli yaşasaydın yıl sonunda ne olurdu?\n\n**Yaklaşık 41.000 ₺ kart borcu; bunun 7.800 ₺’si sadece faiz.** Keyifli ay her seferinde 1.000 ₺ açık veriyor, masraflar da üstüne biniyor. Kart borcu %4 aylık faizle kendini besliyor: yıl sonunda ödenen faiz bir aylık kirana yaklaşıyor."
             }
           ]
         }
@@ -361,16 +347,9 @@
           "mins": 5,
           "steps": [
             {
-              "t": "guess",
-              "q": "Kartında 30.000 ₺ borç var, aylık faiz %4. Her ay 1.250 ₺ ödersen borç ne zaman biter?",
-              "o": [
-                "2 yılda",
-                "4–5 yılda",
-                "Neredeyse 7 yılda; faiz borcun kendisinden fazla tutar"
-              ],
-              "a": 2,
-              "sh": 1,
-              "ex": "İlk ay faiz 1.200 ₺. 1.250 ₺’nin sadece 50 ₺’si borçtan düşer. Borç çok yavaş eridiği için ödemelerin büyük kısmı yıllarca faize gider."
+              "t": "info",
+              "h": "Asgari ödemenin bedeli",
+              "b": "Kartında 30.000 ₺ borç var, aylık faiz %4. Her ay 1.250 ₺ ödersen borç ne zaman biter?\n\n**Neredeyse 7 yılda; faiz borcun kendisinden fazla tutar.** İlk ay faiz 1.200 ₺. 1.250 ₺’nin sadece 50 ₺’si borçtan düşer. Borç çok yavaş eridiği için ödemelerin büyük kısmı yıllarca faize gider."
             },
             {
               "t": "card",
@@ -429,16 +408,9 @@
           "mins": 4,
           "steps": [
             {
-              "t": "guess",
-              "q": "Bir buzdolabı peşin 30.000 ₺, ya da 12 × 2.900 ₺ taksitle satılıyor. Taksitli fiyat aslında yüzde kaç pahalı?",
-              "o": [
-                "%4",
-                "%16",
-                "%35"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "12 × 2.900 = 34.800 ₺; 4.800 ₺ fark, %16 eder. Aylık 2.900 ₺ küçük görünür. Tutarı her zaman **toplam** olarak hesapla."
+              "t": "info",
+              "h": "Taksitin gerçek fiyatı",
+              "b": "Bir buzdolabı peşin 30.000 ₺, ya da 12 × 2.900 ₺ taksitle satılıyor. Taksitli fiyat aslında yüzde kaç pahalı?\n\n**%16.** 12 × 2.900 = 34.800 ₺; 4.800 ₺ fark, %16 eder. Aylık 2.900 ₺ küçük görünür. Tutarı her zaman **toplam** olarak hesapla."
             },
             {
               "t": "estimate",
@@ -516,16 +488,9 @@
           "mins": 6,
           "steps": [
             {
-              "t": "guess",
-              "q": "Acil durum fonu ne kadar olmalı?",
-              "o": [
-                "Bir maaş",
-                "3–6 aylık zorunlu gider",
-                "Yıllık gelirin yarısı"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Ölçü maaş değil, zorunlu giderdir: kira, fatura, mutfak, ulaşım. İşini kaybetsen ya da büyük bir masraf çıksa bu süreyi borçsuz geçirebilmelisin."
+              "t": "info",
+              "h": "Acil durum fonu",
+              "b": "Acil durum fonu ne kadar olmalı?\n\n**3–6 aylık zorunlu gider.** Ölçü maaş değil, zorunlu giderdir: kira, fatura, mutfak, ulaşım. İşini kaybetsen ya da büyük bir masraf çıksa bu süreyi borçsuz geçirebilmelisin."
             },
             {
               "t": "life",
@@ -623,16 +588,9 @@
           "mins": 5,
           "steps": [
             {
-              "t": "guess",
-              "q": "Ayşe 25 yaşında başlıyor, 10 yıl boyunca ayda 2.000 ₺ biriktirip duruyor. Mehmet 35’inde başlıyor, 30 yıl boyunca ayda 2.000 ₺ biriktiriyor. Getiri ikisinde de yıllık %7 (enflasyon üstü). 65 yaşında kimin parası çok?",
-              "o": [
-                "Mehmet: üç kat fazla yatırdı",
-                "Ayşe: üçte biri kadar yatırmasına rağmen",
-                "Tam olarak eşitler"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Ayşe 240.000 ₺ yatırdı, Mehmet 720.000 ₺. 65’te Ayşe’de ~2,8 milyon, Mehmet’te ~2,4 milyon ₺ var. Ayşe’nin ilk 10 yılda biriktirdiği, 30 yıl boyunca dokunulmadan getiri kazandı."
+              "t": "info",
+              "h": "Erken başlamanın gücü",
+              "b": "Ayşe 25 yaşında başlıyor, 10 yıl boyunca ayda 2.000 ₺ biriktirip duruyor. Mehmet 35’inde başlıyor, 30 yıl boyunca ayda 2.000 ₺ biriktiriyor. Getiri ikisinde de yıllık %7 (enflasyon üstü). 65 yaşında kimin parası çok?\n\n**Ayşe: üçte biri kadar yatırmasına rağmen.** Ayşe 240.000 ₺ yatırdı, Mehmet 720.000 ₺. 65’te Ayşe’de ~2,8 milyon, Mehmet’te ~2,4 milyon ₺ var. Ayşe’nin ilk 10 yılda biriktirdiği, 30 yıl boyunca dokunulmadan getiri kazandı."
             },
             {
               "t": "grow",
@@ -747,16 +705,9 @@
           "mins": 5,
           "steps": [
             {
-              "t": "guess",
-              "q": "Yıllık enflasyon %40. Yastık altındaki 10.000 ₺, 2 yıl sonra bugünün parasıyla kaç lira eder?",
-              "o": [
-                "~8.000 ₺",
-                "~5.100 ₺",
-                "~2.000 ₺"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "10.000 ÷ 1,4 ÷ 1,4 ≈ 5.100 ₺. Kayıp her yıl kalan parayı vurur. Bu yüzden ‘yarıdan biraz fazlası’ eder, %80’i değil."
+              "t": "info",
+              "h": "Enflasyon parayı eritir",
+              "b": "Yıllık enflasyon %40. Yastık altındaki 10.000 ₺, 2 yıl sonra bugünün parasıyla kaç lira eder?\n\n**~5.100 ₺.** 10.000 ÷ 1,4 ÷ 1,4 ≈ 5.100 ₺. Kayıp her yıl kalan parayı vurur. Bu yüzden ‘yarıdan biraz fazlası’ eder, %80’i değil."
             },
             {
               "t": "info",
@@ -815,16 +766,9 @@
           "mins": 5,
           "steps": [
             {
-              "t": "guess",
-              "q": "Hangisi yatırımda ‘risk’ kelimesinin en doğru anlamıdır?",
-              "o": [
-                "Paranın tamamını kaybetme ihtimali",
-                "Sonucun beklenenden ne kadar farklı çıkabileceği, yani belirsizlik",
-                "Yasadışı olma ihtimali"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Risk, oynaklıktır: bir yıl %40 kazanıp ertesi yıl %30 kaybedebilmek. Yüksek beklenen getiri, neredeyse her zaman daha yüksek oynaklıkla gelir."
+              "t": "info",
+              "h": "Risk ne demek",
+              "b": "Hangisi yatırımda ‘risk’ kelimesinin en doğru anlamıdır?\n\n**Sonucun beklenenden ne kadar farklı çıkabileceği, yani belirsizlik.** Risk, oynaklıktır: bir yıl %40 kazanıp ertesi yıl %30 kaybedebilmek. Yüksek beklenen getiri, neredeyse her zaman daha yüksek oynaklıkla gelir."
             },
             {
               "t": "match",
@@ -887,16 +831,9 @@
           "mins": 5,
           "steps": [
             {
-              "t": "guess",
-              "q": "Telefon dolandırıcılarının neredeyse hepsinin kullandığı ortak teknik nedir?",
-              "o": [
-                "Çok resmî bir dil kullanmak",
-                "Acele ettirmek: ‘hemen yapmazsanız paranız gidecek’",
-                "Yabancı numaradan aramak"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Acele, düşünmeyi kapatır. Gerçek bir banka ya da kurum seni asla dakikalar içinde para göndermeye ya da şifre vermeye zorlamaz."
+              "t": "info",
+              "h": "Acele ettirmek",
+              "b": "Telefon dolandırıcılarının neredeyse hepsinin kullandığı ortak teknik nedir?\n\n**Acele ettirmek: ‘hemen yapmazsanız paranız gidecek’.** Acele, düşünmeyi kapatır. Gerçek bir banka ya da kurum seni asla dakikalar içinde para göndermeye ya da şifre vermeye zorlamaz."
             },
             {
               "t": "scene",
@@ -1000,16 +937,9 @@
           "mins": 5,
           "steps": [
             {
-              "t": "guess",
-              "q": "Saadet zinciri (Ponzi) ilk yatırımcılara söz verdiği yüksek getiriyi nereden öder?",
-              "o": [
-                "Gerçek ama gizli tutulan bir yatırımdan",
-                "Sonradan gelen yatırımcıların parasından",
-                "Devlet desteğinden"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "İlk katılanlar gerçekten para kazanır; zincirin en güçlü reklamı da budur. Yeni para girişi durduğu an sistem çöker ve son girenler her şeyini kaybeder."
+              "t": "info",
+              "h": "Saadet zinciri",
+              "b": "Saadet zinciri (Ponzi) ilk yatırımcılara söz verdiği yüksek getiriyi nereden öder?\n\n**Sonradan gelen yatırımcıların parasından.** İlk katılanlar gerçekten para kazanır; zincirin en güçlü reklamı da budur. Yeni para girişi durduğu an sistem çöker ve son girenler her şeyini kaybeder."
             },
             {
               "t": "scene",

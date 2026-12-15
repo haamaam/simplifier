@@ -25,9 +25,9 @@ r: Sopa ve top = Top 5 kuruş, sopa 1,05 lira.
 r: Nilüfer bulmacası = Her gün iki katına çıkan şey, son günden bir gün önce yarı doludur.
 r: Yavaş düşün = İlk akla gelen cevabı bir kez kontrol et.
 == İlk cevap | Öğren | 2
-g: Bir sopa ve bir top toplam 1,10 lira. Sopa toptan 1 lira pahalı. Top kaç kuruş? | 10 kuruş | *5 kuruş | 1 kuruş :: Top 5 kuruş, sopa 1,05 lira; toplam 1,10. İlk akla gelen 10 kuruş yanlış.
-g: Bir göldeki nilüfer alanı her gün iki katına çıkıyor ve 48 günde gölü tamamen kaplıyor. Yarısını kaç günde kaplar? | 24 | *47 | 46 :: Ertesi gün iki katına çıkacağı için bir gün önce yarı doludur.
-g: 5 makine 5 dakikada 5 parça yapıyor. 100 makine 100 parçayı kaç dakikada yapar? | 100 | 20 | *5 :: Her makine bir parçayı 5 dakikada yapar; 100 makine aynı anda 100 parçayı 5 dakikada yapar.
+q: Bir sopa ve bir top toplam 1,10 lira. Sopa toptan 1 lira pahalı. Top kaç kuruş? | 10 kuruş | *5 kuruş | 1 kuruş :: Top 5 kuruş, sopa 1,05 lira; toplam 1,10. İlk akla gelen 10 kuruş yanlış.
+q: Bir göldeki nilüfer alanı her gün iki katına çıkıyor ve 48 günde gölü tamamen kaplıyor. Yarısını kaç günde kaplar? | 24 | *47 | 46 :: Ertesi gün iki katına çıkacağı için bir gün önce yarı doludur.
+q: 5 makine 5 dakikada 5 parça yapıyor. 100 makine 100 parçayı kaç dakikada yapar? | 100 | 20 | *5 :: Her makine bir parçayı 5 dakikada yapar; 100 makine aynı anda 100 parçayı 5 dakikada yapar.
 == Sıralama mantığı | Öğren | 2
 q: Ali, Ayşe’den uzun. Ayşe, Can’dan uzun. Can mı Ali’den uzun? | Evet | *Hayır, Ali en uzun | Bilemeyiz :: Ali > Ayşe > Can.
 q: Bir yarışta ikinciyi geçtin. Kaçıncısın? | Birinci | *İkinci | Üçüncü :: İkinciyi geçince onun yerini alırsın.
@@ -46,6 +46,8 @@ r: Ortalamaya dönüş = Aşırı bir sonucu genelde daha sıradan bir sonuç iz
 == Yazı tura | Öğren | 2
 g: Para üst üste 5 kez tura geldi. 6. atışta yazı gelme olasılığı? | Yarıdan fazla | *Tam yarı | Yarıdan az :: Para geçmişi hatırlamaz. Aksini düşünmek kumarbaz yanılgısıdır.
 g: Bir odada en az kaç kişi olursa ikisinin doğum gününün aynı olma olasılığı yarıyı geçer? | 183 | 100 | *23 :: Önemli olan tüm ikililerdir: 23 kişide 253 farklı ikili var.
+q: Rulette art arda 8 kez kırmızı geldi. Sıradaki turda siyah gelme olasılığı ne olur? | Daha yüksek: sıra siyaha geldi | *Her turdaki kadar: top geçmişi hatırlamaz | Daha düşük: kırmızı serisi sürüyor :: Kumarbaz yanılgısı: her tur bağımsızdır. Seri ne kadar uzun olursa olsun, bir sonraki turun olasılığı değişmez.
+q: 30 kişilik bir sınıf var. İki öğrencinin doğum günü aynı mı olur? | Çok düşük bir olasılık: 365 gün var | *Büyük olasılıkla evet: 23 kişide bile olasılık yarıyı geçiyor | Kesinlikle evet :: 30 kişide olasılık yaklaşık yüzde 70. Kesin değil, ama çoğu sınıfta böyle bir ikili vardır.
 == Ortalamaya dönüş | Öğren | 2
 q: Bir sporcu dergi kapağına çıktıktan sonraki sezon daha kötü oynuyor. En olası açıklama? | Kapak uğursuzluk getirir | *Kapağa çıkaracak kadar olağanüstü bir sezon, şans da içerir; sonraki sezon ortalamaya yaklaşır | Tembelleşti :: Aşırı iyi bir dönemin ardından daha sıradan dönem gelmesi istatistiksel olarak beklenir.
 q: Piyango biletinde 1-2-3-4-5-6 mı yoksa 7-19-23-31-38-44 mü kazanma şansı yüksek? | Karışık olan | Sıralı olan | *İkisi tamamen eşit :: Her kombinasyonun şansı eşit; sadece “rastgele görünmek” şansı değiştirmez.

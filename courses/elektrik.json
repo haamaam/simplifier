@@ -98,16 +98,9 @@
               ]
             },
             {
-              "t": "guess",
-              "q": "Akım, iki yol arasında seçim yapabilseydi hangisini seçerdi?",
-              "o": [
-                "Sadece kısa olanı",
-                "Dirence göre paylaşır: direnci az olan yoldan çok daha fazla akım geçer",
-                "Rastgele birini"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Kablonun direnci neredeyse sıfırdır. Ampulün yanında bir kablo varsa akımın neredeyse tamamı kablodan geçer: ampul söner, pil kısa devre olur."
+              "t": "info",
+              "h": "Akım kolay yolu seçer",
+              "b": "Akım, iki yol arasında seçim yapabilseydi hangisini seçerdi?\n\n**Dirence göre paylaşır: direnci az olan yoldan çok daha fazla akım geçer.** Kablonun direnci neredeyse sıfırdır. Ampulün yanında bir kablo varsa akımın neredeyse tamamı kablodan geçer: ampul söner, pil kısa devre olur."
             },
             {
               "t": "board",
@@ -207,16 +200,9 @@
               "ex": "İki ampul de yanıyor ama sönük. Pilin gerilimi ikisi arasında paylaşıldı, akım da yarıya yakın düştü: her ampule tek başına yandığı gücün dörtte biri kadar güç düşüyor."
             },
             {
-              "t": "guess",
-              "q": "Seri bağlı iki ampulden biri patlarsa diğerine ne olur?",
-              "o": [
-                "Daha parlak yanar",
-                "O da söner: tek yol koptu",
-                "Değişmez"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "Eski tip yılbaşı ışıklarının biri yanınca hepsinin sönmesinin sebebi buydu: hepsi seri bağlıydı."
+              "t": "info",
+              "h": "Seri bağlantı tek yoldur",
+              "b": "Seri bağlı iki ampulden biri patlarsa diğerine ne olur?\n\n**O da söner: tek yol koptu.** Eski tip yılbaşı ışıklarının biri yanınca hepsinin sönmesinin sebebi buydu: hepsi seri bağlıydı."
             },
             {
               "t": "board",
@@ -268,7 +254,7 @@
               "o": [
                 "Daha az kablo kullanılsın diye",
                 "Her cihaz şebekenin tam 220 V’unu alsın ve biri kapanınca diğerleri çalışmaya devam etsin diye",
-                "Elektrik faturası düşsün diye"
+                "Seri bağlı kablolar fazla ısındığı için"
               ],
               "a": 1,
               "sh": 1,
@@ -456,16 +442,9 @@
               "b": "**Gerilim** (volt): elektronları iten basınç.\n**Akım** (amper): saniyede geçen yük, yani ‘ne kadar elektrik akıyor’.\n**Direnç** (ohm): yolun ne kadar dar olduğu.\nSu borusu benzetmesi: gerilim su basıncı, akım geçen su miktarı, direnç borunun darlığı."
             },
             {
-              "t": "guess",
-              "q": "Bir LED’i doğrudan 6 V’luk pile bağlarsan ne olur?",
-              "o": [
-                "Normalden parlak yanar",
-                "Aşırı akım çeker ve bir anda yanar",
-                "Hiç yanmaz"
-              ],
-              "a": 1,
-              "sh": 1,
-              "ex": "LED, ampul gibi akımı kendiliğinden sınırlamaz. Eşik gerilimini (~2 V) geçince akım hızla büyür ve LED saniyeler içinde bozulur."
+              "t": "info",
+              "h": "LED akımı sınırlamaz",
+              "b": "Bir LED’i doğrudan 6 V’luk pile bağlarsan ne olur?\n\n**Aşırı akım çeker ve bir anda yanar.** LED, ampul gibi akımı kendiliğinden sınırlamaz. Eşik gerilimini (~2 V) geçince akım hızla büyür ve LED saniyeler içinde bozulur."
             },
             {
               "t": "board",

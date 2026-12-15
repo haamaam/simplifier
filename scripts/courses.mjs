@@ -8,7 +8,7 @@
 //   r: key = value        (review card for spaced repetition; repeatable)
 //   @unit Unit title | short description   (optional: long courses split into units)
 //   == Lesson title | Öğren/Yap/İzle | minutes
-//   g: Question | *right | wrong | wrong :: explanation      guess: no penalty, teaches by surprise
+//   g: Question | *right | wrong | wrong :: explanation      shown as a card: question, answer, why
 //   i: Heading | short body                                  info card
 //   tf: Statement | D/Y :: explanation                       true/false; consecutive lines form one quick round
 //   q: Question | *right | wrong :: explanation              multiple choice (options shuffled)
@@ -84,7 +84,11 @@ export function parseDsl(text, file) {
     switch (key) {
       case 'g': case 'q': case 'f': {
         const { o, a } = options(parts.slice(1), where, errs);
-        L.steps.push({ t: { g: 'guess', q: 'mcq', f: 'fill' }[key], q: parts[0], o, a, ex, sh: 1 }); break;
+        // g: used to ask before teaching (a guess). The user's notes: teach first, never ask what
+        // was not taught yet. So a g: line now becomes a card: the question as the heading, the
+        // right answer in bold and the explanation below it.
+        if (key === 'g') { let r = String(o[a] || '').trim(); if (r && !/[.!?]$/.test(r)) r += '.'; L.steps.push({ t: 'info', h: parts[0], b: (r ? `**${r}** ` : '') + (ex || '') }); break; }
+        L.steps.push({ t: { q: 'mcq', f: 'fill' }[key], q: parts[0], o, a, ex, sh: 1 }); break;
       }
       case 'i': L.steps.push({ t: 'info', h: parts[0], b: parts.slice(1).join(' | ') }); break;
       case 'tf': {

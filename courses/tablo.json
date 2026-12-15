@@ -154,16 +154,9 @@
           "mins": 8,
           "steps": [
             {
-              "t": "guess",
-              "q": "D2’de =B2*C2 var. Bu formülü kopyalayıp D3’e yapıştırırsan D3’te ne yazar?",
-              "o": [
-                "=B3*C3",
-                "=B2*C2",
-                "Hata verir"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Formüldeki adresler göreli kayar: bir satır aşağı inince B2, B3 olur. Bu yüzden bir formülü bir kez yazıp bütün sütuna yayabilirsin."
+              "t": "info",
+              "h": "Formül kayar",
+              "b": "D2’de =B2*C2 var. Bu formülü kopyalayıp D3’e yapıştırırsan D3’te ne yazar?\n\n**=B3*C3.** Formüldeki adresler göreli kayar: bir satır aşağı inince B2, B3 olur. Bu yüzden bir formülü bir kez yazıp bütün sütuna yayabilirsin."
             },
             {
               "t": "sheet",
@@ -503,16 +496,9 @@
           "mins": 9,
           "steps": [
             {
-              "t": "guess",
-              "q": "C2’ye =B2*(1+F1) yazdın (F1’de KDV oranı var) ve aşağı doldurdun. C3’te ne olur?",
-              "o": [
-                "=B3*(1+F2) olur; F2 boş olduğu için KDV eklenmez",
-                "=B3*(1+F1) olur, doğru",
-                "Hata verir"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Aşağı doldurunca F1 de kayıp F2 oldu. Tek bir hücreye hep bakması gereken formüllerde adresi çivilemek gerekir."
+              "t": "info",
+              "h": "Kayan adres",
+              "b": "C2’ye =B2*(1+F1) yazdın (F1’de KDV oranı var) ve aşağı doldurdun. C3’te ne olur?\n\n**=B3*(1+F2) olur; F2 boş olduğu için KDV eklenmez.** Aşağı doldurunca F1 de kayıp F2 oldu. Tek bir hücreye hep bakması gereken formüllerde adresi çivilemek gerekir."
             },
             {
               "t": "info",
@@ -818,16 +804,9 @@
           "mins": 8,
           "steps": [
             {
-              "t": "guess",
-              "q": "100 satırlık harcama listesinde “Market” kalemlerinin toplamını en hızlı nasıl bulursun?",
-              "o": [
-                "ETOPLA ile: kategorisi Market olanların tutarlarını topla",
-                "Tek tek bulup toplarım",
-                "Listeyi elle sıralayıp bir kısmını seçerim"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "ETOPLA(kategoriler; \"Market\"; tutarlar). Liste uzadıkça elle yapmakla arasındaki fark büyür."
+              "t": "info",
+              "h": "ETOPLA",
+              "b": "100 satırlık harcama listesinde “Market” kalemlerinin toplamını en hızlı nasıl bulursun?\n\n**ETOPLA ile: kategorisi Market olanların tutarlarını topla.** ETOPLA(kategoriler; \"Market\"; tutarlar). Liste uzadıkça elle yapmakla arasındaki fark büyür."
             },
             {
               "t": "sheet",
@@ -1568,7 +1547,7 @@
               "o": [
                 "Sütunu genişletirim: sayı sığmıyor",
                 "Formülü silerim",
-                "Dosyayı yeniden açarım"
+                "Formülde hata var, düzeltirim"
               ],
               "a": 0,
               "sh": 1,
