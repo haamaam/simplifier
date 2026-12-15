@@ -70,3 +70,22 @@ R.otgear=function(s){const id=++OTSID,E=OTE[s.eng],best=otBest(s);let g=s.g||6,t
     bar({fb:{ok:false,t:x[0],x:x[1]},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Vites değiştir',on:()=>bar({main:{l:'Bu viteste kal',on:chk}})}});};
   draw();bar({main:{l:'Bu viteste kal',on:chk}});};
 HERO.oto={html:()=>`<div class="hot">${otTop('fr')}</div>`,bind:()=>{}};
+/* otads  pick the right ad for a buyer. Each ad shows its spec line as tappable abbreviations (meaning pops up),
+          weight, mileage, tyres and price; s.a is the right index, each ad has ex.                                  */
+const OTDICT={turbo:'Egzoz gazıyla dönen bir türbin motora fazladan hava basar',PS:'Beygir (metrik)',kW:'Kilovat: × 1,36 = beygir',Nm:'Tork: motorun çevirme kuvveti',
+  DCT:'Çift kavramalı otomatik',AT:'Tork konvertörlü klasik otomatik',CVT:'Kademesiz otomatik',MT:'Düz vites (manuel)',FWD:'Önden çekiş',RWD:'Arkadan itiş',AWD:'Dört tekerden çekiş',
+  HB:'Hatchback: arkası kapaklı kısa gövde',SW:'Station wagon: uzun tavan, büyük bagaj',SUV:'Yüksek gövdeli arazi tipi',sedan:'Ayrı bagajlı üç kutu gövde',coupe:'İki kapılı, alçak gövde; arka koltuk dar',
+  dizel:'Dizel motor: düşük devirde yüksek tork, az yakıt',hibrit:'Benzin motoru + elektrik motoru',NA:'Atmosferik: turbosuz',LSD:'Sınırlı kaymalı diferansiyel'};
+R.otads=function(s){let pick=-1,tries=0,done=false,tip='';s._ans=s.a;
+  const line=(l,i)=>l.split(' ').map(w=>OTDICT[w]?`<button class="otadw" data-w="${w}" data-i="${i}">${esc(w)}</button>`:`<span>${esc(w)}</span>`).join(' ');
+  const draw=()=>{$('otads').innerHTML=s.ads.map((a,i)=>`<div class="otad${pick===i?' on':''}${done&&i===s.a?' best':''}" data-i="${i}"><div class="otadh"><b>${esc(a.t)}</b><span>${esc(a.price)}</span></div>
+      <div class="otadl">${line(a.line,i)}</div><div class="otadk">${(a.kv||[]).map(([k,v])=>`<span>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>
+      ${tip&&tip.i===i?`<p class="otadt">${esc(tip.w)}: ${esc(OTDICT[tip.w])}</p>`:''}${done?`<p class="otadx">${fmt(a.ex)}</p>`:''}</div>`).join('');
+    $('otads').querySelectorAll('.otad').forEach(d=>d.onclick=e=>{const w=e.target.closest('.otadw');if(w){tip={w:w.dataset.w,i:+w.dataset.i};draw();return;}if(done)return;pick=+d.dataset.i;draw();bar({main:{l:'Bunu al',on:check}});});};
+  const check=()=>{tries++;const ok=pick===s.a;done=ok||tries>=2;draw();
+    if(ok){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'İyi seçim',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();
+    bar({fb:{ok:false,t:'Bu ilan uymuyor',x:fmt(s.ads[pick].ex)},main:done?{l:'Devam',on:pass}:{l:'Başka ilan seç',on:()=>{bar({main:{l:'Bir ilan seç',dis:true,on:()=>{}}});}}});};
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><p class="otadhint">Kısaltmalara dokun, anlamı açılır.</p><div id="otads"></div>`;
+  draw();bar({main:{l:'Bir ilan seç',dis:true,on:()=>{}}});
+  s._auto=()=>{pick=s.a;draw();check();};};

@@ -48,3 +48,20 @@ R.url=function(s){const id=++PHSID,m=/^(https?:\/\/)?([^/?#]+)(.*)$/.exec(s.u),p
   bar({main:{l:'Adrese dokun',dis:true,on:()=>{}}});};
 
 HERO.phish={html:()=>`<div class="hph"><div class="phx ph-sms"><div class="phtop">Mesajlar</div><div class="phth"><div class="phav">💬</div><span class="phs flag">+44 7700 900123</span></div><div class="phbub">Kargonuz gümrükte bekliyor. <span class="phs flag">24 saat içinde</span> 39,90 TL ödemezseniz iade edilecek: <span class="phs flag">kargo-takip.info-tr.com</span></div></div></div>`,bind:()=>{}};
+/* phchat  a conversation that unfolds turn by turn (s.kind call | wa). Each turn: their lines (s.turns[i].m), an optional
+           SMS that lands meanwhile (sms), and replies o:[{t, r: next|lose|win, x, a}]. next: they answer with a[] and the
+           next turn comes; lose: what happens next is shown, then the learner takes the reply back; win: the step ends.
+           The last turn has no next. bot: picks the first win reply.                                                     */
+R.phchat=function(s){const T=s.turns;let k=0,miss=0,log=[];
+  const bub=(w,t)=>`<div class="pcxm ${w}">${w==='sys'?t:esc(t)}</div>`;
+  const draw=(opts)=>{$('pcxl').innerHTML=log.join('');$('pcxo').innerHTML=opts?T[k].o.map((o,i)=>`<button class="pcxb" data-i="${i}">${esc(o.t)}</button>`).join(''):'';
+    $('pcxl').scrollTop=1e6;$('pcxo').querySelectorAll('.pcxb').forEach(b=>b.onclick=()=>pick(+b.dataset.i));};
+  const turn=()=>{const t=T[k];t.m.forEach(x=>log.push(bub('them',x)));if(t.sms)log.push(bub('sys',`<b>📩 SMS</b> ${esc(t.sms)}`));draw(true);bar({main:{l:'Bir cevap seç',dis:true,on:()=>{}}});};
+  const pick=i=>{const o=T[k].o[i];log.push(bub('me',o.t));
+    if(o.r==='lose'){miss++;buzz();cur.combo=0;log.push(bub('bad',o.x));draw(false);
+      bar({fb:{ok:false,t:'Böyle olurdu',x:'Cevabını geri al ve başka bir yol seç.'},main:{l:'Geri al',on:()=>{log.splice(-2,2);draw(true);bar({main:{l:'Bir cevap seç',dis:true,on:()=>{}}});}}});return;}
+    if(o.r==='win'){draw(false);if(!miss){cur.tot++;cur.ok++;}else cur.tot++;cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:miss?`Kurtuldun (${miss} hatayla)`:'Kurtuldun',x:fmt(o.x||'')+(s.ex?' '+fmt(s.ex):'')},main:{l:'Devam',on:next}});return;}
+    (o.a||[]).forEach(x=>log.push(bub('them',x)));k++;turn();};
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="pcx ${s.kind==='call'?'pcxcall':''}"><div class="pcxtop">${s.kind==='call'?'📞 ':''}${esc(s.who)}${s.kind==='call'?' <small>arama sürüyor</small>':''}</div><div class="pcxl" id="pcxl"></div></div><div class="pcxo" id="pcxo"></div>`;
+  turn();
+  s._auto=()=>{for(;;){const w=T[k].o.findIndex(o=>o.r==='win');if(w>=0){pick(w);return;}pick(T[k].o.findIndex(o=>o.r==='next'));}};};

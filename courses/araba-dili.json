@@ -530,27 +530,117 @@
        "b": "Güç tek başına bir şey söylemez, **ağırlığa böl**. Buna güç/ağırlık oranı denir: ton başına beygir.\n\n100 beygirlik 1 tonluk araba ile 200 beygirlik 2 tonluk araba kalkışta birbirine yakındır."
       },
       {
-       "t": "mcq",
-       "q": "Hangisi daha atik hızlanır? (Çekiş ve şanzıman benzer.)",
-       "o": [
-        "SUV: 190 bg, 1.900 kg",
-        "Hatchback: 150 bg, 1.200 kg",
-        "Sedan: 170 bg, 1.550 kg"
-       ],
+       "t": "otads",
+       "h": "En atik kalkan",
+       "b": "Şehirde iki kişi kullanacaksın; trafik ışığında **en atik kalkan** arabayı istiyorsun. Ton başına beygiri hesapla.",
        "a": 1,
-       "sh": 1,
+       "ads": [
+        {
+         "t": "Aile SUV’si, 2021",
+         "price": "1.450.000 ₺",
+         "line": "2.0 turbo 190 PS 320 Nm AT AWD SUV",
+         "kv": [
+          [
+           "Ağırlık",
+           "1.900 kg"
+          ],
+          [
+           "Km",
+           "48.000"
+          ]
+         ],
+         "ex": "190 ÷ 1,9 = **100 bg/ton**. En güçlüsü ama en ağırı."
+        },
+        {
+         "t": "Sıcak hatchback, 2020",
+         "price": "1.300.000 ₺",
+         "line": "1.6 turbo 150 PS 250 Nm DCT FWD HB",
+         "kv": [
+          [
+           "Ağırlık",
+           "1.200 kg"
+          ],
+          [
+           "Km",
+           "61.000"
+          ]
+         ],
+         "ex": "150 ÷ 1,2 = **125 bg/ton**. En az güçlü ama en hafif: en atik bu."
+        },
+        {
+         "t": "Hibrit sedan, 2022",
+         "price": "1.400.000 ₺",
+         "line": "1.8 hibrit 170 PS CVT FWD sedan",
+         "kv": [
+          [
+           "Ağırlık",
+           "1.550 kg"
+          ],
+          [
+           "Km",
+           "35.000"
+          ]
+         ],
+         "ex": "170 ÷ 1,55 ≈ **110 bg/ton**. Arada."
+        }
+       ],
        "ex": "Ton başına: SUV 100, sedan yaklaşık 110, hatchback 125 beygir. En düşük güçlü olan kazandı."
       },
       {
-       "t": "mcq",
-       "q": "Karlı bir ilçedesin, beş kişisiniz, bütçe sınırlı. Parayı nereye koyarsın?",
-       "o": [
-        "Dört çeker, dört mevsim görmüş eski yaz lastikleriyle",
-        "Önden çekişli station ve dört iyi kış lastiği",
-        "Arkadan itişli coupe ve bagaja kum torbası"
-       ],
+       "t": "otads",
+       "h": "Karlı ilçe",
+       "b": "Karlı bir ilçede yaşıyorsunuz, **beş kişisiniz**, kışın odun ve kayak taşıyorsunuz. Bütçe **en çok 900.000 ₺**; kış lastiği şart.",
        "a": 1,
-       "sh": 1,
+       "ads": [
+        {
+         "t": "Dört çeker SUV, 2016",
+         "price": "1.050.000 ₺",
+         "line": "2.0 dizel 150 PS MT AWD SUV",
+         "kv": [
+          [
+           "Lastik",
+           "4 yaz lastiği, 5 yıllık"
+          ],
+          [
+           "Koltuk",
+           "5"
+          ]
+         ],
+         "ex": "Bütçeyi aşıyor; üstüne dört kış lastiği daha gerekir. Dört çeker yalnız çekişe yardım eder; fren ve dönüşte lastik belirler."
+        },
+        {
+         "t": "Station wagon, 2017",
+         "price": "780.000 ₺",
+         "line": "1.5 dizel 115 PS MT FWD SW",
+         "kv": [
+          [
+           "Lastik",
+           "4 kış lastiği, 1 yıllık"
+          ],
+          [
+           "Koltuk",
+           "5"
+          ]
+         ],
+         "ex": "Bütçe içinde, beş kişi ve büyük bagaj, iyi kış lastikleri. Önden çekişte motorun ağırlığı çeken tekerlerin üstünde."
+        },
+        {
+         "t": "Spor coupe, 2015",
+         "price": "850.000 ₺",
+         "line": "2.0 turbo 245 PS DCT RWD coupe",
+         "kv": [
+          [
+           "Lastik",
+           "4 yaz lastiği"
+          ],
+          [
+           "Koltuk",
+           "4"
+          ]
+         ],
+         "ex": "Dört koltuk, dar bagaj, arkadan itiş ve yaz lastiği: karda en zor kombinasyon."
+        }
+       ],
        "ex": "Kış lastiği hem çekişi hem freni hem dönüşü iyileştirir; dört çeker yalnız çekişi. Beş kişi ve bagaj da station’a sığar."
       },
       {

@@ -75,8 +75,8 @@ En düşük "Yaparak" puanından başlayarak. Her kursta yapılacak iş: soru zi
 2. **mayala** ✓: termometresiz yoğurt (kaydırıcılar elin hissini gösteriyor), mutfakta 8 durumluk ye / temizle / at ayıklaması; 6 soru kaldırıldı ya da anlatıma katıldı.
 3. **kahve** ✓: kör demleme (grafik yok, sadece tat; ne değişeceğine sen karar veriyorsun), kör French press, termometresiz süt köpürtme (latte ve cappuccino; hava alma zamanı, el hissiyle durma). Kavruma sorusu anlatıma katıldı.
 4. **sans** ✓: 36 kareli zar tablosunda sonuçları işaretleyerek sayma (toplam 7, en az bir 6, tavlada 6 ve 7 hane uzaktan vurma), "tersinden say" ve de Méré hesabı; test sorusu 1000 kişilik kutulara dağıtılarak çözülüyor (iki taban oranı); doğum günü çift sayısını hesaplayarak başlıyor. Kalan tahmin (pexp) adımları artık öğretilen bir yöntemin uygulaması ya da sezgi ölçümü (seri, kumarbaz, monty).
-5. **dolandiricilik**: mesajda işarete dokunma aracı var; senaryo soruları sohbet akışında karar vermeye dönüşmeli.
-6. **araba-dili**: garaj ve vites aracı var; kültür ve ilan soruları ilanı satır satır okuma alıştırmasına dönüşmeli.
+5. **dolandiricilik** ✓: üç canlı konuşma akışı ("bankadan arıyoruz" + onay kodu SMS’i, "anne bu yeni numaram", "emniyetten arıyoruz"); her turda cevap seç, yanlışta sonrasını gör ve geri al, ancak kapatıp resmî kanaldan doğrulayınca biter.
+6. **araba-dili** ✓: ilan seçme (kısaltmalara dokununca anlamı açılıyor; ton başına beygirle en atik araba, karlı ilçede bütçe ve kış lastiğiyle aile arabası).
 7. **pazarlik-masa**, **elektrik**, **gokyuzu**, **sudoku-teknik**, **ilk-yardim**, **nefes**: zincirleri tek tek ele al.
 
 Yeni kurslar bu işle dönüşümlü yapılır. Sıradaki yeni kurslar ağırlıkla tarih olacak (kullanıcı isteği, 2026-12-15).

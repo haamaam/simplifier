@@ -186,16 +186,80 @@
               "ex": "Bu gerçek bir doğrulama mesajı: link yok, bir şey istemiyor, kodu kimseyle paylaşma diyor. Ama dikkat: bu alışverişi sen yapmadıysan, birisi kart bilgini ele geçirmiş demektir. Bankayı kartının arkasındaki numaradan ara."
             },
             {
-              "t": "mcq",
-              "q": "Gerçek bir doğrulama kodu SMS’i geldi, hemen ardından “bankadan” biri arayıp “yanlışlıkla size kod gitti, okur musunuz?” diyor. Ne yaparsın?",
-              "o": [
-                "Kapatırım; kodu isteyen kişi dolandırıcıdır",
-                "Bankadan aradığı için okurum",
-                "Önce arayanın adını ve sicil numarasını sorar, sonra okurum"
+              "t": "phchat",
+              "kind": "call",
+              "who": "+90 850 *** ** 14",
+              "h": "“Bankadan arıyoruz”",
+              "b": "Akşam telefonun çalıyor. Numara 0850 ile başlıyor, bankalarınki gibi. Konuşmayı sen yönet.",
+              "turns": [
+                {
+                  "m": [
+                    "İyi akşamlar, Mavibank güvenlik biriminden arıyorum. Kartınızdan az önce 8.450 TL’lik bir internet alışverişi denemesi oldu. Siz mi yaptınız?"
+                  ],
+                  "o": [
+                    {
+                      "t": "Hayır, ben yapmadım!",
+                      "r": "next",
+                      "a": [
+                        "Tahmin etmiştik efendim, işlemi hemen durduruyoruz."
+                      ]
+                    },
+                    {
+                      "t": "Kartımın son dört hanesi 4821, o kart mı?",
+                      "r": "lose",
+                      "x": "“Evet, o kart.” Bilgiyi sen verdin, o da onayladı: artık sana gerçek banka gibi geliyor. Doğrulama için hiçbir bilgiyi sen söyleme."
+                    },
+                    {
+                      "t": "“Ben sizi geri ararım” deyip kapatırım, kartın arkasındaki numarayı ararım.",
+                      "r": "win",
+                      "x": "Gerçek banka bunu her zaman kabul eder. Numara 0850 olsa bile taklit edilebilir."
+                    }
+                  ]
+                },
+                {
+                  "m": [
+                    "İptal için telefonunuza bir kod gönderdik. Lütfen okur musunuz?"
+                  ],
+                  "sms": "Mavibank: 482913 kodu ile 8.450 TL tutarlı internet alışverişini onaylıyorsunuz. Bu kodu kimseyle paylaşmayın.",
+                  "o": [
+                    {
+                      "t": "Kod 482913.",
+                      "r": "lose",
+                      "x": "SMS’i okudun mu? Kod iptal kodu değil, harcamanın onay kodu. 8.450 TL gitti. Kart bilgileri zaten ellerindeydi; eksik olan yalnız bu koddu."
+                    },
+                    {
+                      "t": "Önce adınızı ve sicil numaranızı alayım.",
+                      "r": "next",
+                      "a": [
+                        "Tabii efendim: Mert Kaya, sicil numaram 30412. Şimdi kodu okur musunuz? İşlem iki dakika içinde onaylanacak!"
+                      ]
+                    },
+                    {
+                      "t": "SMS’i okurum: bu bir onay kodu. Kapatırım, bankayı kendim ararım.",
+                      "r": "win",
+                      "x": "Banka hiçbir zaman sana gelen kodu telefonda istemez."
+                    }
+                  ]
+                },
+                {
+                  "m": [
+                    "Hanımefendi, beyefendi, süre doluyor! Kodu şimdi okumazsanız paranızı kurtaramam."
+                  ],
+                  "o": [
+                    {
+                      "t": "Tamam tamam: 482913.",
+                      "r": "lose",
+                      "x": "Acele ettirmek, düşünmeni engellemek içindi. Ad ve sicil numarası da uydurmaydı: sormak onu daha resmî gösterdi, o kadar."
+                    },
+                    {
+                      "t": "Kapatırım. Kartın arkasındaki numarayı arar, olanı anlatırım.",
+                      "r": "win",
+                      "x": "Kartını kapattırıp yenisini istersin. Kodu kimseye vermediğin için para yerinde."
+                    }
+                  ]
+                }
               ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Doğrulama kodu, kart bilgilerini zaten ele geçirmiş birinin önündeki son kilit. Banka bu kodu asla sormaz."
+              "ex": "Kural tek: sana gelen kodu kimse telefonda isteyemez."
             }
           ]
         },
@@ -352,6 +416,85 @@
               "ex": "Ele geçirilen hesaplar rehberdeki herkese aynı mesajı atar. Merak uyandırmak bu tuzakların en eski yemi."
             },
             {
+              "t": "phchat",
+              "kind": "wa",
+              "who": "+90 5** *** 72 19",
+              "h": "“Anne, bu yeni numaram”",
+              "b": "Bir annenin yerindesin; kızın başka bir şehirde okuyor. Bilmediğin bir numaradan WhatsApp mesajı geliyor, profil fotoğrafı yok.",
+              "turns": [
+                {
+                  "m": [
+                    "Anne bu benim yeni numaram, telefon suya düştü 😩",
+                    "Eskisini sil, bunu kaydet"
+                  ],
+                  "o": [
+                    {
+                      "t": "Tamam canım, kaydettim 👍",
+                      "r": "next",
+                      "a": [
+                        "Tşk 🙏"
+                      ]
+                    },
+                    {
+                      "t": "Bir sesli mesaj at, sesini duyayım.",
+                      "r": "next",
+                      "a": [
+                        "Mikrofon da bozuk anne, yazışalım 😕"
+                      ]
+                    },
+                    {
+                      "t": "Eski numarasını ararım.",
+                      "r": "win",
+                      "x": "Eski numara çalıyor ve kızın açıyor: telefonu hiç suya düşmemiş."
+                    }
+                  ]
+                },
+                {
+                  "m": [
+                    "Anne acil bi ödeme yapmam lazım, banka uygulamam eski telefonda kaldı",
+                    "4.800 TL şu IBAN’a atar mısın, yarın veririm. Hesap arkadaşımın adına"
+                  ],
+                  "o": [
+                    {
+                      "t": "Hemen gönderiyorum.",
+                      "r": "lose",
+                      "x": "4.800 TL bir yabancının hesabına gitti. Birkaç dakika içinde başka hesaplara aktarılır."
+                    },
+                    {
+                      "t": "Önce bir arayayım seni.",
+                      "r": "next",
+                      "a": [
+                        "Arayamam şu an, toplantıdayım. Çok acil lütfen anneciğim 🙏"
+                      ]
+                    },
+                    {
+                      "t": "Kızımın bildiğim numarasını ya da yakın bir arkadaşını ararım.",
+                      "r": "win",
+                      "x": "Kızına ulaşıyorsun: haberi yok. Numarayı WhatsApp’ta şikâyet edip engelliyorsun."
+                    }
+                  ]
+                },
+                {
+                  "m": [
+                    "Anne lütfen, 10 dakikaya kadar yatmazsa ceza yiyeceğim 😭"
+                  ],
+                  "o": [
+                    {
+                      "t": "Peki, gönderiyorum ama son kez.",
+                      "r": "lose",
+                      "x": "Acele ve duygusal baskı işe yaradı. Para gitti; yarın aynı numaradan yeni bir “acil” gelir."
+                    },
+                    {
+                      "t": "Para göndermeden önce bildiğim numaradan sesini duymak zorundayım.",
+                      "r": "win",
+                      "x": "Gerçek çocuğun bunu anlar. Dolandırıcı ise konuşmayı keser."
+                    }
+                  ]
+                }
+              ],
+              "ex": "Yeni numara + acil para + arayamama: bu üçlü bir araya geldiyse, bildiğin bir kanaldan doğrula."
+            },
+            {
               "t": "tf",
               "items": [
                 {
@@ -424,16 +567,83 @@
               "ex": "Kapat. Emin olmak istersen 155’i (polis) kendin ara. Gerçek bir soruşturmada yazılı tebligat gelir, telefonda para istenmez."
             },
             {
-              "t": "mcq",
-              "q": "Annen “polis aradı, altınları kapıya gelecek görevliye vermem lazım” diyor. Ne yaparsın?",
-              "o": [
-                "Durdururum: bu bilinen bir dolandırıcılık; birlikte 155’i ararız",
-                "Görevlinin kimliğini kontrol etmesini söylerim",
-                "Görevliyle karakolun önünde buluşmasını öneririm"
+              "t": "phchat",
+              "kind": "call",
+              "who": "Bilinmeyen numara",
+              "h": "“Emniyetten arıyoruz”",
+              "b": "Annenin yerinde olduğunu düşün. Sabah telefon çalıyor.",
+              "turns": [
+                {
+                  "m": [
+                    "Günaydın. Ben Emniyet Müdürlüğü’nden Komiser Ahmet Yıldız. Kimliğiniz bir dolandırıcılık çetesinin hesaplarında kullanılmış.",
+                    "Soruşturma gizli: bu konuşmayı kimseye, çocuklarınıza bile söylememeniz gerekiyor."
+                  ],
+                  "o": [
+                    {
+                      "t": "Aman Allah’ım, ne yapmam gerekiyor?",
+                      "r": "next",
+                      "a": [
+                        "Sakin olun, sizi korumak için arıyoruz."
+                      ]
+                    },
+                    {
+                      "t": "Kimliğinizi WhatsApp’tan gönderin.",
+                      "r": "next",
+                      "a": [
+                        "Gönderdim efendim.",
+                        "(Polis kimlik kartının fotoğrafı geliyor.)"
+                      ]
+                    },
+                    {
+                      "t": "Kapatırım ve 155’i ararım.",
+                      "r": "win",
+                      "x": "155’teki memur böyle bir soruşturma olmadığını söylüyor."
+                    }
+                  ]
+                },
+                {
+                  "m": [
+                    "Bankadaki paranız ve evdeki altınlarınız çetenin hedefinde. Güvenceye almak için bir görevli arkadaşımız evinize gelecek, tutanakla teslim alacak."
+                  ],
+                  "o": [
+                    {
+                      "t": "Tamam, görevliye kapıda veririm, tutanak da alırım.",
+                      "r": "lose",
+                      "x": "Kapıya gelen “görevli” de çetenin parçası, tutanak da sahte. Altınlar gitti. Polis, savcı ya da asker hiçbir zaman para ya da altın teslim almaz."
+                    },
+                    {
+                      "t": "Bunu önce bankama sorayım.",
+                      "r": "next",
+                      "a": [
+                        "Sakın! Banka çalışanları da şüpheli. Söylerseniz çete haber alır."
+                      ]
+                    },
+                    {
+                      "t": "Kapatırım, oğlumu arar, birlikte 155’i ararız.",
+                      "r": "win",
+                      "x": "Yalnız kalmamak en güçlü kalkan. Çocuğun hemen anlıyor ve 155’i birlikte arıyorsunuz."
+                    }
+                  ]
+                },
+                {
+                  "m": [
+                    "Hattan çıkmayın. Sizi sürekli dinliyoruz; kimseye haber verirseniz siz de suçlu duruma düşersiniz."
+                  ],
+                  "o": [
+                    {
+                      "t": "Peki, hattan çıkmıyorum, ne derseniz yapacağım.",
+                      "r": "lose",
+                      "x": "Hatta tutmak, kimseye danışamaman içindi. Saatler süren konuşmanın sonunda bankaya gidip parayı çektin."
+                    },
+                    {
+                      "t": "Kapatırım. Bir yakınıma anlatır, 155’i ararım.",
+                      "r": "win",
+                      "x": "Gerçek polis seni hatta tutmaz, gizlilik diye ailenden saklamanı istemez."
+                    }
+                  ]
+                }
               ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Bu senaryo özellikle yaşlıları hedef alıyor. Ailendeki yaşlılara önceden anlat: “Polis telefonda para ya da altın istemez.”"
+              "ex": "Ailendeki yaşlılara önceden anlat: polis, savcı ya da asker telefonda para ya da altın istemez; “kimseye söyleme” diyen dolandırıcıdır."
             },
             {
               "t": "tf",
