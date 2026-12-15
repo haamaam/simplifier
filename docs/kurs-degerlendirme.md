@@ -2,6 +2,23 @@
 
 2026-12-15 tarihinde, not #7'den sonra yazıldı. Her kurs aynı ölçütlerle değerlendirilir. Sayılar `courses/*.json` dosyalarından hesaplandı; yorumlar kursların içeriğine bakılarak yazıldı.
 
+## Öğretim şeması v2 (not #8, 2026-12-15)
+
+Not #8 drift kursunda üç şeyi gösterdi: Türkçe çeviri kokuyor, anlatım görselsiz tek bir karta yığılmış, simülasyon ne yapılacağını göstermiyor. Sorun tek kursta değil, şemanın kendisinde: 389 anlatım kartının yalnız %9'u görselli, 150'si 260 karakteri geçiyor. Yeni şema:
+
+1. **Kart = tek fikir + görsel.** En çok 2–3 kısa cümle (~200 karakter). Görsel ya bir çizim ya da dokunulan küçük bir model (ör. sürtünme çemberinde noktayı sürüklemek). Görsel üstte, metin altta.
+2. **Kartlar hızlı geçer.** Sola kaydırınca sonraki kart. Uzun bir kart yerine üç kısa kart.
+3. **Simülasyondan önce ekran turu.** Ekranın kendisi numaralı etiketlerle gösterilir; yazıyla "sol alttaki ped" diye anlatılmaz.
+4. **Simülasyonda canlı koç.** Ekranın altında o anda ne yapman gerektiği yazar ("Arka kaymaya başladı: gazı bırak").
+5. **Önce kolay deneme.** İlk görev tek bir kontrolle ve hatası bağışlanan bir hedefle başlar.
+6. **Doğal Türkçe.** Konuşur gibi yaz; terim ilk geçtiği yerde açıklanır; çeviri kokan kalıplar yok ("tutuş dairesi" değil "sürtünme çemberi"; "payı bölüşür" değil "gücü paylaşır"). Her kartı sesli oku: kulağa kitap çevirisi gibi geliyorsa yeniden yaz.
+
+Denetim: `node scripts/audit.mjs` her kursun görselli kart oranını ve uzun kart sayısını verir; `node scripts/audit.mjs <kurs>` kart kart döker. Bir kurs ancak bütün anlatım kartları görselli ve kısa olunca v2'ye geçmiş sayılır. validate artık `w` ve `fig` adlarını kaynaktan denetliyor.
+
+**v2'ye geçenler:** drift (15/15 kart görselli, ortalama 135 karakter; ekran turu, canlı koç, büyütülmüş araç).
+
+**Sıra:** görsel oranı en düşük ve uzun kartı en çok olanlar önce: yelkenli, almanya-1945, sanayi-neden, hafiza, kahve, para, direksiyon, mayala… Alıştırmaya çevirme işi bununla birleşir: bir kursa dokunulduğunda ikisi birlikte yapılır.
+
 ## Ölçütler
 
 Her ölçüt 1 (zayıf), 2 (yeterli) ya da 3 (iyi) puan alır.

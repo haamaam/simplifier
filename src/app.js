@@ -217,7 +217,7 @@ function begin(o){A();stopAll();cur=Object.assign({pos:0,xp:0,ok:0,tot:0,done:0}
 function openLesson(i){begin({i,L:LS[i]});}
 function openReview(){const due=shuffle(dueCards().slice());if(!due.length)return;
   begin({i:-1,rev:true,L:{title:'Tekrar',steps:due.map(r=>({t:'recall',k:r.k,v:r.v}))}});}
-function render(){const s=cur.L.steps[cur.q[cur.pos]];upd();(R[s.t]||R.unknown)(s);stage.scrollTop=0;}
+function render(){const s=cur.L.steps[cur.q[cur.pos]];upd();stage.onpointerdown=stage.onpointerup=null;stage.classList.remove('vcard');(R[s.t]||R.unknown)(s);stage.scrollTop=0;}
 function next(){stopAll();cur.pos++;if(cur.pos>=cur.q.length)finish();else render();}
 const pass=()=>{cur.done++;next();};
 
@@ -323,7 +323,9 @@ function runner(s,kind){
 }
 
 const R={
- info(s){stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${s.w&&W[s.w]?W[s.w].html(s):''}${s.note?`<p class="note">${fmt(s.note)}</p>`:''}`;if(s.w&&W[s.w])W[s.w].bind(s);bar({main:{l:'Devam',on:pass}});},
+ info(s){const w=s.w&&W[s.w],top=w&&w.top;stage.innerHTML=top?`<h2>${esc(s.h)}</h2><div class="vfig">${w.html(s)}</div><p class="lead">${fmt(s.b)}</p>${s.note?`<p class="note">${fmt(s.note)}</p>`:''}<p class="swh">kaydır ›</p>`:`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${w?w.html(s):''}${s.note?`<p class="note">${fmt(s.note)}</p>`:''}`;if(w)w.bind(s);if(top)stage.classList.add('vcard');
+   let x0=null,y0=0;stage.onpointerdown=e=>{x0=e.target.closest('.wdrag,button,input,canvas')?null:e.clientX;y0=e.clientY;};stage.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(dx<-60&&Math.abs(dy)<60)pass();};
+   bar({main:{l:'Devam',on:pass}});},
  mcq(s){const {o,a}=shuf(s);choice(o,a,s.ex,`<h2>${esc(s.q)}</h2>${s.chord?chordBlock('qc',s.chord,s.fingers,''):''}`,s.chord?()=>bindChord('qc',s.chord):null);},
  /* guess: asked before it is taught; no wrong answers, the reveal is the lesson */
  guess(s){const {o,a}=shuf(s);let sel=-1,lock=false;

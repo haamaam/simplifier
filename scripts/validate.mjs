@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
 // Checks every course file against what the engine in src/app.js can render.
 // A course is only data, so a typo here (an answer index out of range, a 7-step drum pattern,
 // a chord with 5 strings) would otherwise only show up when someone reaches that step.
@@ -34,7 +34,8 @@ let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(ne
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
 const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads']);
-const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
+const MODSRC = readdirSync(new URL('../src/mods/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => readFileSync(new URL('../src/mods/' + f, import.meta.url), 'utf8')).join('\n');
+const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', ...[...MODSRC.matchAll(/^W\.(\w+)=/gm)].map(m => m[1])]);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
 // chess board (src/mods/chess.js); the chess itself is checked by tests/chess_check.py
@@ -107,6 +108,7 @@ function checkStep(where, s) {
     case 'info':
       if (!isStr(s.h) || !isStr(s.b)) err(where, 'info için h ve b gerekli');
       if (s.w !== undefined && !WIDGETS.has(s.w)) err(where, `bilinmeyen gösterim w="${s.w}"`);
+      if (s.fig !== undefined && !MODSRC.includes(` ${s.fig}:()=>`)) err(where, `bilinmeyen şekil fig="${s.fig}"`);
       if (s.w === 'fretboard') checkChord(where, s);
       if (s.w === 'groove') checkPattern(where, s.pattern);
       if (s.w === 'cam') checkCam(where, s);
