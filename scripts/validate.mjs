@@ -29,7 +29,7 @@ let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(ne
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic']);
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', 'cam', 'chess', 'bench', 'cure', 'infl', 'piano', 'prog', 'moon', 'brewmap']);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
 const checkOils = (where, o, name) => Object.entries(o || {}).forEach(([k, v]) => { if (!OILS.has(k)) err(where, `${name}: bilinmeyen yağ "${k}"`); if (!isNum(v) || v < 0) err(where, `${name}.${k} sayı olmalı`); });
@@ -313,6 +313,16 @@ function checkStep(where, s) {
       const w = Object.keys(K.OTW).filter(k => !K.otMiss(k, s.goal).length);
       if (w.length !== 1) err(where, 'otcar: tek düzen uymalı, uyan ' + w.join());
       if (w[0] === s.k) err(where, 'otcar: başlangıç zaten doğru');
+      break;
+    }
+    case 'gzroute': {
+      const R = ['road', 'rail', 'canal', 'airh', 'airn', 'airf'];
+      if (!Array.isArray(s.closed) || !s.closed.length || s.closed.some(k => !R.includes(k))) err(where, 'gzroute: closed');
+      break;
+    }
+    case 'gzform': {
+      if (!Array.isArray(s.cards) || s.cards.length < 3) { err(where, 'gzform: cards'); break; }
+      s.cards.forEach((c, i) => { if (!(c.a >= 0 && c.a <= 4) || !c.n || !c.ex || !c.party || !c.role) err(where, 'gzform: kart ' + (i + 1)); });
       break;
     }
     case 'yksail': {

@@ -59,23 +59,21 @@
        "t": "mcq",
        "q": "Kentli bir aile hafta sonu trenle köye gidiyor, yanında gümüş takım ve halı var. Neden?",
        "o": [
-        "Taşınıyorlar",
+        "Eşyalarını köydeki akrabalara saklatacaklar, kentte yağma var",
         "Eşyalarını yiyecekle takas edecekler",
-        "Köyde banka var",
-        "Eşyalarını vergi memurundan saklıyorlar"
+        "Eşyalarını köy pazarında markla satıp kentte yiyecek alacaklar"
        ],
        "a": 1,
        "sh": 1,
-       "ex": "Karneyle verilen yiyecek çoğu kentte yetmiyordu. Çiftçide yiyecek, kentlide eşya vardı; para ikisi arasında işlemiyordu."
+       "ex": "Karneyle verilen yiyecek çoğu kentte yetmiyordu. Çiftçide yiyecek, kentlide eşya vardı. Markla satmak işe yaramazdı: o markla kentte alınacak yiyecek yoktu. Bu yolculuklara “hamster yolculuğu” dendi."
       },
       {
        "t": "mcq",
        "q": "Aşağıdakilerden hangisi sigaranın para yerine geçmesini en çok zorlaştırırdı?",
        "o": [
-        "Herkesin sigara içmemesi",
+        "Sigara içmeyen birçok kişinin olması",
         "Bir anda ülkeye sınırsız sigara gelmesi",
-        "Paketlerin küçük olması",
-        "Sigaranın hafif olması"
+        "Sigaranın zamanla bayatlaması"
        ],
        "a": 1,
        "sh": 1,
@@ -92,7 +90,7 @@
       {
        "t": "info",
        "h": "Kim nereyi yönetiyor?",
-       "b": "Savaşı kazanan dört devlet Almanya’yı işgal bölgelerine ayırdı: **Sovyetler, ABD, İngiltere, Fransa**. Amaç silahsızlandırma, Nazi kurumlarını dağıtma ve ülkeyi ortak yönetmekti. Ortaklık kısa sürdü."
+       "b": "Mayıs 1945’te Almanya teslim oldu. Savaşı kazanan dört devlet ülkeyi işgal bölgelerine ayırdı: **Sovyetler, ABD, İngiltere, Fransa**. Her bölgeyi kendi ordusu yönetti. Ortak amaç ülkeyi silahsızlandırmak ve Nazi kurumlarını dağıtmaktı. Bu ortaklık kısa sürdü."
       },
       {
        "t": "gzmap",
@@ -103,27 +101,20 @@
        "ex": "Doğu bölgesi 1949’da Alman Demokratik Cumhuriyeti (Doğu Almanya) oldu. Üç batı bölgesi birleşip Federal Almanya’yı kurdu."
       },
       {
-       "t": "gzmap",
-       "q": "Abluka olsa en savunmasız yer neresi?",
-       "b": "ABD, İngiltere ve Fransa’nın da askeri olan ama çevresi tümüyle Sovyet bölgesi olan yere dokun.",
-       "ask": "berlin",
-       "no": {
-        "su": "Yaklaştın. Bu bölgenin içinde küçük bir yer var."
-       },
-       "ex": "Berlin de dörde bölünmüştü. Batı Berlin, Sovyet bölgesinin ortasında bir adaydı: yolu, rayı ve kanalı kesmek yeterdi."
+       "t": "info",
+       "h": "Berlin neden ortada?",
+       "b": "Berlin başkentti. Müttefikler 1944’te, savaş bitmeden, başkenti de dörde bölmeye karar vermişti. Ama kent, Sovyet bölgesinin yaklaşık **170 km içinde** kaldı.\n\nBöylece Batı Berlin bir adaya dönüştü: çevresi Sovyet bölgesiydi. İki milyondan fazla insanın kömürü, yiyeceği ve ilacı her gün dışarıdan, Sovyet toprağını geçerek geliyordu."
       },
       {
-       "t": "mcq",
-       "q": "Bir müttefik subayı rapor yazıyor: “Batı Berlin’in kömürü her gün trenle geliyor.” Bu cümledeki asıl risk ne?",
-       "o": [
-        "Kömür pahalı",
-        "Tek ulaşım yolu başka bir gücün topraklarından geçiyor",
-        "Tren yavaş",
-        "Berlin’de maden yok"
+       "t": "gzroute",
+       "q": "Batı Berlin’e giden yollar",
+       "b": "Her yola dokun: nereden geçiyor, neye dayanıyor? Altıncı yoldan sonra 1948’e geçeceksin.",
+       "closed": [
+        "road",
+        "rail",
+        "canal"
        ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Kara yollarının kullanımı yazılı olarak sağlama bağlanmamıştı. Üç hava koridoru için ise 1945’te yazılı anlaşma vardı. 1948’de fark yaratan ayrıntı bu oldu."
+       "ex": "Kara ve su yolları kapandı. Yazılı anlaşmayla güvenceye alınmış üç hava koridoru açık kaldı; uçakları durdurmak savaşı göze almak demekti. Batılı güçler bu açıklığı kullandı: hava köprüsü."
       }
      ]
     },
@@ -134,48 +125,89 @@
      "mins": 8,
      "steps": [
       {
-       "t": "guess",
-       "q": "Nürnberg’de bir sanık: “Ben yalnızca emirleri uyguladım.” Mahkeme bu savunmaya ne dedi?",
-       "o": [
-        "Kabul etti, beraat verdi",
-        "Tek başına sorumluluğu kaldırmaz; en çok cezayı hafifletebilir",
-        "Yalnız askerler için geçerli",
-        "Konuyu görüşmedi"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Mahkemenin ölçüsü şuydu: kişinin ahlaki bir seçim yapma olanağı var mıydı? Bu ilke bugünkü uluslararası ceza hukukunun temellerinden biri."
+       "t": "info",
+       "h": "Nürnberg, 1945–46",
+       "b": "Kasım 1945’te dört müttefik Nürnberg’de ortak bir uluslararası mahkeme kurdu. Nazi devletinin en üst yöneticilerinden **22 kişi** yargılandı; Hitler, Himmler ve Goebbels intihar etmişti.\n\nSuçlamalar: saldırı savaşı planlamak, savaş suçları ve **insanlığa karşı suçlar**, yani sivillerin toplu olarak öldürülmesi ve zulüm. Ekim 1946’da 12 ölüm cezası, 7 hapis cezası, 3 beraat çıktı.\n\nSanıkların çoğu “Ben yalnızca emirleri uyguladım” dedi. Mahkeme bu savunmayı kabul etmedi: emir suçu ortadan kaldırmaz, en fazla cezayı hafifletebilir. Bugünkü uluslararası ceza hukuku bu ilkeye dayanır."
       },
       {
        "t": "info",
-       "h": "Milyonlarca form",
-       "b": "Üst düzey sanıklar mahkemeye çıktı. Geri kalan milyonlar için batı bölgelerinde **uzun anket formları** dağıtıldı: hangi örgütteydin, ne yaptın? İnsanlar “baş suçlu”dan “aklanmış”a beş gruba ayrıldı.\n\nSorun ölçekti: partinin milyonlarca üyesi vardı ve okulu, hastaneyi, idareyi çalıştıracak insanlar da onların arasındaydı."
+       "h": "Ya geri kalan milyonlar?",
+       "b": "Nazi partisinin 8 milyondan fazla üyesi vardı. Hepsini mahkemeye çıkarmak imkânsızdı.\n\nAmerikan bölgesinde 1946’dan itibaren yetişkinler bir **anket formu** (Fragebogen) doldurdu: 131 soru. Hangi örgütlere üye oldun, hangi görevlerde bulundun, rejimden ne kazandın?\n\nFormları yerel heyetler okudu ve her kişiyi 1946 yasasındaki **beş gruptan** birine koydu. Şimdi heyettesin: altta beş grup ve ölçütleri duruyor."
       },
       {
-       "t": "mcq",
-       "q": "Bir kasabada su idaresini bilen tek mühendis eski parti üyesi. Onu görevden almak da bırakmak da sorunlu. Tarihte çoğunlukla ne oldu?",
-       "o": [
-        "Parti üyelerinin hepsi ömür boyu işsiz kaldı",
-        "Birçoğu “sempatizan” sayılıp kısa sürede işine döndü",
-        "Bütün görevlere yabancılar getirildi",
-        "Su idareleri kapatıldı"
+       "t": "gzform",
+       "q": "Heyettesin",
+       "b": "Formu oku, kişiyi bir gruba koy. Kişiler uydurma, ölçütler gerçek.",
+       "cards": [
+        {
+         "n": "Grete K.",
+         "y": 1901,
+         "job": "İlkokul öğretmeni",
+         "party": "1937’den beri üye",
+         "role": "Yok",
+         "more": "Okul müdürlüğü, üye olmayan öğretmenlere işten çıkarma uyarısı yazmış.",
+         "a": 3,
+         "ex": "Yalnız üyelik ve aidat: takipçi. Para cezası ödedi, birkaç ay sonra okula döndü. Milyonlarca dosya böyle sonuçlandı."
+        },
+        {
+         "n": "Heinrich B.",
+         "y": 1895,
+         "job": "Dokuma fabrikası sahibi",
+         "party": "1933’ten beri üye",
+         "role": "1938’de Yahudi sahibinin zorla satmak zorunda kaldığı fabrikayı değerinin çok altına aldı. Savaşta fabrikada zorla çalıştırılan işçiler.",
+         "a": 1,
+         "ex": "Rejimden çıkar sağladı: suçlu. Fabrika eski sahiplerine ya da varislerine iade davasına konu oldu.",
+         "no": "Üyeliğin ötesinde, rejimden bir şey kazanmış mı?"
+        },
+        {
+         "n": "Otto S.",
+         "y": 1905,
+         "job": "SS subayı",
+         "party": "1931’den beri üye, SS",
+         "role": "Bir toplama kampında komutan yardımcısı. İmzalı belgeler: tutukluların öldürülmesine dair emirler.",
+         "a": 0,
+         "ex": "Suçu emreden üst düzey kişi: baş suçlu. Böyle kişiler çoğunlukla heyete değil, ceza mahkemesine de çıkarıldı.",
+         "no": "Bu kişi yalnız destekçi değil: suçu kendisi emretmiş."
+        },
+        {
+         "n": "Walter M.",
+         "y": 1910,
+         "job": "Belediye memuru",
+         "party": "1940’tan beri üye",
+         "role": "Yok",
+         "more": "Üç tanık: 1942–45 arasında bir Yahudi aileyi bodrumunda sakladı; bu yüzden Gestapo tarafından sorgulandı.",
+         "a": 4,
+         "ex": "Üyeliğine rağmen rejime karşı durduğunu kanıtladı: aklanmış. Kanıtın yükü kişideydi; tanık ve belge gerekiyordu.",
+         "no": "Ek belgelere bak: kanıtlanmış bir direniş var."
+        },
+        {
+         "n": "Karl W.",
+         "y": 1912,
+         "job": "Matbaacı",
+         "party": "1932’den beri üye",
+         "role": "Mahalle parti sorumlusu: toplantı düzenledi, komşularını ihbarla tehdit etti.",
+         "more": "1944’te görevden istifa etti; bir komşusunun ihbar edilmesini engellediği belgeli.",
+         "a": 2,
+         "ex": "Aktif destekçi ama hafifletici durum var: az suçlu. Birkaç yıl denetimli serbestlik, sonra yeniden değerlendirme.",
+         "no": "Aktif destekçi, ama ek belgelerde hafifletici bir durum var."
+        },
+        {
+         "n": "Ernst H.",
+         "y": 1898,
+         "job": "Kentin su idaresinde mühendis",
+         "party": "1933’ten beri üye",
+         "role": "Yok",
+         "more": "Dört aklayıcı mektup: papaz, iki komşu, eski bir iş arkadaşı.",
+         "a": 3,
+         "ex": "Kâğıt üstünde takipçi. Kentin suyunu bilen tek mühendisti; heyetler böyle kişileri hızla görevine döndürdü."
+        }
        ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Düzeni kurmak adaletin önüne geçti. Birçok hâkim, polis ve memur görevine döndü. Geniş toplumsal yüzleşme 1960’larda, Auschwitz davaları ve yeni kuşakla hızlandı."
+       "ex": ""
       },
       {
-       "t": "mcq",
-       "q": "1960’larda bir genç babasına “savaşta ne yaptın?” diye soruyor. Bu soru neden 1946’da değil de o yıllarda yaygınlaştı?",
-       "o": [
-        "1946’da yasaktı",
-        "Savaşı yaşamamış kuşak büyüdü, davalar da suçları ayrıntısıyla gündeme getirdi",
-        "Arşivler yandı",
-        "Okullar kapalıydı"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "1946’da insanlar hayatta kalmakla uğraşıyor, çoğu kendini kurban olarak görüyordu. Yüzleşme bir günde değil, kuşaklar içinde oldu."
+       "t": "info",
+       "h": "Kâğıt ve gerçek",
+       "b": "Heyetlerin önünde milyonlarca dosya birikti. İnsanlar papazdan, komşudan aklayıcı mektuplar topladı. Halk bunlara bir çamaşır deterjanının adıyla **“Persil belgesi”** dedi: insanı beyaza çıkarıyordu.\n\nHeyetler o kadar çok kişiyi “takipçi” saydı ki sisteme alay yollu **“takipçi fabrikası”** dendi. Baş suçlu ve suçlu sayılanlar çok küçük bir azınlıkta kaldı. 1951’de çıkan bir yasayla görevden alınan memurların çoğu işine döndü.\n\nGeniş yüzleşme bir kuşak sonra geldi: Frankfurt’taki Auschwitz davaları (1963–65) suçları ayrıntısıyla gündeme getirdi, savaşı yaşamamış gençler ebeveynlerine “Savaşta ne yaptın?” diye sormaya başladı."
       }
      ]
     }
@@ -193,22 +225,9 @@
      "mins": 8,
      "steps": [
       {
-       "t": "guess",
-       "q": "Pazar günü vitrinler boştu. Yeni para çıktı, pazartesi vitrinler doluydu. Mallar nereden geldi?",
-       "o": [
-        "Gece ABD’den uçakla",
-        "Depolardan: satıcılar değeri olan bir para bekliyordu",
-        "Fabrikalar bir gecede üretti",
-        "Komşu ülkelerden"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Mal tümüyle yok değildi, saklanıyordu. Kimse yakında değersizleşecek parayla mal satmak istemez."
-      },
-      {
        "t": "info",
-       "h": "İki düğme",
-       "b": "Savaş masrafı için çok para basılmıştı ama mal azdı. Fiyatlar ise devletçe sabitlenmişti, yani etiketler gerçeği göstermiyordu.\n\nElinde iki karar var: **eski para kaça sayılacak** ve **sabit fiyatlar sürecek mi**. Bu, ilişkiyi gösteren sade bir model; yüzdeler tarihî kayıt değil."
+       "h": "Bir gecede dolan vitrinler",
+       "b": "**20 Haziran 1948 Pazar**: batı bölgelerinde yeni para, Alman markı (DM) çıktı. Pazartesi sabahı boş vitrinler doluydu. Mallar yok değildi, **saklanıyordu**: kimse yakında değersizleşecek parayla mal satmak istemiyordu.\n\nNeden? Savaş masrafı için çok para basılmıştı ama mal azdı. Fiyatlar devletçe sabitlenmişti, yani etiketler gerçeği göstermiyordu.\n\nReformcunun elinde iki karar var: **eski para kaça sayılacak** ve **sabit fiyatlar sürecek mi**. Aşağıdaki sade bir model; yüzdeler tarihî kayıt değil."
       },
       {
        "t": "gzmkt",
@@ -234,10 +253,9 @@
        "t": "mcq",
        "q": "Reformdan bir gün önce iki komşunun serveti eşit: birinin parası bankada, öbürünün bir apartmanı var. Bir gün sonra?",
        "o": [
-        "İkisi de aynı oranda kaybetti",
+        "İkisi de aynı oranda kaybetti: reform herkesi eşit vurdu",
         "Apartman sahibi servetini büyük ölçüde korudu, bankadaki para eridi",
-        "Bankadaki para değer kazandı",
-        "İkisi de kazandı"
+        "Bankadaki para korundu, apartmanın değeri yeni parayla düştü"
        ],
        "a": 1,
        "sh": 1,
@@ -247,10 +265,9 @@
        "t": "mcq",
        "q": "Bugün bir ülkede ekmeğin tavan fiyatı maliyetinin altına çekildi. Para bol. Bir ay sonra ne görürsün?",
        "o": [
-        "Daha çok ekmek",
+        "Ekmek ucuz olduğu için herkes doyar, raflar dolu kalır",
         "Kuyruk, boş raf ve el altından satış",
-        "Fırın sayısında artış",
-        "Hiçbir değişiklik"
+        "Fırınlar zararına da olsa üretimi artırır"
        ],
        "a": 1,
        "sh": 1,
@@ -293,17 +310,9 @@
        "ex": "Pist sayılıysa her inişte daha çok yük taşımak gerekir. Bu yüzden küçük C-47’lerin yerini dört motorlu C-54’ler aldı."
       },
       {
-       "t": "guess",
-       "q": "Siste inişi kaçıran uçak için hangi kural daha çok yük getirir?",
-       "o": [
-        "Berlin üstünde dönüp sıra beklesin",
-        "Yüküyle üsse geri dönsün, sıraya yeniden girsin",
-        "En yakın tarlaya insin",
-        "Pist boşalana kadar herkes dursun"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Tek uçak için israf gibi durur. Ama bekleyen bir uçak arkasındaki herkesi durdurur. 13 Ağustos 1948’deki “Kara Cuma”da uçaklar havada yığıldı, kural bundan sonra değişti."
+       "t": "info",
+       "h": "Kara Cuma",
+       "b": "13 Ağustos 1948, sis ve yağmur. Tempelhof’ta bir uçak pistten çıktı, arkadakiler kentin üstünde daireler çizerek sıra beklemeye başladı. Havada yığılan uçaklar birbirine tehlikeli biçimde yaklaştı, iniş tümüyle durdu.\n\nO günden sonra kural değişti: inişi kaçıran uçak beklemez, **yüküyle üssüne döner** ve sıraya yeniden girer. Tek uçak için israf gibi görünür ama arkadaki herkesin akışını korur. Sıradaki planda bu kuralı sen seçeceksin."
       },
       {
        "t": "gzlift",
@@ -357,10 +366,9 @@
        "t": "mcq",
        "q": "Bir kafede tek kasa var, kuyruk uzuyor. Kasada bekleyenler dururken iki garson daha alındı. Kuyruk neden kısalmadı?",
        "o": [
-        "Garsonlar yavaş",
+        "Yeni garsonlar işi öğrenene kadar herkesi yavaşlattı",
         "Darboğaz kasaydı; başka yere eklenen güç sonucu değiştirmez",
-        "Müşteriler sabırsız",
-        "Menü uzun"
+        "Garson arttıkça daha çok müşteri geldi"
        ],
        "a": 1,
        "sh": 1,
@@ -376,66 +384,60 @@
      "steps": [
       {
        "t": "info",
-       "h": "Weimar’dan ders",
-       "b": "Almanya’nın ilk demokrasisi 1933’te yıkıldı. Hitler iktidara darbeyle değil, **başbakan atanarak** geldi; sonra olağanüstü yetkilerle ve baskı altındaki meclisin çıkardığı yasayla demokrasiyi içeriden kapattı.\n\n1949’da yazılan **Temel Yasa** (Grundgesetz), her boşluğa bir önlem aradı."
-      },
-      {
-       "t": "guess",
-       "q": "Meclisteki iki düşman uç parti birlikte çoğunluk. Hükümeti düşürebiliyorlar ama birlikte hükümet kuramıyorlar. Nasıl önlersin?",
-       "o": [
-        "Meclisi kapat",
-        "Hükümeti düşürmek için aynı oylamada yeni başbakan seçme şartı koy",
-        "Uç partilerin oyunu yarım say",
-        "Seçimleri on yılda bir yap"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Buna yapıcı güvensizlik oyu denir. “Hayır” demek yetmez, bir “evet” üzerinde anlaşmak gerekir. Almanya’da bu yolla yalnız bir kez, 1982’de hükümet değişti."
-      },
-      {
-       "t": "mcq",
-       "q": "Büyük bir meclis çoğunluğu, insan onurunu koruyan maddeyi anayasadan çıkarmak istiyor. Temel Yasa’ya göre?",
-       "o": [
-        "Üçte iki yeterse çıkar",
-        "Çıkaramaz: bu ilke hiçbir çoğunlukla kaldırılamaz",
-        "Cumhurbaşkanı karar verir",
-        "Yalnız halkoyuyla çıkar"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "“Sonsuzluk maddesi”: insan onuru, demokrasi, hukuk devleti ve federal yapı gibi temel ilkeler değişikliğe kapalı. Çoğunluğun da bir sınırı var."
+       "h": "Weimar nasıl çöktü?",
+       "b": "Almanya’nın ilk demokrasisi, Weimar Cumhuriyeti (1919–1933), içeriden yıkıldı:\n\n- Mecliste çok sayıda küçük parti vardı. Hükümetler sık düştü ama **yerine yenisi kurulamadı**.\n- Cumhurbaşkanı olağanüstü yetkiyle, meclise sormadan kararname çıkararak yönetti.\n- Hitler darbeyle değil, **başbakan atanarak** geldi. 1933’teki Reichstag yangınından sonra temel haklar bir kararnameyle askıya alındı.\n- Baskı altındaki meclis bir yasayla yasama yetkisini hükümete devretti.\n\n1949’da yazılan **Temel Yasa** (Grundgesetz) her boşluğa bir önlem aradı."
       },
       {
        "t": "match",
        "q": "Weimar’daki zayıf noktayı 1949’daki önlemle eşleştir.",
        "pairs": [
         [
-         "Yerine yenisi kurulmadan düşen hükümetler",
-         "Yapıcı güvensizlik oyu"
+         "Hükümet düşüyor ama yerine yenisi kurulamıyor",
+         "Yapıcı güvensizlik oyu: hükümeti düşürmek için aynı oylamada yeni başbakan seçmek gerekir"
         ],
         [
-         "Olağanüstü yetkiyle yöneten cumhurbaşkanı",
+         "Cumhurbaşkanı kararnameyle yönetiyor",
          "Yetkileri sınırlı, temsilî cumhurbaşkanı"
         ],
         [
-         "Yasayla askıya alınan temel haklar",
-         "Hakları koruyan güçlü Anayasa Mahkemesi"
+         "Temel haklar bir kararnameyle askıya alınıyor",
+         "Haklar her devlet organını doğrudan bağlar; Anayasa Mahkemesi korur"
+        ],
+        [
+         "Çok sayıda küçük parti meclisi parçalıyor",
+         "Yüzde 5 seçim barajı"
         ]
        ],
-       "ex": "Kurallar tek başına demokrasiyi korumaz ama içeriden yıkmayı zorlaştırır."
+       "ex": "Kurallar tek başına demokrasiyi korumaz ama içeriden yıkmayı zorlaştırır. Yapıcı güvensizlik oyuyla Almanya’da yalnız bir kez, 1982’de hükümet değişti."
+      },
+      {
+       "t": "info",
+       "h": "Hiçbir çoğunluğun dokunamadığı madde",
+       "b": "Temel Yasa’nın bazı ilkeleri **hiçbir çoğunlukla** değiştirilemez: insan onuru, demokrasi, hukuk devleti, federal yapı. Buna **sonsuzluk maddesi** denir. Weimar’da meclis çoğunluğu demokrasiyi yasal yoldan kapatabilmişti; burada çoğunluğun da bir sınırı var.\n\nMetne “anayasa” değil “Temel Yasa” dendi, çünkü ülke bölünmüştü ve birleşene kadar geçici sayılıyordu. 1990’da birleşen Almanya’nın anayasası olarak kaldı."
       },
       {
        "t": "mcq",
-       "q": "Metne “anayasa” değil “Temel Yasa” dendi. 1949’da neden?",
+       "q": "Mecliste üçte iki çoğunluk, Temel Yasa’ya “olağanüstü hâlde seçimler süresiz ertelenebilir” maddesini eklemek istiyor. Ne olur?",
        "o": [
-        "Kelime daha kısaydı",
-        "Ülke bölünmüştü; birleşene kadar geçici görülüyordu",
-        "ABD böyle istedi",
-        "Eski anayasa hâlâ yürürlükteydi"
+        "Üçte iki çoğunluk anayasa değişikliğine yettiği için madde girer",
+        "Madde giremez: demokrasi ilkesi hiçbir çoğunlukla kaldırılamaz",
+        "Cumhurbaşkanı onaylarsa madde girer"
        ],
        "a": 1,
        "sh": 1,
-       "ex": "Geçici diye yazıldı ama 1990’da birleşen Almanya’nın anayasası olarak kaldı."
+       "ex": "Seçimleri süresiz ertelemek demokrasi ilkesine dokunur. Anayasa Mahkemesi böyle bir değişikliği iptal eder."
+      },
+      {
+       "t": "mcq",
+       "q": "Mecliste çoğunluk hükümete güvensizlik oyu verdi ama yeni başbakan adayında anlaşamadı. Temel Yasa’ya göre ne olur?",
+       "o": [
+        "Hükümet düşer, ülke yeni bir hükümet kurulana kadar başsız kalır",
+        "Hükümet görevde kalır: yeni başbakan seçilmeden eskisi düşmez",
+        "Cumhurbaşkanı kararnameyle yönetmeye başlar"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "“Hayır” demek yetmez, bir “evet” üzerinde anlaşmak gerekir. Weimar’daki yönetimsiz dönemler böyle önlendi."
       }
      ]
     }
@@ -455,29 +457,15 @@
       {
        "t": "info",
        "h": "Açık kapı: Berlin",
-       "b": "1949–1961 arasında yaklaşık **2,7 milyon** kişi Doğu Almanya’dan Batı’ya geçti. Çoğu genç ve meslek sahibiydi; doktorsuz kalan kasabalar vardı.\n\nResmî gerekçe “Batı’ya karşı koruma”ydı ama duvar, **kendi yurttaşlarının gitmesini** durdurmak için çekildi."
-      },
-      {
-       "t": "mcq",
-       "q": "Doğu–Batı sınırı 1952’de kapatılmıştı. İnsanlar 1961’e kadar yine de nasıl kaçabildi?",
-       "o": [
-        "Denizden yüzerek",
-        "Doğu Berlin’den Batı Berlin’e metroyla geçip oradan uçakla",
-        "Avusturya üzerinden yürüyerek",
-        "Posta trenleriyle"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Berlin, sınırdaki açık kapıydı. Duvarın ülkenin ortasına değil bu kentin ortasına çekilmesi bundan."
+       "b": "1952’de iki Almanya arasındaki sınır tel ve mayınla kapatıldı. Berlin’de ise sektörler arasında metro ve tramvay hâlâ işliyordu: Doğu Berlinli biri metroyla Batı Berlin’e geçip oradan uçakla Batı Almanya’ya gidebiliyordu.\n\n1949–1961 arasında yaklaşık **2,7 milyon** kişi Doğu’dan Batı’ya geçti. Çoğu genç ve meslek sahibiydi; doktorsuz kalan kasabalar vardı.\n\n13 Ağustos 1961 gecesi Doğu Almanya Berlin’in ortasına tel, sonra duvar çekti. Resmî gerekçe “Batı’ya karşı koruma”ydı ama duvar, **kendi yurttaşlarının gitmesini** durdurmak için çekildi."
       },
       {
        "t": "mcq",
        "q": "Batı Almanya 1961’de Türkiye ile işçi anlaşması yaptı. Zamanlamada duvarın payı ne olabilir?",
        "o": [
-        "Hiç yok",
         "Doğu’dan gelen iş gücü kesilince büyüyen sanayi başka yerden işçi aradı",
-        "Duvarı işçiler yaptı",
-        "Anlaşma duvarı yıkmak içindi"
+        "Duvar yüzünden Batı ekonomisi küçüldü, işçiler ucuzladı",
+        "Batı Berlin’in nüfusu azalınca kentin boş evleri doldurulmak istendi"
        ],
        "a": 1,
        "sh": 1,

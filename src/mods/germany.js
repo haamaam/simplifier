@@ -58,4 +58,45 @@ R.gzmkt=function(s){const id=++GZSID,o=Object.assign({rate:1,free:false},s.st);l
     $('gzk').querySelectorAll('.gzseg button').forEach(b=>b.onclick=()=>{if(isW())return;o.rate=+b.dataset.v;draw();});$('gzf').onclick=()=>{if(isW())return;o.free=!o.free;draw();};};
   s._set=v=>{Object.assign(o,v);draw();};
   isW=gzRun(s,id,()=>gzMktOk(o,s.goal),()=>'Vitrinler doldu',draw,f=>({shelf:['Raflar boş','Resmî fiyat, malın gerçek değerinin altında. Satıcı malı saklıyor ya da karaborsaya veriyor.'],black:['Karaborsa sürüyor','Mal hâlâ gizlice el değiştiriyor.'],infl:['Fiyatlar patladı','Mal az, para çok. Fiyatlar serbest kalınca fazla para fiyatlara yüklendi.'],sales:['Vitrin dolu, alan yok','Para o kadar azaldı ki kimse alışveriş yapamıyor, ücretler ödenemiyor.']})[f],'Reformu uygula');};
+
+/* gzroute: supply routes into West Berlin. Phase 1 tap every route to read who controls it and
+   what it rests on; phase 2 (June 1948) mark the routes that were closed. s.closed = keys. */
+const GZRT={road:{n:'Otoyol (Helmstedt–Berlin)',d:'M',p:[[10.95,52.15],[12.3,51.95],[13.4,52.45]],t:'170 km Sovyet bölgesinden geçiyor. Kullanımı 1945’te komutanlar arasındaki sözlü bir anlaşmaya dayanıyor; yazılı güvence yok.'},
+  rail:{n:'Demiryolu',d:'R',p:[[10.95,52.25],[12.4,52.15],[13.4,52.48]],t:'Batı Berlin’in kömürünün ve yiyeceğinin çoğu trenle geliyor. Hat Sovyet bölgesinde; trafiği Sovyet denetim noktaları açıyor ve kapatıyor. Yazılı güvence yok.'},
+  canal:{n:'Elbe–Havel kanalı',d:'C',p:[[10.85,53.2],[12.2,53.0],[13.4,52.55]],t:'Mavnalar kömür taşıyor. Su yolu da Sovyet bölgesinden geçiyor; geçişin dayanağı yine sözlü.'},
+  airh:{n:'Hava koridoru: Hamburg',d:'A',p:[[10,53.55],[13.4,52.5]],t:'Kasım 1945’te dört güç üç hava koridorunu yazılı olarak kabul etti: her biri 32 km genişliğinde. Bu koridorlarda uçuşu durdurmak, imzalı bir anlaşmayı çiğnemek demek.'},
+  airn:{n:'Hava koridoru: Hannover',d:'A',p:[[9.7,52.4],[13.4,52.5]],t:'Kasım 1945’te yazılı olarak kabul edilen üç koridordan biri. Batı Almanya’daki üslerden Berlin’e en kısa yol.'},
+  airf:{n:'Hava koridoru: Frankfurt',d:'A',p:[[8.7,50.1],[13.4,52.5]],t:'Kasım 1945’te yazılı olarak kabul edilen üç koridordan biri. Amerikan üsleri bu koridorun ucunda.'}};
+R.gzroute=function(s){const id=++GZSID,seen=new Set(),mark=new Set();let ph=1,tries=0,won=false;
+  const svg=()=>{const base=gzMap({});const lines=Object.entries(GZRT).map(([k,r])=>{const pts=r.p.map(q=>gzXY(...q).join(',')).join(' '),st=ph===2?(mark.has(k)?' x':''):seen.has(k)?' seen':'';
+      return`<polyline points="${pts}" class="gzrt ${r.d}${st}"/><polyline points="${pts}" class="gzhit" data-k="${k}"/>`;}).join('');
+    return base.replace('</svg>',lines+'</svg>');};
+  const draw=()=>{$('gzm').innerHTML=svg();stage.querySelectorAll('.gzhit').forEach(e=>e.onclick=()=>tap(e.dataset.k));
+    $('gzrb').innerHTML=Object.entries(GZRT).map(([k,r])=>`<button class="gzrc ${r.d}${ph===2?(mark.has(k)?' x':''):seen.has(k)?' seen':''}" data-k="${k}"><i></i>${esc(r.n)}</button>`).join('');stage.querySelectorAll('.gzrc').forEach(e=>e.onclick=()=>tap(e.dataset.k));};
+  const tap=k=>{if(won||GZSID!==id)return;if(ph===1){seen.add(k);$('gzi').innerHTML=`<b>${esc(GZRT[k].n)}</b><br>${esc(GZRT[k].t)}`;$('gzc').textContent=`${seen.size} / 6 yol incelendi`;draw();if(seen.size===6)bar({main:{l:'Haziran 1948’e geç',on:phase2},alt:{l:'Şimdilik geç',on:pass}});}
+    else{mark.has(k)?mark.delete(k):mark.add(k);draw();$('main').disabled=!mark.size;}};
+  const phase2=()=>{ph=2;$('gzh').textContent='24 Haziran 1948: Sovyetler “teknik arıza” gerekçesiyle Batı Berlin’in yollarını kesti. Kapanan yollara dokun.';$('gzi').innerHTML='Hangi yolları yazılı bir anlaşmayı çiğnemeden kapatabilirlerdi?';$('gzc').textContent='Kapanan yol kırmızı olur';draw();
+    bar({main:{l:'Kontrol et',dis:true,on:check},alt:{l:'Şimdilik geç',on:pass}});};
+  const check=()=>{tries++;if(tries===1)cur.tot++;const want=new Set(s.closed),ok=want.size===mark.size&&[...want].every(k=>mark.has(k));
+    if(ok){won=true;if(tries===1)cur.ok++;cur.done++;hit(tries===1);upd();bar({fb:{ok:true,t:cheer(),x:fmt(s.ex||'')},main:{l:'Devam',on:next}});}
+    else{cur.combo=0;buzz();const air=[...mark].some(k=>k.startsWith('air'));bar({fb:{ok:false,t:'Tam değil',x:air?'Hava koridorları yazılı anlaşmayla güvencedeydi; uçakları durdurmak savaş riski demekti.':'Sözlü güvenceye dayanan bütün kara ve su yolları kapandı.'},alt:{l:'Şimdilik geç',on:pass},main:{l:'Tekrar dene',on:()=>bar({main:{l:'Kontrol et',on:check},alt:{l:'Şimdilik geç',on:pass}})}});}};
+  stage.innerHTML=`<h2>${esc(s.q)}</h2><p class="lead" id="gzh">${fmt(s.b||'')}</p><div class="gzm gzsm" id="gzm"></div><div class="gzrb" id="gzrb"></div><div class="gzinfo" id="gzi">Haritada ya da listede bir yola dokun.</div><p class="hfcue" id="gzc">0 / 6 yol incelendi</p>`;
+  draw();s._auto=()=>{Object.keys(GZRT).forEach(k=>seen.add(k));ph=2;mark.clear();s.closed.forEach(k=>mark.add(k));check();};
+  bar({main:{l:'Her yola dokun',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
+/* gzform: denazification questionnaire. The five groups of the 1946 law stay on screen as a
+   legend; s.cards = [{n,y,job,party,role,more,a,ex}], a = group index 0..4. */
+const GZGR=[['I','Baş suçlu','Suç işleyen ya da emreden üst düzey kişi','Kamp, 10 yıla kadar; mal müsaderesi'],['II','Suçlu','Rejimin aktif destekçisi ya da rejimden çıkar sağlayan','Kamp, 10 yıla kadar; meslek yasağı'],['III','Az suçlu','Suçlu sayılır ama hafifletici durumu var','Denetimli serbestlik'],['IV','Takipçi','Yalnız üye oldu, aidat ödedi, başka bir şey yapmadı','Para cezası'],['V','Aklanmış','Üyeliğine rağmen rejime direndiğini kanıtladı','Ceza yok']];
+R.gzform=function(s){const id=++GZSID,C=s.cards;let i=0,first=true,ok=0;
+  const legend=`<div class="gzleg">${GZGR.map(([r,n,d,p],k)=>`<button class="gzg g${k}" data-g="${k}"><b>${r}</b><span><em>${n}</em><small>${d}</small><i>${p}</i></span></button>`).join('')}</div>`;
+  const card=c=>`<div class="gzform"><div class="gzfh">FRAGEBOGEN · ANKET FORMU <span>Dosya ${i+1}/${C.length}</span></div>
+    <div class="gzfr"><label>Ad</label><b>${esc(c.n)}</b></div><div class="gzfr"><label>Doğum</label><b>${c.y}</b></div><div class="gzfr"><label>Meslek</label><b>${esc(c.job)}</b></div>
+    <div class="gzfr"><label>Parti üyeliği</label><b>${esc(c.party)}</b></div><div class="gzfr"><label>Görevleri</label><b>${esc(c.role)}</b></div>${c.more?`<div class="gzfr"><label>Ek belgeler</label><b>${esc(c.more)}</b></div>`:''}</div>`;
+  const show=()=>{first=true;$('gzfc').innerHTML=card(C[i]);stage.querySelectorAll('.gzg').forEach(b=>{b.classList.remove('right','wrong');b.disabled=false;});bar({main:{l:'Bir gruba dokun',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
+  const pick=g=>{if(GZSID!==id)return;const c=C[i];if(first)cur.tot++;
+    if(g===c.a){if(first){cur.ok++;ok++;}hit(first);stage.querySelectorAll('.gzg').forEach(b=>b.disabled=true);stage.querySelector('.gzg.g'+g).classList.add('right');upd();
+      const last=i===C.length-1;bar({fb:{ok:true,t:GZGR[g][1],x:fmt(c.ex)},main:{l:last?'Devam':'Sonraki dosya',on:()=>{if(last){cur.done++;cur.xp+=10;upd();next();}else{i++;show();}}}});}
+    else{first=false;cur.combo=0;buzz();stage.querySelector('.gzg.g'+g).classList.add('wrong');bar({fb:{ok:false,t:'Formu yeniden oku',x:fmt(c.no||'Cetveldeki ölçütlere bak: kişi ne yaptı, neyi kanıtladı?')},main:{l:'Tekrar seç',on:()=>{stage.querySelector('.gzg.g'+g).classList.remove('wrong');bar({main:{l:'Bir gruba dokun',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});}}});}};
+  stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div id="gzfc"></div>${legend}`;
+  stage.querySelectorAll('.gzg').forEach(b=>b.onclick=()=>pick(+b.dataset.g));
+  s._auto=()=>{const step=()=>{pick(C[i].a);if(i<C.length-1){i++;show();step();}};step();};show();};
 HERO.germany={html:()=>`<div class="hgz">${gzMap({cor:true})}</div>`,bind:()=>{}};
