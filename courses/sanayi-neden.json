@@ -1,0 +1,675 @@
+{
+  "id": "sanayi-neden",
+  "title": "Sanayi Devrimi: neden İngiltere?",
+  "sub": "Makineler bir dehadan değil bir hesaptan doğdu. Köy atölyesinde darboğazı bul, üç ülkede makinenin kârını hesapla, buhar makinesini kömürün ucuz olduğu yere kur, 1833 Fabrika Yasası’yla vardiyaları denetle.",
+  "cat": "kultur",
+  "icon": "🏭",
+  "theme": "kahve",
+  "hero": "sanayi",
+  "flag": true,
+  "review": [
+    {
+      "k": "Darboğaz",
+      "v": "Zincirin en yavaş halkası toplam üretimi belirler. Uçan mekik dokumayı hızlandırınca iplik yetmedi; eğirme makineleri bu yüzden önce geldi."
+    },
+    {
+      "k": "Makine bir hesaptır",
+      "v": "Yıllık kazanç = ücret × kurtarılan gün; yıllık maliyet = fiyat × (faiz + 1/ömür). Yüksek ücret, ucuz sermaye ve kömür: İngiltere."
+    },
+    {
+      "k": "Eşik fiyatı",
+      "v": "Makine ucuzladıkça daha düşük ücretli ülkelerde de kâr etmeye başlar; sanayi böyle yayıldı."
+    },
+    {
+      "k": "Buhar",
+      "v": "Newcomen (1712) kömür ocağında, Watt (1769, 1775’ten sonra Boulton’la) kömürün pahalı olduğu madenlerde. Akarsu varsa uzun süre su çarkı."
+    },
+    {
+      "k": "Kanal",
+      "v": "Bridgewater Kanalı (1761) ile Manchester’da kömür yaklaşık yarı fiyatına indi."
+    },
+    {
+      "k": "1833 Fabrika Yasası",
+      "v": "9 yaş altı yasak; 9–13 yaş günde 9 saat, haftada 48 saat ve okul; 13–18 yaş günde 12 saat; 18 altına gece yok; yetişkine sınır yok."
+    },
+    {
+      "k": "Engels duraklaması",
+      "v": "1780–1840: işçi başına üretim ~%46, gerçek ücret ~%12 arttı. Fark kâra ve yatırıma gitti; ücretler 1840’tan sonra yetişti."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Bölüm 1: Atölyeden fabrikaya",
+      "desc": "1730–1790",
+      "lessons": [
+        {
+          "id": "darbogaz",
+          "title": "Eğirme darboğazı",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Pamuk nasıl kumaş olur?",
+              "b": "1700’lerde İngiltere’de kumaş çoğunlukla **evlerde** yapılırdı. Bir tüccar ham pamuğu köydeki evlere dağıtır, bir hafta sonra ipliği ve kumaşı toplardı.\n\nİki iş vardı:\n- **Eğirmek:** lifleri bükerek ipliğe çevirmek. Çıkrıkla, tek iplik. Yavaş.\n- **Dokumak:** ipliği tezgâhta kumaşa çevirmek.\n\nBir dokumacıyı beslemek için yaklaşık **dört eğirici** gerekirdi. Bu kurstaki rakamlar bu oranı koruyan basit bir model: bir eğirici günde 1 çile iplik yapar, bir dokumacı günde 4 çileyi 1 top kumaşa çevirir."
+            },
+            {
+              "t": "syflow",
+              "h": "12 kişilik köy",
+              "b": "Köyde 12 kişi var. Bir kısmı eğirsin, bir kısmı dokusun. **Günde en çok kumaşı** çıkaran bölüşümü bul.",
+              "tech": {
+                "spin": 1,
+                "weave": 1
+              },
+              "n": 12,
+              "start": 6,
+              "ex": "9 eğirici, 3 dokumacı: dokumacılar yine de günün bir kısmında iplik bekliyor. 4’e 1’lik oran 12’ye tam bölünmüyor."
+            },
+            {
+              "t": "info",
+              "h": "Darboğaz",
+              "b": "Zincirin **en yavaş halkası** toplam üretimi belirler. Dokumacı ne kadar hızlı olursa olsun, eğirilmeyen ipliği dokuyamaz.\n\nBu yüzden üretimi artırmanın yolu, en yavaş halkayı hızlandırmaktır. Hızlı halkayı daha da hızlandırmak çoğu zaman hiçbir şey değiştirmez."
+            },
+            {
+              "t": "info",
+              "h": "Uçan mekik, 1733",
+              "b": "John Kay’in **uçan mekiği** ile mekik tezgâhın içinden bir iple fırlatılır. Dokumacı iki elini uzatıp mekiği karşıya geçirmek zorunda kalmaz; dokuma yaklaşık **iki kat** hızlanır.\n\nModelde artık bir dokumacı günde 2 top dokuyor."
+            },
+            {
+              "t": "syflow",
+              "h": "Uçan mekik geldi",
+              "b": "Aynı 12 kişi. Dokumacılar artık iki kat hızlı. Bölüşümü yeniden ayarla.",
+              "tech": {
+                "spin": 1,
+                "weave": 2
+              },
+              "n": 12,
+              "start": 9,
+              "ex": "Dokuma iki kat hızlandı ama kumaş yalnız 2,25’ten 2,5 topa çıktı. Dokumacılar hâlâ iplik bekliyor. 1760’larda iplik o kadar kıttı ki bir dernek, aynı anda altı iplik eğiren bir makineye ödül koydu."
+            },
+            {
+              "t": "mcq",
+              "q": "Uçan mekikli bu 12 kişilik atölyeye bir yenilik getireceksin. Hangisi günlük kumaşı en çok artırır?",
+              "o": [
+                "Eğirmeyi iki kat hızlandıran bir çıkrık",
+                "Dokumayı bir kat daha hızlandıran ikinci bir mekik",
+                "Daha geniş kumaş dokuyan bir tezgâh"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "İplik darboğazda. Eğirme iki kat hızlanınca 9 eğirici ve 3 dokumacı günde 4,5 top dokur (2,5’ten). Dokumayı hızlandırmak, zaten boş bekleyen dokumacıları daha çok bekletir."
+            }
+          ]
+        },
+        {
+          "id": "jenny",
+          "title": "Makine iplik eğiriyor",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Üç makine",
+              "b": "- **Jenny** (Hargreaves, 1760’ların ortası): tek bir çark birden çok iği döndürür. İlk jenny’ler 8 iğliydi, sonra 80’i geçti. Evde kullanılacak kadar küçüktü.\n- **Su çerçevesi** (Arkwright, 1769): su gücüyle döner, sağlam iplik verir. Bir dereye kurulan büyük bina ister: ilk **fabrikalar** böyle doğdu (Cromford, 1771).\n- **Katır** (Crompton, 1779): ikisini birleştirir, ince ve sağlam iplik.\n\nModelde jenny’li bir eğirici günde 8 çile yapar."
+            },
+            {
+              "t": "syflow",
+              "h": "Jenny’li atölye",
+              "b": "Eğiriciler jenny kullanıyor, dokumacılar uçan mekikle. 12 kişiyi yeniden böl.",
+              "tech": {
+                "spin": 8,
+                "weave": 2
+              },
+              "n": 12,
+              "start": 10,
+              "ex": "6 eğirici, 6 dokumacı: günde 12 top. Aynı köy, aynı insanlar, beş kat kumaş."
+            },
+            {
+              "t": "syflow",
+              "h": "Fabrikada eğirme",
+              "b": "Artık iplik su gücüyle dönen makinelerde eğiriliyor: bir işçi günde 30 çile. Dokuma hâlâ elde.",
+              "tech": {
+                "spin": 30,
+                "weave": 2
+              },
+              "n": 12,
+              "start": 6,
+              "ex": "Darboğaz yer değiştirdi: 12 kişinin 9’u dokumacı olmalı. İplik fazlası artık dokumacı arıyor."
+            },
+            {
+              "t": "info",
+              "h": "Dokumacıların altın çağı",
+              "b": "1790’larda iplik bollaşınca el dokumacılarına iş yağdı. Ücretleri yükseldi, binlerce kişi dokumacılığa geçti.\n\nSonra Cartwright’ın **mekanik dokuma tezgâhı** (1785) geliştirildi ve yayıldı. 1830’lara gelindiğinde el dokumacılarının ücretleri çökmüştü: aynı işi buharla dönen tezgâhlar çok daha ucuza yapıyordu.\n\nModelde mekanik tezgâhlı bir işçi günde 8 top dokur."
+            },
+            {
+              "t": "syflow",
+              "h": "Mekanik tezgâh",
+              "b": "Eğirme de dokuma da makinede. 12 kişiyi böl.",
+              "tech": {
+                "spin": 30,
+                "weave": 8
+              },
+              "n": 12,
+              "start": 3,
+              "ex": "Günde 45 top: el atölyesinin yaklaşık 20 katı. Her icat bir öncekinin yarattığı darboğaza cevaptı."
+            },
+            {
+              "t": "order",
+              "q": "Her biri bir öncekinin yarattığı darboğaza cevaptı. Sıraya koy.",
+              "items": [
+                "Uçan mekik dokumayı hızlandırır",
+                "Jenny eğirmeyi evde hızlandırır",
+                "Su çerçevesi eğirmeyi fabrikaya taşır",
+                "İplik bollaşır, el dokumacılarına iş yağar",
+                "Mekanik tezgâh el dokumacılarını geride bırakır"
+              ],
+              "ex": "1733, 1760’lar, 1769, 1790’lar. Mekanik tezgâh 1785’te bulundu ama 1820’lerden sonra yaygınlaştı."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bölüm 2: Neden İngiltere?",
+      "desc": "Ücret, faiz, kömür",
+      "lessons": [
+        {
+          "id": "hesap",
+          "title": "Makine ne zaman kâr eder?",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Bilmek yetmez",
+              "b": "Jenny hem İngiltere’de hem Fransa’da biliniyordu. Fransa’da yavaş yayıldı. O dönemde dünyanın en büyük pamuklu üreticisi olan Hindistan’da neredeyse hiç yayılmadı.\n\nNeden? Bir atölye sahibi için makine bir **hesap**tı:\n- **Kazanç:** makinenin kurtardığı iş günü × o yerdeki günlük ücret.\n- **Maliyet:** parası borçla alınır (faiz) ve makine yıpranır (ömür). Yıllık maliyet = fiyat × (faiz + 1 / ömür).\n\nRakamlar yuvarlak bir model. Ülkeler arasındaki fark, iktisat tarihçisi Robert Allen’in ücret ve fiyat hesaplarındaki tabloya benzer."
+            },
+            {
+              "t": "sycost",
+              "h": "Jenny üç ülkede",
+              "b": "İngiltere’nin hesabı yapılmış. Fransa ve Hindistan için **kazancı ve maliyeti hesapla**, her ülkeyi işaretle.",
+              "mode": "mark",
+              "machine": {
+                "n": "Jenny (24 iğ)",
+                "price": 3000,
+                "life": 10,
+                "save": 70
+              },
+              "lands": [
+                {
+                  "n": "İngiltere",
+                  "w": 10,
+                  "i": 0.05
+                },
+                {
+                  "n": "Fransa",
+                  "w": 6,
+                  "i": 0.06
+                },
+                {
+                  "n": "Hindistan",
+                  "w": 2.5,
+                  "i": 0.1
+                }
+              ],
+              "show": [
+                0
+              ],
+              "ex": "Aynı makine İngiltere’de yılda 250 kâr, Fransa’da 60 zarar, Hindistan’da 425 zarar."
+            },
+            {
+              "t": "info",
+              "h": "Yüksek ücret, ucuz sermaye",
+              "b": "İngiltere’de ücretler Avrupa’nın çoğundan yüksek, Asya’dan çok yüksekti. Faiz düşük, kömür ucuzdu.\n\nBöyle bir yerde **emek kurtaran, sermaye ve enerji kullanan** makineler kâr eder. Hindistan’da işçi ucuzdu: aynı makineyi almak, işçi çalıştırmaktan pahalıydı. Sorun bilgi eksikliği değil, hesaptı."
+            },
+            {
+              "t": "estimate",
+              "q": "Fransa’da ücret günde 6, faiz %6. Jenny yılda 70 iş günü kurtarıyor, ömrü 10 yıl. Jenny’nin fiyatı en çok kaç olursa Fransa’da kâr eder?",
+              "min": 1000,
+              "max": 5000,
+              "step": 25,
+              "answer": 2625,
+              "tol": 75,
+              "unit": "birim",
+              "ex": "Kazanç 6 × 70 = 420. Maliyet fiyat × (0,06 + 0,1) = fiyat × 0,16. 420 ÷ 0,16 = 2.625."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Fransa’da ücretler iki katına çıksaydı, 3.000’lik jenny orada kâr ederdi.",
+                  "v": true,
+                  "ex": "Kazanç 12 × 70 = 840, maliyet 480. Yüksek ücret makineyi kârlı yapar."
+                },
+                {
+                  "s": "Hindistan’da faiz %5’e düşseydi, jenny orada kâr ederdi.",
+                  "v": false,
+                  "ex": "Maliyet 3.000 × 0,15 = 450 olurdu; kazanç yine 175. Ücret o kadar düşüktü ki faiz tek başına yetmez."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ucuzlama",
+          "title": "Makine ucuzlayınca",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Eşik fiyatı",
+              "b": "Makineler her on yılda iyileşti ve ucuzladı: daha çok iğ, demir parçalar, makine yapan makineler.\n\nBir ülkede makine, fiyatı bir **eşiğin** altına inince kâr etmeye başlar. Eşik, o ülkenin ücretine ve faizine bağlıdır: ücret ne kadar düşükse makinenin o kadar ucuzlaması gerekir."
+            },
+            {
+              "t": "sycost",
+              "h": "Fransa için ucuzlat",
+              "b": "Kaydırıcıyla jenny’nin fiyatını indir. Fransa’da **kâr ettiği en yüksek fiyatı** bul.",
+              "mode": "price",
+              "land": 1,
+              "machine": {
+                "n": "Jenny (24 iğ)",
+                "price": 3000,
+                "life": 10,
+                "save": 70
+              },
+              "lands": [
+                {
+                  "n": "İngiltere",
+                  "w": 10,
+                  "i": 0.05
+                },
+                {
+                  "n": "Fransa",
+                  "w": 6,
+                  "i": 0.06
+                },
+                {
+                  "n": "Hindistan",
+                  "w": 2.5,
+                  "i": 0.1
+                }
+              ],
+              "min": 1000,
+              "max": 4000,
+              "step": 50,
+              "start": 3500,
+              "ex": "Eşik yaklaşık 2.600. Bu fiyatta İngiltere’de makine çok kârlıydı, Hindistan’da hâlâ zarardı."
+            },
+            {
+              "t": "sycost",
+              "h": "Hindistan için ucuzlat",
+              "b": "Aynı jenny Hindistan’da kaça inerse kâr eder?",
+              "mode": "price",
+              "land": 2,
+              "machine": {
+                "n": "Jenny (24 iğ)",
+                "price": 3000,
+                "life": 10,
+                "save": 70
+              },
+              "lands": [
+                {
+                  "n": "İngiltere",
+                  "w": 10,
+                  "i": 0.05
+                },
+                {
+                  "n": "Fransa",
+                  "w": 6,
+                  "i": 0.06
+                },
+                {
+                  "n": "Hindistan",
+                  "w": 2.5,
+                  "i": 0.1
+                }
+              ],
+              "min": 200,
+              "max": 3000,
+              "step": 25,
+              "start": 2500,
+              "ex": "Eşik yaklaşık 875: bugünkü fiyatın üçte birinden az. Ucuz emek, makineyi uzun süre geri tuttu."
+            },
+            {
+              "t": "info",
+              "h": "Sanayi nasıl yayıldı?",
+              "b": "19. yüzyılda makineler ucuzladıkça eşik birer birer aşıldı: Belçika, Fransa, ABD, Almanya, yüzyılın sonunda Japonya sanayileşti.\n\nHindistan’da ise tersi oldu. İngiliz fabrikalarının ucuz kumaşı el dokumacılarını geride bıraktı. 1700’lerde dünyaya pamuklu satan ülke, 1800’lerde İngiliz kumaşı alır hâle geldi."
+            },
+            {
+              "t": "mcq",
+              "q": "1850’de bir ülkede ücretler düşük, faiz yüksek. İngiliz makineleri her yıl ucuzluyor. Bu ülke için en olası gelecek hangisi?",
+              "o": [
+                "Makineler eşiğin altına inince o ülkede de yayılır",
+                "Makineler hiçbir zaman kâr etmez, çünkü ücret düşük",
+                "Ücretler yükselmeden makine fiyatının önemi yoktur"
+              ],
+              "a": 0,
+              "sh": 1,
+              "ex": "Eşik ücrete ve faize bağlı ama sabit bir duvar değil: makine yeterince ucuzlayınca düşük ücretli ülkede de kâr eder."
+            }
+          ]
+        },
+        {
+          "id": "buhar",
+          "title": "Buhar nereye?",
+          "tag": "Yap",
+          "mins": 8,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Newcomen, 1712",
+              "b": "İlk işe yarar buhar makinesi, maden ocaklarından **su pompalamak** için yapıldı. Silindire buhar dolar, soğuk su püskürtülür, buhar yoğuşur ve hava basıncı pistonu iter.\n\nHer vuruşta silindir soğuyup yeniden ısındığı için **çok kömür** yakar. Ama kömür ocağının başında, satılamayan ufak kömür neredeyse bedavaydı."
+            },
+            {
+              "t": "info",
+              "h": "Watt, 1769",
+              "b": "James Watt buharı **ayrı bir kapta** yoğuşturdu: silindir hep sıcak kaldı, aynı iş için yaklaşık **dörtte bir kömür** yetti. 1775’ten sonra Matthew Boulton’la ortak oldular.\n\nMakineyi satmak yerine bir **pay** aldılar: Newcomen makinesine göre tasarruf edilen kömür parasının **üçte biri**, yıllarca. 1780’lerde makineye döner hareket eklendi: artık fabrikaları da döndürebiliyordu."
+            },
+            {
+              "t": "systeam",
+              "h": "Beş yere güç",
+              "b": "Her yer için **en ucuz güç kaynağını** seç. Tablodaki rakamlar bir beygirgücünün bir yıllık maliyeti.",
+              "sites": [
+                {
+                  "n": "Kuzeydoğu kömür ocağı",
+                  "cp": 0.5,
+                  "d": "Ocaktan su çekilmeli. Ufak kömür satılamıyor."
+                },
+                {
+                  "n": "Cornwall kalay madeni",
+                  "cp": 5,
+                  "d": "Derin, sulu maden. Kömür gemiyle Galler’den geliyor."
+                },
+                {
+                  "n": "Derbyshire vadisinde iplikhane",
+                  "cp": 4,
+                  "river": 1,
+                  "d": "Hızlı akan bir derenin kıyısında."
+                },
+                {
+                  "n": "Manchester’da iplikhane",
+                  "cp": 3,
+                  "d": "Kent içinde, güçlü akarsu yok."
+                },
+                {
+                  "n": "Paris’te atölye",
+                  "cp": 9,
+                  "d": "Kömür uzaktan ve pahalı geliyor."
+                }
+              ],
+              "ex": "Watt’ın ödediği pay dahil: Cornwall’da 19’a karşı Newcomen 25. Kömür ocağında Newcomen 7, Watt 10."
+            },
+            {
+              "t": "info",
+              "h": "Kömür haritası",
+              "b": "Watt makinesinin ilk büyük müşterileri **Cornwall’ın** kalay ve bakır madenleriydi: derin, sulu ve kömürü uzaktan gelen. Kömür ocaklarında Newcomen makineleri onlarca yıl daha çalıştı. Akarsuyu olan fabrikalar uzun süre su çarkıyla döndü.\n\nBuhar, ancak kömür ucuzladıkça ve makineler verimlendikçe her yere yayıldı. İngiltere’nin kömürü yüzeye yakın ve ucuzdu; bu, başka ülkelerin taşıyamadığı bir avantajdı."
+            },
+            {
+              "t": "estimate",
+              "q": "Cornwall’da bir maden yılda 100 beygirgücü kullanıyor; kömür tonu 5. Newcomen yerine Watt makinesi kurunca Boulton ve Watt’a yılda kaç birim pay ödenir?",
+              "min": 0,
+              "max": 2000,
+              "step": 50,
+              "answer": 500,
+              "tol": 0,
+              "unit": "birim",
+              "ex": "Newcomen beygirgücü başına 4 ton, Watt 1 ton yakar: 3 ton × 5 = 15 birim tasarruf. 100 beygirgücü: 1.500. Üçte biri: 500. Maden yine yılda 1.000 kazanıyor."
+            }
+          ]
+        },
+        {
+          "id": "kanal",
+          "title": "Kömür yola çıkıyor",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Bridgewater Kanalı, 1761",
+              "b": "Worsley’deki kömür ocakları Manchester’a yalnızca 10 km kadar uzaktı. Ama kömür at sırtında ya da bozuk yollarda arabayla gidiyordu; taşıma parası kömürün kendisinden pahalıydı.\n\nBridgewater Dükü, mühendis James Brindley’ye ocaktan kente bir **kanal** açtırdı. Yolda bir at bir tonu zor çekerken, kanalda bir mavnayla **30 ton kadar** çekebilir."
+            },
+            {
+              "t": "estimate",
+              "q": "Ocakta kömür tonu 3. Yolla taşıma ton başına 4, kanalla 0,5. Kanal açılınca Manchester’da kömür yüzde kaç ucuzladı?",
+              "min": 0,
+              "max": 100,
+              "step": 5,
+              "answer": 50,
+              "tol": 0,
+              "unit": "%",
+              "ex": "Önce 3 + 4 = 7, sonra 3 + 0,5 = 3,5: yarı fiyat. Gerçekte de Manchester’da kömür fiyatı yaklaşık yarıya indi."
+            },
+            {
+              "t": "systeam",
+              "h": "Kanaldan önce ve sonra",
+              "b": "Aynı iplikhane, aynı kent. Kanal açılmadan önce ve açıldıktan sonra **en ucuz güç** hangisi?",
+              "sites": [
+                {
+                  "n": "Manchester, kanaldan önce",
+                  "cp": 7,
+                  "d": "Kömür yoldan geliyor."
+                },
+                {
+                  "n": "Manchester, kanaldan sonra",
+                  "cp": 3.5,
+                  "d": "Kömür kanaldan geliyor."
+                }
+              ],
+              "ex": "Kömür pahalıyken beygir daha ucuzdu (22’ye karşı Watt 23). Kanal kömürü yarıya indirince Watt 16’ya düştü. Ucuz ulaşım, buharı kentlere getirdi."
+            },
+            {
+              "t": "info",
+              "h": "Kanaldan demiryoluna",
+              "b": "1790’larda İngiltere’de bir **kanal çılgınlığı** yaşandı: yüzlerce kilometre kanal açıldı. 1830’da **Liverpool–Manchester** demiryolu açıldı: buharlı lokomotifle yük ve yolcu taşıyan ilk şehirlerarası hat.\n\nTaşıma ucuzladıkça kömür her fabrikaya, pamuk limandan iplikhaneye, kumaş dünyaya ulaştı."
+            },
+            {
+              "t": "order",
+              "q": "Biri ötekinin yolunu açtı. Sıraya koy.",
+              "items": [
+                "Newcomen makinesi madenden su çeker",
+                "Bridgewater Kanalı kömürü kente taşır",
+                "Watt ayrı yoğuşturucuyu bulur",
+                "Boulton ve Watt ortak olur",
+                "Liverpool–Manchester demiryolu açılır"
+              ],
+              "ex": "1712, 1761, 1769, 1775, 1830."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bölüm 3: Bedeli",
+      "desc": "Fabrika ve ücret",
+      "lessons": [
+        {
+          "id": "fabrika",
+          "title": "Fabrika kapısı",
+          "tag": "Yap",
+          "mins": 7,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Saat, zil, ceza",
+              "b": "Evde dokuyan biri işine kendi saatinde başlardı. Fabrikada iş **zille** başlar, geç kalana ceza kesilir, herkes makinenin hızında çalışır. Gürültü, pamuk tozu, korumasız kayışlar vardı.\n\nİşçilerin büyük bölümü **çocuk ve kadındı**: ücretleri düşüktü, küçük eller makinelerin altına girebiliyordu. Günde 12–14 saat sıradandı."
+            },
+            {
+              "t": "info",
+              "h": "1833 Fabrika Yasası",
+              "b": "Tekstil fabrikaları için:\n- **9 yaşından küçük** çalıştırılamaz.\n- **9–13 yaş:** günde en çok 9 saat, haftada en çok 48 saat; ayrıca günde 2 saat okul.\n- **13–18 yaş:** günde en çok 12 saat.\n- **18 yaş altına gece** çalışması yasak.\n- **Yetişkinler** için sınır yok.\n\nYasayı denetlemek için dört müfettiş atandı."
+            },
+            {
+              "t": "fmsort",
+              "q": "Müfettiş olarak, 1836",
+              "b": "Bir pamuk fabrikasının kayıtlarını inceliyorsun. Her kaydı yasaya göre değerlendir.",
+              "bins": [
+                {
+                  "k": "ok",
+                  "n": "Yasaya uygun"
+                },
+                {
+                  "k": "bad",
+                  "n": "Yasaya aykırı"
+                }
+              ],
+              "items": [
+                {
+                  "i": "🧹",
+                  "t": "Mary, 8 yaşında. Günde 6 saat makinelerin altını süpürüyor.",
+                  "a": "bad",
+                  "ex": "Saat kısa olsa da 9 yaşından küçük çalıştırılamaz."
+                },
+                {
+                  "i": "📚",
+                  "t": "Tom, 11 yaşında. Günde 9 saat çalışıyor, 2 saat fabrika okuluna gidiyor.",
+                  "a": "ok",
+                  "ex": "9–13 yaş için günde 9 saat ve okul: tam yasanın istediği."
+                },
+                {
+                  "i": "⏰",
+                  "t": "Ann, 12 yaşında. Günde 10 saat çalışıyor.",
+                  "a": "bad",
+                  "ex": "13 yaşından küçükler için sınır günde 9 saat."
+                },
+                {
+                  "i": "🧵",
+                  "t": "John, 15 yaşında. Gündüz vardiyasında günde 12 saat.",
+                  "a": "ok",
+                  "ex": "13–18 yaş için günde 12 saate kadar izin var."
+                },
+                {
+                  "i": "🌙",
+                  "t": "Sarah, 16 yaşında. Gece vardiyasında 8 saat.",
+                  "a": "bad",
+                  "ex": "Saat kısa ama 18 yaş altına gece çalışması yasak."
+                },
+                {
+                  "i": "🪢",
+                  "t": "Bir dokumacı, 30 yaşında. Günde 14 saat.",
+                  "a": "ok",
+                  "ex": "1833 yasası yetişkinleri kapsamıyordu. Kadınlar ve gençler için 10 saat sınırı 1847’de geldi; yetişkin erkekler için daha da sonra."
+                },
+                {
+                  "i": "📋",
+                  "t": "Peter, 14 yaşında. Günde 11 saat, gündüz.",
+                  "a": "ok",
+                  "ex": "13–18 yaş: 12 saatin altında, gündüz."
+                },
+                {
+                  "i": "🔁",
+                  "t": "Jane, 10 yaşında. Hafta içi her gün 9 saat, cumartesi 5 saat.",
+                  "a": "bad",
+                  "ex": "Günlük sınır tutuyor ama hafta toplamı 45 + 5 = 50 saat: haftalık 48 saati aşıyor."
+                }
+              ],
+              "ex": ""
+            },
+            {
+              "t": "estimate",
+              "q": "11 yaşında bir çocuk 1836’da haftada 6 gün çalışıyor. Hafta içi 5 gün 9’ar saat çalıştıysa cumartesi en çok kaç saat çalışabilir?",
+              "min": 0,
+              "max": 12,
+              "step": 1,
+              "answer": 3,
+              "tol": 0,
+              "unit": "saat",
+              "ex": "Haftalık sınır 48 saat. 5 × 9 = 45; kalan 3 saat."
+            },
+            {
+              "t": "info",
+              "h": "Kâğıtta ve gerçekte",
+              "b": "Dört müfettiş binlerce fabrikayı denetliyordu. Doğum kaydı 1837’de zorunlu olana kadar yaş belgeleri kolayca uydurulabiliyordu.\n\nYine de bir ilkti: devlet ilk kez fabrikanın içine girip işvereni denetledi. Ardından 1847’de kadınlar ve gençler için günde 10 saat sınırı geldi. Bugünkü çalışma saatleri, iş güvenliği ve çocuk işçiliği yasaklarının kökü bu tartışmalara dayanır."
+            }
+          ]
+        },
+        {
+          "id": "ucret",
+          "title": "Kim kazandı?",
+          "tag": "Yap",
+          "mins": 6,
+          "steps": [
+            {
+              "t": "info",
+              "h": "Engels duraklaması",
+              "b": "Sanayi Devrimi zenginliği artırdı ama işçinin ilk altmış yılı iyi geçmedi. Robert Allen’in hesabına göre 1780–1840 arasında **işçi başına üretim yaklaşık %46** arttı, **gerçek ücret yalnız yaklaşık %12**.\n\nFriedrich Engels 1845’te Manchester işçilerinin yoksulluğunu anlatan bir kitap yazdı. Bu döneme onun adıyla **Engels duraklaması** denir."
+            },
+            {
+              "t": "estimate",
+              "q": "Basit bir örnek: 1780’de bir işçi 100 birim üretiyor, 60’ını ücret olarak alıyor. 1840’ta üretim %46, ücret %12 arttı. Ücretin üretimdeki payı yüzde kaç oldu?",
+              "min": 30,
+              "max": 70,
+              "step": 1,
+              "answer": 46,
+              "tol": 1,
+              "unit": "%",
+              "ex": "Üretim 146, ücret 60 × 1,12 ≈ 67. 67 ÷ 146 ≈ %46. Kalan pay (kâr ve kira) %40’tan %54’e çıktı."
+            },
+            {
+              "t": "info",
+              "h": "Fark nereye gitti?",
+              "b": "Kâr payı büyüdü. Fabrika sahipleri bu kârın çoğunu **yeni makinelere ve fabrikalara** yatırdı: üretim bu yüzden hızlanarak arttı.\n\n1840’tan sonra ücretler üretime yetişmeye başladı. Sendikalar, fabrika yasaları ve oy hakkının genişlemesi bu dönemde güç kazandı."
+            },
+            {
+              "t": "fmsort",
+              "q": "1780–1840: kim kazandı?",
+              "b": "Her biri için o dönemde durumu iyileşti mi, kötüleşti mi?",
+              "bins": [
+                {
+                  "k": "win",
+                  "n": "Kazandı"
+                },
+                {
+                  "k": "lose",
+                  "n": "Kaybetti"
+                }
+              ],
+              "items": [
+                {
+                  "i": "🏭",
+                  "t": "Manchester’da iplikhane sahibi",
+                  "a": "win",
+                  "ex": "Kâr payı büyüdü, kâr yeniden yatırıldı."
+                },
+                {
+                  "i": "🪢",
+                  "t": "1830’larda Lancashire’da el dokumacısı",
+                  "a": "lose",
+                  "ex": "Mekanik tezgâh yayılınca ücretleri çöktü."
+                },
+                {
+                  "i": "🇮🇳",
+                  "t": "Bengal’de el dokumacısı",
+                  "a": "lose",
+                  "ex": "İngiliz fabrika kumaşı kendi pazarına bile girdi."
+                },
+                {
+                  "i": "👕",
+                  "t": "Pamuklu kumaş alan sıradan bir aile",
+                  "a": "win",
+                  "ex": "Pamuklu kumaşın fiyatı katbekat düştü: bir zamanlar lüks olan, sıradan oldu."
+                },
+                {
+                  "i": "⛏️",
+                  "t": "Kömür ocağı sahibi",
+                  "a": "win",
+                  "ex": "Buhar makineleri ve kanallar kömüre talebi patlattı."
+                },
+                {
+                  "i": "⚙️",
+                  "t": "Boulton ve Watt",
+                  "a": "win",
+                  "ex": "Makine satışı ve kömür tasarrufundan aldıkları pay onları zengin etti."
+                }
+              ],
+              "ex": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
