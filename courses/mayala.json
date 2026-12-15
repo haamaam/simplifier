@@ -73,16 +73,26 @@
               "ex": "Isıtma kıvamı, mayalama sıcaklığı hızı, süre ekşiliği belirliyor."
             },
             {
-              "t": "mcq",
-              "q": "Termometren yok. Mayayı eklemek için sütün yeterince soğuduğunu nasıl anlarsın?",
-              "o": [
-                "Serçe parmağımı sokunca sıcak ama 10’a kadar tutabiliyorsam",
-                "Süt tamamen soğuyunca",
-                "Buharı kesilince"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Bu eski usul test aşağı yukarı 43–45 °C’ye denk gelir. Parmağını tutamıyorsan fazla sıcak, rahatsa fazla soğuk."
+              "t": "yog",
+              "q": "Termometre yok",
+              "feel": 1,
+              "want": {
+                "set": 1,
+                "thick": 2,
+                "sour": [
+                  0,
+                  1.5
+                ]
+              },
+              "sol": {
+                "heat": 90,
+                "temp": 44,
+                "spoon": 1,
+                "hours": 5
+              },
+              "b": "Evde termometre yok. Kaydırıcılar artık derece değil, **elinin ne hissettiğini** gösteriyor. Aynı kıvamlı, az ekşi yoğurdu yap.",
+              "why": "Sütü kabarana kadar ısıt. Mayayı, parmağını sokunca sıcak ama 10’a kadar sayabildiğin anda ekle.",
+              "ex": "Serçe parmak testi aşağı yukarı 43–45 °C’ye denk gelir. Parmağını hiç tutamıyorsan maya ölür; rahat tutuyorsan bakteriler çok yavaş çalışır."
             }
           ]
         },
@@ -112,19 +122,7 @@
               },
               "b": "Süt 90 °C’ye kadar ısıtıldı ve soğuyor. Mayayı kaç derecede eklersen 5 saatte güzel bir yoğurt olur?",
               "why": "Mayayı fazla sıcak süte eklersen bakteriler ölür; fazla soğukta çok yavaş çalışırlar.",
-              "ex": "40–46 °C arası bakterilerin en sevdiği aralık."
-            },
-            {
-              "t": "mcq",
-              "q": "Acele ettin ve mayayı 60 °C’lik süte ekledin. Ne olur?",
-              "o": [
-                "Bakteriler ölür, yoğurt tutmaz",
-                "Daha hızlı mayalanır",
-                "Daha kıvamlı olur"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "50 °C’nin üstünde maya bakterileri ölür. Kurtarmak için sütü 45 °C’ye soğutup yeni maya ekleyebilirsin."
+              "ex": "40–46 °C arası bakterilerin en sevdiği aralık. 50 °C’nin üstünde bakteriler ölür: süt hiç tutmaz. Kurtarmak için sütü 45 °C’ye soğutup yeni maya eklersin."
             },
             {
               "t": "yog",
@@ -211,28 +209,9 @@
               "ex": "Tuttuktan sonra her saat biraz daha ekşi."
             },
             {
-              "t": "mcq",
-              "q": "Yoğurdun üstünde sarımsı bir su birikmiş. Bu ne?",
-              "o": [
-                "Peynir altı suyu: fazla bekleyince pıhtı sıkışıp su salar; yenir",
-                "Bozulma: atılmalı",
-                "Maya fazlası"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Karıştırıp yiyebilir ya da dökebilirsin. Daha az su için daha kısa beklet ve sütü iyice ısıt."
-            },
-            {
-              "t": "mcq",
-              "q": "Süzme yoğurt nasıl yapılır?",
-              "o": [
-                "Normal yoğurdu tülbentle birkaç saat süzerek suyunu almak",
-                "Daha çok maya ekleyerek",
-                "Yoğurdu kısık ateşte koyulaşana kadar pişirerek"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Suyu gittikçe protein oranı artar: 1 kg yoğurttan yaklaşık yarım kg süzme çıkar."
+              "t": "info",
+              "h": "Süzme yoğurt",
+              "b": "Süzme yoğurt için mayalanmış yoğurdu bir tülbente koyup asarsın; birkaç saatte suyu süzülür. Su gittikçe protein oranı artar: 1 kg yoğurttan yaklaşık yarım kilo süzme çıkar.\n\nSüzülen sarımsı su, peynir altı suyudur. Yoğurdun üstünde birikince de aynı şeydir: karıştırıp yiyebilir ya da dökebilirsin."
             }
           ]
         }
@@ -252,7 +231,7 @@
             {
               "t": "info",
               "h": "Tuzun işi",
-              "b": "Turşuda da işi bakteriler yapar: sebzenin üstünde zaten varlar. Doğru miktarda **tuz** zararlı mikropları ve küfü durdurur ama iyi bakterilerin çalışmasına izin verir. Ölçü: suyun ağırlığının **%3–5**’i kadar tuz. 1 litre su 1000 gramdır."
+              "b": "Turşuda da işi bakteriler yapar: sebzenin üstünde zaten varlar. Doğru miktarda **tuz** zararlı mikropları ve küfü durdurur ama iyi bakterilerin çalışmasına izin verir. Ölçü: suyun ağırlığının **%3–5**’i kadar tuz. 1 litre su 1000 gramdır.\n\nİyotlu ya da topaklanmayı önleyici katkılı tuzla da turşu olur, ama suyu bulandırıp sebzenin rengini koyulaştırabilir. Bu yüzden tariflerde iyotsuz kaya tuzu önerilir."
             },
             {
               "t": "brine",
@@ -273,18 +252,6 @@
               "ex": "Oran aynı kaldıkça miktar suyla birlikte büyür: 90–150 g."
             },
             {
-              "t": "mcq",
-              "q": "Turşu tarifinde neden genelde iyotsuz kaya tuzu önerilir?",
-              "o": [
-                "İyotlu ve katkılı tuz suyu bulandırıp sebzenin rengini koyulaştırabilir",
-                "İyot turşuyu zehirler",
-                "Kaya tuzu daha az tuzludur"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "İyotlu tuzla da turşu olur ama görünüşü bozulabilir; topaklanmayı önleyen katkılar suyu bulandırır."
-            },
-            {
               "t": "tf",
               "items": [
                 {
@@ -303,28 +270,81 @@
           "mins": 8,
           "steps": [
             {
-              "t": "mcq",
-              "q": "Turşu suyunun yüzeyinde ince, beyaz, düz bir zar oluştu. Ne yaparsın?",
-              "o": [
-                "Zarı alırım; sebze suyun altındaysa turşu genelde kurtulur",
-                "Bütün kavanozu atarım",
-                "Karıştırıp suya dağıtırım"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Bu çoğu zaman zararsız bir maya zarı (kahm). Renkli (yeşil, siyah, pembe), tüylü küf ise farklı: o zaman at. Sebzeyi hep suyun altında tut."
+              "t": "info",
+              "h": "Normal olan, tehlikeli olan",
+              "b": "Fermente yiyecekte bazı görüntüler korkutucu ama normaldir, bazıları sessizce tehlikelidir.\n\n- **Normal:** ilk günlerde bulanan su, kabarcıklar, ekşi koku; yoğurdun üstünde sarımsı su.\n- **Temizle, devam et:** turşu suyunun yüzünde ince, beyaz, düz bir zar (çoğu zaman zararsız bir maya zarı). Zarı al, sebzenin suyun altında kaldığından emin ol.\n- **At:** tüylü ya da renkli (yeşil, siyah, pembe) küf; şişmiş kapak, açınca fışkıran konserve; çürük ya da yabancı bir koku. Şişmiş kapak, havasız ortamda gaz üreten bir mikrobun işareti olabilir; tadına bakmak bile risklidir."
             },
             {
-              "t": "mcq",
-              "q": "Kapağı şişmiş, açınca fışkıran bir sebze konservesi buldun. Ne yaparsın?",
-              "o": [
-                "Tatmadan atarım",
-                "Kaynatıp kullanırım",
-                "Kokusu iyiyse yerim"
+              "t": "fmsort",
+              "q": "Mutfakta ne yaparsın?",
+              "b": "Her durum için karar ver.",
+              "bins": [
+                {
+                  "k": "ok",
+                  "n": "Normal: ye"
+                },
+                {
+                  "k": "clean",
+                  "n": "Temizle, devam et"
+                },
+                {
+                  "k": "toss",
+                  "n": "At"
+                }
               ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Şişmiş kapak, içeride gaz üreten mikropların çoğaldığını gösterir. Asitsiz konservelerde bu tehlikeli bir zehirlenmenin (botulizm) işareti olabilir. Tadına bakmak bile riskli."
+              "items": [
+                {
+                  "i": "🫙",
+                  "t": "Turşu kurulalı iki gün oldu. Su bulanmış, yükselen küçük kabarcıklar var, ekşimsi kokuyor.",
+                  "a": "ok",
+                  "ex": "Bakteriler çalışıyor: gaz ve bulanıklık işin parçası."
+                },
+                {
+                  "i": "🥛",
+                  "t": "Yoğurdun üstünde bir parmak sarımsı su birikmiş. Kokusu normal yoğurt.",
+                  "a": "ok",
+                  "ex": "Peynir altı suyu. Karıştır ya da dök; uzun mayalanmanın işareti."
+                },
+                {
+                  "i": "🥒",
+                  "t": "Turşu suyunun yüzünde ince, beyaz, düz bir zar oluşmuş. Sebzeler suyun altında.",
+                  "a": "clean",
+                  "ex": "Çoğu zaman zararsız maya zarı. Kaşıkla al, sebzeleri suyun altında tut."
+                },
+                {
+                  "i": "🦠",
+                  "t": "Turşu suyunun yüzünde yeşil, pamuk gibi tüylü lekeler var.",
+                  "a": "toss",
+                  "ex": "Tüylü ve renkli olan küftür; kökleri suya ve sebzeye uzanır. Kavanozu at.",
+                  "no": "Beyaz ve düz bir zar değil: tüylü ve renkli."
+                },
+                {
+                  "i": "🥫",
+                  "t": "Dolaptaki ev konservesinin kapağı kubbe gibi şişmiş.",
+                  "a": "toss",
+                  "ex": "Asitsiz konservede şişmiş kapak, botulizm gibi tehlikeli bir zehirlenmenin işareti olabilir. Açmadan, tatmadan at.",
+                  "no": "Konserve fermente olmaz: içeride gaz olmamalı."
+                },
+                {
+                  "i": "🍅",
+                  "t": "Turşudaki bir domates suyun üstüne çıkmış, üstü kararıp yumuşamış. Altındakiler sağlam.",
+                  "a": "clean",
+                  "ex": "Suyun dışında kalan sebze bozulur. O parçayı at, kalanları bir ağırlıkla suyun altına bastır."
+                },
+                {
+                  "i": "🫙",
+                  "t": "Yoğurdun yüzeyinde pembe ve siyah benekler belirmiş.",
+                  "a": "toss",
+                  "ex": "Renkli lekeler küftür. Yoğurt yumuşak olduğu için küf her yere yayılabilir: hepsini at."
+                },
+                {
+                  "i": "🥬",
+                  "t": "Lahana turşusu kokusu çok keskin ve ekşi; tadı da ekşi ve tuzlu.",
+                  "a": "ok",
+                  "ex": "Keskin ekşi koku, laktik asidin işi. Çürük, yabancı ya da peynirimsi pis bir koku olsaydı atardın."
+                }
+              ],
+              "ex": ""
             },
             {
               "t": "tf",

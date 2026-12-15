@@ -23,8 +23,8 @@ R.yog=function(s){const id=++FMSID,fx=s.fix||{};let v={heat:fx.heat??70,temp:fx.
   stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}
     <div class="fmjar"><svg viewBox="0 0 160 150"><path d="M40 20 h80 v8 q8 4 8 14 v88 q0 12 -12 12 h-72 q-12 0 -12 -12 v-88 q0 -10 8 -14z" class="fmgl"/><path id="fmfill" class="fmy"/><path id="fmwhey" class="fmwh"/><g id="fmtex"></g></svg>
       <div class="fmres"><b id="fmr"></b><small id="fmr2"></small></div></div>
-    ${sl('heat','Sütü kaçta kaynattın?',60,95,5,'°C')}${sl('temp','Mayayı eklerken süt kaç derece?',25,70,1,'°C')}${sl('spoon','Maya (yoğurt), yemek kaşığı / litre',0,4,0.5,'kaşık')}${sl('hours','Mayalanma süresi',1,14,0.5,'saat')}`;
-  const draw=()=>{const r=fmYog(v);['heat','temp','spoon','hours'].forEach(k=>{if($('fm'+k+'v'))$('fm'+k+'v').textContent=k==='heat'||k==='temp'?v[k]+' °C':k==='spoon'?String(v[k]).replace('.',','):String(v[k]).replace('.',',')+' sa';});
+    <div class="${s.feel?'fmfeelm':''}">${sl('heat',s.feel?'Sütü ne kadar ısıttın?':'Sütü kaçta kaynattın?',60,95,5,'°C')}${sl('temp',s.feel?'Mayayı eklerken süt eline nasıl geliyor?':'Mayayı eklerken süt kaç derece?',25,70,1,'°C')}${sl('spoon','Maya (yoğurt), yemek kaşığı / litre',0,4,0.5,'kaşık')}${sl('hours','Mayalanma süresi',1,14,0.5,'saat')}</div>`;
+  const draw=()=>{const r=fmYog(v);['heat','temp','spoon','hours'].forEach(k=>{if($('fm'+k+'v'))$('fm'+k+'v').textContent=k==='temp'&&s.feel?fmFeel(v[k]):k==='heat'&&s.feel?fmFeelH(v[k]):k==='heat'||k==='temp'?v[k]+' °C':k==='spoon'?String(v[k]).replace('.',','):String(v[k]).replace('.',',')+' sa';});
     const top=r.whey?52:40,lvl=`M30 ${top} h100 v88 q0 10 -10 10 h-80 q-10 0 -10 -10z`;$('fmfill').setAttribute('d',lvl);
     $('fmfill').setAttribute('class','fmy '+(r.set?(r.thick===2?'thick':'set'):r.soft?'soft':'milk'));
     $('fmwhey').setAttribute('d',r.whey?'M30 40 h100 v12 h-100z':'');
@@ -38,6 +38,19 @@ R.yog=function(s){const id=++FMSID,fx=s.fix||{};let v={heat:fx.heat??70,temp:fx.
   s._set=o=>{Object.assign(v,o);['heat','temp','spoon','hours'].forEach(k=>{if($('fm'+k))$('fm'+k).value=v[k];});draw();};
   draw();bar({main:{l:'Kavanozu aç',on:chk}});};
 
+/* no thermometer: what the hand feels instead of degrees (s.feel on a yog step) */
+const fmFeel=T=>T>=56?'parmağını sokamıyorsun':T>=48?'parmağını 2–3 saniye tutabiliyorsun':T>=42?'sıcak ama 10’a kadar sayabiliyorsun':T>=36?'ılık, rahat':T>=30?'biraz ılık':'serin';
+const fmFeelH=T=>T>=88?'kenarlarda köpürüp kabarıyor':T>=80?'buharı tütüyor, kenarda kabarcıklar':T>=70?'buharı var, kabarcık yok':'ılık';
+/* fmsort: triage cards (bins s.bins [{k,n}], s.items [{i emoji, t text, a bin, ex}]) */
+R.fmsort=function(s){const id=++FMSID,I=s.items;let i=0,first=true;
+  const show=()=>{first=true;const it=I[i];$('fmsc').innerHTML=`<div class="fmsi"><span>${it.i}</span><p>${esc(it.t)}</p><small>${i+1} / ${I.length}</small></div>`;stage.querySelectorAll('.fmsb').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});bar({main:{l:'Bir karar ver',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
+  const pick=k=>{if(FMSID!==id)return;const it=I[i],b=stage.querySelector(`.fmsb[data-k="${k}"]`);if(first)cur.tot++;
+    if(k===it.a){if(first)cur.ok++;hit(first);upd();b.classList.add('right');stage.querySelectorAll('.fmsb').forEach(x=>x.disabled=true);const last=i===I.length-1;
+      bar({fb:{ok:true,t:s.bins.find(x=>x.k===k).n,x:fmt(it.ex)},main:{l:last?'Devam':'Sonraki',on:()=>{if(last){cur.done++;cur.xp+=10;upd();next();}else{i++;show();}}}});}
+    else{first=false;cur.combo=0;buzz();b.classList.add('wrong');bar({fb:{ok:false,t:'Bir daha bak',x:fmt(it.no||'Renge, dokuya ve kokuya bak: zararsız bir maya zarı mı, tüylü küf mü, gaz mı?')},main:{l:'Tekrar seç',on:()=>{b.classList.remove('wrong');bar({main:{l:'Bir karar ver',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});}}});}};
+  stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div id="fmsc"></div><div class="fmsbs">${s.bins.map(b=>`<button class="fmsb" data-k="${b.k}">${esc(b.n)}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.fmsb').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  s._auto=()=>{const st=()=>{pick(I[i].a);if(i<I.length-1){i++;show();st();}};st();};show();};
 R.brine=function(s){const id=++FMSID;let g=s.g0||10,tries=0,won=false;const W=s.water*1000;s._ans=Math.round(W*(s.lo+s.hi)/200/5)*5;
   stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}
     <div class="fmbr"><div class="fmbig"><b id="fmp"></b><small>tuz oranı</small></div><div class="fmsc"><span>${fmtN(s.water)} L su = ${fmtN(W)} g</span><span id="fmg"></span><span id="fmsp"></span></div></div>
