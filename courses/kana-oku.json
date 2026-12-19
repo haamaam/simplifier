@@ -48,12 +48,59 @@
       {
        "t": "info",
        "h": "Üç yazı bir arada",
-       "b": "Japonca bir cümlede üç yazı birlikte kullanılır: **kanji** anlamı, **hiragana** ekleri ve Japonca kelimeleri, **katakana** yabancı kelimeleri yazar.\n\nKanji binlercedir, kana yalnız 46’şar harf. Tabela ve menüde önce kana işe yarar."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "漢",
+          "t": "kanji",
+          "s": "anlam; binlerce"
+         },
+         {
+          "e": "あ",
+          "t": "hiragana",
+          "s": "ekler, Japonca kelimeler"
+         },
+         {
+          "e": "ア",
+          "t": "katakana",
+          "s": "yabancı kelimeler"
+         }
+        ]
+       },
+       "b": "Japonca bir cümlede üçü birlikte kullanılır. Kana yalnız 46’şar harf; tabela ve menüde önce o işe yarar."
       },
       {
        "t": "info",
        "h": "Harf değil, hece",
-       "b": "Kana’da her işaret bir hecedir. Önce beş ünlü: **あ a · い i · う u · え e · お o**.\nSonra k satırı: **か ka · き ki · く ku · け ke · こ ko**.\nS satırında bir istisna: **さ sa · し shi · す su · せ se · そ so**."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "あ",
+          "t": "a"
+         },
+         {
+          "e": "い",
+          "t": "i"
+         },
+         {
+          "e": "う",
+          "t": "u"
+         },
+         {
+          "e": "え",
+          "t": "e"
+         },
+         {
+          "e": "お",
+          "t": "o"
+         }
+        ]
+       },
+       "b": "Kana’da her işaret bir hecedir. Sonra k satırı: **か ka · き ki · く ku · け ke · こ ko**. S satırında bir istisna: **し shi**."
       },
       {
        "t": "cyr",
@@ -109,12 +156,55 @@
       {
        "t": "info",
        "h": "Tablo düzeni",
-       "b": "Kana bir tablo: ünsüz × ünlü. Satırlar: **t** た ち つ て と (ta **chi tsu** te to), **n** な に ぬ ね の, **h** は ひ **ふ fu** へ ほ, **m** ま み む め も, **y** や ゆ よ, **r** ら り る れ ろ, sonra **わ wa** ve tek başına ünsüz **ん n**."
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "ünsüz",
+          "s": "k"
+         },
+         {
+          "t": "ünlü",
+          "s": "a"
+         }
+        ],
+        "ops": [
+         "×"
+        ],
+        "res": {
+         "t": "か",
+         "s": "ka"
+        }
+       },
+       "b": "Satırlar: **t** たちつてと, **n** なにぬねの, **h** はひふへほ, **m** まみむめも, **y** やゆよ, **r** らりるれろ, sonra **わ wa** ve tek başına ünsüz **ん n**."
       },
       {
        "t": "info",
        "h": "Kayan sesler",
-       "b": "た satırında neden ti ve tu yok?\n\n**Japoncada bu sesler doğal olarak chi ve tsu’ya kayar; harf sesi izler.** Kana, Japonların gerçekten söylediği sesi yazar. Aynı nedenle し shi, ふ fu."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🔤",
+         "t": "Beklenen",
+         "items": [
+          "ti, tu",
+          "si, hu"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "🗣️",
+         "t": "Yazılan",
+         "items": [
+          "ち chi, つ tsu",
+          "し shi, ふ fu"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "Japoncada bu sesler doğal olarak kayar; kana gerçekten söylenen sesi yazar."
       },
       {
        "t": "cyr",
@@ -181,12 +271,60 @@
       {
        "t": "info",
        "h": "Nokta, halka, küçük harf",
-       "b": "**゛** (iki nokta) sesi yumuşatır: か ka → **が ga**, さ → **ざ za**, た → **だ da**, は → **ば ba**. **゜** (halka) は’yı **ぱ pa** yapar.\n\nKüçük **ゃ ゅ ょ** önceki harfle birleşir: き + ゃ = **きゃ kya**, し + ょ = **しょ sho**.\n\nKüçük **っ** arkadaki ünsüzü ikiler: きっぷ = **kippu**."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "が",
+          "t": "ga",
+          "s": "゛ yumuşatır: か→が"
+         },
+         {
+          "e": "ぱ",
+          "t": "pa",
+          "s": "゜ は’yı p yapar"
+         },
+         {
+          "e": "きゃ",
+          "t": "kya",
+          "s": "küçük ゃ birleşir"
+         },
+         {
+          "e": "きっぷ",
+          "t": "kippu",
+          "s": "küçük っ ikiler"
+         }
+        ]
+       },
+       "b": "İki nokta: さ→ざ za, た→だ da, は→ば ba. Küçük ゃ ゅ ょ önceki harfle tek hece olur."
       },
       {
        "t": "info",
-       "h": "Küçük ょ birleşir",
-       "b": "きよう ile きょう aynı okunur mu?\n\n**Hayır: büyük よ ayrı hece (ki-yo-u), küçük ょ birleşir (kyou).** Boyut fark yaratır. きょう kyou “bugün”; 京都 Kyoto da きょうと."
+       "h": "Boyut fark yaratır",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "よ",
+         "t": "きよう",
+         "items": [
+          "ki-yo-u",
+          "üç hece"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "ょ",
+         "t": "きょう",
+         "items": [
+          "kyou: “bugün”",
+          "京都 Kyoto da きょうと"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "Büyük よ ayrı hecedir; küçük ょ önceki harfle birleşir."
       },
       {
        "t": "cyr",
@@ -274,12 +412,76 @@
       {
        "t": "info",
        "h": "Köşeli kardeş",
-       "b": "Katakana aynı sesleri köşeli harflerle yazar: **ア a · イ i · ウ u · エ e · オ o · カ ka · サ sa · タ ta · ナ na · ハ ha · マ ma · ラ ra**. Yabancı kelimeler, markalar, ses taklitleri katakanadır.\n\n**ー** çizgisi önceki ünlüyü uzatır: **コーヒー koohii** (kahve)."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "ア",
+          "t": "a"
+         },
+         {
+          "e": "イ",
+          "t": "i"
+         },
+         {
+          "e": "ウ",
+          "t": "u"
+         },
+         {
+          "e": "エ",
+          "t": "e"
+         },
+         {
+          "e": "オ",
+          "t": "o"
+         },
+         {
+          "e": "カ",
+          "t": "ka"
+         },
+         {
+          "e": "サ",
+          "t": "sa"
+         },
+         {
+          "e": "タ",
+          "t": "ta"
+         }
+        ]
+       },
+       "b": "Katakana aynı sesleri köşeli harflerle yazar: yabancı kelimeler, markalar, ses taklitleri. **ー** çizgisi önceki ünlüyü uzatır: **コーヒー koohii**, kahve."
       },
       {
        "t": "info",
        "h": "Katakana: sesli oku",
-       "b": "Menüde ビール gördün. Ne olabilir?\n\n**Bira (beer).** ビ bi + ー uzatma + ル ru: biiru, İngilizce beer. Katakana kelimelerin çoğu İngilizceden: sesli oku, tanırsın."
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "ビ",
+          "s": "bi"
+         },
+         {
+          "t": "ー",
+          "s": "uzat"
+         },
+         {
+          "t": "ル",
+          "s": "ru"
+         }
+        ],
+        "ops": [
+         "+",
+         "+"
+        ],
+        "res": {
+         "t": "biiru",
+         "s": "beer, bira"
+        }
+       },
+       "b": "Katakana kelimelerin çoğu İngilizceden gelir. Sesli oku; tanırsın."
       },
       {
        "t": "cyr",
@@ -343,7 +545,33 @@
       {
        "t": "info",
        "h": "Dört kötü ikili",
-       "b": "**シ shi / ツ tsu**: シ’nin çizgileri soldan, alttan yukarı; ツ’ninkiler üstten aşağı.\n**ソ so / ン n**: ソ’nin kısa çizgisi dik, ン’ninki yatık.\n**ク ku / タ ta**: タ’nın ortasında fazladan çizgi.\n**ノ no / メ me**: メ çaprazlanmış ノ."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "シ ツ",
+          "t": "shi / tsu",
+          "s": "çizgiler alttan mı, üstten mi"
+         },
+         {
+          "e": "ソ ン",
+          "t": "so / n",
+          "s": "kısa çizgi dik mi, yatık mı"
+         },
+         {
+          "e": "ク タ",
+          "t": "ku / ta",
+          "s": "タ’da fazladan çizgi"
+         },
+         {
+          "e": "ノ メ",
+          "t": "no / me",
+          "s": "メ çaprazlanmış ノ"
+         }
+        ]
+       },
+       "b": "シ’nin çizgileri soldan, alttan yukarı çekilir; ツ’ninkiler üstten aşağı."
       },
       {
        "t": "cyr",
@@ -383,7 +611,24 @@
       {
        "t": "info",
        "h": "Japonca ünsüz kuralı",
-       "b": "Japonlar “McDonald’s”ı nasıl söyler? (Japoncada ünsüz yan yana gelmez, sonda ünsüz olmaz.)\n\n**makudonarudo.** Her ünsüz kendi ünlüsünü alır: マクドナルド ma-ku-do-na-ru-do. Bu kuralı bilince katakana kelimeleri tahmin etmek kolaylaşır."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "t": "McDonald’s"
+         },
+         {
+          "e": "➕",
+          "t": "Her ünsüze bir ünlü"
+         },
+         {
+          "t": "マクドナルド",
+          "s": "ma-ku-do-na-ru-do"
+         }
+        ]
+       },
+       "b": "Japoncada ünsüzler yan yana gelmez, kelime ünsüzle bitmez (ん hariç). Bu kuralı bilince katakana kelimeleri tahmin etmek kolaylaşır."
       },
       {
        "t": "cyr",
@@ -412,7 +657,29 @@
       {
        "t": "info",
        "h": "Gerçek dünyada",
-       "b": "İstasyon adları ve tabelaların çoğunda kanji vardır; ama bilet makinesi, menü, market rafı, kafe tabelası ve yabancı kelimelerin hepsi kanadır. Kana okuyabilmek ilk gün işini çözer."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🎫",
+          "t": "bilet makinesi"
+         },
+         {
+          "e": "🍜",
+          "t": "menü"
+         },
+         {
+          "e": "🛒",
+          "t": "market rafı"
+         },
+         {
+          "e": "☕",
+          "t": "kafe tabelası"
+         }
+        ]
+       },
+       "b": "İstasyon adlarında çoğu zaman kanji vardır; ama bunların hepsinde kana bol. Kana okuyabilmek ilk gün işini çözer."
       },
       {
        "t": "cyr",

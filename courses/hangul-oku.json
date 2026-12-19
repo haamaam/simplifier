@@ -48,12 +48,53 @@
       {
        "t": "info",
        "h": "Bir karede üç harf",
-       "b": "**한** (han) tek bir işaret gibi durur ama üç harftir: **ㅎ** h + **ㅏ** a + **ㄴ** n. Hangıl gerçek bir alfabedir; harfler yan yana değil, hece hece bir kareye dizilir."
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "ㅎ",
+          "s": "h"
+         },
+         {
+          "t": "ㅏ",
+          "s": "a"
+         },
+         {
+          "t": "ㄴ",
+          "s": "n"
+         }
+        ],
+        "ops": [
+         "+",
+         "+"
+        ],
+        "res": {
+         "t": "한",
+         "s": "han"
+        }
+       },
+       "b": "**한** tek bir işaret gibi durur ama üç harftir. Hangıl gerçek bir alfabedir; harfler yan yana değil, hece hece bir kareye dizilir."
       },
       {
        "t": "info",
        "h": "Kareyi çöz",
-       "b": "Her kare bir hece. Okuma sırası: **önce baştaki ünsüz**, sonra **ünlü**, varsa en alttaki **son ünsüz**.\n\nAşağıda her kare harflerine ayrılmış. Sırayla her harfin sesine dokun. **ㅇ** başta sessizdir: ünlüyle başlayan hecede boş yeri tutar."
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Baştaki ünsüz"
+         },
+         {
+          "t": "Ünlü"
+         },
+         {
+          "t": "Varsa en alttaki son ünsüz"
+         }
+        ]
+       },
+       "b": "Her kare bir hece. **ㅇ** başta sessizdir: ünlüyle başlayan hecede boş yeri tutar. Aşağıda her kare harflerine ayrılmış; sırayla her harfin sesine dokun."
       },
       {
        "t": "cyr",
@@ -103,12 +144,68 @@
       {
        "t": "info",
        "h": "Altı temel ünlü",
-       "b": "Uzun çubuk + kısa çizgi. Çizginin yönü sesi değiştirir:\n\n**ㅏ a** (çizgi sağda) · **ㅓ eo** (solda, ağzı açık o, “ır”a yakın)\n**ㅗ o** (yukarıda) · **ㅜ u** (aşağıda)\n**ㅡ eu** (yalnız çubuk, bizim ı’ya yakın) · **ㅣ i**\n\nÇizgi ikilenirse başa y eklenir: **ㅑ ya, ㅕ yeo, ㅛ yo, ㅠ yu**."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "ㅏ",
+          "t": "a",
+          "s": "çizgi sağda"
+         },
+         {
+          "e": "ㅓ",
+          "t": "eo",
+          "s": "solda"
+         },
+         {
+          "e": "ㅗ",
+          "t": "o",
+          "s": "yukarıda"
+         },
+         {
+          "e": "ㅜ",
+          "t": "u",
+          "s": "aşağıda"
+         },
+         {
+          "e": "ㅡ",
+          "t": "eu",
+          "s": "ı’ya yakın"
+         },
+         {
+          "e": "ㅣ",
+          "t": "i"
+         }
+        ]
+       },
+       "b": "Uzun çubuk + kısa çizgi; çizginin yönü sesi değiştirir. Çizgi ikilenirse başa y gelir: **ㅑ ya, ㅕ yeo, ㅛ yo, ㅠ yu**."
       },
       {
        "t": "info",
        "h": "ㅓ ile ㅗ",
-       "b": "ㅓ ile ㅗ arasındaki fark ne?\n\n**ㅓ ağzı açık “eo”, ㅗ yuvarlak “o”: kelimeyi değiştirir.** Turistin en çok karıştırdığı çift. 서울 (Seul) seo-ul diye yazılır, ilk hece ㅓ."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "ㅓ",
+         "t": "eo",
+         "items": [
+          "Ağız açık",
+          "“ır”a yakın"
+         ],
+         "tone": "key"
+        },
+        "r": {
+         "e": "ㅗ",
+         "t": "o",
+         "items": [
+          "Dudaklar yuvarlak"
+         ],
+         "tone": "blue"
+        }
+       },
+       "b": "Turistin en çok karıştırdığı çift; kelimeyi değiştirir. **서울** (Seul) seo-ul diye yazılır, ilk hecede ㅓ var."
       },
       {
        "t": "cyr",
@@ -176,12 +273,38 @@
       {
        "t": "info",
        "h": "Harf, ağzın şekli",
-       "b": "Hangıl 1443’te tasarlanırken ünsüzler ses çıkarken ağzın şekline göre çizildi:\n\n**ㄱ g**: dilin arkası damağa kalkmış · **ㄴ n**: dil ucu üst dişlerin arkasında\n**ㅁ m**: kapalı dudaklar (kare) · **ㅅ s**: diş · **ㅇ**: boğaz (başta sessiz)\n\nGerisi bunlardan türer: **ㄷ d**, **ㄹ r/l**, **ㅂ b**, **ㅈ j**, **ㅎ h**."
-      },
-      {
-       "t": "info",
-       "h": "Harf ağzın şeklidir",
-       "b": "ㅁ (m) neden kare?\n\n**m derken iki dudak kapanır: kare kapalı ağzı gösterir.** Harfin şekli, onu söylerken ağzın hâli. ㄴ’de dil ucu yukarı kalkar, ㄱ’de dilin arkası."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "ㄱ",
+          "t": "g",
+          "s": "dilin arkası damakta"
+         },
+         {
+          "e": "ㄴ",
+          "t": "n",
+          "s": "dil ucu dişlerin arkasında"
+         },
+         {
+          "e": "ㅁ",
+          "t": "m",
+          "s": "kapalı dudaklar"
+         },
+         {
+          "e": "ㅅ",
+          "t": "s",
+          "s": "diş"
+         },
+         {
+          "e": "ㅇ",
+          "t": "—",
+          "s": "boğaz; başta sessiz"
+         }
+        ]
+       },
+       "b": "Hangıl 1443’te tasarlanırken ünsüzler, söylenirken ağzın aldığı şekle göre çizildi. Gerisi bunlardan türer: **ㄷ d, ㄹ r/l, ㅂ b, ㅈ j, ㅎ h**."
       },
       {
        "t": "cyr",
@@ -257,12 +380,29 @@
       {
        "t": "info",
        "h": "Bir çizgi = bir nefes",
-       "b": "Harfe bir çizgi eklenirse ses nefesli olur:\n\n**ㄱ g → ㅋ k** · **ㄷ d → ㅌ t** · **ㅂ b → ㅍ p** · **ㅈ j → ㅊ ch**\n\nHarf ikilenirse ses gergin ve serttir: **ㄲ kk, ㄸ tt, ㅃ pp, ㅆ ss, ㅉ jj**."
-      },
-      {
-       "t": "info",
-       "h": "Çizgi ekle, sertleşsin",
-       "b": "ㅋ hangi harften türemiş olabilir?\n\n**ㄱ: üstüne bir çizgi.** ㄱ g, bir çizgiyle ㅋ k. Aynı yerden, nefesli."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "ㄱ→ㅋ",
+          "t": "g → k"
+         },
+         {
+          "e": "ㄷ→ㅌ",
+          "t": "d → t"
+         },
+         {
+          "e": "ㅂ→ㅍ",
+          "t": "b → p"
+         },
+         {
+          "e": "ㅈ→ㅊ",
+          "t": "j → ch"
+         }
+        ]
+       },
+       "b": "Harfe bir çizgi eklenirse ses nefesli olur. Harf ikilenirse ses gergin ve serttir: **ㄲ kk, ㄸ tt, ㅃ pp, ㅆ ss, ㅉ jj**."
       },
       {
        "t": "cyr",
@@ -317,13 +457,32 @@
      "steps": [
       {
        "t": "info",
-       "h": "Alttaki harf",
-       "b": "Hecenin altındaki ünsüze **batçim** denir. Sonda yalnız yedi ses çıkar: **k, n, t, l, m, p, ng**.\n\n- **ㅇ** sonda **ng**: 강 gang\n- **ㅅ ㅈ ㅊ ㅌ ㅎ** sonda **t**: 맛 mat, 꽃 kkot\n- **ㅋ ㄲ** sonda **k**, **ㅍ** sonda **p**"
-      },
-      {
-       "t": "info",
-       "h": "Sondaki ㅅ",
-       "b": "맛 (lezzet) nasıl okunur?\n\n**mat.** ㅅ sonda t olur. Yazılışı s, sesi t: mat."
+       "h": "Alttaki harf: batçim",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "ㅇ",
+          "t": "ng",
+          "s": "강 gang"
+         },
+         {
+          "e": "ㅅㅈㅊㅌㅎ",
+          "t": "t",
+          "s": "맛 mat, 꽃 kkot"
+         },
+         {
+          "e": "ㅋㄲ",
+          "t": "k"
+         },
+         {
+          "e": "ㅍ",
+          "t": "p"
+         }
+        ]
+       },
+       "b": "Hecenin altındaki ünsüze **batçim** denir. Sonda yalnız yedi ses çıkar: k, n, t, l, m, p, ng. Yazılışı s olsa da sonda t okunur."
       },
       {
        "t": "cyr",
@@ -388,12 +547,25 @@
       {
        "t": "info",
        "h": "Harf yan heceye geçer",
-       "b": "Arkadaki hece **ㅇ** ile başlıyorsa (yani ünlüyle), son harf o boşluğa kayar ve baştaki ses gibi okunur:\n\n**한국어** han-guk-eo değil, **han-gu-geo**\n**음악** (müzik) eu-mak\n\nArkadan **ㄴ** ya da **ㅁ** gelirse k, t, p burunlaşır:\n**합니다** hap-ni-da değil, **ham-ni-da**."
-      },
-      {
-       "t": "info",
-       "h": "Ses kayması",
-       "b": "먹어요 (yiyorum) nasıl okunur?\n\n**meo-geo-yo.** ㄱ arkadaki ㅇ’ya kayar ve ünlüler arasında g olur: meo-geo-yo."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "t": "한국어",
+          "s": "han-guk-eo diye yazılır"
+         },
+         {
+          "e": "↪️",
+          "t": "ㄱ boş ㅇ’ya kayar"
+         },
+         {
+          "t": "han-gu-geo",
+          "s": "böyle okunur"
+         }
+        ]
+       },
+       "b": "Arkadaki hece ünlüyle başlıyorsa son harf oraya kayar. Arkadan **ㄴ** ya da **ㅁ** gelirse k, t, p burunlaşır: **합니다** ham-ni-da."
       },
       {
        "t": "cyr",
@@ -466,7 +638,14 @@
       {
        "t": "info",
        "h": "Seul’de ilk saat",
-       "b": "Metroda, havalimanında, sokakta en sık göreceğin kelimeler. Çoğunun yanında İngilizcesi de olur, ama küçük ve uzakta. Koreceyi okuyabilmek tabelayı **uzaktan** tanımak demek."
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "🚇",
+        "t": "Tabelayı uzaktan tanı",
+        "s": "İngilizcesi küçük ve uzakta olur"
+       },
+       "b": "Metroda, havalimanında, sokakta en sık göreceğin kelimeler sırada."
       },
       {
        "t": "cyr",
@@ -554,7 +733,24 @@
       {
        "t": "info",
        "h": "Kore lokantası",
-       "b": "Menüler duvarda, fotoğrafsız ve yalnız Korece olabilir. Ünlü yemek adlarını okuyabilmek bu durumu çözer. Hece hece git, son harfi ve kaymayı unutma."
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Hece hece git"
+         },
+         {
+          "t": "Son harfi unutma",
+          "s": "ㅅ sonda t"
+         },
+         {
+          "t": "Kaymaya dikkat",
+          "s": "arkada ㅇ varsa kayar"
+         }
+        ]
+       },
+       "b": "Menüler duvarda, fotoğrafsız ve yalnız Korece olabilir. Ünlü yemek adlarını okuyabilmek bu durumu çözer."
       },
       {
        "t": "cyr",
@@ -661,7 +857,22 @@
       {
        "t": "info",
        "h": "Harflerden kareye",
-       "b": "Şimdi tersine: kelimeyi duyduğun gibi kurmak için harflere sırayla dokun. Her hece önce ünsüz, sonra ünlü, varsa son harf. Kare kendiliğinden oluşur.\n\nÜnlüyle başlayan hece **ㅇ** ile başlar."
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Ünsüz"
+         },
+         {
+          "t": "Ünlü"
+         },
+         {
+          "t": "Varsa son harf"
+         }
+        ]
+       },
+       "b": "Şimdi tersine: kelimeyi duyduğun gibi kurmak için harflere sırayla dokun; kare kendiliğinden oluşur. Ünlüyle başlayan hece **ㅇ** ile başlar."
       },
       {
        "t": "cyr",
@@ -693,7 +904,37 @@
       {
        "t": "info",
        "h": "Yabancı kelimeler",
-       "b": "Kore’de İstanbul nasıl yazılır? (Korecede yan yana iki ünsüz olmaz.)\n\n**이스탄불: i-seu-tan-bul.** Ünsüz kümesi “st” bölünür: s’ye ㅡ eklenip ayrı hece olur, seu. Yabancı kelimelerde bu ㅡ çok sık."
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "이",
+          "s": "i"
+         },
+         {
+          "t": "스",
+          "s": "seu"
+         },
+         {
+          "t": "탄",
+          "s": "tan"
+         },
+         {
+          "t": "불",
+          "s": "bul"
+         }
+        ],
+        "ops": [
+         "+",
+         "+",
+         "+"
+        ],
+        "res": {
+         "t": "İstanbul"
+        }
+       },
+       "b": "Korecede iki ünsüz yan yana gelmez. “st” bölünür: s’ye **ㅡ** eklenip ayrı hece olur, seu. Yabancı kelimelerde bu ㅡ çok sık."
       },
       {
        "t": "cyr",
