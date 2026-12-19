@@ -51,8 +51,15 @@
           "steps": [
             {
               "t": "info",
-              "h": "Başlamadan önce bir ölçüm",
-              "b": "Şimdi 10 karışık soru gelecek: toplama, çıkarma, çarpım tablosu. Bildiğin gibi çöz, kâğıt kullanma.\nSüreni kaydedeceğiz. Kursun sonunda aynı türden sorularla yeniden ölçüp farkı göreceksin."
+              "h": "Önce bir ölçüm",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "⏱️",
+                "t": "10 soru",
+                "s": "toplama, çıkarma, çarpım tablosu"
+              },
+              "b": "Bildiğin gibi çöz, kâğıt kullanma. Süreni kaydediyoruz; kursun sonunda aynı türden sorularla farkı göreceksin."
             },
             {
               "t": "drill",
@@ -65,8 +72,59 @@
             },
             {
               "t": "info",
-              "h": "Soldan topla",
-              "b": "47 + 38’i kafanda yaparken çoğu insan sağdan başlar: 7 + 8 = 15, elde 1… Hızlı hesapçılar nereden başlar?\n\n**Onlardan: 40 + 30 = 70, sonra 15 eklenir.** Kâğıtta sağdan başlamak mantıklı: sonucu soldan sağa yazamazsın. Kafada ise soldan başlamak, sonucun büyük kısmını hemen verir ve eldeyi aklında tutmak zorunda kalmazsın."
+              "h": "Kursta neler var?",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Soldan topla"
+                  },
+                  {
+                    "t": "Yuvarla, düzelt"
+                  },
+                  {
+                    "t": "Para üstü"
+                  },
+                  {
+                    "t": "Parçalayarak çarp"
+                  },
+                  {
+                    "t": "Yüzde ve indirim"
+                  },
+                  {
+                    "t": "Market fişini tahmin et"
+                  }
+                ]
+              },
+              "b": "Her teknikte önce yolu göreceksin, sonra kısa bir turla hızlanacaksın."
+            },
+            {
+              "t": "info",
+              "h": "Kafa kâğıttan farklı çalışır",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "📝",
+                  "t": "Kâğıtta",
+                  "items": [
+                    "Sağdan başlarsın",
+                    "Elde kâğıtta durur"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🧠",
+                  "t": "Kafada",
+                  "items": [
+                    "Aklında az sayı tutmalısın",
+                    "Kısa yollar bunu sağlar"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Okulda öğrendiğin yöntemler kâğıt içindir. Kafada hız, aklında tutacağın sayıyı azaltmaktan gelir."
             }
           ]
         }
@@ -83,6 +141,31 @@
           "tag": "Yap",
           "mins": 4,
           "steps": [
+            {
+              "t": "info",
+              "h": "Kafada soldan başla",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "56 + 27"
+                  },
+                  {
+                    "t": "50 + 20 = 70",
+                    "s": "önce onlar"
+                  },
+                  {
+                    "t": "6 + 7 = 13",
+                    "s": "sonra birler"
+                  },
+                  {
+                    "t": "83"
+                  }
+                ]
+              },
+              "b": "Sonucun büyük kısmı hemen belli olur ve eldeyi aklında tutmak zorunda kalmazsın."
+            },
             {
               "t": "chain",
               "h": "Önce onlar",
@@ -138,7 +221,24 @@
             {
               "t": "info",
               "h": "Yuvarla, düzelt",
-              "b": "Kasada 146 TL’ye 39 TL daha eklendi. En kolay nasıl toplarsın?\n\n**146 + 40, sonra 1 çıkar.** 39 neredeyse 40. Yuvarlak sayıyı eklemek tek adım; sonra fazladan eklediğin 1’i geri al: 186 − 1 = 185."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "146 + 39"
+                  },
+                  {
+                    "t": "146 + 40 = 186",
+                    "s": "yuvarlak sayıyı ekle"
+                  },
+                  {
+                    "t": "186 − 1 = 185",
+                    "s": "fazlayı geri al"
+                  }
+                ]
+              },
+              "b": "39 neredeyse 40. Yuvarlak sayıyı eklemek tek adım; sonra fazladan eklediğin 1’i geri al."
             },
             {
               "t": "chain",
@@ -155,6 +255,32 @@
                 }
               ],
               "ex": "‘…98’, ‘…99’ ile biten her sayı bir yuvarlak sayının kılık değiştirmiş hâlidir. Mağazaların 199 TL demesinin sebebi tam da bu: beyin ilk basamağa bakıp ‘yüz küsur’ diye okuyor."
+            },
+            {
+              "t": "info",
+              "h": "…98, …99 aslında yuvarlaktır",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🏷️",
+                    "t": "199 ₺",
+                    "s": "200 − 1"
+                  },
+                  {
+                    "e": "🏷️",
+                    "t": "49,90 ₺",
+                    "s": "50 − 0,10"
+                  },
+                  {
+                    "e": "🏷️",
+                    "t": "298 ₺",
+                    "s": "300 − 2"
+                  }
+                ]
+              },
+              "b": "Mağazalar 199 der, çünkü göz ilk basamağı okur: “yüz küsur”. Sen arkasındaki yuvarlak sayıyı gör."
             },
             {
               "t": "drill",
@@ -175,7 +301,31 @@
             {
               "t": "info",
               "h": "Para üstü: 9’a tamamla",
-              "b": "1.000 TL verdin, hesap 374 TL. Kasiyer saymaya başlamadan para üstünü sen bilmek istiyorsun. En hızlı yol?\n\n**Her basamağı 9’a, son basamağı 10’a tamamla: 6, 2, 6.** 3’ü 9’a tamamlayan 6, 7’yi 9’a tamamlayan 2, 4’ü 10’a tamamlayan 6: 626. Ödünç alma yok, soldan sağa söylenir."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "1.000 − 374"
+                  },
+                  {
+                    "t": "3 → 6",
+                    "s": "9’a tamamla"
+                  },
+                  {
+                    "t": "7 → 2",
+                    "s": "9’a tamamla"
+                  },
+                  {
+                    "t": "4 → 6",
+                    "s": "10’a tamamla"
+                  },
+                  {
+                    "t": "626"
+                  }
+                ]
+              },
+              "b": "Her basamağı 9’a, sonuncuyu 10’a tamamla. Ödünç alma yok; para üstünü soldan sağa söylersin."
             },
             {
               "t": "chain",
@@ -200,6 +350,31 @@
                 }
               ],
               "ex": "100’den çıkarırken de aynı: 100 − 37 → 9 − 3 = 6, 10 − 7 = 3 → 63. 500 ya da 200 ise önce 100’lük kısmı ayır: 500 − 374 = 100 + 26 → 126."
+            },
+            {
+              "t": "info",
+              "h": "500 ya da 200 verirsen",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "100",
+                    "s": "500 − 400"
+                  },
+                  {
+                    "t": "26",
+                    "s": "400 − 374: 9’a, 10’a"
+                  }
+                ],
+                "ops": [
+                  "+"
+                ],
+                "res": {
+                  "t": "126"
+                }
+              },
+              "b": "Önce yüzlük kısmı ayır, kalanına aynı yolu uygula: 500 − 374 = 100 + 26."
             },
             {
               "t": "drill",
@@ -276,6 +451,37 @@
               "ex": "İki adım, her biri çarpım tablosu kadar kolay."
             },
             {
+              "t": "info",
+              "h": "Üç basamakta da aynı",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "1.200",
+                    "s": "300 × 4"
+                  },
+                  {
+                    "t": "80",
+                    "s": "20 × 4"
+                  },
+                  {
+                    "t": "24",
+                    "s": "6 × 4"
+                  }
+                ],
+                "ops": [
+                  "+",
+                  "+"
+                ],
+                "res": {
+                  "t": "1.304",
+                  "s": "326 × 4"
+                }
+              },
+              "b": "Bir parça daha eklenir, o kadar. Her parça yine çarpım tablosu kadar kolay."
+            },
+            {
               "t": "drill",
               "h": "Çarpma turu",
               "kind": "mul1",
@@ -294,7 +500,43 @@
             {
               "t": "info",
               "h": "11 ile çarpmak",
-              "b": "53 × 11 = 583, 27 × 11 = 297, 44 × 11 = 484. Ortadaki rakam nereden geliyor?\n\n**İki rakamın toplamı: 5+3, 2+7, 4+4.** 53 × 11 = 53 × 10 + 53 = 530 + 53. Toplarken 5 ve 3 yan yana gelir, ortada 5 + 3 oluşur. Uçlar aynı kalır, ortaya toplam girer."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "53 × 11"
+                  },
+                  {
+                    "t": "5 _ 3",
+                    "s": "uçlar aynı kalır"
+                  },
+                  {
+                    "t": "5 + 3 = 8",
+                    "s": "toplam ortaya"
+                  },
+                  {
+                    "t": "583"
+                  }
+                ]
+              },
+              "b": "Neden? 53 × 11 = 530 + 53. Toplarken 5 ile 3 alt alta gelir, ortada 5 + 3 oluşur."
+            },
+            {
+              "t": "chain",
+              "h": "Şimdi sen",
+              "q": "62 × 11",
+              "parts": [
+                {
+                  "l": "6 + 2",
+                  "a": 8
+                },
+                {
+                  "l": "62 × 11",
+                  "a": 682
+                }
+              ],
+              "ex": "Uçlar 6 ve 2, ortaya 8: 682."
             },
             {
               "t": "chain",
@@ -360,7 +602,26 @@
             {
               "t": "info",
               "h": "5’le biten kareler",
-              "b": "15² = 225, 25² = 625, 35² = 1225. Baştaki 2, 6, 12 nereden geliyor?\n\n**Onlar basamağı × bir fazlası: 1×2, 2×3, 3×4.** Kural: 5’le biten bir sayının karesi, ‘onlar × (onlar + 1)’ ve ardına 25. 75² → 7 × 8 = 56 → 5625."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "65²"
+                  },
+                  {
+                    "t": "6 × 7 = 42",
+                    "s": "onlar × bir fazlası"
+                  },
+                  {
+                    "t": "ardına 25"
+                  },
+                  {
+                    "t": "4.225"
+                  }
+                ]
+              },
+              "b": "15² = 225, 25² = 625, 35² = 1.225: hepsinde aynı kural. Hile değil, cebir: (10a + 5)² = 100·a(a + 1) + 25."
             },
             {
               "t": "drill",
@@ -378,6 +639,30 @@
           "tag": "Yap",
           "mins": 4,
           "steps": [
+            {
+              "t": "info",
+              "h": "Yuvarlak sayıdan geri dön",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "99 × 4"
+                  },
+                  {
+                    "t": "100 × 4 = 400"
+                  },
+                  {
+                    "t": "1 × 4 = 4",
+                    "s": "fazla saydın, geri al"
+                  },
+                  {
+                    "t": "396"
+                  }
+                ]
+              },
+              "b": "99, 100’den 1 eksik. 100’le çarp, fazladan saydığın 4’ü çıkar."
+            },
             {
               "t": "chain",
               "h": "Biraz eksik",
@@ -435,8 +720,29 @@
           "steps": [
             {
               "t": "info",
-              "h": "Üç yapı taşı",
-              "b": "**%10**: virgülü bir sola kaydır. 340’ın %10’u 34.\n**%5**: %10’un yarısı. 17.\n**%1**: virgülü iki sola. 3,4.\nGerisi bunlardan kurulur: %15 = %10 + %5, %20 = %10 × 2, %25 = dörtte biri, %50 = yarısı."
+              "h": "Yüzdenin üç yapı taşı",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "%10",
+                    "t": "260 → 26",
+                    "s": "virgül bir sola"
+                  },
+                  {
+                    "e": "%5",
+                    "t": "260 → 13",
+                    "s": "%10’un yarısı"
+                  },
+                  {
+                    "e": "%1",
+                    "t": "260 → 2,6",
+                    "s": "virgül iki sola"
+                  }
+                ]
+              },
+              "b": "Gerisi bunlardan kurulur: %15 = %10 + %5, %20 = %10 × 2, %25 = dörtte biri."
             },
             {
               "t": "chain",
@@ -462,7 +768,26 @@
             {
               "t": "info",
               "h": "Yüzde takası",
-              "b": "25 TL’nin %16’sını mı hesaplamak daha kolay, 16 TL’nin %25’ini mi?\n\n**İkisi aynı sonucu verir: 4.** a’nın %b’si = a × b ÷ 100 = b’nin %a’sı. Zor görünen yüzdeyi takasla kolaya çevir: 50’nin %8’i = 8’in yarısı = 4."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "t": "25’in %16’sı",
+                  "items": [
+                    "Zor görünür"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "t": "16’nın %25’i",
+                  "items": [
+                    "Dörtte biri: 4"
+                  ],
+                  "tone": "good"
+                },
+                "mid": "="
+              },
+              "b": "a’nın %b’si, b’nin %a’sıyla aynıdır. Zor yüzdeyi kolay olana çevir: 50’nin %8’i = 8’in yarısı = 4."
             },
             {
               "t": "drill",
@@ -483,7 +808,24 @@
             {
               "t": "info",
               "h": "Üst üste indirim",
-              "b": "Vitrinde ‘%30 indirim, kasada %20 daha!’ yazıyor. Toplam indirim kaç?\n\n**%44.** İkinci indirim, indirimli fiyat üzerinden yapılır. 100 TL → %30 indirimle 70 → 70’in %20’si 14 → 56 TL. Toplam indirim %44."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "100 ₺"
+                  },
+                  {
+                    "t": "70 ₺",
+                    "s": "%30 indirim"
+                  },
+                  {
+                    "t": "56 ₺",
+                    "s": "70’in %20’si düşer"
+                  }
+                ]
+              },
+              "b": "“%30, kasada %20 daha” toplam %50 etmez, **%44** eder: ikinci indirim indirimli fiyattan yapılır."
             },
             {
               "t": "chain",
@@ -510,6 +852,32 @@
               "ex": "Tek indirimli fiyat için kısa yol: %30 indirim = %70’ini ödemek. 800 × 0,7 = 560."
             },
             {
+              "t": "info",
+              "h": "Kısa yol: ödediğin payı çarp",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "0,7",
+                    "s": "%30 indirim"
+                  },
+                  {
+                    "t": "0,8",
+                    "s": "%20 indirim"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "0,56",
+                  "s": "fiyatın %56’sını ödersin"
+                }
+              },
+              "b": "“%30 indirim”, fiyatın %70’ini ödemek demektir. İki indirimi böyle çarparak birleştirirsin."
+            },
+            {
               "t": "drill",
               "h": "Kasada",
               "kind": "disc",
@@ -527,8 +895,60 @@
           "steps": [
             {
               "t": "info",
-              "h": "Sepeti yuvarla",
-              "b": "Sepette 5 ürün var: 34,90 · 12,50 · 58,75 · 7,95 · 21,90. Kasaya gelmeden toplamı tahmin etmek istiyorsun. En iyi yol?\n\n**Her birini en yakın 5’e yuvarla, sonra topla.** 35 + 10 + 60 + 10 + 20 = 135; gerçek toplam 136. Yuvarlarken bazıları yukarı, bazıları aşağı gider, hatalar birbirini götürür. Kuruşları atarsan hep aşağı yuvarlamış olursun ve tahminin sistemli olarak düşük kalır."
+              "h": "Her ürünü en yakın 5’e yuvarla",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "34,90",
+                    "s": "→ 35"
+                  },
+                  {
+                    "t": "12,50",
+                    "s": "→ 10"
+                  },
+                  {
+                    "t": "58,75",
+                    "s": "→ 60"
+                  },
+                  {
+                    "t": "7,95",
+                    "s": "→ 10"
+                  },
+                  {
+                    "t": "21,90",
+                    "s": "→ 20"
+                  }
+                ]
+              },
+              "b": "Tahmin 135, gerçek toplam 136. Kimi yukarı, kimi aşağı gider; hatalar birbirini götürür."
+            },
+            {
+              "t": "info",
+              "h": "Kuruşları atma",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "✂️",
+                  "t": "Kuruşları at",
+                  "items": [
+                    "Hep aşağı yuvarlarsın",
+                    "Tahmin hep düşük çıkar"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🎯",
+                  "t": "En yakın 5’e yuvarla",
+                  "items": [
+                    "Hatalar birbirini götürür"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Aynı sepette kuruşları atınca 132 çıkıyor: 4 lira eksik. Ürün çoğaldıkça fark büyür."
             },
             {
               "t": "drill",
