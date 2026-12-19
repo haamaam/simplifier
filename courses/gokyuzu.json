@@ -44,7 +44,28 @@
             {
               "t": "info",
               "h": "Ay’ın yarısı hep aydınlık",
-              "b": "Güneş, Ay’ın her zaman bir yarısını aydınlatır. Ay çevremizde döndükçe o aydınlık yarının **bize bakan kısmı** büyür ve küçülür: hilal, yarım ay, dolunay.\n\nDünya’nın gölgesi yalnız ay tutulmasında işe karışır."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🌑",
+                    "t": "Yeni ay",
+                    "s": "aydınlık yarı bize arkası dönük"
+                  },
+                  {
+                    "e": "🌓",
+                    "t": "İlk dördün",
+                    "s": "yarısını görürüz"
+                  },
+                  {
+                    "e": "🌕",
+                    "t": "Dolunay",
+                    "s": "aydınlık yarının hepsi bize dönük"
+                  }
+                ]
+              },
+              "b": "Güneş Ay’ın hep bir yarısını aydınlatır. Ay çevremizde döndükçe o yarının bize bakan kısmı büyür ve küçülür. Dünya’nın gölgesi yalnız ay tutulmasında işe karışır."
             },
             {
               "t": "info",
@@ -83,7 +104,28 @@
             {
               "t": "info",
               "h": "Dolunay akşam doğar",
-              "b": "Dolunay hangi saatlerde doğar?\n\n**Akşam, Güneş batarken.** Dolunay, Güneş’in tam karşısındadır: biri batarken öteki doğar. Bu yüzden dolunay bütün gece gökyüzündedir."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🌇",
+                  "t": "Güneş batar",
+                  "items": [
+                    "Batıda"
+                  ],
+                  "tone": "warn"
+                },
+                "r": {
+                  "e": "🌕",
+                  "t": "Dolunay doğar",
+                  "items": [
+                    "Doğuda"
+                  ],
+                  "tone": "blue"
+                },
+                "mid": "aynı anda"
+              },
+              "b": "Dolunay Güneş’in tam karşısındadır: biri batarken öteki doğar. Bu yüzden dolunay bütün gece gökyüzündedir."
             },
             {
               "t": "phase",
@@ -138,7 +180,29 @@
             {
               "t": "info",
               "h": "Dünya Güneş’e kışın yakın",
-              "b": "Dünya Güneş’e yılın hangi zamanında en çok yaklaşır?\n\n**Ocak başında, kışın.** Dünya Güneş’e Ocak başında en yakındır. Mevsimleri uzaklık yapsaydı tüm Dünya’da aynı anda kış olurdu. Oysa Ocak’ta Avustralya’da yaz yaşanır."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "❄️",
+                  "t": "Ocak başı",
+                  "items": [
+                    "Güneş’e en yakın",
+                    "Kuzeyde kış"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "☀️",
+                  "t": "Temmuz başı",
+                  "items": [
+                    "Güneş’e en uzak",
+                    "Kuzeyde yaz"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "Mevsimleri uzaklık yapsaydı bütün Dünya’da aynı anda kış olurdu. Oysa Ocak’ta Avustralya’da yaz yaşanır. Asıl sebep eksenin eğikliği."
             },
             {
               "t": "season",
@@ -256,7 +320,52 @@
             {
               "t": "info",
               "h": "Gölgenle Güneş’i ölç",
-              "b": "Öğlen gölgen boyundan kısaysa Güneş en az kaç derece yüksektedir?\n\n**45°.** 45°’de gölge tam boyun kadardır. Güneş yükseldikçe gölge kısalır. Gölge boyundan kısaysa Güneş 45°’nin üstündedir ve güneş yanığı riski hızla artar."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "📐",
+                  "t": "Güneş 45°",
+                  "items": [
+                    "Gölge = boyun"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "☀️",
+                  "t": "Güneş 45°’den yüksek",
+                  "items": [
+                    "Gölge boyundan kısa",
+                    "Güneş yanığı riski hızla artar"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Güneş yükseldikçe gölge kısalır. Öğlen gölgen boyundan kısaysa Güneş 45°’nin üstündedir."
+            },
+            {
+              "t": "info",
+              "h": "Gölgenin boyu",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "boy"
+                  },
+                  {
+                    "t": "tan(Güneş’in yüksekliği)",
+                    "s": "tan 25,6° ≈ 0,48"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "gölge"
+                }
+              },
+              "b": "Güneş alçaldıkça tan küçülür, gölge uzar."
             },
             {
               "t": "season",
@@ -306,8 +415,15 @@
           "steps": [
             {
               "t": "info",
-              "h": "Tutulma neden her ay olmaz",
-              "b": "Güneş tutulması her yeni ayda olmaz. Neden?\n\n**Ay’ın yörüngesi Dünya’nınkine göre 5° eğik; çoğu yeni ayda Ay, Güneş’in üstünden ya da altından geçer.** Ay ile Güneş’in tam hizalanması için yeni ayın, Ay yörüngesinin Dünya’nın düzlemini kestiği noktaya (düğüme) denk gelmesi gerekir. Bu yılda yaklaşık iki kez olur."
+              "h": "Tutulma neden her ay olmaz?",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🌑",
+                "t": "Ay’ın yörüngesi 5° eğik",
+                "s": "çoğu yeni ayda Ay, Güneş’in üstünden ya da altından geçer"
+              },
+              "b": "Tam hizalanma için yeni ayın, Ay yörüngesinin Dünya’nın düzlemini kestiği noktaya denk gelmesi gerekir. Bu yılda yaklaşık iki dönemde olur."
             },
             {
               "t": "eclipse",
@@ -411,6 +527,32 @@
               ]
             },
             {
+              "t": "info",
+              "h": "Güneşe bakmanın kuralı",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🌘",
+                  "t": "Parçalı tutulma",
+                  "items": [
+                    "Güneş gözlüğü yetmez",
+                    "Yalnız tutulma gözlüğü (ISO 12312-2)"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🌑",
+                  "t": "Tam tutulmanın tam anı",
+                  "items": [
+                    "Yalnız o birkaç dakika çıplak gözle"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Güneşin ince bir hilali bile gözün ağ tabakasını yakabilir ve acı vermez."
+            },
+            {
               "t": "mcq",
               "q": "Tutulma gözlüğün yok ama parçalı tutulmayı görmek istiyorsun. En kolay güvenli yol?",
               "o": [
@@ -440,7 +582,14 @@
             {
               "t": "info",
               "h": "Kutup Yıldızı yerinde durur",
-              "b": "Kutup Yıldızı neden yön bulmada kullanılır?\n\n**Gece boyunca neredeyse hiç yer değiştirmediği ve hep kuzeyi gösterdiği için.** Kutup Yıldızı, Dünya’nın ekseninin gökyüzünü deldiği noktaya çok yakın. Bütün gökyüzü onun etrafında döner, o yerinde kalır. Parlaklıkta ise ancak 48. sıradadır."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "⭐",
+                "t": "Gökyüzü onun etrafında döner",
+                "s": "Dünya’nın ekseni gökyüzünü hemen yanında deler"
+              },
+              "b": "Gece boyunca neredeyse hiç kıpırdamaz ve hep kuzeyi gösterir. Parlaklıkta ise ancak 48. sırada."
             },
             {
               "t": "stars",
@@ -541,6 +690,18 @@
           "mins": 5,
           "steps": [
             {
+              "t": "info",
+              "h": "Işık hızı",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "⚡",
+                "t": "Saniyede 300.000 km",
+                "s": "Dünya’nın çevresini saniyede 7,5 kez dolaşır"
+              },
+              "b": "Uzaydaki uzaklıklar o kadar büyük ki ışığın yolculuğuyla ölçülür. Süre = uzaklık ÷ hız."
+            },
+            {
               "t": "estimate",
               "q": "Güneş’ten çıkan ışık Dünya’ya kaç dakikada ulaşır? (Uzaklık 150 milyon km, ışık hızı saniyede 300.000 km)",
               "min": 0,
@@ -550,6 +711,30 @@
               "tol": 0.5,
               "unit": "dk",
               "ex": "150.000.000 ÷ 300.000 = 500 saniye ≈ 8,3 dakika. Şu an gördüğün Güneş, 8 dakika önceki Güneş."
+            },
+            {
+              "t": "info",
+              "h": "Ölçekle düşün",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "gerçek çap"
+                  },
+                  {
+                    "t": "model çapı"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "küçültme oranı",
+                  "s": "bütün uzaklıklara uygula"
+                }
+              },
+              "b": "Her şeyi aynı oranla küçültürsen boşluk göze görünür."
             },
             {
               "t": "estimate",
@@ -563,6 +748,35 @@
               "ex": "150 ÷ 1,39 ≈ 108 top çapı: ~24 m. Dünya ise bu ölçekte 2 mm’lik bir karabiber tanesi. Arada koca bir boşluk."
             },
             {
+              "t": "info",
+              "h": "Gezegenler aynı ölçekte",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Dünya",
+                    "v": 24,
+                    "l": "24 m",
+                    "tone": "blue"
+                  },
+                  {
+                    "t": "Jüpiter",
+                    "v": 125,
+                    "l": "~125 m",
+                    "tone": "warn"
+                  },
+                  {
+                    "t": "Neptün",
+                    "v": 720,
+                    "l": "~720 m",
+                    "tone": "plain"
+                  }
+                ]
+              },
+              "b": "Güneş futbol topu olunca bütün gezegenler bir mahalleye sığar."
+            },
+            {
               "t": "mcq",
               "q": "Aynı ölçekte (Güneş futbol topu, Dünya 24 m ötede) en yakın yıldız nerede olurdu?",
               "o": [
@@ -573,6 +787,18 @@
               "a": 2,
               "sh": 1,
               "ex": "En yakın yıldız Proxima Centauri 4,2 ışık yılı uzakta. Bu ölçekte, İstanbul’daki bir futbol topunun en yakın komşusu, Çin’de duran bir bilye olurdu."
+            },
+            {
+              "t": "info",
+              "h": "Işık yılı",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🔦",
+                "t": "1 ışık yılı ≈ 9,5 trilyon km",
+                "s": "ışığın bir yılda aldığı yol"
+              },
+              "b": "Yıldız uzaklıkları ışık yılıyla ölçülür."
             },
             {
               "t": "tf",

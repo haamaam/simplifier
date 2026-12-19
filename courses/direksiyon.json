@@ -52,7 +52,29 @@
             {
               "t": "info",
               "h": "Aynada kendi aracın",
-              "b": "Çoğu sürücü yan aynayı kendi aracının yanını da görecek şekilde ayarlar. Bu, aynanın bir kısmını zaten bildiğin şeye harcar ve **kör noktayı büyütür**.\n\nAynayı biraz dışa çevir: iç dikizin bittiği yerden başlayıp yan şeridi göstersin."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🚗",
+                  "t": "Ayna içeri dönük",
+                  "items": [
+                    "Kendi aracının yanını görürsün",
+                    "Kör nokta büyür"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "↗️",
+                  "t": "Ayna biraz dışa",
+                  "items": [
+                    "İç dikizin bittiği yerden başlar",
+                    "Yan şerit görünür"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Çoğu sürücü aynanın bir kısmını zaten bildiği şeye harcar."
             },
             {
               "t": "mirror",
@@ -72,6 +94,18 @@
               "tol": 0.3,
               "unit": "sn",
               "ex": "10 km/s fark saniyede 2,8 metre. 5 ÷ 2,8 ≈ 1,8 saniye: yavaşça geçen araçlar kör noktada en uzun kalanlardır. Aynaya baktın, boş gördün; tam o anda oradadır."
+            },
+            {
+              "t": "info",
+              "h": "Kör noktada 1,8 saniye",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🏍️",
+                "t": "1,8 saniye",
+                "s": "10 km/s farkla geçen motosiklet kör noktanda bu kadar kalır"
+              },
+              "b": "Bir aynaya bakış kadar kısa, bir şerit değiştirmeye yetecek kadar uzun."
             },
             {
               "t": "mcq",
@@ -95,8 +129,34 @@
           "steps": [
             {
               "t": "info",
-              "h": "Sürücü kurslarının tarifi",
-              "b": "**1. Hizalan.** Öndeki araçla yan yana dur: arka tamponlarınız aynı hizada, arada 1 metre kadar boşluk. Sinyal ver.\n**2. Tam sağ, geri.** Direksiyonu sonuna kadar sağa çevir, yavaşça geri git. Araç kaldırıma yaklaşık 40° açı yapınca dur.\n**3. Düz, geri.** Direksiyonu düzelt, düz geri git. Sağ ön köşen öndeki aracın arka tamponunu geçince dur.\n**4. Tam sol, geri.** Direksiyonu sonuna kadar sola çevir, araç kaldırıma paralel olana kadar geri git.\n**5. Ortala.** Direksiyonu düzelt, gerekirse biraz ileri gel.\nGerçekte bunları **dururken** ya da çok yavaş ilerlerken yaparsın; hız yok, acele yok."
+              "h": "Paralel park: beş adım",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Hizalan",
+                    "s": "öndeki araçla yan yana, arka tamponlar aynı hizada, arada ~1 m; sinyal"
+                  },
+                  {
+                    "t": "Tam sağ, geri",
+                    "s": "araç kaldırıma ~40° açı yapınca dur"
+                  },
+                  {
+                    "t": "Düz, geri",
+                    "s": "sağ ön köşen öndekinin tamponunu geçince dur"
+                  },
+                  {
+                    "t": "Tam sol, geri",
+                    "s": "kaldırıma paralel olana kadar"
+                  },
+                  {
+                    "t": "Ortala",
+                    "s": "direksiyonu düzelt, gerekirse ileri gel"
+                  }
+                ]
+              },
+              "b": "Bunları dururken ya da çok yavaş ilerlerken yaparsın; acele yok."
             },
             {
               "t": "refpark",
@@ -185,7 +245,28 @@
             {
               "t": "info",
               "h": "Tepki mesafesi",
-              "b": "50 km/s hızla giderken 1 saniyelik tepki süresinde araç kaç metre yol alır?\n\n**~14 m.** 50 km/s = saniyede ~13,9 m. Ayağın frene dokunmadan önce araç neredeyse üç araç boyu ilerler. Buna **tepki mesafesi** denir."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "13,9 m",
+                    "s": "50 km/s’te bir saniyede"
+                  },
+                  {
+                    "t": "1 sn",
+                    "s": "tepki süresi"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "~14 m",
+                  "s": "frene basmadan"
+                }
+              },
+              "b": "Ayağın frene dokunmadan önce araç neredeyse üç araç boyu ilerler. Buna **tepki mesafesi** denir."
             },
             {
               "t": "tf",
@@ -201,6 +282,29 @@
                   "ex": "Tehlike beklenmediğinde, iyi bir sürücünün bile tepkisi 1 saniyeyi rahatça bulur. Deneyim, tehlikeyi **erken görmeyi** sağlar; refleksi pek hızlandırmaz."
                 }
               ]
+            },
+            {
+              "t": "info",
+              "h": "km/s’den metreye",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "km/s"
+                  },
+                  {
+                    "t": "3,6"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "metre / saniye"
+                }
+              },
+              "b": "50 km/s ÷ 3,6 ≈ 13,9 m/sn. Tepki mesafesi = bu sayı × tepki süren."
             },
             {
               "t": "estimate",
@@ -224,7 +328,31 @@
             {
               "t": "info",
               "h": "Hız ve fren mesafesi",
-              "b": "Hızın 50’den 100 km/s’e çıkınca fren mesafesi ne olur?\n\n**Dört katına çıkar.** Fren mesafesi hızın **karesiyle** büyür: hareket enerjisi ½·m·v². İki kat hız, dört kat enerji, dört kat fren mesafesi."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "50 km/s",
+                    "v": 1,
+                    "l": "1 kat",
+                    "tone": "good"
+                  },
+                  {
+                    "t": "70 km/s",
+                    "v": 1.96,
+                    "l": "~2 kat",
+                    "tone": "warn"
+                  },
+                  {
+                    "t": "100 km/s",
+                    "v": 4,
+                    "l": "4 kat",
+                    "tone": "bad"
+                  }
+                ]
+              },
+              "b": "Fren mesafesi hızın **karesiyle** büyür: hareket enerjisi ½·m·v². İki kat hız, dört kat enerji, dört kat fren mesafesi."
             },
             {
               "t": "brake",
@@ -324,7 +452,28 @@
             {
               "t": "info",
               "h": "Eller serbest de dikkat dağıtır",
-              "b": "Telefonla eller serbest (kulaklık ya da hoparlör) konuşmak, elde tutmaya göre ne kadar daha güvenli?\n\n**Az bir fark var; asıl dikkat dağıtan konuşmanın kendisi.** Araştırmalarda eller serbest konuşan sürücülerin de tehlikeleri geç fark ettiği görüldü. Beyin konuşmaya ayrılınca gözler yola baksa da görülen işlenmiyor. Yanındaki yolcu ise trafiği görüp susabildiği için aynı etkiyi yapmıyor."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "📱",
+                  "t": "Telefonla konuşmak",
+                  "items": [
+                    "Elde ya da eller serbest",
+                    "Göz yolda ama görülen işlenmez"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🧑‍🤝‍🧑",
+                  "t": "Yanındaki yolcu",
+                  "items": [
+                    "Trafiği görür, susabilir"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Eller serbest konuşmak, elde tutmaktan çok az daha güvenli: asıl dikkat dağıtan konuşmanın kendisi."
             }
           ]
         }
@@ -344,7 +493,14 @@
             {
               "t": "info",
               "h": "Sağdan gelen geçer",
-              "b": "Levhasız, ışıksız bir kavşağa iki araç aynı anda geliyor. Hangisi önce geçer?\n\n**Diğerinin sağından gelen.** Kontrolsüz kavşakta kural: **sağdan gelene yol ver**. Sağındaki yolu kontrol eden sürücü kimin geçeceğini hemen anlar."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "↖️🚗",
+                "t": "Levhasız kavşakta sağdan gelene yol ver",
+                "s": "iki araç aynı anda gelirse, öbürünün sağından gelen önce geçer"
+              },
+              "b": "Sağındaki yolu kontrol eden sürücü, kimin geçeceğini hemen anlar."
             },
             {
               "t": "yield",
@@ -435,6 +591,33 @@
           "tag": "Yap",
           "mins": 5,
           "steps": [
+            {
+              "t": "info",
+              "h": "Şekil ipucu verir",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🛑",
+                  "t": "Biçimi farklı levhalar",
+                  "items": [
+                    "DUR ve YOL VER’in şekli başka hiçbir levhada yok",
+                    "Karla kaplıyken bile tanınır"
+                  ],
+                  "tone": "key"
+                },
+                "r": {
+                  "e": "🎨",
+                  "t": "Renk",
+                  "items": [
+                    "Kırmızı kenar: yasak, uyarı",
+                    "Mavi: zorunlu, bilgi"
+                  ],
+                  "tone": "blue"
+                }
+              },
+              "b": "Önemli levhalar uzaktan, okumadan tanınsın diye böyle tasarlanır."
+            },
             {
               "t": "match",
               "q": "Levhayı anlamıyla eşleştir.",
@@ -682,7 +865,22 @@
             {
               "t": "info",
               "h": "İki saniye kuralı",
-              "b": "Önündeki araçla aranda kaç saniye olmalı?\n\n**En az 2 saniye, kötü havada daha fazla.** Öndeki araç bir direği geçtiğinde say: ‘bin bir, bin iki’. Sen o direğe gelmeden saymayı bitirmelisin. Saniye kuralı her hızda çalışır."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Öndeki araç bir direği geçer"
+                  },
+                  {
+                    "t": "Say: “bin bir, bin iki”"
+                  },
+                  {
+                    "t": "Sen direğe sayım bitince varmalısın"
+                  }
+                ]
+              },
+              "b": "Önündeki araçla aranda en az 2 saniye olsun, kötü havada daha fazla. Saniye kuralı her hızda çalışır."
             },
             {
               "t": "estimate",
@@ -848,7 +1046,40 @@
             {
               "t": "info",
               "h": "Lastiğin yaşı",
-              "b": "Lastiğin yanında ‘DOT … 2419’ yazıyor. Bu dört rakam ne söyler?\n\n**Üretim tarihi: 2019’un 24. haftası.** Dişleri derin olsa bile kauçuk yaşlandıkça sertleşir ve çatlar. Uzmanlar 6 yaşını geçen lastiklerin sık kontrol edilmesini, 10 yaşındakilerin değiştirilmesini önerir. Yedek lastik de yaşlanır."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🛞",
+                "t": "DOT … 2419",
+                "s": "2019’un 24. haftasında üretildi"
+              },
+              "b": "Dişleri derin olsa bile kauçuk yaşlandıkça sertleşir, çatlar. 6 yaşını geçen lastik sık kontrol edilmeli, 10 yaşındaki değiştirilmeli. Yedek lastik de yaşlanır."
+            },
+            {
+              "t": "info",
+              "h": "Sıcak lastik",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🌅",
+                  "t": "Soğukken ölç",
+                  "items": [
+                    "Doğru değer"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "🔥",
+                  "t": "Yoldan hemen sonra",
+                  "items": [
+                    "İçerideki hava ısınıp genleşir",
+                    "Basınç yüksek görünür"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "Tavsiye edilen basınç, lastik soğukken ölçülen değerdir."
             },
             {
               "t": "estimate",

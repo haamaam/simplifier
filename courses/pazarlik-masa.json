@@ -48,12 +48,51 @@
       {
        "t": "info",
        "h": "İlk teklif",
-       "b": "Satıcının ilk fiyatında pazarlık payı vardır. 1.200 TL denen cezveye 1.100 dersen payı ona bırakırsın. 200 dersen ciddiye alınmazsın.\n\nAradaki, **gerekçesini söyleyebildiğin** düşük rakam sana yer açar."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🙄",
+          "t": "200 TL",
+          "s": "ciddiye alınmaz"
+         },
+         {
+          "e": "🎯",
+          "t": "800 TL + gerekçe",
+          "s": "sana yer açar"
+         },
+         {
+          "e": "🤷",
+          "t": "1.100 TL",
+          "s": "payı satıcıya bırakır"
+         }
+        ]
+       },
+       "b": "Satıcı cezveye 1.200 TL diyor; ilk fiyatta pazarlık payı vardır. Gerekçesini söyleyebildiğin düşük bir rakam sana yer açar."
       },
       {
        "t": "info",
        "h": "Masa nasıl çalışır?",
-       "b": "Satıcının kafasında **inebileceği en düşük fiyat** var ama sana söylemez. Sen kaydırıcıyla teklif verirsin; o bir adım iner. İstediğin an onun fiyatını **kabul edebilir** ya da **kalkıp gidebilirsin**. Satıcının **sabrı** sınırlı: noktalar bitince o da masadan kalkar.\n\nÇok düşük teklif sabrını iki nokta birden azaltır."
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Kaydırıcıyla teklif ver",
+          "s": "satıcı bir adım iner"
+         },
+         {
+          "t": "Kabul et ya da kalk git",
+          "s": "istediğin an"
+         },
+         {
+          "t": "Sabrı izle",
+          "s": "noktalar bitince satıcı kalkar; çok düşük teklif iki nokta götürür"
+         }
+        ]
+       },
+       "b": "Satıcının inebileceği en düşük fiyat kafasında; sana söylemez."
       },
       {
        "t": "haggle",
@@ -98,7 +137,37 @@
       {
        "t": "info",
        "h": "Adımlar konuşur",
-       "b": "Pazarlıkta rakamlar kadar **adımların büyüklüğü** de bir şey söyler. Satıcı 1.200 → 1.000 → 900 → 850 diye iniyorsa adımları küçülüyor: sınırına yaklaşıyor. Senin adımların da aynı şeyi anlatır: 600 → 650 → 680 → 690, “artık sınırımdayım” demektir."
+       "w": "vis",
+       "v": {
+        "type": "bars",
+        "items": [
+         {
+          "t": "1. fiyat",
+          "v": 1200,
+          "l": "1.200",
+          "tone": "plain"
+         },
+         {
+          "t": "2.",
+          "v": 1000,
+          "l": "1.000 (−200)",
+          "tone": "warn"
+         },
+         {
+          "t": "3.",
+          "v": 900,
+          "l": "900 (−100)",
+          "tone": "warn"
+         },
+         {
+          "t": "4.",
+          "v": 850,
+          "l": "850 (−50)",
+          "tone": "bad"
+         }
+        ]
+       },
+       "b": "Adımlar küçülüyorsa satıcı sınırına yaklaşıyor. Senin adımların da aynı şeyi anlatır: 600 → 650 → 680 → 690, “artık sınırımdayım” demek."
       },
       {
        "t": "mcq",
@@ -160,7 +229,25 @@
       {
        "t": "info",
        "h": "Gitmek bir hamle",
-       "b": "Satıcı hâlâ inebilecekken kalkarsan çoğu zaman arkandan seslenir: “Dur, son fiyat…”. Ama bu **bir kez** işler. İkinci kez kalkarsan gerçekten gidersin. Satıcı zaten sınırındaysa da seni bırakır.\n\nBu yüzden kalkmak, gerçekten gidebileceğin durumda kullanılır."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🚶",
+          "t": "Kalk"
+         },
+         {
+          "e": "🗣️",
+          "t": "“Dur, son fiyat…”"
+         },
+         {
+          "e": "🔁",
+          "t": "İkinci kez işlemez"
+         }
+        ]
+       },
+       "b": "Satıcı hâlâ inebilecekken kalkarsan çoğu zaman arkandan seslenir; zaten sınırındaysa seni bırakır. Kalkmak, gerçekten gidebileceğin yerde kullanılır."
       },
       {
        "t": "haggle",
@@ -185,15 +272,40 @@
       },
       {
        "t": "mcq",
-       "q": "Kalktın, satıcı “Dur, son fiyat 1.500” dedi. Yine kalkarsan ne olur?",
+       "q": "Araban yolda kaldı, kasabadaki tek tamirci yüksek fiyat istiyor. Kalkıp gitmek iyi bir hamle mi?",
        "o": [
-        "Büyük ihtimalle gerçekten gidersin: aynı hamle iki kez işlemez",
-        "Daha da iner",
-        "Fiyatı yükseltir"
+        "Hayır: gidecek yerin yok ve tamirci bunu biliyor",
+        "Evet: kalkmak her zaman fiyatı düşürür",
+        "Evet, ama iki kez kalkarsan"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "“Son fiyat” dediği yerde sınırına çok yakındır. İkinci kalkış blöf gibi görünür; çoğu satıcı bırakır."
+       "ex": "Kalkmanın gücü gidebileceğin bir yerden gelir. Gidecek yerin yoksa blöftür; görülürse pazarlık gücün biter."
+      },
+      {
+       "t": "info",
+       "h": "Blöf mü, gerçek mi?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🏪",
+         "t": "Gidecek yerin var",
+         "items": [
+          "Kalkmak güçlü bir hamle"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "🏝️",
+         "t": "Gidecek yerin yok",
+         "items": [
+          "Kalkmak blöf"
+         ],
+         "tone": "bad"
+        }
+       },
+       "b": "Bir sonraki derste bu “gidecek yeri” bulmayı göreceksin."
       }
      ]
     },
@@ -206,7 +318,25 @@
       {
        "t": "info",
        "h": "Masaya oturmadan önce",
-       "b": "En güçlü pazarlık kozu **alternatifin**: anlaşmazsan ne yapacağın. Başka bir dükkân, başka bir iş teklifi, başka bir araba. Alternatifini bilirsen **sınırını** da bilirsin: ondan kötü anlaşmayı reddedersin."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🏪",
+          "t": "Alternatifini bul"
+         },
+         {
+          "e": "📏",
+          "t": "Sınırını belirle"
+         },
+         {
+          "e": "🚫",
+          "t": "Ondan kötüsünü reddet"
+         }
+        ]
+       },
+       "b": "En güçlü koz **alternatifin**: anlaşmazsan ne yapacağın. Başka bir dükkân, başka bir iş teklifi, başka bir araba."
       },
       {
        "t": "haggle",
@@ -240,6 +370,31 @@
        "a": 0,
        "sh": 1,
        "ex": "Gerçek bir alternatif seni güçlü kılar. Tehdit gibi söylemek karşı tarafı köşeye sıkıştırır; tercihini belirtip alternatifi bilgi olarak vermek işe yarar."
+      },
+      {
+       "t": "info",
+       "h": "Alternatifi nasıl söylersin?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "😠",
+         "t": "Tehdit gibi",
+         "items": [
+          "“Öbürü daha çok veriyor, ya artırın ya giderim.”"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🙂",
+         "t": "Bilgi gibi",
+         "items": [
+          "“Başka bir teklifim var, ama sizi tercih ederim.”"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Alternatif masayı devirmek için değil, sınırını göstermek için var."
       }
      ]
     }
@@ -257,6 +412,32 @@
      "mins": 10,
      "steps": [
       {
+       "t": "info",
+       "h": "Rolleri değiştir",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🙋",
+         "t": "Sen",
+         "items": [
+          "Emeğini satıyorsun",
+          "Yüksek başla"
+         ],
+         "tone": "key"
+        },
+        "r": {
+         "e": "🏢",
+         "t": "İşveren",
+         "items": [
+          "Düşük başlar"
+         ],
+         "tone": "plain"
+        }
+       },
+       "b": "Kurallar aynı: ilk rakam pay bırakmalı, adımlar küçülmeli, çok uçuk rakam görüşmeyi gerer."
+      },
+      {
        "t": "mcq",
        "q": "İşveren “Şu anki maaşın ne kadar?” diye sordu. En iyi cevap hangisi?",
        "o": [
@@ -267,11 +448,6 @@
        "a": 0,
        "sh": 1,
        "ex": "Mevcut maaşın yeni teklifin çapası olur. Bunun yerine pozisyonun piyasa aralığını araştırıp beklentini söylemek, konuşmayı işin değerine taşır."
-      },
-      {
-       "t": "info",
-       "h": "Rolleri değiştir",
-       "b": "Şimdi sen satıyorsun: emeğini. İşveren düşük başlar, sen yüksek. Kurallar aynı: ilk rakam pay bırakmalı, adımlar küçülmeli, çok uçuk rakam görüşmeyi gerer."
       },
       {
        "t": "haggle",
@@ -317,7 +493,29 @@
       {
        "t": "info",
        "h": "Gerekçeli teklif",
-       "b": "Arabada pazarlık rakamla değil **gerekçeyle** güçlenir: ekspertiz raporundaki boyalı parça, değişmesi gereken lastikler, hasar kaydı, aynı model ilanların fiyatı. Gerekçeli düşük teklif, gerekçesiz olandan çok daha kolay kabul görür."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🎨",
+          "t": "Boyalı parça"
+         },
+         {
+          "e": "🛞",
+          "t": "Lastik değişimi"
+         },
+         {
+          "e": "📄",
+          "t": "Hasar kaydı"
+         },
+         {
+          "e": "📊",
+          "t": "Aynı model ilanlar"
+         }
+        ]
+       },
+       "b": "Arabada pazarlık rakamla değil **gerekçeyle** güçlenir. Gerekçeli düşük teklif, gerekçesizden çok daha kolay kabul görür."
       },
       {
        "t": "mcq",
@@ -379,7 +577,29 @@
       {
        "t": "info",
        "h": "Pastayı büyüt",
-       "b": "Bazen fiyat gerçekten inmez. O zaman başka şeyler masaya gelir: teslimat, kurulum, garanti, taksit, ek parça. Satıcıya ucuz ama sana değerli olanı iste."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🚚",
+          "t": "Teslimat"
+         },
+         {
+          "e": "🔧",
+          "t": "Kurulum"
+         },
+         {
+          "e": "🛡️",
+          "t": "Garanti"
+         },
+         {
+          "e": "💳",
+          "t": "Taksit"
+         }
+        ]
+       },
+       "b": "Bazen fiyat gerçekten inmez. O zaman satıcıya ucuz, sana değerli olanı iste."
       },
       {
        "t": "mcq",
@@ -394,6 +614,33 @@
        "ex": "Teslimat mağazaya az, sana çok değerlidir. Fiyat kilitliyken paket genişletilir."
       },
       {
+       "t": "info",
+       "h": "Ucuz ama değerli",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🏬",
+         "t": "Mağazaya maliyeti",
+         "items": [
+          "Kamyon zaten yolda",
+          "Eski dolap geri dönüşüme"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "🏠",
+         "t": "Sana değeri",
+         "items": [
+          "Nakliye ücreti yok",
+          "Taşıma derdi yok"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "İyi bir istek karşı tarafa az, sana çok şey ifade eder."
+      },
+      {
        "t": "mcq",
        "q": "Kiran yüksek bir oranla artırılacak. Ev sahibine hangi teklif ikiniz için de iyi olabilir?",
        "o": [
@@ -404,6 +651,29 @@
        "a": 0,
        "sh": 1,
        "ex": "Ev sahibi için boş kalmayan, sorunsuz bir kiracı değerlidir. Uzun sözleşme ona güvence, sana düşük artış getirir."
+      },
+      {
+       "t": "info",
+       "h": "İkiniz de kazanabilirsiniz",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "📝",
+          "t": "Uzun sözleşme"
+         },
+         {
+          "e": "🏠",
+          "t": "Ev sahibi: ev boş kalmaz"
+         },
+         {
+          "e": "🙂",
+          "t": "Sen: düşük artış"
+         }
+        ]
+       },
+       "b": "Pazarlık her zaman birinin kaybettiği bir oyun değil."
       },
       {
        "t": "mcq",
