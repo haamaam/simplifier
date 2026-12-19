@@ -511,6 +511,9 @@ try:
             pg.goto(URL + '#fotograf'); pg.wait_for_selector('#revgo'); pg.click('#revgo')
             for i in range(6): pg.click('#main'); pg.click('#alt' if i == 0 else '#main')
             ok('5/6' in pg.inner_text('.fin'), 'tekrar oturumu 5/6')
+            pg.evaluate("localStorage.removeItem('simplifier-satranc-v2')"); pg.goto(URL + '#'); pg.goto(URL + '#satranc'); pg.wait_for_selector('.node.now')
+            n_last = pg.locator('.node').count() - 1; pg.click(f'.node[data-i="{n_last}"]'); pg.wait_for_timeout(300)
+            ok(pg.locator('#lesson').is_visible(), 'son ders, öncekiler bitmeden açılıyor')
         # bot: every lesson of every course
         played = 0
         for c in cat['courses']:
