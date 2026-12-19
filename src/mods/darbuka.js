@@ -59,3 +59,6 @@ R.darb=function(s){const id=++DRSID,mode=s.mode||'play',sub=s.sub||2,p=s.p,bpm=s
   bar({main:{l:'Başlat',on:start},alt:{l:'Önce dinle',on:()=>hear(p,'drrow',2)}});};
 
 HERO.darbuka={html:()=>`<div class="hdr"><span class="d">Düm</span><span class="t">Tek</span><span class="t">Tek</span><span class="d">Düm</span><span class="t">Tek</span></div>`,bind:()=>{}};
+/* info-card figure: rhythm rows s.rows [{n,p}] (or one s.p) with listen buttons; s.sub, s.bpm */
+W.drfig={top:true,html:s=>`<div class="drfig wdrag">${(s.rows||[{p:s.p}]).map((r,i)=>`${r.n?`<b class="drfn">${esc(r.n)}</b>`:''}${drRow(r.p,s.sub||2,'drf'+i)}<button class="drl" data-i="${i}">▶ Dinle</button>`).join('')}</div>`,
+  bind:s=>{const step=60/(s.bpm||80)/(s.sub||2),R=s.rows||[{p:s.p}];stage.querySelectorAll('.drfig .drl').forEach(b=>b.onclick=()=>{if(!A())return;const p=R[+b.dataset.i].p,d=newBus(),t0=ac.currentTime+0.15;for(let k=0;k<2;k++)[...p].forEach((ch,i)=>drSnd(ch,t0+(k*p.length+i)*step,d,1));});}};

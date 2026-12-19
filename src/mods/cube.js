@@ -60,3 +60,5 @@ R.cube=function(s){const id=++RKSID,goal=s.goal||'solved',min=s.min||0;let S=rkD
   draw();bar({main:{l:'Hamle yap',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
 
 HERO.cube={html:()=>{const S=rkDo(rkNew(),"R U R' F2 U'");return`<div class="hrk">${rkSvg(S,0,150)}</div>`;},bind:()=>{}};
+/* info-card figure: s.setup applied to a solved cube; s.both adds the bottom-back view; s.algo shows chips */
+W.kfig={top:true,html:s=>{const S=rkDo(rkNew(),s.setup||'');return `<div class="kfig"><div class="rkv"><div class="rkm">${rkSvg(S,0,150)}</div>${s.both?`<div class="rks">${rkSvg(S,1,86)}<small>Alttan, arkadan</small></div>`:''}</div>${s.algo?`<div class="rkal">${rkParse(s.algo).map(m=>`<b>${m.t}</b>`).join(' ')}</div>`:''}</div>`;},bind:()=>{}};

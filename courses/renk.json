@@ -44,7 +44,29 @@
             {
               "t": "info",
               "h": "Boya ışığı yutar",
-              "b": "Her boya ışığın bir kısmını yutar. Kırmızı boya yeşili, yeşil boya kırmızıyı yutar; karıştırınca geriye az ışık kalır ve **bulanık bir kahverengi** çıkar.\n\nTemiz renk için birbirinin ışığını yutmayan boyaları seçersin."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🟥",
+                  "t": "Kırmızı + yeşil boya",
+                  "items": [
+                    "Biri öbürünün ışığını yutar",
+                    "Bulanık kahverengi"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🟨",
+                  "t": "Sarı + mavi boya",
+                  "items": [
+                    "İkisi de yeşili geri yansıtır",
+                    "Yeşil çıkar"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Her boya ışığın bir kısmını yutar. Karıştırınca geriye az ışık kalır. Temiz renk için birbirinin ışığını yutmayan boyaları seçersin."
             },
             {
               "t": "mix",
@@ -101,6 +123,32 @@
           "tag": "Yap",
           "mins": 9,
           "steps": [
+            {
+              "t": "info",
+              "h": "Açmak ve koyultmak",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⬜",
+                  "t": "Açmak",
+                  "items": [
+                    "Beyaz ekle"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "⬛",
+                  "t": "Koyultmak",
+                  "items": [
+                    "Siyah rengi kirletir",
+                    "Tamamlayıcı renkten azıcık: maviye biraz turuncu"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "Koyu boyalar çok güçlüdür: hep açık olanın içine azar azar eklenir."
+            },
             {
               "t": "mix",
               "q": "Pastel pembe",
@@ -172,7 +220,28 @@
             {
               "t": "info",
               "h": "Çarkın üç kuralı",
-              "b": "**Tamamlayıcı:** tam karşıdaki renk. Yan yana en çok öne çıkar, karışınca birbirini söndürür.\n**Komşular:** yanındaki renkler. Birlikte sakin ve uyumlu durur.\n**Üçlü:** çarkı üçe bölen renkler. Canlı ama dengeli."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "↔️",
+                    "t": "Tamamlayıcı",
+                    "s": "tam karşıdaki; yan yana en çok öne çıkar, karışınca söner"
+                  },
+                  {
+                    "e": "🤝",
+                    "t": "Komşular",
+                    "s": "yanındakiler; sakin ve uyumlu"
+                  },
+                  {
+                    "e": "🔺",
+                    "t": "Üçlü",
+                    "s": "çarkı üçe böler; canlı ama dengeli"
+                  }
+                ]
+              },
+              "b": "Çarkta kırmızının karşısında yeşil, mavinin karşısında turuncu, sarının karşısında mor var."
             },
             {
               "t": "wheel",
@@ -221,7 +290,29 @@
             {
               "t": "info",
               "h": "Işık toplanır",
-              "b": "Karanlık bir odada kırmızı ve yeşil ışık aynı duvara düşerse duvar ne renk görünür?\n\n**Sarı.** Işık ekler: kırmızı ve yeşil ışık gözdeki iki tür hücreyi birlikte uyarır, beyin bunu sarı olarak görür."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🎨",
+                  "t": "Boya",
+                  "items": [
+                    "Karışınca ışık eksilir",
+                    "Koyulaşır"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "💡",
+                  "t": "Işık",
+                  "items": [
+                    "Karışınca toplanır",
+                    "Açılır: kırmızı + yeşil = sarı"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "Kırmızı ve yeşil ışık gözdeki iki tür hücreyi birlikte uyarır; beyin bunu sarı görür. Üçü birden beyaz olur."
             },
             {
               "t": "rgb",
@@ -346,7 +437,34 @@
             {
               "t": "info",
               "h": "Kelvin",
-              "b": "Ampul paketinde **K** ile biten sayı ışığın rengidir. **2700 K** sıcak, sarımsı (eski akkor ampul gibi). **4000 K** nötr beyaz. **6500 K** gün ışığı, mavimsi beyaz. Watt ve lümen ise ne kadar enerji harcadığını ve ne kadar parlak olduğunu söyler, rengi değil."
+              "w": "vis",
+              "v": {
+                "type": "scale",
+                "min": 2000,
+                "max": 7000,
+                "unit": "K",
+                "zones": [
+                  {
+                    "a": 2000,
+                    "b": 3200,
+                    "t": "sıcak",
+                    "tone": "warn"
+                  },
+                  {
+                    "a": 3200,
+                    "b": 5000,
+                    "t": "nötr",
+                    "tone": "plain"
+                  },
+                  {
+                    "a": 5000,
+                    "b": 7000,
+                    "t": "gün ışığı",
+                    "tone": "blue"
+                  }
+                ]
+              },
+              "b": "Ampul paketinde **K** ile biten sayı ışığın rengidir: 2700 K sarımsı, 4000 K nötr beyaz, 6500 K mavimsi beyaz. Parlaklığı **lümen**, harcadığı enerjiyi **watt** söyler."
             },
             {
               "t": "kelvin",
@@ -373,9 +491,9 @@
               "t": "tf",
               "items": [
                 {
-                  "s": "İki ampulden watt’ı yüksek olan, ışığı daha beyaz olandır.",
+                  "s": "Paketinde 6500 K yazan ampul, 2700 K yazandan daha parlaktır.",
                   "v": false,
-                  "ex": "Watt harcanan enerjidir. Rengi Kelvin, parlaklığı lümen söyler."
+                  "ex": "Kelvin rengi söyler, parlaklığı değil. Parlaklık için lümene bak."
                 },
                 {
                   "s": "Aynı odada farklı Kelvin değerinde ampuller kullanmak duvarları lekeli gösterir.",

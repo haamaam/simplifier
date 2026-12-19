@@ -82,3 +82,5 @@ R.dama=function(s){const id=++DMSID,mode=s.mode||'play';
   draw();bar({main:{l:game?'Oyna: taşına dokun':'Hamleni yap',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
 
 HERO.dama={html:()=>`<div class="hdm dmb" id="hdmb"></div>`,bind:()=>{const e=$('hdmb');if(e)dmBoard(e,DMSTART);}};
+/* info-card figure: static board s.pos (64 chars), s.lit / s.dst square indexes */
+W.dmfig={top:true,html:()=>`<div class="dmb hdm dmfig" id="dmfig"></div>`,bind:s=>dmBoard($('dmfig'),s.pos,{lit:new Set(s.lit||[]),dst:new Set(s.dst||[])})};

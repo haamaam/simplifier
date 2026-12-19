@@ -44,7 +44,9 @@
       {
        "t": "info",
        "h": "Türk daması",
-       "b": "8×8 tahtada her oyuncunun 16 taşı var; ikinci ve üçüncü sıraya dizilir. Senin taşların **beyaz**, yukarı doğru oynarsın. Taş **bir kare ileri ya da yana** gider; çapraz ve geri gitmez. Bütün kareler kullanılır.\n\nTaşına dokun; gidebileceği kareler yeşil yanar."
+       "w": "dmfig",
+       "pos": "........bbbbbbbbbbbbbbbb................wwwwwwwwwwwwwwww........",
+       "b": "Her oyuncunun 16 taşı var, ikinci ve üçüncü sıraya dizilir. Sen **beyazsın**, yukarı oynarsın. Taş bir kare **ileri ya da yana** gider; çapraz ve geri gitmez. Taşına dokun; gidebileceği kareler yeşil yanar."
       },
       {
        "t": "dama",
@@ -103,7 +105,22 @@
       {
        "t": "info",
        "h": "Yeme varsa ye",
-       "b": "Tahtada yiyebileceğin bir taş varsa **yemek zorundasın**; başka hamle yapamazsın. Yedikten sonra yine yiyebiliyorsan devam edersin. Birden çok yol varsa **en çok taş yiyen** yolu seçmek zorundasın. Yenen taşlar hemen tahtadan kalkar."
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Yiyebiliyorsan yemek zorundasın"
+         },
+         {
+          "t": "Yedikten sonra yine yiyebiliyorsan devam"
+         },
+         {
+          "t": "Birden çok yol varsa en çok taş yiyeni seç"
+         }
+        ]
+       },
+       "b": "Yenen taşlar hemen tahtadan kalkar."
       },
       {
        "t": "dama",
@@ -144,8 +161,30 @@
       },
       {
        "t": "info",
-       "h": "Yemek zorunlu",
-       "b": "Rakip bir taşını yenebilecek yere koydu. Sen de onu yemezsen ne olur?\n\n**Seçeneğin yok: yemek zorundasın.** Yemek zorunlu olduğu için “bedava” görünen taş çoğu zaman bir tuzaktır: seni bir kareye çekip arkasından çoklu yeme hazırlar."
+       "h": "Bedava taş tuzaktır",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🎁",
+          "t": "Rakip taş verir"
+         },
+         {
+          "e": "⛓️",
+          "t": "Yemek zorundasın"
+         },
+         {
+          "e": "📍",
+          "t": "Taşın istediği kareye gider"
+         },
+         {
+          "e": "💥",
+          "t": "Arkadan çoklu yeme"
+         }
+        ]
+       },
+       "b": "Bir taş “bedava” görünüyorsa önce yedikten sonra nereye varacağına bak."
       }
      ]
     },
@@ -157,8 +196,18 @@
      "steps": [
       {
        "t": "info",
-       "h": "Uzun menzil",
-       "b": "Dama düz çizgide **istediği kadar** gider. Yerken de uzaktan atlar: arada tek bir rakip taş olmalı, arkasında boş kare olmalı. İndiği kareden yine yiyebiliyorsa devam eder; ama aynı çizgide geri dönemez."
+       "h": "Dama: uzun menzil",
+       "w": "dmfig",
+       "pos": "........................b...............................W.......",
+       "lit": [
+        24
+       ],
+       "dst": [
+        16,
+        8,
+        0
+       ],
+       "b": "Dama düz çizgide istediği kadar gider. Yerken de uzaktan atlar: arada **tek** bir rakip taş, arkasında boş kare olmalı; boş karelerden istediğine iner. Yine yiyebiliyorsa devam eder ama aynı çizgide geri dönemez."
       },
       {
        "t": "dama",
@@ -202,14 +251,14 @@
        "t": "tf",
        "items": [
         {
-         "s": "Dama, rakip taşın hemen yanında olmasa da onu yiyebilir.",
-         "v": true,
-         "ex": "Arada boş kareler olabilir; yeter ki tek bir rakip taş ve arkasında boş kare olsun."
+         "s": "Dama, aynı çizgide yan yana duran iki rakip taşı tek atlayışta alabilir.",
+         "v": false,
+         "ex": "Arada tek bir rakip taş olmalı. Yan yana iki taşı atlayamaz."
         },
         {
-         "s": "Dama bir yemede aynı çizgide geri dönebilir.",
-         "v": false,
-         "ex": "Türk damasında dama yeme sırasında 180 derece geri dönemez; yana dönebilir."
+         "s": "Dama, atladığı taşın arkasında üç boş kare varsa üçünden birine inebilir.",
+         "v": true,
+         "ex": "Boş karelerden istediğine iner; oradan yeni bir yeme varsa o kareyi seçmek akıllıcadır."
         }
        ]
       }
@@ -231,7 +280,29 @@
       {
        "t": "info",
        "h": "Taş ver, çok al",
-       "b": "Rakip yemek zorunda. O zaman bir taşını **feda edip** rakibin taşını istediğin kareye çekebilirsin. Rakip yer; arkasından senin taşın iki ya da üç taşı birden alır. Hamlenden sonra rakibin hamlesi otomatik oynanır; sonra sıra yine sende."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🎁",
+          "t": "Taşını ver"
+         },
+         {
+          "e": "⛓️",
+          "t": "Rakip yemek zorunda"
+         },
+         {
+          "e": "📍",
+          "t": "Onun taşı istediğin kareye gelir"
+         },
+         {
+          "e": "💥",
+          "t": "Sen iki-üç taş alırsın"
+         }
+        ]
+       },
+       "b": "Buna **feda** denir. Hamlenden sonra rakibin hamlesi otomatik oynanır; sonra sıra yine sende."
       },
       {
        "t": "dama",
@@ -403,8 +474,35 @@
      "steps": [
       {
        "t": "info",
+       "h": "Dizilişi hatırla",
+       "w": "dmfig",
+       "pos": "........bbbbbbbbbbbbbbbb................wwwwwwwwwwwwwwww........",
+       "b": "Bütün kurallar burada: zorunlu yeme, en çok yiyen yol, dama."
+      },
+      {
+       "t": "info",
        "h": "Tam oyun",
-       "b": "Baştan sona bir oyun. Rakibin taşlarını bitir ya da onu hamlesiz bırak. Taşlarını dağıtma, arkanda boşluk bırakma; rakibin sana feda verdiği anlarda iki hamle ileriyi düşün."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🧱",
+          "t": "Taşlarını dağıtma",
+          "s": "yan yana taşlar birbirini korur"
+         },
+         {
+          "e": "🕳️",
+          "t": "Arkanda boşluk bırakma"
+         },
+         {
+          "e": "🎁",
+          "t": "Feda gelince dur",
+          "s": "iki hamle ileriyi düşün"
+         }
+        ]
+       },
+       "b": "Rakibin taşlarını bitir ya da onu hamlesiz bırak."
       },
       {
        "t": "dama",
@@ -412,6 +510,16 @@
        "q": "Bilgisayara karşı",
        "b": "Beyazlar senin. İlk hamle sende.",
        "ex": "Kazandın. Gerçek bir tahtada da aynı kurallar: zorunlu yeme, en çok yiyen yol, dama."
+      },
+      {
+       "t": "mission",
+       "h": "Gerçek tahtada",
+       "b": "Bir dama tahtası bul ya da çiz:",
+       "list": [
+        "Biriyle bir oyun oyna",
+        "Rakip taş verdiğinde yemeden önce nereye varacağını say",
+        "Bir kez feda dene: taşını ver, arkasından iki taş al"
+       ]
       }
      ]
     }

@@ -76,7 +76,24 @@
             {
               "t": "info",
               "h": "Şimdi sıra sende",
-              "b": "Metronom önce 4 kez tıklar: bunlar hazırlık. Sonraki 12 tıkın her birinde büyük pede dokun. Bilgisayarda boşluk tuşu da olur.\n\nİpucu: içinden “1-2-3-4” diye say. Saymak bir sonraki vuruşu önceden beklemeni sağlar; davulcular da hep sayar."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Metronom 4 kez tıklar",
+                    "s": "hazırlık"
+                  },
+                  {
+                    "t": "Sonraki 12 tıkta büyük pede dokun",
+                    "s": "bilgisayarda boşluk tuşu"
+                  },
+                  {
+                    "t": "İçinden “1-2-3-4” say"
+                  }
+                ]
+              },
+              "b": "Saymak bir sonraki vuruşu önceden beklemeni sağlar; davulcular da hep sayar."
             },
             {
               "t": "tap",
@@ -176,7 +193,33 @@
             {
               "t": "info",
               "h": "Izgarayı oku",
-              "b": "Izgarada her satır bir davul, her sütun bir adımdır. Üstteki sayılar vuruşları, “ve”ler aradaki yarım adımları gösterir. Koyu sütunlar vuruşların kendisidir."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🥁",
+                    "t": "Satır",
+                    "s": "bir davul"
+                  },
+                  {
+                    "e": "⏱️",
+                    "t": "Sütun",
+                    "s": "bir adım"
+                  },
+                  {
+                    "e": "1️⃣",
+                    "t": "Sayılar",
+                    "s": "vuruşlar"
+                  },
+                  {
+                    "e": "➕",
+                    "t": "“ve”",
+                    "s": "aradaki yarım adım"
+                  }
+                ]
+              },
+              "b": "Koyu sütunlar vuruşların kendisi."
             },
             {
               "t": "build",
@@ -271,7 +314,26 @@
             {
               "t": "info",
               "h": "Vuruşun ikinci yarısı “ve”dir",
-              "b": "Bir vuruşu iki eşit parçaya bölersen her parçaya **sekizlik** denir. Dört vuruşu şöyle sayarız: “1 ve 2 ve 3 ve 4 ve”. Her “ve” vuruşun tam ortasına gelir; yani bir sekizlik, bir vuruşun yarısı kadar sürer."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "1 vuruş"
+                  },
+                  {
+                    "t": "2"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "2 sekizlik",
+                  "s": "“1 ve”"
+                }
+              },
+              "b": "Dört vuruşu “1 ve 2 ve 3 ve 4 ve” diye sayarız. Her “ve” vuruşun tam ortasına gelir."
             },
             {
               "t": "mcq",
@@ -284,6 +346,31 @@
               ],
               "a": 2,
               "ex": "Her vuruşta iki sekizlik var: “1 ve”, “2 ve”, “3 ve”, “4 ve”. 4 vuruş × 2 = 8 sekizlik."
+            },
+            {
+              "t": "info",
+              "h": "Sekizliğin süresi",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "vuruş",
+                    "s": "120 BPM’de 0,5 sn"
+                  },
+                  {
+                    "t": "2"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "0,25 sn",
+                  "s": "bir sekizlik"
+                }
+              },
+              "b": "Vuruşun süresi 60 ÷ BPM; sekizlik onun yarısı."
             },
             {
               "t": "mcq",
@@ -300,7 +387,22 @@
             {
               "t": "info",
               "h": "Vuruşun ortasına da dokun",
-              "b": "Metronom önce 4 kez tıklar: bunlar hazırlık. Sonra her büyük tıkta pede dokun; ayrıca iki tıkın tam ortasında, daha yumuşak çalan tıkta bir kez daha dokun. Bilgisayarda boşluk tuşu da olur.\n\nİpucu: içinden “1 ve 2 ve” diye say. Saymak, ortadaki dokunuşu zamanında yapmanı sağlar."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "4 hazırlık tıkı"
+                  },
+                  {
+                    "t": "Her büyük tıkta dokun"
+                  },
+                  {
+                    "t": "Ortadaki yumuşak tıkta bir kez daha"
+                  }
+                ]
+              },
+              "b": "İçinden “1 ve 2 ve” diye say: ortadaki dokunuş zamanında gelir."
             },
             {
               "t": "tap",
@@ -320,7 +422,28 @@
             {
               "t": "info",
               "h": "Çeşitleme nedir?",
-              "b": "Bir ritmi biraz değiştirmeye **çeşitleme** denir. Bu derste bas davulu, 3’ün hemen arkasındaki “ve”ye de ekliyoruz. Bas yine 1 ve 3’te çalmaya devam eder; ama üçüncü vuruşun arkasına bir vuruş daha girer. Bunu ızgarada bulacaksın."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🥁",
+                  "t": "Rock’ta bas",
+                  "items": [
+                    "1 ve 3"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "✨",
+                  "t": "Çeşitleme",
+                  "items": [
+                    "1 ve 3",
+                    "+ 3’ün arkasındaki “ve”"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "Bir ritmi biraz değiştirmeye **çeşitleme** denir. Fazladan vuruşu ızgarada bulacaksın."
             },
             {
               "t": "watch",
@@ -419,7 +542,32 @@
             {
               "t": "info",
               "h": "Disko: “four on the floor”",
-              "b": "Disko ve dans müziğinin ritmine “four on the floor” denir. Bas davul her vuruşta çalar: 1, 2, 3 ve 4. Trampet rock’taki gibi 2 ve 4’te kalır. Hi-hat ise yalnızca “ve”lerde çalar. Bu ritim genelde 110 ile 130 BPM arasında çalınır."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🦶",
+                    "t": "Bas",
+                    "s": "her vuruşta: 1, 2, 3, 4"
+                  },
+                  {
+                    "e": "🥁",
+                    "t": "Trampet",
+                    "s": "2 ve 4"
+                  },
+                  {
+                    "e": "🎩",
+                    "t": "Hi-hat",
+                    "s": "sadece “ve”lerde"
+                  },
+                  {
+                    "e": "⏱️",
+                    "t": "110–130 BPM"
+                  }
+                ]
+              },
+              "b": "Disko ve dans müziğinin ritmi. Adı “dört vuruş yerde”: bas davul hiç susmaz."
             },
             {
               "t": "watch",

@@ -52,7 +52,30 @@
       {
        "t": "info",
        "h": "İki ses",
-       "b": "Darbukanın iki ana sesi var. **Düm**: güçlü elin düz parmaklarıyla derinin ortasına, vurup hemen kaldırırsın; pes ve dolgun. **Tek**: aynı elin yüzük parmağıyla derinin kenarına; kısa ve tiz. Ekrandaki iki ped bunlar. Gerçek darbukan yoksa dizine ya da masaya da çalışabilirsin: ortası düm, kenarı tek."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "✋",
+         "t": "Düm",
+         "items": [
+          "Derinin ortası, düz parmaklar",
+          "Vur ve hemen kaldır",
+          "Pes, dolgun"
+         ],
+         "tone": "key"
+        },
+        "r": {
+         "e": "☝️",
+         "t": "Tek",
+         "items": [
+          "Derinin kenarı, yüzük parmağı",
+          "Kısa, tiz"
+         ],
+         "tone": "blue"
+        }
+       },
+       "b": "İkisi de güçlü elle çalınır. Darbukan yoksa dizine ya da masaya çal: ortası düm, kenarı tek."
       },
       {
        "t": "darb",
@@ -96,8 +119,11 @@
      "steps": [
       {
        "t": "info",
-       "h": "En yaygın ritim",
-       "b": "**Maksum** (4/4): Düm tek · tek düm · tek ·. Arap ve Türk pop müziğinde, oryantal parçalarda en sık duyacağın ritim. Önce dinle, sonra kutulara diz, sonra çal."
+       "h": "Maksum",
+       "w": "drfig",
+       "p": "DT.TD.T.",
+       "bpm": 80,
+       "b": "**Maksum** 4/4’lük bir ritim: Türk ve Arap pop müziğinde, oryantal parçalarda en sık duyacağın ritim bu. Önce dinle, sonra kutulara diz, sonra çal."
       },
       {
        "t": "darb",
@@ -150,7 +176,23 @@
       {
        "t": "info",
        "h": "Üç kardeş",
-       "b": "Üç ritim çok benzer, fark **düm’lerin yerinde**:\n**Maksum**: Düm tek · tek düm · tek ·\n**Baladi**: Düm düm · tek düm · tek · (başta çift düm)\n**Said**: Düm tek · düm düm · tek · (ortada çift düm)"
+       "w": "drfig",
+       "rows": [
+        {
+         "n": "Maksum",
+         "p": "DT.TD.T."
+        },
+        {
+         "n": "Baladi: başta çift düm",
+         "p": "DD.TD.T."
+        },
+        {
+         "n": "Said: ortada çift düm",
+         "p": "DT.DD.T."
+        }
+       ],
+       "bpm": 80,
+       "b": "Üç ritim çok benzer; fark düm’lerin yerinde."
       },
       {
        "t": "darb",
@@ -226,8 +268,12 @@
      "steps": [
       {
        "t": "info",
-       "h": "Hızlı ve dönen",
-       "b": "**Malfuf** iki vuruşluk kısa bir ritim: Düm · · tek · · tek ·. Hızlı parçalarda, girişlerde ve geçişlerde kullanılır. Burada her kutu bir onaltılık."
+       "h": "Malfuf",
+       "w": "drfig",
+       "p": "D..T..T.",
+       "sub": 4,
+       "bpm": 75,
+       "b": "**Malfuf** iki vuruşluk kısa bir ritim. Hızlı parçalarda, girişlerde ve geçişlerde kullanılır. Burada her kutu bir onaltılık, yani vuruşun dörtte biri."
       },
       {
        "t": "darb",
@@ -250,6 +296,22 @@
        "need": 0.7,
        "sub": 4,
        "guide": 1
+      },
+      {
+       "t": "darb",
+       "mode": "listen",
+       "q": "Hangisi?",
+       "b": "Dinle ve hangi ritim olduğunu bul.",
+       "p": "D..T..T.",
+       "sub": 4,
+       "bpm": 90,
+       "o": [
+        "Malfuf",
+        "Maksum",
+        "Said"
+       ],
+       "a": 0,
+       "ex": "Tek düm ve arkasından iki tek: hızlı dönen malfuf."
       }
      ]
     },
@@ -262,7 +324,11 @@
       {
        "t": "info",
        "h": "Dokuz sekizlik",
-       "b": "9/8 (Roman havası, karşılama) bir ölçüde dokuz sekizlik sayar: **2+2+2+3**. En basit hali: Düm · tek · düm · tek tek tek. Sondaki üç tek ölçüyü yuvarlayıp başa döndürür. Saymak için: “bir-iki, bir-iki, bir-iki, bir-iki-üç”."
+       "w": "drfig",
+       "p": "D.T.D.TTT",
+       "sub": 1,
+       "bpm": 200,
+       "b": "Roman havası ve karşılama 9/8’liktir: **2+2+2+3**. Say: “bir-iki, bir-iki, bir-iki, bir-iki-üç”. Sondaki üç tek ölçüyü başa döndürür."
       },
       {
        "t": "darb",
@@ -306,8 +372,20 @@
      "steps": [
       {
        "t": "info",
-       "h": "Öbür el",
-       "b": "**Ka**: zayıf elin parmaklarıyla kenara hafif vuruş. Boşlukları doldurur, ritme akış verir. Burada ka’yı Tek pedine çalarsın."
+       "h": "Öbür el: ka",
+       "w": "drfig",
+       "rows": [
+        {
+         "n": "Maksum",
+         "p": "DT.TD.T."
+        },
+        {
+         "n": "Ka’lı maksum",
+         "p": "DTkTDkTk"
+        }
+       ],
+       "bpm": 80,
+       "b": "**Ka**, zayıf elin parmaklarıyla kenara hafif bir vuruş. Boşlukları doldurur, ritme akış verir. Burada ka’yı Tek pedine çalarsın."
       },
       {
        "t": "darb",
@@ -328,6 +406,21 @@
        "n": 3,
        "need": 0.7,
        "guide": 1
+      },
+      {
+       "t": "darb",
+       "mode": "listen",
+       "q": "Altta hangi ritim var?",
+       "b": "Ka’lar süs; düm’lerin yerine kulak ver.",
+       "p": "DDkTDkTk",
+       "bpm": 80,
+       "o": [
+        "Baladi",
+        "Maksum",
+        "Said"
+       ],
+       "a": 0,
+       "ex": "Başta çift düm: baladi. Ka’lar ritmin adını değiştirmez."
       }
      ]
     },

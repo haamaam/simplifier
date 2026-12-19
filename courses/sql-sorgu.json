@@ -48,7 +48,47 @@
       {
        "t": "info",
        "h": "Veritabanı bir tablo yığını",
-       "b": "Bir şirketin verisi tablolarda durur: **musteriler**, **urunler**, **siparisler**. Her satır bir kayıt, her sütun bir bilgi. SQL bu tablolara soru sormanın dilidir; bankalar, mağazalar, uygulamalar bu dili kullanır.\n\n`SELECT` hangi sütunları istediğini, `FROM` hangi tablodan olduğunu söyler. Sütunlara dokun; üstte SQL yazılır, altta sonuç gelir."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "👤",
+          "t": "musteriler"
+         },
+         {
+          "e": "📦",
+          "t": "urunler"
+         },
+         {
+          "e": "🧾",
+          "t": "siparisler"
+         }
+        ]
+       },
+       "b": "Her satır bir kayıt, her sütun bir bilgi. **SQL** bu tablolara soru sormanın dilidir; bankalar, mağazalar, uygulamalar bu dili kullanır."
+      },
+      {
+       "t": "info",
+       "h": "İlk sorgu",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "SELECT ad, sehir",
+          "s": "hangi sütunlar"
+         },
+         {
+          "t": "FROM musteriler",
+          "s": "hangi tablodan"
+         }
+        ],
+        "ops": [
+         " "
+        ]
+       },
+       "b": "Sütunlara dokun; üstte SQL yazılır, altta sonuç gelir."
       },
       {
        "t": "sql",
@@ -83,7 +123,28 @@
       {
        "t": "info",
        "h": "Yıldız satırları süzmez",
-       "b": "“SELECT * FROM siparisler” kaç satır döndürür?\n\n**Tablodaki sipariş sayısı kadar: 16.** * bütün sütunlar demek; satırları süzmez. Süzmek WHERE’in işi."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "✳️",
+         "t": "SELECT *",
+         "items": [
+          "Bütün sütunlar",
+          "Bütün satırlar"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "🔍",
+         "t": "WHERE",
+         "items": [
+          "Satırları süzer"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "“SELECT * FROM siparisler” tablodaki bütün siparişleri getirir. Süzmek bir sonraki dersin konusu."
       }
      ]
     },
@@ -95,8 +156,26 @@
      "steps": [
       {
        "t": "info",
-       "h": "Koşul",
-       "b": "`WHERE` satırları süzer: sadece koşulu tutan satırlar kalır. Metinler tırnak içinde yazılır: `sehir = 'Ankara'`. Sayılarla `>`, `<`, `>=`, `<=` kullanırsın. İki koşulu birden istemek için `AND`."
+       "h": "WHERE: koşul",
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Metin tırnak içinde",
+          "s": "sehir = 'Ankara'"
+         },
+         {
+          "t": "Sayı tırnaksız",
+          "s": "fiyat > 100 · >= · < · <="
+         },
+         {
+          "t": "İki koşul birden",
+          "s": "sehir = 'Ankara' AND yas > 30"
+         }
+        ]
+       },
+       "b": "Sadece koşulu tutan satırlar kalır."
       },
       {
        "t": "sql",
@@ -218,8 +297,26 @@
      "steps": [
       {
        "t": "info",
-       "h": "En…",
-       "b": "“En pahalı 3 ürün”, “en yeni sipariş” gibi sorular iki adımlıdır: `ORDER BY` ile sırala, `LIMIT` ile baştan kes. `DESC` büyükten küçüğe, yoksa küçükten büyüğe (`ASC`)."
+       "h": "“En…” soruları",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "t": "ORDER BY fiyat DESC",
+          "s": "büyükten küçüğe sırala"
+         },
+         {
+          "t": "LIMIT 3",
+          "s": "baştan 3 satırı kes"
+         },
+         {
+          "e": "🏆",
+          "t": "En pahalı 3 ürün"
+         }
+        ]
+       },
+       "b": "DESC yazmazsan küçükten büyüğe sıralar (ASC)."
       },
       {
        "t": "sql",
@@ -326,7 +423,33 @@
       {
        "t": "info",
        "h": "Satırlardan tek sayıya",
-       "b": "`COUNT(*)` satırları sayar, `SUM` toplar, `AVG` ortalama alır, `MIN` ve `MAX` en küçüğü ve en büyüğü bulur. “+ hesap ekle” ile seç. WHERE ile birlikte kullanınca önce süzer, sonra hesaplar."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🔢",
+          "t": "COUNT(*)",
+          "s": "satır sayısı"
+         },
+         {
+          "e": "➕",
+          "t": "SUM",
+          "s": "toplam"
+         },
+         {
+          "e": "⚖️",
+          "t": "AVG",
+          "s": "ortalama"
+         },
+         {
+          "e": "↕️",
+          "t": "MIN / MAX",
+          "s": "en küçük, en büyük"
+         }
+        ]
+       },
+       "b": "“+ hesap ekle” ile seç. WHERE ile birlikte kullanınca önce süzer, sonra hesaplar."
       },
       {
        "t": "sql",
@@ -414,7 +537,25 @@
       {
        "t": "info",
        "h": "Her grup için ayrı",
-       "b": "`GROUP BY sehir` satırları şehirlere ayırır; COUNT, SUM, AVG her şehir için ayrı hesaplanır. SELECT’te grup sütunu ve hesaplar olur."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "📋",
+          "t": "Bütün müşteriler"
+         },
+         {
+          "t": "GROUP BY sehir"
+         },
+         {
+          "e": "🏙️",
+          "t": "Her şehre bir satır",
+          "s": "COUNT, SUM, AVG şehir başına"
+         }
+        ]
+       },
+       "b": "SELECT’te grup sütunu ve hesaplar olur."
       },
       {
        "t": "sql",
@@ -507,7 +648,30 @@
       {
        "t": "info",
        "h": "Neden iki tablo?",
-       "b": "Siparişler tablosunda müşterinin adı yazmaz, sadece **musteri_id** vardır. Adı öğrenmek için siparişi **musteriler** tablosuyla birleştirirsin: `JOIN musteriler ON siparisler.musteri_id = musteriler.id`. Böylece her bilgi tek yerde durur; müşteri adını değiştirirsen her siparişte doğru görünür."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🧾",
+         "t": "siparisler",
+         "items": [
+          "musteri_id: 7",
+          "tutar: 450"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "👤",
+         "t": "musteriler",
+         "items": [
+          "id: 7",
+          "ad: Ayşe"
+         ],
+         "tone": "blue"
+        },
+        "mid": "JOIN"
+       },
+       "b": "Siparişte ad yazmaz, sadece müşterinin numarası vardır. **JOIN musteriler ON siparisler.musteri_id = musteriler.id** ikisini eşler. Ad tek yerde durur; değişirse her siparişte doğru görünür."
       },
       {
        "t": "sql",

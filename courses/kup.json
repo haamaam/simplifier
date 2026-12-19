@@ -48,12 +48,36 @@
             {
               "t": "info",
               "h": "Merkezler yerinde kalır",
-              "b": "Küpün her yüzünün ortasındaki **merkez** parça hiçbir hamleyle yer değiştirmez, yalnız kendi çevresinde döner.\n\nYani mavi merkezin olduğu yüz hep mavi yüzdür. Diğer parçaları merkezlere göre yerleştirirsin."
+              "w": "kfig",
+              "setup": "R U F' L D2 B",
+              "both": 1,
+              "b": "Küp karışık ama her yüzün ortasındaki **merkez** yerinde: beyaz altta, sarı üstte, yeşil önde. Merkez hiçbir hamleyle yer değiştirmez; diğer parçaları ona göre yerleştirirsin."
             },
             {
               "t": "info",
               "h": "Üç çeşit parça",
-              "b": "**6 merkez:** tek renk, sabit. **12 kenar:** iki renk. **8 köşe:** üç renk. Bu küpte beyaz altta, sarı üstte, yeşil önde. Büyük çizim küpü üstten-önden-sağdan, küçük çizim alttan-arkadan-soldan gösterir."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🎯",
+                    "t": "6 merkez",
+                    "s": "tek renk, yerinden oynamaz"
+                  },
+                  {
+                    "e": "➖",
+                    "t": "12 kenar",
+                    "s": "iki renk"
+                  },
+                  {
+                    "e": "📐",
+                    "t": "8 köşe",
+                    "s": "üç renk"
+                  }
+                ]
+              },
+              "b": "Büyük çizim küpü üstten-önden-sağdan, küçük çizim alttan-arkadan-soldan gösterir."
             },
             {
               "t": "mcq",
@@ -97,7 +121,10 @@
             {
               "t": "info",
               "h": "Saat yönü neye göre?",
-              "b": "**R**, sağ yüze **karşıdan bakarken** saat yönünde çevirmektir. **R’** (R üssü) ters yöndür, **R2** iki kez. **y** küpü bütün olarak çevirir: hiçbir şeyi bozmaz, sadece başka bir yüzü öne getirir."
+              "w": "kfig",
+              "setup": "R",
+              "algo": "R",
+              "b": "**R**: sağ yüze karşıdan bakarken saat yönünde çevir. **R’** ters yön, **R2** iki kez. **y** bütün küpü çevirir, hiçbir şeyi bozmaz. Bir hamleyi geri almak için son yapılanı önce, ters yönde yaparsın."
             },
             {
               "t": "mcq",
@@ -148,8 +175,11 @@
           "steps": [
             {
               "t": "info",
-              "h": "Hedef",
-              "b": "Altta beyaz bir artı: dört beyaz kenar beyaz merkezin etrafında. Ama yetmez: her kenarın **yan rengi** de kendi merkeziyle aynı olmalı. Beyaz-yeşil kenar, yeşil merkezin altında."
+              "h": "Hedef: beyaz artı",
+              "w": "kfig",
+              "setup": "U",
+              "both": 1,
+              "b": "Küçük çizimde alttaki beyaz artıya bak: dört beyaz kenar ortada. Yetmez: her kenarın **yan rengi** de kendi merkeziyle aynı olmalı. Beyaz-yeşil kenar yeşil merkezin altında."
             },
             {
               "t": "cube",
@@ -202,8 +232,25 @@
           "steps": [
             {
               "t": "info",
-              "h": "Tek bir hareket yeter",
-              "b": "Beyaz köşeyi gideceği yerin **tam üstüne**, sağ öne getir (U ile). Sonra **R U R’ U’** yap ve köşe yerine oturana kadar tekrarla: 1, 3 ya da 5 kez. Arada küp bozuluyor gibi görünse de korkma."
+              "h": "Beyaz köşeler",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Köşeyi U ile yerinin tam üstüne getir",
+                    "s": "sağ ön"
+                  },
+                  {
+                    "t": "R U R’ U’"
+                  },
+                  {
+                    "t": "Köşe oturana kadar tekrarla",
+                    "s": "1, 3 ya da 5 kez"
+                  }
+                ]
+              },
+              "b": "Arada küp bozuluyor gibi görünür; korkma, tekrarlayınca toparlanır."
             },
             {
               "t": "cube",
@@ -265,8 +312,28 @@
           "steps": [
             {
               "t": "info",
-              "h": "İki algoritma",
-              "b": "Üstte sarı olmayan bir kenar bul. U ile çevirip ön rengini ön merkezle aynı yap (bir “T” görürsün). Kenarın üst rengi hangi tarafın rengiyse oraya:\n**Sağa:** U R U’ R’ U’ F’ U F\n**Sola:** U’ L’ U L U F U’ F’"
+              "h": "Orta katman",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⬅️",
+                  "t": "Sola",
+                  "items": [
+                    "U’ L’ U L U F U’ F’"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "➡️",
+                  "t": "Sağa",
+                  "items": [
+                    "U R U’ R’ U’ F’ U F"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "Üstte sarı olmayan bir kenar bul. U ile ön rengini ön merkezle eşle: bir “T” görürsün. Kenarın üst rengi hangi taraftaysa o algoritma."
             },
             {
               "t": "cube",
@@ -325,8 +392,34 @@
           "steps": [
             {
               "t": "info",
-              "h": "Dört şekil",
-              "b": "Üstte sarıya bak, köşeleri boş ver. Ya bir **nokta**, ya bir **L**, ya bir **çizgi** ya da **artı** görürsün.\nAlgoritma: **F R U R’ U’ F’**\nÇizgi yatay olsun, bir kez yap. L’yi sol arkaya koy, iki kez yap. Nokta: bir kez yap, L çıkar."
+              "h": "Sarı artı: dört şekil",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "•",
+                    "t": "Nokta",
+                    "s": "bir kez yap, L çıkar"
+                  },
+                  {
+                    "e": "⌐",
+                    "t": "L",
+                    "s": "sol arkaya koy, iki kez"
+                  },
+                  {
+                    "e": "➖",
+                    "t": "Çizgi",
+                    "s": "yatay tut, bir kez"
+                  },
+                  {
+                    "e": "➕",
+                    "t": "Artı",
+                    "s": "tamam"
+                  }
+                ]
+              },
+              "b": "Üstteki sarıya bak, köşeleri boş ver. Algoritma: **F R U R’ U’ F’**."
             },
             {
               "t": "cube",
@@ -382,7 +475,22 @@
             {
               "t": "info",
               "h": "Kenarları eşle",
-              "b": "Sarı artı var ama kenarların yan renkleri merkezlerle uyuşmuyor olabilir. U ile çevir, **iki kenar** eşleşsin. Eşleşen iki kenar **arkada ve sağda** dursun. Sonra:\n**R U R’ U R U2 R’ U**\nEşleşenler karşılıklıysa bir kez yap, sonra yeniden dene."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "U ile çevir, iki kenar eşleşsin"
+                  },
+                  {
+                    "t": "Eşleşenler arkada ve sağda dursun"
+                  },
+                  {
+                    "t": "R U R’ U R U2 R’ U"
+                  }
+                ]
+              },
+              "b": "Eşleşenler karşılıklıysa algoritmayı bir kez yap, sonra yeniden dene."
             },
             {
               "t": "cube",
@@ -429,7 +537,28 @@
             {
               "t": "info",
               "h": "Önce yer, sonra yön",
-              "b": "Bir köşe **doğru yerde** ise üç rengi de etrafındaki üç merkezin renkleri: dönük olsa da olur. Doğru yerde bir köşe bul, **sağ öne** koy ve şunu yap:\n**U R U’ L’ U R’ U’ L**\nDiğer üç köşe yer değiştirir. Gerekirse bir kez daha."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "✅",
+                  "t": "Doğru yerde",
+                  "items": [
+                    "Üç rengi etrafındaki üç merkezin renkleri",
+                    "Dönük olabilir"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "↪️",
+                  "t": "Yanlış yerde",
+                  "items": [
+                    "Renklerden biri bile uymuyor"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Doğru yerdeki köşeyi sağ öne koy: **U R U’ L’ U R’ U’ L**. Diğer üç köşe yer değiştirir; gerekirse bir kez daha."
             },
             {
               "t": "cube",
@@ -474,8 +603,28 @@
           "steps": [
             {
               "t": "info",
-              "h": "Güven ve devam et",
-              "b": "Küpü **ters çevir değil**: sarı üstte kalsın. Dönük bir köşeyi **sağ öne** koy. **R’ D’ R D** yap, köşenin sarısı yukarı bakana kadar tekrarla (2 ya da 4 kez). Alt katman bozulur: **korkma**. Sonra **sadece U** ile sıradaki dönük köşeyi sağ öne getir ve devam et. Son köşede alt katman kendiliğinden düzelir."
+              "h": "Son adım: köşeleri çevir",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Sarı üstte kalsın",
+                    "s": "küpü çevirme"
+                  },
+                  {
+                    "t": "Dönük köşe sağ öne"
+                  },
+                  {
+                    "t": "R’ D’ R D, sarı yukarı bakana kadar",
+                    "s": "2 ya da 4 kez"
+                  },
+                  {
+                    "t": "Sadece U ile sıradaki köşe"
+                  }
+                ]
+              },
+              "b": "Arada alt katman bozulur: korkma. Son köşede kendiliğinden düzelir."
             },
             {
               "t": "cube",
@@ -542,17 +691,44 @@
               "ex": "Her adım bir öncekini bozmadan ilerler: bu yüzden sıra önemli."
             },
             {
+              "t": "info",
+              "h": "Yedi adım",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Beyaz artı"
+                  },
+                  {
+                    "t": "Beyaz köşeler"
+                  },
+                  {
+                    "t": "Orta katman"
+                  },
+                  {
+                    "t": "Sarı artı"
+                  },
+                  {
+                    "t": "Sarı kenarlar"
+                  },
+                  {
+                    "t": "Köşe yerleri"
+                  },
+                  {
+                    "t": "Köşe çevirme"
+                  }
+                ]
+              },
+              "b": "Her adım bir öncekini bozmadan ilerler."
+            },
+            {
               "t": "tf",
               "items": [
                 {
                   "s": "Bu yöntemle ilk çözüm genelde 5–10 dakika sürer; bir haftalık pratikle 2 dakikanın altına iner.",
                   "v": true,
                   "ex": "Hız yarışmacıları başka yöntemlerle 10 saniyenin altında çözer, ama hepsi bu katman mantığıyla başladı."
-                },
-                {
-                  "s": "Bir küpü çözmek için hamle sayısını ezberlemek gerekir.",
-                  "v": false,
-                  "ex": "Sadece 6 kısa algoritma ve “hangi durumda hangisi” bilgisi yeter."
                 }
               ]
             },
