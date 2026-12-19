@@ -72,6 +72,33 @@
               "ex": "İnsanlar kümelenmeyi “düzen” sanır. Spotify 2014’te gerçek rastgeleliği bırakıp şarkıları eşit dağıtan bir yönteme geçtiğini anlattı: daha az rastgele ama daha “rastgele görünen”."
             },
             {
+              "t": "info",
+              "h": "Gerçek rastgelelik kümelenir",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🧠",
+                  "t": "İnsanın uydurduğu",
+                  "items": [
+                    "Sık sık değişir",
+                    "Uzun seri koymaz"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🪙",
+                  "t": "Gerçek yazı tura",
+                  "items": [
+                    "Uzun seriler olur",
+                    "Kümeler olur"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "100 atışta 6–7’lik bir seri görmek olağandır. Rastgelelik “düzgün dağılmış” görünmez."
+            },
+            {
               "t": "tf",
               "items": [
                 {
@@ -100,7 +127,14 @@
             {
               "t": "info",
               "h": "Monte Carlo, 1913",
-              "b": "Bir kumarhanede rulet tam **26 kez** üst üste siyah geldi. Oyuncular her turda “artık kırmızı gelir” diye kırmızıya daha çok para yatırdı ve o gece milyonlar kaybetti. Her turda kırmızının şansı aynıydı: 37’de 18."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🎰",
+                "t": "26 kez üst üste siyah",
+                "s": "bir rulet masasında, tek gecede"
+              },
+              "b": "Oyuncular her turda “artık kırmızı gelir” diye kırmızıya yığıldı ve milyonlar kaybetti. Her turda kırmızının şansı aynıydı: 37’de 18."
             },
             {
               "t": "mcq",
@@ -113,6 +147,33 @@
               "a": 0,
               "sh": 1,
               "ex": "Çekilen kart desteye dönmezse kalanların oranı değişir: briçte ve blackjack’te kart saymak bu yüzden işe yarar. Rulet, zar ve her hafta yeniden çekilen piyangoda hafıza yoktur."
+            },
+            {
+              "t": "info",
+              "h": "Hafıza ne zaman vardır?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🎡",
+                  "t": "Rulet, zar, yazı tura",
+                  "items": [
+                    "Her tur sıfırdan",
+                    "Geçmiş etkilemez"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🃏",
+                  "t": "Geri konmayan kartlar",
+                  "items": [
+                    "Çekilen azalır",
+                    "Kalanların oranı değişir"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "Sonuçlar birbirini ancak bir şey tükeniyorsa etkiler."
             },
             {
               "t": "tf",
@@ -134,8 +195,29 @@
           "steps": [
             {
               "t": "info",
-              "h": "36 kare",
-              "b": "İki zar attığında **36 eşit olasılıklı sonuç** vardır: birinci zarın 6 yüzü × ikinci zarın 6 yüzü. 2·5 ile 5·2 ayrı sonuçlardır, çünkü zarlar ayrıdır (birini kırmızı düşün).\n\nBir olayın olasılığı = **o olayı veren sonuçların sayısı ÷ 36**. Aşağıdaki tablo bu 36 sonucu gösteriyor: satır birinci zar, sütun ikinci zar."
+              "h": "36 sonuç",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "6",
+                    "s": "1. zar"
+                  },
+                  {
+                    "t": "6",
+                    "s": "2. zar"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "36",
+                  "s": "eşit olasılıklı sonuç"
+                }
+              },
+              "b": "2·5 ile 5·2 ayrı sonuçtur (birini kırmızı düşün). Olasılık = **olayı veren sonuç sayısı ÷ 36**. Tabloda satır birinci zar, sütun ikinci zar."
             },
             {
               "t": "pqgrid",
@@ -157,8 +239,28 @@
             },
             {
               "t": "info",
-              "h": "Tavlada vurmak",
-              "b": "Tavlada açık pulun, rakibin pulundan **6 hane** ilerideyse rakip seni şöyle vurabilir:\n- Zarlardan biri **6** gelir.\n- İki zarın **toplamı** 6 eder (5·1, 4·2…): pul önce birini, sonra öbürünü oynar.\n- **Çift** gelir ve pul aynı sayıyı 2, 3 ya da 4 kez oynayarak 6’ya varır (3·3, 2·2).\n\nAradaki haneler boş sayılsın."
+              "h": "Tavlada 6 haneden vurulmak",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🎲",
+                    "t": "Biri 6 gelir"
+                  },
+                  {
+                    "e": "➕",
+                    "t": "Toplam 6",
+                    "s": "5·1, 4·2: pul ikisini de oynar"
+                  },
+                  {
+                    "e": "👯",
+                    "t": "Çift",
+                    "s": "3·3, 2·2: aynı sayıyı tekrar oynar"
+                  }
+                ]
+              },
+              "b": "Açık pulun rakibin pulundan 6 hane ilerideyse seni bu üç yoldan vurabilir. Aradaki haneler boş sayılsın."
             },
             {
               "t": "pqgrid",
@@ -181,7 +283,28 @@
             {
               "t": "info",
               "h": "Tersinden say",
-              "b": "“En az bir 6” saymak uzun sürer; tersini saymak kolaydır. Hiç 6 gelmemesi için her zarın 5 yüzden biri gelmesi gerekir: 5 × 5 = 25 sonuç. **En az bir 6 = 36 − 25 = 11.**\n\nAynı fikir kesirle: bir zarda 6 gelmeme olasılığı 5/6. Dört atışta hiç gelmemesi (5/6)⁴. **En az bir = 1 − hiç.**"
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "36",
+                    "s": "bütün sonuçlar"
+                  },
+                  {
+                    "t": "25",
+                    "s": "hiç 6 yok: 5 × 5"
+                  }
+                ],
+                "ops": [
+                  "−"
+                ],
+                "res": {
+                  "t": "11",
+                  "s": "en az bir 6"
+                }
+              },
+              "b": "“En az bir” saymak uzun sürer, tersini saymak kolay. Kesirle de aynı: dört atışta hiç 6 gelmemesi (5/6)⁴. **En az bir = 1 − hiç.**"
             },
             {
               "t": "estimate",
@@ -212,7 +335,26 @@
             {
               "t": "info",
               "h": "Üç kapı",
-              "b": "Bir kapı seçtin. Arabanın yerini bilen sunucu kalan iki kapıdan birini açıp keçiyi gösteriyor. Değiştirmeli misin?\n\n**Değiştirmeliyim.** Çoğu kişi “iki kapı kaldı, yarı yarıya” der. Kendin oyna, sonra 1000 kez çalıştır."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🚪",
+                    "t": "Bir kapı seçersin"
+                  },
+                  {
+                    "e": "🐐",
+                    "t": "Sunucu bir keçi kapısı açar",
+                    "s": "arabanın yerini biliyor"
+                  },
+                  {
+                    "e": "🤔",
+                    "t": "Değiştir ya da kal"
+                  }
+                ]
+              },
+              "b": "Çoğu kişi “iki kapı kaldı, yarı yarıya” der. Önce kendin oyna, sonra 1000 kez çalıştır."
             },
             {
               "t": "monty",
@@ -230,7 +372,24 @@
             {
               "t": "info",
               "h": "100 kapı ile düşün",
-              "b": "100 kapı var, birini seçtin. Sunucu arabanın yerini bilerek kalan 99 kapıdan **98’ini** açıyor, hepsi keçi. Elinde senin kapın ve bir de sunucunun özenle kapalı bıraktığı kapı kaldı. Hangisi daha şüpheli? Senin kapın %1, diğeri %99."
+              "w": "vis",
+              "v": {
+                "type": "split",
+                "items": [
+                  {
+                    "t": "Senin kapın",
+                    "v": 1,
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "Sunucunun kapalı bıraktığı",
+                    "v": 99,
+                    "tone": "good"
+                  }
+                ],
+                "unit": "%"
+              },
+              "b": "100 kapıdan birini seçtin. Sunucu arabanın yerini bilerek 98 keçi kapısını açtı. Hangi kapı daha şüpheli?"
             },
             {
               "t": "mcq",
@@ -255,7 +414,27 @@
             {
               "t": "info",
               "h": "Herhangi iki kişi",
-              "b": "“23 kişilik sınıfta iki kişinin doğum günü aynı mı?” sorusunu duyunca sezgi **benimle aynı gün** doğan birini arar. Ama soru **herhangi iki kişiyi** soruyor.\n\nn kişiden **n × (n − 1) ÷ 2** farklı çift çıkar. Her çiftin ortak günü olma şansı 365’te 1. Çift sayısı kişi sayısından çok daha hızlı büyür."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🙋",
+                  "t": "Sezginin aradığı",
+                  "items": [
+                    "Benimle aynı gün doğan"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "👥",
+                  "t": "Sorunun sorduğu",
+                  "items": [
+                    "Herhangi iki kişi"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "n kişiden **n × (n − 1) ÷ 2** çift çıkar. Her çiftin ortak günü olma şansı 365’te 1; çift sayısı kişi sayısından çok daha hızlı büyür."
             },
             {
               "t": "estimate",
@@ -279,7 +458,28 @@
             {
               "t": "info",
               "h": "Seninle aynı gün",
-              "b": "Soru “**seninle** aynı gün doğan biri” olsaydı çiftler olmazdı: yalnız sen ve her yeni kişi, her biri 365’te 1. Yarı yarıya şans için yaklaşık **253 kişi** gerekir: sınıftaki çift sayısıyla aynı."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "t": "Herhangi iki kişi",
+                  "items": [
+                    "23 kişi yeter",
+                    "253 çift"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "t": "Seninle aynı gün",
+                  "items": [
+                    "~253 kişi gerekir",
+                    "her yeni kişi tek şans"
+                  ],
+                  "tone": "warn"
+                },
+                "mid": "%50 için"
+              },
+              "b": "Soru “seninle” olunca çiftler kalmaz: yalnız sen ve her yeni kişi, her biri 365’te 1."
             },
             {
               "t": "tf",
@@ -307,7 +507,29 @@
             {
               "t": "info",
               "h": "1000 kişiyle düşün",
-              "b": "Bir testin sonucunu yorumlamanın en kolay yolu, yüzdeleri **kişi sayısına** çevirmektir.\n\n1. Kaç kişi gerçekten hasta? (toplam × hastalık oranı)\n2. Hastalardan kaçında test pozitif? (hasta × testin yakalama oranı)\n3. Sağlıklılardan kaçında test yanlışlıkla pozitif? (sağlıklı × yanlış alarm oranı)\n4. Pozitiflerin içinde hastaların payı = hasta ve pozitif ÷ bütün pozitifler."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Kaç kişi hasta?",
+                    "s": "toplam × hastalık oranı"
+                  },
+                  {
+                    "t": "Hastalardan kaçı pozitif?",
+                    "s": "hasta × yakalama oranı"
+                  },
+                  {
+                    "t": "Sağlıklılardan kaçı yanlışlıkla pozitif?",
+                    "s": "sağlıklı × yanlış alarm oranı"
+                  },
+                  {
+                    "t": "Pozitiflerin kaçı gerçekten hasta?",
+                    "s": "hasta ve pozitif ÷ bütün pozitifler"
+                  }
+                ]
+              },
+              "b": "Test sonucunu yorumlamanın en kolay yolu yüzdeleri **kişi sayısına** çevirmek."
             },
             {
               "t": "pqtree",
@@ -369,7 +591,28 @@
             {
               "t": "info",
               "h": "Beklenen değer",
-              "b": "Her sonucu **olasılığı × kazancı** ile çarp ve topla. Rulette kırmızıya 100 TL: 37’de 18 ihtimalle +100, 37’de 19 ihtimalle −100. Ortalama: **her bahiste −2,70 TL**. Tek gece şanslı olabilirsin; yüz bahiste kumarhane neredeyse kesin kazanır."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "18/37 × 100",
+                    "s": "kırmızı gelir"
+                  },
+                  {
+                    "t": "19/37 × 100",
+                    "s": "gelmez"
+                  }
+                ],
+                "ops": [
+                  "−"
+                ],
+                "res": {
+                  "t": "−2,70 TL",
+                  "s": "bahis başına ortalama"
+                }
+              },
+              "b": "Her sonucu **olasılığı × kazancıyla** çarpıp topla. Tek gece şanslı olabilirsin; yüz bahiste kumarhane neredeyse kesin kazanır."
             },
             {
               "t": "estimate",
@@ -381,6 +624,28 @@
               "tol": 1,
               "unit": "TL",
               "ex": "10 milyon × milyonda bir = 10 TL. 50 TL verip ortalama 10 TL alıyorsun: her bilette 40 TL kayıp."
+            },
+            {
+              "t": "info",
+              "h": "Piyango bileti",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Ödediğin",
+                    "v": 50,
+                    "tone": "bad"
+                  },
+                  {
+                    "t": "Ortalama geri dönen",
+                    "v": 10,
+                    "tone": "plain"
+                  }
+                ],
+                "unit": "TL"
+              },
+              "b": "Her bilette ortalama 40 TL kaybedersin. Kazanan birkaç kişiyi duyarsın, kaybeden milyonları duymazsın."
             },
             {
               "t": "mcq",
@@ -403,6 +668,15 @@
           "mins": 8,
           "steps": [
             {
+              "t": "pexp",
+              "kind": "coin",
+              "q": "10 yazı turada aynı yüzün en az 4 kez üst üste gelme olasılığı kaç?",
+              "n": 10,
+              "k": 4,
+              "tol": 12,
+              "ex": "Yaklaşık %46: neredeyse yarı yarıya. Kısa dizilerde bile seri sık."
+            },
+            {
               "t": "mcq",
               "q": "Hangisi daha olası: 6 atışta YYYYYY mi, YTTYTY mi?",
               "o": [
@@ -415,13 +689,28 @@
               "ex": "İkinci dizi “rastgele görünür” ama her belirli dizi eşit olasılıklı. Rastgele görünen diziler çok olduğu için toplamda onlardan biri gelir."
             },
             {
-              "t": "pexp",
-              "kind": "coin",
-              "q": "10 yazı turada aynı yüzün en az 4 kez üst üste gelme olasılığı kaç?",
-              "n": 10,
-              "k": 4,
-              "tol": 12,
-              "ex": "Yaklaşık %46: neredeyse yarı yarıya. Kısa dizilerde bile seri sık."
+              "t": "info",
+              "h": "Her dizi eşit",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "t": "YYYYYY",
+                  "items": [
+                    "64’te 1"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "t": "YTTYTY",
+                  "items": [
+                    "64’te 1"
+                  ],
+                  "tone": "plain"
+                },
+                "mid": "="
+              },
+              "b": "“Karışık görünen” diziler sayıca çok olduğu için daha sık görülür. Ama her belirli dizi aynı olasılıktadır."
             },
             {
               "t": "mcq",
@@ -434,6 +723,31 @@
               "a": 0,
               "sh": 1,
               "ex": "Karşılaştırma olmadan %70 hiçbir şey söylemez: hastalık kendiliğinden de geçiyor olabilir."
+            },
+            {
+              "t": "info",
+              "h": "Kontrol grubu",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "💊",
+                  "t": "İlaç alan 20 kişi",
+                  "items": [
+                    "14 iyileşti"
+                  ],
+                  "tone": "key"
+                },
+                "r": {
+                  "e": "⚪",
+                  "t": "Almayan 20 kişi",
+                  "items": [
+                    "? iyileşti"
+                  ],
+                  "tone": "plain"
+                }
+              },
+              "b": "Etkiyi görmek için iki benzer grubu karşılaştırırsın. Birçok hastalık kendiliğinden de geçer."
             },
             {
               "t": "mcq",
