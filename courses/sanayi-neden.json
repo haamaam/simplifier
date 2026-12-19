@@ -51,8 +51,79 @@
           "steps": [
             {
               "t": "info",
-              "h": "Pamuk nasıl kumaş olur?",
-              "b": "1700’lerde İngiltere’de kumaş çoğunlukla **evlerde** yapılırdı. Bir tüccar ham pamuğu köydeki evlere dağıtır, bir hafta sonra ipliği ve kumaşı toplardı.\n\nİki iş vardı:\n- **Eğirmek:** lifleri bükerek ipliğe çevirmek. Çıkrıkla, tek iplik. Yavaş.\n- **Dokumak:** ipliği tezgâhta kumaşa çevirmek.\n\nBir dokumacıyı beslemek için yaklaşık **dört eğirici** gerekirdi. Bu kurstaki rakamlar bu oranı koruyan basit bir model: bir eğirici günde 1 çile iplik yapar, bir dokumacı günde 4 çileyi 1 top kumaşa çevirir."
+              "h": "Kumaş evde yapılırdı",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🧺",
+                    "t": "Tüccar",
+                    "s": "ham pamuğu evlere dağıtır"
+                  },
+                  {
+                    "e": "🏠",
+                    "t": "Köydeki ev",
+                    "s": "eğirir, dokur"
+                  },
+                  {
+                    "e": "🧺",
+                    "t": "Tüccar",
+                    "s": "kumaşı toplar"
+                  }
+                ]
+              },
+              "b": "1700’lerde İngiltere’de kumaş çoğunlukla evlerde yapılırdı. Tüccar ham pamuğu evlere dağıtır, bir hafta sonra kumaşı toplardı."
+            },
+            {
+              "t": "info",
+              "h": "İki iş: eğirmek ve dokumak",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "☁️",
+                    "t": "Pamuk"
+                  },
+                  {
+                    "e": "🧶",
+                    "t": "Eğirmek",
+                    "s": "lifleri bükerek iplik yapmak"
+                  },
+                  {
+                    "e": "🧵",
+                    "t": "Dokumak",
+                    "s": "ipliği kumaşa çevirmek"
+                  },
+                  {
+                    "e": "🟫",
+                    "t": "Kumaş"
+                  }
+                ]
+              },
+              "b": "Önce pamuk lifleri bükülüp ipliğe çevrilir: buna **eğirmek** denir. Sonra iplik tezgâhta kumaşa çevrilir: **dokumak**."
+            },
+            {
+              "t": "info",
+              "h": "Eğirme yavaştı",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🧶🧶🧶🧶",
+                    "t": "4 eğirici",
+                    "s": "her biri günde 1 çile"
+                  },
+                  {
+                    "e": "🧵",
+                    "t": "1 dokumacı",
+                    "s": "4 çileyi 1 top kumaşa çevirir"
+                  }
+                ]
+              },
+              "b": "Bir dokumacıya yetecek ipliği yapmak için yaklaşık **dört eğirici** gerekirdi. Bu kurstaki rakamlar bu oranı koruyan basit bir model."
             },
             {
               "t": "syflow",
@@ -69,12 +140,56 @@
             {
               "t": "info",
               "h": "Darboğaz",
-              "b": "Zincirin **en yavaş halkası** toplam üretimi belirler. Dokumacı ne kadar hızlı olursa olsun, eğirilmeyen ipliği dokuyamaz.\n\nBu yüzden üretimi artırmanın yolu, en yavaş halkayı hızlandırmaktır. Hızlı halkayı daha da hızlandırmak çoğu zaman hiçbir şey değiştirmez."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🧶",
+                    "t": "Eğirme",
+                    "s": "yavaş: iplik yetişmiyor"
+                  },
+                  {
+                    "e": "🧵",
+                    "t": "Dokuma",
+                    "s": "hızlı ama iplik bekliyor"
+                  },
+                  {
+                    "e": "🟫",
+                    "t": "Kumaş",
+                    "s": "eğirme kadar çıkar"
+                  }
+                ]
+              },
+              "b": "Zincirin **en yavaş halkası** toplam üretimi belirler. Dokumacı ne kadar hızlı olursa olsun, eğrilmemiş ipliği dokuyamaz. Buna **darboğaz** denir."
             },
             {
               "t": "info",
               "h": "Uçan mekik, 1733",
-              "b": "John Kay’in **uçan mekiği** ile mekik tezgâhın içinden bir iple fırlatılır. Dokumacı iki elini uzatıp mekiği karşıya geçirmek zorunda kalmaz; dokuma yaklaşık **iki kat** hızlanır.\n\nModelde artık bir dokumacı günde 2 top dokuyor."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🤲",
+                  "t": "Eski tezgâh",
+                  "items": [
+                    "Mekik elden ele geçer",
+                    "Günde 1 top"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "⚡",
+                  "t": "Uçan mekik",
+                  "items": [
+                    "Mekik iple karşıya fırlatılır",
+                    "Günde 2 top"
+                  ],
+                  "tone": "good"
+                },
+                "mid": "→"
+              },
+              "b": "John Kay’in **uçan mekiği** ile dokumacı mekiği elle geçirmez, bir iple karşıya fırlatır. Dokuma yaklaşık **iki kat** hızlanır."
             },
             {
               "t": "syflow",
@@ -110,8 +225,65 @@
           "steps": [
             {
               "t": "info",
-              "h": "Üç makine",
-              "b": "- **Jenny** (Hargreaves, 1760’ların ortası): tek bir çark birden çok iği döndürür. İlk jenny’ler 8 iğliydi, sonra 80’i geçti. Evde kullanılacak kadar küçüktü.\n- **Su çerçevesi** (Arkwright, 1769): su gücüyle döner, sağlam iplik verir. Bir dereye kurulan büyük bina ister: ilk **fabrikalar** böyle doğdu (Cromford, 1771).\n- **Katır** (Crompton, 1779): ikisini birleştirir, ince ve sağlam iplik.\n\nModelde jenny’li bir eğirici günde 8 çile yapar."
+              "h": "Jenny, 1760’lar",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🎡",
+                "t": "Bir çark, birçok iğ",
+                "s": "önce 8 iğ, sonra 80’den fazla"
+              },
+              "b": "James Hargreaves’in **jenny**’sinde tek bir çark birden çok iği döndürür. Evde kullanılacak kadar küçüktü. Modelde jenny’li bir eğirici günde 8 çile yapar."
+            },
+            {
+              "t": "info",
+              "h": "Su çerçevesi, 1769",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🌊",
+                    "t": "Dere"
+                  },
+                  {
+                    "e": "⚙️",
+                    "t": "Su çarkı"
+                  },
+                  {
+                    "e": "🏭",
+                    "t": "Fabrika",
+                    "s": "Cromford, 1771"
+                  }
+                ]
+              },
+              "b": "Richard Arkwright’ın **su çerçevesi** su gücüyle döner ve sağlam iplik verir. Bir derenin kıyısına büyük bir bina ister: ilk **fabrikalar** böyle doğdu."
+            },
+            {
+              "t": "info",
+              "h": "Katır, 1779",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🎡",
+                    "t": "Jenny",
+                    "s": "ince ama zayıf iplik"
+                  },
+                  {
+                    "e": "⚙️",
+                    "t": "Su çerçevesi",
+                    "s": "sağlam ama kalın"
+                  },
+                  {
+                    "e": "🧶",
+                    "t": "Katır",
+                    "s": "ince ve sağlam"
+                  }
+                ]
+              },
+              "b": "Samuel Crompton’un **katır** adlı makinesi ikisini birleştirdi. Fabrikada bir işçi artık günde onlarca çile iplik eğirebiliyordu."
             },
             {
               "t": "syflow",
@@ -140,12 +312,34 @@
             {
               "t": "info",
               "h": "Dokumacıların altın çağı",
-              "b": "1790’larda iplik bollaşınca el dokumacılarına iş yağdı. Ücretleri yükseldi, binlerce kişi dokumacılığa geçti.\n\nSonra Cartwright’ın **mekanik dokuma tezgâhı** (1785) geliştirildi ve yayıldı. 1830’lara gelindiğinde el dokumacılarının ücretleri çökmüştü: aynı işi buharla dönen tezgâhlar çok daha ucuza yapıyordu.\n\nModelde mekanik tezgâhlı bir işçi günde 8 top dokur."
+              "w": "vis",
+              "v": {
+                "type": "timeline",
+                "items": [
+                  {
+                    "y": "1785",
+                    "t": "Cartwright mekanik dokuma tezgâhını bulur"
+                  },
+                  {
+                    "y": "1790’lar",
+                    "t": "İplik bol: el dokumacılarına iş yağar, ücretler yükselir"
+                  },
+                  {
+                    "y": "1820’ler",
+                    "t": "Buharla dönen tezgâhlar yayılır"
+                  },
+                  {
+                    "y": "1830’lar",
+                    "t": "El dokumacılarının ücretleri çöker"
+                  }
+                ]
+              },
+              "b": "İplik bollaşınca el dokumacılarına iş yağdı. Sonra mekanik tezgâh yayıldı ve 1830’larda el dokumacılarının ücretleri çöktü."
             },
             {
               "t": "syflow",
               "h": "Mekanik tezgâh",
-              "b": "Eğirme de dokuma da makinede. 12 kişiyi böl.",
+              "b": "Eğirme de dokuma da makinede: mekanik tezgâhlı bir işçi günde 8 top dokur. 12 kişiyi böl.",
               "tech": {
                 "spin": 30,
                 "weave": 8
@@ -183,8 +377,78 @@
           "steps": [
             {
               "t": "info",
-              "h": "Bilmek yetmez",
-              "b": "Jenny hem İngiltere’de hem Fransa’da biliniyordu. Fransa’da yavaş yayıldı. O dönemde dünyanın en büyük pamuklu üreticisi olan Hindistan’da neredeyse hiç yayılmadı.\n\nNeden? Bir atölye sahibi için makine bir **hesap**tı:\n- **Kazanç:** makinenin kurtardığı iş günü × o yerdeki günlük ücret.\n- **Maliyet:** parası borçla alınır (faiz) ve makine yıpranır (ömür). Yıllık maliyet = fiyat × (faiz + 1 / ömür).\n\nRakamlar yuvarlak bir model. Ülkeler arasındaki fark, iktisat tarihçisi Robert Allen’in ücret ve fiyat hesaplarındaki tabloya benzer."
+              "h": "Aynı makine, üç ülke",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🇬🇧",
+                    "t": "İngiltere",
+                    "s": "hızla yayıldı"
+                  },
+                  {
+                    "e": "🇫🇷",
+                    "t": "Fransa",
+                    "s": "yavaş yayıldı"
+                  },
+                  {
+                    "e": "🇮🇳",
+                    "t": "Hindistan",
+                    "s": "neredeyse hiç"
+                  }
+                ]
+              },
+              "b": "Jenny hem İngiltere’de hem Fransa’da biliniyordu. O dönemin en büyük pamuklu üreticisi Hindistan’da ise neredeyse hiç kullanılmadı. Neden?"
+            },
+            {
+              "t": "info",
+              "h": "Makinenin kazancı",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Ücret",
+                    "s": "bir günlük"
+                  },
+                  {
+                    "t": "Kurtarılan gün",
+                    "s": "yılda"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "Yıllık kazanç"
+                }
+              },
+              "b": "Makine kaç iş gününü kurtarıyorsa, o günlerin ücreti atölye sahibinin cebinde kalır."
+            },
+            {
+              "t": "info",
+              "h": "Makinenin maliyeti",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Fiyat"
+                  },
+                  {
+                    "t": "Faiz + 1 ÷ ömür",
+                    "s": "borcun faizi ve yıpranma"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "Yıllık maliyet"
+                }
+              },
+              "b": "Makinenin parası borçla alınır; makine de yıllar içinde yıpranır. Kazanç maliyetten büyükse makine **kâr eder**. Rakamlar yuvarlak bir model."
             },
             {
               "t": "sycost",
@@ -222,7 +486,29 @@
             {
               "t": "info",
               "h": "Yüksek ücret, ucuz sermaye",
-              "b": "İngiltere’de ücretler Avrupa’nın çoğundan yüksek, Asya’dan çok yüksekti. Faiz düşük, kömür ucuzdu.\n\nBöyle bir yerde **emek kurtaran, sermaye ve enerji kullanan** makineler kâr eder. Hindistan’da işçi ucuzdu: aynı makineyi almak, işçi çalıştırmaktan pahalıydı. Sorun bilgi eksikliği değil, hesaptı."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "unit": "birim",
+                "items": [
+                  {
+                    "t": "İngiltere",
+                    "v": 10,
+                    "tone": "key"
+                  },
+                  {
+                    "t": "Fransa",
+                    "v": 6,
+                    "tone": "warn"
+                  },
+                  {
+                    "t": "Hindistan",
+                    "v": 2.5,
+                    "tone": "plain"
+                  }
+                ]
+              },
+              "b": "Günlük ücretler: İngiltere’de işçi pahalı, faiz düşük, kömür ucuzdu. Böyle bir yerde emeği kurtaran makine kâr eder. Sorun bilgi eksikliği değil, hesaptı."
             },
             {
               "t": "estimate",
@@ -261,7 +547,29 @@
             {
               "t": "info",
               "h": "Eşik fiyatı",
-              "b": "Makineler her on yılda iyileşti ve ucuzladı: daha çok iğ, demir parçalar, makine yapan makineler.\n\nBir ülkede makine, fiyatı bir **eşiğin** altına inince kâr etmeye başlar. Eşik, o ülkenin ücretine ve faizine bağlıdır: ücret ne kadar düşükse makinenin o kadar ucuzlaması gerekir."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "💷",
+                  "t": "Yüksek ücret",
+                  "items": [
+                    "Eşik yüksek",
+                    "Pahalı makine bile kâr eder"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "🪙",
+                  "t": "Düşük ücret",
+                  "items": [
+                    "Eşik düşük",
+                    "Makine çok ucuzlamalı"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Makineler her on yılda ucuzladı. Bir ülkede makine, fiyatı bir **eşiğin** altına inince kâr etmeye başlar. Ücret ne kadar düşükse eşik o kadar aşağıdadır."
             },
             {
               "t": "sycost",
@@ -336,7 +644,55 @@
             {
               "t": "info",
               "h": "Sanayi nasıl yayıldı?",
-              "b": "19. yüzyılda makineler ucuzladıkça eşik birer birer aşıldı: Belçika, Fransa, ABD, Almanya, yüzyılın sonunda Japonya sanayileşti.\n\nHindistan’da ise tersi oldu. İngiliz fabrikalarının ucuz kumaşı el dokumacılarını geride bıraktı. 1700’lerde dünyaya pamuklu satan ülke, 1800’lerde İngiliz kumaşı alır hâle geldi."
+              "w": "vis",
+              "v": {
+                "type": "timeline",
+                "items": [
+                  {
+                    "y": "1760’lar",
+                    "t": "İngiltere"
+                  },
+                  {
+                    "y": "1800’ler",
+                    "t": "Belçika"
+                  },
+                  {
+                    "y": "1830–1870",
+                    "t": "Fransa, ABD, Almanya"
+                  },
+                  {
+                    "y": "1870 sonrası",
+                    "t": "Japonya"
+                  }
+                ]
+              },
+              "b": "Makineler ucuzladıkça eşik birer birer aşıldı ve sanayi başka ülkelere yayıldı. Yıllar yaklaşık."
+            },
+            {
+              "t": "info",
+              "h": "Hindistan’ın kaybı",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🇮🇳",
+                  "t": "1700’ler",
+                  "items": [
+                    "Dünyaya pamuklu satıyor"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "🇮🇳",
+                  "t": "1800’ler",
+                  "items": [
+                    "İngiliz fabrika kumaşı alıyor"
+                  ],
+                  "tone": "bad"
+                },
+                "mid": "→"
+              },
+              "b": "Hindistan’da tersi oldu: İngiliz fabrikalarının ucuz kumaşı el dokumacılarını geride bıraktı."
             },
             {
               "t": "mcq",
@@ -361,12 +717,92 @@
             {
               "t": "info",
               "h": "Newcomen, 1712",
-              "b": "İlk işe yarar buhar makinesi, maden ocaklarından **su pompalamak** için yapıldı. Silindire buhar dolar, soğuk su püskürtülür, buhar yoğuşur ve hava basıncı pistonu iter.\n\nHer vuruşta silindir soğuyup yeniden ısındığı için **çok kömür** yakar. Ama kömür ocağının başında, satılamayan ufak kömür neredeyse bedavaydı."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "♨️",
+                    "t": "Buhar silindire dolar"
+                  },
+                  {
+                    "e": "💧",
+                    "t": "Soğuk su püskürtülür",
+                    "s": "buhar yoğuşur"
+                  },
+                  {
+                    "e": "⬇️",
+                    "t": "Hava pistonu iter"
+                  },
+                  {
+                    "e": "⛏️",
+                    "t": "Madenden su çekilir"
+                  }
+                ]
+              },
+              "b": "İlk işe yarar buhar makinesi, maden ocaklarından su çekmek için yapıldı. Her vuruşta silindir soğuyup yeniden ısındığı için çok kömür yakardı."
+            },
+            {
+              "t": "info",
+              "h": "Ocağın başında kömür bedava",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "⛏️",
+                "t": "Satılamayan ufak kömür",
+                "s": "kömür ocağının başında neredeyse bedava"
+              },
+              "b": "Bu kadar kömür yakmak, kömür ocağının başında dert değildi: satılamayan ufak kömür neredeyse bedavaydı."
             },
             {
               "t": "info",
               "h": "Watt, 1769",
-              "b": "James Watt buharı **ayrı bir kapta** yoğuşturdu: silindir hep sıcak kaldı, aynı iş için yaklaşık **dörtte bir kömür** yetti. 1775’ten sonra Matthew Boulton’la ortak oldular.\n\nMakineyi satmak yerine bir **pay** aldılar: Newcomen makinesine göre tasarruf edilen kömür parasının **üçte biri**, yıllarca. 1780’lerde makineye döner hareket eklendi: artık fabrikaları da döndürebiliyordu."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "t": "Newcomen",
+                  "items": [
+                    "Silindir her vuruşta soğur",
+                    "4 ton kömür"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "t": "Watt",
+                  "items": [
+                    "Ayrı yoğuşturucu: silindir hep sıcak",
+                    "1 ton kömür"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "James Watt buharı **ayrı bir kapta** yoğuşturdu. Silindir hep sıcak kaldı; aynı iş için yaklaşık **dörtte bir** kömür yetti."
+            },
+            {
+              "t": "info",
+              "h": "Boulton ve Watt’ın payı",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Kurtarılan kömür parası",
+                    "s": "Newcomen’e göre"
+                  },
+                  {
+                    "t": "1/3"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "Boulton ve Watt’ın payı",
+                  "s": "her yıl"
+                }
+              },
+              "b": "Watt 1775’te Matthew Boulton’la ortak oldu. Makineyi satmak yerine her yıl pay aldılar. 1780’lerde makine fabrikaları da döndürmeye başladı."
             },
             {
               "t": "systeam",
@@ -405,7 +841,33 @@
             {
               "t": "info",
               "h": "Kömür haritası",
-              "b": "Watt makinesinin ilk büyük müşterileri **Cornwall’ın** kalay ve bakır madenleriydi: derin, sulu ve kömürü uzaktan gelen. Kömür ocaklarında Newcomen makineleri onlarca yıl daha çalıştı. Akarsuyu olan fabrikalar uzun süre su çarkıyla döndü.\n\nBuhar, ancak kömür ucuzladıkça ve makineler verimlendikçe her yere yayıldı. İngiltere’nin kömürü yüzeye yakın ve ucuzdu; bu, başka ülkelerin taşıyamadığı bir avantajdı."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "⛏️",
+                    "t": "Kömür ocağı",
+                    "s": "Newcomen"
+                  },
+                  {
+                    "e": "🪨",
+                    "t": "Cornwall madeni",
+                    "s": "Watt"
+                  },
+                  {
+                    "e": "🌊",
+                    "t": "Dere kıyısı",
+                    "s": "su çarkı"
+                  },
+                  {
+                    "e": "🐴",
+                    "t": "Kömürü pahalı kent",
+                    "s": "beygir"
+                  }
+                ]
+              },
+              "b": "Watt’ın ilk büyük müşterileri, kömürü uzaktan gelen Cornwall madenleriydi. Buhar ancak kömür ucuzladıkça her yere yayıldı."
             },
             {
               "t": "estimate",
@@ -428,8 +890,50 @@
           "steps": [
             {
               "t": "info",
+              "h": "Kömür yolda pahalanıyordu",
+              "w": "vis",
+              "v": {
+                "type": "split",
+                "unit": "birim",
+                "items": [
+                  {
+                    "t": "Ocakta kömür",
+                    "v": 3,
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "Yolla taşıma",
+                    "v": 4,
+                    "tone": "bad"
+                  }
+                ]
+              },
+              "b": "Worsley’deki kömür ocakları Manchester’a yalnız 10 km uzaktı. Ama kömür at sırtında, bozuk yollardan gidiyordu: taşıma kömürün kendisinden pahalıydı."
+            },
+            {
+              "t": "info",
               "h": "Bridgewater Kanalı, 1761",
-              "b": "Worsley’deki kömür ocakları Manchester’a yalnızca 10 km kadar uzaktı. Ama kömür at sırtında ya da bozuk yollarda arabayla gidiyordu; taşıma parası kömürün kendisinden pahalıydı.\n\nBridgewater Dükü, mühendis James Brindley’ye ocaktan kente bir **kanal** açtırdı. Yolda bir at bir tonu zor çekerken, kanalda bir mavnayla **30 ton kadar** çekebilir."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🐴",
+                  "t": "Yolda",
+                  "items": [
+                    "Bir at ~1 ton çeker"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🛶",
+                  "t": "Kanalda",
+                  "items": [
+                    "Bir at mavnayla ~30 ton çeker"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Bridgewater Dükü, mühendis James Brindley’ye ocaktan kente bir **kanal** açtırdı."
             },
             {
               "t": "estimate",
@@ -463,7 +967,26 @@
             {
               "t": "info",
               "h": "Kanaldan demiryoluna",
-              "b": "1790’larda İngiltere’de bir **kanal çılgınlığı** yaşandı: yüzlerce kilometre kanal açıldı. 1830’da **Liverpool–Manchester** demiryolu açıldı: buharlı lokomotifle yük ve yolcu taşıyan ilk şehirlerarası hat.\n\nTaşıma ucuzladıkça kömür her fabrikaya, pamuk limandan iplikhaneye, kumaş dünyaya ulaştı."
+              "w": "vis",
+              "v": {
+                "type": "timeline",
+                "items": [
+                  {
+                    "y": "1761",
+                    "t": "Bridgewater Kanalı"
+                  },
+                  {
+                    "y": "1790’lar",
+                    "t": "Kanal çılgınlığı: yüzlerce kilometre kanal"
+                  },
+                  {
+                    "y": "1830",
+                    "e": "🚂",
+                    "t": "Liverpool–Manchester demiryolu"
+                  }
+                ]
+              },
+              "b": "1830’da açılan Liverpool–Manchester hattı, buharlı lokomotifle yük ve yolcu taşıyan ilk şehirlerarası demiryoluydu. Taşıma ucuzladıkça kömür her fabrikaya ulaştı."
             },
             {
               "t": "order",
@@ -494,13 +1017,100 @@
           "steps": [
             {
               "t": "info",
-              "h": "Saat, zil, ceza",
-              "b": "Evde dokuyan biri işine kendi saatinde başlardı. Fabrikada iş **zille** başlar, geç kalana ceza kesilir, herkes makinenin hızında çalışır. Gürültü, pamuk tozu, korumasız kayışlar vardı.\n\nİşçilerin büyük bölümü **çocuk ve kadındı**: ücretleri düşüktü, küçük eller makinelerin altına girebiliyordu. Günde 12–14 saat sıradandı."
+              "h": "Evden fabrikaya",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🏠",
+                  "t": "Evde",
+                  "items": [
+                    "İşe kendi saatinde başlarsın",
+                    "Aileyle birlikte"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🏭",
+                  "t": "Fabrikada",
+                  "items": [
+                    "İş zille başlar",
+                    "Geç kalana ceza",
+                    "Makinenin hızında"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Fabrikada iş zille başlar, geç kalana ceza kesilir, herkes makinenin hızında çalışır. Gürültü, pamuk tozu ve korumasız kayışlar vardı."
+            },
+            {
+              "t": "info",
+              "h": "Kimler çalışıyordu?",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "👧",
+                    "t": "Çocuklar",
+                    "s": "ucuz, küçük eller"
+                  },
+                  {
+                    "e": "👩",
+                    "t": "Kadınlar",
+                    "s": "düşük ücret"
+                  },
+                  {
+                    "e": "⏱️",
+                    "t": "12–14 saat",
+                    "s": "sıradan bir gün"
+                  }
+                ]
+              },
+              "b": "İşçilerin büyük bölümü çocuk ve kadındı: ücretleri düşüktü, küçük eller makinelerin altına girebiliyordu."
             },
             {
               "t": "info",
               "h": "1833 Fabrika Yasası",
-              "b": "Tekstil fabrikaları için:\n- **9 yaşından küçük** çalıştırılamaz.\n- **9–13 yaş:** günde en çok 9 saat, haftada en çok 48 saat; ayrıca günde 2 saat okul.\n- **13–18 yaş:** günde en çok 12 saat.\n- **18 yaş altına gece** çalışması yasak.\n- **Yetişkinler** için sınır yok.\n\nYasayı denetlemek için dört müfettiş atandı."
+              "w": "vis",
+              "v": {
+                "type": "scale",
+                "min": 0,
+                "max": 30,
+                "unit": "yaş",
+                "ticks": [
+                  9,
+                  13,
+                  18
+                ],
+                "zones": [
+                  {
+                    "a": 0,
+                    "b": 9,
+                    "t": "yasak",
+                    "tone": "bad"
+                  },
+                  {
+                    "a": 9,
+                    "b": 13,
+                    "t": "9 saat + okul",
+                    "tone": "warn"
+                  },
+                  {
+                    "a": 13,
+                    "b": 18,
+                    "t": "12 saat",
+                    "tone": "blue"
+                  },
+                  {
+                    "a": 18,
+                    "b": 30,
+                    "t": "sınır yok",
+                    "tone": "plain"
+                  }
+                ]
+              },
+              "b": "Tekstil fabrikalarında: 9 yaş altı çalışamaz. 9–13 yaş günde en çok 9, haftada 48 saat ve günde 2 saat okul. 13–18 yaş günde en çok 12 saat. 18 yaş altına gece çalışması yasak."
             },
             {
               "t": "fmsort",
@@ -581,8 +1191,38 @@
             },
             {
               "t": "info",
-              "h": "Kâğıtta ve gerçekte",
-              "b": "Dört müfettiş binlerce fabrikayı denetliyordu. Doğum kaydı 1837’de zorunlu olana kadar yaş belgeleri kolayca uydurulabiliyordu.\n\nYine de bir ilkti: devlet ilk kez fabrikanın içine girip işvereni denetledi. Ardından 1847’de kadınlar ve gençler için günde 10 saat sınırı geldi. Bugünkü çalışma saatleri, iş güvenliği ve çocuk işçiliği yasaklarının kökü bu tartışmalara dayanır."
+              "h": "Dört müfettiş",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🕵️",
+                "t": "4 müfettiş",
+                "s": "binlerce fabrika"
+              },
+              "b": "Yasayı dört müfettiş denetliyordu. Doğum kaydı 1837’de zorunlu olana kadar yaş belgeleri kolayca uydurulabiliyordu."
+            },
+            {
+              "t": "info",
+              "h": "Yine de bir ilkti",
+              "w": "vis",
+              "v": {
+                "type": "timeline",
+                "items": [
+                  {
+                    "y": "1833",
+                    "t": "Fabrika Yasası: devlet fabrikanın içine girer"
+                  },
+                  {
+                    "y": "1837",
+                    "t": "Doğum kaydı zorunlu"
+                  },
+                  {
+                    "y": "1847",
+                    "t": "Kadınlar ve gençler için günde 10 saat"
+                  }
+                ]
+              },
+              "b": "Devlet ilk kez fabrikanın içine girip işvereni denetledi. Bugünkü çalışma saatlerinin ve çocuk işçiliği yasaklarının kökü bu tartışmalardır."
             }
           ]
         },
@@ -594,8 +1234,39 @@
           "steps": [
             {
               "t": "info",
+              "h": "Üretim arttı, ücret durdu",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "unit": "",
+                "items": [
+                  {
+                    "t": "İşçi başına üretim",
+                    "v": 46,
+                    "l": "+%46",
+                    "tone": "key"
+                  },
+                  {
+                    "t": "Gerçek ücret",
+                    "v": 12,
+                    "l": "+%12",
+                    "tone": "bad"
+                  }
+                ]
+              },
+              "b": "1780–1840 arasında işçi başına üretim yaklaşık %46 arttı, gerçek ücret yalnız %12 (Robert Allen’in hesabı). **Gerçek ücret**: fiyatlar hesaba katılınca ücretin alabildiği."
+            },
+            {
+              "t": "info",
               "h": "Engels duraklaması",
-              "b": "Sanayi Devrimi zenginliği artırdı ama işçinin ilk altmış yılı iyi geçmedi. Robert Allen’in hesabına göre 1780–1840 arasında **işçi başına üretim yaklaşık %46** arttı, **gerçek ücret yalnız yaklaşık %12**.\n\nFriedrich Engels 1845’te Manchester işçilerinin yoksulluğunu anlatan bir kitap yazdı. Bu döneme onun adıyla **Engels duraklaması** denir."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "📕",
+                "t": "Engels, 1845",
+                "s": "Manchester işçilerinin yoksulluğu"
+              },
+              "b": "Friedrich Engels 1845’te Manchester işçilerinin yoksulluğunu anlatan bir kitap yazdı. Bu döneme onun adıyla **Engels duraklaması** denir."
             },
             {
               "t": "estimate",
@@ -611,7 +1282,24 @@
             {
               "t": "info",
               "h": "Fark nereye gitti?",
-              "b": "Kâr payı büyüdü. Fabrika sahipleri bu kârın çoğunu **yeni makinelere ve fabrikalara** yatırdı: üretim bu yüzden hızlanarak arttı.\n\n1840’tan sonra ücretler üretime yetişmeye başladı. Sendikalar, fabrika yasaları ve oy hakkının genişlemesi bu dönemde güç kazandı."
+              "w": "vis",
+              "v": {
+                "type": "split",
+                "items": [
+                  {
+                    "t": "Ücret",
+                    "v": 67,
+                    "tone": "good"
+                  },
+                  {
+                    "t": "Kâr ve kira",
+                    "v": 79,
+                    "tone": "key"
+                  }
+                ],
+                "unit": "birim"
+              },
+              "b": "1840’ta 146 birimlik üretimin yarıdan fazlası kâra gitti. Fabrika sahipleri kârın çoğunu yeni makinelere yatırdı. 1840’tan sonra ücretler üretime yetişmeye başladı."
             },
             {
               "t": "fmsort",
