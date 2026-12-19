@@ -26,6 +26,7 @@ let PQX_ = null; const PQX = () => PQX_ ||= (() => { const src = readFileSync(ne
 let CKK_ = null; const CKK = () => CKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/coffee.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*CKCORE*/'), src.indexOf('/*CKCORE-END*/')) + ';return {ckSim,ckBot,ckJudge};')(); })();
 let YKK_ = null; const YKK = () => YKK_ ||= (() => { const src = readFileSync(new URL('../src/mods/yelken.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*YKCORE*/'), src.indexOf('/*YKCORE-END*/')) + ';return {ykSim,ykGive,ykName,ykWrap,YKNAMES};')(); })();
 let VBK_ = null; const VBK = () => VBK_ ||= (() => { const src = readFileSync(new URL('../src/mods/veba.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*VBCORE*/'), src.indexOf('/*VBCORE-END*/')) + ';return {vbR,vbGrowBest,vbPortAns,vbWageAns,vbWage};')(); })();
+let BBK_ = null; const BBK = () => BBK_ ||= (() => { const src = readFileSync(new URL('../src/mods/buhran.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*BBCORE*/'), src.indexOf('/*BBCORE-END*/')) + ';return {bbLev,bbLevAns,bbRun,bbRunAns};')(); })();
 let DMK_ = null; const DMK = () => DMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/dama.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*DMCORE*/'), src.indexOf('/*DMCORE-END*/')) + ';return {dmMoves,dmApply,dmCheck};')(); })();
 let PXK_ = null; const PXK = () => PXK_ ||= (() => { const src = readFileSync(new URL('../src/mods/photo.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*PXCORE*/'), src.indexOf('/*PXCORE-END*/')) + ';return {pxOk,PXRNG};')(); })();
 let QLK_ = null; const QLK = () => QLK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sql.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*QLCORE*/'), src.indexOf('/*QLCORE-END*/')) + ';return {QLDB,qlRun,qlSame,qlCols};')(); })();
@@ -34,7 +35,7 @@ let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(ne
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun']);
 const MODSRC = readdirSync(new URL('../src/mods/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => readFileSync(new URL('../src/mods/' + f, import.meta.url), 'utf8')).join('\n');
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', ...[...MODSRC.matchAll(/^W\.(\w+)=/gm)].map(m => m[1])]);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
@@ -561,6 +562,17 @@ function checkStep(where, s) {
       if (!isStr(s.h) || !isStr(s.b) || !Array.isArray(s.rivals) || s.rivals.length < 2 || !(s.pool > 0 && s.need > 0 && s.step > 0)) { err(where, 'vbwage: alanlar'); break; }
       if (VBK().vbWageAns(s) == null) err(where, 'vbwage: hiçbir ücret yetmiyor');
       break; }
+    case 'bblev': {
+      if (!isStr(s.h) || !isStr(s.b) || !Array.isArray(s.path) || s.path.length < 3 || !['reach', 'survive'].includes(s.goal)) { err(where, 'bblev: alanlar'); break; }
+      const a = BBK().bbLevAns(s); if (a == null) err(where, 'bblev: cevap yok'); else if (s.goal === 'reach' && a === s.kmin) err(where, 'bblev: borçsuz da hedefe varılıyor');
+      break; }
+    case 'bbrun': {
+      const K = BBK(), m = s.mode || 'reserve';
+      if (!isStr(s.h) || !isStr(s.b) || !(s.shock > 0) || !(s.cap > 0)) { err(where, 'bbrun: alanlar'); break; }
+      if (m === 'reserve' && K.bbRunAns(s) == null) err(where, 'bbrun: hiçbir oran yetmiyor');
+      if (m === 'tools') { if (!Array.isArray(s.tools) || !Array.isArray(s.sol)) err(where, 'bbrun: tools/sol'); else { if (K.bbRun(s, s.r, s.sol).fail) err(where, 'bbrun: sol batıyor'); if (!K.bbRun(s, s.r, []).fail) err(where, 'bbrun: önlemsiz de ayakta'); } }
+      if (m !== 'reserve' && !(s.r >= 0)) err(where, 'bbrun: r');
+      break; }
     case 'fmsort': {
       const ks = (s.bins || []).map(b => b.k);
       if (ks.length < 2 || !Array.isArray(s.items) || s.items.length < 4) { err(where, 'fmsort: bins/items'); break; }
@@ -824,7 +836,7 @@ for (const c of loaded.courses) {
   if (!isStr(c.icon)) err(where, 'icon gerekli');
   if (!(c.review || []).length) warn(where, 'tekrar kartı (r:) yok');
   if (!THEMES.has(c.theme)) err(where, `bilinmeyen tema "${c.theme}"`);
-  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'darbuka', 'greek', 'hangul', 'kana', 'hydro', 'drift', 'band', 'germany', 'oto', 'yelken', 'sanayi', 'veba', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
+  if (!['kit', 'cam', 'chess', 'soap', 'aid', 'money', 'piano', 'drive', 'sky', 'bread', 'coffee', 'circuit', 'mental', 'memory', 'breath', 'sheet', 'phish', 'prob', 'cube', 'color', 'robot', 'sudoku', 'ferment', 'tavla', 'cyr', 'haggle', 'sql', 'photo', 'dama', 'darbuka', 'greek', 'hangul', 'kana', 'hydro', 'drift', 'band', 'germany', 'oto', 'yelken', 'sanayi', 'veba', 'buhran', 'none'].includes(c.hero)) err(where, `hero bilinmiyor: "${c.hero}"`);
   (c.review || []).forEach((r, i) => { if (!isStr(r.k) || !isStr(r.v)) err(`${where}.review[${i}]`, 'k ve v gerekli'); });
   if (dupes((c.review || []).map(r => r.k)).length) err(where, 'tekrar kartlarında aynı k iki kez: ilerleme bu anahtarla saklanır');
   const lessonIds = [];

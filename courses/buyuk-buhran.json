@@ -1,0 +1,944 @@
+{
+ "id": "buyuk-buhran",
+ "title": "1929 Büyük Buhran",
+ "sub": "Borçla şişen bir borsa, sırf söylenti yüzünden batan bankalar, her yıl ağırlaşan borçlar. Kaldıraçla hisse al, bir bankayı paniğe karşı yönet; bugün mevduat sigortasının neden var olduğunu gör.",
+ "cat": "kultur",
+ "icon": "📉",
+ "theme": "kahve",
+ "hero": "buhran",
+ "flag": true,
+ "review": [
+  {
+   "k": "Kaldıraç",
+   "v": "Borçla yatırım kazancı da kaybı da katlar. Düşüşte aracı kurum seni dipten önce zorla satar."
+  },
+  {
+   "k": "Banka paniği",
+   "v": "Bankalar mevduatın küçük bir kısmını kasada tutar. Herkes aynı anda gelirse sağlam banka da batar: söylenti kendini doğrular."
+  },
+  {
+   "k": "Son çare",
+   "v": "Merkez bankası paniğe düşen bankaya kredilerine karşılık nakit verirse banka ucuza satmak zorunda kalmaz. 1930–33’te bu yapılmadı; yaklaşık 9.000 banka battı."
+  },
+  {
+   "k": "Deflasyon",
+   "v": "Fiyatlar düşünce borç ağırlaşır: aynı taksit için daha çok mal satman gerekir."
+  },
+  {
+   "k": "Altın",
+   "v": "Altın standardını erken bırakan ülkeler daha erken toparlandı: İngiltere 1931, ABD 1933, Fransa 1936."
+  },
+  {
+   "k": "1933",
+   "v": "Bankalar bir hafta kapatıldı, mevduat sigortası kuruldu; koşular durdu."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Çöküş",
+   "desc": "Borçla şişen borsa ve sırf panikten batan bankalar.",
+   "lessons": [
+    {
+     "id": "borsa",
+     "title": "Borçla alınan hisseler",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Yükseliş ve çöküş",
+       "w": "vis",
+       "v": {
+        "type": "timeline",
+        "items": [
+         {
+          "y": "1920’ler",
+          "e": "📈",
+          "t": "Borsa yıllarca yükselir; herkes hisse alır"
+         },
+         {
+          "y": "Eyl 1929",
+          "e": "🏔️",
+          "t": "Zirve"
+         },
+         {
+          "y": "24–29 Eki 1929",
+          "e": "📉",
+          "t": "Kara Perşembe, Kara Salı: panik satışı"
+         },
+         {
+          "y": "Tem 1932",
+          "e": "🕳️",
+          "t": "Dip: zirvenin %89 altında"
+         }
+        ]
+       },
+       "b": "Yükselişin önemli bir kısmı borçla alınan hisselerden geliyordu. Bazen hisse fiyatının yalnızca %10’unu peşin ödemek yetiyordu."
+      },
+      {
+       "t": "info",
+       "h": "Kaldıraç",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "1.000 $",
+          "s": "senin paran"
+         },
+         {
+          "t": "4.000 $",
+          "s": "borç"
+         }
+        ],
+        "ops": [
+         "+"
+        ],
+        "res": {
+         "t": "5.000 $ hisse",
+         "s": "5× kaldıraç"
+        }
+       },
+       "b": "Hisseler %10 artarsa 500 $ kazanırsın: kendi paranın %50’si. Borç, kazancı beş katına çıkarır."
+      },
+      {
+       "t": "bblev",
+       "h": "Yükselişte borç",
+       "b": "Ocak 1928’de 1.000 dolarınla borsaya giriyorsun. Eylül 1929’a kadar paranı en az **3.000 $** yapmak istiyorsun. En az kaç kat kaldıraç gerekir?",
+       "path": [
+        [
+         "Oca 28",
+         200
+        ],
+        [
+         "Haz 28",
+         210
+        ],
+        [
+         "Oca 29",
+         300
+        ],
+        [
+         "Eyl 29",
+         381
+        ]
+       ],
+       "goal": "reach",
+       "x": 3000,
+       "kmin": 1,
+       "kmax": 5,
+       "step": 0.5,
+       "ex": "Borçsuz paran 1.905 $ olurdu. 2,5× kaldıraçla 3.262 $. Çok parlak görünüyor; ama hikâye burada bitmiyor."
+      },
+      {
+       "t": "info",
+       "h": "Kaldıraç iki yöne keser",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "📈",
+         "t": "Fiyat %10 artarsa",
+         "items": [
+          "5× kaldıraçla +%50"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "📉",
+         "t": "Fiyat %10 düşerse",
+         "items": [
+          "5× kaldıraçla −%50",
+          "Aracı kurum seni zorla satabilir"
+         ],
+         "tone": "bad"
+        }
+       },
+       "b": "Paran hisselerin değerinin belli bir oranının altına inerse aracı kurum hisselerini satar ve borcunu alır. Buna **teminat çağrısı** (margin call) denir."
+      },
+      {
+       "t": "bblev",
+       "h": "Aynı yatırım, 1932’ye kadar",
+       "b": "Paranın değeri hisselerin %10’unun altına inerse zorla satılırsın. 1932’nin dibine kadar zorla satılmadan dayanabileceğin **en yüksek** kaldıraç ne?",
+       "path": [
+        [
+         "Oca 28",
+         200
+        ],
+        [
+         "Haz 28",
+         210
+        ],
+        [
+         "Oca 29",
+         300
+        ],
+        [
+         "Eyl 29",
+         381
+        ],
+        [
+         "Kas 29",
+         199
+        ],
+        [
+         "Nis 30",
+         294
+        ],
+        [
+         "Ara 30",
+         165
+        ],
+        [
+         "Ara 31",
+         78
+        ],
+        [
+         "Tem 32",
+         41
+        ]
+       ],
+       "goal": "survive",
+       "kmin": 1,
+       "kmax": 5,
+       "step": 0.5,
+       "ex": "Ancak borçsuz dayanılıyordu; o da paranın %80’ini kaybederek. Borçla alanlar dibi göremeden satıldı, bazıları aracı kuruma borçlu çıktı."
+      },
+      {
+       "t": "info",
+       "h": "Dipten sonra",
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "⏳",
+        "t": "Endeks 1929 zirvesine ancak 1954’te döndü",
+        "s": "25 yıl"
+       },
+       "b": "Zorla satılan kişi o geri dönüşü hiç göremedi. Borçsuz yatırımcı en azından beklemeyi seçebildi."
+      }
+     ]
+    },
+    {
+     "id": "banka",
+     "title": "Bankaya koşu",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Banka parayı kasada tutmaz",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "💵",
+          "t": "Mevduat: 100"
+         },
+         {
+          "e": "🏦",
+          "t": "Kasada küçük bir kısmı"
+         },
+         {
+          "e": "🏠",
+          "t": "Gerisi kredi",
+          "s": "ev, tarla, dükkân"
+         }
+        ]
+       },
+       "b": "Banka senin paranı başkasına kredi olarak verir; faizden kazanır. Krediyi bir günde geri çağıramaz."
+      },
+      {
+       "t": "info",
+       "h": "Kasadaki paranın bedeli",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🔒",
+         "t": "Kasada çok nakit",
+         "items": [
+          "Paniğe dayanır",
+          "Az kâr"
+         ],
+         "tone": "blue"
+        },
+        "r": {
+         "e": "💸",
+         "t": "Kasada az nakit",
+         "items": [
+          "Çok kâr",
+          "Paniğe açık"
+         ],
+         "tone": "warn"
+        }
+       },
+       "b": "Kasası yetmeyen banka kredilerini acele satar. Acele satılan kredi değerinin altında gider; aradaki fark bankanın sermayesinden çıkar."
+      },
+      {
+       "t": "bbrun",
+       "mode": "reserve",
+       "h": "Söylenti",
+       "b": "Kasabada “banka batıyor” söylentisi var: ilk gün mevduatın %15’i çekilecek. Kasa yetmezse kredileri değerinin %70’ine satarsın. Batmamak için kasada en az ne kadar nakit tutmalısın?",
+       "shock": 0.15,
+       "cap": 8,
+       "days": 5,
+       "ex": "Kasa yetince ertesi gün korku yatışıyor. Kasa yetmeyip kredi satıldığında zarar haberi korkuyu büyütüyor."
+      },
+      {
+       "t": "info",
+       "h": "Söylenti kendini doğrular",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🗣️",
+          "t": "Söylenti"
+         },
+         {
+          "e": "🧍🧍🧍",
+          "t": "Kuyruk"
+         },
+         {
+          "e": "🏷️",
+          "t": "Banka kredileri ucuza satar"
+         },
+         {
+          "e": "💥",
+          "t": "Zarar: söylenti doğru çıkar"
+         }
+        ]
+       },
+       "b": "Banka söylenti başlamadan önce sağlamdı. Onu batıran, herkesin aynı anda gelmesiydi."
+      },
+      {
+       "t": "mcq",
+       "q": "Sağlam bildiğin bankanın önünde uzun bir kuyruk var. İnsanlar neden yine de parasını çekmeye koşar?",
+       "o": [
+        "Son gelene para kalmayabilir; kimse son olmak istemez",
+        "Banka faiz ödemeyi bıraktığı için",
+        "Kanun çekmeyi zorunlu kıldığı için"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Bankanın sağlam olup olmaması değil, başkalarının ne yapacağı önemli hâle gelir. Panik bu yüzden bulaşıcıdır."
+      }
+     ]
+    },
+    {
+     "id": "panik",
+     "title": "Sağlam banka da batar",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "1930–1933",
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "🏚️",
+        "t": "Yaklaşık 9.000 Amerikan bankası battı",
+        "s": "mevduat sahipleri birikimini kaybetti"
+       },
+       "b": "Batan bankaların birçoğu sağlam bankalardı; komşu bankanın batışı onlarda da kuyruk başlattı."
+      },
+      {
+       "t": "bbrun",
+       "mode": "watch",
+       "h": "Bir sabah",
+       "b": "Bu banka sağlam: kredileri iyi, sermayesi var, kasada %10 nakit. Ama bir sabah mevduatın %30’u çekilmek isteniyor. İzle.",
+       "r": 10,
+       "shock": 0.3,
+       "cap": 8,
+       "days": 5,
+       "ex": "Kasadaki 10 yetmedi. 20’lik açık için 28,6’lık kredi satıldı; 8,6’lık zarar sermayeyi aştı. Banka sağlamdı: onu batıran acele satıştı."
+      },
+      {
+       "t": "info",
+       "h": "Son çare kredi veren",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🙅",
+         "t": "1930–33",
+         "items": [
+          "Merkez bankası çoğu bankaya yardım etmedi",
+          "Para miktarı üçte bir küçüldü"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🏛️",
+         "t": "Yapılması gereken",
+         "items": [
+          "Bankanın kredilerini teminat al",
+          "Nakit ver, panik geçsin"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Panikteki sağlam bankaya borç vermek merkez bankasının işidir. Banka kredilerini ucuza satmaz, zarar etmez, söylenti boşa çıkar."
+      },
+      {
+       "t": "bbrun",
+       "mode": "tools",
+       "h": "Bu sefer elinde araç var",
+       "b": "Aynı banka, aynı sabah. Bankayı ayakta tutacak önlemi seç ve paniği başlat.",
+       "r": 10,
+       "shock": 0.3,
+       "cap": 8,
+       "days": 5,
+       "tools": [
+        "close",
+        "lend"
+       ],
+       "sol": [
+        "lend"
+       ],
+       "ex": "Merkez bankası kredilere karşılık nakit verdi; banka hiçbir krediyi ucuza satmadı ve sermayesi korundu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Neden bu kadar derin?",
+   "desc": "Düşen fiyatlar ve altına bağlı paralar.",
+   "lessons": [
+    {
+     "id": "deflasyon",
+     "title": "Fiyatlar düşünce borç büyür",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Buğday yarıdan aşağı",
+       "w": "vis",
+       "v": {
+        "type": "bars",
+        "items": [
+         {
+          "t": "1929",
+          "v": 1,
+          "l": "~1 $ / kile",
+          "tone": "plain"
+         },
+         {
+          "t": "1932",
+          "v": 0.4,
+          "l": "~0,40 $ / kile",
+          "tone": "bad"
+         }
+        ]
+       },
+       "b": "ABD’de fiyatlar 1929–33 arasında ortalama dörtte bir düştü; tarım ürünleri çok daha fazla. Kile, buğday ölçüsü."
+      },
+      {
+       "t": "info",
+       "h": "Borç buğdayla ölçülünce",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "300 $",
+          "s": "borç taksiti"
+         },
+         {
+          "t": "0,50 $",
+          "s": "kilesi"
+         }
+        ],
+        "ops": [
+         "÷"
+        ],
+        "res": {
+         "t": "600 kile",
+         "s": "eskiden 300"
+        }
+       },
+       "b": "Borç dolar olarak aynı kalır; ama onu ödemek için satman gereken mal katlanır. Buna **deflasyon** (genel fiyat düşüşü) etkisi denir."
+      },
+      {
+       "t": "estimate",
+       "q": "Bir çiftçinin yıllık borç taksiti 400 $. Buğdayın kilesi 1 dolardan 0,40 dolara düştü. Taksiti ödemek için kaç kile buğday satması gerekir?",
+       "min": 100,
+       "max": 2000,
+       "step": 10,
+       "answer": 1000,
+       "tol": 20,
+       "unit": "kile",
+       "ex": "400 ÷ 0,40 = 1.000 kile; eskiden 400 kile yetiyordu. Tarlası aynı, borcu iki buçuk kat ağırlaştı."
+      },
+      {
+       "t": "info",
+       "h": "Bekleyen kazanır, herkes bekler",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🏷️",
+          "t": "Fiyatlar düşüyor"
+         },
+         {
+          "e": "⏸️",
+          "t": "Herkes alışverişi erteler"
+         },
+         {
+          "e": "🏭",
+          "t": "Satış düşer, işçi çıkarılır"
+         },
+         {
+          "e": "📉",
+          "t": "Fiyatlar daha da düşer"
+         }
+        ]
+       },
+       "b": "1933’te ABD’de çalışabilecek her dört kişiden biri işsizdi."
+      },
+      {
+       "t": "mcq",
+       "q": "İşini kaybetmedin, maaşın aynı kaldı; fiyatlar ise %20 düştü. Maaşınla alabildiklerin ne kadar değişti?",
+       "o": [
+        "%25 arttı",
+        "%20 arttı",
+        "Değişmedi"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "1 ÷ 0,8 = 1,25. Deflasyon işini koruyan için iyi, borcu olan ve işini kaybeden için felaket: buhranın acısı eşit dağılmadı."
+      }
+     ]
+    },
+    {
+     "id": "altin",
+     "title": "Altına bağlı paralar",
+     "tag": "Öğren",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Altın standardı",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "💵",
+          "t": "Para"
+         },
+         {
+          "e": "🔁",
+          "t": "İstenirse altına çevrilir"
+         },
+         {
+          "e": "🥇",
+          "t": "Para miktarı altın stokuna bağlı"
+         }
+        ]
+       },
+       "b": "Merkez bankası kasasındaki altının izin verdiği kadar para basabilirdi. Altın ülkeden çıkarsa para da daralmak zorundaydı."
+      },
+      {
+       "t": "info",
+       "h": "Kalmak mı, bırakmak mı?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🥇",
+         "t": "Altında kal",
+         "items": [
+          "Faizi yükseltip altını tut",
+          "Para daralır, fiyatlar düşer"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🔓",
+         "t": "Altını bırak",
+         "items": [
+          "Para miktarı artabilir",
+          "Fiyat düşüşü durur"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Buhran yıllarında altına bağlı kalmak, ekonomiyi daha da sıkmak demekti."
+      },
+      {
+       "t": "info",
+       "h": "Erken bırakan erken toparlandı",
+       "w": "vis",
+       "v": {
+        "type": "timeline",
+        "items": [
+         {
+          "y": "1931",
+          "e": "🇬🇧",
+          "t": "İngiltere altını bırakır, toparlanma başlar"
+         },
+         {
+          "y": "1933",
+          "e": "🇺🇸",
+          "t": "ABD bırakır"
+         },
+         {
+          "y": "1936",
+          "e": "🇫🇷",
+          "t": "Fransa bırakır; buhran orada en uzun sürer"
+         }
+        ]
+       },
+       "b": "Ülkeler karşılaştırıldığında desen çok açık: altına bağlılığın uzun sürdüğü yerde buhran da uzun sürdü."
+      },
+      {
+       "t": "mcq",
+       "q": "Altına bağlı bir ülkeden altın çıkıyor. Bağlı kalmak isteyen merkez bankası ne yapmak zorunda?",
+       "o": [
+        "Faizi yükseltip para miktarını daraltmak; bu da durgunluğu derinleştirir",
+        "Para basıp ekonomiyi canlandırmak",
+        "Hiçbir şey; altın kendiliğinden geri gelir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Altını içeride tutmak için faiz yükselir. Krizde bu, ölmekte olan hastadan kan almaya benzer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Çıkış",
+   "desc": "1933, Türkiye ve bugün.",
+   "lessons": [
+    {
+     "id": "yeni",
+     "title": "1933: Bankalar yeniden açılıyor",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Bir hafta kapalı",
+       "w": "vis",
+       "v": {
+        "type": "timeline",
+        "items": [
+         {
+          "y": "6 Mar 1933",
+          "e": "🚪",
+          "t": "Bütün bankalar kapatılır: “banka tatili”"
+         },
+         {
+          "y": "12 Mar",
+          "e": "📻",
+          "t": "Başkan radyoda halka bankaları anlatır"
+         },
+         {
+          "y": "13 Mar",
+          "e": "🏦",
+          "t": "Sağlam bankalar yeniden açılır"
+         },
+         {
+          "y": "1934",
+          "e": "🛡️",
+          "t": "Mevduat sigortası başlar"
+         }
+        ]
+       },
+       "b": "Bankalar açıldığında insanlar parayı çekmek yerine geri yatırdı."
+      },
+      {
+       "t": "info",
+       "h": "Sigorta kuyruğu bitirir",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🧍🧍🧍",
+         "t": "Sigortasız",
+         "items": [
+          "Son gelen kaybeder",
+          "Herkes ilk olmak ister"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🛡️",
+         "t": "Sigortalı",
+         "items": [
+          "Banka batsa da paran ödenir",
+          "Koşmaya gerek yok"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Mevduat sigortası panik çıkınca değil, panik hiç çıkmasın diye vardır."
+      },
+      {
+       "t": "bbrun",
+       "mode": "tools",
+       "h": "Aynı sabah, 1934",
+       "b": "Aynı banka, aynı söylenti: mevduatın %30’u çekilmek isteniyor. Bu kez merkez bankası yok sayalım. Bankayı ne kurtarır?",
+       "r": 10,
+       "shock": 0.3,
+       "cap": 8,
+       "days": 5,
+       "tools": [
+        "close",
+        "insure"
+       ],
+       "sol": [
+        "insure"
+       ],
+       "ex": "Sigortalı mevduat sahibinin koşmak için sebebi yok: çekilen para olağan düzeyde kaldı."
+      },
+      {
+       "t": "info",
+       "h": "Bugün Türkiye’de",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🛡️",
+          "t": "Mevduat sigortası",
+          "s": "belli bir tutara kadar"
+         },
+         {
+          "e": "🔎",
+          "t": "Sınırı öğren",
+          "s": "banka başına geçerlidir"
+         },
+         {
+          "e": "🏦",
+          "t": "Sınırın üstü",
+          "s": "farklı bankalara bölünebilir"
+         }
+        ]
+       },
+       "b": "Türkiye’de mevduatlar Tasarruf Mevduatı Sigorta Fonu (TMSF) güvencesinde, kişi ve banka başına belli bir tutara kadar. Tutar zamanla güncellenir; bankanda sor."
+      }
+     ]
+    },
+    {
+     "id": "turkiye",
+     "title": "Buhran Türkiye’de",
+     "tag": "Öğren",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Türkiye’de buhran",
+       "w": "vis",
+       "v": {
+        "type": "timeline",
+        "items": [
+         {
+          "y": "1929",
+          "e": "🌾",
+          "t": "Buğday, tütün, üzüm, pamuk fiyatları düşer"
+         },
+         {
+          "y": "1930",
+          "e": "📜",
+          "t": "Türk Parasının Kıymetini Koruma Kanunu"
+         },
+         {
+          "y": "1931",
+          "e": "🏦",
+          "t": "Merkez Bankası çalışmaya başlar"
+         },
+         {
+          "y": "1934",
+          "e": "🏭",
+          "t": "Birinci Beş Yıllık Sanayi Planı"
+         }
+        ]
+       },
+       "b": "Türkiye tarım ürünü satıp makine alan bir ülkeydi. Sattığı ürünün fiyatı çöktü."
+      },
+      {
+       "t": "info",
+       "h": "Bir makine kaç ton tütün?",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "makinenin fiyatı",
+          "s": "aynı kaldı"
+         },
+         {
+          "t": "tütünün fiyatı",
+          "s": "yarıya indi"
+         }
+        ],
+        "ops": [
+         "÷"
+        ],
+        "res": {
+         "t": "2 kat tütün",
+         "s": "aynı makine için"
+        }
+       },
+       "b": "Satılan malın fiyatı alınanınkinden hızlı düşünce, aynı makine için iki kat ürün satmak gerekir."
+      },
+      {
+       "t": "estimate",
+       "q": "Bir köy kooperatifi 1928’de 10 ton üzümle bir harman makinesi alabiliyordu. Üzümün fiyatı yarıya, makinenin fiyatı %20 düştü. Şimdi kaç ton üzüm gerekir?",
+       "min": 5,
+       "max": 30,
+       "step": 1,
+       "answer": 16,
+       "tol": 0,
+       "unit": "ton",
+       "ex": "Makine 0,8’e, üzüm 0,5’e indi: 10 × 0,8 ÷ 0,5 = 16 ton."
+      },
+      {
+       "t": "info",
+       "h": "Devletçilik",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "📦",
+         "t": "Önce",
+         "items": [
+          "Tarım ürünü sat",
+          "Kumaş, şeker, makine al"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "🏭",
+         "t": "Sonra",
+         "items": [
+          "Devlet fabrika kurar",
+          "Sümerbank, Kayseri Bez Fabrikası (1935)"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "Dışarıdan alınanı içeride üretmek, buhranın Türkiye’ye çıkardığı en kalıcı derslerden biri oldu."
+      }
+     ]
+    },
+    {
+     "id": "bugun",
+     "title": "Bugüne aktar",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "1929 ile 2008",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "📉",
+         "t": "1929–33",
+         "items": [
+          "Bankalar kendi hâline bırakıldı",
+          "Mevduat sigortası yoktu",
+          "İşsizlik ~%25"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🏛️",
+         "t": "2008–09",
+         "items": [
+          "Merkez bankaları bankalara borç verdi",
+          "Mevduat sigortalıydı",
+          "ABD’de işsizlik ~%10"
+         ],
+         "tone": "blue"
+        }
+       },
+       "b": "2008 de çok ağır bir krizdi, ama 1929’un dersleri sayesinde bir buhrana dönmedi."
+      },
+      {
+       "t": "bblev",
+       "h": "Bugün: kaldıraçlı kripto",
+       "b": "Hayali bir kripto paraya 1.000 $ ile giriyorsun; platform kaldıraç sunuyor. Paranın değeri pozisyonun %10’unun altına inerse platform seni kapatır. Bu fiyat yolunda kapatılmadan dayanabileceğin en yüksek kaldıraç ne?",
+       "path": [
+        [
+         "1. ay",
+         100
+        ],
+        [
+         "2. ay",
+         150
+        ],
+        [
+         "3. ay",
+         200
+        ],
+        [
+         "4. ay",
+         120
+        ],
+        [
+         "5. ay",
+         80
+        ]
+       ],
+       "goal": "survive",
+       "kmin": 1,
+       "kmax": 6,
+       "step": 0.5,
+       "ex": "Fiyat başlangıcın %20 altına indi. 3,5× kaldıraç sınırdaydı; 4× seni kapatırdı. Hesap 1929’dakiyle aynı."
+      },
+      {
+       "t": "info",
+       "h": "Üç kural",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "⚖️",
+          "t": "Kaldıraç",
+          "s": "en kötü düşüşte kapatılır mısın?"
+         },
+         {
+          "e": "🛡️",
+          "t": "Mevduat",
+          "s": "sigorta sınırını bil"
+         },
+         {
+          "e": "💵",
+          "t": "Nakit",
+          "s": "3–6 aylık gider kenarda"
+         }
+        ]
+       },
+       "b": "1929’da insanları yıkan, kötü bir günde zorla satmak zorunda kalmaktı. Bu üç kural seni o günden korur."
+      },
+      {
+       "t": "mission",
+       "h": "Bu hafta",
+       "b": "Kendi paranı 1929 gözüyle gözden geçir:",
+       "list": [
+        "Borçla aldığın bir yatırım var mı? Fiyat yarıya inse ne olur, hesapla",
+        "Bankandaki mevduatın sigorta sınırının altında mı, öğren",
+        "Kaç aylık giderin nakitte duruyor, say"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
