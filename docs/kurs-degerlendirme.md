@@ -15,9 +15,25 @@ Not #8 drift kursunda üç şeyi gösterdi: Türkçe çeviri kokuyor, anlatım g
 
 Denetim: `node scripts/audit.mjs` her kursun görselli kart oranını ve uzun kart sayısını verir; `node scripts/audit.mjs <kurs>` kart kart döker. Bir kurs ancak bütün anlatım kartları görselli ve kısa olunca v2'ye geçmiş sayılır. validate artık `w` ve `fig` adlarını kaynaktan denetliyor.
 
-**v2'ye geçenler:** drift (15/15 kart görselli, ortalama 135 karakter; ekran turu, canlı koç, büyütülmüş araç).
+**v2'ye geçenler (2026-12-19): bütün 40 amiral kurs.** `node scripts/audit.mjs` toplamı: 574 kart, görselsiz 0, uzun 0, soru zinciri 0, 3 adımdan kısa ders 0, soruyla başlayan ders 0. Her kursun commit mesajı ne değiştiğini kart kart söyler (`git log --oneline -- courses/<id>.json`).
 
-**Sıra:** görsel oranı en düşük ve uzun kartı en çok olanlar önce: yelkenli, almanya-1945, sanayi-neden, hafiza, kahve, para, direksiyon, mayala… Alıştırmaya çevirme işi bununla birleşir: bir kursa dokunulduğunda ikisi birlikte yapılır.
+Kart şekilleri (`w`): `vis` (flow, compare, timeline, scale, bars, split, formula, icons, big, steps, hist) ve kursa özel çizimler: `gzfig` (Almanya haritası), `pfig` (piyano tuşları, nota, Dinle), `tvfig` (tavla tahtası), `chess` (satranç tahtası, üstte), `kfig` (küp), `dmfig` (dama tahtası), `drfig` (darbuka ritim satırları, Dinle), `dffig`, `ykfig`, `brewmap`, `moon`, `cam`…
+
+## Notların özeti (#1–#8)
+
+Bütün notlar yeniden okundu (2026-12-19). Her kural hangi nottan geldiği ve nasıl denetlendiğiyle:
+
+| # | Kural | Not | Denetim |
+|---|---|---|---|
+| 1 | Bariz, önemsiz, “milyoner” bilgisi yok: “bilsem ne, bilmesem ne” dedirten kart çıkar; her kart bir karar ya da beceri kazandırır | #1, #2, #4 | elle; akıştaki kartlar `_doc` ölçütüyle |
+| 2 | Bağlam açık: soru “durum ne, olay ne” sorusunu kendisi cevaplar; kesin cevabı olmayan soru yok | #3, #6, #7 | elle |
+| 3 | Önce öğret, sonra sor. Soru sorup cevabı kalın yazan kart yok; atlanan adım yok; kartın söylediğini aynen soran soru yok, soru uygulatır (başka sayılar, yeni durum) | #6, #7 | soru işaretli kart taraması + elle |
+| 4 | Her kartta görsel, görsel üstte; çok bilgi tek karta yığılmaz, kaydırılan kısa kartlara bölünür | #5, #7, #8 | audit: görselsiz, uzun |
+| 5 | Terim ilk geçtiği yerde açıklanır (French press, SPF, oran) | #4, #5 | elle |
+| 6 | Soru zinciri değil alıştırma: “soru cevaplayarak vakit kaybetmek yerine öğrenirken yapılan alıştırma” | #7 | audit: zincir |
+| 7 | Simülasyon gerçeğe aktarılır ve özgüven verir: ekranda hayal etmesi zor ama gerçekte kolay olanı sorma; ekran turu, canlı koç, gerçekçi rakamlar, gerçek hayat görevi | #3, #8 | elle |
+| 8 | Ders hemen bitmez: en az 4 adım; ders soruyla başlamaz | #3 | audit: kısa ders, soruyla başlayan |
+| 9 | Doğal Türkçe; bilgi doğru olmalı (yanlış ya da şüpheli bilgi düzeltilir ya da çıkar) | #3, #8 | sesli okuma + elle |
 
 ## Ölçütler
 
@@ -33,7 +49,9 @@ Her ölçüt 1 (zayıf), 2 (yeterli) ya da 3 (iyi) puan alır.
 
 Soru tipleri (mcq, doğru-yanlış, eşleştirme, sıralama, tahmin) kötü değildir. Kötü olan, alıştırma yerine **art arda gelen** sorulardır. Bir alıştırmanın içinde kararı ölçen bir soru iyidir.
 
-## Durum
+## Durum (2026-12-15, v2 öncesi)
+
+Aşağıdaki tablo v2 dönüşümünden önceki hâli gösterir; zincir sütunu artık her kursta 0.
 
 Sütunlar: ders sayısı, adım sayısı, adımların yüzde kaçının anlatım, soru ve alıştırma olduğu, art arda iki ve daha fazla sorunun geldiği yer sayısı (zincir).
 
