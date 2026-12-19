@@ -48,7 +48,57 @@
       {
        "t": "info",
        "h": "Fotoğrafın röntgeni",
-       "b": "Fotoğrafın altındaki grafik **histogram**: soldan sağa karanlıktan aydınlığa, her sütun o parlaklıkta kaç nokta olduğunu gösterir. Yığın solda ise fotoğraf karanlık, sağda ise parlak. Kenarlarda **kırmızı sütun** çıkarsa o kısımlar simsiyah ya da bembeyaz olmuş: orada detay yok."
+       "w": "vis",
+       "v": {
+        "type": "hist",
+        "items": [
+         30,
+         70,
+         95,
+         80,
+         55,
+         35,
+         22,
+         14,
+         9,
+         6,
+         4,
+         3,
+         2,
+         2,
+         1,
+         1
+        ],
+        "tone": "blue",
+        "t": "yığın solda: karanlık fotoğraf"
+       },
+       "b": "Altındaki grafik **histogram**. Soldan sağa karanlıktan aydınlığa gider; her sütun o parlaklıkta kaç nokta olduğunu gösterir."
+      },
+      {
+       "t": "info",
+       "h": "Kenardaki kırmızı sütun",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "⬛",
+         "t": "Sol kenarda",
+         "items": [
+          "Simsiyah olmuş yerler"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "⬜",
+         "t": "Sağ kenarda",
+         "items": [
+          "Bembeyaz olmuş yerler"
+         ],
+         "tone": "bad"
+        },
+        "mid": "ya da"
+       },
+       "b": "Kenara dayanan yerde detay yoktur. Düzenlerken yığını kenarlara dayamadan oynat."
       },
       {
        "t": "pxedit",
@@ -106,7 +156,29 @@
       {
        "t": "info",
        "h": "Patlak beyaz geri gelmez",
-       "b": "Gökyüzü bembeyaz çıkmış bir fotoğrafta pozlamayı düşürürsen gökyüzünün mavisi geri gelir mi?\n\n**Hayır: bembeyaz kısımda renk bilgisi hiç kaydedilmedi.** Kamera her noktada sınırlı bir parlaklık kaydedebilir. Sınırı aşan her şey aynı beyaza dönüşür; içindeki mavi kaybolur. Pozlamayı düşürmek o beyazı griye çevirir, maviyi geri getirmez."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🌑",
+         "t": "Karanlık kısım",
+         "items": [
+          "Bilgi çoğu zaman orada",
+          "Düzenlerken açılır"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "⬜",
+         "t": "Bembeyaz kısım",
+         "items": [
+          "Renk hiç kaydedilmedi",
+          "Pozlamayı kısmak griye çevirir"
+         ],
+         "tone": "bad"
+        }
+       },
+       "b": "Kamera her noktada sınırlı bir parlaklık kaydeder. Sınırı aşan her şey aynı beyaza döner; gökyüzünün mavisi geri gelmez."
       },
       {
        "t": "pxedit",
@@ -132,6 +204,29 @@
        "a": 0,
        "sh": 1,
        "ex": "Karanlık bölgedeki detay düzenlemede çoğu zaman açılır, patlak beyaz ise geri gelmez. Kararsız kalınca biraz karanlık çek."
+      },
+      {
+       "t": "info",
+       "h": "Çekmeden önce kıs",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "👆",
+          "t": "Ekranda gökyüzüne dokun"
+         },
+         {
+          "e": "☀️",
+          "t": "Parlaklığı biraz kıs"
+         },
+         {
+          "e": "🌑",
+          "t": "Karanlıkları sonra aç"
+         }
+        ]
+       },
+       "b": "Gölgeyi kurtarmak kolay, patlak beyazı kurtarmak imkânsız."
       },
       {
        "t": "tf",
@@ -166,7 +261,34 @@
       {
        "t": "info",
        "h": "Işığın rengi",
-       "b": "Ampul ışığı turuncu, gölge ve bulutlu hava mavidir. Gözün bunu fark etmez ama kamera fark eder. **Sıcaklık** kaydırıcısı sarı-mavi, **ton** kaydırıcısı yeşil-macenta dengesini düzeltir. Ölçü: beyaz duvar beyaz, gri kart gri görünmeli."
+       "w": "vis",
+       "v": {
+        "type": "scale",
+        "min": 2000,
+        "max": 9000,
+        "unit": "K",
+        "zones": [
+         {
+          "a": 2000,
+          "b": 3500,
+          "t": "ampul",
+          "tone": "warn"
+         },
+         {
+          "a": 3500,
+          "b": 6500,
+          "t": "gün ışığı",
+          "tone": "plain"
+         },
+         {
+          "a": 6500,
+          "b": 9000,
+          "t": "gölge, bulut",
+          "tone": "blue"
+         }
+        ]
+       },
+       "b": "Işığın rengi kelvinle (K) ölçülür. Gözün farkı görmez, kamera görür. **Sıcaklık** kaydırıcısı sarı-mavi, **ton** kaydırıcısı yeşil-macenta dengesini düzeltir. Ölçü: beyaz duvar beyaz görünmeli."
       },
       {
        "t": "pxedit",
@@ -217,6 +339,29 @@
        "hint": "Masanın solundaki koyu gri kareye dokun."
       },
       {
+       "t": "info",
+       "h": "Pipet",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "💧",
+          "t": "Bir yere dokun"
+         },
+         {
+          "e": "⚪",
+          "t": "Orası “gri” sayılır"
+         },
+         {
+          "e": "🖼️",
+          "t": "Bütün fotoğraf ona göre kayar"
+         }
+        ]
+       },
+       "b": "Pipeti beyaz bir duvara, gri bir kaldırıma, renksiz olduğunu bildiğin bir yere dokundur."
+      },
+      {
        "t": "mcq",
        "q": "Pipetle beyaz dengesi yaparken bir yüze dokunursan ne olur?",
        "o": [
@@ -239,7 +384,31 @@
       {
        "t": "info",
        "h": "Soluk fotoğraf",
-       "b": "Pus, kirli lens ya da camın arkasından çekim fotoğrafı soluk, grimsi yapar: histogram ortada dar bir tepe olur. **Kontrast** karanlıkları koyulaştırıp aydınlıkları açar; histogram iki yana yayılır."
+       "w": "vis",
+       "v": {
+        "type": "hist",
+        "items": [
+         0,
+         0,
+         1,
+         2,
+         6,
+         20,
+         55,
+         95,
+         90,
+         50,
+         18,
+         5,
+         2,
+         1,
+         0,
+         0
+        ],
+        "tone": "plain",
+        "t": "dar tepe ortada: soluk"
+       },
+       "b": "Pus, kirli lens ya da cam arkasından çekim fotoğrafı grimsi yapar. **Kontrast** karanlıkları koyulaştırır, aydınlıkları açar: tepe iki yana yayılır."
       },
       {
        "t": "pxedit",
@@ -292,7 +461,26 @@
       {
        "t": "info",
        "h": "Eğik ufuk",
-       "b": "Eğik ufuk ya da yatık binalar fotoğrafa hemen “yanlışlıkla çekilmiş” havası verir. **Düzleştir** ile döndürürsün; boş köşeler oluşmasın diye fotoğraf biraz büyür, kenarlardan bir parça kaybolur."
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "📐",
+          "t": "Ufka bir çizgi hizala"
+         },
+         {
+          "e": "🔄",
+          "t": "Düzleştir ile döndür"
+         },
+         {
+          "e": "✂️",
+          "t": "Kenarlar biraz kırpılır",
+          "s": "boş köşe kalmasın diye"
+         }
+        ]
+       },
+       "b": "Eğik ufuk fotoğrafa “yanlışlıkla çekilmiş” havası verir."
       },
       {
        "t": "pxedit",
@@ -324,6 +512,31 @@
        },
        "ex": "Ufuk düz, ışık yerinde.",
        "grid": 1
+      },
+      {
+       "t": "info",
+       "h": "Çekerken düz tut",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "#️⃣",
+          "t": "Izgarayı aç",
+          "s": "kamera ayarlarında"
+         },
+         {
+          "e": "➖",
+          "t": "Ufku çizgiye oturt"
+         },
+         {
+          "e": "🏢",
+          "t": "Binaya dik dur",
+          "s": "aşağıdan çekince binalar yatar"
+         }
+        ]
+       },
+       "b": "Düzenlemede döndürmek kenar kaybettirir; çekerken düzgün tutmak hiçbir şey kaybettirmez."
       }
      ]
     },
@@ -336,7 +549,29 @@
       {
        "t": "info",
        "h": "Üçler kuralı",
-       "b": "Kırparken fotoğrafı akılda üçe üç bölersin. **Ufku** ortadan değil, üst ya da alt üçte bir çizgisine; **konuyu** çizgilerin kesiştiği noktalardan birine koyarsın. Fotoğraf daha dengeli ve hareketli görünür."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "➖",
+         "t": "Ufuk ortada",
+         "items": [
+          "Fotoğraf ikiye bölünür",
+          "Durgun görünür"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "📏",
+         "t": "Ufuk üçte birde",
+         "items": [
+          "Konu çizgilerin kesişiminde",
+          "Dengeli ve hareketli"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Kırparken fotoğrafı akılda üçe üç bölersin. Gökyüzü ilginçse ufku alttaki çizgiye, zemin ilginçse üsttekine koy."
       },
       {
        "t": "pxcrop",
@@ -403,6 +638,32 @@
        ],
        "a": 1,
        "ex": "B’de yüz üst üçte bir çizgisinde ve çene kesilmemiş. A’da çene kesilmiş, C’de baş kesilmiş: insanları eklem yerlerinden (boyun, bilek, diz) kesme."
+      },
+      {
+       "t": "info",
+       "h": "Kural ne zaman bozulur?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🪞",
+         "t": "Simetri",
+         "items": [
+          "Göldeki yansıma, köprü, koridor",
+          "Ortaya koy"
+         ],
+         "tone": "blue"
+        },
+        "r": {
+         "e": "🏃",
+         "t": "Hareket",
+         "items": [
+          "Konunun baktığı yöne boşluk bırak"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Üçler kuralı bir başlangıç; neden bozduğunu biliyorsan bozabilirsin."
       }
      ]
     },

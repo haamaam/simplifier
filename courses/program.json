@@ -44,7 +44,25 @@
             {
               "t": "info",
               "h": "Robotun baktığı yön",
-              "b": "Robot “sağa dön” komutunu senin sağına göre değil, **kendi baktığı yöne göre** yapar. Doğuya bakarken iki kez sağa dönerse batıya bakar.\n\nProgramcının ilk becerisi: bilgisayarın şu anki durumunu kafanda tutmak."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "➡️",
+                    "t": "Doğuya bakıyor"
+                  },
+                  {
+                    "e": "⬇️",
+                    "t": "Sağa dön: güney"
+                  },
+                  {
+                    "e": "⬅️",
+                    "t": "Sağa dön: batı"
+                  }
+                ]
+              },
+              "b": "Robot “sağa dön” komutunu senin sağına göre değil, kendi baktığı yöne göre yapar. Programcının ilk becerisi bilgisayarın o anki durumunu kafada tutmaktır."
             },
             {
               "t": "robot",
@@ -162,7 +180,25 @@
             {
               "t": "info",
               "h": "Hata, bilgisayarın değil",
-              "b": "Program çalışmazsa bilgisayar “yanlış anlamış” değildir: tam yazdığını yapmıştır. Çalıştır, robotu izle ve **ilk** yanlış hareketi bul. Sadece onu düzelt, yeniden dene."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Çalıştır"
+                  },
+                  {
+                    "t": "Robotu izle"
+                  },
+                  {
+                    "t": "İlk yanlış hareketi bul"
+                  },
+                  {
+                    "t": "Sadece onu düzelt, yeniden dene"
+                  }
+                ]
+              },
+              "b": "Program çalışmazsa bilgisayar “yanlış anlamış” değildir: tam yazdığını yapmıştır."
             },
             {
               "t": "robot",
@@ -285,15 +321,15 @@
             },
             {
               "t": "mcq",
-              "q": "Arkadaşının programı çalışmıyor. En iyi ilk adım hangisi?",
+              "q": "Robot 3. adımda yanlış yöne dönüyor, 7. adımda duvara çarpıyor. Önce neyi düzeltirsin?",
               "o": [
-                "Programı adım adım izleyip ilk yanlış olan adımı bulmak",
-                "Programı baştan yazmak",
-                "Son eklenen bloğu silip denemek"
+                "3. adımı: sonraki hata ondan kaynaklanıyor olabilir",
+                "7. adımı: çarpma daha büyük hata",
+                "İkisini birden"
               ],
               "a": 0,
               "sh": 1,
-              "ex": "Baştan yazmak doğru kısımları da çöpe atar; rastgele değiştirmek yeni hatalar ekler."
+              "ex": "3. adımdaki dönüş düzelince robot 7. adımda başka bir yerde olur; o hata kendiliğinden kaybolabilir."
             }
           ]
         }
@@ -310,6 +346,29 @@
           "tag": "Yap",
           "mins": 9,
           "steps": [
+            {
+              "t": "info",
+              "h": "Tekrarla bloğu",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Tekrarla 4 kez"
+                  },
+                  {
+                    "t": "{ İleri }"
+                  }
+                ],
+                "ops": [
+                  " "
+                ],
+                "res": {
+                  "t": "İleri İleri İleri İleri"
+                }
+              },
+              "b": "Aynı şeyi defalarca yapacaksan bir kez yazıp kaç kez tekrarlanacağını söylersin."
+            },
             {
               "t": "robot",
               "map": [
@@ -432,6 +491,29 @@
           "tag": "Yap",
           "mins": 10,
           "steps": [
+            {
+              "t": "info",
+              "h": "Döngü içinde döngü",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Tekrarla 2 kez"
+                  },
+                  {
+                    "t": "{ Tekrarla 3 kez { İleri } }"
+                  }
+                ],
+                "ops": [
+                  " "
+                ],
+                "res": {
+                  "t": "6 adım"
+                }
+              },
+              "b": "İçteki döngü, dıştaki her turda baştan çalışır. Takvim gibi: 12 ay, her ayda yaklaşık 30 gün."
+            },
             {
               "t": "mcq",
               "q": "“Tekrarla 3 kez { Tekrarla 4 kez { İleri } }” robotu kaç adım ilerletir?",
@@ -588,9 +670,9 @@
               "t": "tf",
               "items": [
                 {
-                  "s": "Bir döngünün içine başka bir döngü koyabilirsin.",
+                  "s": "“Tekrarla 4 kez { İleri, Sağa dön }” robotu bir kare çizdirip başladığı yere getirir.",
                   "v": true,
-                  "ex": "Takvim gibi: 12 ay, her ayda yaklaşık 30 gün."
+                  "ex": "Her turda bir kenar ve 90° dönüş: dört turda kare tamamlanır, robot başladığı yöne bakar."
                 }
               ]
             }
@@ -612,7 +694,28 @@
             {
               "t": "info",
               "h": "Robotun gözü",
-              "b": "Robot önündeki kareye bakabilir. **Eğer** bloğu bir soruyla başlar: “önü duvarsa…”. Cevap evetse ilk kutudakini, değilse “değilse” kutusundakini yapar. **Hedefe kadar tekrarla** bloğu robot bayrağa varana kadar içindekini tekrarlar. Soruya dokunarak başka bir soru seçebilirsin."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "❓",
+                  "t": "Eğer önü duvarsa…",
+                  "items": [
+                    "Evet: ilk kutudakini yapar",
+                    "Hayır: “değilse” kutusundakini"
+                  ],
+                  "tone": "key"
+                },
+                "r": {
+                  "e": "🏁",
+                  "t": "Hedefe kadar tekrarla",
+                  "items": [
+                    "Bayrağa varana kadar içindekini tekrarlar"
+                  ],
+                  "tone": "blue"
+                }
+              },
+              "b": "Robot önündeki kareye bakabilir. Soruya dokunarak başka bir soru seçebilirsin."
             },
             {
               "t": "robot",
@@ -719,7 +822,25 @@
             {
               "t": "info",
               "h": "Sağ el kuralı",
-              "b": "Bir labirentte **sağ elini duvara koy ve hiç kaldırma**: çıkışa varırsın (duvarları birbirine bağlı labirentlerde). Robot için:\n**Eğer sağı boşsa** sağa dön ve ilerle,\n**değilse eğer önü duvarsa** sola dön,\n**değilse** ilerle."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Sağı boşsa",
+                    "s": "sağa dön, ilerle"
+                  },
+                  {
+                    "t": "Değilse, önü duvarsa",
+                    "s": "sola dön"
+                  },
+                  {
+                    "t": "Değilse",
+                    "s": "ilerle"
+                  }
+                ]
+              },
+              "b": "Labirentte sağ elini duvara koy ve hiç kaldırma: duvarları birbirine bağlı her labirentte çıkışa varırsın."
             },
             {
               "t": "robot",
@@ -923,16 +1044,28 @@
               "ex": "Programda “dön” diye bir şey yok: bilgisayar sağduyu kullanmaz, sadece yazılanı yapar."
             },
             {
+              "t": "info",
+              "h": "Sonsuz döngü",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🔁",
+                "t": "Bitme koşulu hiç gerçekleşmeyen döngü",
+                "s": "program donar"
+              },
+              "b": "Uygulama “yanıt vermiyor” dediğinde çoğu zaman içeride bitmeyen bir döngü vardır."
+            },
+            {
               "t": "mcq",
-              "q": "Bir döngünün hiç bitmemesine ne denir ve neden tehlikelidir?",
+              "q": "“Hedefe kadar tekrarla { Sağa dön }”. Robot ne yapar?",
               "o": [
-                "Sonsuz döngü: program donar, başka bir şey yapamaz",
-                "Hata ayıklama: program yavaşlar",
-                "Koşul: program durur"
+                "Yerinde döner durur: hiç ilerlemediği için hedefe varamaz",
+                "Hedefe döne döne gider",
+                "Bir tur dönüp durur"
               ],
               "a": 0,
               "sh": 1,
-              "ex": "Uygulamalar “yanıt vermiyor” dediğinde çoğu zaman içeride bitmeyen bir döngü vardır."
+              "ex": "Döngünün içinde robotu hedefe yaklaştıran bir şey yok: sonsuz döngü."
             }
           ]
         }
