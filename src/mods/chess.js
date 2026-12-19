@@ -144,5 +144,5 @@ const CHK={
      ()=>boardDraw('cbq',P,{hl:markSq(s.hl),arrows:s.arrows||[]}));}
 };
 Object.assign(R,CHK);
-W.chess={html:s=>boardUI('cbw',s.flip),bind:s=>{const P=fenP(s.fen);boardDraw('cbw',P,{hl:markSq(s.hl),arrows:s.arrows||[]});}};
+W.chess={top:true,html:s=>boardUI('cbw',s.flip),bind:s=>{const P=fenP(s.fen);boardDraw('cbw',P,{hl:markSq(s.hl),arrows:s.arrows||[]});}};
 HERO.chess={html:()=>`<div class="hchess">${boardUI('cbh')}</div>`,bind:()=>boardDraw('cbh',fenP('6rk/5Npp/8/8/8/8/6PP/6K1 b - - 0 1'),{last:[sqI('g5'),sqI('f7')]})};

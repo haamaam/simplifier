@@ -81,7 +81,13 @@
             {
               "t": "info",
               "h": "Fil rengini değiştirmez",
-              "b": "Siyah karede başlayan bir fil, oyunun sonuna kadar hiç beyaz kareye basabilir mi?\n\n**Hayır, hep aynı renkte kalır.** Çapraz giden taşın rengi hiç değişmez. Bu yüzden iki filin biri ‘beyaz kare fili’, öteki ‘siyah kare fili’dir; ikisi birlikte tahtanın tamamını görür."
+              "w": "chess",
+              "fen": "8/8/8/8/8/8/8/2B2B2 w - - 0 1",
+              "arrows": [
+                "c1h6",
+                "f1a6"
+              ],
+              "b": "Çapraz giden taşın karesinin rengi hiç değişmez. c1’deki fil hep koyu karelerde, f1’deki hep açık karelerde kalır; ikisi birlikte bütün tahtayı görür."
             },
             {
               "t": "chess",
@@ -141,8 +147,13 @@
             },
             {
               "t": "info",
-              "h": "Atın yanındaki kare",
-              "b": "At b1’de. Hemen yanındaki b2’ye gitmesi kaç hamle sürer?\n\n**3.** Yakın kareler ata en uzak karelerdir. Şimdi kendin dene."
+              "h": "Yanındaki kare, en uzak kare",
+              "w": "chess",
+              "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+              "hl": [
+                "b2"
+              ],
+              "b": "At b1’de. Hemen yanındaki b2’ye tek L ile varamaz; yakın kareler ata en uzak karelerdir. Oraya nasıl gideceğini sen bulacaksın."
             },
             {
               "t": "chess",
@@ -202,8 +213,34 @@
           "steps": [
             {
               "t": "info",
-              "h": "En güçlü ve en değerli",
-              "b": "**Vezir** kale ile filin toplamıdır: düz ve çapraz, istediği kadar. **Şah** her yöne sadece bir kare gider ama onu kaybeden oyunu kaybeder.\n**Piyon** bir kare ileri gider (ilk hamlesinde iki), sadece çapraz önüne vurur ve son sıraya varınca vezire dönüşür."
+              "h": "Vezir ve şah",
+              "w": "chess",
+              "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+              "arrows": [
+                "d4d8",
+                "d4h8",
+                "d4h4",
+                "d4g1",
+                "d4d1",
+                "d4a1",
+                "d4a4",
+                "d4a7"
+              ],
+              "b": "**Vezir** kale ile filin toplamı: düz ve çapraz, istediği kadar. **Şah** her yöne yalnız bir kare gider ama onu kaybeden oyunu kaybeder."
+            },
+            {
+              "t": "info",
+              "h": "Piyon",
+              "w": "chess",
+              "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+              "arrows": [
+                "e2e4"
+              ],
+              "hl": [
+                "d3",
+                "f3"
+              ],
+              "b": "İleri gider: bir kare, ilk hamlesinde iki. Yalnız çaprazındaki taşı alır (işaretli kareler). Son sıraya varınca vezire dönüşür."
             },
             {
               "t": "chess",
@@ -235,7 +272,13 @@
             {
               "t": "info",
               "h": "Rok: iki taş tek hamlede",
-              "b": "**Rok**, şahın iki kare kaleye doğru gidip kalenin şahın üstünden atladığı özel hamledir. Şahı köşede güvene alır, kaleyi oyuna sokar.\nŞartlar: şah ve o kale hiç oynamamış olacak, aradaki kareler boş olacak ve şah şahta olmayacak, tehdit altındaki bir kareden de geçmeyecek."
+              "w": "chess",
+              "fen": "8/8/8/8/8/8/8/4K2R w K - 0 1",
+              "arrows": [
+                "e1g1",
+                "h1f1"
+              ],
+              "b": "Şah kaleye doğru iki kare gider, kale şahın üstünden atlar. Şart: ikisi de hiç oynamamış, arası boş; şah şahta değil ve tehdit altındaki kareden geçmiyor."
             },
             {
               "t": "chess",
@@ -345,8 +388,29 @@
           "steps": [
             {
               "t": "info",
-              "h": "Üç kaçış yolu",
-              "b": "Şahına saldırılınca buna **şah** denir ve hemen kurtarmak zorundasın:\n1. Şahı tehdit olmayan bir kareye **kaçır**.\n2. Aradaki kareye bir taş **koy**.\n3. Saldıran taşı **al**.\nHiçbiri mümkün değilse: **şah mat**. Oyun biter."
+              "h": "Şaha üç cevap",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🏃",
+                    "t": "Kaçır",
+                    "s": "tehdit olmayan kareye"
+                  },
+                  {
+                    "e": "🛡️",
+                    "t": "Araya koy",
+                    "s": "bir taşını"
+                  },
+                  {
+                    "e": "⚔️",
+                    "t": "Al",
+                    "s": "saldıran taşı"
+                  }
+                ]
+              },
+              "b": "Şahına saldırılınca buna **şah** denir ve hemen kurtarmak zorundasın. Üçü de mümkün değilse **şah mat**: oyun biter."
             },
             {
               "t": "chess",
@@ -492,7 +556,35 @@
             {
               "t": "info",
               "h": "Kutu yöntemi",
-              "b": "Vezirini rakip şaha **at hamlesi uzaklığında** tut: şah küçük bir kutuya hapsolur. Şah her geri çekildiğinde kutuyu daralt. Şah kenara varınca kendi şahını getir ve mat et.\n**Tuzak:** Şahın hiç hamlesi kalmazsa ama şahta değilse bu **pat**tır ve oyun berabere biter."
+              "w": "chess",
+              "fen": "8/8/8/4k3/8/3Q4/8/4K3 w - - 0 1",
+              "hl": [
+                "d3"
+              ],
+              "b": "Vezirini rakip şaha **at hamlesi uzaklığında** tut: şah küçük bir kutuya hapsolur. Şah her geri çekildiğinde kutuyu daralt; kenara varınca kendi şahını getir."
+            },
+            {
+              "t": "info",
+              "h": "Tuzak: pat",
+              "w": "chess",
+              "fen": "k7/8/1Q6/8/8/8/8/K7 b - - 0 1",
+              "hl": [
+                "a8"
+              ],
+              "b": "Sıra siyahta. Şahın gidecek karesi yok ama şahta da değil: bu **pat**, oyun berabere. Kutuyu daraltırken rakip şaha hep bir kare bırak."
+            },
+            {
+              "t": "chess",
+              "h": "Son hamle",
+              "b": "Kutu daraldı, şah köşede. **Tek hamlede** mat et; pata dikkat.",
+              "goal": "mate",
+              "n": 1,
+              "fen": "k7/8/1K6/8/8/8/8/7Q w - - 0 1",
+              "sol": [
+                "h1h8"
+              ],
+              "hint": "Şahın kaçacağı bütün kareleri kapatan ve şah çeken hamle hangisi? Vezir c7’ye giderse şah çekmeden kareleri kapatır: pat.",
+              "ex": "Vezir h8’den şah çekti; a7 ve b7’yi senin şahın, b8’i vezir tutuyor. Vb7 de mat olurdu."
             },
             {
               "t": "chess",
@@ -759,8 +851,26 @@
           "steps": [
             {
               "t": "info",
-              "h": "Merkez, gelişim, güvenlik",
-              "b": "İlk 10 hamlede:\n1. **Merkezi tut**: e4, d4, e5, d5 kareleri savaşın tepesidir.\n2. **Hafif taşları geliştir**: atlar ve filler oyuna girsin. Aynı taşı iki kez oynama.\n3. **Rok at**: şahını köşeye, kaleni ortaya al.\nVeziri erken çıkarmak, onu kovalanan bir hedef yapar."
+              "h": "İlk 10 hamle",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Merkezi tut",
+                    "s": "e4, d4, e5, d5"
+                  },
+                  {
+                    "t": "Hafif taşları geliştir",
+                    "s": "atlar ve filler oyuna girsin; aynı taşı iki kez oynama"
+                  },
+                  {
+                    "t": "Rok at",
+                    "s": "şah köşeye, kale ortaya"
+                  }
+                ]
+              },
+              "b": "Veziri erken çıkarmak onu kovalanan bir hedef yapar."
             },
             {
               "t": "chessq",
@@ -797,20 +907,53 @@
               "ex": "g6 veziri kovar ve f7’yi dolaylı korur. Çoban matı, yeni başlayanların ilk 10 oyunundan birinde mutlaka karşılarına çıkar."
             },
             {
-              "t": "order",
-              "q": "Her hamleden önce sorulacak soruları sırala.",
-              "items": [
-                "Rakibim son hamlede ne tehdit ediyor?",
-                "Şah, alış ya da tehdit gibi zorlayıcı hamlelerim var mı?",
-                "Korumasız taşım kaldı mı?",
-                "Planıma uyan en iyi hamle hangisi?"
-              ],
-              "ex": "Önce savunma, sonra zorlayıcı hamleler, en son plan. Bu sıra ‘kör nokta’ hatalarının çoğunu yakalar."
+              "t": "info",
+              "h": "Her hamleden önce",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Rakibim ne tehdit ediyor?"
+                  },
+                  {
+                    "t": "Zorlayıcı hamlem var mı?",
+                    "s": "şah, alış, tehdit"
+                  },
+                  {
+                    "t": "Korumasız taşım kaldı mı?"
+                  },
+                  {
+                    "t": "Planıma uyan en iyi hamle hangisi?"
+                  }
+                ]
+              },
+              "b": "Önce savunma, sonra zorlayıcı hamleler, en son plan. Bu sıra kör nokta hatalarının çoğunu yakalar."
             },
             {
               "t": "info",
-              "h": "Nasıl hızlı gelişilir",
-              "b": "Satranca yeni başlayan biri en hızlı nasıl gelişir?\n\n**Her gün kısa taktik bulmacaları çözüp oynadığı oyunlara geri bakarak.** Başlangıç seviyesindeki oyunların çoğu bir taktikle biter. Günde 10 bulmaca ve oyun sonrası ‘nerede taş kaybettim?’ sorusu, açılış ezberinden çok daha hızlı yükseltir."
+              "h": "Nasıl hızlı gelişilir?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "📖",
+                  "t": "Açılış ezberi",
+                  "items": [
+                    "Yavaş ilerletir"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🧩",
+                  "t": "Günde 10 bulmaca",
+                  "items": [
+                    "Oyundan sonra: “Nerede taş kaybettim?”"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Başlangıç seviyesindeki oyunların çoğu bir taktikle biter. En hızlı gelişim taktik çalışmaktan gelir."
             },
             {
               "t": "mission",
