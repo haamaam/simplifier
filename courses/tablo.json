@@ -48,12 +48,54 @@
             {
               "t": "info",
               "h": "Sonucu değil, yolu kaydet",
-              "b": "Hesap makinesi bir **sonuç** verir. Tablodaki formül ise **hesabın yolunu** saklar: bir fiyat değişince bütün tutarlar ve toplam kendiliğinden yenilenir."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🧮",
+                  "t": "Hesap makinesi",
+                  "items": [
+                    "Sonucu verir",
+                    "Fiyat değişince baştan hesap"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "📊",
+                  "t": "Tablo",
+                  "items": [
+                    "Hesabın yolunu saklar",
+                    "Fiyat değişince her şey yenilenir"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Tabloda sayıları değil formülleri yazarsın."
             },
             {
               "t": "info",
               "h": "Hücre ve formül",
-              "b": "Her kutu bir **hücre**dir. Adı sütun harfi ile satır numarasından oluşur: **B2**, B sütununun 2. satırı.\nFormül **=** ile başlar. **=B2*C2**, “B2 ile C2’yi çarp” demektir.\nTelefonda kolay yol: önce sonucun gideceği hücreye dokun, **=** tuşuna bas, sonra B2’ye dokun (adı formüle eklenir), **×** tuşuna bas, C2’ye dokun ve **✓** ile onayla."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "B2",
+                    "s": "B sütunu, 2. satır"
+                  },
+                  {
+                    "t": "C2"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "=B2*C2",
+                  "s": "= ile başlar"
+                }
+              },
+              "b": "Her kutu bir **hücre**. Telefonda: sonucun gideceği hücreye dokun, **=** bas, B2’ye dokun, **×** bas, C2’ye dokun, **✓** ile onayla."
             },
             {
               "t": "sheet",
@@ -155,8 +197,25 @@
           "steps": [
             {
               "t": "info",
-              "h": "Formül kayar",
-              "b": "D2’de =B2*C2 var. Bu formülü kopyalayıp D3’e yapıştırırsan D3’te ne yazar?\n\n**=B3*C3.** Formüldeki adresler göreli kayar: bir satır aşağı inince B2, B3 olur. Bu yüzden bir formülü bir kez yazıp bütün sütuna yayabilirsin."
+              "h": "Formül aşağı kayar",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "D2: =B2*C2"
+                  },
+                  {
+                    "e": "⬇️",
+                    "t": "Aşağı doldur"
+                  },
+                  {
+                    "t": "D3: =B3*C3",
+                    "s": "D4: =B4*C4 …"
+                  }
+                ]
+              },
+              "b": "Formüldeki adresler formülle birlikte kayar: bir satır aşağı inince B2, B3 olur. Bu yüzden bir formülü bir kez yazıp bütün sütuna yayabilirsin."
             },
             {
               "t": "sheet",
@@ -323,7 +382,33 @@
             {
               "t": "info",
               "h": "Dört temel fonksiyon",
-              "b": "**TOPLA(B2:B7)**: hepsini toplar.\n**ORTALAMA(B2:B7)**: ortalamasını alır.\n**MAK(B2:B7)** / **MİN(B2:B7)**: en büyüğü / en küçüğü bulur.\nHepsi bir aralık alır: ilk hücre, iki nokta, son hücre."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "➕",
+                    "t": "TOPLA",
+                    "s": "hepsini toplar"
+                  },
+                  {
+                    "e": "⚖️",
+                    "t": "ORTALAMA",
+                    "s": "ortalamasını alır"
+                  },
+                  {
+                    "e": "🔝",
+                    "t": "MAK",
+                    "s": "en büyüğü"
+                  },
+                  {
+                    "e": "🔻",
+                    "t": "MİN",
+                    "s": "en küçüğü"
+                  }
+                ]
+              },
+              "b": "Hepsi bir aralık alır: ilk hücre, iki nokta, son hücre. **TOPLA(B2:B7)**, B2’den B7’ye kadar."
             },
             {
               "t": "sheet",
@@ -497,13 +582,56 @@
           "steps": [
             {
               "t": "info",
-              "h": "Kayan adres",
-              "b": "C2’ye =B2*(1+F1) yazdın (F1’de KDV oranı var) ve aşağı doldurdun. C3’te ne olur?\n\n**=B3*(1+F2) olur; F2 boş olduğu için KDV eklenmez.** Aşağı doldurunca F1 de kayıp F2 oldu. Tek bir hücreye hep bakması gereken formüllerde adresi çivilemek gerekir."
+              "h": "Bazen kayma istemezsin",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⬇️",
+                  "t": "=B2*(1+F1)",
+                  "items": [
+                    "Aşağı doldurunca =B3*(1+F2)",
+                    "F2 boş: oran kayboldu"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "📌",
+                  "t": "=B2*(1+$F$1)",
+                  "items": [
+                    "Aşağı doldurunca =B3*(1+$F$1)",
+                    "Hep F1’e bakar"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "**$** “kopyalayınca bu adresi değiştirme” demek. KDV, kur, faiz oranı gibi tek hücrede duran değerler hep $’la kullanılır."
             },
             {
               "t": "info",
-              "h": "$ ile çivile",
-              "b": "**$F$1** yazınca sütun da satır da sabitlenir; formülü nereye kopyalarsan kopyala F1’e bakar.\nKDV, döviz kuru, faiz oranı gibi tek bir hücrede duran değerler hep $’la kullanılır.\nYüzde: %20 = 0,2. KDV dahil fiyat = fiyat × (1 + 0,2)."
+              "h": "Yüzdeyle hesap",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "fiyat",
+                    "s": "500"
+                  },
+                  {
+                    "t": "(1 + 0,2)",
+                    "s": "%20 = 0,2"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "600",
+                  "s": "KDV dahil"
+                }
+              },
+              "b": "Yüzdeyi tabloya ondalıkla yazarsın: %20 = 0,2. “Fiyat artı yüzde yirmi” böylece tek çarpma olur."
             },
             {
               "t": "sheet",
@@ -663,7 +791,25 @@
             {
               "t": "info",
               "h": "Tablo karar verirse",
-              "b": "**EĞER(koşul; doğruysa; yanlışsa)**\n=EĞER(B2>=50;\"Geçti\";\"Kaldı\"): not 50 ya da üstüyse “Geçti”, değilse “Kaldı”.\nKarşılaştırmalar: >, <, >=, <=, = ve eşit değil için <>.\nYazılar tırnak içinde yazılır, sayılar tırnaksız."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "B2>=50 ?",
+                    "s": "koşul"
+                  },
+                  {
+                    "e": "✅",
+                    "t": "evet: \"Geçti\""
+                  },
+                  {
+                    "e": "❌",
+                    "t": "hayır: \"Kaldı\""
+                  }
+                ]
+              },
+              "b": "**=EĞER(B2>=50;\"Geçti\";\"Kaldı\")**. Karşılaştırmalar: >, <, >=, <=, = ve eşit değil için <>. Yazılar tırnak içinde, sayılar tırnaksız yazılır."
             },
             {
               "t": "sheet",
@@ -805,8 +951,24 @@
           "steps": [
             {
               "t": "info",
-              "h": "ETOPLA",
-              "b": "100 satırlık harcama listesinde “Market” kalemlerinin toplamını en hızlı nasıl bulursun?\n\n**ETOPLA ile: kategorisi Market olanların tutarlarını topla.** ETOPLA(kategoriler; \"Market\"; tutarlar). Liste uzadıkça elle yapmakla arasındaki fark büyür."
+              "h": "Koşullu toplama ve sayma",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "➕",
+                    "t": "ETOPLA(kategoriler; \"Market\"; tutarlar)",
+                    "s": "kategorisi Market olan tutarları toplar"
+                  },
+                  {
+                    "e": "🔢",
+                    "t": "EĞERSAY(kategoriler; \"Market\")",
+                    "s": "kaç tane Market olduğunu sayar"
+                  }
+                ]
+              },
+              "b": "100 satırlık listede elle toplamak yerine koşulu yazarsın. Koşul **\">500\"** gibi bir karşılaştırma da olabilir."
             },
             {
               "t": "sheet",
@@ -1013,8 +1175,25 @@
           "steps": [
             {
               "t": "info",
-              "h": "Başka tablodan getir",
-              "b": "**DÜŞEYARA(aranan; tablo; sütun no; 0)**\nTablonun ilk sütununda arananı bulur, aynı satırdaki istenen sütunu getirir.\n=DÜŞEYARA(E2;$A$2:$C$6;3;0): E2’deki kodu A2:C6’nın ilk sütununda bul, 3. sütunu (fiyatı) getir.\nTabloyu $ ile çivile ki aşağı doldurunca kaymasın. Sondaki **0**, “tam eşleşme” demek."
+              "h": "DÜŞEYARA nasıl çalışır?",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Arananı ilk sütunda bul",
+                    "s": "E2’deki kod, A sütununda"
+                  },
+                  {
+                    "t": "O satırda sağa git"
+                  },
+                  {
+                    "t": "İstenen sütunu getir",
+                    "s": "3 yazdıysan 3. sütunu"
+                  }
+                ]
+              },
+              "b": "**=DÜŞEYARA(E2;$A$2:$C$6;3;0)**. Tabloyu $ ile çivile ki aşağı doldurunca kaymasın. Sondaki **0** “tam eşleşme” demek."
             },
             {
               "t": "sheet",
@@ -1110,6 +1289,28 @@
               "ex": "#YOK “bulamadım” demek. Önce kodu listede gözle ara, sonra gizli boşluk ve harf farkına bak."
             },
             {
+              "t": "info",
+              "h": "#YOK görünce",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Kodu listede gözle ara"
+                  },
+                  {
+                    "t": "Sonda boşluk var mı bak",
+                    "s": "“K10 ” ile “K10” farklı yazılardır"
+                  },
+                  {
+                    "t": "Gerekirse KIRP ile temizle",
+                    "s": "=KIRP(E2) baştaki ve sondaki boşlukları siler"
+                  }
+                ]
+              },
+              "b": "Hata vermeyen yanlış sonuç, #YOK’tan daha tehlikelidir."
+            },
+            {
               "t": "tf",
               "items": [
                 {
@@ -1137,7 +1338,27 @@
             {
               "t": "info",
               "h": "Üç satırlık bütçe",
-              "b": "Bir bütçe tablosu üç şey söyler: ne geliyor, nereye gidiyor, ne kalıyor.\nGelir en üstte, giderler altında, en altta **kalan = gelir − toplam gider**. Sonra her giderin gelirdeki payına bak: en büyük pay, en çok kazanacağın yer."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "💰",
+                    "t": "Gelir"
+                  },
+                  {
+                    "e": "🧾",
+                    "t": "Giderler",
+                    "s": "TOPLA"
+                  },
+                  {
+                    "e": "🟢",
+                    "t": "Kalan",
+                    "s": "gelir − toplam gider"
+                  }
+                ]
+              },
+              "b": "Sonra her giderin gelirdeki payına bak: en büyük pay, en çok tasarruf edebileceğin yer."
             },
             {
               "t": "sheet",
@@ -1293,7 +1514,25 @@
             {
               "t": "info",
               "h": "Rakamları yan yana koy",
-              "b": "Satıcı taksiti çoğu zaman “aynı fiyat” gibi sunar. Tabloda toplamı ve farkı yan yana koyunca gerçek fiyat ortaya çıkar."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Peşin",
+                    "v": 10000,
+                    "l": "10.000",
+                    "tone": "good"
+                  },
+                  {
+                    "t": "12 × 950",
+                    "v": 11400,
+                    "l": "11.400 (+%14)",
+                    "tone": "bad"
+                  }
+                ]
+              },
+              "b": "Satıcı taksiti çoğu zaman “aynı fiyat” gibi sunar. Toplamı ve farkı yan yana koyunca gerçek fiyat görünür."
             },
             {
               "t": "sheet",
@@ -1412,30 +1651,35 @@
           "mins": 8,
           "steps": [
             {
-              "t": "match",
-              "q": "Hatayı anlamıyla eşleştir.",
-              "pairs": [
-                [
-                  "#SAYI/0!",
-                  "Sıfıra ya da boş hücreye bölme"
-                ],
-                [
-                  "#AD?",
-                  "Tanınmayan ad: yazım ya da tırnak hatası"
-                ],
-                [
-                  "#DEĞER!",
-                  "Sayı beklenen yerde yazı var"
-                ],
-                [
-                  "#YOK",
-                  "Aranan değer bulunamadı"
-                ],
-                [
-                  "####",
-                  "Sütun sayıya dar geliyor"
+              "t": "info",
+              "h": "Hata kodu ipucudur",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "➗",
+                    "t": "#SAYI/0!",
+                    "s": "sıfıra ya da boş hücreye bölme"
+                  },
+                  {
+                    "e": "🔤",
+                    "t": "#AD?",
+                    "s": "tanınmayan ad: yazım ya da tırnak"
+                  },
+                  {
+                    "e": "🧩",
+                    "t": "#DEĞER!",
+                    "s": "sayı beklenen yerde yazı"
+                  },
+                  {
+                    "e": "🔍",
+                    "t": "#YOK",
+                    "s": "aranan bulunamadı"
+                  }
                 ]
-              ]
+              },
+              "b": "Hücrede **####** görürsen hata yok: sayı sütuna sığmıyor, sütunu genişlet."
             },
             {
               "t": "sheet",
@@ -1543,15 +1787,15 @@
             },
             {
               "t": "mcq",
-              "q": "Bir hücrede #### görüyorsun. Ne yaparsın?",
+              "q": "=B2*C2 hücresi #DEĞER! veriyor. C2’de ne olabilir?",
               "o": [
-                "Sütunu genişletirim: sayı sığmıyor",
-                "Formülü silerim",
-                "Formülde hata var, düzeltirim"
+                "“12 adet” gibi bir yazı",
+                "0",
+                "Boş hücre"
               ],
               "a": 0,
               "sh": 1,
-              "ex": "Hesap doğru, sadece sayı kutuya sığmıyor. Sütun başlığının kenarını çekip genişlet."
+              "ex": "#DEĞER! sayı beklenen yerde yazı olduğunu söyler. Hücreye sadece 12 yaz, birimi başlığa koy."
             }
           ]
         }

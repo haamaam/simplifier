@@ -522,6 +522,29 @@
               "ex": "Kazanç 6 × 70 = 420. Maliyet fiyat × (0,06 + 0,1) = fiyat × 0,16. 420 ÷ 0,16 = 2.625."
             },
             {
+              "t": "info",
+              "h": "Kârın sınırı",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Yıllık kazanç"
+                  },
+                  {
+                    "t": "faiz + 1 ÷ ömür"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "en yüksek fiyat"
+                }
+              },
+              "b": "Makine bundan pahalıysa zarar ettirir. Ücret yükselirse sınır da yükselir."
+            },
+            {
               "t": "tf",
               "items": [
                 {

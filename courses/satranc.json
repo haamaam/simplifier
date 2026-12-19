@@ -524,6 +524,32 @@
               "ex": "Kale 7. sırayı kesti, öteki 8. sırada mat etti. Başka sırayla oynasan da aynı merdiven."
             },
             {
+              "t": "info",
+              "h": "Kaleleri uzak tut",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⚠️",
+                  "t": "Kale şahın yanında",
+                  "items": [
+                    "Korumasızsa şah onu yer"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "↔️",
+                  "t": "Kale sıranın öbür ucunda",
+                  "items": [
+                    "Aynı sırayı uzaktan keser",
+                    "Şah ulaşamaz"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Kale bir sırayı her yerden keser. Şah yaklaşınca kaleyi aynı sırada tahtanın öbür ucuna kaydır, sonra merdivene devam et."
+            },
+            {
               "t": "chess",
               "h": "Ortadan başla",
               "b": "Şimdi şah tahtanın ortasında ve kaçmaya çalışacak. **En fazla 8 hamlede** merdivenle mat et. Dikkat: şah kalelerine yaklaşırsa, korumasız kaleyi yer.",

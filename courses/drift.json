@@ -190,6 +190,33 @@
        "ex": "Önden çekişlide arka ancak el freni ya da ağırlık transferiyle kısa süre kayar; gaz aracı düzeltir. Drift için arkadan itiş gerekir."
       },
       {
+       "t": "info",
+       "h": "Çekiş nerede?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🔙",
+         "t": "Arkadan itişli",
+         "items": [
+          "Gaz arka tekerleri döndürür",
+          "Arka kayar: drift tutulur"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "🔜",
+         "t": "Önden çekişli",
+         "items": [
+          "Gaz önü çeker",
+          "Arka sadece sürüklenir"
+         ],
+         "tone": "plain"
+        }
+       },
+       "b": "Önden çekişli araçta arka ancak el freniyle ya da ağırlık aktarımıyla kısa bir an kayar."
+      },
+      {
        "t": "tf",
        "items": [
         {
@@ -267,6 +294,33 @@
      "tag": "Yap",
      "mins": 10,
      "steps": [
+      {
+       "t": "info",
+       "h": "Drifti gaz ve direksiyon tutar",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "⛽",
+         "t": "Gaz",
+         "items": [
+          "Fazla: arka dışa savrulur, açı büyür",
+          "Az: tutuş döner, araç düzelir"
+         ],
+         "tone": "warn"
+        },
+        "r": {
+         "e": "🎯",
+         "t": "Karşı direksiyon",
+         "items": [
+          "Ön tekerler gidilecek yere bakar",
+          "Açıyı sabitler"
+         ],
+         "tone": "blue"
+        }
+       },
+       "b": "İkisi dengede kalınca araç yan yan bir çember çizer."
+      },
       {
        "t": "drift",
        "q": "Drift ederek tam tur",

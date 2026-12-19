@@ -44,12 +44,58 @@
             {
               "t": "info",
               "h": "Yoğurdu bakteriler yapar",
-              "b": "Bir kaşık yoğurtta milyarlarca bakteri vardır. Ilık sütte çoğalıp sütün şekerini **aside** çevirirler; asit de sütü pıhtılaştırır.\n\nYani işin tümü onlara doğru sıcaklığı ve zamanı vermek."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🥛",
+                    "t": "Süt şekeri",
+                    "s": "laktoz"
+                  },
+                  {
+                    "e": "🦠",
+                    "t": "Bakteriler yer",
+                    "s": "ılık sütte çoğalır"
+                  },
+                  {
+                    "e": "🍋",
+                    "t": "Asit çıkar"
+                  },
+                  {
+                    "e": "🥣",
+                    "t": "Süt pıhtılaşır"
+                  }
+                ]
+              },
+              "b": "Bir kaşık yoğurtta milyarlarca bakteri var. Senin işin onlara doğru sıcaklığı ve zamanı vermek."
             },
             {
               "t": "info",
               "h": "Dört adım",
-              "b": "**1.** Sütü **85–90 °C**’ye kadar ısıt (kaynama noktasının biraz altı ya da kısaca kaynat).\n**2.** **43–45 °C**’ye soğut: parmağını sokunca sıcak ama 10’a kadar sayabiliyorsan.\n**3.** Litreye **1 yemek kaşığı** yoğurt (maya) ekle, karıştır.\n**4.** Üstünü örtüp **4–6 saat** ılık yerde beklet, sonra buzdolabına al."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Isıt",
+                    "s": "85–90 °C, kaynamanın hemen altı"
+                  },
+                  {
+                    "t": "Soğut",
+                    "s": "43–45 °C: parmağın sıcak hisseder ama 10’a kadar sayabilirsin"
+                  },
+                  {
+                    "t": "Mayala",
+                    "s": "litreye 1 yemek kaşığı yoğurt"
+                  },
+                  {
+                    "t": "Beklet",
+                    "s": "örtülü, ılık yerde 4–6 saat; sonra buzdolabına"
+                  }
+                ]
+              },
+              "b": "Isıtmak sütün proteinlerini açar ve kıvamı sağlar. Soğutmak bakterileri pişirmemek içindir."
             },
             {
               "t": "yog",
@@ -102,6 +148,35 @@
           "tag": "Yap",
           "mins": 9,
           "steps": [
+            {
+              "t": "info",
+              "h": "Sıcaklık bakterinin hızı",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "36–38 °C",
+                    "v": 8,
+                    "l": "~8 saat",
+                    "tone": "blue"
+                  },
+                  {
+                    "t": "43–45 °C",
+                    "v": 5,
+                    "l": "4–6 saat",
+                    "tone": "good"
+                  },
+                  {
+                    "t": "55 °C üstü",
+                    "v": 0.3,
+                    "l": "bakteriler ölür",
+                    "tone": "bad"
+                  }
+                ]
+              },
+              "b": "Mayalama sıcaklığı ne kadar düşükse bakteriler o kadar yavaş çalışır. Uzun bekleyeceksen sütü daha serin mayala, yoğurt ekşimesin."
+            },
             {
               "t": "yog",
               "q": "Mayayı ne zaman eklemeli?",
@@ -165,6 +240,32 @@
           "mins": 9,
           "steps": [
             {
+              "t": "info",
+              "h": "Kıvam ve ekşilik ayrı ayarlanır",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🥄",
+                  "t": "Kıvam",
+                  "items": [
+                    "Sütü başta ne kadar ısıttığın",
+                    "90 °C proteinleri açar"
+                  ],
+                  "tone": "key"
+                },
+                "r": {
+                  "e": "🍋",
+                  "t": "Ekşilik",
+                  "items": [
+                    "Yoğurt tuttuktan sonra ne kadar beklettiğin"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "Çok beklersen yoğurt ekşir ve su salar."
+            },
+            {
               "t": "yog",
               "q": "Kıvamlı yoğurt",
               "want": {
@@ -211,7 +312,27 @@
             {
               "t": "info",
               "h": "Süzme yoğurt",
-              "b": "Süzme yoğurt için mayalanmış yoğurdu bir tülbente koyup asarsın; birkaç saatte suyu süzülür. Su gittikçe protein oranı artar: 1 kg yoğurttan yaklaşık yarım kilo süzme çıkar.\n\nSüzülen sarımsı su, peynir altı suyudur. Yoğurdun üstünde birikince de aynı şeydir: karıştırıp yiyebilir ya da dökebilirsin."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🥣",
+                    "t": "1 kg yoğurt"
+                  },
+                  {
+                    "e": "🧺",
+                    "t": "Tülbente koy, as",
+                    "s": "birkaç saat"
+                  },
+                  {
+                    "e": "🧀",
+                    "t": "~500 g süzme",
+                    "s": "+ peynir altı suyu"
+                  }
+                ]
+              },
+              "b": "Su gittikçe protein oranı artar. Yoğurdun üstünde biriken sarımsı su da peynir altı suyudur: karıştırıp yiyebilir ya da dökebilirsin."
             }
           ]
         }
@@ -231,7 +352,27 @@
             {
               "t": "info",
               "h": "Tuzun işi",
-              "b": "Turşuda da işi bakteriler yapar: sebzenin üstünde zaten varlar. Doğru miktarda **tuz** zararlı mikropları ve küfü durdurur ama iyi bakterilerin çalışmasına izin verir. Ölçü: suyun ağırlığının **%3–5**’i kadar tuz. 1 litre su 1000 gramdır.\n\nİyotlu ya da topaklanmayı önleyici katkılı tuzla da turşu olur, ama suyu bulandırıp sebzenin rengini koyulaştırabilir. Bu yüzden tariflerde iyotsuz kaya tuzu önerilir."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "suyun gramı",
+                    "s": "1 litre = 1000 g"
+                  },
+                  {
+                    "t": "%3–5"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "tuz",
+                  "s": "0,5 litreye 15–25 g"
+                }
+              },
+              "b": "Turşuda işi sebzenin üstünde zaten olan bakteriler yapar. Doğru miktarda tuz küfü ve zararlı mikropları durdurur, iyi bakterileri çalıştırır. İyotlu tuz suyu bulandırabildiği için iyotsuz kaya tuzu önerilir."
             },
             {
               "t": "brine",
@@ -272,7 +413,28 @@
             {
               "t": "info",
               "h": "Normal olan, tehlikeli olan",
-              "b": "Fermente yiyecekte bazı görüntüler korkutucu ama normaldir, bazıları sessizce tehlikelidir.\n\n- **Normal:** ilk günlerde bulanan su, kabarcıklar, ekşi koku; yoğurdun üstünde sarımsı su.\n- **Temizle, devam et:** turşu suyunun yüzünde ince, beyaz, düz bir zar (çoğu zaman zararsız bir maya zarı). Zarı al, sebzenin suyun altında kaldığından emin ol.\n- **At:** tüylü ya da renkli (yeşil, siyah, pembe) küf; şişmiş kapak, açınca fışkıran konserve; çürük ya da yabancı bir koku. Şişmiş kapak, havasız ortamda gaz üreten bir mikrobun işareti olabilir; tadına bakmak bile risklidir."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "✅",
+                    "t": "Normal",
+                    "s": "bulanık su, kabarcık, ekşi koku"
+                  },
+                  {
+                    "e": "🧽",
+                    "t": "Temizle, devam",
+                    "s": "yüzde ince, beyaz, düz zar"
+                  },
+                  {
+                    "e": "🗑️",
+                    "t": "At",
+                    "s": "tüylü ya da renkli küf, şişmiş kapak, çürük koku"
+                  }
+                ]
+              },
+              "b": "Beyaz zarı alıp sebzenin suyun altında kaldığından emin olursun. Şişmiş kapak, havasız ortamda gaz üreten bir mikrobun işareti olabilir: tadına bakmak bile risklidir."
             },
             {
               "t": "fmsort",
