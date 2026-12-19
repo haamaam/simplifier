@@ -147,3 +147,5 @@ function tvGame(s,id){let S=tvNew(s.pos||{me:{24:2,13:5,8:3,6:5},op:{1:2,12:5,17
   myTurn();}
 
 HERO.tavla={html:()=>`<div class="htv">${tvSvg(tvNew({me:{24:2,13:5,8:3,6:5},op:{1:2,12:5,17:3,19:5}}))}</div>`,bind:()=>{}};
+/* card figure (teaching scheme v2): a static board. s.pos {me,op,bm,bo}, s.lit [points outlined], s.dst [green targets] */
+W.tvfig={top:true,html:s=>`<div class="tvfig">${tvSvg(tvNew(s.pos||{me:{24:2,13:5,8:3,6:5},op:{1:2,12:5,17:3,19:5}}),{lit:new Set(s.lit||[]),dst:s.dst||[]})}</div>`,bind:()=>{}};

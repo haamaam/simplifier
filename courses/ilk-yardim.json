@@ -47,8 +47,30 @@
           "steps": [
             {
               "t": "info",
-              "h": "Önce sen",
-              "b": "Yola koşan, elektriğe dokunan ya da dumanlı odaya giren yardımcı kolayca **ikinci yaralı** olur.\n\nBu yüzden ilk adım yaralıya değil çevreye bakmaktır: trafik, elektrik, yangın, gaz."
+              "h": "Önce çevreye bak",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🚗",
+                    "t": "Trafik"
+                  },
+                  {
+                    "e": "⚡",
+                    "t": "Elektrik"
+                  },
+                  {
+                    "e": "🔥",
+                    "t": "Yangın"
+                  },
+                  {
+                    "e": "💨",
+                    "t": "Gaz"
+                  }
+                ]
+              },
+              "b": "Yola koşan, elektriğe dokunan ya da dumanlı odaya giren yardımcı kolayca **ikinci yaralı** olur. İlk bakış yaralıya değil çevreyedir."
             },
             {
               "t": "scene",
@@ -145,13 +167,35 @@
               "ex": "Adres en önemli bilgidir: hat kesilse bile ambulans yola çıkabilir."
             },
             {
+              "t": "info",
+              "h": "Konumu tarif et",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🏥",
+                    "t": "Eczane"
+                  },
+                  {
+                    "e": "🚏",
+                    "t": "Durak"
+                  },
+                  {
+                    "e": "🏫",
+                    "t": "Okul"
+                  },
+                  {
+                    "e": "📍",
+                    "t": "Konum paylaş"
+                  }
+                ]
+              },
+              "b": "Ambulans ekipleri tabelalarla yol bulur. Bilmediğin bir yerdeysen göze çarpan bir yerin adını ver."
+            },
+            {
               "t": "tf",
               "items": [
-                {
-                  "s": "Bilmediğin bir yerde konumu tarif ederken eczane, durak ya da okul adı vermek işe yarar.",
-                  "v": true,
-                  "ex": "Ambulans ekipleri tabelalarla yol bulur. Telefonunun konum paylaşımını da açabilirsin."
-                },
                 {
                   "s": "112’yi arayınca her şeyi anlattıktan sonra telefonu hemen kapatmalısın.",
                   "v": false,
@@ -181,8 +225,26 @@
           "steps": [
             {
               "t": "info",
-              "h": "Avuç içi, göğsün ortası",
-              "b": "Bir elinin avuç içi kökünü göğsün tam ortasına, göğüs kemiğinin alt yarısına koy. Öteki elini üstüne koy, parmaklarını kenetle.\nKollar dümdüz, omuzların ellerinin tam üstünde. Gücü kollarından değil, gövdenden ver."
+              "h": "Eller nereye?",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Avuç kökü göğsün ortasına",
+                    "s": "göğüs kemiğinin alt yarısı"
+                  },
+                  {
+                    "t": "Öteki el üstüne",
+                    "s": "parmaklar kenetli"
+                  },
+                  {
+                    "t": "Kollar dümdüz",
+                    "s": "omuzlar ellerin tam üstünde"
+                  }
+                ]
+              },
+              "b": "Gücü kollarından değil gövdenden ver."
             },
             {
               "t": "spot",
@@ -200,7 +262,28 @@
             {
               "t": "info",
               "h": "Hız ve derinlik",
-              "b": "Dakikada **100–120** bası, yetişkinde **5–6 cm** derinlik. Her basıdan sonra göğsün tamamen geri gelmesine izin ver: kalp ancak öyle dolar.\nTempoyu tutturmak için ‘Stayin’ Alive’ şarkısını düşünen ilk yardımcılar çoktur; ama asıl iş, bir ritmi vücuduna ezberletmek."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "⏱️",
+                    "t": "100–120",
+                    "s": "bası / dakika"
+                  },
+                  {
+                    "e": "📏",
+                    "t": "5–6 cm",
+                    "s": "yetişkinde derinlik"
+                  },
+                  {
+                    "e": "↩️",
+                    "t": "Tam geri gelsin",
+                    "s": "kalp ancak öyle dolar"
+                  }
+                ]
+              },
+              "b": "Tempo için “Stayin’ Alive” şarkısını düşünen çoktur; asıl iş ritmi vücuduna ezberletmek."
             },
             {
               "t": "cpr",
@@ -228,12 +311,40 @@
             {
               "t": "info",
               "h": "Masaj ve nefes",
-              "b": "Eğitimliysen 30 basıdan sonra 2 kurtarıcı nefes ver: başı geriye, çeneyi yukarı al, burnu kapat, göğüs kalkana kadar üfle. Eğitimsizsen ya da istemiyorsan **sadece masaj** da hayat kurtarır: durmadan bas.\nYardım gelene ya da kişi normal nefes alana kadar durma."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🫁",
+                  "t": "Eğitimliysen",
+                  "items": [
+                    "30 bası, 2 nefes"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "✊",
+                  "t": "Değilsen",
+                  "items": [
+                    "Sadece masaj",
+                    "Durmadan bas"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Yardım gelene ya da kişi normal nefes alana kadar durma. Nefeste: baş geriye, çene yukarı, burnu kapat, göğüs kalkana kadar üfle."
             },
             {
               "t": "info",
               "h": "OED’yi herkes kullanabilir",
-              "b": "Avm’de duvarda ‘OED’ yazan bir dolap gördün. İçindeki cihazı kimler kullanabilir?\n\n**Herkes: cihaz sesle yönlendirir ve sadece gerekiyorsa şok verir.** Otomatik eksternal defibrilatör, eğitimsiz kişiler için tasarlandı. Kalp ritmini kendisi analiz eder; şok gerekmiyorsa düğme işe yaramaz."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "📦",
+                "t": "Duvarda “OED” yazan dolap",
+                "s": "cihaz sesle yönlendirir, yalnız gerekiyorsa şok verir"
+              },
+              "b": "Otomatik eksternal defibrilatör, eğitimsiz kişiler için tasarlandı. Kalp ritmini kendisi analiz eder; şok gerekmiyorsa düğme işe yaramaz."
             },
             {
               "t": "order",
@@ -246,6 +357,29 @@
                 "Hemen masaja geri dön"
               ],
               "ex": "Şoktan sonra cihaz 2 dakika masaj yapmanı ister, sonra yeniden analiz eder."
+            },
+            {
+              "t": "info",
+              "h": "Şok anında",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🙌",
+                    "t": "“Kimse dokunmasın!”"
+                  },
+                  {
+                    "e": "⚡",
+                    "t": "Şok"
+                  },
+                  {
+                    "e": "✊",
+                    "t": "Hemen masaja dön"
+                  }
+                ]
+              },
+              "b": "Cihaz iki dakikada bir yeniden analiz eder; arada masajı bırakma."
             },
             {
               "t": "tf",
@@ -273,12 +407,53 @@
             {
               "t": "info",
               "h": "Küçük göğüs, küçük güç",
-              "b": "**Bebekte** (1 yaş altı) iki parmakla, göğüs kemiğinin üzerine, meme uçlarını birleştiren hayali çizginin hemen altına bas; derinlik göğsün üçte biri (~4 cm).\n**Çocukta** tek el yeterli olabilir (~5 cm). Çocuk ve bebeklerde masaja 5 kurtarıcı nefesle başlamak önerilir; tempo yine 100–120."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "👶",
+                  "t": "Bebek (1 yaş altı)",
+                  "items": [
+                    "İki parmak",
+                    "Meme çizgisinin hemen altı",
+                    "~4 cm"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "🧒",
+                  "t": "Çocuk",
+                  "items": [
+                    "Tek el yetebilir",
+                    "~5 cm"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "İkisinde de tempo 100–120. Çocuk ve bebekte masaja 5 kurtarıcı nefesle başlamak önerilir."
             },
             {
               "t": "info",
-              "h": "Bebekte ilk dakika",
-              "b": "Evde bebek tepkisiz, nefes almıyor. Yanında kimse yok, telefonun cebinde. İlk ne yaparsın?\n\n**Telefonu hoparlöre alıp 112’yi arar, beklemeden masaja başlarım.** Hoparlör iki işi aynı anda yaptırır: görevli seni yönlendirirken sen durmadan basarsın. Telefonun yoksa önce yaklaşık bir dakika masaj yap, sonra yardım çağırmaya git."
+              "h": "Yalnızsan: hoparlör",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "📱",
+                    "t": "Hoparlörde 112"
+                  },
+                  {
+                    "e": "✌️",
+                    "t": "Beklemeden masaj"
+                  },
+                  {
+                    "e": "🗣️",
+                    "t": "Görevli yönlendirir"
+                  }
+                ]
+              },
+              "b": "Hoparlör iki işi aynı anda yaptırır. Telefonun yoksa önce yaklaşık bir dakika masaj yap, sonra yardım çağır."
             },
             {
               "t": "spot",
@@ -419,25 +594,35 @@
               ]
             },
             {
-              "t": "order",
-              "q": "Öksüremeyen bir bebek için adımları sırala.",
-              "items": [
-                "Bebeği yüzüstü, başı gövdesinden aşağıda olacak şekilde kolunun üstüne yatır, çenesinden destekle",
-                "Kürek kemiklerinin arasına avuç kökünle 5 vuruş yap",
-                "Sırtını destekleyerek yüzü yukarı çevir",
-                "Göğsün ortasına iki parmakla 5 göğüs basısı yap",
-                "Ağzına bak; sadece görünen cismi al ve sırayı tekrarla"
-              ],
-              "ex": "Biri bu sırada 112’yi arasın. Bebek bilincini kaybederse kalp masajına geç."
+              "t": "info",
+              "h": "Öksüremeyen bebek",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Kolunun üstüne yüzüstü yatır",
+                    "s": "başı gövdeden aşağıda, çenesinden destekle"
+                  },
+                  {
+                    "t": "Kürek kemikleri arasına 5 vuruş",
+                    "s": "avuç köküyle"
+                  },
+                  {
+                    "t": "Çevir, göğse 5 bası",
+                    "s": "iki parmakla; karın basısı yok"
+                  },
+                  {
+                    "t": "Ağzına bak",
+                    "s": "yalnız görünen cismi al, tekrarla"
+                  }
+                ]
+              },
+              "b": "Biri bu sırada 112’yi arasın. Bebek bilincini kaybederse kalp masajına geç."
             },
             {
               "t": "tf",
               "items": [
-                {
-                  "s": "Bebeğe de yetişkin gibi karın basısı (Heimlich) yapılır.",
-                  "v": false,
-                  "ex": "Bebeklerde karın basısı karaciğere zarar verebilir. Yerine göğüs basısı yapılır."
-                },
                 {
                   "s": "Bebeği ayaklarından tutup baş aşağı sallamak boğulmada doğru yöntemdir.",
                   "v": false,
@@ -589,7 +774,51 @@
             {
               "t": "info",
               "h": "Bayılan birine",
-              "b": "Sıcak bir otobüste biri bayıldı ama nefes alıyor. Ne yaparsın?\n\n**Sırtüstü yatırıp bacaklarını yukarı kaldırırım.** Bacakları kaldırmak kanı beyne geri gönderir; çoğu bayılma 1–2 dakikada geçer. Geçmezse ya da nefes düzensizse 112."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🛌",
+                    "t": "Sırtüstü yatır"
+                  },
+                  {
+                    "e": "🦵",
+                    "t": "Bacakları kaldır"
+                  },
+                  {
+                    "e": "⏱️",
+                    "t": "Çoğu 1–2 dakikada geçer"
+                  }
+                ]
+              },
+              "b": "Bacakları kaldırmak kanı beyne geri gönderir. Geçmezse ya da nefes düzensizse 112."
+            },
+            {
+              "t": "info",
+              "h": "Derlenme pozisyonu neden?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🔙",
+                  "t": "Sırtüstü",
+                  "items": [
+                    "Dil ve kusmuk soluk yolunu tıkayabilir"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "↪️",
+                  "t": "Yan",
+                  "items": [
+                    "Ağız aşağı bakar",
+                    "Sıvı dışarı akar"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Bilinci kapalı ama nefes alan biri yan yatırılır. Amaç: ağzı aşağıda, başı geride, kendi kendine dönmeyen sağlam bir duruş."
             },
             {
               "t": "order",
