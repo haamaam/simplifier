@@ -47,8 +47,30 @@
           "steps": [
             {
               "t": "info",
-              "h": "Kalanı değil, önce payını ayır",
-              "b": "Aynı maaşı alan iki kişiden biri biriktirir, öteki biriktiremez. Fark çoğu zaman **sırada**: biri birikimi maaş gününde ayırır, öteki ay sonunda kalanı bekler.\n\nHarcama eldeki paraya göre genişlediği için sona pek bir şey kalmaz."
+              "h": "Önce payını ayır",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⏳",
+                  "t": "Ay sonunda kalanı biriktir",
+                  "items": [
+                    "Harcama eldeki paraya göre genişler",
+                    "Sona pek bir şey kalmaz"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "📥",
+                  "t": "Maaş günü ayır",
+                  "items": [
+                    "Birikim ilk gider",
+                    "Kalanla yaşarsın"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Aynı maaşı alan iki kişiden biri biriktirir, öteki biriktiremez. Fark çoğu zaman **sırada**."
             },
             {
               "t": "budget",
@@ -200,8 +222,58 @@
           "steps": [
             {
               "t": "info",
-              "h": "Ölçmeden düzeltemezsin",
-              "b": "Ay sonu eksiye düşen çoğu kişi paranın nereye gittiğini bilmez. Büyük harcamalar akılda kalır: kira, market, bir mont. Küçükler kalmaz: kahve, sipariş, unutulmuş üyelik. Tek tek önemsiz görünen harcamalar toplanınca bir kalem olur.\n\nİlk adım hep aynı: son ayın dökümünü kategorilere ayırıp **toplamak**. Şimdi bir ayınkini sen ayır."
+              "h": "Küçükler akılda kalmaz",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🧠",
+                  "t": "Akılda kalan",
+                  "items": [
+                    "Kira",
+                    "Market",
+                    "Bir mont"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🫥",
+                  "t": "Unutulan",
+                  "items": [
+                    "Kahve",
+                    "Yemek siparişi",
+                    "Unutulmuş üyelik"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Ay sonu eksiye düşen çoğu kişi paranın nereye gittiğini bilmez. Tek tek önemsiz görünen harcamalar toplanınca bir kalem olur."
+            },
+            {
+              "t": "info",
+              "h": "Önce topla",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "95 ₺",
+                    "s": "bir kahve"
+                  },
+                  {
+                    "t": "22",
+                    "s": "iş günü"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "2.090 ₺",
+                  "s": "ayda"
+                }
+              },
+              "b": "İlk adım hep aynı: son ayın dökümünü kategorilere ayırıp **toplamak**. Şimdi bir ayınkini sen ayır."
             },
             {
               "t": "mnstmt",
@@ -466,8 +538,30 @@
           "steps": [
             {
               "t": "info",
-              "h": "Simülasyon kuralları",
-              "b": "Bir yılı ay ay yaşayacaksın. Her ay nasıl yaşayacağını seç: **Sıkı**, **Dengeli** ya da **Keyifli**.\nAy içinde beklenmedik olaylar olacak. Paran yetmezse fark **kredi kartına** yazılır ve kart her ay faiz işletir. Artan para önce kart borcunu kapatır, sonra acil durum fonuna gider.\nKeyif puanı da önemli: hiç nefes almadığın bir plan gerçek hayatta iki ay sürer."
+              "h": "Bir yıl, on iki karar",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Her ay seç",
+                    "s": "Sıkı, Dengeli ya da Keyifli"
+                  },
+                  {
+                    "t": "Beklenmedik olaylar gelir",
+                    "s": "kırılan telefon, diş dolgusu…"
+                  },
+                  {
+                    "t": "Para yetmezse",
+                    "s": "fark kredi kartına yazılır, faiz işler"
+                  },
+                  {
+                    "t": "Para artarsa",
+                    "s": "önce kart borcu kapanır, sonra acil fona gider"
+                  }
+                ]
+              },
+              "b": "Keyif puanı da sayılıyor: hiç nefes aldırmayan bir plan gerçek hayatta iki ay sürer."
             },
             {
               "t": "life",
@@ -536,8 +630,37 @@
             },
             {
               "t": "info",
-              "h": "Keyifli yılın sonu",
-              "b": "Yıl boyunca her ay Keyifli yaşasaydın yıl sonunda ne olurdu?\n\n**Yaklaşık 41.000 ₺ kart borcu; bunun 7.800 ₺’si sadece faiz.** Keyifli ay her seferinde 1.000 ₺ açık veriyor, masraflar da üstüne biniyor. Kart borcu %4 aylık faizle kendini besliyor: yıl sonunda ödenen faiz bir aylık kirana yaklaşıyor."
+              "h": "Her ay Keyifli yaşasaydın",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Yıl sonu kart borcu",
+                    "v": 41000,
+                    "tone": "bad"
+                  },
+                  {
+                    "t": "bunun faizi",
+                    "v": 7800,
+                    "tone": "warn"
+                  }
+                ],
+                "unit": "₺"
+              },
+              "b": "Keyifli ay her seferinde 1.000 ₺ açık veriyor, beklenmedik masraflar da üstüne biniyor. Aylık %4 faizle borç kendini besliyor."
+            },
+            {
+              "t": "mcq",
+              "q": "Kart borcun 10.000 ₺, faiz ayda %4. Bir yıl hiç ödemezsen borç yaklaşık ne olur?",
+              "o": [
+                "Yaklaşık 14.800 ₺",
+                "Yaklaşık 16.000 ₺",
+                "Yaklaşık 10.500 ₺"
+              ],
+              "a": 1,
+              "sh": 1,
+              "ex": "10.000 × 1,04¹² ≈ 16.000 ₺. Ödenmeyen faiz borca eklenir, ertesi ay ona da faiz işler. 12 × 400 = 4.800 diye düz hesap eksik kalır."
             }
           ]
         }
@@ -557,7 +680,28 @@
             {
               "t": "info",
               "h": "Asgari ödemenin bedeli",
-              "b": "Kartında 30.000 ₺ borç var, aylık faiz %4. Her ay 1.250 ₺ ödersen borç ne zaman biter?\n\n**Neredeyse 7 yılda; faiz borcun kendisinden fazla tutar.** İlk ay faiz 1.200 ₺. 1.250 ₺’nin sadece 50 ₺’si borçtan düşer. Borç çok yavaş eridiği için ödemelerin büyük kısmı yıllarca faize gider."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "1.250 ₺",
+                    "s": "aylık ödeme"
+                  },
+                  {
+                    "t": "1.200 ₺",
+                    "s": "ilk ayın faizi"
+                  }
+                ],
+                "ops": [
+                  "−"
+                ],
+                "res": {
+                  "t": "50 ₺",
+                  "s": "borçtan düşen"
+                }
+              },
+              "b": "30.000 ₺ kart borcunda faiz ayda %4 ise 1.250 ₺’lik ödemenin yalnız 50 ₺’si borcu azaltır. Borç neredeyse **7 yılda** biter."
             },
             {
               "t": "card",
@@ -579,11 +723,6 @@
               "t": "tf",
               "items": [
                 {
-                  "s": "Asgari ödemeyi yaparsan karttan faiz işlemez.",
-                  "v": false,
-                  "ex": "Asgari ödeme sadece gecikmeyi ve sicil kaydını önler. Kalan borca faiz işlemeye devam eder."
-                },
-                {
                   "s": "Aylık ödeme, aylık faizden azsa borç hiç bitmez.",
                   "v": true,
                   "ex": "Sürgüyü en sola çekip dene: 1.000 ₺, 1.200 ₺’lik faizi bile karşılamıyor. Borç her ay büyüyor."
@@ -594,6 +733,32 @@
                   "ex": "Buna ‘çığ yöntemi’ denir. Diğer borçlarda asgariyi öde, kalan her lirayı en pahalı borca yığ."
                 }
               ]
+            },
+            {
+              "t": "info",
+              "h": "Asgari ödeme ne işe yarar?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "✅",
+                  "t": "Önler",
+                  "items": [
+                    "Gecikme cezası",
+                    "Sicil kaydı"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "❌",
+                  "t": "Önlemez",
+                  "items": [
+                    "Kalan borca faiz"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Asgari ödeme yalnız gecikmeyi önler. Kalan borç her ay faiz işletmeye devam eder."
             },
             {
               "t": "mcq",
@@ -618,7 +783,49 @@
             {
               "t": "info",
               "h": "Taksitin gerçek fiyatı",
-              "b": "Bir buzdolabı peşin 30.000 ₺, ya da 12 × 2.900 ₺ taksitle satılıyor. Taksitli fiyat aslında yüzde kaç pahalı?\n\n**%16.** 12 × 2.900 = 34.800 ₺; 4.800 ₺ fark, %16 eder. Aylık 2.900 ₺ küçük görünür. Tutarı her zaman **toplam** olarak hesapla."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "12",
+                    "s": "taksit"
+                  },
+                  {
+                    "t": "2.900 ₺"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "34.800 ₺",
+                  "s": "peşini 30.000 ₺"
+                }
+              },
+              "b": "Aylık 2.900 ₺ küçük görünür ama fark 4.800 ₺, yani **%16**. Taksiti her zaman **toplam** olarak hesapla."
+            },
+            {
+              "t": "info",
+              "h": "Sonraki lira daha ucuz",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Bugün ödenen",
+                    "v": 5000,
+                    "tone": "key"
+                  },
+                  {
+                    "t": "5 ay sonra ödenen",
+                    "v": 4400,
+                    "tone": "good"
+                  }
+                ],
+                "unit": "₺"
+              },
+              "b": "Enflasyon ayda %2,6 ise 5 ay sonra ödeyeceğin 5.000 ₺, bugünün parasıyla yaklaşık 4.400 ₺ eder. Geç ödemek, ucuz ödemektir."
             },
             {
               "t": "estimate",
@@ -698,7 +905,57 @@
             {
               "t": "info",
               "h": "Acil durum fonu",
-              "b": "Acil durum fonu ne kadar olmalı?\n\n**3–6 aylık zorunlu gider.** Ölçü maaş değil, zorunlu giderdir: kira, fatura, mutfak, ulaşım. İşini kaybetsen ya da büyük bir masraf çıksa bu süreyi borçsuz geçirebilmelisin."
+              "w": "vis",
+              "v": {
+                "type": "scale",
+                "min": 0,
+                "max": 8,
+                "unit": "ay",
+                "zones": [
+                  {
+                    "a": 0,
+                    "b": 3,
+                    "t": "az",
+                    "tone": "bad"
+                  },
+                  {
+                    "a": 3,
+                    "b": 6,
+                    "t": "hedef",
+                    "tone": "good"
+                  },
+                  {
+                    "a": 6,
+                    "b": 8,
+                    "t": "fazlası",
+                    "tone": "plain"
+                  }
+                ]
+              },
+              "b": "Kenarda **3–6 aylık zorunlu gider** dursun. Ölçü maaş değil: kira, fatura, mutfak, ulaşım."
+            },
+            {
+              "t": "info",
+              "h": "Fon ne işe yarar?",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "💼",
+                    "t": "İş kaybı"
+                  },
+                  {
+                    "e": "🚗",
+                    "t": "Araba bozulur"
+                  },
+                  {
+                    "e": "🦷",
+                    "t": "Sağlık masrafı"
+                  }
+                ]
+              },
+              "b": "Bu süreyi borçsuz geçirebilmelisin. Fon yoksa her sürpriz karta yazılır ve faiz işler."
             },
             {
               "t": "life",
@@ -797,8 +1054,61 @@
           "steps": [
             {
               "t": "info",
-              "h": "Erken başlamanın gücü",
-              "b": "Ayşe 25 yaşında başlıyor, 10 yıl boyunca ayda 2.000 ₺ biriktirip duruyor. Mehmet 35’inde başlıyor, 30 yıl boyunca ayda 2.000 ₺ biriktiriyor. Getiri ikisinde de yıllık %7 (enflasyon üstü). 65 yaşında kimin parası çok?\n\n**Ayşe: üçte biri kadar yatırmasına rağmen.** Ayşe 240.000 ₺ yatırdı, Mehmet 720.000 ₺. 65’te Ayşe’de ~2,8 milyon, Mehmet’te ~2,4 milyon ₺ var. Ayşe’nin ilk 10 yılda biriktirdiği, 30 yıl boyunca dokunulmadan getiri kazandı."
+              "h": "Getirinin getirisi",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "100.000 ₺"
+                  },
+                  {
+                    "t": "107.000 ₺",
+                    "s": "1. yıl +7.000"
+                  },
+                  {
+                    "t": "114.490 ₺",
+                    "s": "2. yıl +7.490"
+                  },
+                  {
+                    "t": "…",
+                    "s": "her yıl daha çok"
+                  }
+                ]
+              },
+              "b": "Kazandığın getiri de ertesi yıl getiri kazanır. Buna **bileşik getiri** denir: süre uzadıkça hızlanır."
+            },
+            {
+              "t": "info",
+              "h": "Ayşe ve Mehmet",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Ayşe yatırdı",
+                    "v": 240000,
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "Ayşe, 65 yaşında",
+                    "v": 2800000,
+                    "tone": "good"
+                  },
+                  {
+                    "t": "Mehmet yatırdı",
+                    "v": 720000,
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "Mehmet, 65 yaşında",
+                    "v": 2400000,
+                    "tone": "key"
+                  }
+                ],
+                "unit": "₺"
+              },
+              "b": "Ayşe 25’inde başladı, 10 yıl ayda 2.000 ₺ yatırıp durdu. Mehmet 35’inde başladı, 30 yıl yatırdı. Getiri yıllık %7. Ayşe’nin erken parası 30 yıl dokunulmadan büyüdü."
             },
             {
               "t": "grow",
@@ -849,7 +1159,26 @@
             {
               "t": "info",
               "h": "72 kuralı",
-              "b": "Paranın ikiye katlanma süresi yaklaşık **72 ÷ yıllık getiri (%)** yıldır.\n%6 getiri: 72 ÷ 6 = 12 yılda iki kat. %12 getiri: 6 yılda iki kat.\nTersi de çalışır: enflasyon %24 ise paranın alım gücü 72 ÷ 24 = 3 yılda yarıya iner."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "72"
+                  },
+                  {
+                    "t": "yıllık getiri (%)"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "ikiye katlanma",
+                  "s": "yıl"
+                }
+              },
+              "b": "%6 getiriyle 72 ÷ 6 = 12 yılda paran iki katına çıkar. Tersi de çalışır: enflasyon %24 ise alım gücü 3 yılda yarıya iner."
             },
             {
               "t": "estimate",
@@ -863,6 +1192,28 @@
               "ex": "72 ÷ 8 = 9 yılda iki kat (200.000), 9 yıl daha iki kat (400.000): 18 yıl. Gerçek hesap 18,0 yıl çıkıyor."
             },
             {
+              "t": "info",
+              "h": "Yarıya, sonra çeyreğe",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "1.000 ₺"
+                  },
+                  {
+                    "t": "500 ₺",
+                    "s": "bir yarılanma"
+                  },
+                  {
+                    "t": "250 ₺",
+                    "s": "iki yarılanma"
+                  }
+                ]
+              },
+              "b": "Enflasyon alım gücünü bir süre sonra yarıya, aynı sürede bir kez daha yarıya indirir."
+            },
+            {
               "t": "estimate",
               "q": "Yıllık enflasyon %36 ise, bugünkü 1.000 ₺’nin alım gücü kaç yılda 250 ₺’ye düşer?",
               "min": 1,
@@ -872,6 +1223,38 @@
               "tol": 1,
               "unit": "yıl",
               "ex": "72 ÷ 36 = 2 yılda yarıya (500), 2 yıl daha yarıya (250): ~4 yıl. Kesin hesap 4,5 yıl; kural kabaca doğru sonucu kafadan verir. Bu yüzden yüksek enflasyonda nakit tutmak, kesin bir kayıptır."
+            },
+            {
+              "t": "info",
+              "h": "Kural ne kadar doğru?",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "%6: kural",
+                    "v": 12,
+                    "tone": "key"
+                  },
+                  {
+                    "t": "%6: gerçek",
+                    "v": 11.9,
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "%36: kural",
+                    "v": 2,
+                    "tone": "key"
+                  },
+                  {
+                    "t": "%36: gerçek",
+                    "v": 2.25,
+                    "tone": "plain"
+                  }
+                ],
+                "unit": "yıl"
+              },
+              "b": "Düşük oranlarda neredeyse tam tutar, yüksek oranlarda biraz sapar. Kafadan hesap için yeter."
             },
             {
               "t": "mcq",
@@ -903,7 +1286,30 @@
             {
               "t": "info",
               "h": "Enflasyon parayı eritir",
-              "b": "Yıllık enflasyon %40. Yastık altındaki 10.000 ₺, 2 yıl sonra bugünün parasıyla kaç lira eder?\n\n**~5.100 ₺.** 10.000 ÷ 1,4 ÷ 1,4 ≈ 5.100 ₺. Kayıp her yıl kalan parayı vurur. Bu yüzden ‘yarıdan biraz fazlası’ eder, %80’i değil."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "10.000 ₺"
+                  },
+                  {
+                    "t": "1,4"
+                  },
+                  {
+                    "t": "1,4"
+                  }
+                ],
+                "ops": [
+                  "÷",
+                  "÷"
+                ],
+                "res": {
+                  "t": "≈ 5.100 ₺",
+                  "s": "2 yıl sonra, bugünün parasıyla"
+                }
+              },
+              "b": "Enflasyon %40 ise kayıp her yıl **kalan** parayı vurur. Yastık altındaki para iki yılda neredeyse yarıya iner."
             },
             {
               "t": "info",
@@ -911,6 +1317,29 @@
               "b": "Sürgülerle oyna: enflasyonu ve geçen yılı değiştir. Bugün 1.000 ₺’ye aldığın sepet nasıl küçülüyor?",
               "w": "infl",
               "rate": 40
+            },
+            {
+              "t": "info",
+              "h": "Reel getiri",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "1 + faiz"
+                  },
+                  {
+                    "t": "1 + enflasyon"
+                  }
+                ],
+                "ops": [
+                  "÷"
+                ],
+                "res": {
+                  "t": "1 + reel getiri"
+                }
+              },
+              "b": "Faiz paranı büyütür, enflasyon alım gücünü küçültür. **Reel getiri**, ikisi birlikte sana kalan gerçek kazançtır."
             },
             {
               "t": "estimate",
@@ -922,21 +1351,6 @@
               "tol": 1.5,
               "unit": "%",
               "ex": "1,42 ÷ 1,50 = 0,947: yaklaşık **%−5,3**. Kabaca ‘42 − 50 = −8’ de denir ama yüksek oranlarda bölerek hesaplamak daha doğrudur. Faiz kazanıyorsun ama alım gücün azalıyor."
-            },
-            {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Enflasyon borçlunun lehine, alacaklının aleyhine işler.",
-                  "v": true,
-                  "ex": "Sabit tutarlı bir borcu ödemek her ay daha kolaylaşır. Bu yüzden yüksek enflasyonda sabit faizli, uzun vadeli borçlar değer kazanır; değişken faizliler kazanmaz."
-                },
-                {
-                  "s": "%3 enflasyon önemsizdir.",
-                  "v": false,
-                  "ex": "72 ÷ 3 = 24 yılda paranın alım gücü yarıya iner. Emeklilik gibi uzun hedeflerde düşük enflasyon bile büyük fark yaratır."
-                }
-              ]
             },
             {
               "t": "grow",
@@ -952,6 +1366,21 @@
                 "years"
               ],
               "ex": "%0 reel getiri: 720.000 ₺, yani sadece kendi yatırdığın. %4: ~1,39 milyon ₺. Aradaki fark, birikimini enflasyonu yenen bir yerde tutmanın değeri."
+            },
+            {
+              "t": "tf",
+              "items": [
+                {
+                  "s": "Enflasyon borçlunun lehine, alacaklının aleyhine işler.",
+                  "v": true,
+                  "ex": "Sabit tutarlı bir borcu ödemek her ay daha kolaylaşır. Bu yüzden yüksek enflasyonda sabit faizli, uzun vadeli borçlar değer kazanır; değişken faizliler kazanmaz."
+                },
+                {
+                  "s": "%3 enflasyon önemsizdir.",
+                  "v": false,
+                  "ex": "72 ÷ 3 = 24 yılda paranın alım gücü yarıya iner. Emeklilik gibi uzun hedeflerde düşük enflasyon bile büyük fark yaratır."
+                }
+              ]
             }
           ]
         },
@@ -963,8 +1392,54 @@
           "steps": [
             {
               "t": "info",
-              "h": "Risk, sonucun ne kadar dağıldığıdır",
-              "b": "Yatırımda risk “para kaybedecek miyim” sorusundan fazlasıdır: sonucun beklenenden ne kadar **farklı çıkabileceği**. Bir yıl %40 kazanıp ertesi yıl %30 kaybedebilen şey risklidir, ortalaması iyi olsa bile.\n\nBirikimini tek bir şirkete koyarsan, o şirkete özgü kötü bir haber birikiminin çoğunu silebilir. Birçok şirkete yayarsan bir şirketin batması seni batırmaz. Buna **çeşitlendirme** denir. Şimdi 100.000 ₺’yi kendin dağıt ve 500 farklı olası on yılı gör."
+              "h": "Risk: sonucun dağılması",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🎢",
+                  "t": "Riskli",
+                  "items": [
+                    "Bir yıl +%40",
+                    "Ertesi yıl −%30"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🚶",
+                  "t": "Az riskli",
+                  "items": [
+                    "Her yıl +%5 civarı"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Risk yalnız “kaybeder miyim” sorusu değildir: sonucun beklenenden ne kadar **farklı çıkabileceğidir**."
+            },
+            {
+              "t": "info",
+              "h": "Çeşitlendirme",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🥚",
+                  "t": "Tek şirket",
+                  "items": [
+                    "Bir kötü haber birikimi siler"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🧺",
+                  "t": "Yüzlerce şirket",
+                  "items": [
+                    "Biri batsa da sen batmazsın"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Birikimi birçok yere yaymaya **çeşitlendirme** denir. Şimdi 100.000 ₺’yi sen dağıt, 500 olası on yılı gör."
             },
             {
               "t": "mnspread",
@@ -1051,8 +1526,26 @@
           "steps": [
             {
               "t": "info",
-              "h": "Acele ettirmek",
-              "b": "Telefon dolandırıcılarının neredeyse hepsinin kullandığı ortak teknik nedir?\n\n**Acele ettirmek: ‘hemen yapmazsanız paranız gidecek’.** Acele, düşünmeyi kapatır. Gerçek bir banka ya da kurum seni asla dakikalar içinde para göndermeye ya da şifre vermeye zorlamaz."
+              "h": "Acele: dolandırıcının ana aracı",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "⏰",
+                    "t": "“Hemen yapmazsanız…”"
+                  },
+                  {
+                    "e": "😰",
+                    "t": "Panik"
+                  },
+                  {
+                    "e": "🙈",
+                    "t": "Düşünmeden işlem"
+                  }
+                ]
+              },
+              "b": "Gerçek bir banka ya da kurum seni dakikalar içinde para göndermeye ya da şifre vermeye zorlamaz."
             },
             {
               "t": "scene",
@@ -1125,6 +1618,31 @@
               "ex": "Asıl hedef 4,90 TL değil, o sayfaya gireceğin kart bilgisi ve sonra gelecek ‘3D onay kodu’. Sipariş beklemen tesadüf: bu mesajlar milyonlarca kişiye aynı anda atılır. Kural: mesajdaki linke değil, kendi bildiğin kapıya git."
             },
             {
+              "t": "info",
+              "h": "Link yerine kendi yolun",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🔗",
+                  "t": "Mesajdaki link",
+                  "items": [
+                    "Sahte sayfa olabilir"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "📲",
+                  "t": "Kendi açtığın uygulama",
+                  "items": [
+                    "Gerçek durumu gösterir"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Mesajla gelen linke değil, kendin açtığın uygulamaya ya da siteye güven."
+            },
+            {
               "t": "match",
               "q": "Sinyali, ne anlama geldiğiyle eşleştir.",
               "pairs": [
@@ -1158,7 +1676,29 @@
             {
               "t": "info",
               "h": "Saadet zinciri",
-              "b": "Saadet zinciri (Ponzi) ilk yatırımcılara söz verdiği yüksek getiriyi nereden öder?\n\n**Sonradan gelen yatırımcıların parasından.** İlk katılanlar gerçekten para kazanır; zincirin en güçlü reklamı da budur. Yeni para girişi durduğu an sistem çöker ve son girenler her şeyini kaybeder."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "👥",
+                    "t": "Yeni yatırımcı gelir"
+                  },
+                  {
+                    "e": "💸",
+                    "t": "Parası eskilere “kazanç” olur"
+                  },
+                  {
+                    "e": "📣",
+                    "t": "Eskiler reklam yapar"
+                  },
+                  {
+                    "e": "💥",
+                    "t": "Yeni para durur: çöküş"
+                  }
+                ]
+              },
+              "b": "Saadet zinciri (Ponzi) ilk girenlere söz verdiği getiriyi **sonradan gelenlerin parasıyla** öder. Son girenler her şeyini kaybeder."
             },
             {
               "t": "scene",
