@@ -48,7 +48,33 @@
       {
        "t": "info",
        "h": "Dört iş",
-       "b": "Bir grupta enstrümandan önce **iş** vardır:\n\n- **Davul** zamanı tutar.\n- **Bas** davulla akorların arasını doldurur, zemini verir.\n- **Gitar ya da klavye** akorları çalar, şarkının rengini verir.\n- **Vokal** melodiyi taşır, dinleyen onu takip eder.\n\nBir iş boş kalırsa enstrüman sayısı kaç olursa olsun eksik duyulur."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🥁",
+          "t": "Davul",
+          "s": "zamanı tutar"
+         },
+         {
+          "e": "🎸",
+          "t": "Bas",
+          "s": "davulla akorlar arasında zemin"
+         },
+         {
+          "e": "🎹",
+          "t": "Gitar / klavye",
+          "s": "akorlar: şarkının rengi"
+         },
+         {
+          "e": "🎤",
+          "t": "Vokal",
+          "s": "melodiyi taşır"
+         }
+        ]
+       },
+       "b": "Bir grupta enstrümandan önce **iş** vardır. Bir iş boş kalırsa kaç enstrüman olursa olsun eksik duyulur."
       },
       {
        "t": "bnloop",
@@ -72,7 +98,28 @@
       {
        "t": "info",
        "h": "Davul ve bas kilitlenir",
-       "b": "Bas notaları davulun vuruşlarıyla **aynı anda** gelmeli. Az gecikse bile grup dağınık duyulur, çoğu kişi nedenini bulamaz.\n\nÇözüm: ikisi o bölümü yalnız, yavaş ve metronomla çalar. Üye denerken de uzun solo yerine birlikte 2–3 şarkı çalmak bunu gösterir."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🔒",
+         "t": "Aynı anda",
+         "items": [
+          "Sıkı, tek bir ses"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "⏱️",
+         "t": "Biraz gecikmeli",
+         "items": [
+          "Dağınık duyulur",
+          "Kimse nedenini bulamaz"
+         ],
+         "tone": "bad"
+        }
+       },
+       "b": "Çözüm: ikisi o bölümü yalnız, yavaş ve metronomla çalar. Üye denerken de uzun solo yerine birlikte 2–3 şarkı çalmak bunu gösterir."
       },
       {
        "t": "bnloop",
@@ -97,7 +144,30 @@
       {
        "t": "info",
        "h": "Önce kirala",
-       "b": "Prova stüdyosunun saatlik ücretine davul, amfiler, ses sistemi ve yalıtım dahildir. Bu yüzden yeni gruplar büyük ekipmanı genelde sonra alır.\n\nKendinin olması iyi olanlar küçüktür: **mikrofon, kablo, kulak tıkacı**."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🏢",
+         "t": "Prova stüdyosunda",
+         "items": [
+          "Davul, amfiler",
+          "Ses sistemi, yalıtım"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "🎒",
+         "t": "Kendinin olsun",
+         "items": [
+          "Mikrofon",
+          "Kablo",
+          "Kulak tıkacı"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Stüdyonun saatlik ücretine büyük ekipman dahildir. Yeni gruplar onları genelde sonra alır."
       },
       {
        "t": "bnkit",
@@ -218,8 +288,29 @@
       },
       {
        "t": "info",
-       "h": "Sahne mikrofonu, stüdyo mikrofonu",
-       "b": "**Dinamik** mikrofon çoğunlukla yakındaki sesi alır. **Kondenser** çok hassastır, uzaktaki sesi de alır.\n\nSessiz stüdyoda hassasiyet iyidir. Gürültülü odada mikrofon davulu ve hoparlörü de toplar."
+       "h": "Dinamik ve kondenser",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🎤",
+         "t": "Dinamik",
+         "items": [
+          "Çoğunlukla yakındaki sesi alır"
+         ],
+         "tone": "blue"
+        },
+        "r": {
+         "e": "🎙️",
+         "t": "Kondenser",
+         "items": [
+          "Çok hassas",
+          "Uzaktaki sesi de alır"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "Sessiz stüdyoda hassasiyet iyidir. Gürültülü odada hassas mikrofon davulu ve hoparlörü de toplar."
       },
       {
        "t": "mcq",
@@ -235,7 +326,31 @@
       {
        "t": "info",
        "h": "Kulağın süresi",
-       "b": "Yaygın iş güvenliği ölçüsü: **85 dB’de günde 8 saat**. Ses her **3 dB** arttığında güvenli süre **yarıya** iner.\n\n88 dB’de 4 saat, 91 dB’de 2 saat. Prova odaları bunun çok üstüne çıkabilir."
+       "w": "vis",
+       "v": {
+        "type": "bars",
+        "items": [
+         {
+          "t": "85 dB",
+          "v": 480,
+          "l": "8 saat",
+          "tone": "good"
+         },
+         {
+          "t": "88 dB",
+          "v": 240,
+          "l": "4 saat",
+          "tone": "warn"
+         },
+         {
+          "t": "91 dB",
+          "v": 120,
+          "l": "2 saat",
+          "tone": "bad"
+         }
+        ]
+       },
+       "b": "Yaygın iş güvenliği ölçüsü: ses her **3 dB** arttığında güvenli süre **yarıya** iner. Prova odaları bunun çok üstüne çıkabilir."
       },
       {
        "t": "estimate",
@@ -259,7 +374,27 @@
       {
        "t": "info",
        "h": "Baştan çalma tuzağı",
-       "b": "Şarkı hep aynı geçişte dağılıyorsa baştan çalmak o geçişi turda yalnız **bir kez** çalıştırır. Yalnız o iki ölçüyü döngüye alırsanız on dakikada onlarca kez çalışırsınız.\n\nSıra: akort → bilinen bir parçayla ısınma → zor yerler, yavaş → baştan sona çalma → kayıt."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🔁",
+         "t": "Baştan çal",
+         "items": [
+          "Zor geçiş turda 1 kez"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🎯",
+         "t": "Geçişi döngüye al",
+         "items": [
+          "Aynı sürede onlarca kez"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Şarkı hep aynı yerde dağılıyorsa o iki ölçüyü ayrı çalış."
       },
       {
        "t": "estimate",
@@ -274,8 +409,46 @@
       },
       {
        "t": "info",
-       "h": "Kayıt, dışarıdaki kulak",
-       "b": "Çalarken kendi partine odaklanırsın, bütünü duyamazsın. Telefonu odanın karşısına koyup son parçayı kaydetmek, kimin fazla bastırdığını ve temponun nerede kaydığını gösterir."
+       "h": "Prova sırası",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🎚️",
+          "t": "Akort"
+         },
+         {
+          "e": "🔥",
+          "t": "Bilinen parçayla ısın"
+         },
+         {
+          "e": "🐢",
+          "t": "Zor yerler, yavaş"
+         },
+         {
+          "e": "▶️",
+          "t": "Baştan sona"
+         },
+         {
+          "e": "📱",
+          "t": "Kayıt"
+         }
+        ]
+       },
+       "b": "Her provada bu sıra. En zor işi, kafalar tazeyken yap."
+      },
+      {
+       "t": "info",
+       "h": "Kayıt: dışarıdaki kulak",
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "📱",
+        "t": "Telefonu odanın karşısına koy",
+        "s": "son parçayı kaydet"
+       },
+       "b": "Çalarken kendi partine odaklanırsın, bütünü duyamazsın. Kayıt, kimin fazla bastırdığını ve temponun nerede kaydığını gösterir."
       },
       {
        "t": "mcq",
@@ -306,8 +479,53 @@
      "steps": [
       {
        "t": "info",
-       "h": "Küçük sahne fiziği",
-       "b": "Küçük bir mekânda **davul** zaten yüksek: mikrofonsuz bile salonu doldurur. **Gitar ve bas amfileri** sahnede, salona doğrudan çalar. **Vokal** ise yalnız salon hoparlöründen gelir.\n\nVokali açtıkça bir sınıra gelirsin: hoparlörün sesi mikrofona girip döner ve **öter** (geri besleme). Yani vokal sınırlı; dengeyi **sahnedeki sesi kısarak** kurarsın."
+       "h": "Küçük sahnede ses nereden gelir?",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🥁",
+          "t": "Davul",
+          "s": "mikrofonsuz bile salonu doldurur"
+         },
+         {
+          "e": "🔊",
+          "t": "Amfiler",
+          "s": "sahneden salona doğrudan"
+         },
+         {
+          "e": "🎤",
+          "t": "Vokal",
+          "s": "yalnız salon hoparlöründen"
+         }
+        ]
+       },
+       "b": "Küçük mekânda sesin çoğu doğrudan sahneden gelir."
+      },
+      {
+       "t": "info",
+       "h": "Vokalin sınırı",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "🎚️",
+          "t": "Vokali aç"
+         },
+         {
+          "e": "🔊",
+          "t": "Hoparlörün sesi mikrofona girer"
+         },
+         {
+          "e": "📢",
+          "t": "Döner ve öter",
+          "s": "geri besleme"
+         }
+        ]
+       },
+       "b": "Vokal belli bir yere kadar açılır. Dengeyi **sahnedeki sesi kısarak** kurarsın."
       },
       {
        "t": "bnmix",
@@ -436,7 +654,28 @@
       {
        "t": "info",
        "h": "İki tür anlaşma",
-       "b": "**Sabit ücret**: kaç kişi gelirse gelsin aynı para.\n**Kapı anlaşması**: gelir bilete bağlı. Mekân genelde önce kendi payını (ilk şu kadar bilet) alır, kalanı yüzdeyle bölüşür.\n\nHangisinin iyi olduğu, gerçekte kaç kişi gelebileceğine bağlı."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "💵",
+         "t": "Sabit ücret",
+         "items": [
+          "Kaç kişi gelirse gelsin aynı"
+         ],
+         "tone": "blue"
+        },
+        "r": {
+         "e": "🎟️",
+         "t": "Kapı anlaşması",
+         "items": [
+          "Mekân önce kendi payını alır",
+          "Kalan bilet geliri yüzdeyle bölünür"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "Hangisinin iyi olduğu, gerçekte kaç kişinin geleceğine bağlı."
       },
       {
        "t": "estimate",
@@ -450,6 +689,34 @@
        "ex": "(120 − 50) × 300 × 0,7 = 14.700 ₺. İlk 50 kişi mekânın masrafını karşılıyor."
       },
       {
+       "t": "info",
+       "h": "Kapı anlaşmasının hesabı",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "gelen − mekân payı",
+          "s": "kişi"
+         },
+         {
+          "t": "bilet"
+         },
+         {
+          "t": "grubun payı"
+         }
+        ],
+        "ops": [
+         "×",
+         "×"
+        ],
+        "res": {
+         "t": "grubun geliri"
+        }
+       },
+       "b": "Önce mekânın aldığı biletleri düş, kalanı bölüş."
+      },
+      {
        "t": "mcq",
        "q": "Aynı mekân seçenek de sunuyor: kapı anlaşması yerine sabit 10.000 ₺. Gerçekçi tahminin 80 kişi. Hangisi?",
        "o": [
@@ -460,6 +727,30 @@
        "a": 1,
        "sh": 1,
        "ex": "(80 − 50) × 300 × 0,7 = 6.300 ₺. İlk 50 bileti unutursan 16.800 çıkar ve yanlış anlaşmayı seçersin. Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
+      },
+      {
+       "t": "info",
+       "h": "Her fazladan kişi",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "300 ₺"
+         },
+         {
+          "t": "%70"
+         }
+        ],
+        "ops": [
+         "×"
+        ],
+        "res": {
+         "t": "210 ₺",
+         "s": "gruba"
+        }
+       },
+       "b": "Mekânın payından sonra gelen her kişi gruba bu kadar getirir."
       },
       {
        "t": "estimate",
@@ -475,7 +766,27 @@
       {
        "t": "info",
        "h": "Şarkı kimin?",
-       "b": "Söz ve müziği yazan kişi eserin sahibidir. Grupta çalmak tek başına pay vermez; pay için **anlaşma** gerekir. Birçok grup “her şarkı eşit bölünür” diye yazılı bir metin yapar.\n\nTürkiye’de eser sahipleri MESAM ya da MSG gibi meslek birliklerine üye olup eserlerini bildirebilir; eser çalındıkça telif toplanır."
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "✍️",
+         "t": "Söz ve müziği yazan",
+         "items": [
+          "Eserin sahibi"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "🎸",
+         "t": "Grupta çalan",
+         "items": [
+          "Pay için yazılı anlaşma gerekir"
+         ],
+         "tone": "plain"
+        }
+       },
+       "b": "Birçok grup “her şarkı eşit bölünür” diye yazılı bir metin yapar. Türkiye’de eser sahipleri MESAM ya da MSG’ye üye olabilir; eser çalındıkça telif toplanır."
       },
       {
        "t": "mcq",
@@ -500,7 +811,23 @@
       {
        "t": "info",
        "h": "Teknisyene bir sayfa",
-       "b": "Konserden önce mekâna tek sayfa yollanır: sahnede **kim nerede** duruyor ve **her enstrüman nasıl bağlanıyor**.\n\nBas ve klavyenin kablosu uzaktaki masaya **DI kutusu** ile gider: sinyali uzun yola uygun hâle getirir. Akustik sesler (vokal, davul) mikrofon ister."
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🗺️",
+          "t": "Sahne planı",
+          "s": "kim nerede duruyor"
+         },
+         {
+          "e": "🔌",
+          "t": "Giriş listesi",
+          "s": "her enstrüman nasıl bağlanıyor"
+         }
+        ]
+       },
+       "b": "Bas ve klavye masaya **DI kutusuyla** gider: sinyali uzun kabloya uygun hâle getirir. Vokal ve davul gibi akustik sesler mikrofon ister."
       },
       {
        "t": "match",
@@ -527,8 +854,15 @@
       },
       {
        "t": "info",
-       "h": "Sound check aşağıdan yukarı",
-       "b": "Ses alttan kurulur: önce **davul**, üstüne **bas**, sonra **akorlar**, en son **vokal**. Her adımda yeni ses, altındakilere göre ayarlanır. Sonunda hep birlikte bir parça çalınır.\n\nSetlistte de yaygın bir düzen var: güçlü bir açılış, ortada bir nefes, en bilineni sona."
+       "h": "Ses alttan kurulur",
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "🏗️",
+        "t": "Temelden çatıya",
+        "s": "her yeni ses, altındakilere göre ayarlanır"
+       },
+       "b": "Önce zemini kuran sesler, en son hepsinin üstünde duyulması gereken ses. Setlistte de yaygın düzen: güçlü açılış, ortada nefes, en bilineni sona."
       },
       {
        "t": "order",

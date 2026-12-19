@@ -48,12 +48,50 @@
             {
               "t": "info",
               "h": "Kostiksiz sabun olmaz",
-              "b": "Yağ, **kostik** (sodyum hidroksit) ile tepkimeye girince sabuna dönüşür. “Kostiksiz” diye satılan bazlar da fabrikada böyle yapılır.\n\nDoğru hesaplanan sabunda kostiğin tamamı tükenir, bitmiş üründe kalmaz."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🧴",
+                  "t": "“Kostiksiz” sabun bazı",
+                  "items": [
+                    "Fabrikada kostikle yapılmış"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "✅",
+                  "t": "Bitmiş sabun",
+                  "items": [
+                    "Kostik tükenmiş, kalmamış"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Yağ, **kostik** (sodyum hidroksit) ile tepkimeye girince sabuna dönüşür. Doğru hesapta kostiğin tamamı tükenir."
             },
             {
               "t": "info",
               "h": "Sabunlaşma",
-              "b": "Yağ molekülü, üç yağ asidi kuyruğunun bir gliserin omurgasına bağlanmasıdır. **Kostik** (sodyum hidroksit) bu bağları koparır:\n**yağ + kostik → sabun + gliserin**\nSabun molekülünün bir ucu suyu, öteki ucu yağı sever. Kiri bu yüzden suyla birlikte söküp götürür. Gliserin de sabunda kalır ve cildi nemlendirir."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "yağ"
+                  },
+                  {
+                    "t": "kostik"
+                  }
+                ],
+                "ops": [
+                  "+"
+                ],
+                "res": {
+                  "t": "sabun + gliserin"
+                }
+              },
+              "b": "Kostik, yağ asitlerini yağ molekülünün gliserin omurgasından koparır. Sabunun bir ucu suyu, öteki yağı sever: kiri suyla söküp götürür. Gliserin sabunda kalır, cildi nemlendirir."
             },
             {
               "t": "tf",
@@ -74,6 +112,29 @@
                   "ex": "Sıvı sabunda potasyum hidroksit kullanılır. Bu kurs sodyum hidroksitle yapılan kalıp sabun hakkında."
                 }
               ]
+            },
+            {
+              "t": "info",
+              "h": "Her yağın kendi kostiği",
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Zeytinyağı",
+                    "v": 0.135,
+                    "l": "0,135 g",
+                    "tone": "good"
+                  },
+                  {
+                    "t": "Hindistan cevizi",
+                    "v": 0.183,
+                    "l": "0,183 g",
+                    "tone": "key"
+                  }
+                ]
+              },
+              "b": "1 gram yağı sabunlaştırmak için gereken kostik. Hesabı ileride kendin yapacaksın."
             },
             {
               "t": "mcq",
@@ -98,7 +159,29 @@
             {
               "t": "info",
               "h": "Kostik şakaya gelmez",
-              "b": "Kostik çözeltisi gözü kalıcı olarak yakabilir, cilde değerse yakar. Ama kurallar basit, her seferinde aynı sırayla uygulanır. **Gözlük ve eldiven takmadan şişeyi açma.**"
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🥽",
+                    "t": "Gözlük"
+                  },
+                  {
+                    "e": "🧤",
+                    "t": "Eldiven"
+                  },
+                  {
+                    "e": "👕",
+                    "t": "Uzun kol"
+                  },
+                  {
+                    "e": "🪟",
+                    "t": "Açık pencere"
+                  }
+                ]
+              },
+              "b": "Kostik çözeltisi gözü kalıcı olarak yakabilir, cilde değerse yakar. Kural basit: **gözlük ve eldiven takmadan şişeyi açma**."
             },
             {
               "t": "order",
@@ -111,6 +194,31 @@
                 "Buharı solumadan, çocuk ve hayvanlardan uzakta soğumaya bırak"
               ],
               "ex": "Kostik suya dökülür. Tersi yapılırsa (suyu kostiğin üstüne dökmek) karışım bir anda kaynayıp sıçrayabilir."
+            },
+            {
+              "t": "info",
+              "h": "Kostik suya dökülür",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⚠️",
+                  "t": "Su kostiğe",
+                  "items": [
+                    "Bir anda kaynar, sıçrar"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "✅",
+                  "t": "Kostik suya",
+                  "items": [
+                    "Yavaşça, karıştırarak"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Çözelti 80 °C’yi geçer ve keskin buhar çıkarır; buhara eğilme."
             },
             {
               "t": "tf",
@@ -163,8 +271,26 @@
           "steps": [
             {
               "t": "info",
-              "h": "Saf hindistan cevizi sabunu",
-              "b": "Sadece hindistan cevizi yağından yapılan sabun nasıl olur?\n\n**Taş gibi sert, bol köpüklü ama cildi kurutacak kadar güçlü temizleyen.** Hindistan cevizinin laurik asidi kiri de, cildin kendi yağını da söker. Bu yüzden formüllerde genelde %15–30 arasında tutulur."
+              "h": "Hindistan cevizi yağı",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🧱",
+                    "t": "Taş gibi sert"
+                  },
+                  {
+                    "e": "🫧",
+                    "t": "Bol köpük"
+                  },
+                  {
+                    "e": "🏜️",
+                    "t": "Cildi kurutabilir"
+                  }
+                ]
+              },
+              "b": "Laurik asidi kiri de, cildin kendi yağını da söker. Bu yüzden formüllerde genelde %15–30 arasında tutulur."
             },
             {
               "t": "info",
@@ -341,8 +467,26 @@
           "steps": [
             {
               "t": "info",
-              "h": "Tek bir çarpma",
-              "b": "Her yağın **SAP** sayısı, 1 gramını sabunlaştırmak için kaç gram kostik gerektiğini söyler. Zeytinyağı **0,135**, hindistan cevizi yağı **0,183**.\n**Kostik = her yağın gramı × kendi SAP’ı, hepsinin toplamı.**"
+              "h": "Kostik hesabı: tek çarpma",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "yağın gramı"
+                  },
+                  {
+                    "t": "SAP"
+                  }
+                ],
+                "ops": [
+                  "×"
+                ],
+                "res": {
+                  "t": "gram kostik"
+                }
+              },
+              "b": "Her yağın **SAP** sayısı, 1 gramını sabunlaştırmak için kaç gram kostik gerektiğini söyler: zeytinyağı 0,135, hindistan cevizi 0,183. Birden çok yağ varsa her birini ayrı çarp, topla."
             },
             {
               "t": "estimate",
@@ -369,7 +513,40 @@
             {
               "t": "info",
               "h": "Süper yağ",
-              "b": "Neredeyse bütün sabuncular hesapladıkları kostiği bilerek %5 kadar azaltır. Neden?\n\n**Yağların SAP değerleri ve terazi hassasiyeti kesin değil; az fazla kostik cildi yakar, az fazla yağ ise sabunu daha nemlendirici yapar.** Buna **süper yağ** denir. %5 güvenlik payı; %8–10 kuru ciltler için, %15–20 saf hindistan cevizi sabunu için kullanılır."
+              "w": "vis",
+              "v": {
+                "type": "scale",
+                "min": 0,
+                "max": 20,
+                "unit": "%",
+                "zones": [
+                  {
+                    "a": 0,
+                    "b": 3,
+                    "t": "riskli",
+                    "tone": "bad"
+                  },
+                  {
+                    "a": 3,
+                    "b": 7,
+                    "t": "genel",
+                    "tone": "good"
+                  },
+                  {
+                    "a": 7,
+                    "b": 11,
+                    "t": "kuru cilt",
+                    "tone": "blue"
+                  },
+                  {
+                    "a": 11,
+                    "b": 20,
+                    "t": "saf hindistan cevizi",
+                    "tone": "warn"
+                  }
+                ]
+              },
+              "b": "Sabuncular hesapladıkları kostiği bilerek azaltır; tepkimeye girmeden kalan yağa **süper yağ** denir. SAP ve terazi kesin değildir: fazla kostik cildi yakar, fazla yağ sabunu yumuşatır."
             },
             {
               "t": "lye",
@@ -411,7 +588,27 @@
             {
               "t": "info",
               "h": "İki kabın buluşması",
-              "b": "Kostik suya karışınca su 80 °C’yi geçer. Katı yağlar ise erimek için ısınmalı. İkisini **35–45 °C** aralığında ve birbirine yakın sıcaklıkta buluşturursan iz rahat gelir, sabun kalıpta aşırı ısınmaz."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🧪",
+                  "t": "Kostik çözeltisi",
+                  "items": [
+                    "80 °C’yi geçer: soğumalı"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🫒",
+                  "t": "Katı yağlar",
+                  "items": [
+                    "Erimeli: ısınmalı"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "İkisini **35–45 °C** aralığında, birbirine yakın sıcaklıkta buluştur: iz rahat gelir, sabun kalıpta aşırı ısınmaz."
             },
             {
               "t": "temp",
@@ -422,7 +619,28 @@
             {
               "t": "info",
               "h": "İz nedir?",
-              "b": "Blenderla karıştırdıkça yağ ve kostik emülsiyon olur, karışım koyulaşır. Çubuktan damlattığın karışım yüzeyde bir an çizgi bırakıyorsa bu **iz**dir.\n• **Hafif iz**: akışkan; desen ve renk girdabı için.\n• **Orta iz**: muhallebi; katmanlı sabun için.\n• **Kalın iz**: puding; üst yüzeye doku vermek için."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "💧",
+                    "t": "Hafif iz",
+                    "s": "akışkan; renk girdabı"
+                  },
+                  {
+                    "e": "🍮",
+                    "t": "Orta iz",
+                    "s": "muhallebi; katman"
+                  },
+                  {
+                    "e": "🍫",
+                    "t": "Kalın iz",
+                    "s": "puding; yüzey dokusu"
+                  }
+                ]
+              },
+              "b": "Blenderla karıştırdıkça karışım koyulaşır. Çubuktan damlattığın karışım yüzeyde bir an çizgi bırakıyorsa bu **iz**dir."
             },
             {
               "t": "trace",
@@ -469,6 +687,18 @@
           "tag": "Öğren",
           "mins": 8,
           "steps": [
+            {
+              "t": "info",
+              "h": "Kalıba döktün",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "⏳",
+                "t": "24–48 saat",
+                "s": "sabunlaşma kalıpta sürer, ısı açığa çıkar"
+              },
+              "b": "Kalıptaki sabun hâlâ yumuşak ve yakıcıdır. Önce ne yapacağını sırala."
+            },
             {
               "t": "order",
               "q": "Kalıba döktükten sonraki adımları sırala.",
@@ -521,8 +751,26 @@
             },
             {
               "t": "info",
-              "h": "En uzun kür",
-              "b": "Hangi sabun en uzun kürü ister?\n\n**%100 zeytinyağı (Kastilya).** Kastilya 6 haftada kullanılabilir ama en güzel hâline 6 ay–1 yılda ulaşır: giderek sertleşir ve köpüğü kremsileşir."
+              "h": "En uzun kür: Kastilya",
+              "w": "vis",
+              "v": {
+                "type": "timeline",
+                "items": [
+                  {
+                    "y": "4–6 hafta",
+                    "t": "Çoğu sabun kullanıma hazır"
+                  },
+                  {
+                    "y": "6 hafta",
+                    "t": "Kastilya kullanılabilir"
+                  },
+                  {
+                    "y": "6 ay–1 yıl",
+                    "t": "Kastilya en güzel hâlinde: sert, kremsi köpük"
+                  }
+                ]
+              },
+              "b": "%100 zeytinyağı sabunu (Kastilya) en uzun kürü ister."
             },
             {
               "t": "soapq",
@@ -556,6 +804,32 @@
           "mins": 8,
           "steps": [
             {
+              "t": "info",
+              "h": "Uçucu yağ ölçüsü",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🌿",
+                  "t": "Çoğu uçucu yağ",
+                  "items": [
+                    "Yağ ağırlığının %3’ü"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "🔥",
+                  "t": "Tarçın, karanfil",
+                  "items": [
+                    "Cildi tahriş eder",
+                    "Çok daha az"
+                  ],
+                  "tone": "bad"
+                }
+              },
+              "b": "Koku, yağ ağırlığına göre ölçülür; fazlası cildi tahriş eder."
+            },
+            {
               "t": "estimate",
               "q": "Uçucu yağlar genelde yağ ağırlığının %3’ü kadar kullanılır. 800 g yağlık bir tarife kaç gram lavanta yağı koyarsın?",
               "min": 5,
@@ -567,31 +841,26 @@
               "ex": "800 × 0,03 = 24 g. Tarçın ve karanfil gibi cildi tahriş eden yağlarda oran çok daha düşüktür; tedarikçinin güvenli kullanım oranına bak."
             },
             {
-              "t": "match",
-              "q": "Doğal renklendiricileri verdikleri renkle eşleştir.",
-              "pairs": [
-                [
-                  "Zerdeçal",
-                  "Sarı–turuncu"
-                ],
-                [
-                  "Spirulina",
-                  "Yeşil"
-                ],
-                [
-                  "Aktif kömür",
-                  "Siyah–gri"
-                ],
-                [
-                  "Pembe kil",
-                  "Yumuşak pembe"
-                ],
-                [
-                  "Kakao tozu",
-                  "Kahverengi"
+              "t": "info",
+              "h": "Doğal renkler",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Tozu önce biraz yağda aç",
+                    "s": "topaklanmasın"
+                  },
+                  {
+                    "t": "Hafif izde ekle"
+                  },
+                  {
+                    "t": "Az kullan",
+                    "s": "zerdeçal, spirulina, kil, kakao"
+                  }
                 ]
-              ],
-              "ex": "Toz renkleri önce biraz yağda aç, sonra hafif izde ekle. Bitki renkleri ışıkta zamanla solar."
+              },
+              "b": "Bitki renkleri ışıkta zamanla solar."
             },
             {
               "t": "tf",
