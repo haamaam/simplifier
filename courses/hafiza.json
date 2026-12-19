@@ -44,12 +44,37 @@
             {
               "t": "info",
               "h": "Hafızanın sınırı",
-              "b": "12 eşyayı bir kez gören biri genelde 5–7 tanesini hatırlar. Kısa süreli bellek aynı anda ancak birkaç şey tutar.\n\nBu kurs o sınırı genişletmez, **çevresinden dolaşmayı** öğretir."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🧠",
+                "t": "12 eşyadan 5–7",
+                "s": "bir kez gören çoğu kişinin hatırladığı"
+              },
+              "b": "Kısa süreli bellek aynı anda ancak birkaç şey tutar. Bu kurs o sınırı genişletmez; **çevresinden dolaşmayı** öğretir."
             },
             {
               "t": "info",
               "h": "Nasıl ölçeceğiz?",
-              "b": "12 eşya, her biri 3 saniye ekranda kalacak. Sonra büyük bir ızgaradan gördüklerini seçeceksin.\nŞimdilik hiçbir teknik kullanma, nasıl hatırlıyorsan öyle. Kursun sonunda aynı testi yapıp karşılaştıracağız."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "12 eşya",
+                    "s": "her biri 3 saniye ekranda"
+                  },
+                  {
+                    "t": "Izgaradan seç",
+                    "s": "gördüklerini işaretle"
+                  },
+                  {
+                    "t": "Kursun sonunda aynı test",
+                    "s": "bu sefer teknikle"
+                  }
+                ]
+              },
+              "b": "Şimdilik hiçbir teknik kullanma, nasıl hatırlıyorsan öyle."
             },
             {
               "t": "mlist",
@@ -64,7 +89,31 @@
             {
               "t": "info",
               "h": "Baştakiler ve sondakiler",
-              "b": "Listenin hangi kısmını en iyi hatırlamış olman muhtemel?\n\n**Baştakileri ve sondakileri.** Baştakileri tekrar edecek vaktin oldu, sondakiler hâlâ aklında çınlıyordu; ortadakiler kayboldu. Önemli bir şeyi söyleyeceksen ya da listeye yazacaksan başa veya sona koy."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Listenin başı",
+                    "v": 70,
+                    "l": "iyi",
+                    "tone": "good"
+                  },
+                  {
+                    "t": "Ortası",
+                    "v": 35,
+                    "l": "zayıf",
+                    "tone": "bad"
+                  },
+                  {
+                    "t": "Sonu",
+                    "v": 65,
+                    "l": "iyi",
+                    "tone": "good"
+                  }
+                ]
+              },
+              "b": "Baştakileri tekrar edecek vaktin oldu, sondakiler hâlâ aklında çınlıyordu; ortadakiler kayboldu. Önemli bir şeyi başa ya da sona koy."
             }
           ]
         },
@@ -77,7 +126,27 @@
             {
               "t": "info",
               "h": "Parçalara böl",
-              "b": "Telefon numaraları neden 0532 418 27 63 diye bölünerek yazılır?\n\n**Kısa süreli bellek 11 rakam değil, 4–5 parça tutabildiği için.** Gruplamak 11 ayrı rakamı 4 parçaya indirir. Hafıza şampiyonlarından süpermarket kasiyerlerine kadar herkes bunu kullanır."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🔢",
+                  "t": "05324182763",
+                  "items": [
+                    "11 ayrı rakam"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "📞",
+                  "t": "0532 418 27 63",
+                  "items": [
+                    "4 parça"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Kısa süreli bellek 11 rakam değil, 4–5 parça tutar. Gruplamak, işi o sınırın içine sokar."
             },
             {
               "t": "mdigits",
@@ -139,12 +208,45 @@
             {
               "t": "info",
               "h": "Şampiyonların sırrı teknik",
-              "b": "Hafıza şampiyonları 52 kartlık bir desteyi bir dakikanın altında ezberler. Hafızaları doğuştan mı farklı?\n\n**Hayır: beyin taramalarında farklı çıkmadılar, sadece resim ve yer tekniği kullanıyorlar.** 2003’teki bir çalışmada şampiyonların beyni ve zekâ puanları sıradan insanlarınkinden farklı çıkmadı. Farkı, ezberlerken beyinlerinin “yer ve yol” bölgelerini kullanmalarıydı."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🃏",
+                "t": "52 kart, 1 dakikadan kısa",
+                "s": "hafıza şampiyonlarının ezber süresi"
+              },
+              "b": "2003’teki bir çalışmada şampiyonların beyni ve zekâ puanları sıradan insanlarınkinden farklı çıkmadı. Fark yöntemdeydi: ezberlerken “yer ve yol” bölgelerini kullanıyorlardı."
             },
             {
               "t": "info",
               "h": "Zincir nasıl kurulur?",
-              "b": "Beyin kelimeleri değil sahneleri hatırlar. Her eşyayı bir öncekine bir sahneyle bağla ve sahneyi şöyle yap:\n**Abartılı**: kocaman ya da minicik.\n**Hareketli**: bir şey bir şeye çarpıyor, fışkırıyor, patlıyor.\n**Duyulu**: sesi, kokusu, ıslaklığı var.\n**Saçma**: gerçekte olmayacak bir şey.\nÖrnek: Balık → Şemsiye: dev bir balık şemsiye açmış, yağmurda yürüyor. Şemsiye → Fil: şemsiye, bir filin hortumundan fışkıran suyu tutuyor."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🐘",
+                    "t": "Abartılı",
+                    "s": "kocaman ya da minicik"
+                  },
+                  {
+                    "e": "💥",
+                    "t": "Hareketli",
+                    "s": "çarpıyor, fışkırıyor"
+                  },
+                  {
+                    "e": "👃",
+                    "t": "Duyulu",
+                    "s": "sesi, kokusu var"
+                  },
+                  {
+                    "e": "🤪",
+                    "t": "Saçma",
+                    "s": "gerçekte olmaz"
+                  }
+                ]
+              },
+              "b": "Beyin kelimeleri değil sahneleri hatırlar. Her eşyayı öncekine böyle bir sahneyle bağla: dev bir balık şemsiye açmış, yağmurda yürüyor."
             },
             {
               "t": "mcq",
@@ -178,8 +280,26 @@
           "steps": [
             {
               "t": "info",
-              "h": "Gerçek hayatta",
-              "b": "Market listesini zincirle ezberlerken bir şey daha yap: ürünleri marketin düzenine göre sırala (manav, şarküteri, temizlik…). Zincir hem neyi alacağını hem hangi reyona gideceğini hatırlatır."
+              "h": "Reyon sırasıyla zincirle",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🥬",
+                    "t": "Manav"
+                  },
+                  {
+                    "e": "🧀",
+                    "t": "Şarküteri"
+                  },
+                  {
+                    "e": "🧴",
+                    "t": "Temizlik"
+                  }
+                ]
+              },
+              "b": "Market listesini zincirlerken ürünleri reyon sırasına diz. Zincir hem neyi alacağını hem hangi reyona gideceğini hatırlatır."
             },
             {
               "t": "mlist",
@@ -232,7 +352,25 @@
             {
               "t": "info",
               "h": "Yer yöntemi",
-              "b": "2.500 yıllık bir teknik. Evini zaten ezbere biliyorsun: kapıdan girip hep aynı yolu izle ve her durakta bir eşya bırak.\nHatırlarken aynı yolu yürürsün. Yerler sırayı tutar; bir durağı unutsan bile yol bir sonrakine götürür.\nŞimdi örnek bir evde 6 durakla dene."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Kapıdan gir"
+                  },
+                  {
+                    "t": "Hep aynı yolu izle"
+                  },
+                  {
+                    "t": "Her durağa bir eşya bırak"
+                  },
+                  {
+                    "t": "Hatırlarken aynı yolu yürü"
+                  }
+                ]
+              },
+              "b": "2.500 yıllık bir teknik. Yerler sırayı tutar: bir durağı unutsan bile yol seni sonrakine götürür. Önce örnek bir evde 6 durakla dene."
             },
             {
               "t": "palace",
@@ -271,12 +409,61 @@
             {
               "t": "info",
               "h": "Sarayını kur",
-              "b": "Kendi evinde 10 durak seç. Kapıdan başla, hep aynı yönde ilerle. Örnek: kapı, ayakkabılık, askılık, koltuk, televizyon, masa, buzdolabı, ocak, lavabo, yatak.\nŞimdi gözünü kapat ve yolu bir kez yürü: her durağın adını içinden söyle. Bu kadar."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "Kapı"
+                  },
+                  {
+                    "t": "Ayakkabılık"
+                  },
+                  {
+                    "t": "Askılık"
+                  },
+                  {
+                    "t": "Koltuk"
+                  },
+                  {
+                    "t": "Televizyon"
+                  },
+                  {
+                    "t": "…"
+                  },
+                  {
+                    "t": "Yatak"
+                  }
+                ]
+              },
+              "b": "Kendi evinde 10 durak seç; kapıdan başla, hep aynı yönde ilerle. Sonra gözünü kapat ve yolu bir kez yürü, her durağın adını içinden söyle."
             },
             {
               "t": "info",
               "h": "Saray yeniden kullanılır",
-              "b": "Aynı sarayı ertesi gün başka bir liste için kullanabilir misin?\n\n**Evet; yeni sahneler eskilerini kısa sürede bastırır, istersen ikinci bir saray da kurarsın.** Hafıza sporcuları onlarca saray kullanır: ev, iş yeri, okul yolu, sevdiği bir park. Günlük işler için tek bir ev yeter."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🏠",
+                    "t": "Ev"
+                  },
+                  {
+                    "e": "🏢",
+                    "t": "İş yeri"
+                  },
+                  {
+                    "e": "🚌",
+                    "t": "Okul yolu"
+                  },
+                  {
+                    "e": "🌳",
+                    "t": "Park"
+                  }
+                ]
+              },
+              "b": "Aynı sarayı ertesi gün başka bir liste için kullanabilirsin: yeni sahneler eskilerini kısa sürede bastırır. Hafıza sporcuları onlarca saray kullanır; günlük işlere tek ev yeter."
             },
             {
               "t": "palace",
@@ -314,12 +501,88 @@
             {
               "t": "info",
               "h": "Rakamlar soyuttur",
-              "b": "Rakamlar neden kelimelerden de zor akılda kalır?\n\n**Soyut oldukları için: beyin resimleri ve yerleri sayılardan çok daha iyi hatırlar.** “7” sana hiçbir şey göstermez. Çözüm: her rakamı bir kez bir resme bağlamak, sonra resimlerle sahne kurmak."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "7",
+                  "t": "Rakam",
+                  "items": [
+                    "Hiçbir şey göstermez"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🪃",
+                  "t": "Resim",
+                  "items": [
+                    "Görülür, sahneye girer"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Beyin resimleri ve yerleri sayılardan çok daha iyi hatırlar. Çözüm: her rakamı bir kez bir resme bağlamak."
             },
             {
               "t": "info",
               "h": "Sayı-şekil sistemi",
-              "b": "Her rakam şekline benzeyen bir resim olur:\n0 🥚 yumurta · 1 🕯️ mum · 2 🦢 kuğu (boynu)\n3 👄 dudak (yan yatmış) · 4 ⛵ yelken · 5 🪝 kanca\n6 🐌 salyangoz · 7 🪃 bumerang · 8 ⛄ kardan adam · 9 🎈 balon (ipiyle)\nBunları bir kez öğrenirsin, sonra her sayı bir sahne olur: 41 → yelkenliye bir mum dikilmiş."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🥚",
+                    "t": "0",
+                    "s": "yumurta"
+                  },
+                  {
+                    "e": "🕯️",
+                    "t": "1",
+                    "s": "mum"
+                  },
+                  {
+                    "e": "🦢",
+                    "t": "2",
+                    "s": "kuğu boynu"
+                  },
+                  {
+                    "e": "👄",
+                    "t": "3",
+                    "s": "yan yatmış dudak"
+                  },
+                  {
+                    "e": "⛵",
+                    "t": "4",
+                    "s": "yelken"
+                  },
+                  {
+                    "e": "🪝",
+                    "t": "5",
+                    "s": "kanca"
+                  },
+                  {
+                    "e": "🐌",
+                    "t": "6",
+                    "s": "salyangoz"
+                  },
+                  {
+                    "e": "🪃",
+                    "t": "7",
+                    "s": "bumerang"
+                  },
+                  {
+                    "e": "⛄",
+                    "t": "8",
+                    "s": "kardan adam"
+                  },
+                  {
+                    "e": "🎈",
+                    "t": "9",
+                    "s": "ipli balon"
+                  }
+                ]
+              },
+              "b": "Her rakam şekline benzeyen bir resim olur. Bir kez öğrenirsin, sonra her sayı bir sahneye döner."
             },
             {
               "t": "match",
@@ -346,6 +609,27 @@
                   "⛵ yelken"
                 ]
               ]
+            },
+            {
+              "t": "info",
+              "h": "Sayı sahneye döner",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "27"
+                  },
+                  {
+                    "e": "🦢🪃",
+                    "t": "kuğu + bumerang"
+                  },
+                  {
+                    "t": "Kuğu gagasıyla bumerang fırlatıyor"
+                  }
+                ]
+              },
+              "b": "İki basamaklı her sayı iki resimlik küçük bir sahnedir."
             },
             {
               "t": "match",
@@ -462,8 +746,28 @@
           "steps": [
             {
               "t": "info",
-              "h": "Meslek mi isim mi",
-              "b": "Biri sana adının “Fırıncı” olduğunu söylüyor, bir başkası mesleğinin fırıncı olduğunu. Hangisini daha iyi hatırlarsın?\n\n**Mesleğini: “fırıncı” bir resim çağırır, isim sadece bir ses.** Aynı kelime meslek olarak söylenince çok daha iyi hatırlanıyor: beyin ona fırın, un, ekmek kokusu bağlıyor. Çözüm: ismi de resme çevirmek."
+              "h": "Meslek mi, isim mi?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "👤",
+                  "t": "Adı “Fırıncı”",
+                  "items": [
+                    "Yalnızca bir ses"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "🥖",
+                  "t": "Mesleği fırıncı",
+                  "items": [
+                    "Fırın, un, ekmek kokusu"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Aynı kelime meslek olarak söylenince çok daha iyi hatırlanır, çünkü bir resim çağırır. Çözüm: ismi de resme çevirmek."
             },
             {
               "t": "faces",
@@ -475,7 +779,28 @@
             {
               "t": "info",
               "h": "İsim → resim → yüz",
-              "b": "**1. Tekrar et:** “Memnun oldum Deniz.”\n**2. İsmi resme çevir:** Deniz → dalga, Kaya → taş, Ece → taç.\n**3. Resmi yüzde belirgin bir yere yapıştır:** dalgalar kıvırcık saçından taşıyor; gözlüğünün camları taştan.\n**4. Konuşmada bir kez daha kullan:** “Deniz, sen nerede çalışıyorsun?”\nAnlamı olmayan isimlerde ses benzerliği kullan: Emre → emre amade bir uşak, Mert → mert duran bir asker."
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Tekrar et",
+                    "s": "“Memnun oldum Deniz.”"
+                  },
+                  {
+                    "t": "İsmi resme çevir",
+                    "s": "Deniz → dalga, Kaya → taş"
+                  },
+                  {
+                    "t": "Resmi yüze yapıştır",
+                    "s": "dalgalar kıvırcık saçından taşıyor"
+                  },
+                  {
+                    "t": "Konuşmada bir kez daha kullan"
+                  }
+                ]
+              },
+              "b": "Anlamı olmayan isimlerde ses benzerliği kullan: Mert → mert duran bir asker."
             },
             {
               "t": "faces",
@@ -515,7 +840,35 @@
             {
               "t": "info",
               "h": "Unutma eğrisi",
-              "b": "Bugün öğrendiğin bir şeyi hiç tekrar etmezsen, bir gün sonra ne kadarı kalır?\n\n**Yarısından azı.** Hermann Ebbinghaus 1885’te kendini test ederek ölçtü: bir günde yarıdan fazlası gidiyor. Ama her tekrar düşüşü yavaşlatıyor."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "20 dakika sonra",
+                    "v": 58,
+                    "tone": "warn"
+                  },
+                  {
+                    "t": "1 saat sonra",
+                    "v": 44,
+                    "tone": "warn"
+                  },
+                  {
+                    "t": "1 gün sonra",
+                    "v": 34,
+                    "tone": "bad"
+                  },
+                  {
+                    "t": "6 gün sonra",
+                    "v": 25,
+                    "tone": "bad"
+                  }
+                ],
+                "unit": "%",
+                "max": 100
+              },
+              "b": "Hermann Ebbinghaus 1885’te kendini test ederek ölçtü: tekrar etmezsen bir günde yarıdan fazlası gider. Her tekrar düşüşü yavaşlatır."
             },
             {
               "t": "spaced",
@@ -548,6 +901,33 @@
               "ex": "Son dakika çalışması sınavı kurtarabilir ama kalıcı değildir. Öğrendiğin şeyi yıllarca kullanacaksan aralıklarla tekrar et."
             },
             {
+              "t": "info",
+              "h": "Tekrarları aç",
+              "w": "vis",
+              "v": {
+                "type": "timeline",
+                "items": [
+                  {
+                    "y": "1. gün",
+                    "t": "Öğren"
+                  },
+                  {
+                    "y": "2. gün",
+                    "t": "İlk tekrar"
+                  },
+                  {
+                    "y": "1 hafta",
+                    "t": "İkinci tekrar"
+                  },
+                  {
+                    "y": "1 ay",
+                    "t": "Üçüncü tekrar"
+                  }
+                ]
+              },
+              "b": "Her tekrar bir sonrakine kadar daha uzun süre korur. Bu yüzden aralar giderek açılır."
+            },
+            {
               "t": "tf",
               "items": [
                 {
@@ -573,7 +953,28 @@
             {
               "t": "info",
               "h": "Aynı test, bu sefer teknikle",
-              "b": "İlk dersteki gibi 12 eşya, her biri 3 saniye. Bu sefer zincir ya da saray kullan.\n3 saniye kısa: her eşyaya tek bir hızlı, saçma resim yeter."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "1️⃣",
+                  "t": "İlk ölçüm",
+                  "items": [
+                    "Teknik yok"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "🏁",
+                  "t": "Şimdi",
+                  "items": [
+                    "Zincir ya da saray",
+                    "Her eşyaya tek saçma resim"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Yine 12 eşya, her biri 3 saniye. Süre kısa: her eşyaya tek, hızlı bir resim yeter."
             },
             {
               "t": "mlist",

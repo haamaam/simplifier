@@ -51,8 +51,15 @@
           "steps": [
             {
               "t": "info",
-              "h": "88 tuş, 12 nota",
-              "b": "Piyanoda 88 tuş var ama yalnız 12 farklı nota adı. Aynı 12 nota tekrar eder, her seferinde frekansı **iki katına** çıkarak.\n\nKulak bunu “aynı nota, daha tiz” diye duyar. Bir Do’dan sonraki Do’ya uzaklığa **oktav** denir."
+              "h": "Do’dan Do’ya: oktav",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "C5"
+              ],
+              "hi": "C5",
+              "play": "seq",
+              "b": "Piyanoda 88 tuş var ama yalnız **12** nota adı. Aynı 12 nota tekrar eder; her tekrarda frekans iki katına çıkar. İki Do arasına **oktav** denir."
             },
             {
               "t": "info",
@@ -123,8 +130,17 @@
           "steps": [
             {
               "t": "info",
-              "h": "Beş parmakla bir melodi",
-              "b": "Beethoven’ın Neşeye Övgü melodisinin dünyada en çok çalınan ilk melodilerden biri olmasının nedeni ne olabilir?\n\n**Neredeyse tamamen yan yana notalarla, beş parmakla çalınması.** Melodi Do’dan Sol’e beş notanın içinde kalır ve hep komşu notalara gider. Elini hiç kaydırmadan, her parmak bir tuşta çalınır."
+              "h": "Beş parmak, beş nota",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "D4",
+                "E4",
+                "F4",
+                "G4"
+              ],
+              "play": "seq",
+              "b": "Neşeye Övgü Do’dan Sol’e beş notanın içinde kalır ve hep komşu notaya gider. Her parmak bir tuşa oturur, el hiç kaymaz."
             },
             {
               "t": "keys",
@@ -233,6 +249,29 @@
           "mins": 5,
           "steps": [
             {
+              "t": "info",
+              "h": "Kulaktan çalmanın ipucu",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "⬆️",
+                    "t": "Yukarı mı, aşağı mı?"
+                  },
+                  {
+                    "e": "📏",
+                    "t": "Küçük adım mı, sıçrama mı?"
+                  },
+                  {
+                    "e": "🎹",
+                    "t": "Tuşu bul"
+                  }
+                ]
+              },
+              "b": "“Bu hangi nota?” sorusu zordur. Melodinin yönünü ve adımın büyüklüğünü duymak çok daha kolay."
+            },
+            {
               "t": "keys",
               "h": "Tanıdık bir şarkı",
               "b": "Bu Alman halk ezgisini Türkiye’de ‘Daha dün annemizin’ sözleriyle biliriz. Nota isimlerini takip et.",
@@ -310,11 +349,6 @@
               "t": "tf",
               "items": [
                 {
-                  "s": "Kulaktan çalarken en önemli ipucu, notanın bir öncekinden yukarı mı aşağı mı gittiğidir.",
-                  "v": true,
-                  "ex": "Melodinin yönü ve adım büyüklüğü, ‘hangi nota?’ sorusundan çok daha kolay duyulur."
-                },
-                {
                   "s": "Mutlak kulağı olmayan biri kulaktan çalamaz.",
                   "v": false,
                   "ex": "Mutlak kulak (bir notayı tek başına tanımak) nadirdir. Müzisyenlerin çoğu **göreli kulakla** çalar: notalar arasındaki mesafeyi duyar. Göreli kulak eğitilebilir."
@@ -336,6 +370,33 @@
           "tag": "Yap",
           "mins": 4,
           "steps": [
+            {
+              "t": "info",
+              "h": "Tiz ve pes",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🐦",
+                  "t": "Tiz",
+                  "items": [
+                    "Hızlı titreşim",
+                    "Klavyede sağda"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "🐻",
+                  "t": "Pes",
+                  "items": [
+                    "Yavaş titreşim",
+                    "Klavyede solda"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "Ses havanın titreşimidir. Titreşim hızlandıkça nota incelir."
+            },
             {
               "t": "ear",
               "h": "Isınma",
@@ -364,8 +425,37 @@
             },
             {
               "t": "info",
-              "h": "Falso nedir",
-              "b": "Bir şarkıcı ‘falso’ okuyorsa genelde ne oluyordur?\n\n**Notaya tam oturmuyor, biraz altında ya da üstünde kalıyordur.** Falso, perdenin kayması demektir. Az önce ayırt ettiğin yarım ses farkının çok daha küçüğünü bile kulak ‘yanlış’ diye algılar."
+              "h": "Falso",
+              "w": "vis",
+              "v": {
+                "type": "scale",
+                "min": -50,
+                "max": 50,
+                "unit": "sent",
+                "zones": [
+                  {
+                    "a": -50,
+                    "b": -10,
+                    "t": "pes",
+                    "tone": "bad"
+                  },
+                  {
+                    "a": -10,
+                    "b": 10,
+                    "t": "notada",
+                    "tone": "good"
+                  },
+                  {
+                    "a": 10,
+                    "b": 50,
+                    "t": "tiz",
+                    "tone": "bad"
+                  }
+                ],
+                "mark": 0,
+                "markT": "nota"
+              },
+              "b": "Falso, notanın tam üstüne oturamamak: biraz altında ya da üstünde kalmak. Yarım ses 100 sent eder; kulak bunun çok daha küçüğünü de “yanlış” duyar."
             }
           ]
         },
@@ -377,8 +467,40 @@
           "steps": [
             {
               "t": "info",
-              "h": "Aralık nedir?",
-              "b": "İki nota arasındaki mesafeye **aralık** denir ve yarım sesle ölçülür. Her aralığın kendine has bir rengi var. Tanımak için bildiğin bir melodiye bağla:\n**Büyük 3’lü** (4 yarım ses): ‘Oh When the Saints’in ilk sıçrayışı\n**Tam 5’li** (7 yarım ses): ‘Twinkle Twinkle’ın ilk sıçrayışı, Do → Sol\n**Oktav** (12 yarım ses): ‘Somewhere Over the Rainbow’un ilk iki notası"
+              "h": "Aralık: iki nota arası",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "E4"
+              ],
+              "play": "seq",
+              "b": "İki nota arasındaki mesafeye **aralık** denir ve yarım sesle ölçülür. Komşu iki tuş (siyah ya da beyaz) arası bir yarım ses. Do’dan Mi’ye 4 yarım ses var."
+            },
+            {
+              "t": "info",
+              "h": "Aralığı bir şarkıya bağla",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🎺",
+                    "t": "Büyük 3’lü",
+                    "s": "“When the Saints” başı"
+                  },
+                  {
+                    "e": "⭐",
+                    "t": "Tam 5’li",
+                    "s": "“Twinkle Twinkle” ilk sıçrayışı"
+                  },
+                  {
+                    "e": "🌈",
+                    "t": "Oktav",
+                    "s": "“Over the Rainbow” ilk iki notası"
+                  }
+                ]
+              },
+              "b": "Her aralığın kendine has bir rengi var. Bildiğin bir melodiye bağlarsan kulağın onu tanır."
             },
             {
               "t": "ear",
@@ -446,8 +568,27 @@
           "steps": [
             {
               "t": "info",
-              "h": "Hüznün rengi",
-              "b": "Bir film sahnesinde müzik aniden ‘hüzünlü’ oluyor. Besteci büyük ihtimalle ne değiştirdi?\n\n**Akorların ortadaki notasını yarım ses indirdi.** Majör akorun ortadaki notası (3’lüsü) yarım ses inince akor minöre döner. Tempo ve çalgı da hissi etkiler, ama ‘hüzün rengi’ çoğunlukla bu tek yarım sesten gelir."
+              "h": "Majör: Do–Mi–Sol",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "E4",
+                "G4"
+              ],
+              "play": "chord",
+              "b": "Dinle: parlak, açık bir renk. Filmlerde mutlu sahnelerin çoğu majör akorlarla çalar."
+            },
+            {
+              "t": "info",
+              "h": "Minör: ortadaki nota iner",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "D#4",
+                "G4"
+              ],
+              "play": "chord",
+              "b": "Mi yarım ses inince Do–Mi♭–Sol olur. Tempo ve çalgı da etkiler ama “hüzün rengi” çoğunlukla bu tek yarım sesten gelir."
             },
             {
               "t": "ear",
@@ -496,8 +637,47 @@
           "steps": [
             {
               "t": "info",
-              "h": "Porte",
-              "b": "Notalar beş çizgiye ve aralarına yazılır. Baştaki işaret **sol anahtarı**: ikinci çizgiyi Sol yapar.\nAlttan yukarı **çizgiler**: Mi, Sol, Si, Re, Fa.\n**Aralar**: Fa, La, Do, Mi.\nOrta Do, portenin altındaki küçük ek çizginin üstünde oturur."
+              "h": "Porte ve sol anahtarı",
+              "w": "pfig",
+              "staff": [
+                "E4",
+                "G4",
+                "B4",
+                "D5",
+                "F5"
+              ],
+              "lit": [
+                "E4",
+                "G4",
+                "B4",
+                "D5",
+                "F5"
+              ],
+              "hi": "F5",
+              "labels": true,
+              "b": "Notalar beş çizgiye ve aralarına yazılır. Baştaki **sol anahtarı** ikinci çizgiyi Sol yapar. Çizgiler alttan yukarı: Mi, Sol, Si, Re, Fa."
+            },
+            {
+              "t": "info",
+              "h": "Aralar ve orta Do",
+              "w": "pfig",
+              "staff": [
+                "C4",
+                "F4",
+                "A4",
+                "C5",
+                "E5"
+              ],
+              "lit": [
+                "C4",
+                "F4",
+                "A4",
+                "C5",
+                "E5"
+              ],
+              "hi": "E5",
+              "labels": true,
+              "b": "Aralar: Fa, La, Do, Mi. Orta Do, portenin altındaki küçük ek çizginin üstünde oturur."
             },
             {
               "t": "staff",
@@ -544,6 +724,24 @@
           "tag": "Yap",
           "mins": 5,
           "steps": [
+            {
+              "t": "info",
+              "h": "Çapa notalar",
+              "w": "pfig",
+              "staff": [
+                "C4",
+                "G4",
+                "C5"
+              ],
+              "lit": [
+                "C4",
+                "G4",
+                "C5"
+              ],
+              "hi": "C5",
+              "labels": true,
+              "b": "Her notayı baştan saymak yerine birkaç çapa notayı ezbere bil: orta Do, Sol, üst Do. Gerisini onlardan say."
+            },
             {
               "t": "keys",
               "h": "Twinkle Twinkle",
@@ -645,8 +843,15 @@
           "steps": [
             {
               "t": "info",
-              "h": "Majör akor formülü",
-              "b": "Bir notadan başla (**kök**), 4 yarım ses yukarı say, oradan 3 yarım ses daha. Bu üç nota birlikte majör akordur.\nDo majör: **Do** → (4) → **Mi** → (3) → **Sol**.\nYani beyaz tuşlarda ‘bir atla, bir bas’."
+              "h": "Majör akor: 4 + 3",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "E4",
+                "G4"
+              ],
+              "play": "chord",
+              "b": "Bir notadan başla (**kök**), 4 yarım ses yukarı say, oradan 3 yarım ses daha. Do majör: Do–Mi–Sol. Beyaz tuşlarda “bir bas, bir atla”."
             },
             {
               "t": "chord",
@@ -698,8 +903,15 @@
           "steps": [
             {
               "t": "info",
-              "h": "Majörden minöre",
-              "b": "Do majör (Do–Mi–Sol) akorunu Do minöre çevirmek için hangi notayı değiştirirsin?\n\n**Mi’yi yarım ses indiririm.** Ortadaki nota (3’lü) yarım ses iner: Do–Mi♭–Sol. Formül de tersine döner: önce 3, sonra 4 yarım ses."
+              "h": "Minör akor: 3 + 4",
+              "w": "pfig",
+              "lit": [
+                "C4",
+                "D#4",
+                "G4"
+              ],
+              "play": "chord",
+              "b": "Formül tersine döner: kökten 3 yarım ses, oradan 4. Do minör: Do–Mi♭–Sol."
             },
             {
               "t": "chord",
@@ -801,14 +1013,29 @@
               "ex": "Tonun kendi adını taşıyan akor (I. derece) tonik akorudur. Sol (V) en çok ‘eve dönmek ister’ gerilimini taşır; bu yüzden şarkılar çoğu zaman Sol → Do ile biter."
             },
             {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Do majör tonunun ana akorları Do, Fa ve Sol’dür.",
-                  "v": true,
-                  "ex": "I, IV ve V. dereceler. Halk şarkılarının çoğu sadece bu üç akorla çalınabilir."
-                }
-              ]
+              "t": "info",
+              "h": "Derece numaraları",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "I",
+                    "t": "Do",
+                    "s": "ev: tonik"
+                  },
+                  {
+                    "e": "IV",
+                    "t": "Fa"
+                  },
+                  {
+                    "e": "V",
+                    "t": "Sol",
+                    "s": "eve dönmek ister"
+                  }
+                ]
+              },
+              "b": "Do majör tonunun ana akorları. Halk şarkılarının çoğu yalnız bu üçüyle çalınır. Ton değişince numaralar aynı kalır, akorların adı kayar."
             },
             {
               "t": "mcq",
@@ -839,13 +1066,55 @@
           "steps": [
             {
               "t": "info",
-              "h": "Mi ile Fa arası",
-              "b": "Mi ile Fa arasında neden siyah tuş yok?\n\n**Mi ile Fa arası zaten yarım ses, araya nota sığmaz.** Beyaz tuşların çoğu arasında tam ses (2 yarım ses) vardır, ortadaki siyah tuş o boşluğu doldurur. Mi–Fa ve Si–Do zaten yarım ses: siyah tuşa gerek yok."
+              "h": "Siyah tuşu olmayan iki yer",
+              "w": "pfig",
+              "lit": [
+                "E4",
+                "F4",
+                "B4",
+                "C5"
+              ],
+              "hi": "C5",
+              "b": "Mi–Fa ve Si–Do arası zaten yarım ses; araya nota sığmaz. Öteki beyaz tuşların arası tam ses (2 yarım ses), ortadaki siyah tuş o boşluğu doldurur."
             },
             {
               "t": "info",
-              "h": "T T Y T T T Y",
-              "b": "Do majör gamını beyaz tuşlarla çaldın. Adımlarını sayarsan: **Tam, Tam, Yarım, Tam, Tam, Tam, Yarım**.\nBu formülü hangi notadan başlarsan başla uygularsan o notanın majör gamını çalarsın. Gereken yerde siyah tuşa geçersin."
+              "h": "Majör gam formülü",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "T",
+                    "s": "Do→Re"
+                  },
+                  {
+                    "t": "T",
+                    "s": "Re→Mi"
+                  },
+                  {
+                    "t": "Y",
+                    "s": "Mi→Fa"
+                  },
+                  {
+                    "t": "T",
+                    "s": "Fa→Sol"
+                  },
+                  {
+                    "t": "T",
+                    "s": "Sol→La"
+                  },
+                  {
+                    "t": "T",
+                    "s": "La→Si"
+                  },
+                  {
+                    "t": "Y",
+                    "s": "Si→Do"
+                  }
+                ]
+              },
+              "b": "T tam ses, Y yarım ses. Hangi notadan başlarsan başla bu formülü uygularsan o notanın majör gamını çalarsın; gereken yerde siyah tuşa geçersin."
             },
             {
               "t": "keys",

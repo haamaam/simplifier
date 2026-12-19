@@ -105,3 +105,8 @@ W.prog={html:s=>`<div class="prog">${s.chords.map((c,i)=>`<button class="opt pc2
     $('pall').onclick=()=>{const seq=[];for(let r=0;r<2;r++)ch.forEach(c=>{seq.push([[c[0]-12].concat(c),2]);});playSeq(seq,s.bpm||96,k=>{if(pAlive(id))lite(k%ch.length);});};kbdBind(stage);}};
 W.piano={html:s=>`<div class="wpiano">${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),s.labels!==false)}</div>`,bind:()=>{stage.querySelectorAll('.wpiano').forEach(r=>kbdBind(r));}};
 HERO.piano={html:()=>`<div class="hpiano">${kbd(60,83,false)}</div>`,bind:root=>{const lit=[60,64,67,72,76,79];root.querySelectorAll('.pk').forEach(k=>{if(lit.includes(+k.dataset.m))k.classList.add('lit');k.addEventListener('pointerdown',()=>tap1(+k.dataset.m));});}};
+/* card figure (teaching scheme v2): keyboard with lit keys, optional staff above, optional play button.
+   s.lit ['C4','E4'], s.lo/s.hi range, s.staff notes to draw, s.play 'chord' | 'seq' */
+W.pfig={top:true,html:s=>`<div class="pfig wdrag">${s.staff?staffSvg(s.staff):''}<div class="wpiano">${kbd(midi(s.lo||'C4'),midi(s.hi||'B4'),s.labels!==false)}</div>${s.play?`<button class="btn ghost lis" id="pfp">${ico('play','f')} Dinle</button>`:''}</div>`,
+  bind:s=>{const r=stage.querySelector('.pfig'),L=(s.lit||[]).map(midi);kbdBind(r);r.querySelectorAll('.pk').forEach(k=>{if(L.includes(+k.dataset.m))k.classList.add('lit');});
+    if(s.play)$('pfp').onclick=()=>playSeq(s.play==='chord'?[[L,2]]:L.map(m=>[m,1]),s.bpm||100);}};
