@@ -100,3 +100,5 @@ R.gzform=function(s){const id=++GZSID,C=s.cards;let i=0,first=true,ok=0;
   stage.querySelectorAll('.gzg').forEach(b=>b.onclick=()=>pick(+b.dataset.g));
   s._auto=()=>{const step=()=>{pick(C[i].a);if(i<C.length-1){i++;show();step();}};step();};show();};
 HERO.germany={html:()=>`<div class="hgz">${gzMap({cor:true})}</div>`,bind:()=>{}};
+/* card figure: the coloured zone map (s.fig 'zones' plain, 'air' with the three air corridors) */
+W.gzfig={top:true,html:s=>`<div class="gzm gzfig">${gzMap({cor:s.fig==="air"})}</div>`,bind:()=>{}};
