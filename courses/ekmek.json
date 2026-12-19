@@ -48,7 +48,31 @@
             {
               "t": "info",
               "h": "Fırıncı yüzdesi",
-              "b": "Fırıncılar tarifi gramla değil **unun yüzdesiyle** yazar. Un hep %100’dür. %70 su ve %2 tuz, 500 g unda 350 g su ve 10 g tuz demektir.\n\nBöylece tarif her miktara uyar ve hangi hamurun daha sulu olduğu bir bakışta görülür."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "Un",
+                    "v": 100,
+                    "l": "%100 · 500 g",
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "Su",
+                    "v": 70,
+                    "l": "%70 · 350 g",
+                    "tone": "blue"
+                  },
+                  {
+                    "t": "Tuz",
+                    "v": 2,
+                    "l": "%2 · 10 g",
+                    "tone": "warn"
+                  }
+                ]
+              },
+              "b": "Fırıncılar tarifi gramla değil **unun yüzdesiyle** yazar; un hep %100. Tarif her miktara uyar, hangi hamurun daha sulu olduğu bir bakışta görülür."
             },
             {
               "t": "dough",
@@ -82,8 +106,35 @@
             },
             {
               "t": "info",
-              "h": "Pide hamuru neden sıkı",
-              "b": "Ramazan pidesi hamuru, köy ekmeğine göre neden daha sıkıdır?\n\n**İnce açılıp şekil tutması, üstüne desen basılabilmesi için.** Sulu hamur açılınca akar, parmakla basılan desen kaybolur. Pide ve simit gibi şekilli hamurlar %60–65 hidrasyonda daha kolay çalışılır."
+              "h": "Hamura göre su",
+              "w": "vis",
+              "v": {
+                "type": "scale",
+                "min": 55,
+                "max": 85,
+                "unit": "%",
+                "zones": [
+                  {
+                    "a": 55,
+                    "b": 65,
+                    "t": "pide, simit",
+                    "tone": "blue"
+                  },
+                  {
+                    "a": 65,
+                    "b": 75,
+                    "t": "günlük ekmek",
+                    "tone": "plain"
+                  },
+                  {
+                    "a": 75,
+                    "b": 85,
+                    "t": "köy ekmeği",
+                    "tone": "good"
+                  }
+                ]
+              },
+              "b": "Pide ve simit ince açılmalı, üstüne basılan desen kaybolmamalı: %60–65 hidrasyonda kolay çalışılır. Sulu hamur açılınca akar."
             },
             {
               "t": "dough",
@@ -115,7 +166,25 @@
             {
               "t": "info",
               "h": "Büyük gözeneklerin sırrı",
-              "b": "Köy ekmeğinin kocaman, düzensiz gözenekleri en çok neden olur?\n\n**Daha sulu (yüksek hidrasyonlu) hamur ve uzun mayalanma.** Su arttıkça hamur gevşer: gaz kabarcıkları birleşip büyüyebilir. Fırında su buhara dönüşüp bu boşlukları şişirir."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "💧",
+                    "t": "Çok su: hamur gevşek"
+                  },
+                  {
+                    "e": "🫧",
+                    "t": "Gaz kabarcıkları birleşir"
+                  },
+                  {
+                    "e": "🔥",
+                    "t": "Fırında buhar boşlukları şişirir"
+                  }
+                ]
+              },
+              "b": "Köy ekmeğinin kocaman, düzensiz gözenekleri yüksek hidrasyondan ve uzun mayalanmadan gelir."
             },
             {
               "t": "dough",
@@ -189,12 +258,83 @@
             {
               "t": "info",
               "h": "Kavanozdaki canlılar",
-              "b": "Ekşi maya kavanozunda yaşayan nedir?\n\n**Yabani mayalar ve laktik asit bakterileri: biri kabartır, öteki ekşitir.** Yabani mayalar karbondioksit üretip hamuru kabartır. Bakteriler laktik ve asetik asit üretir: ekşi tadı ve uzun dayanıklılığı veren budur."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🫧",
+                  "t": "Yabani mayalar",
+                  "items": [
+                    "Karbondioksit üretir",
+                    "Hamuru kabartır"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "🍋",
+                  "t": "Laktik asit bakterileri",
+                  "items": [
+                    "Asit üretir",
+                    "Ekşi tat, uzun dayanıklılık"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "Ekşi maya kavanozunda bu ikisi birlikte yaşar: biri kabartır, öteki ekşitir."
             },
             {
               "t": "info",
               "h": "Besleme ve tepe",
-              "b": "Ekşi mayayı un ve suyla beslersin. Mayalar çoğalır, kavanozda kabarır, bir **tepeye** ulaşır, sonra yiyecekleri bitince söner.\nEn güçlü olduğu an tepedir: hamuru o zaman karıştırmak istersin.\nBesleme oranı **maya : un : su** diye yazılır. 1:5:5, 20 g mayaya 100 g un ve 100 g su demektir."
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🥄",
+                    "t": "Un ve suyla besle"
+                  },
+                  {
+                    "e": "📈",
+                    "t": "Kabarır"
+                  },
+                  {
+                    "e": "⛰️",
+                    "t": "Tepe: en güçlü an"
+                  },
+                  {
+                    "e": "📉",
+                    "t": "Yiyecek biter, söner"
+                  }
+                ]
+              },
+              "b": "Hamuru tepe anında karıştırmak istersin."
+            },
+            {
+              "t": "info",
+              "h": "Besleme oranı",
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "20 g",
+                    "s": "maya"
+                  },
+                  {
+                    "t": "100 g",
+                    "s": "un"
+                  },
+                  {
+                    "t": "100 g",
+                    "s": "su"
+                  }
+                ],
+                "ops": [
+                  ":",
+                  ":"
+                ]
+              },
+              "b": "**maya : un : su** diye yazılır. 1:5:5, 20 g mayaya 100 g un ve 100 g su demek."
             },
             {
               "t": "starter",
@@ -307,7 +447,31 @@
             {
               "t": "info",
               "h": "Sıcaklık mayalanmayı hızlandırır",
-              "b": "Aynı hamur 20 °C’lik mutfakta 6 saatte mayalanıyorsa, 27 °C’de yaklaşık ne kadar sürer?\n\n**Yaklaşık 3 saat.** Mayalar ve bakteriler kabaca her 7–8 °C’de iki kat hızlanır. Yazın tarif ‘4 saat’ dese bile hamurun 2 saatte hazır olabilir."
+              "w": "vis",
+              "v": {
+                "type": "bars",
+                "items": [
+                  {
+                    "t": "13 °C",
+                    "v": 12,
+                    "l": "~12 saat",
+                    "tone": "blue"
+                  },
+                  {
+                    "t": "20 °C",
+                    "v": 6,
+                    "l": "6 saat",
+                    "tone": "plain"
+                  },
+                  {
+                    "t": "27 °C",
+                    "v": 3,
+                    "l": "~3 saat",
+                    "tone": "warn"
+                  }
+                ]
+              },
+              "b": "Mayalar ve bakteriler kabaca her 7–8 °C’de iki kat hızlanır. Yazın tarif “4 saat” dese bile hamur 2 saatte hazır olabilir."
             },
             {
               "t": "ferment",
@@ -347,6 +511,29 @@
               "ex": "Az maya ve serin bir ortam, mayalanmayı geceye yayar: ekmek saatine sen değil, saat sana uyar. Uzun mayalanma daha derin tat verir."
             },
             {
+              "t": "info",
+              "h": "Hamur gevşer",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🏀",
+                    "t": "Taze hamur: gergin, yaylanır"
+                  },
+                  {
+                    "e": "🫧",
+                    "t": "Gaz doldukça gevşer"
+                  },
+                  {
+                    "e": "🫠",
+                    "t": "Fazlası çöker"
+                  }
+                ]
+              },
+              "b": "Mayalanma ilerledikçe hamurun yaylanması azalır. Parmakla bastırınca bunu görürsün."
+            },
+            {
               "t": "mcq",
               "q": "Mayalanmış hamura unlu parmağınla 1 cm bastırdın. Çukur bir saniyede tamamen doldu, iz kalmadı. Bu ne demek?",
               "o": [
@@ -369,7 +556,28 @@
             {
               "t": "info",
               "h": "Yoğurmak yerine katlamak",
-              "b": "Sulu ekşi maya hamurları çoğu zaman yoğrulmaz, bunun yerine birkaç kez ‘katlanır’. Neden işe yarar?\n\n**Zaman ve hafif çekiştirme, gluten ağını yoğurma kadar güçlendirir.** Un ve su buluşunca gluten kendiliğinden oluşmaya başlar (otoliz). Her 30–45 dakikada bir hamuru gerip üstüne katlamak, ağı düzenler ve güçlendirir."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "💪",
+                  "t": "Yoğurma",
+                  "items": [
+                    "10 dakika kol gücü"
+                  ],
+                  "tone": "plain"
+                },
+                "r": {
+                  "e": "⏳",
+                  "t": "Zaman + katlama",
+                  "items": [
+                    "Un ve su buluşunca gluten kendiliğinden oluşur (otoliz)",
+                    "30–45 dakikada bir ger, üstüne katla"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Sulu ekşi maya hamurları çoğu zaman yoğrulmaz, katlanır: zaman ve hafif çekiştirme gluten ağını yoğurma kadar güçlendirir."
             },
             {
               "t": "order",
@@ -384,6 +592,18 @@
               "ex": "Toplam aktif iş birkaç dakika. Hamur her katlamada daha pürüzsüz, daha esnek ve şekil tutar hâle gelir."
             },
             {
+              "t": "info",
+              "h": "Gluten ağı",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🕸️",
+                "t": "Gazı tutan esnek ağ",
+                "s": "un ve sudaki proteinlerden oluşur"
+              },
+              "b": "Ağ güçlendikçe hamur yırtılmadan gerilebilir ve kabarcıkları içinde tutar."
+            },
+            {
               "t": "mcq",
               "q": "Hamuru ince bir zar gibi gerdiğinde yırtılmadan ışık geçiriyor (‘pencere testi’). Bu neyi gösterir?",
               "o": [
@@ -396,19 +616,30 @@
               "ex": "İyi gelişmiş gluten, gazı tutacak kadar esnek bir zar oluşturur. Yırtılıyorsa bir katlama daha yap ya da biraz daha dinlendir."
             },
             {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Sulu hamur ellerine yapışıyorsa biraz daha un eklemek en iyi çözümdür.",
-                  "v": false,
-                  "ex": "Un eklemek hidrasyonu düşürür ve gözeneği sıkılaştırır. Ellerini ıslat; birkaç katlamadan sonra gluten güçlenince yapışkanlık kendiliğinden azalır."
+              "t": "info",
+              "h": "Yapışan hamur",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🌾",
+                  "t": "Un ekle",
+                  "items": [
+                    "Hidrasyon düşer",
+                    "Gözenek sıkılaşır"
+                  ],
+                  "tone": "bad"
                 },
-                {
-                  "s": "Çek-katla yaparken ellerini ıslatmak hamurun yapışmasını önler.",
-                  "v": true,
-                  "ex": "Su ince bir kayganlık katmanı olur, un ise hamura karışıp tarifi değiştirir."
+                "r": {
+                  "e": "💧",
+                  "t": "Elini ıslat",
+                  "items": [
+                    "Birkaç katlamada gluten güçlenir, yapışma azalır"
+                  ],
+                  "tone": "good"
                 }
-              ]
+              },
+              "b": "Sulu hamur başta hep yapışır; bu bir hata değil."
             }
           ]
         },
@@ -498,7 +729,29 @@
             {
               "t": "info",
               "h": "Fırında buhar",
-              "b": "Profesyonel fırınlar ekmeği pişirirken içeri neden buhar verir?\n\n**Kabuk ilk dakikalarda yumuşak kalsın, ekmek fırında sonuna kadar açılabilsin diye.** Buhar kabuğun erken sertleşmesini geciktirir: ekmek ilk 10–15 dakikada %20–30 daha kabarır. Evde döküm tencere kapağıyla aynı etki elde edilir."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🔥",
+                  "t": "Kuru fırın",
+                  "items": [
+                    "Kabuk erken sertleşir",
+                    "Ekmek az açılır"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "♨️",
+                  "t": "Buharlı fırın",
+                  "items": [
+                    "Kabuk ilk dakikalarda yumuşak",
+                    "Ekmek sonuna kadar açılır"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Profesyonel fırınlar ilk 10–15 dakikada buhar verir. Evde kapaklı döküm tencere aynı etkiyi yapar."
             },
             {
               "t": "oven",
@@ -605,6 +858,18 @@
                 "En az bir saat soğut, sonra kes"
               ],
               "ex": "Toplamda bir günü bulur ama aktif çalışma 30 dakikayı geçmez. Ekmek çoğunlukla kendi kendine yapılır."
+            },
+            {
+              "t": "info",
+              "h": "Her denemede tek değişiklik",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🔬",
+                "t": "Bir seferde tek şeyi değiştir",
+                "s": "yoksa neyin işe yaradığını bilemezsin"
+              },
+              "b": "Ekmek bir deneydir: not al, bir değişkeni değiştir, karşılaştır."
             },
             {
               "t": "mcq",

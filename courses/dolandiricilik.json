@@ -44,7 +44,27 @@
             {
               "t": "info",
               "h": "Adresin sahibi nerede yazar?",
-              "b": "Bir web adresinin sahibi, **.com, .net, .com.tr gibi uzantının hemen solundaki** addır.\n\nbanka.giris-onay.com adresinin sahibi banka değil, **giris-onay**’dır. Dolandırıcılar tanıdık ismi başa ya da ortaya koyar."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⚠️",
+                  "t": "banka.giris-onay.com",
+                  "items": [
+                    "Sahibi: giris-onay"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "✅",
+                  "t": "giris.banka.com",
+                  "items": [
+                    "Sahibi: banka"
+                  ],
+                  "tone": "good"
+                }
+              },
+              "b": "Adresin sahibi, .com, .net, .com.tr gibi uzantının **hemen solundaki** addır. Dolandırıcılar tanıdık ismi başa ya da ortaya koyar."
             },
             {
               "t": "url",
@@ -129,7 +149,25 @@
             {
               "t": "info",
               "h": "Dolandırıcı mesajının kalıbı",
-              "b": "Dolandırıcı mesajlarının neredeyse hepsinde ortak olan nedir?\n\n**Acele, korku ya da ödül ile birlikte bir link ya da kod isteği.** Yazım hatası artık güvenilir bir işaret değil: mesajlar düzgün yazılıyor ve yerli numaralardan da gelebiliyor. Asıl kalıp: “hemen” + “şuna tıkla / kodu söyle”."
+              "w": "vis",
+              "v": {
+                "type": "formula",
+                "parts": [
+                  {
+                    "t": "Acele, korku ya da ödül"
+                  },
+                  {
+                    "t": "Link ya da kod isteği"
+                  }
+                ],
+                "ops": [
+                  "+"
+                ],
+                "res": {
+                  "t": "dolandırıcılık"
+                }
+              },
+              "b": "Yazım hatası artık güvenilir bir işaret değil: mesajlar düzgün yazılıyor, yerli numaralardan da gelebiliyor. Asıl kalıp: “hemen” + “şuna tıkla / kodu söyle”."
             },
             {
               "t": "phish",
@@ -270,6 +308,33 @@
           "mins": 8,
           "steps": [
             {
+              "t": "info",
+              "h": "Görünen ad bir etikettir",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🏷️",
+                  "t": "Görünen ad",
+                  "items": [
+                    "“Yıldız Bank”",
+                    "Herkes istediğini yazar"
+                  ],
+                  "tone": "bad"
+                },
+                "r": {
+                  "e": "📧",
+                  "t": "Asıl adres",
+                  "items": [
+                    "bildirim@yildiz-guvenlik.co",
+                    "Ada dokununca görünür"
+                  ],
+                  "tone": "key"
+                }
+              },
+              "b": "E-postada gönderen adına değil, arkasındaki adrese bak."
+            },
+            {
               "t": "phish",
               "kind": "mail",
               "from": [
@@ -328,11 +393,6 @@
             {
               "t": "tf",
               "items": [
-                {
-                  "s": "E-postada görünen gönderen adı (ör. “Yıldız Bank”) herkes tarafından istenen şekilde yazılabilir.",
-                  "v": true,
-                  "ex": "Görünen ad bir etikettir. Asıl adresi görmek için adın üstüne dokun."
-                },
                 {
                   "s": "Tanıdığından gelen bir e-postadaki ek her zaman güvenlidir.",
                   "v": false,
@@ -522,7 +582,14 @@
             {
               "t": "info",
               "h": "Polis telefonda para istemez",
-              "b": "Polis ya da savcı olduğunu söyleyen biri parana “güvenli hesaba” almak için telefonda talimat verebilir mi?\n\n**Hayır, hiçbir zaman.** Polis, jandarma ve savcılık telefonda para, altın ya da “güvenli hesaba aktarma” istemez. Kimlik numaranı bilmeleri bir şey kanıtlamaz: bu bilgiler sızıntılardan alınır."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🚓",
+                "t": "Polis, jandarma, savcı",
+                "s": "telefonda para, altın ya da “güvenli hesap” istemez"
+              },
+              "b": "Kimlik numaranı bilmeleri bir şey kanıtlamaz: bu bilgiler sızıntılardan alınır."
             },
             {
               "t": "phish",
@@ -750,7 +817,14 @@
             {
               "t": "info",
               "h": "İlk dakikalar",
-              "b": "Kart bilgilerini sahte bir sayfaya girdiğini fark ettin. İlk ne yaparsın?\n\n**Hemen bankayı kartın arkasındaki numaradan arayıp kartı kapattırırım.** Dakikalar önemli: çoğu dolandırıcı bilgileri hemen kullanır. Kartı kapattırmak ve yapılan işlemlere itiraz etmek için ilk birkaç saat çok değerlidir."
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "☎️",
+                "t": "Bankayı kartın arkasındaki numaradan ara",
+                "s": "kartı kapattır, işlemlere itiraz et"
+              },
+              "b": "Dolandırıcıların çoğu bilgiyi hemen kullanır. İlk birkaç saat çok değerlidir."
             },
             {
               "t": "order",
@@ -765,6 +839,29 @@
               "ex": "Önce kanamayı durdur (kart), sonra kapıları kilitle (şifreler), sonra kanıtla (görüntüler) ve bildir."
             },
             {
+              "t": "info",
+              "h": "Kanıtı sakla",
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "📸",
+                    "t": "Mesajların ekran görüntüsü"
+                  },
+                  {
+                    "e": "🧾",
+                    "t": "Dekontlar"
+                  },
+                  {
+                    "e": "📞",
+                    "t": "Numaralar"
+                  }
+                ]
+              },
+              "b": "Polise ya da savcılığa başvururken ve bankaya itiraz ederken işe yarar."
+            },
+            {
               "t": "mcq",
               "q": "Annen dolandırıcıya 20.000 ₺ gönderdiğini fark etti ve utandığı için kimseye söylememeni istiyor. Ne yaparsın?",
               "o": [
@@ -775,6 +872,29 @@
               "a": 0,
               "sh": 1,
               "ex": "Dolandırıcılık zekâ eksikliği değil: profesyonel ekipler, iyi hazırlanmış senaryolar ve doğru zaman. Her yaştan ve meslekten insan kandırılıyor."
+            },
+            {
+              "t": "info",
+              "h": "Utanma, anlat",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "🗣️",
+                    "t": "Anlat"
+                  },
+                  {
+                    "e": "🤝",
+                    "t": "Yardım al"
+                  },
+                  {
+                    "e": "📣",
+                    "t": "Başkaları uyarılsın"
+                  }
+                ]
+              },
+              "b": "Dolandırıcılık zekâ eksikliği değil, iyi kurulmuş bir tuzaktır. Saklamak yalnız dolandırıcının işine yarar."
             },
             {
               "t": "tf",
@@ -797,7 +917,28 @@
             {
               "t": "info",
               "h": "Üç kalkan",
-              "b": "**1. İki adımlı doğrulama:** e-posta, WhatsApp ve sosyal medyada aç. Şifren çalınsa bile ikinci kilit kalır.\n**2. Her yere ayrı şifre:** bir sitede sızan şifre diğerlerini açmasın. Bir şifre yöneticisi bunu kolaylaştırır.\n**3. Kendi kapın:** bankaya, e-Devlet’e, kargoya mesajdaki linkten değil, kendi uygulamandan ya da kendi yazdığın adresten gir."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "🔐",
+                    "t": "İki adımlı doğrulama",
+                    "s": "şifre çalınsa da ikinci kilit kalır"
+                  },
+                  {
+                    "e": "🔑",
+                    "t": "Her yere ayrı şifre",
+                    "s": "şifre yöneticisi kolaylaştırır"
+                  },
+                  {
+                    "e": "🚪",
+                    "t": "Kendi kapın",
+                    "s": "linkten değil, kendi uygulamandan gir"
+                  }
+                ]
+              },
+              "b": "En iyi koruma, olaydan önce kurulur."
             },
             {
               "t": "mcq",
@@ -810,6 +951,29 @@
               "a": 0,
               "sh": 1,
               "ex": "Ayarlar → Hesap → İki adımlı doğrulama. Bir dakika sürer."
+            },
+            {
+              "t": "info",
+              "h": "Sızan şifre",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "💧",
+                    "t": "Bir sitede şifre sızar"
+                  },
+                  {
+                    "e": "🔁",
+                    "t": "Aynı şifre başka yerlerde denenir"
+                  },
+                  {
+                    "e": "✂️",
+                    "t": "Ayrı şifre zinciri koparır"
+                  }
+                ]
+              },
+              "b": "Şifre sızıntıları sık olur; asıl zarar, aynı şifrenin her yerde kullanılmasından gelir."
             },
             {
               "t": "match",
