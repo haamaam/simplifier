@@ -47,8 +47,29 @@
           "steps": [
             {
               "t": "info",
-              "h": "Karanlık fotoğrafın bedeli",
-              "b": "Fotoğraf, sensöre düşen ışıktan yapılır. Işık azsa makine ya **daha uzun bekler** (bulanıklık) ya da **sinyali yükseltir** (karıncalanma).\n\nBu kursta hangi bedeli ödeyeceğini sen seçeceksin."
+              "h": "Az ışığın bedeli",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🐢",
+                  "t": "Daha uzun bekler",
+                  "items": [
+                    "Bulanıklık"
+                  ],
+                  "tone": "warn"
+                },
+                "r": {
+                  "e": "📢",
+                  "t": "Sinyali yükseltir",
+                  "items": [
+                    "Karıncalanma (gren)"
+                  ],
+                  "tone": "warn"
+                },
+                "mid": "ya da"
+              },
+              "b": "Fotoğraf sensöre düşen ışıktan yapılır. Işık azsa makine bu iki bedelden birini öder. Bu kursta hangisini ödeyeceğine sen karar vereceksin."
             },
             {
               "t": "info",
@@ -209,7 +230,29 @@
             {
               "t": "info",
               "h": "f sayısı ters işler",
-              "b": "Hangi diyafram daha geniş bir deliktir?\n\n**f/2.8.** f sayısı bir kesir: f/2.8, lensin odak uzaklığının 2.8’de biri demek. Payda büyüdükçe delik küçülür. Ters gelir; herkes bir kez şaşırır."
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⭕",
+                  "t": "f/2.8",
+                  "items": [
+                    "Geniş delik",
+                    "Çok ışık"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "🔘",
+                  "t": "f/8",
+                  "items": [
+                    "Dar delik",
+                    "Az ışık"
+                  ],
+                  "tone": "plain"
+                }
+              },
+              "b": "f sayısı bir kesirdir: f/2.8, odak uzaklığının 2,8’de biri. Payda büyüdükçe delik küçülür. Ters gelir; herkes bir kez şaşırır."
             },
             {
               "t": "info",
@@ -247,8 +290,30 @@
             },
             {
               "t": "info",
-              "h": "Geniş diyafram manzarada",
-              "b": "Aynı numara manzarada işe yarar mı? f/1.8 ile dağ manzarası çekersen ne olur?\n\n**Odaklandığın yer dışında her şey, öndeki çiçekler ve uzak dağlar yumuşar.** Geniş diyafram net alanı daraltır. Portrede istediğin şey, manzarada istemediğin şeydir."
+              "h": "Portre başka, manzara başka",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🧑",
+                  "t": "Portre",
+                  "items": [
+                    "Arka plan erisin",
+                    "f/1.8–f/2.8"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "🏔️",
+                  "t": "Manzara",
+                  "items": [
+                    "Önden arkaya net",
+                    "f/8–f/11"
+                  ],
+                  "tone": "blue"
+                }
+              },
+              "b": "Geniş diyafram net alanı daraltır: odaklandığın yer dışında her şey yumuşar. Portrede istediğin şey, manzarada istemediğin şeydir."
             },
             {
               "t": "cam",
@@ -292,13 +357,31 @@
           "mins": 3,
           "steps": [
             {
+              "t": "info",
+              "h": "ISO: sinyali büyütmek",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "e": "💡",
+                    "t": "Gelen ışık aynı"
+                  },
+                  {
+                    "e": "📢",
+                    "t": "Sinyal büyütülür"
+                  },
+                  {
+                    "e": "🌫️",
+                    "t": "Gren de büyür"
+                  }
+                ]
+              },
+              "b": "ISO ışık eklemez, gelen sinyali yükseltir. Bu yüzden son çaredir."
+            },
+            {
               "t": "tf",
               "items": [
-                {
-                  "s": "ISO’yu yükseltmek sensöre daha çok ışık düşürür.",
-                  "v": false,
-                  "ex": "Işık aynı kalır; ISO yalnızca gelen sinyali büyütür. Gürültü de onunla büyür. Bu yüzden ‘son çare’."
-                },
                 {
                   "s": "ISO 400’den 800’e çıkmak, enstantaneyi 1/250’den 1/125’e yavaşlatmakla aynı parlaklığı verir.",
                   "v": true,
@@ -374,7 +457,28 @@
             {
               "t": "info",
               "h": "Her şey durakla ödenir",
-              "b": "Fotoğrafçılar ışığı **durak** ile sayar. 1 durak, ışığı ikiye katlamak ya da yarıya indirmektir.\n• Enstantane: 1/250 → 1/125\n• Diyafram: f/4 → f/2.8\n• ISO: 200 → 400\nBirinden bir durak alırsan, ötekine bir durak vermelisin. Parlaklık aynı kalır, karakter değişir."
+              "w": "vis",
+              "v": {
+                "type": "icons",
+                "items": [
+                  {
+                    "e": "⏱️",
+                    "t": "Enstantane",
+                    "s": "1/250 → 1/125"
+                  },
+                  {
+                    "e": "⭕",
+                    "t": "Diyafram",
+                    "s": "f/4 → f/2.8"
+                  },
+                  {
+                    "e": "📶",
+                    "t": "ISO",
+                    "s": "200 → 400"
+                  }
+                ]
+              },
+              "b": "**1 durak**, ışığı ikiye katlamak ya da yarıya indirmektir; üç örneğin her biri 1 durak. Birinden alırsan ötekine vermelisin: parlaklık aynı kalır, karakter değişir."
             },
             {
               "t": "order",
@@ -388,6 +492,32 @@
               "ex": "Her adım arası 2–3 durak. 1/30 · f/2.8, 1/500 · f/8’den yaklaşık 128 kat fazla ışık alır."
             },
             {
+              "t": "info",
+              "h": "Diyafram kademeleri",
+              "w": "vis",
+              "v": {
+                "type": "flow",
+                "items": [
+                  {
+                    "t": "f/2.8"
+                  },
+                  {
+                    "t": "f/4"
+                  },
+                  {
+                    "t": "f/5.6"
+                  },
+                  {
+                    "t": "f/8"
+                  },
+                  {
+                    "t": "f/11"
+                  }
+                ]
+              },
+              "b": "Her kademe 1 duraktır: ışığı yarıya indirir."
+            },
+            {
               "t": "estimate",
               "q": "Doğru pozlanmış kare: 1/500 · f/4 · ISO 200. Diyaframı f/8’e kıstın (2 durak az ışık), enstantaneye dokunmuyorsun. ISO kaç olmalı?",
               "min": 100,
@@ -399,15 +529,29 @@
               "ex": "2 durak = 4 kat. 200 × 4 = 800."
             },
             {
-              "t": "order",
-              "q": "Bir sahneye bakarken düşünme sırasını kur.",
-              "items": [
-                "Bu karede neyi göstermek istiyorum: hareket mi, derinlik mi?",
-                "Önceliği ona ver: enstantane ya da diyafram",
-                "Kalan ışığı ISO ile tamamla",
-                "Çek, histograma bak, gerekirse düzelt"
-              ],
-              "ex": "Ayarlar bir hikâye kararından sonra gelir. Çoğu kötü fotoğraf, önce rakamlarla başlamaktan çıkar."
+              "t": "info",
+              "h": "Önce niyet, sonra ayar",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Neyi göstermek istiyorum?",
+                    "s": "hareket mi, derinlik mi"
+                  },
+                  {
+                    "t": "Önceliği ona ver",
+                    "s": "enstantane ya da diyafram"
+                  },
+                  {
+                    "t": "Kalan ışığı ISO ile tamamla"
+                  },
+                  {
+                    "t": "Çek, histograma bak, düzelt"
+                  }
+                ]
+              },
+              "b": "Her sahnede bu sırayla düşün."
             },
             {
               "t": "mission",
@@ -437,8 +581,30 @@
           "steps": [
             {
               "t": "info",
-              "h": "Su neden ipek gibi",
-              "b": "Su ipek gibi akıyor, kayalar jilet gibi keskin. Bu fotoğraflar nasıl çekilir?\n\n**Makine sabitken uzun pozlama yapılır; su akar, kaya kıpırdamaz.** Yarım saniye boyunca su yüzlerce kez yer değiştirir ve izi pürüzsüz bir perdeye döner. Kaya ise yerinde durur; tabii makine de durursa."
+              "h": "Su neden ipek gibi?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "💧",
+                  "t": "Su",
+                  "items": [
+                    "Yarım saniyede yüzlerce kez yer değiştirir",
+                    "İzi pürüzsüz bir perdeye döner"
+                  ],
+                  "tone": "blue"
+                },
+                "r": {
+                  "e": "🪨",
+                  "t": "Kaya",
+                  "items": [
+                    "Kıpırdamaz",
+                    "Keskin kalır"
+                  ],
+                  "tone": "plain"
+                }
+              },
+              "b": "İpeksi su için makine sabitken uzun pozlama yapılır. Kaya, ancak makine de kıpırdamazsa keskin kalır."
             },
             {
               "t": "cam",
@@ -480,6 +646,18 @@
               "a": 1,
               "sh": 1,
               "ex": "Elde güvenli sınır yaklaşık 1/60. Altına inince makine sabit bir şeye dayanmalı: sehpa, duvar, çanta."
+            },
+            {
+              "t": "info",
+              "h": "ND filtre",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "🕶️",
+                "t": "Lensin güneş gözlüğü",
+                "s": "ışığı durak durak keser, rengi değiştirmez"
+              },
+              "b": "Güneşte uzun pozlama yapmak için ışığı kısman gerekir. 2 duraklık bir ND filtre ışığı 4’te birine düşürür."
             },
             {
               "t": "estimate",
@@ -581,8 +759,77 @@
           "steps": [
             {
               "t": "info",
-              "h": "Ekran yalan söyler",
-              "b": "Güneşin altında telefon ekranı karanlık, karanlık odada parlak görünür. **Histogram** yalan söylemez: fotoğraftaki her parlaklıktan kaç piksel olduğunu gösterir. Sol uç siyah, sağ uç beyaz.\n• Sağ kenara yapışık bir dağ: beyazlar patlamış.\n• Sol kenara yapışık bir dağ: gölgeler gömülmüş."
+              "h": "Histogram",
+              "w": "vis",
+              "v": {
+                "type": "hist",
+                "items": [
+                  3,
+                  5,
+                  8,
+                  13,
+                  20,
+                  28,
+                  39,
+                  51,
+                  64,
+                  76,
+                  86,
+                  93,
+                  95,
+                  93,
+                  86,
+                  76,
+                  64,
+                  51,
+                  39,
+                  28,
+                  20,
+                  13,
+                  8,
+                  5
+                ],
+                "tone": "blue",
+                "t": "iyi pozlanmış bir kare"
+              },
+              "b": "Fotoğraftaki her parlaklıktan kaç piksel olduğunu gösterir: sol uç siyah, sağ uç beyaz. Ekran güneşte karanlık, karanlık odada parlak görünür; histogram yalan söylemez."
+            },
+            {
+              "t": "info",
+              "h": "Kenara yapışan dağ",
+              "w": "vis",
+              "v": {
+                "type": "hist",
+                "items": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  2,
+                  4,
+                  8,
+                  13,
+                  21,
+                  31,
+                  43,
+                  58,
+                  72,
+                  84,
+                  92,
+                  95
+                ],
+                "tone": "bad",
+                "t": "sağa yapışık: beyazlar patlamış"
+              },
+              "b": "Gökyüzü bembeyaz, ayrıntı yok. Sol kenara yapışan dağ da gölgelerin gömüldüğünü, simsiyah kaldığını söyler."
             },
             {
               "t": "camq",
@@ -662,6 +909,18 @@
           "tag": "Yap",
           "mins": 4,
           "steps": [
+            {
+              "t": "info",
+              "h": "Sınav: gün ışığı",
+              "w": "vis",
+              "v": {
+                "type": "big",
+                "e": "☀️",
+                "t": "Üç sahne, ayarlar sende",
+                "s": "ışık bol: ISO en düşükte kalabilir"
+              },
+              "b": "Her sahnede önce neyi göstermek istediğine karar ver."
+            },
             {
               "t": "cam",
               "kicker": "Görev 1/3",
@@ -747,6 +1006,33 @@
           "tag": "Yap",
           "mins": 5,
           "steps": [
+            {
+              "t": "info",
+              "h": "Sınav: az ışık",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "⏱️",
+                  "t": "Enstantaneyi uzat",
+                  "items": [
+                    "Elde 1/60’ın altı riskli",
+                    "Hareket bulanır"
+                  ],
+                  "tone": "warn"
+                },
+                "r": {
+                  "e": "📶",
+                  "t": "ISO’yu yükselt",
+                  "items": [
+                    "Gren artar",
+                    "Kare net kalır"
+                  ],
+                  "tone": "warn"
+                }
+              },
+              "b": "Az ışıkta bir bedel ödemek zorundasın. Hangisinin bu karede daha kabul edilebilir olduğuna karar ver."
+            },
             {
               "t": "cam",
               "kicker": "Görev 1/3",
@@ -834,8 +1120,30 @@
           "steps": [
             {
               "t": "info",
-              "h": "Profesyoneller hangi modu kullanır",
-              "b": "Profesyoneller Pro moddayken çoğu zaman hangi modu kullanır?\n\n**Diyafram ya da enstantane öncelikli mod, gerekirse pozlama telafisiyle.** Önemli tek ayarı sen tutarsın, gerisini makine hızlıca yapar. Tam manuel; sabit ışıkta, gecede ve stüdyoda parlar. Sen artık ikisini de biliyorsun."
+              "h": "Profesyoneller hangi modu kullanır?",
+              "w": "vis",
+              "v": {
+                "type": "compare",
+                "l": {
+                  "e": "🅰️",
+                  "t": "Öncelikli mod",
+                  "items": [
+                    "Önemli tek ayar sende",
+                    "Gerisini makine yapar",
+                    "Gerekirse pozlama telafisi"
+                  ],
+                  "tone": "good"
+                },
+                "r": {
+                  "e": "Ⓜ️",
+                  "t": "Tam manuel",
+                  "items": [
+                    "Sabit ışık, gece, stüdyo"
+                  ],
+                  "tone": "blue"
+                }
+              },
+              "b": "Profesyoneller çoğu zaman diyafram ya da enstantane öncelikli modda çeker. Sen artık ikisini de biliyorsun."
             },
             {
               "t": "mcq",
@@ -848,6 +1156,25 @@
               "a": 0,
               "sh": 1,
               "ex": "Telefon, karenin ortalama parlaklığına göre pozlar; parlak pencere onu kısmaya iter. Yüze dokununca ölçümü yüze göre yapar. Daha iyisi: arkadaşını pencereye yan çevir ya da sen pencerenin önüne geç, ışık yüzüne vursun."
+            },
+            {
+              "t": "info",
+              "h": "Telefonda pozlama",
+              "w": "vis",
+              "v": {
+                "type": "steps",
+                "items": [
+                  {
+                    "t": "Ekranda konuya dokun",
+                    "s": "pozlama ona göre ayarlanır"
+                  },
+                  {
+                    "t": "Güneş simgesini kaydır",
+                    "s": "daha aydınlık ya da daha karanlık"
+                  }
+                ]
+              },
+              "b": "Telefon tüm kareye göre ortalama alır. Önemli olanı sen söylersin."
             },
             {
               "t": "mcq",

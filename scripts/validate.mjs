@@ -109,7 +109,7 @@ function checkStep(where, s) {
       if (!isStr(s.h) || !isStr(s.b)) err(where, 'info için h ve b gerekli');
       if (s.w !== undefined && !WIDGETS.has(s.w)) err(where, `bilinmeyen gösterim w="${s.w}"`);
       if (s.fig !== undefined && !MODSRC.includes(` ${s.fig}:()=>`)) err(where, `bilinmeyen şekil fig="${s.fig}"`);
-      if (s.w === 'vis') { const v = s.v || {}, T = ['flow', 'compare', 'timeline', 'scale', 'bars', 'split', 'formula', 'icons', 'big', 'steps'];
+      if (s.w === 'vis') { const v = s.v || {}, T = ['flow', 'compare', 'timeline', 'scale', 'bars', 'split', 'formula', 'icons', 'big', 'steps', 'hist'];
         if (!T.includes(v.type)) err(where, `vis: bilinmeyen tip "${v.type}"`);
         else if (v.type === 'compare' ? !(v.l && v.r && v.l.t && v.r.t) : v.type === 'big' ? !(v.e && v.t) : v.type === 'formula' ? !(Array.isArray(v.parts) && v.parts.length >= 2) : v.type === 'scale' ? !(isNum(v.min) && isNum(v.max) && Array.isArray(v.zones)) : !(Array.isArray(v.items) && v.items.length >= 2)) err(where, `vis ${v.type}: eksik alan`); }
       if (s.t === 'info' && s.b && s.b.length > 320) warn(where, `uzun kart (${s.b.length} karakter): böl`);

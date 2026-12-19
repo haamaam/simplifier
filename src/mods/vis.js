@@ -9,6 +9,7 @@
      formula   parts [{t, s?}] joined by ops [] (e.g. ['×', '=']); res? {t, s}
      icons     items [{e, t, s?}]           a grid of labelled pictures
      big       e, t, s?                     one large picture with a caption
+     hist      items [heights 0–100], tone?, t?  a photo histogram (left black, right white)
      steps     items [{t, s?}]              numbered list with big numbers (for procedures)
    tones colour things: good green, bad orange-red, warn yellow, plain grey, key the theme colour.   */
 const VST={good:'#2f9a3a',bad:'#c9581a',warn:'#d9a93a',plain:'#8a8f96',key:'var(--red)',blue:'#2f6fd0'};
@@ -26,6 +27,7 @@ const VSR={
  formula:v=>`<div class="vsfm">${v.parts.map((p,i)=>`${i?`<span class="vsop">${esc((v.ops||[])[i-1]||'×')}</span>`:''}<div class="vsfp"><b>${vsTx(p.t)}</b>${p.s?`<small>${vsTx(p.s)}</small>`:''}</div>`).join('')}${v.res?`<span class="vsop">=</span><div class="vsfp vsres"><b>${vsTx(v.res.t)}</b>${v.res.s?`<small>${vsTx(v.res.s)}</small>`:''}</div>`:''}</div>`,
  icons:v=>`<div class="vsic" style="--n:${Math.min(4,v.items.length)}">${v.items.map(x=>`<div><span class="vse">${x.e}</span><b>${vsTx(x.t)}</b>${x.s?`<small>${vsTx(x.s)}</small>`:''}</div>`).join('')}</div>`,
  big:v=>`<div class="vsbig"><span>${v.e}</span><b>${vsTx(v.t)}</b>${v.s?`<small>${vsTx(v.s)}</small>`:''}</div>`,
+ hist:v=>`<div class="vshi"><div class="vshb">${v.items.map(h=>`<i style="height:${Math.max(2,h)}%;background:${vsT(v.tone)}"></i>`).join('')}</div><div class="vsax"><span>siyah</span><span>beyaz</span></div>${v.t?`<b>${vsTx(v.t)}</b>`:''}</div>`,
  steps:v=>`<ol class="vsst">${v.items.map(x=>`<li><b>${vsTx(x.t)}</b>${x.s?`<small>${vsTx(x.s)}</small>`:''}</li>`).join('')}</ol>`};
 const VSTYPES=Object.keys(VSR);
 W.vis={top:true,html:s=>`<div class="vs">${(VSR[s.v&&s.v.type]||(()=>''))(s.v||{})}</div>`,bind:()=>{}};
