@@ -14,7 +14,7 @@
   },
   {
    "k": "Diyafram",
-   "v": "Küçük f sayısı = büyük delik = ince netlik bölgesi ve daha çok ışık."
+   "v": "Küçük f sayısı = büyük delik = arka plan flu, ışık çok. Büyük f sayısı = küçük delik = her şey net, ışık az."
   },
   {
    "k": "Arka planı eritmenin dört yolu",
@@ -51,14 +51,14 @@
    "lessons": [
     {
      "id": "odak",
-     "title": "Odak: neresi net?",
+     "title": "Netlik: fotoğraf neden bulanır?",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 8,
      "steps": [
       {
        "t": "fosh",
        "h": "Arkadaşının portresi",
-       "b": "Kafede arkadaşın yeni bir profil fotoğrafı istiyor. Makine bir yere netledi; basmadan önce ekrana iyi bak.",
+       "b": "Kafede arkadaşın yeni bir profil fotoğrafı istiyor. Çekmeden önce ekrana iyi bak: bir terslik var.",
        "scene": "kafe",
        "goal": [
         "focus"
@@ -68,6 +68,7 @@
        },
        "body": "ff",
        "mode": "A",
+       "ro": [],
        "set": {
         "f": 1.8,
         "iso": 800,
@@ -81,43 +82,44 @@
         "focus": "Arkadaşın net"
        },
        "hint": "Ekranda arkadaşının yüzüne dokun.",
-       "ex": "Makine kadrajdaki en yakın, en belirgin şeye netlemeyi sever: fincana. Neyin önemli olduğunu ise yalnızca sen bilirsin."
+       "ex": "Fincan keskinken yüz bulanıktı; yüz keskinleşince fincan bulandı. İkisi neden aynı anda net olmuyor? Bunu anlamak için makinenin içine bakalım."
       },
       {
        "t": "info",
-       "h": "Netlik bir düzlemdir",
-       "b": "Üstte sahneyi yandan görüyorsun. Işık lensteki delikten bir koni gibi girer ve netlenen uzaklıkta tek noktada toplanır. Koninin ince olduğu yeşil bölge keskin çıkar; önünde ve arkasında koni genişler, oradaki her nokta bir lekeye yayılır. Düğmelerle netliği taşı, alttaki fotoğrafa bak.",
-       "w": "dof",
-       "mode": "focus"
+       "h": "Makinenin içi: lens ne yapar?",
+       "b": "Yüzün her noktası ışığı her yöne saçar. Lensin arkasında **sensör** durur: ışığı kaydeden yüzey. Önce lensi çıkar, sonra tak.",
+       "w": "optik",
+       "mode": "lens",
+       "note": "Lensten geçen görüntü baş aşağı düşer; makine çevirip gösterir."
       },
       {
        "t": "info",
-       "h": "Diyafram: lensin içindeki delik",
-       "b": "Soldaki delik **diyafram**; f sayısı onun ölçüsü. f sayısı büyüdükçe delik küçülür, koni incelir ve yeşil netlik bölgesi uzar: arkadaki çalılar da keskinleşir. Delik küçülünce içeri giren ışık da azalır. Kaydırıcıyı oynat.",
-       "w": "dof",
-       "mode": "iris"
+       "h": "Net ve bulanık ne demek?",
+       "b": "Şimdi tek bir noktayı izle: arkadaşının gözü. Netleme, lensi ileri geri oynatmaktır. Kaydır ve çizgilerin nerede buluştuğuna bak.",
+       "w": "optik",
+       "mode": "bir"
       },
       {
        "t": "info",
-       "h": "Lens: mm ne demek?",
-       "b": "Lensin mm sayısı ne kadar geniş bir açıyı gördüğünü söyler. Hiç kıpırdamadan lensi değiştir: küçük sayı geniş bir alanı sığdırır, büyük sayı uzaktakini yakına getirir.",
-       "w": "fov"
+       "h": "Neden ikisi birden net olmuyor?",
+       "b": "Fincan yakında, yüz uzakta. İkisinin ışığı farklı yerlerde buluşur ama sensör tek. Netlemek, **hangi uzaklığın** keskin olacağını seçmektir.",
+       "w": "optik",
+       "mode": "iki"
       },
       {
        "t": "fosh",
        "h": "Tel örgünün ardında",
-       "b": "Hayvanat bahçesi, 135 mm lens. Papağanı çekmek istiyorsun ama arada tel örgü var ve makine tele netledi. Papağan keskin olsun, arkasındaki yapraklar dikkat dağıtmasın.",
+       "b": "Hayvanat bahçesi. Papağanla aranda tel örgü var; makine en yakındakini, teli seçti. Papağan arkada bulanık bir leke.",
        "scene": "kafes",
        "goal": [
-        "focus",
-        "bokeh"
+        "focus"
        ],
        "sol": {
-        "fo": "papagan",
-        "f": 2.8
+        "fo": "papagan"
        },
        "body": "ff",
        "mode": "A",
+       "ro": [],
        "set": {
         "f": 11,
         "iso": 400,
@@ -125,19 +127,51 @@
         "fl": 135
        },
        "ctl": [
-        "focus",
-        "f"
+        "focus"
        ],
        "target": "papagan",
-       "bg": "yaprak",
-       "minBl": 10,
        "gl": {
-        "focus": "Papağan net",
-        "bokeh": "Yapraklar flu"
+        "focus": "Papağan net"
        },
-       "why": "Netlik bölgesini incelt.",
-       "hint": "Papağana dokun, sonra f sayısını küçült.",
-       "ex": "Lens tele birkaç santim yakınken ve delik büyükken tel öyle bulanır ki görünmez olur: hayvanat bahçesi fotoğrafçılarının bilinen hilesi. Büyük delik arkadaki yaprakları da eritti."
+       "hint": "Tellerin arasından papağana dokun.",
+       "ex": "Tel hâlâ orada! Ama netlenen uzaklığın o kadar önünde kaldı ki her noktası kocaman, soluk bir lekeye yayıldı ve görünmez oldu."
+      },
+      {
+       "t": "info",
+       "h": "Netliği makineye nasıl söylersin?",
+       "b": "Telefonda konuya dokunursun. Fotoğraf makinesinde ise deklanşör iki kademelidir. Üç konumu dene.",
+       "w": "half"
+      },
+      {
+       "t": "mission",
+       "h": "Şimdi telefonunla dene",
+       "b": "Bir fincanı ya da çiçeği telefona 10–15 cm yaklaştır; arkasında uzak bir şey de görünsün.",
+       "list": [
+        "Yakındakine dokun, arkadakinin bulanıklaşmasını izle",
+        "Arkadakine dokun, bu kez yakındaki bulansın",
+        "Konuya basılı tut: netlik kilitlenir, telefonu biraz kaydırsan da değişmez"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "diyafram",
+     "title": "Diyafram: ne kadarı net?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Lensin içindeki delik",
+       "b": "Lensin içinde genişleyip daralan bir delik var: **diyafram**. Netlik yüzde duruyor, ona dokunmuyoruz. Yalnızca deliği küçült ve çalıların lekesine bak.",
+       "w": "optik",
+       "mode": "delik"
+      },
+      {
+       "t": "info",
+       "h": "f sayısı neden ters işler?",
+       "b": "Makinede deliğin boyu f/2,8 ya da f/16 diye yazar. Bu bir bölme işlemi: lensin uzunluğu ÷ sayı. Pastayı 16’ya bölersen dilim küçülür; delik de öyle.",
+       "w": "fnum"
       },
       {
        "t": "fosh",
@@ -152,6 +186,9 @@
        },
        "body": "ff",
        "mode": "A",
+       "ro": [
+        "f"
+       ],
        "set": {
         "f": 2.8,
         "iso": 200,
@@ -164,46 +201,85 @@
        "gl": {
         "deep": "Arkadaşın da kule de net"
        },
-       "hint": "Netlik bölgesini kalınlaştır: f sayısını büyüt.",
-       "ex": "Küçük delik netlik bölgesini önden arkaya uzattı. Manzara ve grup fotoğrafçılarının f/8–f/16 sevmesinin sebebi bu."
+       "hint": "Netliği taşımak yetmez, biri hep bulanık kalır. Lekeleri küçültmek için deliği daralt.",
+       "ex": "Küçük delik kulenin lekelerini nokta kadar küçülttü. Net görünen bu aralığa **alan derinliği** denir. Manzara ve grup fotoğraflarında f/8–f/16 bu yüzden seçilir."
+      },
+      {
+       "t": "fosh",
+       "h": "Yapraklar yüzle yarışıyor",
+       "b": "Parkta bir portre. Arkadaki her yaprak seçiliyor ve göz yüze gitmiyor. Yalnızca yüz öne çıksın.",
+       "scene": "portre",
+       "goal": [
+        "bokeh"
+       ],
+       "sol": {
+        "f": 1.8
+       },
+       "body": "ff",
+       "mode": "A",
+       "ro": [
+        "f"
+       ],
+       "set": {
+        "f": 11,
+        "iso": 100,
+        "fl": 85,
+        "fo": "kisi",
+        "tri": true
+       },
+       "ctl": [
+        "focus",
+        "f"
+       ],
+       "target": "kisi",
+       "minBl": 10,
+       "gl": {
+        "bokeh": "Yapraklar flu"
+       },
+       "why": "Yaprakların lekesini büyüt.",
+       "hint": "Leke büyüsün diye delik büyümeli: küçük f sayısı.",
+       "ex": "Büyük delik, yaprakların her noktasını geniş lekelere yaydı. Portrelerde f/1,8–f/2,8 bu yüzden sevilir."
       },
       {
        "t": "info",
-       "h": "Makinede odak: tek mi, sürekli mi?",
-       "b": "Makine deklanşöre yarım basınca netler. Durağan konuda bir kez netleyip kilitlemek yeter; hareket eden konuda odak onu izlemeli. Yüz kadrajın kenarındaysa: yüze netle, yarım basılı tut, kadrajı kaydır, tam bas.",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🧍",
-         "t": "AF-S (tek)",
-         "items": [
-          "Bir kez netler, kilitler",
-          "Portre, manzara, ürün"
-         ],
-         "tone": "plain"
+       "h": "Bedeli: ışık",
+       "b": "Küçük delikten daha az ışık girer. İki karede de sensör ışığı aynı süre topladı; sağdaki karanlık kaldı. Önceki iki görevde bunu görmedin, çünkü makine **A modundaydı**: deliği sen seçersin, makine eksik ışığı daha uzun süre toplayarak kapatır.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "kule",
+         "body": "ff",
+         "ev": 14,
+         "set": {
+          "f": 4,
+          "s": "1/1000",
+          "iso": 100
+         },
+         "cap": "Büyük delik, f/4"
         },
-        "r": {
-         "e": "🏃",
-         "t": "AF-C (sürekli)",
-         "items": [
-          "Konuyu izler",
-          "Çocuk, köpek, spor"
-         ],
-         "tone": "good"
+        {
+         "scene": "kule",
+         "body": "ff",
+         "ev": 14,
+         "set": {
+          "f": 11,
+          "s": "1/1000",
+          "iso": 100
+         },
+         "cap": "Küçük delik, f/11"
         }
-       }
+       ]
       },
       {
        "t": "mission",
-       "h": "Bu hafta: netlik bölgesini gör",
-       "b": "Telefonu bir fincana ya da çiçeğe 10–15 cm yaklaştır.",
+       "h": "Kendi gözünle dene: iğne deliği",
+       "b": "Bir kartona iğneyle küçük bir delik aç. Aydınlık bir yerde dur.",
        "list": [
-        "Önce konuya dokun, sonra arkadaki bir şeye dokun",
-        "Netliğin önden arkaya nasıl kaydığını izle",
-        "Birinin portresinde gözlere dokunup çek; büyütüp bak: kirpikler keskin mi?"
+        "Bu ekranı gözüne, yazılar bulanıklaşana kadar yaklaştır",
+        "Aynı uzaklıkta, kartonu gözüne dayayıp delikten bak",
+        "Yazılar keskinleşti ama karardı: küçük delik, küçük leke, az ışık"
        ],
-       "tip": "Telefonda yüze basılı tutarsan odak kilitlenir; sonra kadrajı kaydırabilirsin."
+       "tip": "Telefonların çoğunda diyafram sabittir, değiştiremezsin. Telefonla arka planı bulanıklaştırmanın yolları sonraki derste."
       }
      ]
     },
@@ -211,8 +287,14 @@
      "id": "bokeh",
      "title": "Arka planı erit: dört düğme",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 9,
      "steps": [
+      {
+       "t": "info",
+       "h": "Lens: mm ne demek?",
+       "b": "Lensin mm sayısı ne kadar geniş bir açıyı gördüğünü söyler. Olduğun yerden kıpırdamadan lensi değiştir: küçük sayı çevreyi sığdırır, büyük sayı uzaktakini yakına getirir.",
+       "w": "fov"
+      },
       {
        "t": "info",
        "h": "Dört düğmeyi dene",
@@ -221,6 +303,10 @@
        "scene": "portre",
        "body": "ff",
        "mode": "A",
+       "ro": [
+        "f",
+        "fl"
+       ],
        "frame": false,
        "set": {
         "f": 5.6,
@@ -265,6 +351,10 @@
        },
        "body": "ff",
        "mode": "A",
+       "ro": [
+        "f",
+        "fl"
+       ],
        "set": {
         "f": 5.6,
         "iso": 100,
@@ -306,6 +396,10 @@
        },
        "body": "ff",
        "mode": "A",
+       "ro": [
+        "f",
+        "fl"
+       ],
        "frame": false,
        "set": {
         "f": 8,
@@ -474,56 +568,14 @@
       {
        "t": "info",
        "h": "Ne kadar kısa yeter?",
-       "b": "Kabaca kural. Konu sana doğru geliyorsa daha yavaşı da yeter; önünden yana geçiyorsa daha hızlısı gerekir.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🚶",
-          "t": "Yürüyen insan",
-          "s": "1/125"
-         },
-         {
-          "e": "🏃",
-          "t": "Koşucu, oynayan çocuk",
-          "s": "1/500"
-         },
-         {
-          "e": "🚴",
-          "t": "Bisiklet, top",
-          "s": "1/1000"
-         },
-         {
-          "e": "🐦",
-          "t": "Kanat çırpan kuş",
-          "s": "1/2000 ve üstü"
-         }
-        ]
-       }
+       "b": "Perde açıkken konu yaklaşık 1 cm’den az yol alırsa keskin görünür. Hızlı konu aynı sürede daha çok yol alır. Süreyi kısalt: sırayla kim donuyor?",
+       "w": "speeds"
       },
       {
        "t": "info",
        "h": "1878: atın dört ayağı",
-       "b": "Göz bu anı göremeyecek kadar yavaş. Fotoğraf, insanın göremediği bir gerçeği ilk kez gösterdi.",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1872",
-          "t": "Soru: dörtnala koşan atın dört ayağı aynı anda yerden kesilir mi?"
-         },
-         {
-          "y": "1878",
-          "t": "Eadweard Muybridge, koşu pistinin kenarına 12 makine dizer; at geçerken iplere takılıp sırayla çekerler."
-         },
-         {
-          "y": "Sonuç",
-          "t": "Evet, kesilir. Ama ressamların çizdiği gibi bacaklar açıkken değil, karnın altında toplanmışken."
-         }
-        ]
-       }
+       "b": "1872’de bir soru: dörtnala koşan atın dört ayağı aynı anda yerden kesilir mi? Göz bu kadar hızlı bir anı göremez. 1878’de Eadweard Muybridge pistin kenarına 12 makine dizdi; at geçerken iplere takıldı, makineler sırayla çekti. Karelere dokun ya da oynat; sonra ressamların atıyla karşılaştır.",
+       "w": "horse"
       },
       {
        "t": "fosh",
@@ -750,14 +802,8 @@
       {
        "t": "info",
        "h": "Güneşli 16",
-       "b": "Ölçer bozulsa bile işe yarayan kural: açık güneşte f/16’da enstantane 1/ISO. Bulutluda 1–2, gölgede 3 durak ekle.",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "☀️",
-        "t": "f/16 · 1/ISO",
-        "s": "açık güneşte doğru pozlama"
-       }
+       "b": "Ölçer bozulsa bile işe yarayan kural: açık güneşte f/16’da enstantane 1/ISO. Bulut ya da gölge ışığı azaltır; her kademe için enstantaneyi 1 durak uzat. Havayı değiştir: soldaki kare kurala bakmadan çekildi, sağdaki kuralla.",
+       "w": "s16"
       },
       {
        "t": "fosh",
@@ -786,28 +832,8 @@
       {
        "t": "info",
        "h": "Karar sırası",
-       "b": "Önce hikâyenin gerektirdiği enstantane, sonra alan derinliği için diyafram. Işık yetmezse en son ISO. Bulanık kare kurtarılamaz; gren biraz azaltılabilir.",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "⏱️",
-          "t": "Enstantane",
-          "s": "hareket ne olsun?"
-         },
-         {
-          "e": "⭕",
-          "t": "Diyafram",
-          "s": "ne kadarı net?"
-         },
-         {
-          "e": "📶",
-          "t": "ISO",
-          "s": "kalanı doldur"
-         }
-        ]
-       }
+       "b": "Bulutlu akşamüstü, makine M modunda. Ayarları bir fotoğrafçının sırasıyla adım adım kur ve her adımda ölçere bak. Bulanık kare kurtarılamaz; gren biraz azaltılabilir. Sıra bu yüzden böyle.",
+       "w": "order"
       },
       {
        "t": "fopick",
@@ -1056,25 +1082,8 @@
       {
        "t": "info",
        "h": "Telefonun gece modu",
-       "b": "Telefon tek uzun pozlama yapmaz: çok sayıda kısa kare çeker, onları hizalayıp üst üste koyar, gürültüyü ortalar. Bu yüzden gece modunda sayaç bitene kadar kıpırdamadan tut.",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "📸",
-          "t": "10–30 kısa kare"
-         },
-         {
-          "e": "🧩",
-          "t": "Hizala"
-         },
-         {
-          "e": "✨",
-          "t": "Ortala, birleştir"
-         }
-        ]
-       }
+       "b": "Telefon tek uzun pozlama yapmaz: çok sayıda kısa kare çeker, onları hizalar ve ortalar. Rastgele gürültü karelerde farklı yerlere düştüğü için ortalamada söner. Kare sayısını artır; sonra hizalamayı kapat. Gece modunda sayaç bitene kadar bu yüzden kıpırdamadan tut.",
+       "w": "stack"
       },
       {
        "t": "mission",
@@ -1127,14 +1136,8 @@
       {
        "t": "info",
        "h": "ND filtre: lense güneş gözlüğü",
-       "b": "Gündüz saniyelerce pozlama için ışığı kısmak gerekir. Diyafram ve ISO bir yere kadar iner; ötesi için lensin önüne koyu bir cam takılır. 10 duraklık ND ışığı yaklaşık 1000’de birine indirir.",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🕶️",
-        "t": "ND 10 durak",
-        "s": "1/60 sn → 15 sn"
-       }
+       "b": "Gündüz saniyelerce pozlama için ışığı kısmak gerekir. Diyafram f/16’ya, ISO 100’e indi; daha fazlası için lensin önüne koyu bir cam takılır: **ND filtre**. Her durak ışığı yarıya, enstantaneyi iki katına çıkarır. Filtreyi koyulaştır, yürüyenlere bak.",
+       "w": "nd"
       },
       {
        "t": "fosh",
@@ -1213,14 +1216,8 @@
       {
        "t": "info",
        "h": "Sehpada bile sarsma",
-       "b": "Deklanşöre basmak bile makineyi sarsar ve ilk anlar fotoğrafa geçer. Sehpadayken 2 saniyelik zamanlayıcı kullan; telefonda kulaklığın ses düğmesi de işe yarar.",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "⏲️",
-        "t": "Zamanlayıcı: 2 sn",
-        "s": "basarken verdiğin sarsıntı geçsin"
-       }
+       "b": "Deklanşöre basmak makineyi titretir; sarsıntı bir saniye içinde söner. Elle basınca perde tam o sırada açıktır. Zamanlayıcı, sarsıntı bitene kadar bekler. Telefonda kulaklığın ses düğmesi de aynı işi görür.",
+       "w": "timer"
       },
       {
        "t": "mission",
@@ -1347,70 +1344,68 @@
       {
        "t": "info",
        "h": "İkisi birden: yüze ışık ekle",
-       "b": "Gözün hem yüzü hem gökyüzünü görür, sensör göremez. Çözüm yüze ışık eklemek ya da açıyı değiştirmek.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "📄",
-          "t": "Beyaz karton",
-          "s": "güneşi yüze yansıtır"
+       "b": "Gözün hem yüzü hem gökyüzünü görür, sensör göremez: aradaki fark 2 duraktan fazla. Ayarla çözülmez; yüze ışık eklemek gerekir. Beyaz karton güneşi yüze geri yansıtır (yaklaşık 1 durak), flaş daha fazlasını verir. Telefonun HDR’ı da farklı pozlamaları birleştirerek aynı işi yapar.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "ters",
+         "body": "phone",
+         "mode": "P",
+         "set": {
+          "comp": 1
          },
-         {
-          "e": "⚡",
-          "t": "Flaş",
-          "s": "gündüz de işe yarar"
+         "cap": "Gökyüzüne göre: yüz karanlık"
+        },
+        {
+         "scene": "ters",
+         "body": "phone",
+         "mode": "P",
+         "set": {
+          "fo": "kisi",
+          "mt": "kisi"
          },
-         {
-          "e": "🔄",
-          "t": "Açıyı değiştir",
-          "s": "güneş yana gelsin"
+         "cap": "Yüze göre: gökyüzü patladı"
+        },
+        {
+         "scene": "ters",
+         "body": "phone",
+         "mode": "P",
+         "set": {
+          "fill": 1,
+          "comp": 1
          },
-         {
-          "e": "📱",
-          "t": "HDR",
-          "s": "farklı pozlamaları birleştirir"
-         }
-        ]
-       }
+         "cap": "Beyaz kartonla"
+        },
+        {
+         "scene": "ters",
+         "body": "phone",
+         "mode": "P",
+         "set": {
+          "fill": 1.8,
+          "comp": 1
+         },
+         "cap": "Flaşla"
+        }
+       ]
       },
       {
        "t": "info",
        "h": "Histogram yalan söylemez",
-       "b": "Ekran güneşte karanlık, karanlık odada parlak görünür. Histogram her parlaklıktan kaç piksel olduğunu gösterir: sol siyah, sağ beyaz. Sağ kenara dayanmış dağ, beyazların patladığını söyler.",
-       "w": "vis",
-       "v": {
-        "type": "hist",
-        "items": [
-         1,
-         1,
-         2,
-         2,
-         3,
-         4,
-         5,
-         6,
-         8,
-         10,
-         13,
-         16,
-         20,
-         26,
-         33,
-         41,
-         52,
-         64,
-         78,
-         92,
-         100,
-         100,
-         100,
-         100
-        ],
-        "tone": "red",
-        "t": "sağa dayanmış: beyazlar patlamış"
-       }
+       "b": "Ekran güneşte karanlık, karanlık odada parlak görünür. **Histogram** her parlaklıktan kaç piksel olduğunu sayar: sol siyah, sağ beyaz. Telafiyi artıya çek: dağ sağa kayar; pencere sağ kenara dayanınca beyazlar patlar. Patlama uyarısını açıp bak.",
+       "w": "cam",
+       "scene": "kafe",
+       "body": "ff",
+       "mode": "A",
+       "hist": true,
+       "set": {
+        "f": 1.8,
+        "iso": 800,
+        "fo": "kisi"
+       },
+       "ctl": [
+        "comp",
+        "blink"
+       ]
       },
       {
        "t": "fosh",
@@ -1567,50 +1562,14 @@
       {
        "t": "info",
        "h": "Selfie neden burnu büyütür?",
-       "b": "Aynı oran yüzün içinde de geçerli. Telefonun ana kamerası yaklaşık 26 mm; yüze 30 cm’den çekince burun gözlerden oransal olarak çok daha yakında kalır ve büyür. Portre için 2× ya da 3× lense geç, bir iki adım geri çekil.",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🤳",
-         "t": "1×, 30 cm",
-         "items": [
-          "Burun büyük, kulaklar kaybolur"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "📱",
-         "t": "3×, 1,5 m",
-         "items": [
-          "Yüz oranları doğal"
-         ],
-         "tone": "good"
-        }
-       }
+       "b": "Aynı oran yüzün içinde de geçerli. 30 cm’den çekince kulaklar burundan %42 daha uzakta: küçülüp yanakların arkasına saklanıyor, burun öne çıkıyor. Geri çekil ve soldaki yüzü izle. Portrede 2× ya da 3× lense geçip bir iki adım uzaklaşmak bu yüzden iyi gelir.",
+       "w": "selfie"
       },
       {
        "t": "info",
        "h": "Önce yürü, sonra zoomla",
-       "b": "Zoom kadrajı değiştirir, perspektifi değiştirmez; perspektifi değiştiren tek şey durduğun yer. Bir uyarı: uzun lens titremeyi de büyütür, 200 mm’de en az 1/200 gerekir.",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🤔",
-          "t": "Arkada ne görünsün?"
-         },
-         {
-          "e": "🚶",
-          "t": "Uzaklığını ona göre seç"
-         },
-         {
-          "e": "🔍",
-          "t": "Kadrajı lensle tamamla"
-         }
-        ]
-       }
+       "b": "Geri çekil: lens, yüzü aynı boyda tutacak kadar uzuyor. Yüz değişmiyor ama arkada görünen şerit daralıyor ve kule büyüyor. Yani arka planın boyunu **durduğun yer** belirler. Önce yerini seç, kadrajı sonra lensle tamamla.",
+       "w": "walk"
       },
       {
        "t": "mission",

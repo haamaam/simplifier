@@ -120,7 +120,7 @@ function checkStep(where, s) {
       if (s.w === 'groove') checkPattern(where, s.pattern);
       if (s.w === 'cam' && !s.ctl) checkCam(where, s);
       if (s.w === 'cam' && s.ctl && !MODSRC.includes(`\n ${s.scene}:{name:`)) err(where, `bilinmeyen sahne "${s.scene}"`);
-      if (s.w === 'dof' && !['focus', 'iris'].includes(s.mode)) err(where, 'dof mode focus ya da iris olmalı');
+      if (s.w === 'optik' && !['lens', 'bir', 'iki', 'delik'].includes(s.mode)) err(where, 'optik mode lens, bir, iki ya da delik olmalı');
       if (s.w === 'chess') checkChess(where, s);
       break;
     case 'cam':

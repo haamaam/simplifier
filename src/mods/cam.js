@@ -188,7 +188,7 @@ function sceneLayers(id){if(SCACHE[id])return SCACHE[id];const sc=SCN[id];const 
 /* camera state: dial indices plus switches; s.set gives real values */
 function camState(s){const v=s.set||{},b=BODY[s.body||'ff'];
   return {body:s.body||'ff',f:near(CF,b.N||v.f||5.6),s:near(CS,parseS(v.s||'1/125')),iso:near(CI,v.iso||100),fl:nearL(FLS,b.fl||v.fl||50),
-    p:v.p||null,gap:v.gap??null,comp:nearL(CC,v.comp||0),fo:v.fo||null,mt:v.mt||null,tri:!!v.tri,stab:!!v.stab,pan:!!v.pan,nd:!!v.nd,pm:!!v.pm,
+    p:v.p||null,gap:v.gap??null,comp:nearL(CC,v.comp||0),fo:v.fo||null,mt:v.mt||null,tri:!!v.tri,stab:!!v.stab,pan:!!v.pan,nd:!!v.nd,pm:!!v.pm,fd:v.fd??null,nz:v.nz??null,shk:v.shk??null,fill:v.fill||0,
     mode:s.mode||'M',frame:s.frame!==false,ev:s.ev??null};}
 /* the camera's automation (meter) fills what the mode leaves to it */
 function camSolve(sc,st,s){const b=BODY[st.body],o={N:b.N||CF[st.f],t:CS[st.s],iso:CI[st.iso],fl:b.fl||FLS[st.fl],comp:CC[st.comp]};
@@ -207,24 +207,25 @@ const layZ=(L,st,s)=>L.gap&&st.gap!=null?st.gap:L.z;
 /* lens disc diameter in px for an object d metres away when focused at fd metres */
 function blurPx(o,st,fd,d){const w=BODY[st.body].w,fm=o.fl*w/36,sF=fd*1000,dd=d*1000;if(sF<=fm*1.01)return 0;return fm*fm/(o.N*(sF-fm))*Math.abs(dd-sF)/dd*CW/w;}
 function camMetrics(sc,o,st){const fo=st.fo?sc.layers.find(L=>L.id===st.fo):sc.layers.find(L=>L.z===0&&L.v)||sc.layers.find(L=>L.z===0);
-  const fd=o.p+layZ(fo,st);o.fd=fd;const m={err:o.err,iso:o.iso,N:o.N,t:o.t,fl:o.fl,fo:fo.id,bl:{},mv:{},sc:{}};
+  const fd=st.fd!=null?st.fd:o.p+layZ(fo,st);o.fd=fd;const m={err:o.err,iso:o.iso,N:o.N,t:o.t,fl:o.fl,fo:fo.id,bl:{},mv:{},sc:{}};
   const subj=sc.layers.find(L=>L.v);const subjPx=subj?subj.v*subj.ppm*(o.fl/(sc.f0||50))*(sc.p0/o.p)*o.t:0;
   sc.layers.forEach(L=>{const z=layZ(L,st),d=Math.max(0.2,o.p+z);m.sc[L.id]=(o.fl/(sc.f0||50))*(sc.p0+L.z)/d;m.bl[L.id]=blurPx(o,st,fd,d);
     m.mv[L.id]=st.pan?(L===subj?subjPx*0.04:subjPx):(L.v?L.v*L.ppm*m.sc[L.id]*o.t:0);});
   m.move=subj?m.mv[subj.id]:0;m.mvm=subj?(st.pan?subj.v*o.t*0.04:subj.v*o.t):0;m.bgmv=subj&&st.pan?subjPx:0;
-  m.shake=st.tri?0:Math.max(0,120*o.t*(o.fl/50)/(st.stab?16:st.body==='phone'?4:1))*(st.pan?0.3:1);
+  m.shake=st.tri?0:Math.max(0,120*o.t*(o.fl/50)/(st.stab?16:st.body==='phone'?4:1))*(st.pan?0.3:1);if(st.shk!=null)m.shake=st.shk;
   m.water=sc.water?sc.water*o.t:0;m.trail=sc.streak&&!sc.water?270*o.t:0;
   m.walk=sc.walkers?Math.min(...sc.walkers.map(w=>Math.abs(w[3])*sc.wppm*o.t)):0;
   m.maxbl=Math.max(...Object.values(m.bl));return m;}
 /* render the photo into canvas cv; returns {o,m,H,clip} */
 function camRender(cv,id,st){const sc=SCN[id];const o=camSolve(sc,st),m=camMetrics(sc,o,st),ls=sceneLayers(id);
   const fr=mk(),x=fr.getContext('2d'),cx=CW/2,cy=sc.hy;let subjMask=null;
-  const place=(L,i)=>{const t=mk(),tx=t.getContext('2d'),k=m.sc[L.id];tx.setTransform(k,0,0,k,cx*(1-k),cy*(1-k));tx.drawImage(ls[i],-OX,-OY);return t;};
+  const place=(L,i)=>{const t=mk(),tx=t.getContext('2d'),k=m.sc[L.id];tx.setTransform(k,0,0,k,cx*(1-k),cy*(1-k));tx.drawImage(ls[i],-OX,-OY);return t;};let fillM=null;
   sc.layers.forEach((L,i)=>{const t=place(L,i),b=st.pm?0:m.bl[L.id],mv=m.mv[L.id];
+    if(st.fill&&L.id==='kisi')fillM=t;
     if(st.pm&&L.z===0&&L.id!=='yol'&&L.id!=='tepe'&&L.id!=='kar')subjMask=t;
     if(mv>0.6){const u=mk();blurDraw(u.getContext('2d'),t,b);smear(x,u,(st.pan&&!L.v?-1:1)*mv,0);}else blurDraw(x,t,b);
     if(L.pts){const k=m.sc[L.id];x.save();x.globalCompositeOperation='lighter';
-      for(const [px,py,r,c] of L.pts){const X=cx+(px-cx)*k,Y=cy+(py-cy)*k,R0=r*Math.max(0.6,k),Rd=Math.max(R0,b/2),a=Math.max(0.16,Math.min(1,(R0/Rd)**2*1.6));
+      for(const [px,py,r,c] of L.pts){const X=cx+(px-cx)*k,Y=cy+(py-cy)*k,R0=r*Math.max(0.6,k),Rd=Math.max(R0,b/2),a=Math.max(0.16*Math.min(1,(22/Rd)**2),Math.min(1,(R0/Rd)**2*1.6));
         x.globalAlpha=a*0.85;x.fillStyle=c;if(mv>0.6){x.fillRect(X-mv/2,Y-Rd*0.6,mv,Rd*1.2);}else{x.beginPath();x.arc(X,Y,Rd,0,7);x.fill();if(Rd>4){x.globalAlpha=a*0.5;x.strokeStyle=c;x.lineWidth=1.2;x.stroke();}}}
       x.restore();}});
   if(sc.walkers){const k=m.sc[sc.layers[sc.layers.length-1].id];sc.walkers.forEach(([wx,wy,h,v,c],j)=>{const len=Math.abs(v)*sc.wppm*k*o.t,n=Math.max(1,Math.min(90,Math.ceil(len/2)));x.save();x.globalAlpha=1/n;
@@ -237,10 +238,12 @@ function camRender(cv,id,st){const sc=SCN[id];const o=camSolve(sc,st),m=camMetri
   if(m.shake>0.6){const sh=mk();smear(sh.getContext('2d'),out,m.shake*0.8,m.shake*0.6);out=sh;}
   const c2=cv.getContext('2d');c2.drawImage(out,0,0,cv.width,cv.height);
   const img=c2.getImageData(0,0,cv.width,cv.height),d=img.data,g=2**o.err,lut=new Uint8ClampedArray(256);
-  for(let v=0;v<256;v++){const lin=(v/255)**2.2*g;lut[v]=255*Math.min(1,lin)**(1/2.2);}
-  const sig=1.1*Math.sqrt(o.iso/100)*(o.err<0?1+(-o.err)*0.15:1),R=rng(1234),H=new Array(64).fill(0);let clip=0;
+  const lut2=new Uint8ClampedArray(256),g2=g*2**(st.fill||0);for(let v=0;v<256;v++){const lin=(v/255)**2.2;lut[v]=255*Math.min(1,lin*g)**(1/2.2);lut2[v]=255*Math.min(1,lin*g2)**(1/2.2);}
+  const fm=fillM&&cv.width===CW?fillM.getContext('2d').getImageData(0,0,CW,CH).data:null;
+  const sig=1.1*Math.sqrt(o.iso/100)*(o.err<0?1+(-o.err)*0.15:1)*(st.nz??1),R=rng(1234),H=new Array(64).fill(0);let clip=0;
   for(let p=0;p<d.length;p+=4){const n=(R()+R()+R()-1.5)*sig*1.6,cn=sig>5?(R()-0.5)*sig:0;
-    d[p]=lut[d[p]]+n+cn;d[p+1]=lut[d[p+1]]+n;d[p+2]=lut[d[p+2]]+n-cn;
+    if(fm&&fm[p+3]>8){const a=fm[p+3]/255,b=1-a;d[p]=lut[d[p]]*b+lut2[d[p]]*a+n+cn;d[p+1]=lut[d[p+1]]*b+lut2[d[p+1]]*a+n;d[p+2]=lut[d[p+2]]*b+lut2[d[p+2]]*a+n-cn;}
+    else{d[p]=lut[d[p]]+n+cn;d[p+1]=lut[d[p+1]]+n;d[p+2]=lut[d[p+2]]+n-cn;}
     const Y=d[p]*0.3+d[p+1]*0.59+d[p+2]*0.11;if(Y>=250)clip++;H[Math.min(63,(Y/4)|0)]++;}
   c2.putImageData(img,0,0);return {o,m,H,clip:clip/(d.length/4)};}
 /* blinkies: stripe the blown-out parts red */
@@ -295,6 +298,7 @@ function camBind(s,pre,onChange){const st=camState(s),cv=$('cv'+pre),sc=SCN[s.sc
       const out=$('co'+pre+k);if(out)out.textContent=labs[k](arrs[k][i])+((st.mode==='A'&&k==='s')||(st.mode==='S'&&k==='f')||(st.mode==='ISO'&&k==='iso')||(st.mode==='P'&&k!=='comp')?' A':'');}
     $('ro'+pre).innerHTML=st.body==='phone'?`<span>${sLab(o.t)}</span><span>ISO ${o.iso}</span>${o.comp?`<span>☀ ${cLab(o.comp)}</span>`:''}${st.pm?'<span>Portre</span>':''}`
       :`<span>${sLab(o.t)}</span><span>${fLab(o.N)}</span><span>ISO ${o.iso}</span>${ctl.includes('fl')?`<span>${o.fl} mm</span>`:''}${o.comp?`<span>${cLab(o.comp)}</span>`:''}${st.tri?'<span>Sehpa</span>':''}${st.nd?'<span>ND</span>':''}`;
+    if(s.ro){const t={s:sLab(o.t),f:fLab(o.N),iso:'ISO '+o.iso,fl:o.fl+' mm'};$('ro'+pre).innerHTML=s.ro.map(k=>`<span>${t[k]}</span>`).join('');}
     const mt=$('mt'+pre);if(mt){const e=Math.max(-3.4,Math.min(3.4,o.err+(s.mbias?o.bias:0)));mt.style.left=`calc(${(e+3.5)/7*100}% - 2px)`;mt.classList.toggle('off',Math.abs(e)>3.2);}
     const hs=$('hs'+pre);if(hs){const hx=hs.getContext('2d'),mx=Math.max(...last.H.slice(1,63))||1;hx.clearRect(0,0,256,56);
       last.H.forEach((n,i)=>{const h=Math.min(56,n/mx*52);hx.fillStyle=(i===63&&n>CW*CH*0.01)||(i===0&&n>CW*CH*0.01)?'#e0342b':getComputedStyle(hs).color;hx.fillRect(i*4,56-h,4,h);});}
@@ -350,57 +354,18 @@ Object.assign(R,{
        cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);look(e);});cv.addEventListener('pointermove',e=>{if(e.buttons)look(e);});cv.addEventListener('pointerup',()=>lp.classList.remove('on'));});}
 });
 /* explainer widgets: what the knobs physically do */
-/* side view: aperture → light cone → focus point; green band = sharp zone; objects blur as the cone widens */
-const DOFS={focus:{scene:'kafe',fl:50,iso:800,objs:[['bardak','Fincan','Fincana'],['kisi','Yüz','Yüze'],['duvar','Raflar','Raflara']],dmax:6.2},
-  iris:{scene:'portre',fl:85,iso:100,objs:[['kisi','Yüz','Yüze'],['cali','Çalılar','Çalılara']],dmax:9}};
-function glyph(x,id,cx,cy){x.save();if(id==='bardak'){x.fillStyle='#fff';x.strokeStyle='#6b4a32';x.lineWidth=2.5;x.beginPath();x.rect(cx-11,cy+10,22,20);x.fill();x.stroke();x.beginPath();x.arc(cx+13,cy+20,6,-1.4,1.4);x.stroke();x.fillStyle='#6b4a32';x.fillRect(cx-10,cy+11,20,4);x.fillRect(cx-16,cy+30,32,3);}
-  else if(id==='kisi'){x.fillStyle='#7a3b5e';x.beginPath();x.moveTo(cx-17,cy+34);x.quadraticCurveTo(cx,cy+4,cx+17,cy+34);x.fill();x.fillStyle='#2a1a10';x.beginPath();x.arc(cx,cy-12,13,0,7);x.fill();x.fillStyle='#e2ad88';x.beginPath();x.arc(cx,cy-9,10,0,7);x.fill();}
-  else if(id==='duvar'){x.fillStyle='#4b3526';x.fillRect(cx-14,cy-38,28,72);const cs=['#c0392b','#2e86c1','#d4ac0d','#27ae60'];for(let r=0;r<3;r++)for(let i=0;i<4;i++){x.fillStyle=cs[(i+r)%4];x.fillRect(cx-12+i*6,cy-34+r*24,5,18);}}
-  else if(id==='cali'){x.fillStyle='#3f7a35';[[-10,-20,14],[8,-26,13],[0,-6,16],[-12,12,13],[10,14,14],[0,26,12]].forEach(([a,b,r])=>{x.beginPath();x.arc(cx+a,cy+b,r,0,7);x.fill();});}
-  x.restore();}
-function dofDraw(cv,mode,N,fo){const D=DOFS[mode],sc=SCN[D.scene],x=cv.getContext('2d'),W=cv.width,H=cv.height,yc=82,x0=104;
-  const st={body:'ff'},o={fl:D.fl,N},p=sc.p0*D.fl/50,dist=id=>p+sc.layers.find(L=>L.id===id).z,fd=dist(fo),X=d=>x0+(W-30-x0)*Math.sqrt(d/D.dmax);
-  x.clearRect(0,0,W,H);x.fillStyle='#f7f3ec';x.fillRect(0,0,W,H);
-  /* sharp zone */
-  let nr=null,fr=null;for(let d=0.2;d<=D.dmax;d+=0.01){if(blurPx(o,st,fd,d)<=2.4){if(nr==null)nr=d;fr=d;}}
-  x.fillStyle='rgba(70,170,90,.22)';x.fillRect(X(nr),8,Math.max(2,X(fr)-X(nr)),H-44);
-  x.fillStyle='#2f7d43';x.font='700 12px system-ui';x.textAlign='center';x.fillText('netlik bölgesi',Math.min(W-50,Math.max(X(nr)+40,(X(nr)+X(fr))/2)),20);
-  /* aperture: iris seen face-on */
-  const R=34,cx=46,r=Math.max(1.6,R*0.9*1.4/N);x.fillStyle='#2b2b31';x.beginPath();x.arc(cx,yc,R+6,0,7);x.fill();
-  x.fillStyle='#ffe9a8';x.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+0.3;x[i?'lineTo':'moveTo'](cx+r*Math.cos(a),yc+r*Math.sin(a));}x.closePath();x.fill();
-  x.strokeStyle='#55555f';x.lineWidth=1;for(let i=0;i<6;i++){const a=i*Math.PI/3+0.3;x.beginPath();x.moveTo(cx+r*Math.cos(a),yc+r*Math.sin(a));x.lineTo(cx+(R+5)*Math.cos(a+0.9),yc+(R+5)*Math.sin(a+0.9));x.stroke();}
-  x.fillStyle='#1d1d22';x.font='800 13px system-ui';x.fillText(fLab(N),cx,yc+R+24);x.font='600 11px system-ui';x.fillStyle='#6b645c';x.fillText('diyafram',cx,yc+R+38);
-  /* light cone through the hole, meeting at the focus distance */
-  const a=r,xf=X(fd);x.fillStyle='rgba(255,196,60,.28)';x.strokeStyle='rgba(220,150,20,.8)';x.lineWidth=1.5;
-  const end=W-6,k=(end-xf)/(xf-x0);x.beginPath();x.moveTo(x0-14,yc-a);x.lineTo(xf,yc);x.lineTo(end,yc+a*k);x.lineTo(end,yc-a*k);x.lineTo(xf,yc);x.lineTo(x0-14,yc+a);x.closePath();x.fill();
-  x.beginPath();x.moveTo(x0-14,yc-a);x.lineTo(end,yc+a*k);x.moveTo(x0-14,yc+a);x.lineTo(end,yc-a*k);x.stroke();
-  x.strokeStyle='#ccbfae';x.beginPath();x.moveTo(x0-14,H-34);x.lineTo(W-8,H-34);x.stroke();
-  /* objects, blurred as much as the photo blurs them */
-  const res=[];D.objs.forEach(([id,lab])=>{const d=dist(id),b=blurPx(o,st,fd,d),ok=b<=2.4,gx=X(d);res.push([lab,ok]);
-    const g=mk(80,110),gc=g.getContext('2d');gc.translate(40,55);gc.scale(1.25,1.25);glyph(gc,id,0,0);x.save();if(hasFilter())x.filter=`blur(${Math.min(7,b*0.35).toFixed(1)}px)`;x.drawImage(g,gx-40,yc-55);x.restore();
-    x.fillStyle=ok?'#2f7d43':'#a0522d';x.font='800 12px system-ui';x.fillText((ok?'✓ ':'')+lab,gx,H-18);x.font='600 11px system-ui';x.fillText(fmtN(Math.round(d*10)/10)+' m',gx,H-5);});
-  return res;}
-W.dof={html:s=>{const D=DOFS[s.mode||'focus'];return `<div class="dofw"><canvas id="dfd" width="480" height="190" aria-label="Yandan görünüş: diyafram, ışık konisi ve netlik bölgesi"></canvas>
-  ${s.mode==='iris'?`<div class="dial"><label for="dfs">Diyafram</label><input type="range" id="dfs" min="0" max="${CF.length-1}" step="1" value="1"><output id="dfo"></output></div>`
-   :`<div class="dfb">${'<span class="dfl">Netle:</span>'+D.objs.map(([id,l])=>`<button class="toggle tri" data-id="${id}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>`}
-  <div class="lcd"><canvas id="dfp" width="${CW}" height="${CH}"></canvas></div></div>`;},
- bind:s=>{const mode=s.mode||'focus',D=DOFS[mode];let N=1.8,fo=mode==='iris'?'kisi':'bardak';
-  const go=()=>{dofDraw($('dfd'),mode,N,fo);camRender($('dfp'),D.scene,camState({body:'ff',mode:'A',set:{f:N,iso:D.iso,fl:D.fl,fo,tri:true}}));
-    if($('dfo'))$('dfo').textContent=fLab(N);document.querySelectorAll('.dfb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===fo));};
-  const sl=$('dfs');if(sl)sl.oninput=()=>{N=CF[+sl.value];go();};
-  document.querySelectorAll('.dfb button').forEach(b=>b.onclick=()=>{fo=b.dataset.id;go();});go();}};
 /* lens: what the mm number does, seen from above, standing still */
 W.fov={html:()=>`<div class="dofw"><canvas id="fvd" width="480" height="170" aria-label="Yukarıdan görünüş: lensin görüş açısı"></canvas>
   <div class="dial"><label for="fvs">Lens</label><input type="range" id="fvs" min="0" max="${FLS.length-1}" step="1" value="0"><output id="fvo"></output></div>
   <div class="lcd"><canvas id="fvp" width="${CW}" height="${CH}"></canvas></div></div>`,
- bind:()=>{const go=()=>{const fl=FLS[+$('fvs').value],x=$('fvd').getContext('2d'),W=480,H=170,cx=240,cy=H-20,th=Math.atan(18/fl),deg=Math.round(2*th*180/Math.PI);
+ bind:()=>{const go=()=>{const fl=FLS[+$('fvs').value],x=hi2('fvd'),W=480,H=170,cx=340,cy=H-20,th=Math.atan(18/fl),deg=Math.round(2*th*180/Math.PI);
    x.clearRect(0,0,W,H);x.fillStyle='#f7f3ec';x.fillRect(0,0,W,H);const L=170;
    x.fillStyle='rgba(255,196,60,.3)';x.strokeStyle='rgba(220,150,20,.9)';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-L*Math.tan(th),cy-L);x.lineTo(cx+L*Math.tan(th),cy-L);x.closePath();x.fill();x.stroke();
    x.fillStyle='#1d1d22';x.fillRect(cx-12,cy,24,12);x.fillStyle='#55555f';x.fillRect(cx-5,cy-6-fl/16,10,6+fl/16);
-   x.fillStyle='#c0392b';x.beginPath();x.arc(cx-8,cy-52,7,0,7);x.fill();x.fillStyle='#1d1d22';x.font='700 11px system-ui';x.textAlign='left';x.fillText('arkadaşın',cx+2,cy-48);
+   x.fillStyle='#c0392b';x.beginPath();x.arc(cx-8,cy-52,7,0,7);x.fill();x.fillStyle='#1d1d22';x.font='700 14px system-ui';x.textAlign='left';x.fillText('arkadaşın',cx+2,cy-48);
    x.fillStyle='#8a7a64';x.fillRect(cx+30,8,8,16);x.fillText('kule, 400 m',cx+44,20);
-   x.textAlign='left';x.font='800 13px system-ui';x.fillStyle='#1d1d22';x.fillText(fl+' mm',12,22);x.font='600 12px system-ui';x.fillStyle='#6b645c';x.fillText('görüş açısı '+deg+'°',12,40);
-   const tel=fl===24?'telefonun 1× kamerası ≈ 26 mm':fl===85?'telefonun 3× kamerası ≈ 77 mm':'';if(tel)x.fillText(tel,12,58);
+   x.textAlign='left';x.font='800 20px system-ui';x.fillStyle='#1d1d22';x.fillText(fl+' mm',12,28);x.font='600 15px system-ui';x.fillStyle='#6b645c';x.fillText('görüş açısı '+deg+'°',12,52);
+   const tel=fl===24?'telefonda 1× ≈ 26 mm':fl===50?'telefonda 2× ≈ 52 mm':fl===85?'telefonda 3× ≈ 77 mm':'';if(tel)x.fillText(tel,12,76);
    $('fvo').textContent=fl+' mm';camRender($('fvp'),'kule',camState({body:'ff',mode:'A',set:{f:8,iso:100,fl,p:1.3,tri:true}}));};
   $('fvs').oninput=go;go();}};
 /* one stop apart: slide the same frame from −2 to +2 */
@@ -410,10 +375,238 @@ W.stops={html:()=>`<div class="dofw"><div class="lcd"><canvas id="sto" width="${
   const go=()=>{const c=+$('sts').value-2;$('stt').textContent=lab[c+2];camRender($('sto'),'portre',camState({body:'ff',mode:'A',set:{f:2.8,iso:100,fl:85,comp:c}}));};$('sts').oninput=go;go();}};
 /* the f-number row, holes drawn to scale */
 W.irisrow={html:()=>`<canvas class="irow" id="irw" width="480" height="120" aria-label="Diyafram dizisi: delikler gerçek oranlarında"></canvas>`,
- bind:()=>{const x=$('irw').getContext('2d'),lt=['1','½','¼','⅛','1/16','1/32','1/64','1/128','1/256'];x.textAlign='center';
+ bind:()=>{const x=hi2('irw'),lt=['1','½','¼','⅛','1/16','1/32','1/64','1/128','1/256'];x.textAlign='center';
   [1.4,2,2.8,4,5.6,8,11,16,22].forEach((N,i)=>{const cx=28+i*53,cy=50,R=23,r=Math.max(1,R*1.4/N);x.fillStyle='#2b2b31';x.beginPath();x.arc(cx,cy,R+2,0,7);x.fill();x.fillStyle='#ffe9a8';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
    x.fillStyle='#1d1d22';x.font='800 12px system-ui';x.fillText(fLab(N),cx,cy+R+18);x.fillStyle='#6b645c';x.font='600 11px system-ui';x.fillText(lt[i],cx,cy+R+34);x.fillText(i?'':'ışık',cx,12);});}};
 W.shot={html:s=>`<div class="shots">${s.shots.map((x,i)=>`<figure><div class="lcd"><canvas id="wsh${i}" width="${CW}" height="${CH}"></canvas></div><figcaption>${fmt(x.cap||'')}</figcaption></figure>`).join('')}</div>`,
   bind:s=>s.shots.forEach((x,i)=>camRender($('wsh'+i),x.scene||s.scene,camState(Object.assign({scene:x.scene||s.scene},x))))};
 W.cam={html:s=>camUI(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w'),bind:s=>camBind(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w')};
+/* ── explainers 2: every rule card shows its mechanism ── */
+const panelBg=(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#f7f3ec';x.fillRect(0,0,W,H);};
+const liveCv=id=>{const c=$(id);return c&&document.body.contains(c)?c:null;};
+function smearC(ctx,src,dx,dy){const len=Math.hypot(dx,dy),k=Math.max(1,Math.min(40,Math.ceil(len/1.2)+1));
+  if(k===1){ctx.drawImage(src,0,0);return;}const t=mk(src.width,src.height),tx=t.getContext('2d');tx.globalCompositeOperation='lighter';tx.globalAlpha=1/k;
+  for(let i=0;i<k;i++){const u=i/(k-1)-0.5;tx.drawImage(src,dx*u,dy*u);}ctx.drawImage(t,0,0);}
+const segBtns=(id,items,sel)=>`<div class="dfb" id="${id}">${items.map((l,i)=>`<button class="toggle tri" data-i="${i}" aria-pressed="${i===sel}">${esc(l)}</button>`).join('')}</div>`;
+const segBind=(id,fn)=>{const bs=[...document.querySelectorAll('#'+id+' button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.i);});};
+const dialH=(id,lab,n,v)=>`<div class="dial"><label for="${id}">${lab}</label><input type="range" id="${id}" min="0" max="${n-1}" step="1" value="${v}"><output id="${id}o"></output></div>`;
+const meterH=id=>`<div class="meter" aria-hidden="true"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><i id="${id}"></i></div>`;
+const meterSet=(id,e)=>{const mt=$(id);if(!mt)return;const v=Math.max(-3.4,Math.min(3.4,e));mt.style.left=`calc(${(v+3.5)/7*100}% - 2px)`;mt.classList.toggle('off',Math.abs(e)>3.2);};
+
+/* ── how a photo forms: light leaves the scene, the lens gathers it, the sensor catches it ──
+   Thin lens, schematic but geometrically consistent: sensor fixed at SX, the lens slides, focal length OF.
+   A point at (ox,oy) is imaged at di behind the lens; on the sensor it leaves a disc of radius a·|v−di|/di. */
+const hi2=id=>{const c=$(id),x=c.getContext('2d');if(!c._hi){c._hi=1;c.width*=2;c.height*=2;}x.setTransform(2,0,0,2,0,0);return x;};
+const SX=346,OF=52.8,OPT={far:{x:24,y:-26,c:'#2b6cb0'},near:{x:130,y:30,c:'#d9730d'}};
+function optGlyph(x,k,cx,cy){x.save();x.translate(cx,cy);
+  if(k==='kisi'){x.fillStyle='#7a3b5e';x.beginPath();x.moveTo(-19,44);x.quadraticCurveTo(0,6,19,44);x.fill();blob(x,0,-6,15,'#2a1a10');blob(x,0,-2,11,'#e2ad88');blob(x,-4,-3,1.4,'#2a1a10');blob(x,4,-3,1.4,'#2a1a10');}
+  else if(k==='fincan'){x.fillStyle='#fff';x.strokeStyle='#6b4a32';x.lineWidth=2.5;x.beginPath();x.rect(-13,-10,26,24);x.fill();x.stroke();x.beginPath();x.arc(16,2,6,-1.4,1.4);x.stroke();x.fillStyle='#6b4a32';x.fillRect(-18,15,36,3);}
+  else if(k==='cali'){for(const [a,b,r] of [[-9,-12,13],[8,-16,12],[0,4,16],[-11,18,12],[10,20,13]])blob(x,a,b,r,'#3f7a35');}
+  x.restore();}
+function optFrame(x,H){panelBg(x,480,H);x.fillStyle='#1d1d22';x.fillRect(SX,34,7,H-68);x.font='800 14px system-ui';x.textAlign='center';x.fillText('sensör',SX+2,H-16);}
+function optLens(x,lx,yc,a,no){if(no)return;const R=46;x.fillStyle='rgba(120,170,220,.45)';x.strokeStyle='#4a7fb5';x.lineWidth=2;x.beginPath();x.moveTo(lx,yc-R);x.quadraticCurveTo(lx+17,yc,lx,yc+R);x.quadraticCurveTo(lx-17,yc,lx,yc-R);x.fill();x.stroke();
+  if(a<R-6){x.fillStyle='#1d1d22';x.fillRect(lx-3,yc-R-4,6,R+4-a);x.fillRect(lx-3,yc+a,6,R+4-a);}
+  x.fillStyle='#4a7fb5';x.font='800 14px system-ui';x.textAlign='center';x.fillText('lens',lx,yc-R-10);}
+/* rays of one point through the lens; returns the disc radius on the sensor */
+function optRays(x,P,lx,yc,a){const oy=yc+P.y,d0=lx-P.x,di=1/(1/OF-1/d0),v=SX-lx,yi=yc-P.y*di/d0,ys=y=>y+(yi-y)*v/di;
+  x.strokeStyle=P.c;x.lineWidth=1.6;x.globalAlpha=0.16;x.fillStyle=P.c;x.beginPath();x.moveTo(P.x,oy);x.lineTo(lx,yc-a);x.lineTo(SX,ys(yc-a));x.lineTo(SX,ys(yc+a));x.lineTo(lx,yc+a);x.fill();x.globalAlpha=0.95;
+  for(let i=-2;i<=2;i++){const y=yc+a*i/2;x.beginPath();x.moveTo(P.x,oy);x.lineTo(lx,y);x.lineTo(SX,ys(y));x.stroke();}
+  x.globalAlpha=1;blob(x,P.x,oy,5,P.c);x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.arc(P.x,oy,5,0,7);x.stroke();return a*Math.abs(v-di)/di;}
+/* magnified mark the point leaves on the sensor */
+function optMark(x,cy,r,P,lab){const R=Math.max(3.5,Math.min(33,r*3)),sharp=r<1.3;x.globalAlpha=sharp?1:Math.max(0.35,Math.min(0.9,12/R));blob(x,424,cy,R,P.c);x.globalAlpha=1;
+  x.textAlign='center';x.font='800 14px system-ui';x.fillStyle=sharp?'#2f7d43':'#a0522d';x.fillText(lab+(sharp?': nokta ✓':': leke'),424,cy+50);return sharp;}
+const vNear=88,vFar=66.3;
+W.optik={html:s=>{const m=s.mode;return `<div class="dofw opw"><canvas id="opd" width="480" height="${m==='bir'||m==='lens'?200:220}" aria-label="Yandan görünüş: ışık sahneden lense, lensten sensöre gidiyor"></canvas>
+  ${m==='lens'?segBtns('opm',['Lens yok','Lens var'],0):`<div class="dial"><label for="ops">${m==='delik'?'Delik':'Netlik'}</label><input type="range" id="ops" min="0" max="${m==='delik'?CF.length-1:20}" step="1" value="${m==='iki'?18:0}"><output id="opo"></output></div>`}
+  <p class="odt" id="opt" aria-live="polite"></p><div class="lcd"><canvas id="opp" width="${CW}" height="${CH}"></canvas></div></div>`;},
+ bind:s=>{const m=s.mode;let on1=false;
+  const go=()=>{const x=hi2('opd'),H=m==='bir'||m==='lens'?200:220,yc=H/2;optFrame(x,H);let t='';
+   if(m==='lens'){const lx=SX-vFar,A={x:44,y:-24,c:'#2b6cb0'},B={x:44,y:34,c:'#c0392b'};optGlyph(x,'kisi',44,yc-18);
+     if(on1){optRays(x,A,lx,yc,40);optRays(x,B,lx,yc,40);optLens(x,lx,yc,99);}
+     else for(const P of [A,B]){x.strokeStyle=P.c;x.lineWidth=1.6;for(let i=0;i<7;i++){x.beginPath();x.moveTo(P.x,yc+P.y);x.lineTo(SX,42+i*(H-84)/6);x.stroke();}blob(x,P.x,yc+P.y,5,P.c);}
+     x.font='800 14px system-ui';x.textAlign='center';if(on1){const k=vFar/(lx-44);blob(x,424,yc-34*k*2.2,5,'#c0392b');blob(x,424,yc+24*k*2.2,5,'#2b6cb0');x.fillStyle='#2f7d43';x.fillText('her nokta',424,yc+48);x.fillText('kendi yerinde',424,yc+65);}
+     else{x.globalAlpha=.5;x.fillStyle='#2b6cb0';x.fillRect(396,yc-34,56,56);x.fillStyle='#c0392b';x.fillRect(396,yc-34,56,56);x.globalAlpha=1;x.fillStyle='#a0522d';x.fillText('hepsi her',424,yc+48);x.fillText('yerde',424,yc+65);}
+     const c=$('opp'),q=c.getContext('2d');camRender(c,'kafe',camState({body:'ff',mode:'A',set:{f:16,iso:100,fo:'kisi',tri:true}}));
+     if(!on1){const z=mk(2,2);z.getContext('2d').drawImage(c,0,0,2,2);q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(z,-CW/2,-CH/2,CW*2,CH*2);}
+     t=on1?'<b>Lens var:</b> yüzün bir noktasından lense giren bütün ışık, sensörde tek noktada buluşuyor. Görüntü ortaya çıkıyor.':'<b>Lens yok:</b> yüzün ışığı da gömleğin ışığı da sensörün her yerine düşüyor. Hepsi karışıyor, geriye düz bir renk kalıyor.';}
+   else if(m==='delik'){const N=CF[+$('ops').value],a=37*1.4/N,lx=SX-vNear,F=Object.assign({},OPT.far),K=Object.assign({},OPT.near);
+     optGlyph(x,'cali',F.x+2,yc+F.y);optGlyph(x,'kisi',K.x,yc+K.y);const rf=optRays(x,F,lx,yc,a),rk=optRays(x,K,lx,yc,a);optLens(x,lx,yc,a);optMark(x,48,rk,K,'yüz');const ok=optMark(x,152,rf,F,'çalı');
+     $('opo').textContent=N<=2?'büyük':N<=8?'orta':'küçük';camRender($('opp'),'portre',camState({body:'ff',mode:'A',set:{f:N,iso:100,fl:85,tri:true}}));
+     t=N<=2?'<b>Büyük delik:</b> çalıdan geniş bir ışık demeti giriyor ve sensöre geniş bir leke olarak düşüyor.':ok?'<b>Küçük delik:</b> demet incecik. Çalının lekesi nokta kadar küçüldü; yüz de çalılar da net.':'Delik küçüldükçe demet inceliyor, çalının lekesi de küçülüyor. Yüz zaten noktaydı, değişmiyor.';}
+   else{const u=+$('ops').value/20,v=m==='bir'?58+u*30:92-u*29,lx=SX-v;
+     if(m==='bir'){const P={x:24,y:0,c:'#2b6cb0'};optGlyph(x,'kisi',24,yc);const r=optRays(x,P,lx,yc,37);optLens(x,lx,yc,99);const ok=optMark(x,yc-16,r,P,'göz'),d=v-vFar;
+       $('opo').textContent=ok?'net':'bulanık';camRender($('opp'),'portre',camState({body:'ff',mode:'A',set:{f:1.8,iso:100,fl:85,fd:1/(1/2.21+(ok?0:d*0.028)),tri:true}}));
+       t=ok?'Çizgiler tam sensörde buluşuyor: gözün bir noktası, fotoğrafta da bir nokta. <b>Net.</b>':d<0?'Çizgiler buluşamadan sensöre çarptı. Gözün bir noktası fotoğrafta bir lekeye yayıldı. <b>Bulanık.</b>':'Çizgiler sensörden önce buluşup yeniden açıldı. Yine leke, yine <b>bulanık.</b>';}
+     else{optGlyph(x,'kisi',OPT.far.x,yc+OPT.far.y);optGlyph(x,'fincan',OPT.near.x,yc+OPT.near.y);const rf=optRays(x,OPT.far,lx,yc,37),rn=optRays(x,OPT.near,lx,yc,37);optLens(x,lx,yc,99);
+       const f=optMark(x,48,rf,OPT.far,'yüz'),n=optMark(x,152,rn,OPT.near,'fincan');$('opo').textContent=f?'yüz':n?'fincan':'arası';
+       const dp=f?1/1.5:n?1/0.6:1/1.5+(v-vFar)/(vNear-vFar);camRender($('opp'),'kafe',camState({body:'ff',mode:'A',set:{f:1.8,iso:800,fd:1/Math.max(0.3,dp),tri:true}}));
+       t=n?'<b>Fincan net.</b> Yüz daha uzakta: onun çizgileri sensörden önce buluştu, leke oldu.':f?'<b>Yüz net.</b> Fincan daha yakında: onun çizgileri sensöre kadar buluşamadı, leke oldu.':'Lens arada bir yerde: ne fincanın ne yüzün çizgileri sensörde buluşuyor.';}}
+   $('opt').innerHTML=t;};
+  if($('ops'))$('ops').oninput=go;if(m==='lens')segBind('opm',i=>{on1=!!i;go();});go();}};
+
+/* half press: what the shutter button does */
+W.half={html:()=>`<div class="dofw"><canvas id="hbd" width="480" height="120" aria-label="Deklanşörün üç konumu"></canvas>${segBtns('hbm',['Dokun','Yarım bas','Tam bas'],0)}<p class="odt" id="hbt" aria-live="polite"></p><div class="lcd"><canvas id="hbp" width="${CW}" height="${CH}"></canvas></div></div>`,
+ bind:()=>{let i=0;const go=()=>{const x=hi2('hbd'),y=[34,48,62][i];panelBg(x,480,120);
+   x.fillStyle='#c9c4bb';x.beginPath();x.roundRect(196,y,88,60,10);x.fill();x.fillStyle='#2b2b31';x.fillRect(90,80,300,40);x.fillStyle='#e7b48f';x.beginPath();x.roundRect(222,y-60,36,62,18);x.fill();x.fillStyle='#f6d9c4';x.beginPath();x.roundRect(230,y-20,20,17,7);x.fill();
+   x.strokeStyle='#a0522d';x.setLineDash([5,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(150,48);x.lineTo(330,48);x.stroke();x.setLineDash([]);x.font='700 14px system-ui';x.fillStyle='#a0522d';x.textAlign='left';x.fillText('hafif direnç',338,53);
+   const c=$('hbp'),q=c.getContext('2d');camRender(c,'kafe',camState({body:'ff',mode:'A',set:Object.assign({f:1.8,iso:800,tri:true},i?{fo:'kisi'}:{fd:0.8})}));
+   if(i===1){q.strokeStyle='#3ddc6a';q.lineWidth=4;q.strokeRect(205,92,90,98);}if(i===2){q.strokeStyle='#fff';q.lineWidth=16;q.strokeRect(0,0,CW,CH);}
+   $('hbt').innerHTML=['Parmağın düğmenin üstünde. Makine henüz hiçbir şey yapmadı.','Düğmede hafif bir direnç hissedersin. Makine seçtiğin noktaya netler ve yeşil kutu yanar. Parmağını orada tuttukça netlik <b>kilitli</b> kalır; bu sırada kadrajı kaydırabilirsin.','Direnci geçince fotoğraf çekilir. Tek hamlede sonuna kadar basarsan makinenin nereye netlediğini görecek zamanın olmaz.'][i];};
+  segBind('hbm',k=>{i=k;if(i&&navigator.vibrate)try{navigator.vibrate(i===1?8:25)}catch(e){}go();});go();}};
+
+/* the f-number is a division: focal length ÷ N = width of the hole */
+W.fnum={html:()=>`<div class="dofw"><canvas id="fnd" width="480" height="250" aria-label="50 milimetrelik çubuk f sayısına bölünüyor, bir parçası deliğin çapı"></canvas>${dialH('fns','f sayısı',CF.length,3)}<p class="odt" id="fnt" aria-live="polite"></p></div>`,
+ bind:()=>{const go=()=>{const N=CF[+$('fns').value],x=hi2('fnd'),L=230,x0=16,d=L/N,cx=364,cy=116;panelBg(x,480,250);$('fnso').textContent=fLab(N);
+   x.font='800 15px system-ui';x.textAlign='left';x.fillStyle='#1d1d22';x.fillText('lens: 50 mm',x0,74);
+   for(let k=0;k*d<L-0.5;k++){const w=Math.min(d,L-k*d);x.fillStyle=k?'#ddd3c2':'#d9730d';x.fillRect(x0+k*d,86,w,34);x.strokeStyle='#f7f3ec';x.lineWidth=N>12?1:2;x.strokeRect(x0+k*d,86,w,34);}
+   x.fillStyle='#6b645c';x.font='700 14px system-ui';x.fillText(`${fmtN(N)} parçaya bölündü`,x0,142);x.fillStyle='#d9730d';x.fillText('turuncu parça = deliğin çapı',x0,162);
+   blob(x,cx,cy,98,'#2b2b31');blob(x,cx,cy,d/2,'#ffe9a8');x.strokeStyle='#d9730d';x.lineWidth=3;x.beginPath();x.moveTo(cx-d/2,cy);x.lineTo(cx+d/2,cy);x.stroke();x.fillStyle='#1d1d22';x.font='800 15px system-ui';x.textAlign='center';x.fillText('önden bakınca delik',cx,238);
+   const mm=50/N;$('fnt').innerHTML=`50 ÷ ${fmtN(N)} = <b>${mm<10?fmtN(Math.round(mm*10)/10):Math.round(mm)} mm</b> genişliğinde bir delik. ${N<=2.8?'Az parçaya bölünce parça büyük kalır.':N>=11?'Çok parçaya bölünce parça küçülür.':''}`;};
+  $('fns').oninput=go;go();}};
+
+/* how short is short enough: four subjects, one shutter */
+const SPD=[{n:'Yürüyen',v:1.4,ppm:90,d:(x,u)=>figure(x,120+u,160,150,{shirt:'#2f4f8f',step:0.6})},
+ {n:'Koşucu',v:5,ppm:90,d:(x,u)=>runner(x,118+u,162,150,'#e0342b')},
+ {n:'Bisikletli',v:12,ppm:95,d:(x,u)=>cyclist(x,120+u,160)},
+ {n:'Kuş (kanat ucu)',v:20,ppm:420,d:(x,u)=>bird(x,120+u,92)}];
+function cyclist(x,cx,base){x.lineCap='round';x.lineWidth=4;x.strokeStyle='#2b2b38';const r=30,b1=[cx-48,base-r],b2=[cx+48,base-r];
+  for(const w of [b1,b2]){x.beginPath();x.arc(w[0],w[1],r,0,7);x.stroke();x.lineWidth=1;for(let a=0;a<6;a++){x.beginPath();x.moveTo(w[0],w[1]);x.lineTo(w[0]+r*Math.cos(a),w[1]+r*Math.sin(a));x.stroke();}x.lineWidth=4;}
+  const bb=[cx-6,base-r+4],st=[cx-14,base-76],hd=[cx+36,base-74];x.strokeStyle='#c0392b';x.lineWidth=5;x.beginPath();x.moveTo(...b1);x.lineTo(...bb);x.lineTo(...st);x.lineTo(...b1);x.moveTo(...bb);x.lineTo(cx+30,base-68);x.lineTo(...st);x.moveTo(cx+30,base-68);x.lineTo(...b2);x.stroke();
+  x.strokeStyle='#2b2b38';x.lineWidth=9;x.beginPath();x.moveTo(st[0],st[1]-4);x.lineTo(cx+4,base-50);x.lineTo(bb[0]+4,bb[1]);x.stroke();
+  x.strokeStyle='#e0a030';x.lineWidth=13;x.beginPath();x.moveTo(st[0],st[1]-6);x.lineTo(cx+20,base-118);x.stroke();
+  x.strokeStyle='#e7b48f';x.lineWidth=6;x.beginPath();x.moveTo(cx+18,base-112);x.lineTo(hd[0],hd[1]);x.stroke();blob(x,cx+30,base-130,10,'#e7b48f');x.fillStyle='#2e86c1';x.beginPath();x.arc(cx+30,base-133,11,Math.PI,0);x.fill();}
+function bird(x,cx,cy){x.fillStyle='#4a4f5a';x.beginPath();x.ellipse(cx,cy,44,15,0,0,7);x.fill();blob(x,cx+40,cy-8,12,'#4a4f5a');x.fillStyle='#e0a030';x.beginPath();x.moveTo(cx+50,cy-10);x.lineTo(cx+66,cy-6);x.lineTo(cx+50,cy-3);x.fill();blob(x,cx+43,cy-11,2.4,'#fff');
+  x.fillStyle='#3a3f48';x.beginPath();x.moveTo(cx-40,cy);x.lineTo(cx-70,cy-10);x.lineTo(cx-66,cy+8);x.fill();
+  x.fillStyle='#5a606c';x.beginPath();x.moveTo(cx-14,cy-6);x.quadraticCurveTo(cx-40,cy-70,cx-74,cy-80);x.quadraticCurveTo(cx-30,cy-44,cx+14,cy-6);x.fill();}
+W.speeds={html:()=>`<div class="dofw"><div class="spd">${SPD.map((o,i)=>`<figure><canvas id="sp${i}" width="240" height="176"></canvas><figcaption id="spc${i}"></figcaption></figure>`).join('')}</div>
+  ${dialH('sps','Enstantane',8,2)}</div>`,
+ bind:()=>{const T=[1/30,1/60,1/125,1/250,1/500,1/1000,1/2000,1/4000];
+  const go=()=>{const t=T[+$('sps').value];$('spso').textContent=sLab(t);
+   SPD.forEach((o,i)=>{const cm=o.v*t*100,px=o.v*o.ppm*t,ok=cm<=1.25,src=mk(240,176),sx=src.getContext('2d');o.d(sx,0);
+     const x=hi2('sp'+i);panelBg(x,240,176);x.fillStyle=i===3?'#cfe3f2':'#e9e1d3';x.fillRect(0,0,240,176);smearC(x,src,px,0);
+     $('spc'+i).innerHTML=`<b>${esc(o.n)}</b><span class="${ok?'ok':'no'}">${ok?'✓ dondu':'✗ iz bıraktı'} · ${fmtN(Math.round(cm*10)/10)} cm</span>`;});};
+  $('sps').oninput=go;go();}};
+
+/* 1878: a gallop in twelve frames */
+const HLEG=[{hx:-40,ph:0,f:0,far:1},{hx:-40,ph:0.1,f:0,far:0},{hx:38,ph:0.36,f:1,far:1},{hx:38,ph:0.46,f:1,far:0}];
+/* side view of a galloping horse facing right; ph = gait phase 0..1 (transverse gallop: hind L, hind R, fore L, fore R, then flight).
+   Each leg: stance 30 % of the stride (hoof planted, sweeping back), swing 70 % (lifted and folded, carried forward). */
+function horse(x,cx,G,ph,painter){const Lg=74,hy=G-Lg,by=hy-10,a=Lg*0.55,b=Lg*0.55,reach=Lg*0.4,col='#2a211b',far='#5a4a3e';
+  const legs=painter?HLEG.map(l=>({l,foot:l.f?[cx+l.hx+Lg*(l.far?0.85:1.0),hy+Lg*(l.far?0.45:0.32)]:[cx+l.hx-Lg*(l.far?0.9:1.02),hy+Lg*(l.far?0.4:0.5)],gr:false}))
+   :HLEG.map(l=>{const u=((ph-l.ph)%1+1)%1,st=u<0.3;let fx,fy;if(st){const v=u/0.3;fx=cx+l.hx+reach*(1-2*v);fy=G;}
+     else{const v=(u-0.3)/0.7,e=0.5-0.5*Math.cos(Math.PI*v);fx=cx+l.hx-reach+2*reach*e;fy=G-Lg*(l.f?0.42:0.32)*Math.sin(Math.PI*v);}return {l,foot:[fx,fy],gr:st};});
+  const leg=(g,c)=>{const h=[cx+g.l.hx,hy],dx=g.foot[0]-h[0],dy=g.foot[1]-h[1],d=Math.min(a+b-0.5,Math.hypot(dx,dy)),th=Math.atan2(dy,dx),al=Math.acos(Math.min(1,(a*a+d*d-b*b)/(2*a*d)))*(g.l.f?-1:1),k=[h[0]+a*Math.cos(th+al),h[1]+a*Math.sin(th+al)];
+   const ft=[h[0]+d*Math.cos(th),h[1]+d*Math.sin(th)];x.strokeStyle=c;x.lineCap='round';x.lineWidth=g.l.f?11:14;x.beginPath();x.moveTo(h[0],h[1]-6);x.lineTo(...k);x.stroke();x.lineWidth=6;x.beginPath();x.moveTo(...k);x.lineTo(...ft);x.stroke();
+   x.fillStyle=c;x.beginPath();x.ellipse(ft[0]+2,ft[1]-3,6,4,0,0,7);x.fill();};
+  legs.filter(g=>g.l.far).forEach(g=>leg(g,far));
+  x.fillStyle=col;x.beginPath();x.ellipse(cx,by,60,23,-0.04,0,7);x.fill();
+  x.beginPath();x.ellipse(cx-38,by+2,24,22,0,0,7);x.fill();x.beginPath();x.ellipse(cx+40,by+2,22,21,0,0,7);x.fill();
+  x.beginPath();x.moveTo(cx+36,by-18);x.quadraticCurveTo(cx+64,by-44,cx+82,by-50);x.lineTo(cx+92,by-36);x.quadraticCurveTo(cx+72,by-18,cx+58,by+8);x.closePath();x.fill();
+  x.save();x.translate(cx+96,by-38);x.rotate(0.75);x.beginPath();x.ellipse(8,0,22,9,0,0,7);x.fill();x.restore();
+  x.beginPath();x.moveTo(cx+80,by-48);x.lineTo(cx+78,by-62);x.lineTo(cx+88,by-50);x.fill();
+  x.strokeStyle=col;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(cx-56,by-12);x.quadraticCurveTo(cx-80,by-14,cx-96,by+6);x.stroke();x.lineWidth=3;x.beginPath();x.moveTo(cx-58,by-10);x.quadraticCurveTo(cx-86,by-6,cx-98,by+16);x.stroke();
+  legs.filter(g=>!g.l.far).forEach(g=>leg(g,col));
+  return legs.filter(g=>g.gr).length;}
+W.horse={top:false,html:()=>`<div class="dofw"><canvas id="hsb" width="480" height="230" aria-label="Dörtnala koşan at"></canvas>
+  <canvas id="hss" width="480" height="128" aria-label="On iki kare, dokunarak seç"></canvas>
+  <div class="dfb"><button class="toggle tri" id="hsp">▶ Oynat</button><button class="toggle tri" id="hsr" aria-pressed="false">Ressamların atı</button></div></div>`,
+ bind:()=>{let sel=10,painter=false,tm=null;const ph=i=>i/12;
+  const big=()=>{const x=hi2('hsb'),W=480,H=230;x.fillStyle='#efe6d2';x.fillRect(0,0,W,H);x.strokeStyle='rgba(90,70,50,.25)';x.lineWidth=1;for(let i=0;i<=24;i++){x.beginPath();x.moveTo(i*20,0);x.lineTo(i*20,H-34);x.stroke();}
+   x.fillStyle='#cdbb9c';x.fillRect(0,H-34,W,34);const n=horse(x,230,H-34,ph(sel),painter);x.font='800 14px system-ui';x.textAlign='left';
+   x.fillStyle=painter?'#a0522d':n===0?'#2f7d43':'#1d1d22';x.fillText(painter?'Ressamın atı (Géricault, 1821): bacaklar iki yana açık':n===0?`Kare ${sel+1}: dört ayak da havada, karnın altında`:`Kare ${sel+1}: yere basan ayak: ${n}`,12,22);
+   if(painter){x.font='600 12px system-ui';x.fillStyle='#6b645c';x.fillText('Muybridge’in 12 karesinin hiçbirinde böyle bir an yok.',12,40);}};
+  const strip=()=>{const x=hi2('hss'),W=480,w=80,h=64;x.fillStyle='#f7f3ec';x.fillRect(0,0,W,128);
+   for(let i=0;i<12;i++){const c=mk(480,230),cx2=c.getContext('2d');cx2.fillStyle=i===sel&&!painter?'#fff3c4':'#efe6d2';cx2.fillRect(0,0,480,230);cx2.fillStyle='#cdbb9c';cx2.fillRect(0,206,480,24);const n=horse(cx2,230,206,ph(i),false);
+    const X=(i%6)*w,Y=((i/6)|0)*h;x.drawImage(c,X+2,Y+2,w-4,h-4);x.strokeStyle=i===sel&&!painter?'#c0392b':'#cbbfae';x.lineWidth=i===sel&&!painter?3:1;x.strokeRect(X+2,Y+2,w-4,h-4);
+    x.fillStyle=n===0?'#2f7d43':'#1d1d22';x.font='800 11px system-ui';x.textAlign='left';x.fillText((i+1)+(n===0?' havada':''),X+6,Y+15);}};
+  const draw=()=>{big();strip();};
+  $('hss').addEventListener('pointerdown',e=>{const r=$('hss').getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*6)+6*Math.floor((e.clientY-r.top)/r.height*2);sel=Math.max(0,Math.min(11,i));painter=false;$('hsr').setAttribute('aria-pressed','false');draw();});
+  on('hsr',()=>{painter=!painter;$('hsr').setAttribute('aria-pressed',painter);draw();});
+  on('hsp',()=>{if(tm){clearInterval(tm);tm=null;$('hsp').textContent='▶ Oynat';return;}painter=false;$('hsr').setAttribute('aria-pressed','false');$('hsp').textContent='❚❚ Durdur';
+   tm=setInterval(()=>{if(!liveCv('hsb')){clearInterval(tm);return;}sel=(sel+1)%12;big();},110);});
+  draw();}};
+
+/* Sunny 16: pick the light, the rule gives the settings */
+W.s16={html:()=>`<div class="dofw">${segBtns('s6l',['Güneş','Bulut','Kapalı','Gölge'],2)}
+  <div class="shots"><figure><div class="lcd"><canvas id="s6a" width="${CW}" height="${CH}"></canvas></div><figcaption id="s6ac"></figcaption></figure>
+  <figure><div class="lcd"><canvas id="s6b" width="${CW}" height="${CH}"></canvas></div><figcaption id="s6bc"></figcaption></figure></div>${dialH('s6i','ISO',3,0)}</div>`,
+ bind:()=>{let k=2;const go=()=>{const iso=[100,200,400][+$('s6i').value];$('s6io').textContent=iso;const ev=15-k,t0=1/iso,t1=t0*2**k;
+   camRender($('s6a'),'kule',camState({body:'ff',ev,set:{f:16,s:t0,iso,fl:35}}));camRender($('s6b'),'kule',camState({body:'ff',ev,set:{f:16,s:t1,iso,fl:35}}));
+   $('s6ac').innerHTML=`Ayarı değiştirmeden<br>f/16 · ${sLab(CS[near(CS,t0)])}`;$('s6bc').innerHTML=k?`${k} durak uzatınca<br>f/16 · ${sLab(CS[near(CS,t1)])}`:'Açık güneşte<br>kural tam tutuyor';};
+  segBind('s6l',i=>{k=i;go();});$('s6i').oninput=go;go();}};
+
+/* decision order, one step at a time */
+const ORD=[{set:{s:'1/30',f:8,iso:100},t:'Başlangıç: ölçer 0, parlaklık doğru. Ama koşucu sürükleniyor.'},
+ {set:{s:'1/500',f:8,iso:100},t:'<b>1. Enstantane:</b> hikâye “koşucu keskin” diyor, 1/500. Hareket dondu; bedeli 4 durak ışık.'},
+ {set:{s:'1/500',f:2.8,iso:100},t:'<b>2. Diyafram:</b> f/8’den f/2,8’e 3 durak geri geldi. Arka plan da yumuşadı.'},
+ {set:{s:'1/500',f:2.8,iso:200},t:'<b>3. ISO:</b> kalan 1 durağı ISO 200 doldurdu. En son ISO, çünkü bedeli gren.'}];
+W.order={html:()=>`<div class="dofw"><div class="lcd"><canvas id="odp" width="${CW}" height="${CH}"></canvas><div class="readout" id="odr"></div></div>${meterH('odm')}
+  <p class="odt" id="odt"></p><div class="dfb"><button class="toggle tri" id="odb">‹ Geri</button><button class="toggle tri" id="odn">Sonraki adım ›</button></div></div>`,
+ bind:()=>{let i=0;const go=()=>{const r=camRender($('odp'),'kosu',camState({body:'ff',ev:11,set:ORD[i].set})),o=r.o;meterSet('odm',o.err);
+   $('odr').innerHTML=['s','f','iso'].map((k,j)=>`<span class="${i===j+1?'hot':''}">${k==='s'?sLab(o.t):k==='f'?fLab(o.N):'ISO '+o.iso}</span>`).join('');$('odt').innerHTML=ORD[i].t;
+   $('odb').disabled=i===0;$('odn').disabled=i===ORD.length-1;};
+  on('odb',()=>{if(i>0)i--;go();});on('odn',()=>{if(i<ORD.length-1)i++;go();});go();}};
+
+/* phone night mode: many short frames, aligned and averaged */
+W.stack={html:()=>`<div class="dofw"><div class="lcd"><canvas id="stk" width="${CW}" height="${CH}"></canvas></div>
+  ${dialH('stn','Kare',5,0)}<div class="dfb"><button class="toggle tri" id="sta" aria-pressed="true">Hizala</button></div><p class="odt" id="stt"></p></div>`,
+ bind:()=>{let al=true;const NS=[1,2,4,8,16];const go=()=>{const n=NS[+$('stn').value];$('stno').textContent=n;
+   const base=mk();camRender(base,'gece',camState({body:'ff',ev:-0.4,set:{f:1.8,s:'1/15',iso:6400,nz:1/Math.sqrt(n),tri:true}}));
+   const x=$('stk').getContext('2d');if(al||n===1)x.drawImage(base,0,0);else{const R=rng(9);x.globalAlpha=1;x.drawImage(base,0,0);for(let i=1;i<n;i++){x.globalAlpha=1/(i+1);x.drawImage(base,(R()-0.5)*16,(R()-0.5)*12);}x.globalAlpha=1;}
+   $('stt').innerHTML=n===1?'Tek kare, 1/15 sn, ISO 6400: karıncalı.':al?`${n} kare hizalanıp ortalandı: gren ${fmtN(Math.round(Math.sqrt(n)*10)/10)} kat azaldı.`:`${n} kare hizalanmadan üst üste kondu: elin kıpırdadığı için her şey çift.`;};
+  $('stn').oninput=go;on('sta',()=>{al=!al;$('sta').setAttribute('aria-pressed',al);go();});go();}};
+
+/* ND filter: darker glass, longer exposure, walkers fade */
+W.nd={html:()=>`<div class="dofw"><canvas id="ndg" width="480" height="96" aria-label="Lensin önündeki koyu cam"></canvas><div class="lcd"><canvas id="ndp" width="${CW}" height="${CH}"></canvas></div>${dialH('nds','ND',5,0)}</div>`,
+ bind:()=>{const K=[0,3,6,8,10],FR=['1','1/8','1/64','1/256','1/1000'];const go=()=>{const i=+$('nds').value,k=K[i],t=CS[near(CS,2**k/64)];$('ndso').textContent=k?k+' durak':'yok';
+   const x=hi2('ndg'),W=480,H=96;panelBg(x,W,H);x.fillStyle='#2b2b31';x.beginPath();x.arc(60,48,38,0,7);x.fill();x.fillStyle='#7aa7d8';x.beginPath();x.arc(60,48,28,0,7);x.fill();
+   x.fillStyle=`rgba(20,18,16,${1-2**(-k*0.45)})`;x.beginPath();x.arc(60,48,36,0,7);x.fill();x.strokeStyle='#8a8a92';x.lineWidth=3;x.beginPath();x.arc(60,48,36,0,7);x.stroke();
+   x.textAlign='left';x.fillStyle='#1d1d22';x.font='800 19px system-ui';x.fillText(k?`Işığın ${FR[i]}’i geçiyor`:'Filtre yok',118,38);x.font='700 16px system-ui';x.fillStyle='#6b645c';x.fillText(`f/16 · ISO 100 · ${sLab(t)}`,118,66);
+   camRender($('ndp'),'meydan',camState({body:'ff',ev:14-k,set:{f:16,s:t,iso:100,tri:true}}));};
+  $('nds').oninput=go;go();}};
+
+/* the press itself shakes the tripod */
+W.timer={html:()=>`<div class="dofw"><canvas id="tmg" width="480" height="130" aria-label="Basıştan sonraki sarsıntı ve pozlama anı"></canvas>
+  ${segBtns('tmm',['Elle bas','2 sn zamanlayıcı'],0)}<div class="lcd"><canvas id="tmp" width="${CW}" height="${CH}"></canvas></div></div>`,
+ bind:()=>{const A=t=>Math.exp(-t/0.35)*Math.sin(2*Math.PI*9*t),ex=0.5;let t0=0;
+  const go=()=>{const x=hi2('tmg'),W=480,H=130,X=t=>30+t/3*(W-44),Y=v=>62-v*40;panelBg(x,W,H);
+   x.fillStyle='rgba(255,196,60,.35)';x.fillRect(X(t0),12,X(t0+ex)-X(t0),96);x.fillStyle='#a07010';x.font='800 15px system-ui';x.textAlign='left';x.fillText('perde açık',X(t0)+4,28);
+   x.strokeStyle='#ccbfae';x.beginPath();x.moveTo(30,62);x.lineTo(W-12,62);x.stroke();x.strokeStyle='#c0392b';x.lineWidth=2;x.beginPath();for(let t=0;t<=3;t+=0.005)x[t?'lineTo':'moveTo'](X(t),Y(A(t)));x.stroke();
+   x.fillStyle='#6b645c';x.font='600 14px system-ui';x.textAlign='center';for(let s=0;s<=3;s++)x.fillText(s+' sn',X(Math.max(0.12,Math.min(2.9,s))),126);x.textAlign='right';x.fillText('makinenin sarsıntısı',W-12,28);
+   x.textAlign='left';x.fillStyle='#1d1d22';x.font='800 14px system-ui';x.fillText('▲ bastın',X(0)-6,108);
+   let mx=0;for(let t=t0;t<=t0+ex;t+=0.002)mx=Math.max(mx,Math.abs(A(t)));
+   camRender($('tmp'),'gece',camState({body:'ff',set:{f:8,s:'1/2',iso:400,tri:true,shk:mx*9}}));};
+  segBind('tmm',i=>{t0=i?2:0;go();});go();}};
+
+/* the selfie nose: a 3D face projected from different distances */
+const FACE={zy:[7,7],ear:[8.2,12.5],nose:[1.8,2.2],eye:[3.1,4.5],mouth:[2.4,3.6],chin:[9.5,5.5],brow:[8.5,6]};
+/* a face seen from D cm, scaled so the cheekbones keep the same width: what a lens does when it keeps the face the same size */
+function selfieFace(x,cx,cy,D,hw0){const P=(v,z)=>v/(D+z),k=hw0/P(FACE.zy[0],FACE.zy[1]),px=(v,z)=>P(v,z)*k;
+  const hw=hw0,ew=px(...FACE.ear),ch=px(...FACE.chin),bw=px(...FACE.brow);
+  x.fillStyle='#d39a76';for(const s of [-1,1]){x.beginPath();x.ellipse(cx+s*(ew-hw*0.12),cy-hw*0.05,hw*0.15,hw*0.3,0,0,7);x.fill();}
+  x.fillStyle='#3a2416';x.beginPath();x.ellipse(cx,cy-ch*0.45,hw*1.04,bw*0.9,0,Math.PI,0);x.fill();
+  x.fillStyle='#e2ad88';x.beginPath();x.ellipse(cx,cy,hw,ch,0,0,7);x.fill();x.fillStyle='#3a2416';x.beginPath();x.ellipse(cx,cy-ch*0.72,hw*0.98,ch*0.36,0,Math.PI,0);x.fill();
+  const eye=px(...FACE.eye),ey=cy-px(2,4.5);for(const s of [-1,1]){blob(x,cx+s*eye,ey,hw*0.07,'#fff');blob(x,cx+s*eye,ey,hw*0.04,'#2a1a10');}
+  const nw=px(...FACE.nose),nl=px(4.5,1);x.fillStyle='#c98a66';x.beginPath();x.moveTo(cx-nw*0.35,ey+3);x.lineTo(cx-nw,cy+nl*0.55);x.quadraticCurveTo(cx,cy+nl*0.85,cx+nw,cy+nl*0.55);x.lineTo(cx+nw*0.35,ey+3);x.fill();
+  blob(x,cx-nw*0.45,cy+nl*0.58,2,'#8a5a40');blob(x,cx+nw*0.45,cy+nl*0.58,2,'#8a5a40');
+  const mw=px(...FACE.mouth);x.strokeStyle='#a5503e';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(cx-mw,cy+px(5,3.6));x.quadraticCurveTo(cx,cy+px(6.2,3.6),cx+mw,cy+px(5,3.6));x.stroke();}
+W.selfie={html:()=>`<div class="dofw"><canvas id="sfc" width="480" height="300" aria-label="Aynı yüz yakından ve uzaktan"></canvas>${dialH('sfd','Uzaklık',5,0)}</div>`,
+ bind:()=>{const DS=[30,50,80,120,200];const go=()=>{const D=DS[+$('sfd').value],lab=d=>d<100?d+' cm':fmtN(d/100)+' m';$('sfdo').textContent=lab(D);
+   const x=hi2('sfc'),W=480,H=300;panelBg(x,W,H);selfieFace(x,125,120,D,58);selfieFace(x,355,120,200,58);
+   x.textAlign='center';x.font='800 16px system-ui';x.fillStyle='#1d1d22';x.fillText(lab(D)+` · ≈ ${Math.round(26*D/30)} mm`,125,214);x.fillStyle='#6b645c';x.fillText('2 m · ≈ 173 mm',355,214);
+   /* distances, to scale */
+   const y=262,X=d=>28+d*2.05;x.fillStyle='#1d1d22';x.fillRect(8,y-8,18,16);x.strokeStyle='#ccbfae';x.lineWidth=1;x.beginPath();x.moveTo(26,y);x.lineTo(W-8,y);x.stroke();
+   x.fillStyle='#e2ad88';x.beginPath();x.ellipse(X(D+10),y,20,15,0,0,7);x.fill();x.fillStyle='#c98a66';x.beginPath();x.arc(X(D)+1,y,3,0,7);x.fill();x.fillStyle='#d39a76';x.fillRect(X(D+12.5)-3,y-19,6,6);x.fillRect(X(D+12.5)-3,y+13,6,6);
+   const r=(D+12.5)/D;x.textAlign='left';x.font='800 15px system-ui';x.fillStyle=r>1.2?'#a0522d':'#2f7d43';x.fillText(`kulaklar burundan %${Math.round((r-1)*100)} daha uzak`,12,292);};
+  $('sfd').oninput=go;go();}};
+
+/* walk first: step back, lengthen the lens, the face stays, the tower grows */
+W.walk={html:()=>`<div class="dofw"><canvas id="wkd" width="480" height="170" aria-label="Yukarıdan: geri çekilip uzun lens"></canvas>${dialH('wks','Geri çekil',4,0)}<div class="lcd"><canvas id="wkp" width="${CW}" height="${CH}"></canvas></div></div>`,
+ bind:()=>{const go=()=>{const fl=FLS[+$('wks').value],p=1.3*fl/50,th=Math.atan(18/fl),x=hi2('wkd'),W=480,H=170,fy=34,py=50,cy=fy+p*py,cx=370;$('wkso').textContent=fmtN(Math.round(p*10)/10)+' m';
+   panelBg(x,W,H);x.fillStyle='rgba(255,196,60,.3)';x.strokeStyle='rgba(220,150,20,.9)';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-(cy-6)*Math.tan(th),6);x.lineTo(cx+(cy-6)*Math.tan(th),6);x.closePath();x.fill();x.stroke();
+   x.fillStyle='#c0392b';x.beginPath();x.arc(cx,fy,8,0,7);x.fill();x.fillStyle='#1d1d22';x.fillRect(cx-11,cy,22,11);x.fillStyle='#55555f';x.fillRect(cx-4,cy-5-fl/22,8,5+fl/22);
+   const bw=Math.round(2*(p+400)*18/fl);x.textAlign='left';x.font='800 16px system-ui';x.fillStyle='#1d1d22';x.fillText(`${fl} mm, ${fmtN(Math.round(p*10)/10)} m geriden`,12,24);
+   x.font='600 14px system-ui';x.fillStyle='#6b645c';x.fillText('yüz hep aynı genişlikte',12,46);x.fillStyle='#a0522d';x.font='800 14px system-ui';x.fillText(`kule hizasında görünen: ${bw} m`,12,68);x.fillStyle='#6b645c';x.font='600 14px system-ui';x.fillText('kule 400 m ötede ↑',12,90);
+   camRender($('wkp'),'kule',camState({body:'ff',mode:'A',set:{f:22,iso:100,fl,tri:true}}));};
+  $('wks').oninput=go;go();}};
 HERO.cam={html:()=>`<div class="hcam"><canvas id="cvh" width="${CW}" height="${CH}"></canvas></div>`,bind:()=>camRender($('cvh'),'portre',camState({body:'ff',set:{f:1.8,s:'1/500',iso:100,fl:85}}))};
