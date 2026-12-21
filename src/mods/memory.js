@@ -27,6 +27,7 @@ const HFLOC=[['Kapı',22,178],['Ayakkabılık',62,178],['Askılık',62,130],['Ko
 const HFNM=[['Deniz','🌊','dalga'],['Kaya','🪨','kaya'],['Bulut','☁️','bulut'],['Ceylan','🦌','ceylan'],['Doğan','🦅','şahin'],['Pınar','💧','su kaynağı'],['Yıldız','⭐','yıldız'],['Çiçek','🌸','çiçek'],
   ['Barış','🕊️','güvercin'],['Defne','🌿','defne yaprağı'],['Ozan','🎸','saz'],['Toprak','🌱','fide'],['Güneş','☀️','güneş'],['Ece','👑','taç'],['Tolga','⛑️','miğfer'],['Ekin','🌾','buğday'],
   ['Nehir','🏞️','nehir'],['Ilgaz','🏔️','dağ'],['Umut','🌅','gün doğumu'],['Alp','🛡️','kalkan']];
+const HFFEM=new Set(['Ceylan','Pınar','Yıldız','Çiçek','Defne','Ece','Nehir']);/* no beard or moustache on these faces */
 const HFKEY='simplifier-hf-bench';let HFSID=0;
 const hfShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const hfCard=(e,w,cls)=>`<div class="hfc${cls?' '+cls:''}"><span class="hfe">${e}</span><b>${esc(w)}</b></div>`;
@@ -46,7 +47,7 @@ function hfShow(id,s,n,ms,show,end){let i=0,t=null;const step=()=>{if(id!==HFSID
 R.mlist=function(s){const id=++HFSID,n=s.n||10,need=s.need||Math.ceil(n*0.7),bank=s.pool==='market'?HFM:HFW;
   const run=()=>{const items=hfShuf(bank).slice(0,n),grid=hfShuf(items.concat(hfShuf(bank.filter(x=>!items.includes(x))).slice(0,Math.min(bank.length-n,s.extra||Math.max(6,Math.round(n*0.8))))));
     s._ans=null;
-    stage.innerHTML=`<h2>${esc(s.h||'Listeyi aklında tut')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="hfw" id="hfw"><p class="hfcue">${n} şey, her biri ${String(s.sec||2).replace('.',',')} saniye.${s.mode==='order'?' <b>Sırası da önemli.</b>':''}</p></div>`;
+    stage.innerHTML=`<h2>${esc(s.h||'Listeyi aklında tut')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="hfw" id="hfw"><p class="hfcue">${n} ${s.pool==='digits'?'parça':'eşya'}, her biri ${String(s.sec||2).replace('.',',')} saniye.${s.mode==='order'?' <b>Sırası da önemli.</b>':''}</p></div>`;
     bar({main:{l:'Başla',on:()=>{if(id!==HFSID)return;bar({main:{l:'İzle…',dis:true,on:()=>{}}});
       hfShow(id,s,n,(s.sec||2)*1000,i=>{$('hfw').innerHTML=hfDots(n,i+1)+hfCard(items[i][0],items[i][1],'big')+(s.hint?`<p class="hfcue">${fmt(s.hint)}</p>`:'');if(SOUND&&A())tok();},ask);}}});
     function ask(){const picked=[];s._ans=items.map(x=>x[1]);
@@ -123,7 +124,7 @@ function hfFace(v){const sk=['#f4d3b6','#e8b98f','#c98e62','#9a6640','#6e4526'][
     <path d="M44 ${bd?66:67} Q50 ${v[13]<0.5?71:68} 56 ${bd?66:67}" stroke="#7a2e2a" stroke-width="2" fill="none" stroke-linecap="round"/>
     ${gl?`<g fill="none" stroke="#222" stroke-width="1.8"><circle cx="42" cy="50" r="6.5"/><circle cx="58" cy="50" r="6.5"/><path d="M48.5 50h3"/></g>`:''}${er?`<circle cx="${50-fw+8}" cy="60" r="2.4" fill="#e3b341"/><circle cx="${50+fw-8}" cy="60" r="2.4" fill="#e3b341"/>`:''}</svg>`;}
 R.faces=function(s){const id=++HFSID,n=s.n||6,need=s.need||n-1;
-  const run=()=>{const ppl=hfShuf(HFNM).slice(0,n).map(x=>({nm:x[0],em:x[1],mean:x[2],v:Array.from({length:14},Math.random)}));let k=0;s._ans=null;s._k=-1;
+  const run=()=>{const ppl=hfShuf(HFNM).slice(0,n).map(x=>{const v=Array.from({length:14},Math.random);if(HFFEM.has(x[0])){v[6]=v[7]=1;}return{nm:x[0],em:x[1],mean:x[2],v};});let k=0;s._ans=null;s._k=-1;
     const learn=()=>{const p=ppl[k];
       stage.innerHTML=`<h2>${esc(s.h||'Tanışma')}</h2>${k===0&&s.b?`<p class="lead">${fmt(s.b)}</p>`:''}${hfDots(n,k+1)}<div class="hfper">${hfFace(p.v)}<div class="hfnm">${esc(p.nm)}</div>${s.hook?`<p class="hfcue">${p.em} <b>${esc(p.nm)}</b> = ${esc(p.mean)}. Bu resmi yüzündeki en belirgin şeye yapıştır: saçına, gözlüğüne, kulağına…</p>`:`<p class="hfcue">Merhaba, ben ${esc(p.nm)}.</p>`}</div>`;
       bar({main:{l:k<n-1?'Sonraki kişi':'Herkesle tanıştım',on:()=>{if(id!==HFSID)return;k++;if(k<n)learn();else quiz();}}});};

@@ -145,7 +145,7 @@
          "tone": "good"
         }
        },
-       "b": "Kupa, karo, maça ve sinek şablonla kolayca boyanıyordu. Ucuz deste yayıldı; bugün dünyanın çoğu bunu kullanıyor. **Kupa** İtalyanca *coppa*’dan, **karo** Fransızca *carreau*’dan (kare çini) gelir."
+       "b": "Kupa, karo, maça ve sinek şablonla kolayca boyanıyordu. Ucuz deste yayıldı; bugün dünyanın çoğu bunu kullanıyor. **Kupa** İtalyanca coppa’dan, **karo** Fransızca carreau’dan (kare çini) gelir."
       },
       {
        "t": "info",
@@ -162,7 +162,7 @@
          ]
         }
        ],
-       "b": "**Papaz** (K), **kız** (Q), **vale** (J) ve **as** (A). Vale Fransızca *valet*, yani uşak. Memlük destesinde resim yoktu: kral ve yardımcılarının adı yazılıydı. As, oyuna göre en küçük ya da en büyük kart sayılır."
+       "b": "**Papaz** (K), **kız** (Q), **vale** (J) ve **as** (A). Vale Fransızca valet, yani uşak. Memlük destesinde resim yoktu: kral ve yardımcılarının adı yazılıydı. As, oyuna göre en küçük ya da en büyük kart sayılır."
       },
       {
        "t": "info",
@@ -254,7 +254,7 @@
       },
       {
        "t": "info",
-       "h": "Elden elden aktarmak yetmez",
+       "h": "Elden ele aktarmak yetmez",
        "w": "vis",
        "v": {
         "type": "compare",
@@ -512,7 +512,7 @@
          ]
         }
        ],
-       "b": "Her sayıdan 4 kart var. İki 7 oynandı, biri sende: rakibin elinde **en fazla bir** 7 olabilir. Hiç kalmamış bir sayıyı boş masaya atarsan pişti yapılamaz."
+       "b": "Her sayıdan 4 kart var. İki 7 oynandı, biri sende: rakibin elinde **en fazla bir** 7 olabilir. Hiç kalmamış bir sayıyı boş masaya atarsan rakip aynı sayıyla pişti yapamaz."
       },
       {
        "t": "kgpis",
@@ -639,17 +639,19 @@
       {
        "t": "kgtrick",
        "h": "Ucuza al",
-       "b": "Koz yok. Elinde kupa var, renge uyman gerekiyor. Bu eli **alabilecek en küçük** kartı oyna.",
+       "b": "Koz yok. Son oynayan sensin; elinde kupa var, renge uyman gerekiyor. Bu eli **alabilecek en küçük** kartı oyna.",
        "rule": "basic",
        "goal": "cheap",
        "trump": null,
        "table": [
         "H9",
-        "HJ"
+        "HJ",
+        "H10"
        ],
        "who": [
         "Sol",
-        "Karşı"
+        "Karşı",
+        "Sağ"
        ],
        "hand": [
         "HQ",
@@ -727,15 +729,19 @@
       {
        "t": "kgtrick",
        "h": "Büyütmek zorunlu",
-       "b": "Koz kupa. Sol oyuncu sinek 8 açtı. Batak kurallarına uyarak bu eli en ucuza al.",
+       "b": "Koz kupa. Sol oyuncu sinek 8 açtı, diğerleri de sinek verdi; son sen oynuyorsun. Batak kurallarına uyarak bu eli en ucuza al.",
        "rule": "batak",
        "goal": "cheap",
        "trump": "H",
        "table": [
-        "C8"
+        "C8",
+        "C6",
+        "C9"
        ],
        "who": [
-        "Sol"
+        "Sol",
+        "Karşı",
+        "Sağ"
        ],
        "hand": [
         "C10",
@@ -743,7 +749,7 @@
         "C3",
         "D9"
        ],
-       "ex": "Sinek 3 atmak yasak: eli alabilecek kartın varken büyütmek zorundasın. Sinek 10 alıyor; as daha sonra işe yarar."
+       "ex": "Sinek 3 atmak yasak: eli alabilecek kartın varken büyütmek zorundasın. Sinek 10 eli alır; as daha sonra işe yarar."
       }
      ]
     },
@@ -790,7 +796,7 @@
          ]
         }
        ],
-       "b": "King dört kişiyle oynanan bir Türk oyunu. Ellerin çoğunda amaç belli kartları **almamaktır**: kupa almaz, erkek almaz (papaz ve vale), kız almaz, son iki el ve en ağır ceza olan **rıfkı**, yani kupa papazı. Kalan ellerde batak gibi koz oynanır."
+       "b": "King dört kişiyle oynanan bir Türk oyunu. Ellerin çoğunda amaç belli kartları **almamaktır**: el almaz, kupa almaz, erkek almaz (papaz ve vale), kız almaz, son iki el ve en ağır ceza olan **rıfkı**, yani kupa papazı. Kalan ellerde batak gibi koz oynanır."
       },
       {
        "t": "kgtrick",
@@ -844,24 +850,26 @@
       {
        "t": "kgtrick",
        "h": "Rıfkı elde",
-       "b": "Rıfkı oyunu: kupa papazını alan büyük ceza yer. Sinek istendi; elinde sinek yok. Hangi kartı atarsın?",
+       "b": "Rıfkı oyunu: kupa papazını alan büyük ceza yer. Sinek istendi, son sen oynuyorsun; elinde sinek yok. Hangi kartı atarsın?",
        "rule": "basic",
        "goal": "lose",
        "trump": null,
        "table": [
         "C9",
-        "CQ"
+        "CQ",
+        "C4"
        ],
        "who": [
         "Sol",
-        "Karşı"
+        "Karşı",
+        "Sağ"
        ],
        "hand": [
         "HK",
         "D2",
         "S7"
        ],
-       "ex": "Eli kız alıyor; kupa papazı onun cezası oldu. Bu fırsat bir daha gelmeyebilirdi."
+       "ex": "Eli kız aldı; kupa papazı onun cezası oldu. Çoğu masada bu atış zaten zorunludur: istenen renk sende yoksa rıfkıyı atmak zorundasın."
       },
       {
        "t": "info",
@@ -1079,7 +1087,7 @@
         "*4",
         "*5"
        ],
-       "ex": "As, 2, 3, 4 ve 5 seni kurtarır: 20 kart. Batma şansın kabaca %60. Yine de kasa 7 gösterirken 16’da durmak daha çok kaybettirir: bu oyunun en kötü eli budur."
+       "ex": "As, 2, 3, 4 ve 5 seni kurtarır: 20 kart. Batma şansın kabaca %60. Yine de kasa 7 gösterirken 16’da durmak daha çok kaybettirir: 16, oyunun en kötü toplamıdır."
       },
       {
        "t": "info",
@@ -1104,7 +1112,7 @@
          "tone": "warn"
         }
        },
-       "b": "Sen önce oynarsın. İkiniz birden batsanız bile kaybeden sensin. Kasanın kazancı bu sıradan gelir; en iyi oyunla bile kasa her elde bahsin yaklaşık **%0,5**’ini kazanır, çoğu oyuncuya karşı daha fazla."
+       "b": "Sen önce oynarsın. İkiniz birden batsanız bile kaybeden sensin. Kasanın kazancının kaynağı bu sıradır; en iyi oyunla bile kasa, kurallara göre her elde bahsin yaklaşık **%0,5**’ini kazanır, çoğu oyuncuya karşı daha fazla."
       },
       {
        "t": "estimate",
