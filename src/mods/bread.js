@@ -11,10 +11,10 @@ const dblH=(T,st)=>4*Math.pow(2,(24-T)/7)*Math.sqrt(20/Math.max(5,st));   /* dou
 const riseOf=(T,h,st)=>Math.pow(2,h/dblH(T,st));
 const RATIOS=[[1,'1:1:1'],[2,'1:2:2'],[5,'1:5:5'],[10,'1:10:10']];
 const peakH=(r,T)=>(2.5+Math.log2(1+2*r)*2.2)*Math.pow(2,(26-T)/8);
-/* core: a ~900 g loaf heats with a time constant of ~80 min and stops near 99 °C (water); brown: crust colour index */
-function ovenRes(T,min,steam){const core=Math.min(99,T-(T-25)*Math.exp(-min/80)),brown=min*Math.max(0,T-150)/700,spring=steam?1:0.55;return {core,brown,spring};}
+/* core: a ~900 g loaf heats with a time constant of ~70 min and stops near 99 °C (water); brown: crust colour index */
+function ovenRes(T,min,steam){const core=Math.min(99,T-(T-25)*Math.exp(-min/70)),brown=min*Math.max(0,T-150)/700,spring=steam?1:0.55;return {core,brown,spring};}
 function crustCol(b){const c=[[0,[236,214,170]],[2,[214,164,96]],[3.5,[170,104,48]],[5,[105,60,30]],[7,[40,26,18]]];let i=0;while(i<c.length-2&&b>c[i+1][0])i++;const [b0,c0]=c[i],[b1,c1]=c[i+1],t=Math.max(0,Math.min(1,(b-b0)/(b1-b0)));return `rgb(${c0.map((v,k)=>Math.round(v+(c1[k]-v)*t)).join(',')})`;}
-function feel(H){return H<58?['Taş gibi sert','Yoğurması zor, ekmek sıkı ve kuru olur']:H<66?['Kolay, ele yapışmıyor','Tost ekmeği, simit ve pide hamurları bu aralıkta']:H<74?['Yumuşak, hafif yapışkan','Ev tipi ekşi maya ekmeğinin rahat aralığı']:H<82?['Çok yapışkan','Açık gözenekli köy ekmeği; tecrübe ister']:['Çorba gibi','Ciabatta bile buradan zor çıkar'];}
+function feel(H){return H<58?['Taş gibi sert','Yoğurması zor, ekmek sıkı ve kuru olur']:H<66?['Kolay, ele yapışmıyor','Tost ekmeği, simit ve pide hamurları bu aralıkta']:H<74?['Yumuşak, hafif yapışkan','Ev tipi ekşi maya ekmeğinin rahat aralığı']:H<82?['Çok yapışkan','Açık gözenekli ekşi maya somunu; tecrübe ister']:['Çorba gibi','Ciabatta bile buradan zor çıkar'];}
 /* dough blob: higher hydration spreads wider and flatter, shine grows */
 function doughSvg(H,rise){const sp=Math.max(0.6,Math.min(1.6,(H-50)/25)),w=70*sp*(rise||1)**0.35,h=46/sp*(rise||1)**0.6;
   return `<svg viewBox="0 0 220 120" class="dsvg"><ellipse cx="110" cy="108" rx="100" ry="10" fill="rgba(0,0,0,.12)"/><path d="M${110-w} 104 Q${110-w} ${104-h*1.2} 110 ${104-h*1.25} Q${110+w} ${104-h*1.2} ${110+w} 104Z" fill="#efe1c4" stroke="#d6c39d"/><ellipse cx="${110-w*0.3}" cy="${104-h*0.85}" rx="${w*0.25}" ry="${h*0.12}" fill="#fff" opacity="${Math.min(0.6,Math.max(0,(H-62)/30))}"/></svg>`;}
@@ -43,7 +43,7 @@ Object.assign(R,{
    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="dwrap"><div id="dv"></div><div class="dfeel" id="df"></div></div><div class="gsum" id="dp"></div>
      <div class="msl"><div class="mrow"><label>Un</label><span></span><output>${F} g</output></div>${slider('dw','Su',F*0.4,F*0.95,5,st.w)}${slider('dsa','Tuz',0,F*0.04,0.5,st.salt)}${s.noStarter?'':slider('dst','Ekşi maya (%100 hidrasyon)',0,F*0.4,5,st.starter)}</div>`;
    const get=()=>{const w=+$('dw').value,sa=+$('dsa').value,sm=s.noStarter?0:+$('dst').value;return {w,sa,sm,H:hyd(F,w,sm),S:sa/(F+sm/2)*100,M:sm/F*100};};
-   const draw=()=>{const g=get();$('dwv').textContent=g.w+' g';$('dsav').textContent=fmtN(g.sa)+' g';if(!s.noStarter)$('dstv').textContent=g.sm+' g';const [a,b]=feel(g.H);
+   const draw=()=>{const g=get();$('dwv').textContent=g.w+' g';$('dsav').textContent=fmtN(g.sa)+' g';if(!s.noStarter)$('dstv').textContent=g.sm+' g';const [a,b]=s.noStarter&&g.H>=66?['Pide için fazla sulu','Açınca akar, desen tutmaz']:feel(g.H);
      $('dv').innerHTML=doughSvg(g.H);$('df').innerHTML=`<b>${a}</b><span>${b}</span>`;
      $('dp').innerHTML=`<span>Hidrasyon <b>%${Math.round(g.H)}</b></span><span>Tuz <b>%${fmtN(Math.round(g.S*10)/10)}</b></span>${s.noStarter?'':`<span>Maya <b>%${Math.round(g.M)}</b></span>`}`;return g;};
    ['dw','dsa','dst'].forEach(k=>$(k)&&$(k).addEventListener('input',draw));draw();
@@ -67,15 +67,15 @@ Object.assign(R,{
      $('fj').innerHTML=jarSvg(r,0);$('fi').innerHTML=`<span>Hamur <b>${fmtN(Math.round(r*10)/10)} katına</b> çıktı</span><span>Bu sıcaklıkta ikiye katlanma <b>~${hhmm(dblH(T,stp))}</b></span>${r>2.6?'<span class="mno">Çöktü: gaz kaçtı, gluten yoruldu</span>':''}`;return r;};
    const play=()=>{cancelAnimationFrame(anim);let t0=0;const fr=ts=>{if(id!==BSID||!$('fj'))return;if(!t0)t0=ts;const k=Math.min(1,(ts-t0)/1400);draw(h*k);if(k<1)anim=requestAnimationFrame(fr);};anim=requestAnimationFrame(fr);};
    if(s.fixH){$('fh').value=s.fixH;$('fh').disabled=true;}['ft','fh'].forEach(k=>$(k).addEventListener('input',()=>draw()));draw();
-   const check=()=>{tries++;const r=draw(),ok=r>=s.lo&&r<=s.hi&&(!s.maxH||h<=s.maxH);play();if(grade3(ok,s,tries))return;
-     bar({fb:{ok:false,t:r<s.lo?'Az mayalandı':r>s.hi?'Fazla mayalandı':'Çok uzun sürdü',x:(r<s.lo||r>s.hi?`Hamur ${fmtN(Math.round(r*10)/10)} katı; hedef ${fmtN(s.lo)}–${fmtN(s.hi)} katı.`:`En fazla ${s.maxH} saatin var.`)+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on:check}});};
+   const check=()=>{tries++;const r=Math.round(draw()*10)/10,ok=r>=s.lo&&r<=s.hi&&(!s.maxH||h<=s.maxH);play();if(grade3(ok,s,tries))return;
+     bar({fb:{ok:false,t:r<s.lo?'Az mayalandı':r>s.hi?'Fazla mayalandı':'Çok uzun sürdü',x:(r<s.lo||r>s.hi?`Hamur ${fmtN(r)} katına çıktı${r>2.6?', sonra çöktü':''}; hedef ${fmtN(s.lo)}–${fmtN(s.hi)} katı.`:`En fazla ${s.maxH} saatin var.`)+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on:check}});};
    bar({main:{l:'Mayalandır',on:check}});},
  oven(s){let T=s.start?.T??200,m=s.start?.m??25,steam=!!s.start?.steam,tries=0;
    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div id="ol"></div><div class="gsum" id="os"></div>
-     <div class="msl">${slider('ot','Fırın',160,260,10,T)}${slider('om','Süre',10,70,5,m)}</div><button class="toggle tri" id="osm" aria-pressed="${steam}">İlk 20 dakika buhar</button>`;
+     <div class="msl">${slider('ot','Fırın',160,260,10,T)}${slider('om','Süre',10,70,5,m)}</div><button class="toggle tri" id="osm" aria-pressed="${steam}">Buhar: kapaklı tencere, ilk 20 dk</button>`;
    const q0=()=>({rise:s.rise||1.9,H:s.H||72});
    const draw=()=>{T=+$('ot').value;m=+$('om').value;$('otv').textContent=T+' °C';$('omv').textContent=m+' dk';const o=ovenRes(T,m,steam),q=Object.assign(q0(),o);
-     $('ol').innerHTML=loafSvg(q,5);$('os').innerHTML=`<span>Merkez <b class="${o.core>=96?'mok':'mno'}">${Math.round(o.core)} °C</b></span><span>Kabuk <b>${o.brown<2?'soluk':o.brown<3.5?'altın sarısı':o.brown<5?'koyu, karamelize':'yanık'}</b></span><span>Fırında açılma <b>${steam?'iyi':'zayıf'}</b></span>`;return o;};
+     $('ol').innerHTML=loafSvg(q,5);$('os').innerHTML=`<span>Merkez <b class="${o.core>=96?'mok':'mno'}">${Math.round(o.core)} °C</b></span><span>Kabuk <b>${o.brown<2?'soluk':o.brown<3.5?'altın sarısı':o.brown<5?'koyu, karamelize':'yanık'}</b></span>${s.needSteam?`<span>Fırında açılma <b>${steam?'iyi':'zayıf'}</b></span>`:''}`;return o;};
    ['ot','om'].forEach(k=>$(k).addEventListener('input',draw));$('osm').onclick=()=>{steam=!steam;$('osm').setAttribute('aria-pressed',steam);draw();};draw();
    const check=()=>{tries++;const o=draw(),bad=[];if(o.core<96)bad.push('İçi pişmedi: merkez en az 96 °C olmalı.');const want=s.crust||[2,5];if(o.brown<want[0])bad.push('Kabuk fazla soluk.');if(o.brown>want[1])bad.push('Kabuk fazla koyu.');if(s.needSteam&&!steam)bad.push('Buhar olmadan ekmek açılamadı.');
      if(grade3(!bad.length,s,tries))return;bar({fb:{ok:false,t:'Fırından çıkanlar',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar pişir',on:check}});};

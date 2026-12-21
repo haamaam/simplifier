@@ -34,14 +34,14 @@ const bbN=x=>fmtN(Math.round(x*10)/10);
 const bbFin=(s,ok,tries,t)=>{if(!ok)return false;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(tries===1);upd();bar({fb:{ok:true,t,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return true;};
 const bbMiss=t=>{if(t===1)cur.tot++;cur.combo=0;buzz();};
 
-R.bblev=function(s){const ans=bbLevAns(s);s._ans=ans;let k=s.kmin,tries=0,done=false;const mx=Math.max(...s.path.map(p=>p[1]));
+R.bblev=function(s){const ans=bbLevAns(s);s._ans=ans;let k=s.start??s.kmin,tries=0,done=false;const mx=Math.max(...s.path.map(p=>p[1]));
   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>
     <div class="vbrow"><label for="bbk">Kaldıraç</label><input type="range" id="bbk" min="${s.kmin}" max="${s.kmax}" step="${s.step}" value="${k}"><output id="bbko"></output></div>
     <div class="bbsum" id="bbsum"></div><div class="bbch" id="bbch"></div>`;
   const draw=()=>{const r=bbLev(s,k),emx=Math.max(1000,...r.pts.map(p=>Math.abs(p.eq)));
     $('bbko').textContent=bbN(k)+'×';
-    $('bbsum').innerHTML=`<span>Senin paran <b>1.000 $</b></span><span>Borç <b>${fmtN((k-1)*1000)} $</b></span><span>Hisse <b>${fmtN(k*1000)} $</b></span>`;
-    $('bbch').innerHTML=r.pts.map(p=>`<div class="bbp${p.out?' out':''}${p.call?' call':''}"><small class="bbpx">endeks ${p.p}</small><div class="bbbar"><i class="ix" style="height:${p.p/mx*100}%"></i><i class="eq ${p.eq<0?'neg':''}" style="height:${Math.min(100,Math.abs(p.eq)/emx*100)}%"></i></div><b>${p.out?'—':fmtN(p.eq)}</b><small>${esc(p.l)}</small>${p.call?'<em>satıldın</em>':''}</div>`).join('')+'<p class="bblg"><i class="ix"></i> borsa endeksi <i class="eq"></i> senin paran ($)</p>';};
+    $('bbsum').innerHTML=`<span>Senin paran <b>1.000 $</b></span><span>Borç <b>${fmtN((k-1)*1000)} $</b></span><span>${s.pos||'Hisse'} <b>${fmtN(k*1000)} $</b></span>`;
+    $('bbch').innerHTML=r.pts.map(p=>`<div class="bbp${p.out?' out':''}${p.call?' call':''}"><small class="bbpx">${s.ix||'endeks'} ${p.p}</small><div class="bbbar"><i class="ix" style="height:${p.p/mx*100}%"></i><i class="eq ${p.eq<0?'neg':''}" style="height:${Math.min(100,Math.abs(p.eq)/emx*100)}%"></i></div><b>${p.out?'—':fmtN(p.eq)}</b><small>${esc(p.l)}</small>${p.call?'<em>satıldın</em>':''}</div>`).join('')+'<p class="bblg"><i class="ix"></i> borsa endeksi <i class="eq"></i> senin paran ($)</p>';};
   const sl=$('bbk');sl.addEventListener('input',()=>{k=+sl.value;draw();});
   const check=()=>{tries++;const r=bbLev(s,k);
     if(bbFin(s,Math.abs(k-ans)<1e-9,tries,s.goal==='reach'?`${bbN(k)}× yetti: ${fmtN(r.fin)} $`:`${bbN(k)}×: zorla satılmadan dibi gördün`)){done=true;sl.disabled=true;return;}
@@ -66,7 +66,7 @@ R.bbrun=function(s){const id=++BBSID,mode=s.mode||'reserve',ans=mode==='reserve'
   if(mode==='reserve'){const sl=$('bbr');sl.addEventListener('input',()=>{r=+sl.value;ran=false;$('bbdays').innerHTML='';bank();});}
   if(mode==='tools')stage.querySelectorAll('.vbm').forEach(b=>b.onclick=()=>{const t=b.dataset.t;on.has(t)?on.delete(t):on.add(t);b.classList.toggle('on',on.has(t));$('bbdays').innerHTML='';});
   if(mode==='watch'){const res=bbRun(s,r,[]);let i=0;const res2={...res,days:[]};
-    const end=()=>{days(res);bar({fb:{ok:true,t:res.fail?`${res.fail}. gün: sağlam banka battı`:'Banka dayandı',x:fmt(s.ex||'')},main:{l:'Devam',on:()=>{cur.done++;next();}}});};
+    const end=()=>{days(res);bar({fb:{ok:true,n:!!res.fail,t:res.fail?`${res.fail}. gün: sağlam banka battı`:'Banka dayandı',x:fmt(s.ex||'')},main:{l:'Devam',on:()=>{cur.done++;next();}}});};
     const tick=()=>{if(!$('bbdays')||BBSID!==id)return;res2.days=res.days.slice(0,++i);res2.fail=i>=res.days.length?res.fail:0;days(res2);if(i<res.days.length)setTimeout(tick,700);else end();};
     bar({main:{l:'İzle…',dis:true,on:()=>{}}});setTimeout(tick,500);s._auto=()=>{i=res.days.length;end();};return;}
   const check=()=>{tries++;const T=[...on];

@@ -204,7 +204,8 @@
        "t": "info",
        "h": "Başkent de dörde bölündü",
        "w": "gzfig",
-       "b": "Berlin başkentti, müttefikler onu da dörde böldü. Ama kent Sovyet bölgesinin **170 km** içinde kalıyordu."
+       "b": "Berlin başkentti, müttefikler onu da dörde böldü. Ama kent Sovyet bölgesinin **170 km** içinde kalıyordu.",
+       "ber": 1
       },
       {
        "t": "info",
@@ -378,7 +379,7 @@
          }
         ]
        },
-       "b": "Yerel heyetler formları okudu, herkesi bu beş gruptan birine koydu. Şimdi heyettesin; ölçütler altta."
+       "b": "Yerel heyetler formları okudu, herkesi bu beş gruptan birine koydu. Şimdi heyettesin; ölçütler bir sonraki ekranda."
       },
       {
        "t": "gzform",
@@ -432,7 +433,7 @@
          "job": "Matbaacı",
          "party": "1932’den beri üye",
          "role": "Mahalle parti sorumlusu: toplantı düzenledi, komşularını ihbarla tehdit etti.",
-         "more": "1944’te görevden istifa etti; bir komşusunun ihbar edilmesini engellediği belgeli.",
+         "more": "1944’te görevden istifa etti; bir Yahudi komşusunu baskından önce uyardığı ve bir başka komşusunun ihbarını engellediği iki tanıkla belgeli.",
          "a": 2,
          "ex": "Aktif destekçi ama hafifletici durum var: az suçlu. Birkaç yıl denetimli serbestlik, sonra yeniden değerlendirme.",
          "no": "Aktif destekçi, ama ek belgelerde hafifletici bir durum var."
@@ -462,7 +463,7 @@
           "t": "Komşudan, papazdan mektup"
          },
          {
-          "e": "🧺",
+          "e": "🧼",
           "t": "“Beyaza çıkaran” belge",
           "s": "adı bir deterjandan"
          },
@@ -597,6 +598,34 @@
        "b": "Şimdi reformcusun. Aşağıdaki sade bir model; yüzdeler tarihî kayıt değil."
       },
       {
+       "t": "info",
+       "h": "Tavan fiyat ne demek?",
+       "w": "vis",
+       "v": {
+        "type": "scale",
+        "min": 0,
+        "max": 10,
+        "unit": "RM",
+        "zones": [
+         {
+          "a": 0,
+          "b": 6,
+          "t": "serbest",
+          "tone": "good"
+         },
+         {
+          "a": 6,
+          "b": 10,
+          "t": "yasak",
+          "tone": "bad"
+         }
+        ],
+        "mark": 6,
+        "markT": "tavan"
+       },
+       "b": "Devletin “bundan pahalıya satılmaz” dediği fiyat. 1948’e kadar Almanya’da çoğu malın fiyatı böyleydi."
+      },
+      {
        "t": "gzmkt",
        "q": "Vitrini doldur",
        "b": "Raflar dolsun, karaborsa bitsin, fiyatlar patlamasın ve insanlar alışveriş yapabilsin.",
@@ -629,34 +658,6 @@
        "ex": "Reform ekonomiyi çalıştırdı ama yükü eşit dağıtmadı. 1952’de bu dengesizliği azaltmak için mülk sahiplerinden pay alan bir yasa çıkarıldı."
       },
       {
-       "t": "info",
-       "h": "Tavan fiyat ne demek?",
-       "w": "vis",
-       "v": {
-        "type": "scale",
-        "min": 0,
-        "max": 10,
-        "unit": "TL",
-        "zones": [
-         {
-          "a": 0,
-          "b": 6,
-          "t": "serbest",
-          "tone": "good"
-         },
-         {
-          "a": 6,
-          "b": 10,
-          "t": "yasak",
-          "tone": "bad"
-         }
-        ],
-        "mark": 6,
-        "markT": "tavan"
-       },
-       "b": "Devletin “bundan pahalıya satılmaz” dediği fiyat. 1948’e kadar Almanya’da çoğu malın fiyatı böyleydi."
-      },
-      {
        "t": "mcq",
        "q": "Bugün bir ülkede ekmeğin tavan fiyatı maliyetinin altına çekildi. Para bol. Bir ay sonra ne görürsün?",
        "o": [
@@ -666,7 +667,7 @@
        ],
        "a": 1,
        "sh": 1,
-       "ex": "Aynı mekanizma. Tavan fiyat ancak devlet farkı öderse ya da karneyle dağıtım yaparsa rafı boşaltmaz."
+       "ex": "Aynı mekanizma. Karne kıtlığı paylaştırır ama rafı doldurmaz; üretim ancak devlet farkı öderse sürer."
       }
      ]
     },
@@ -840,7 +841,7 @@
       },
       {
        "t": "mcq",
-       "q": "Bir kafede tek kasa var, kuyruk uzuyor. Kasada bekleyenler dururken iki garson daha alındı. Kuyruk neden kısalmadı?",
+       "q": "Bir kafede tek kasa var, kuyruk uzuyor. Kasadaki kuyruk dururken iki garson daha alındı. Kuyruk neden kısalmadı?",
        "o": [
         "Yeni garsonlar işi öğrenene kadar herkesi yavaşlattı",
         "Darboğaz kasaydı; başka yere eklenen güç sonucu değiştirmez",
@@ -927,11 +928,11 @@
         ],
         [
          "Temel haklar bir kararnameyle askıya alınıyor",
-         "Haklar her devlet organını doğrudan bağlar; Anayasa Mahkemesi korur"
+         "Haklar her devlet organını doğrudan bağlar; 1951’de kurulan Anayasa Mahkemesi korur"
         ],
         [
          "Çok sayıda küçük parti meclisi parçalıyor",
-         "Yüzde 5 seçim barajı"
+         "Seçim yasasıyla gelen yüzde 5 barajı"
         ]
        ],
        "ex": "Kurallar tek başına demokrasiyi korumaz ama içeriden yıkmayı zorlaştırır. Yapıcı güvensizlik oyuyla Almanya’da yalnız bir kez, 1982’de hükümet değişti."
@@ -997,10 +998,10 @@
       },
       {
        "t": "mcq",
-       "q": "Mecliste çoğunluk hükümete güvensizlik oyu verdi ama yeni başbakan adayında anlaşamadı. Temel Yasa’ya göre ne olur?",
+       "q": "Muhalefet hükümeti düşürmek istiyor ama yeni başbakan adayında anlaşamıyor. Temel Yasa’ya göre ne olur?",
        "o": [
         "Hükümet düşer, ülke yeni bir hükümet kurulana kadar başsız kalır",
-        "Hükümet görevde kalır: yeni başbakan seçilmeden eskisi düşmez",
+        "Hükümet görevde kalır: yeni başbakan seçilmeden eskisi düşürülemez",
         "Cumhurbaşkanı kararnameyle yönetmeye başlar"
        ],
        "a": 1,
@@ -1091,9 +1092,9 @@
         "Duvar yüzünden Batı ekonomisi küçüldü, işçiler ucuzladı",
         "Batı Berlin’in nüfusu azalınca kentin boş evleri doldurulmak istendi"
        ],
-       "a": 1,
+       "a": 0,
        "sh": 1,
-       "ex": "Hızla büyüyen ekonomide işçi açığı vardı. İtalya, İspanya ve Yunanistan’la anlaşmalar daha önce başlamıştı; duvar ihtiyacı artırdı. Anlaşma Ekim 1961’de, duvardan iki ay sonra imzalandı."
+       "ex": "Hızla büyüyen ekonomide işçi açığı vardı. İtalya, İspanya ve Yunanistan’la anlaşmalar daha önce yapılmıştı; Türkiye ile görüşmeler de duvardan önce başlamıştı. Duvar ihtiyacı artırdı. Anlaşma 30 Ekim 1961’de, duvardan iki buçuk ay sonra imzalandı."
       },
       {
        "t": "info",
@@ -1114,7 +1115,7 @@
          }
         ]
        },
-       "b": "Doğu’dan her yıl gelen yüz binlerce işçi bir gecede kesildi; Batı Alman sanayisi başka ülkelerden işçi aramaya başladı."
+       "b": "Doğu’dan her yıl gelen yüz binlerce işçi bir gecede kesildi; Batı Alman sanayisinin başka ülkelerden işçi ihtiyacı arttı. Türkiye ile görüşmeler daha önce başlamıştı; tarihçiler duvarın payını hâlâ tartışıyor."
       },
       {
        "t": "order",
@@ -1161,14 +1162,9 @@
          "ex": "Duvar yalnız kenti ikiye bölmedi; Batı Berlin’i Doğu Almanya’dan bütünüyle ayırdı."
         },
         {
-         "s": "Batı’nın ekonomik yükselişi yalnız Marshall yardımının eseriydi.",
+         "s": "1990’da birleşince Doğu’daki fabrikaların çoğu ayakta kaldı, işsizlik düştü.",
          "v": false,
-         "ex": "Yardım önemliydi. Para reformu, ayakta kalan sanayi kapasitesi, nitelikli iş gücü ve artan dünya talebi de etkiliydi."
-        },
-        {
-         "s": "1990’da birleşince iki taraf hemen eşit yaşam düzeyine ulaştı.",
-         "v": false,
-         "ex": "Doğu’da birçok işletme kapandı, işsizlik yükseldi. Ücret ve servet farkları onlarca yıl sürdü."
+         "ex": "Doğu’daki işletmeleri satan Treuhand kurumu binlercesini kapattı ya da sattı; milyonlarca iş kayboldu. Ücret ve servet farkları onlarca yıl sürdü."
         }
        ]
       }

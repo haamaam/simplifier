@@ -209,7 +209,7 @@ function route(){stopAll();cur=null;const id=decodeURIComponent(location.hash.sl
 let cur=null;
 const stage=$('stage'),barEl=$('bar');
 function bar(o){
-  barEl.className='lbar'+(o.fb?(o.fb.ok?' good':' bad'):'');
+  barEl.className='lbar'+(o.fb?(o.fb.ok?' good':' bad')+(o.fb.n?' n':''):'');
   barEl.innerHTML=`<div class="lbi">${o.fb?`<div class="fb"><strong>${o.fb.t}</strong>${o.fb.x?`<span>${o.fb.x}</span>`:''}</div>`:''}<div class="row">${o.alt?`<button class="btn ghost" id="alt">${o.alt.l}</button>`:''}<button class="btn${o.fb&&o.fb.ok?' ok':''}" id="main"${o.main.dis?' disabled':''}>${o.main.l}</button></div></div>`;
   $('main').onclick=o.main.on;if(o.alt)$('alt').onclick=o.alt.on;}
 function upd(){if(!cur)return;$('prog').style.width=Math.min(100,cur.done/cur.L.steps.length*100)+'%';$('lxp').innerHTML=(cur.combo>=3?`<span class="combo">${ico('flame','f')}${cur.combo}</span>`:'')+ico('bolt','f')+cur.xp;}
@@ -231,7 +231,7 @@ function choice(opts,ans,ex,head,bind,cls){
   bar({main:{l:'Kontrol et',dis:true,on:()=>{
     lock=true;stopAll();const ok=sel===ans;
     bs.forEach(x=>x.setAttribute('aria-pressed','false'));bs[ans].classList.add('right');if(!ok)bs[sel].classList.add('wrong');
-    grade(ok,ex,'Az kaldı! Doğrusu: '+esc(opts[ans]));}}});
+    grade(ok,ex,'Doğrusu: '+esc(opts[ans]));}}});
 }
 /* shuffle the options of steps written in the compact format, keeping track of the right one */
 function shuf(s){if(!s.sh)return {o:s.o,a:s.a};const ix=shuffle(idx(s.o.length));return {o:ix.map(i=>s.o[i]),a:ix.indexOf(s.a)};}

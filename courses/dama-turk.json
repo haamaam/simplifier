@@ -72,7 +72,7 @@
        "o": [
         "Hayır: taşlar geri yiyemez",
         "Evet, üstünden atlar",
-        "Sadece dama olunca değil, her zaman yer"
+        "Evet, taş her yöne yer"
        ],
        "a": 0,
        "sh": 1,
@@ -153,11 +153,7 @@
        ],
        "a": 0,
        "sh": 1,
-       "ex": "b4’ü yiyebildiğin için başka hamle yasak. Rakip de aynı kurala uyar: ona bir taş “ikram ederek” onu istediğin yere çekebilirsin.",
-       "lit": [
-        41,
-        33
-       ]
+       "ex": "b4’ü yiyebildiğin için başka hamle yasak. Rakip de aynı kurala uyar: ona bir taş “ikram ederek” onu istediğin yere çekebilirsin."
       },
       {
        "t": "info",
@@ -184,7 +180,7 @@
          }
         ]
        },
-       "b": "Bir taş “bedava” görünüyorsa önce yedikten sonra nereye varacağına bak."
+       "b": "Hamleni yapmadan önce bak: rakip sana taş verip taşını nereye çekebilir? Bir taş “bedava” görünüyorsa, yedikten sonra nereye varacağına bak."
       }
      ]
     },
@@ -229,7 +225,7 @@
       {
        "t": "dama",
        "q": "Dama ol, sonra ye",
-       "b": "Önce taşını dama yap. Rakip yemek zorunda kalacak; sonra daman çoklu yesin.",
+       "b": "Hangi taşını dama yapacağını seç: biri tuzak kurar, biri boşa gider. Rakip yemek zorunda kalacak; sonra daman çoklu yesin.",
        "pos": "............wwbb.............b...w...............w..............",
        "goal": "net:2",
        "sol": [
@@ -415,7 +411,7 @@
       {
        "t": "dama",
        "q": "Dama kombinezonu",
-       "b": "Taşını dama yap ve rakibi zorunlu yemeye çek.",
+       "b": "İki taşın dama olabilir: hangisini seçeceğine karar ver ve rakibi zorunlu yemeye çek.",
        "pos": "........bww.............b..w.b...............b..................",
        "goal": "net:1",
        "sol": [
@@ -435,7 +431,7 @@
       {
        "t": "dama",
        "q": "Son kombinezon",
-       "b": "Bul.",
+       "b": "İki taş öne geçecek bir kombinezon var. İlk hamle bir feda değil: dama olmak.",
        "pos": ".............wwb.........w.....bb...w.....b.....................",
        "goal": "net:2",
        "sol": [
@@ -454,15 +450,15 @@
       },
       {
        "t": "mcq",
-       "q": "Rakibin sana bir taş “bedava” verdi. İlk düşüncen ne olmalı?",
+       "q": "Hamleni yapmadan önce neye bakmalısın?",
        "o": [
-        "Yedikten sonra taşım nereye varacak ve rakip oradan ne yiyebilecek?",
-        "Hemen yerim, kâr kârdır",
-        "Yememeyi seçerim, taşımı geri çekerim"
+        "Bu hamleden sonra rakip bana taş verip beni nereye çekebilir?",
+        "Hangi taşım en ileride?",
+        "Hangi taşımı en son oynattım?"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Yemek zaten zorunlu; asıl soru yedikten sonraki durum. Tuzağı önceden görürsen o pozisyona hiç girmezsin."
+       "ex": "Yemek zorunlu olduğu için tuzak, sen taşı yemeden bir hamle önce kurulur. Onu ancak kendi hamlende görebilirsin."
       }
      ]
     },
@@ -474,10 +470,10 @@
      "steps": [
       {
        "t": "info",
-       "h": "Dizilişi hatırla",
+       "h": "Açılış",
        "w": "dmfig",
        "pos": "........bbbbbbbbbbbbbbbb................wwwwwwwwwwwwwwww........",
-       "b": "Bütün kurallar burada: zorunlu yeme, en çok yiyen yol, dama."
+       "b": "Bütün kurallar geçerli: zorunlu yeme, en çok yiyen yol, dama. Açılışta taşlarını birlikte ilerlet: tek başına öne çıkan taş kolay yenir."
       },
       {
        "t": "info",

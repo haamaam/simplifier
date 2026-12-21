@@ -101,4 +101,5 @@ R.gzform=function(s){const id=++GZSID,C=s.cards;let i=0,first=true,ok=0;
   s._auto=()=>{const step=()=>{pick(C[i].a);if(i<C.length-1){i++;show();step();}};step();};show();};
 HERO.germany={html:()=>`<div class="hgz">${gzMap({cor:true})}</div>`,bind:()=>{}};
 /* card figure: the coloured zone map (s.fig 'zones' plain, 'air' with the three air corridors) */
-W.gzfig={top:true,html:s=>`<div class="gzm gzfig">${gzMap({cor:s.fig==="air"})}</div>`,bind:()=>{}};
+const GZBER=`<svg viewBox="0 0 120 100" class="gzsvg gzber"><polygon class="gzr fr" points="10,8 52,4 50,36 22,40"/><polygon class="gzr uk" points="22,40 50,36 52,62 8,60"/><polygon class="gzr us" points="8,60 52,62 56,96 20,92"/><polygon class="gzr su" points="52,4 112,14 114,88 56,96 52,62 50,36"/><text x="31" y="24" class="gzt">Fr.</text><text x="31" y="52" class="gzt">İng.</text><text x="33" y="80" class="gzt">Am.</text><text x="84" y="54" class="gzt b">Sovyet</text></svg>`;
+W.gzfig={top:true,html:s=>`<div class="gzm gzfig">${gzMap({cor:s.fig==="air"})}</div>${s.ber?`<div class="gzm gzfig gzbw"><p class="hfcue">Berlin’in dört sektörü (sade)</p>${GZBER}</div>`:''}`,bind:()=>{}};

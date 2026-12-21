@@ -66,7 +66,7 @@ Object.assign(R,{
        armed=false;res.push(performance.now()-t0);$('hz').className='hz on hit';const avg=show();
        if(res.length<N){$('rxm').textContent='Tekrar…';setTimeout(()=>{if(id===DSID&&$('hz'))go();},900);return;}
        const a=avg/1000,d50=50/3.6*a,d90=90/3.6*a;s._avg=a;$('rxm').textContent='';cur.tot++;cur.ok++;cur.done++;cur.xp+=15;upd();
-       bar({fb:{ok:true,t:`Tepki süren ${a.toFixed(2).replace('.',',')} saniye`,x:`Bu sürede 50 km/s’teki araç frene dokunmadan <b>${Math.round(d50)} m</b>, 90 km/s’teki <b>${Math.round(d90)} m</b> yol alır. Burada sinyali bekliyordun; gerçek trafikte tehlike sürprizdir ve tepki 1–1,5 saniyeyi bulur.`},main:{l:'Devam',on:next}});});
+       bar({fb:{ok:true,t:`Tepki süren ${a.toFixed(2).replace('.',',')} saniye`,x:`Bu sürede saatte 50 km giden araç frene dokunmadan <b>${Math.round(d50)} m</b>, saatte 90 km giden <b>${Math.round(d90)} m</b> yol alır. Burada sinyali bekliyordun; gerçek trafikte tehlike sürprizdir ve tepki 1–1,5 saniyeyi bulur.`},main:{l:'Devam',on:next}});});
      bar({main:{l:'Fren düğmesine bas',dis:true,on:()=>{}}});go();return;}
    const MU={kuru:[0.8,'Kuru asfalt'],islak:[0.5,'Islak asfalt'],kar:[0.25,'Karlı yol'],buz:[0.1,'Buzlu yol']},mu=MU[s.road][0],rt=s.react||1,D=s.dist;let v=s.start||70,tries=0,anim=0;
    const dist=kmh=>{const m=kmh/3.6;return [m*rt,m*m/(2*mu*9.81)];};
@@ -80,7 +80,7 @@ Object.assign(R,{
      if(phase){const [r]=dist(v);g.fillStyle='rgba(255,210,80,.35)';g.fillRect(X(0),ch/2+8,X(Math.min(pos,r))-X(0),ch/2-16);if(pos>r){g.fillStyle='rgba(30,30,30,.45)';g.fillRect(X(r),ch/2+14,X(pos)-X(r),6);g.fillRect(X(r),ch-22,X(pos)-X(r),6);}}
      dCarDraw(g,{x:X(pos)/7-DCAR.front,y:ch*0.72/7,a:0},'#f2b01e',0,7);};
    const sum=()=>{const [r,b]=dist(v);$('bs').innerHTML=`<span>Tepki mesafesi <b>${Math.round(r)} m</b></span><span>Fren mesafesi <b>${Math.round(b)} m</b></span><span>Toplam <b class="${r+b<=D?'mok':'mno'}">${Math.round(r+b)} m</b></span>`;};
-   $('bv').addEventListener('input',()=>{v=+$('bv').value;$('bvv').textContent=v+' km/s';$('bs').innerHTML='';paint(0,0);});$('bvv').textContent=v+' km/s';paint(0,0);
+   $('bv').addEventListener('input',()=>{v=+$('bv').value;$('bvv').textContent=v+' km/sa';$('bs').innerHTML='';paint(0,0);});$('bvv').textContent=v+' km/sa';paint(0,0);
    const runIt=()=>{tries++;const [r,b]=dist(v),tot=r+b,ms=v/3.6;let t=0,last=0;cancelAnimationFrame(anim);
      const fr=ts=>{if(id!==DSID||!cv.isConnected)return;if(!last)last=ts;const dt=Math.min(0.05,(ts-last)/1000)*1.6;last=ts;t+=dt;let pos;if(t<=rt)pos=ms*t;else{const tb=t-rt,dec=mu*9.81,tstop=ms/dec;pos=r+(tb>=tstop?b:ms*tb-dec*tb*tb/2);}
        const end=pos>=tot-0.01;paint(Math.min(pos,tot),1);if(!end){anim=requestAnimationFrame(fr);return;}sum();verdict(tot);};
@@ -88,7 +88,7 @@ Object.assign(R,{
    const verdict=tot=>{const ok=tot<=D&&v>=(s.atLeast||0);
      if(ok){if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:`${Math.round(D-tot)} m kala durdun`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
      if(tries===1)cur.tot++;cur.combo=0;buzz();
-     bar({fb:{ok:false,t:tot>D?`Durmadın: ${Math.round(tot-D)} m geç`:`Çok yavaş`,x:tot>D?'Hızı düşür. Fren mesafesi hızın karesiyle büyür: hızı biraz azaltmak mesafeyi çok kısaltır.':`Durdun, ama ${s.atLeast} km/s’ten yavaş gitmek bu yolda trafiği tıkar. Güvenli en yüksek hızı bul.`},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar sür',on:runIt}});};
+     bar({fb:{ok:false,t:tot>D?`Durmadın: ${Math.round(tot-D)} m geç`:`Çok yavaş`,x:tot>D?'Hızı düşür. Fren mesafesi hızın karesiyle büyür: hızı biraz azaltmak mesafeyi çok kısaltır.':`Durdun, ama ${s.atLeast} km/sa hızdan yavaş gitmek bu yolda trafiği tıkar. Güvenli en yüksek hızı bul.`},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar sür',on:runIt}});};
    bar({main:{l:'Sür ve fren yap',on:runIt}});},
  yield(s){const id=++DSID,picked=[];let tries=0;
    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="ywrap">${yieldSvg(s)}</div><div class="nseq" id="yo"></div>`;

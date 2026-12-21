@@ -129,7 +129,7 @@
        "kmin": 1,
        "kmax": 5,
        "step": 0.5,
-       "ex": "Borçsuz paran 1.905 $ olurdu. 2,5× kaldıraçla 3.262 $. Çok parlak görünüyor; ama hikâye burada bitmiyor."
+       "ex": "Borçsuz paran 1.905 $ olurdu. 2,5× kaldıraçla 3.263 $. Çok parlak görünüyor; ama hikâye burada bitmiyor."
       },
       {
        "t": "info",
@@ -203,7 +203,8 @@
        "kmin": 1,
        "kmax": 5,
        "step": 0.5,
-       "ex": "Ancak borçsuz dayanılıyordu; o da paranın %80’ini kaybederek. Borçla alanlar dibi göremeden satıldı, bazıları aracı kuruma borçlu çıktı."
+       "ex": "Ancak borçsuz dayanılıyordu; o da paranın %80’ini kaybederek. Borçla alanlar dibi göremeden satıldı, bazıları aracı kuruma borçlu çıktı.",
+       "start": 3
       },
       {
        "t": "info",
@@ -280,11 +281,11 @@
        "t": "bbrun",
        "mode": "reserve",
        "h": "Söylenti",
-       "b": "Kasabada “banka batıyor” söylentisi var: ilk gün mevduatın %15’i çekilecek. Kasa yetmezse kredileri değerinin %70’ine satarsın. Batmamak için kasada en az ne kadar nakit tutmalısın?",
+       "b": "Kasabada “banka batıyor” söylentisi var: ilk gün mevduatın %15’i çekilecek. Sonraki günlerde korku sürer: kasa yeterse her gün yarıya iner, kredi satılırsa zarar haberiyle büyür. Kasa yetmezse kredileri değerinin %70’ine satarsın. Batmamak için kasada en az ne kadar nakit tutmalısın?",
        "shock": 0.15,
        "cap": 8,
        "days": 5,
-       "ex": "Kasa yetince ertesi gün korku yatışıyor. Kasa yetmeyip kredi satıldığında zarar haberi korkuyu büyütüyor."
+       "ex": "%25 nakitle ilk günlerin korkusu satış yapmadan karşılanıyor ve yatışıyor; son günlerdeki küçük satışlar sermayeyi bitirmiyor. %15’le ilk gün kasa sıfırlanıyor, ertesi gün satış başlıyor ve zarar haberi korkuyu büyütüyor."
       },
       {
        "t": "info",
@@ -655,7 +656,7 @@
          }
         ]
        },
-       "b": "Bankalar açıldığında insanlar parayı çekmek yerine geri yatırdı."
+       "b": "Bankalar açıldığında insanlar parayı çekmek yerine geri yatırdı. Kapatmak tek başına bir şey çözmedi: kapılar açıldığında güven veren, Başkan’ın sözü ve ardından gelen sigortaydı."
       },
       {
        "t": "info",
@@ -776,7 +777,7 @@
         "parts": [
          {
           "t": "makinenin fiyatı",
-          "s": "aynı kaldı"
+          "s": "%20 ucuzladı"
          },
          {
           "t": "tütünün fiyatı",
@@ -787,22 +788,22 @@
          "÷"
         ],
         "res": {
-         "t": "2 kat tütün",
+         "t": "1,6 kat tütün",
          "s": "aynı makine için"
         }
        },
-       "b": "Satılan malın fiyatı alınanınkinden hızlı düşünce, aynı makine için iki kat ürün satmak gerekir."
+       "b": "Satılan malın fiyatı alınanınkinden hızlı düşünce, aynı makine için çok daha fazla ürün satmak gerekir."
       },
       {
        "t": "estimate",
-       "q": "Bir köy kooperatifi 1928’de 10 ton üzümle bir harman makinesi alabiliyordu. Üzümün fiyatı yarıya, makinenin fiyatı %20 düştü. Şimdi kaç ton üzüm gerekir?",
+       "q": "Bir köy kooperatifi 1928’de 10 ton tütünle bir traktör alabiliyordu. Tütünün fiyatı yarıya, traktörün fiyatı %20 düştü. Şimdi kaç ton tütün gerekir?",
        "min": 5,
        "max": 30,
        "step": 1,
        "answer": 16,
        "tol": 0,
        "unit": "ton",
-       "ex": "Makine 0,8’e, üzüm 0,5’e indi: 10 × 0,8 ÷ 0,5 = 16 ton."
+       "ex": "Traktör 0,8’e, tütün 0,5’e indi: 10 × 0,8 ÷ 0,5 = 16 ton."
       },
       {
        "t": "info",
@@ -815,7 +816,7 @@
          "t": "Önce",
          "items": [
           "Tarım ürünü sat",
-          "Kumaş, şeker, makine al"
+          "Kumaş, makine, demir al"
          ],
          "tone": "plain"
         },
@@ -866,7 +867,7 @@
          "tone": "blue"
         }
        },
-       "b": "2008 de çok ağır bir krizdi, ama 1929’un dersleri sayesinde bir buhrana dönmedi."
+       "b": "2008 de çok ağır bir krizdi, ama büyük ölçüde 1929’un dersleri sayesinde bir buhrana dönmedi."
       },
       {
        "t": "bblev",
@@ -898,7 +899,9 @@
        "kmin": 1,
        "kmax": 6,
        "step": 0.5,
-       "ex": "Fiyat başlangıcın %20 altına indi. 3,5× kaldıraç sınırdaydı; 4× seni kapatırdı. Hesap 1929’dakiyle aynı."
+       "ex": "Fiyat başlangıcın %20 altına indi. 3,5× kaldıraç sınırdaydı; 4× seni kapatırdı. Hesap 1929’dakiyle aynı.",
+       "ix": "fiyat",
+       "pos": "Pozisyon"
       },
       {
        "t": "info",

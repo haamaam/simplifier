@@ -115,7 +115,7 @@
       {
        "t": "drift",
        "q": "Arkayı kaydır, sonra toparla",
-       "b": "Direksiyonu sola çevir ve gaza sonuna kadar bas: arka kayacak. İbre 25°’yi geçince direksiyonu sağa çevir, gazı azalt ve aracı düzelt.",
+       "b": "Direksiyonu sola çevir ve gaza sonuna kadar bas: arka kayacak. İbre 25 dereceyi geçince direksiyonu sağa çevir, gazı azalt ve aracı düzelt.",
        "task": "kick",
        "b1": 25,
        "v0": 10,
@@ -132,6 +132,13 @@
        "side": -1,
        "T": 25,
        "ex": "İki yöne de aynı refleks."
+      },
+      {
+       "t": "info",
+       "h": "Fren ve gaz kesme: ağırlık öne geçer",
+       "w": "dffig",
+       "fig": "weight",
+       "b": "Fren yapınca ya da gazı birden kesince aracın ağırlığı öne biner: ön tekerlekler daha iyi tutar, arkadakiler hafifler."
       },
       {
        "t": "mcq",
@@ -155,13 +162,6 @@
      "steps": [
       {
        "t": "info",
-       "h": "Fren yapınca ağırlık öne geçer",
-       "w": "dffig",
-       "fig": "weight",
-       "b": "Fren yapınca aracın ağırlığı öne biner: ön tekerlekler daha iyi tutar, arkadakiler hafifler."
-      },
-      {
-       "t": "info",
        "h": "El freni",
        "w": "dffig",
        "fig": "hb",
@@ -170,13 +170,40 @@
       {
        "t": "drift",
        "q": "El freni ile kaydır",
-       "b": "Bu kez daha hızlısın. Direksiyonu çevir, **EL FRENİ**’ne kısa bas, ibre 30°’yi geçince karşı direksiyonla düzelt.",
+       "b": "Bu kez daha hızlısın. Direksiyonu çevir, **EL FRENİ**’ne kısa bas, ibre 30 dereceyi geçince karşı direksiyonla düzelt.",
        "task": "kick",
        "b1": 30,
        "hb": 1,
        "v0": 13,
        "T": 25,
        "ex": "Kısa bir çekiş yeter. Uzun çekersen hızın ve kontrolün gider."
+      },
+      {
+       "t": "info",
+       "h": "Çekiş nerede?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🚗",
+         "t": "Arkadan itişli (güç arka aksta)",
+         "items": [
+          "Gaz arka tekerleri döndürür",
+          "Arka kayar: drift tutulur"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "🚗",
+         "t": "Önden çekişli (güç ön aksta)",
+         "items": [
+          "Gaz önü çeker",
+          "Arka sadece sürüklenir"
+         ],
+         "tone": "plain"
+        }
+       },
+       "b": "Önden çekişli araçta arka ancak el freniyle ya da ağırlık aktarımıyla kısa bir an kayar."
       },
       {
        "t": "mcq",
@@ -188,33 +215,6 @@
        "a": 1,
        "sh": 1,
        "ex": "Önden çekişlide arka ancak el freni ya da ağırlık transferiyle kısa süre kayar; gaz aracı düzeltir. Drift için arkadan itiş gerekir."
-      },
-      {
-       "t": "info",
-       "h": "Çekiş nerede?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔙",
-         "t": "Arkadan itişli",
-         "items": [
-          "Gaz arka tekerleri döndürür",
-          "Arka kayar: drift tutulur"
-         ],
-         "tone": "good"
-        },
-        "r": {
-         "e": "🔜",
-         "t": "Önden çekişli",
-         "items": [
-          "Gaz önü çeker",
-          "Arka sadece sürüklenir"
-         ],
-         "tone": "plain"
-        }
-       },
-       "b": "Önden çekişli araçta arka ancak el freniyle ya da ağırlık aktarımıyla kısa bir an kayar."
       },
       {
        "t": "tf",
@@ -358,9 +358,29 @@
       {
        "t": "info",
        "h": "Nerede öğrenilir?",
-       "w": "dffig",
-       "fig": "angle",
-       "b": "Drift yalnız kapalı pistte, drift okulunda ya da ıslak kayma pistinde, kasklı ve eğitmenle öğrenilir. Trafikte drift suçtur: ehliyete el konur, araç trafikten men edilir."
+       "w": "vis",
+       "b": "Drift yalnız kapalı pistte, drift okulunda ya da ıslak kayma pistinde, kasklı ve eğitmenle öğrenilir. Trafikte drift yasaktır: ağır para cezası var, ehliyete ve araca el konur; başkasını tehlikeye atarsa suç olur.",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🏁",
+          "t": "Kapalı pist"
+         },
+         {
+          "e": "🎓",
+          "t": "Drift okulu"
+         },
+         {
+          "e": "💧",
+          "t": "Islak kayma pisti"
+         },
+         {
+          "e": "⛑️",
+          "t": "Kask ve eğitmen"
+         }
+        ]
+       }
       },
       {
        "t": "info",
@@ -386,26 +406,26 @@
        "h": "Diferansiyel",
        "w": "dffig",
        "fig": "diff",
-       "b": "Viraj dönerken dıştaki teker içtekinden fazla yol alır. **Diferansiyel** bu farka izin verir, ama gücü en az tutunan tekere verir: o teker boşa döner."
+       "b": "Viraj dönerken dıştaki teker içtekinden fazla yol alır. **Diferansiyel** bu farka izin verir, ama iki tekere eşit tork verir; bu tork, en az tutunan tekerin taşıyabildiğiyle sınırlıdır. Virajda yükü azalan iç teker boşa dönmeye başlar."
       },
       {
        "t": "mcq",
        "q": "Aracında açık diferansiyel var. Islak pistte gaz verdiğinde ne olmasını beklersin?",
        "o": [
-        "Yalnız içteki arka teker boşa döner, araç kaymaz",
+        "İç arka teker boşa dönmeye başlar, kaymayı uzun tutmak zorlaşır",
         "İki arka teker birlikte kayar, drift kolaylaşır",
         "Ön tekerler kilitlenir"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Açık diferansiyel gücü en az tutunan tekere verir. Drift arabalarına bu yüzden kilitli ya da sınırlı kaymalı diferansiyel takılır."
+       "ex": "Açık diferansiyelde iki tekerin torku, en az tutunan tekerin taşıyabildiği kadardır; iç teker boşa döner. Drift arabalarına bu yüzden kilitli ya da sınırlı kaymalı diferansiyel takılır."
       },
       {
        "t": "info",
        "h": "Buzlu yolda savrulma",
        "w": "dffig",
        "fig": "counter",
-       "b": "Kışın buzlu yolda arkası kayan araçta: direksiyonu kaydığı yöne çevir, gazı yumuşak bırak, frene sert basma. Driftte öğrendiğin refleks budur."
+       "b": "Kışın buzlu yolda arkası kayan araçta: direksiyonu kaydığı yöne çevir, gazı yumuşak bırak, kayma sürerken frene asılma. Driftte öğrendiğin refleks budur."
       },
       {
        "t": "tf",

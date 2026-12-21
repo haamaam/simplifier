@@ -17,8 +17,10 @@ let DRSID=0;
 const drDum=(t,d,v)=>{osc(t,'sine',140,58,v||1,0.38,d);nz(t,200,0.15*(v||1),0.05,d);};
 const drTek=(t,d,v)=>{nz(t,2600,0.55*(v||1),0.07,d);osc(t,'triangle',1100,700,0.25*(v||1),0.05,d);};
 const drSnd=(ch,t,d,v)=>ch==='D'?drDum(t,d,v):ch==='T'?drTek(t,d,v):ch==='k'?drTek(t,d,(v||1)*0.55):null;
-const drRow=(p,sub,id)=>`<div class="drrow" id="${id||'drrow'}" style="--n:${p.length}">${[...p].map((ch,i)=>`<span class="drs${i%sub===0?' drb1':''}${ch==='.'?' rest':''}" data-i="${i}">${ch==='.'?'·':ch==='D'?'Düm':ch==='T'?'Tek':'ka'}</span>`).join('')}</div><div class="drcnt" style="--n:${p.length}">${[...p].map((_,i)=>`<span>${i%sub===0?i/sub+1:''}</span>`).join('')}</div>`;
-R.darb=function(s){const id=++DRSID,mode=s.mode||'play',sub=s.sub||2,p=s.p,bpm=s.bpm||80,step=60/bpm/sub;
+let DRG=null;/* s.grp like "2223": group sizes in slots; marks group starts instead of every beat */
+const drGS=(n,sub)=>{if(!DRG)return null;const S=new Set();let k=0;for(const g of String(DRG)){S.add(k);k+=+g;}return S;};
+const drRow=(p,sub,id)=>{const G=drGS(p.length,sub),B=i=>G?G.has(i):i%sub===0;let c=0;return`<div class="drrow" id="${id||'drrow'}" style="--n:${p.length}">${[...p].map((ch,i)=>`<span class="drs${B(i)?' drb1':''}${ch==='.'?' rest':''}" data-i="${i}">${ch==='.'?'·':ch==='D'?'Düm':ch==='T'?'Tek':'Ka'}</span>`).join('')}</div><div class="drcnt" style="--n:${p.length}">${[...p].map((_,i)=>`<span>${B(i)?++c:''}</span>`).join('')}</div>`;};
+R.darb=function(s){DRG=s.grp||null;const id=++DRSID,mode=s.mode||'play',sub=s.sub||2,p=s.p,bpm=s.bpm||80,step=60/bpm/sub;
   const lit=(row,i)=>{const r=$(row);if(!r)return;r.querySelectorAll('.drs').forEach((e,k)=>e.classList.toggle('on',k===i));};
   const schedule=(pat,bars,t0,d,v,row)=>{const ts=[];for(let b=0;b<bars;b++)[...pat].forEach((ch,i)=>{const t=t0+(b*pat.length+i)*step;drSnd(ch,t,d,v);ts.push([t,i]);});return ts;};
   const animate=(ts,row,done)=>{const go=()=>{if(DRSID!==id)return;const now=ac.currentTime;let i=-1;for(const [t,k] of ts)if(t<=now)i=k;lit(row,ts.length&&now<ts[ts.length-1][0]+step?i:-1);if(now<ts[ts.length-1][0]+step)requestAnimationFrame(go);else if(done)done();};requestAnimationFrame(go);};
@@ -60,5 +62,5 @@ R.darb=function(s){const id=++DRSID,mode=s.mode||'play',sub=s.sub||2,p=s.p,bpm=s
 
 HERO.darbuka={html:()=>`<div class="hdr"><span class="d">Düm</span><span class="t">Tek</span><span class="t">Tek</span><span class="d">Düm</span><span class="t">Tek</span></div>`,bind:()=>{}};
 /* info-card figure: rhythm rows s.rows [{n,p}] (or one s.p) with listen buttons; s.sub, s.bpm */
-W.drfig={top:true,html:s=>`<div class="drfig wdrag">${(s.rows||[{p:s.p}]).map((r,i)=>`${r.n?`<b class="drfn">${esc(r.n)}</b>`:''}${drRow(r.p,s.sub||2,'drf'+i)}<button class="drl" data-i="${i}">▶ Dinle</button>`).join('')}</div>`,
+W.drfig={top:true,html:s=>(DRG=s.grp||null,'')+`<div class="drfig wdrag">${(s.rows||[{p:s.p}]).map((r,i)=>`${r.n?`<b class="drfn">${esc(r.n)}</b>`:''}${drRow(r.p,s.sub||2,'drf'+i)}<button class="drl" data-i="${i}">▶ Dinle</button>`).join('')}</div>`,
   bind:s=>{const step=60/(s.bpm||80)/(s.sub||2),R=s.rows||[{p:s.p}];stage.querySelectorAll('.drfig .drl').forEach(b=>b.onclick=()=>{if(!A())return;const p=R[+b.dataset.i].p,d=newBus(),t0=ac.currentTime+0.15;for(let k=0;k<2;k++)[...p].forEach((ch,i)=>drSnd(ch,t0+(k*p.length+i)*step,d,1));});}};

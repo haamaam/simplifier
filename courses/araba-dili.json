@@ -58,14 +58,14 @@
           "s": "üç kutu: motor, kabin, bagaj"
          },
          {
-          "e": "🚙",
+          "e": "🚗",
           "t": "Hatchback",
           "s": "kabin ve bagaj tek kutu, kısa"
          },
          {
-          "e": "🚐",
+          "e": "🚗",
           "t": "Station",
-          "s": "tek kutu, tavan uzun"
+          "s": "iki kutu: kabin arkaya kadar uzar"
          }
         ]
        },
@@ -150,7 +150,7 @@
          }
         ]
        },
-       "b": "Motorun gücü hangi tekerlere gidiyor? Bir teker ancak **üstünde ağırlık varsa** yola tutunur; farkların çoğu buradan çıkar."
+       "b": "Motorun gücü hangi tekerlere gidiyor? Bir teker ancak **üstünde ağırlık varsa** yola tutunur; farkların çoğu buradan çıkar. Fren ise başka: frende **her araba dört tekeriyle** durur."
       },
       {
        "t": "otcar",
@@ -299,24 +299,12 @@
       {
        "t": "drift",
        "q": "Arkadan itişi hisset",
-       "b": "Direksiyon sola, bol gaz: kuyruk savrulacak. Açı 25°’yi geçince direksiyonu kaydığı yöne çevir, gazı azalt.",
+       "b": "Direksiyon sola, bol gaz: kuyruk savrulacak. Açı 25 dereceyi geçince direksiyonu kaydığı yöne çevir, gazı azalt.",
        "task": "kick",
        "b1": 25,
        "v0": 10,
        "T": 25,
        "ex": "Oversteer’ı ve karşı direksiyonu gördün. Devamı Drift kursunda."
-      },
-      {
-       "t": "mcq",
-       "q": "Yağmurda rampadan anayola çıkıyorsun. Gaz veriyorsun, direksiyon kırık ama araba dışa doğru düz gidiyor. Büyük olasılıkla hangi araç ve ne yaparsın?",
-       "o": [
-        "Önden çekiş: gazı azalt, direksiyonu daha fazla kırma",
-        "Arkadan itiş: gazı artır",
-        "Önden çekiş: direksiyonu sonuna kadar kır"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Ön lastik aynı anda hem çekiyor hem dönüyor. Gazı azaltınca tutuş dönüşe kalır."
       },
       {
        "t": "info",
@@ -340,6 +328,18 @@
         ]
        },
        "b": "Ağırlık hangi tekerin üstündeyse o teker daha iyi tutunur."
+      },
+      {
+       "t": "mcq",
+       "q": "Yağmurda rampadan anayola çıkıyorsun. Gaz veriyorsun, direksiyon kırık ama araba dışa doğru düz gidiyor. Büyük olasılıkla hangi araç ve ne yaparsın?",
+       "o": [
+        "Önden çekiş: gazı azalt, direksiyonu daha fazla kırma",
+        "Arkadan itiş: gazı artır",
+        "Önden çekiş: direksiyonu sonuna kadar kır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ön lastik aynı anda hem çekiyor hem dönüyor. Gazı azaltınca tutuş dönüşe kalır."
       },
       {
        "t": "mcq",
@@ -563,12 +563,12 @@
          {
           "e": "▮▮▮",
           "t": "Sıralı (I4, I6)",
-          "s": "tek sıra; sıralı altı çok dengeli"
+          "s": "tek sıra; sıralı altı çok dengeli ama uzun"
          },
          {
           "e": "⋁",
           "t": "V (V6, V8)",
-          "s": "iki sıra, V biçiminde"
+          "s": "iki sıra, V biçiminde; kısa ve derli toplu"
          },
          {
           "e": "⇆",
@@ -616,7 +616,7 @@
       },
       {
        "t": "match",
-       "q": "Elektrik karışınca hangi ad?",
+       "q": "Hangi tür elektrikli?",
        "pairs": [
         [
          "Fişe takılmaz, frenden geri kazanılan ve motorun ürettiği enerjiyle yer yer elektrikle gider",
@@ -631,7 +631,7 @@
          "Hafif hibrit (MHEV)"
         ],
         [
-         "Benzin deposu yok",
+         "Benzin deposu yok, yalnız prizden dolan bataryayla gider",
          "Elektrikli (BEV)"
         ]
        ],
@@ -674,7 +674,7 @@
          }
         ]
        },
-       "b": "Son üçüne de “otomatik” denir ama sürüşte çok farklı hissettirirler."
+       "b": "Son üçüne de “otomatik” denir ama sürüşte çok farklı hissettirirler. **CVT** ise dişlisizdir: kayış oranı sürekli değiştirir; ekrandaki “6 vites” yazılımın taklididir."
       },
       {
        "t": "mcq",
@@ -755,7 +755,8 @@
          "v": false,
          "ex": "Yazılım, belli oranlarda durarak vites varmış hissi verir."
         }
-       ]
+       ],
+       "q": "Doğru mu, yanlış mı?"
       }
      ]
     }
@@ -774,7 +775,7 @@
      "steps": [
       {
        "t": "info",
-       "h": "Üç ülke, üç iştah",
+       "h": "Üç kıta, üç araba zevki",
        "w": "vis",
        "v": {
         "type": "icons",
@@ -796,7 +797,7 @@
          }
         ]
        },
-       "b": "Her ülkenin yolları, benzin fiyatı ve yarış kültürü farklı arabalar doğurdu."
+       "b": "Her bölgenin yolları, benzin fiyatı ve yarış kültürü farklı arabalar doğurdu."
       },
       {
        "t": "info",
@@ -878,7 +879,7 @@
          }
         ]
        },
-       "b": "Egzoz, süspansiyon, motor, renk gibi değişikliklerin bir kısmı bunu ister. İşlenmezse muayeneden kalabilir, kazada sigortayla sorun çıkabilir. Parçayı almadan önce yetkili bir mühendislik firmasına sor."
+       "b": "Egzoz, süspansiyon, motor, renk gibi değişikliklerin bir kısmı bunu ister. İşlenmezse muayeneden kalabilir, kazada sigortayla sorun çıkabilir. Parçayı almadan önce yetkili bir mühendislik firmasına sor. Alçaltırken unutma: yay kısalırsa **amortisörün çalışacak yolu** da kısalır; tümsekte teker havada kalabilir."
       },
       {
        "t": "mcq",
@@ -937,7 +938,7 @@
          }
         ]
        },
-       "b": "PS ile beygir aynı şeydir. Elektriklilerde kW yazar: beygire çevirmek için **1,36** ile çarp."
+       "b": "PS ile beygir aynı şeydir (Amerikan ilanındaki hp yaklaşık %1,4 daha büyüktür). Turbosuz motora **NA**, atmosferik denir. Elektriklilerde kW yazar: beygire çevirmek için **1,36** ile çarp."
       },
       {
        "t": "estimate",
