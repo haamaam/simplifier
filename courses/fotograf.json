@@ -376,43 +376,131 @@
        "w": "half"
       },
       {
-       "t": "fosh",
-       "h": "Tel örgünün ardında",
-       "b": "Hayvanat bahçesi. Makine en yakındakini, teli seçti. Papağan arkada kırmızı bir leke. Papağanı keskin çek.",
-       "scene": "kafes",
-       "goal": [
-        "focus"
+       "t": "anlat",
+       "h": "Neden bazen hiç netleyemez?",
+       "story": "yakin",
+       "beats": [
+        {
+         "b": "Telefonun içi de aynı düzende, yalnızca küçücük. Fincan yarım metre ötede; telefon lensi kaydırıp ışığı sensörde buluşturuyor: fincan keskin."
+        },
+        {
+         "b": "Şimdi iyice yaklaştın. Işık daha geride buluşmak istiyor, lens de öne kayıyor. Ama kayabileceği yolun **sonuna geldi**: fincan bulanık kaldı."
+        },
+        {
+         "b": "Çözüm yaklaşmak değil, **biraz geri çekilip 2× ile büyütmek**. Çoğu telefonun ana kamerası 10–20 cm’den yakına netleyemez."
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Kutunun üstündeki küçücük yazıyı çekiyorsun. Telefon netleyip netleyip bırakıyor, yazı hep bulanık. Ne yaparsın?",
+       "o": [
+        "Bir karış geri çekilip 2× yaparım",
+        "Yazı büyüsün diye daha da yaklaşırım",
+        "Flaşı açıp aynı yerden çekerim"
        ],
-       "sol": {
-        "fo": "papagan"
-       },
-       "body": "ff",
-       "mode": "A",
-       "ro": [],
-       "set": {
-        "f": 11,
-        "iso": 400,
-        "fo": "tel",
-        "fl": 135
-       },
-       "ctl": [
-        "focus"
-       ],
-       "target": "papagan",
-       "gl": {
-        "focus": "Papağan keskin"
-       },
-       "hint": "Tellerin arasından papağana dokun.",
-       "ex": "Tel hâlâ orada! Ama ışığı sensörde o kadar geniş lekelere yayıldı ki görünmez oldu. Hayvanat bahçesinde tele yaklaşıp uzaktaki hayvanı netlemek bu yüzden işe yarar."
+       "a": 0,
+       "sh": 1,
+       "ex": "Lens yolun sonunda; yaklaştıkça durum kötüleşir. Geri çekilince lens yeniden netleyebilir, yazıyı 2× büyütür. Flaş ışık verir ama netliği değiştirmez."
       },
       {
        "t": "mission",
-       "h": "Telefonunla dene",
-       "b": "Bir fincanı ya da çiçeği telefona 10–15 cm yaklaştır; arkasında uzak bir şey de görünsün.",
+       "h": "Bir dakikada dene",
+       "b": "Telefonun kamerasını aç, avucuna bak.",
        "list": [
-        "Yakındakine dokun, arkadakinin bulanıklaşmasını izle",
-        "Arkadakine dokun: telefonun içinde lens kaydı, bu kez yakındaki bulandı",
-        "Konuya basılı tut: netlik kilitlenir, telefonu biraz kaydırsan da değişmez"
+        "Elini yavaşça lense yaklaştır",
+        "Netliğin koptuğu yeri bul: telefonunun netleyebildiği en yakın mesafe bu"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "zoom",
+     "title": "Zoom: lensteki mm",
+     "tag": "Öğren",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Zoom yapınca ne oluyor?",
+       "story": "mm",
+       "beats": [
+        {
+         "b": "Telefonda 1×’ten 3×’e bastın. Kule büyüdü ama kenarlardaki şehir kadrajdan çıktı. Neden ikisi birden oluyor? Kapağı yine açalım.",
+         "p": [
+          {
+           "scene": "kule",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 22,
+            "iso": 100,
+            "fl": 24,
+            "p": 1.3,
+            "tri": true
+           },
+           "cap": "1×"
+          },
+          {
+           "scene": "kule",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 22,
+            "iso": 100,
+            "fl": 85,
+            "p": 1.3,
+            "tri": true
+           },
+           "cap": "3×"
+          }
+         ]
+        },
+        {
+         "b": "Fotoğrafın kenarlarını sensörün kenarları belirler. Oradan lensin ortasına bir çizgi çek ve uzat. Lens sensöre **yakınsa** çizgiler çok açılır: geniş bir alan sığar."
+        },
+        {
+         "b": "Lens **uzaklaştı**, sensör aynı boyda kaldı. Çizgiler daraldı: daha az şey sığıyor, sığanlar da fotoğrafı doldurduğu için **büyük** görünüyor."
+        },
+        {
+         "b": "**mm** işte bu uzaklık: lens ile sensör arası. Lensin önünde yazar. 24–70 gibi iki sayı varsa zoom lenstir; halkasını çevirince arada istediğin yeri seçersin."
+        },
+        {
+         "b": "Telefonda mm yazmaz, × yazar. Arkadaki her kamera ayrı bir lenstir. 1× büyük bir makinede 26 mm’lik, 3× ise 77 mm’lik lens kadar görür. Modele göre biraz değişir."
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Küçük bir oda, masada sekiz kişi. Sırtın duvarda, geri gidemiyorsun; herkes sığmıyor. Hangisi?",
+       "o": [
+        "Daha küçük mm (0,5× ya da 1×)",
+        "Daha büyük mm (3×)",
+        "mm fark etmez, ışığı artırırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Küçük mm’de lens sensöre yakındır, çizgiler açılır, daha geniş alan sığar. Kenardakiler biraz gerilmiş görünür; önemli kişileri ortaya al."
+      },
+      {
+       "t": "mcq",
+       "q": "Konserdesin, sahne uzakta. Telefonunda 1× ve 3× kamera var. Şarkıcının yüzü seçilsin istiyorsun. Neden 3×?",
+       "o": [
+        "Dar bir alanı görür, o alan kadrajı doldurur",
+        "Daha çok ışık toplar",
+        "Daha hızlı netler"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Dar alan, büyük görüntü. Işıkta ise tersine: 3× kameranın sensörü ve deliği genelde daha küçüktür, karanlıkta 1× daha temiz çeker."
+      },
+      {
+       "t": "mission",
+       "h": "Bir dakikada dene",
+       "b": "Pencereden uzaktaki bir şeye bak ve yerinden kıpırdama.",
+       "list": [
+        "1× ile çek, sonra 3× (yoksa 2×) ile çek",
+        "İki karede kenarlardan neyin çıktığına bak"
        ]
       }
      ]
@@ -510,7 +598,7 @@
        "story": "fsayi",
        "beats": [
         {
-         "b": "Makine deliğin boyunu f/2, f/4, f/16 gibi yazar. Bu bir bölme işlemi. Örneğin **50 mm** yazan bir lens alalım."
+         "b": "Makine deliğin boyunu f/2, f/4, f/16 gibi yazar. Bu bir bölme işlemi: lensteki mm ÷ sayı. Geçen dersten **50 mm** bir lens alalım."
         },
         {
          "b": "**f/2:** 50’yi 2’ye böl. Delik 25 mm genişliğinde, kocaman."
@@ -524,9 +612,31 @@
        ]
       },
       {
+       "t": "anlat",
+       "h": "Diyafram makinede nereden ayarlanır?",
+       "story": "kadran",
+       "beats": [
+        {
+         "b": "Makineye yukarıdan bakıyorsun. Üstteki harfli yuvarlak **mod kadranı**: hangi ayarı senin, hangisini makinenin yapacağını seçer. AUTO’da hepsini makine yapar."
+        },
+        {
+         "b": "Kadranı **A** harfine çevir. A, İngilizce “aperture”, yani diyafram demek. Bazı makinelerde **Av** yazar, aynı şeydir."
+        },
+        {
+         "b": "Artık parmağının altındaki tekerlek diyaframı yönetiyor. Çevirdikçe ekranda f sayısı değişir, lensin içindeki delik büyür ya da küçülür."
+        },
+        {
+         "b": "Alttaki sayıya bak: delik küçüldükçe makine perdeyi kendiliğinden daha uzun açık tutuyor. Bu yüzden fotoğraf kararmaz."
+        },
+        {
+         "b": "Telefonların çoğunda delik sabittir, bu düğme yoktur. Portre modundaki f kaydırıcısı arka planı **yazılımla** bulanıklaştırır; gerçek yolları sonraki derste."
+        }
+       ]
+      },
+      {
        "t": "fosh",
        "h": "“Buradaydık” fotoğrafı",
-       "b": "Tepede arkadaşın, arkada şehrin kulesi. İkisi de keskin çıksın. Makine perdenin süresini kendi ayarlıyor, ışığı düşünme.",
+       "b": "Tepede arkadaşın, arkada şehrin kulesi. İkisi de keskin çıksın. Kadran A’da: sen f sayısını seç, ışığı makine halleder.",
        "scene": "kule",
        "goal": [
         "deep"
@@ -591,43 +701,13 @@
        "ex": "Kursun ilk sayfasındaki ikinci kareyi az önce kendin çektin. Portrelerde f/1,8–f/2,8 bu yüzden sevilir."
       },
       {
-       "t": "info",
-       "h": "Az önce kim ışığı ayarladı?",
-       "b": "Deliği sen küçülttün ama fotoğraf kararmadı. Çünkü makine **A modundaydı**: deliği sen seçersin, makine de perdeyi gerektiği kadar uzun açık tutar. İki kare de aynı parlaklıkta. Makinenin üstündeki kadranda A ya da Av yazar.",
-       "w": "shot",
-       "shots": [
-        {
-         "scene": "kule",
-         "body": "ff",
-         "mode": "A",
-         "set": {
-          "f": 2.8,
-          "iso": 100
-         },
-         "cap": "Büyük delik, perde kısa açık"
-        },
-        {
-         "scene": "kule",
-         "body": "ff",
-         "mode": "A",
-         "set": {
-          "f": 16,
-          "iso": 100
-         },
-         "cap": "Küçük delik, perde uzun açık"
-        }
-       ]
-      },
-      {
        "t": "mission",
-       "h": "Kendi gözünle dene: iğne deliği",
-       "b": "Bir kartona iğneyle küçük bir delik aç. Aydınlık bir yerde dur.",
+       "h": "Bir dakikada dene: kendi diyaframın",
+       "b": "Aynanın karşısına geç, gözünün ortasındaki siyah noktaya bak.",
        "list": [
-        "Bu ekranı gözüne, yazılar bulanıklaşana kadar yaklaştır",
-        "Aynı uzaklıkta, kartonu gözüne dayayıp delikten bak",
-        "Yazılar keskinleşti ama karardı: küçük delik, küçük leke, az ışık"
-       ],
-       "tip": "Telefonların çoğunda diyafram sabittir. Telefonla arka planı bulanıklaştırmanın yolları sonraki derste."
+        "Işığı kapat, birkaç saniye bekle, sonra aç",
+        "Siyah nokta (göz bebeğin) küçülüyor: ışık çoğalınca delik daralıyor"
+       ]
       }
      ]
     },
@@ -637,70 +717,6 @@
      "tag": "Yap",
      "mins": 10,
      "steps": [
-      {
-       "t": "anlat",
-       "h": "Lensteki mm ne demek?",
-       "story": "mm",
-       "beats": [
-        {
-         "b": "Her lensin üstünde 24, 50, 85 gibi bir sayı yazar. Bu sayı lensin **ne kadar geniş bir alan gördüğünü** söyler. 24 mm çok geniş görür.",
-         "p": [
-          {
-           "scene": "kule",
-           "body": "ff",
-           "mode": "A",
-           "set": {
-            "f": 22,
-            "iso": 100,
-            "fl": 24,
-            "p": 1.3,
-            "tri": true
-           },
-           "cap": "24 mm"
-          }
-         ]
-        },
-        {
-         "b": "Yerinden kıpırdamadan 50 mm tak. Görülen alan daraldı; içindeki her şey kareyi doldurmak için büyüdü.",
-         "p": [
-          {
-           "scene": "kule",
-           "body": "ff",
-           "mode": "A",
-           "set": {
-            "f": 22,
-            "iso": 100,
-            "fl": 50,
-            "p": 1.3,
-            "tri": true
-           },
-           "cap": "50 mm, aynı yerden"
-          }
-         ]
-        },
-        {
-         "b": "85 mm: alan iyice dar, arkadaşın da kule de iyice büyük. 85 ve üstüne **uzun lens** denir.",
-         "p": [
-          {
-           "scene": "kule",
-           "body": "ff",
-           "mode": "A",
-           "set": {
-            "f": 22,
-            "iso": 100,
-            "fl": 85,
-            "p": 1.3,
-            "tri": true
-           },
-           "cap": "85 mm, aynı yerden"
-          }
-         ]
-        },
-        {
-         "b": "Telefonun arkasındaki kameralar da ayrı ayrı lenslerdir. 1× yaklaşık 26 mm, 3× yaklaşık 77 mm’lik bir lens gibi görür. Sayılar modele göre biraz değişir."
-        }
-       ]
-      },
       {
        "t": "anlat",
        "h": "Deliğe dokunmadan arkayı bulanıklaştır",
@@ -797,7 +813,7 @@
          ]
         },
         {
-         "b": "**3. Uzun lens tak.** Baştan beri 85 mm takılıydı. Aynı yerden 50 mm ile çekseydin lekeler küçük kalırdı: uzun lens her şeyi büyütür, lekeleri de.",
+         "b": "**3. Büyük mm kullan.** Zoom dersinden tanıdık: baştan beri 85 mm takılıydı. Aynı yerden 50 mm ile çekseydin lekeler küçük kalırdı.",
          "p": [
           {
            "scene": "portre",
@@ -1002,12 +1018,11 @@
       },
       {
        "t": "mission",
-       "h": "Bu hafta: arka planı uzaklaştır",
-       "b": "Telefonla, portre modu kapalı.",
+       "h": "Bir dakikada dene",
+       "b": "Bir fincanı telefonla iki kez çek.",
        "list": [
-        "Arkadaşını bir duvara yaslayıp çek",
-        "Duvardan beş adım uzaklaştır, aynı mesafeden yine çek",
-        "Ona iki adım yaklaş, bir daha çek; üç kareyi yan yana koy"
+        "Fincan duvarın dibindeyken",
+        "Fincanı masanın kenarına al, arkasında uzak bir şey olsun; aynı mesafeden çek"
        ]
       }
      ]
@@ -1067,9 +1082,25 @@
        ]
       },
       {
+       "t": "anlat",
+       "h": "Perde süresi nereden ayarlanır?",
+       "story": "kadranS",
+       "beats": [
+        {
+         "b": "Mod kadranını bu kez **S** harfine çevir. S, “shutter”, yani perde demek. Bazı makinelerde **Tv** yazar, aynı şeydir."
+        },
+        {
+         "b": "Aynı tekerlek artık perde süresini değiştiriyor. Diyaframı da makine ışığa göre kendisi ayarlıyor."
+        },
+        {
+         "b": "Telefonda kamera uygulamasının **Pro** (Profesyonel) modunda S satırı aynı işi yapar. Pro modu olmayan telefonlarda ücretsiz kamera uygulamaları bu ayarı açar."
+        }
+       ]
+      },
+      {
        "t": "fosh",
        "h": "Koşucuyu dondur",
-       "b": "Makine S modunda: perdenin süresini sen seçersin, diyaframı makine ayarlar. Koşucunun göğüs numarası okunsun.",
+       "b": "Kadran S’de. Koşucunun göğüs numarası okunsun.",
        "scene": "kosu",
        "goal": [
         "freeze"
@@ -1221,12 +1252,11 @@
       },
       {
        "t": "mission",
-       "h": "Musluğu dondur, musluğu akıt",
-       "b": "Bir musluğu aç ve akan suyu telefonla çek. Pro modu yoksa “uzun pozlama” ya da “canlı fotoğraf” efektini dene.",
+       "h": "Bir dakikada dene",
+       "b": "Elini telefonun önünde hızlıca salla ve iki kez çek.",
        "list": [
-        "1/1000 sn: damlalar havada asılı",
-        "Telefonu bir yere yasla, 1/4 sn: su ipek gibi",
-        "İki kareyi yan yana koy"
+        "Gündüz, pencerenin yanında: elin donar",
+        "Akşam, loş odada: elin iz bırakır. Işık azaldığı için telefon perdeyi daha uzun açık tuttu"
        ]
       }
      ]
@@ -1400,7 +1430,7 @@
       {
        "t": "info",
        "h": "Hangisini önce seçmeli?",
-       "b": "Akşamüstü, **M modu**: üç ayarı da sen seçersin. Fotoğrafın altındaki cetvel **ölçer**: 0 doğru ışık, eksi karanlık, artı fazla parlak. Bir fotoğrafçının sırasını adım adım izle.",
+       "b": "Akşamüstü. Kadranı **M** harfine (manuel) çevirdin: üç ayarı da sen seçersin. Fotoğrafın altındaki cetvel **ölçer**: 0 doğru ışık, eksi karanlık, artı fazla parlak. Bir fotoğrafçının sırasını adım adım izle.",
        "w": "order"
       },
       {
@@ -1439,7 +1469,7 @@
       {
        "t": "fosh",
        "h": "Üç ayar da senin",
-       "b": "Bulutlu bir gün, M modu. Koşucu keskin olsun, gren ISO 400’ü geçmesin, ölçer 0’a gelsin.",
+       "b": "Bulutlu bir gün, kadran M’de. Koşucu keskin olsun, gren ISO 400’ü geçmesin, ölçer 0’a gelsin.",
        "scene": "kosu",
        "goal": [
         "freeze",
@@ -1656,12 +1686,11 @@
       },
       {
        "t": "mission",
-       "h": "Bu hafta: titremeyi gör",
-       "b": "Telefonunla gece bir sokak lambasını iki kez çek. Sonra iki kareyi büyüterek karşılaştır.",
+       "h": "Bir dakikada dene",
+       "b": "Akşam, loş bir odada aynı eşyayı telefonla iki kez çek.",
        "list": [
-        "Bir kez elde, gece modunu kapatarak",
-        "Bir kez telefonu bir duvara ya da direğe yaslayarak",
-        "Büyüt: lamba çift mi, tek mi?"
+        "Bir kez kolunu uzatıp tek elle",
+        "Bir kez telefonu masaya ya da duvara yaslayarak; sonra ikisini büyütüp karşılaştır"
        ]
       }
      ]
@@ -1790,14 +1819,12 @@
       },
       {
        "t": "mission",
-       "h": "Bu hafta: ışık izi",
-       "b": "Gece, arabaların geçtiği bir yol. Telefonunu bir yere yasla ya da sehpaya tak.",
+       "h": "Bir dakikada dene",
+       "b": "Karanlık bir odada telefonu masaya yasla ve gece modunu aç.",
        "list": [
-        "Pro modda enstantaneyi 2–4 sn yap (yoksa “ışık izi” ya da “uzun pozlama” modunu dene)",
-        "ISO’yu en düşüğe al",
-        "Zamanlayıcıyla çek ve farlar geçerken bekle"
-       ],
-       "tip": "Gün batımından 20–40 dakika sonra (mavi saat) çekersen gökyüzü simsiyah değil lacivert çıkar."
+        "Çekim sürerken başka bir ışığı (anahtarlık feneri, ikinci telefon) kadrajda yavaşça gezdir",
+        "Fotoğrafta ışığın yolunu ara: iz çıktıysa perde uzun açık kalmış demek"
+       ]
       }
      ]
     }
@@ -2004,14 +2031,12 @@
       },
       {
        "t": "mission",
-       "h": "Bu hafta: ters ışık",
-       "b": "Pencerenin önünde, ışık arkasındayken birinin fotoğrafını telefonla üç kez çek.",
+       "h": "Bir dakikada dene",
+       "b": "Pencerenin önüne bir eşya koy, ışık arkasından gelsin.",
        "list": [
-        "Bir kez hiçbir şeye dokunmadan",
-        "Bir kez yüzüne dokunarak",
-        "Bir kez yüzüne beyaz bir kâğıtla ışık yansıtarak"
-       ],
-       "tip": "Üçünü yan yana koy: hangisinde hem yüz hem pencere seçilebiliyor?"
+        "Hiçbir şeye dokunmadan çek",
+        "Eşyaya dokunup yeniden çek: eşya aydınlandı, pencere beyazladı"
+       ]
       }
      ]
     },
@@ -2142,14 +2167,12 @@
       },
       {
        "t": "mission",
-       "h": "Bu hafta: sıkıştırmayı gör",
-       "b": "Arkasında uzakta bir bina, ağaç ya da dağ olan bir yerde birini iki kez çek.",
+       "h": "Bir dakikada dene",
+       "b": "Masaya bir fincan koy, arkasında uzakta bir eşya olsun.",
        "list": [
-        "1× lensle yaklaşarak",
-        "2× ya da 3× lensle, yüz aynı boyda olana kadar geri çekilerek",
-        "İki karede arka plandaki binanın boyunu karşılaştır"
-       ],
-       "tip": "Dijital zoom değil, telefonun ikinci lensini kullan."
+        "1× ile yaklaşıp çek",
+        "2× ya da 3× ile, fincan aynı boyda görünene kadar geri çekilip çek; arkadaki eşya büyüdü mü?"
+       ]
       }
      ]
     },
@@ -2367,16 +2390,12 @@
       },
       {
        "t": "mission",
-       "h": "Son ödev: beş kare",
-       "b": "Bu hafta, kursun her bölümünden bir kare. Her birinde önce hikâyeyi söyle, sonra ayarı seç.",
+       "h": "Bir dakikada dene",
+       "b": "Bugün gördüğün bir şeyi çek; ama basmadan önce kendine iki soru sor.",
        "list": [
-        "Odak: bir yüze dokunarak netle",
-        "Hareket: koşan bir çocuğu ya da kediyi dondur",
-        "Ters ışık: pencere önünde yüzü aydınlat",
-        "Derinlik: arka planı uzak bir portre, 2–3× lensle",
-        "Gece: sabitlenmiş telefonla ışık izi"
-       ],
-       "tip": "Beş kareyi bir ay sonra yeniden çek. Ayarları tahmin etmenin ne kadar hızlandığını göreceksin."
+        "Burada ne keskin olmalı? Oraya dokun",
+        "Arkası dikkat dağıtıyor mu? Yaklaş ya da konuyu arkadakinden uzaklaştır"
+       ]
       }
      ]
     }
