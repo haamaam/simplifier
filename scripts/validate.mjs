@@ -38,7 +38,7 @@ let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(ne
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
 const GORSEL = JSON.parse(readFileSync(new URL('../courses/gorsel/kaynak.json', import.meta.url), 'utf8'));
 const STORIES = { makine: 6, ayar: 3, net: 6, delik: 6, fsayi: 4, mm: 5, yakin: 3, kadran: 5, kadranS: 3, arka: 5, titre: 5, gece: 3, nd: 3, sarsinti: 2, gri: 4, yuru: 3, burun: 3, perde: 5, pan: 2, hiz: 4, kova: 6, durak: 4 };
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'fosh', 'fopick', 'fodx', 'anlat', 'parca', 'cift', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'fosh', 'fopick', 'fodx', 'anlat', 'parca', 'cift', 'takas', 'karar', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick']);
 const MODSRC = readdirSync(new URL('../src/mods/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => readFileSync(new URL('../src/mods/' + f, import.meta.url), 'utf8')).join('\n');
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', ...[...MODSRC.matchAll(/^W\.(\w+)=/gm)].map(m => m[1])]);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
@@ -756,7 +756,7 @@ function checkStep(where, s) {
       checkChess(where, s);
       break;
     case 'anlat': {
-      const kinds = new Set([...MODSRC.matchAll(/^ (\w+):\(x,a\)=>/gm)].map(m => m[1]));
+      const kinds = new Set([...MODSRC.matchAll(/^(?: (\w+):|ACT\.(\w+)=)\(x,a\)=>/gm)].map(m => m[1] || m[2]));
       if (!isStr(s.h)) err(where, 'anlat: h gerekli');
       if (s.story && !STORIES[s.story]) err(where, `anlat: bilinmeyen çizim "${s.story}"`);
       if (!Array.isArray(s.beats) || !s.beats.length || s.beats.some(b => !isStr(b.b))) { err(where, 'anlat: beats listesi'); break; }
@@ -766,6 +766,16 @@ function checkStep(where, s) {
         if (!s.story && !b.g && !b.a && i === 0) err(w, 'ilk adımda çizim ya da görsel yok');
         for (const [id, a] of Object.entries(b.a || {})) if (a) { if (a.k && !kinds.has(a.k)) err(w, `${id}: bilinmeyen oyuncu "${a.k}"`); if (a.k === 'resim' && !GORSEL[a.n]) err(w, `görsel yok: ${a.n}`); } });
       }
+      break;
+    case 'takas': {
+      if (!isStr(s.h) || !isStr(s.b) || !s.var || !s.ist || !Array.isArray(s.tez) || !Array.isArray(s.sol)) { err(where, 'takas: h, b, var, ist, tez, sol gerekli'); break; }
+      const H = { ...s.var };
+      s.sol.forEach(i => { const t = s.tez[i]; for (const k in t.al) { H[k] = (H[k] || 0) - t.al[k]; if (H[k] < 0) err(where, `takas çözümü: ${k} yetmiyor (${t.k})`); } for (const k in t.ver) H[k] = (H[k] || 0) + t.ver[k]; });
+      for (const k in s.ist) if ((H[k] || 0) < s.ist[k]) err(where, `takas çözümü ${k} hedefini tutmuyor`);
+      break; }
+    case 'karar':
+      if (!isStr(s.h) || !Array.isArray(s.d) || !s.d.length) { err(where, 'karar: h ve d gerekli'); break; }
+      s.d.forEach((d, i) => { checkText(`${where}.${i + 1}`, d.b); if (d.g && !GORSEL[d.g]) err(where, `görsel yok: ${d.g}`); if (!Array.isArray(d.o) || d.o.length < 2 || d.o.some(o => !isStr(o[0]) || !isStr(o[1]))) err(where, `karar ${i + 1}: en az iki seçenek, her birinin sonucu`); });
       break;
     case 'parca':
       if (!isStr(s.h)) err(where, 'parca: h gerekli');

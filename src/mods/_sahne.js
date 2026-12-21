@@ -100,3 +100,33 @@ W.kareler={html:s=>`<div class="dofw"><figure class="gfig"><div class="krb"><div
   const big=$('krb');big.style.cssText=`background-image:${url};background-size:${C*100}% ${Rw*100}%;aspect-ratio:${s.oran}`;
   const go=()=>{big.style.backgroundPosition=pos(i);K.forEach((k,j)=>k.setAttribute('aria-pressed',j===i));$('krt').innerHTML=`<b>Kare ${i+1}.</b> `+fmt(s.cap[i]);},stop=()=>{clearInterval(tm);tm=null;if($('kro'))$('kro').textContent='▶ Oynat';};
   on('kro',()=>{if(tm)return stop();$('kro').textContent='❚❚ Durdur';tm=setInterval(()=>{if(!$('krb'))return clearInterval(tm);i=(i+1)%(s.son||s.cap.length);go();},130);});go();}};
+/* a map whose regions are listed in HARITA[name] = {w,h,r:{id:{p:points,c,n,x,y}}}; a.on = ids shown in colour ('hepsi'), a.ad = show names */
+const HARITA={};
+ACT.harita=(x,a)=>{const M=HARITA[a.n];if(!M)return;const on=a.on==='hepsi'?Object.keys(M.r):String(a.on||'').split(' ');for(const k in M.r){const r=M.r[k];x.beginPath();r.p.split(' ').forEach((q,i)=>{const [u,v]=q.split(',');x[i?'lineTo':'moveTo'](u-M.w/2,v-M.h/2);});x.closePath();x.fillStyle=on.includes(k)?r.c:'#ddd3c0';x.fill();x.strokeStyle='#fffaf0';x.lineWidth=2/Math.max(1,(a.s||1)*0.7);x.stroke();}
+  if(a.ad)for(const k in M.r)if(on.includes(k)&&M.r[k].n)aT(x,M.r[k].n,M.r[k].x-M.w/2,M.r[k].y-M.h/2,a.z1||13,'#fff');};
+/* shop: a.n of 6 goods on the front shelf, a.g of 6 hidden behind the curtain (perde 0..1 open) */
+ACT.dukkan=(x,a)=>{aR(x,-105,-104,210,104,4,'#efe4cf');aP(x,a.c||'#8a3a2a',[[-112,-104],[112,-104],[100,-128],[-100,-128]]);aT(x,a.ad||'DÜKKÂN',0,-111,14,'#fff');const G=['#c98a45','#7a9a5a','#b0563a','#5b6b8c','#c9a24a','#8a5a7a'];
+  for(const Y of [-62,-28])aR(x,-96,Y,96,4,1,'#8a6a45');for(let i=0;i<6;i++)if(i<Math.round(a.n??0)){const X=-88+(i%3)*31,Y=i<3?-82:-48;aR(x,X,Y,22,20,3,G[i]);}
+  aR(x,8,-92,90,84,2,'#cfc0a4');for(let i=0;i<6;i++)if(i<Math.round(a.g??0))aR(x,16+(i%3)*27,-80+((i/3)|0)*34,22,24,2,G[i]);const p=a.perde??0;for(let i=0;i<5;i++)aR(x,8+i*18*(1-p),-94,18,88,1,i%2?'#7a4a5a':'#8a5a6a');if(a.t)aT(x,a.t,0,20,15);};
+ACT.sigara=(x,a)=>{const n=Math.round(a.n||1);for(let i=0;i<n;i++){const X=(i-(n-1)/2)*11;aR(x,X-4,-34,8,24,1,'#fdfaf2');aR(x,X-4,-12,8,12,1,'#d9963a');}if(a.t)aT(x,a.t,0,20,15);};
+ACT.duvar=(x,a)=>{const w=(a.w||200)*(a.k1??1),h=a.h||70;for(let r=0;r<h/14;r++)for(let i=-1;i<w/28;i++){const X=Math.max(0,i*28+(r%2)*14),X2=Math.min(w,i*28+(r%2)*14+26);if(X2>X)aR(x,X-(a.w||200)/2,-14*(r+1),X2-X,12,1,r%2?'#a8a49a':'#b8b4aa');}if(a.t)aT(x,a.t,0,20,15);};
+/* takas: barter until the goal is met. s.var {good:n}, s.ist {good:n}, s.mal {good:[emoji,name]}, s.tez [{k:who,al:{},ver:{},not}] */
+R.takas=s=>{let H,log,won=false,ad=0;const N=(k,n)=>`${s.mal[k][0]} ${n} ${s.mal[k][1]}`,L=o=>Object.entries(o).map(([k,n])=>N(k,n)).join(' + ');
+  const reset=()=>{H=Object.assign({},s.var);ad=0;log='';};reset();
+  const draw=()=>{const met=Object.entries(s.ist).every(([k,n])=>(H[k]||0)>=n);
+    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="tkb"><div><small>Elindekiler</small><b>${L(Object.fromEntries(Object.entries(H).filter(([,n])=>n>0)))||'hiçbir şey'}</b></div><div class="${met?'ok':''}"><small>Eve götürmen gereken</small><b>${L(s.ist)}</b></div></div>
+      <div class="tkl">${s.tez.map((t,i)=>{const can=Object.entries(t.al).every(([k,n])=>(H[k]||0)>=n);return `<button class="tk" data-i="${i}"${can?'':' disabled'}><b>${esc(t.k)}</b><span>${L(t.al)} <i>→</i> ${L(t.ver)}</span></button>`;}).join('')}</div><p class="note" id="tkn">${log}</p>`;
+    stage.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{if(won)return;const t=s.tez[+b.dataset.i];for(const k in t.al)H[k]-=t.al[k];for(const k in t.ver)H[k]=(H[k]||0)+t.ver[k];ad++;log=fmt(t.not||'');if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}draw();});
+    if(met&&!won){won=true;cur.tot++;cur.ok++;cur.xp+=20;cur.done++;upd();ding(1);bar({fb:{ok:true,t:`${ad} takasta tamam!`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});}
+    else if(!won){const stuck=!s.tez.some(t=>Object.entries(t.al).every(([k,n])=>(H[k]||0)>=n));bar({fb:stuck?{ok:false,t:'Elinde takas edecek bir şey kalmadı',x:fmt(s.ip||'Baştan başla, başka bir sıra dene.')}:null,alt:{l:'Baştan',on:()=>{reset();draw();}},main:{l:'Takasları dene',dis:true,on:()=>{}}});}};
+  s._auto=()=>{reset();for(const i of s.sol){const t=s.tez[i];for(const k in t.al)H[k]-=t.al[k];for(const k in t.ver)H[k]=(H[k]||0)+t.ver[k];ad++;}draw();};draw();};
+/* karar: you stand in someone's place. s.d [{b, g?|a?, o:[[label, reaction, next?]]}]; next = index (default: the following one), 'son' ends */
+R.karar=s=>{let i=0;const L=sahneList(s.d);s.d.forEach(d=>d.g&&imgGet(d.g));
+  const show=()=>{const d=s.d[i];cancelAnimationFrame(raf);
+    stage.innerHTML=`<p class="kicker">${esc(d.z||s.k||'Karar senin')}</p><h2 class="anh">${esc(s.h)}</h2>${d.g?`<figure class="gfig"><div class="gin" style="transform:none"><img src="${imgSrc(d.g)}" alt=""></div>${credit(d.g)}</figure>`:Object.keys(L[i]).length?'<div class="dofw anw"><canvas id="anc" width="480" height="290"></canvas></div>':''}<p class="ant" style="min-height:0">${fmt(d.b)}</p><div class="opts">${d.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>`;stage.scrollTop=0;
+    if($('anc')){const t0=performance.now(),lp=now=>{if(!$('anc'))return;raf=requestAnimationFrame(lp);const e=Math.max(0,(now-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,L,i,s.d,Math.min(1,e/0.9),e);};raf=requestAnimationFrame(lp);}
+    bar({main:{l:'Seç',dis:true,on:()=>{}}});
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=d.o[+b.dataset.k];stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===b);});const nx=o[2]??i+1,end=nx==='son'||nx>=s.d.length;
+      if(end){cur.xp+=20;cur.done++;upd();ding(1);}
+      bar({fb:{ok:true,n:1,t:o[3]||(end?'Böyle bitti':'Bunun üzerine…'),x:fmt(o[1])+(end&&s.ex?'<br><br>'+fmt(s.ex):'')},main:{l:end?'Devam':'Sonra ne oldu?',on:end?next:()=>{i=nx;show();}}});});};
+  s._auto=()=>{cur.xp+=20;cur.done++;bar({fb:{ok:true,t:'Tamam'},main:{l:'Devam',on:next}});};show();};

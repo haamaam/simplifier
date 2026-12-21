@@ -1,0 +1,46 @@
+"""Shared helpers for the course generators (courses/uret/<id>.py → courses/<id>.json).
+A(heading, beat, …)  one guided page. A beat is
+   T('sentence', id=dict(k='kisi',x=…,y=…), other=None, yeni=1)      actors (see src/mods/_sahne.js)
+   G('sentence', 'picture', [x,y,zoom], ['x,y,label'], …)            a real picture from courses/gorsel"""
+import json,os
+KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+def oku(id): return json.load(open(f'{KOK}/{id}.json',encoding='utf-8'))
+def A(h,*b): return dict(t='anlat',h=h,beats=list(b))
+def T(metin,/,yeni=0,sure=None,**a):
+  r=dict(b=metin)
+  if a:
+    # people are drawn a quarter larger than their plain size; speech bubbles move up with the heads
+    for v in a.values():
+      if v and v.get('k')=='kisi': v['s']=round(v.get('s',1)*1.25,2)
+      if v and v.get('k')=='balon': v['y']=max(46,v['y']-26)
+    r['a']=a
+  if yeni:r['yeni']=1
+  if sure:r['d']=sure
+  return r
+def G(b,g,z=None,*m):
+  r=dict(b=b,g=g)
+  if z:r['z']=z
+  if m:r['m']=[list(q) for q in m]
+  return r
+def S(q,o,ex): return dict(t='mcq',q=q,o=o,a=0,sh=1,ex=ex)          # first option is the right one
+def D(id,title,mins,*steps,tag='Öğren'): return dict(id=id,title=title,tag=tag,mins=mins,steps=list(steps))
+def karar(h,*d,ex='',k='Karar senin'):
+  for q in d:
+    for v in (q.get('a') or {}).values():
+      if v and v.get('k')=='kisi': v['s']=round(v.get('s',1)*1.25,2)
+  return dict(t='karar',h=h,k=k,d=list(d),ex=ex)
+def adimlar(c): return {l['id']:l['steps'] for u in c['units'] for l in u['lessons']}
+def yaz(id,units,**ust):
+  c=oku(id);c.update(ust);old=c['units'];out=[]
+  for i,(t,desc,ls) in enumerate(units): out.append(dict(id=(old[i]['id'] if i<len(old) and 'id' in old[i] else f'u{i+1}'),title=t,desc=desc,lessons=ls))
+  c['units']=out;open(f'{KOK}/{id}.json','w',encoding='utf-8').write(json.dumps(c,ensure_ascii=False,indent=1))
+  print(id,sum(len(u[2]) for u in units),'ders',sum(len(l['steps']) for u in units for l in u[2]),'adım')
+# short actor makers
+def kisi(x,y=235,/,**k): return dict(dict(k='kisi',x=x,y=y,s=1),**k)
+def yazi(x,y,t,z=18,c='#1d1d22',**k): return dict(k='yazi',x=x,y=y,t=t,z1=z,c=c,**k)
+def ok(x,y,x2,y2,t=None,**k):
+  r=dict(k='ok',x=x,y=y,x2=x2,y2=y2,**k)
+  if t:r['t']=t
+  return r
+def ob(k,x,y,/,**q): return dict(dict(k=k,x=x,y=y),**q)
+ZEMIN=dict(k='zemin',x=240,y=236,z=-5)

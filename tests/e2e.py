@@ -87,7 +87,7 @@ def answer(pg, s):
         click('#main')
     elif t == 'anlat':
         for _ in s['beats']: click('#main')
-    elif t == 'parca':
+    elif t in ('parca', 'takas', 'karar'):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}'); click('#main')
     elif t == 'fosh':
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
