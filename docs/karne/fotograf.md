@@ -1,0 +1,57 @@
+# Manuel fotoğraf: ışığı yönet (fotograf)
+Puanlar (1–10): Gerçek beceri 6 · Derinlik 4 · Görsel ve his 5 · Doğruluk ve dil 6 · Genel 5
+Karar: derinleştir. Kamera simülatörü doğru fikir ve kursun omurgası. Ama sadece pozlama üçgenini anlatıyor, 3–5 dakikalık derslerle 40 dakikada bitiyor, simülatörde de bokeh hatası var. Sınav görevleri aynı altı sahnenin tekrarı.
+
+## Acemi gözüyle
+- L00_S01: "Doğru cevap yok, sadece oyna" iyi bir başlangıç. Ama metin "kırmızı işaret 0'dayken" diyor, ölçerdeki işaret ise **mavi**. Acemi ilk ekranda neye bakacağını bilemiyor. Başlangıç değeri ölçeri −3'e dayamış, görüntü de neredeyse simsiyah. İlk temas "bozuk ekran" gibi görünüyor.
+- L00_S02: Ters çevrilen kartlar (Enstantane / Diyafram / ISO), az önce L00_S00'da okunan şeyin kopyası. Dokunup geçiliyor, düşünmek gerekmiyor.
+- L02_S01, L02_S02, L08_S02, L07_S03: Portre sahnesinde arka plan **f/16 ve f/11'de bile** yuvarlak bokeh lekeleriyle eriyik görünüyor. Acemi "f/1.8'e aç, arkaya bak" talimatını uyguluyor ama fark göremiyor. Diyaframın tek görsel kanıtı bozuk. L08_S02'deki geri bildirim ("f/11 ile arka plan hâlâ fazla net") ekrandaki resimle açıkça çelişiyor.
+- L08_S01, L08_S03, L07_S04: Sınav sahneleri bembeyaz, içeriği görünmeyen bir kareyle açılıyor. Sonra yanlış denemede 6–8 satırlık bir geri bildirim duvarı geliyor (L08_S03, L09_S02). Acemi ayar kaydırmak yerine metni okuyup söyleneni yapıyor.
+- L09_S01: "Doğum günü partisi, köpek pastanın etrafında koşuyor" deniyor ama ekranda pasta da parti de yok, aynı boş salon var. Hikâye ile görüntü uyuşmuyor. Altı sahne (koşu, salon, portre, manzara, gece, şelale) kurs boyunca 3–4 kez tekrar ediyor. 3. bölüm yeni bir şey göstermiyor.
+- L10_S00: Kurs bütün 3. bölümü "Tam manuel" sınavına ayırıyor, sonra "Profesyoneller çoğu zaman öncelikli modda çeker" diyor. Kartta "pozlama telafisi" geçiyor ama kurs bunu hiç öğretmedi. Acemi "neden 3 ders manuel çalıştım?" diye soruyor.
+
+## Uzman gözüyle
+- **Netleme hiç yok.** Gerçek hayatta bulanık fotoğrafın bir numaralı sebebi kaçan odak (yanlış nokta, AF-S/AF-C, odakla-yeniden-kadrajla). Kurs bulanıklığı sadece "hareket + süre" olarak öğretiyor. L01_S02'deki "Bulanıklık hep hareket + süre demektir" cümlesi yanlış bir genelleme.
+- **Alan derinliği sadece f sayısına bağlanmış.** Konuya uzaklık, odak uzaklığı, arka planın uzaklığı ve sensör boyutu anlatılmıyor. Son ödevde (L10_S04) "konuya yaklaş" deniyor ama bu hiç öğretilmedi. Telefonların neden doğal bokeh yapamadığı (küçük sensör) ve "portre modu"nun sahte bulanıklık olduğu, telefon kullanıcısı için en değerli bilgi; kursta yok.
+- **Gerçek çekimde kullanılan araçlar eksik:** otomatik ISO ile M modu (bugün spor ve düğün çekenlerin standardı), pozlama telafisi, ölçüm modları (spot/matris), sahne kenarındaki uyarı yanıp sönmeleri (blinkies), sağa pozlama (ETTR), RAW ve JPEG farkı, beyaz dengesi. Histogram dersi (L07) sadece "sağa yapışık = kötü" seviyesinde. Karlı sahne ve siyah kedi gibi histogramın "doğru ama kenarda" olduğu durumlar yok, oysa uzmanın ilk öğrettiği şey bu.
+- **"Elde 1/60" kuralı fazla basit** (L05_S02, L09_S00). Gerçek kural odak uzaklığına bağlı (1/odak uzaklığı) ve görüntü sabitleme bunu 3–5 durak kaydırıyor. Konu hareketi ile makine titremesi ayrımı da var ama yüzeysel.
+- **Derinlik ve "vay be" anı neredeyse sıfır.** Her şey ders kitabı seviyesinde. Muybridge'in 1878'de koşan atı (enstantanenin doğuşu), Daguerre'in 1838 Boulevard du Temple fotoğrafı (uzun pozlamada kalabalık yok olur, sadece ayakkabı boyatan adam kalır), f-durak dizisinin neden √2 ile ilerlediği, LED ışıkta hızlı enstantanede çıkan şeritler, rolling shutter: bunların hiçbiri yok.
+- Ders süreleri 3–5 dk (toplam ~40 dk). Hedef ders başına 8–12 dk. Her ders tek bir kaydırıcı görevi ve 1–2 soru; keen amatör için bir şey kalmıyor.
+
+## Yapay alıştırmalar
+- **L00_S02 (cards)**: Kelime kartını çevirmek beceri değil, aynı tanımların tekrarı. Gerçeği: aynı kareyi üç farklı bedelle çektiren ve üç sonucu yan yana koyan bir simülatör adımı ("hangisini paylaşırdın?").
+- **L00_S03, L01_S02, L06_S02 (camq)**: Yanlış şıklar saçma ("Köpek hareket ettiği için ışık dağıldı", "ISO 800 çizgileri siler", "f/1.8 farları küçültür"). Fotoğrafa bakmadan doğru cevap belli oluyor. Gerçeği: iki-üç gerçekçi kusurun karıştığı bir kare (hem odak kaçmış hem hafif hareket) ve kullanıcının kusurlu bölgeye dokunarak teşhis koyması.
+- **L01_S03**: Soru cevabı veriyor ("Makine diyaframı sonuna kadar açtı ama..."). Şık seçmek yerine kullanıcı S modunda 1/250'ye çıksın, ölçerin kırmızıya düştüğünü ve diyaframın f/1.8'de takıldığını kendisi görsün, sonra ISO'yu kendisi açsın.
+- **L02_S05**: Soru "ışık 4'te birine düştü" diye cevabı söylüyor, slider 1–8 arasında "4" bulunuyor. **L04_S03** de "(2 durak az ışık)" diyerek hesabı yapıyor. Gerçeği: sadece ayarları ver ("1/500 f/2.8 doğru; f/5.6'ya geçtin, enstantane ne olmalı?") ve cevap sayı değil, makinedeki kadranla seçilsin.
+- **L03_S01, L06_S03 (doğru/yanlış)**: "Sehpada parmakla basmak kareyi hiç etkilemez" gibi bilgi yoklaması. Gerçeği: sehpa açıkken simülatörde 2 sn zamanlayıcı düğmesi olsun; zamanlayıcı kullanılmadan 1/15'te çekilen kare hafif titremiş çıksın.
+- **L03_S04, L10_S01, L10_S03 (mcq)**: Doğru şık o kadar belli ki ("Telefonu duvara yaslar, kıpırdatmam" ve "Hızlıca çekip geçerim") düşünmek gerekmiyor. Gerçeği: pencere önü sahnesi simülatörde. Kullanıcı ekranda yüze dokunsun, parlaklık kaydırıcısını çeksin, pencerenin patladığını görsün, sonra açıyı değiştirme seçeneğini denesin.
+- **L08–L09 sınavları**: "Ölçer kapalı" deniyor ama yanlış denemede "yaklaşık 5,1 durak fazla parlak" yazılıyor. Ölçer geri bildirimden geri geliyor, histogram okuma becerisi çalışmıyor. Gerçeği: geri bildirimde durak sayısı verilmesin, sadece histogram ve "patlamış bölge" uyarısı gösterilsin.
+
+## Hatalar
+- **L00_S01**: "kırmızı işaret 0'dayken" yazıyor, ölçer işareti mavi. Düzeltme: metni "mavi işaret" yap ya da işareti kırmızı çiz.
+- **L00_S04**: Diyafram kilitli (f/1.8) ama yanlış denemede "diyaframı aç (küçük f sayısı)" öneriliyor. Düzeltme: geri bildirim kilitli kadranları önermesin.
+- **L01_S03**: "Bu, sıradaki dersin konusu" deniyor ama sıradaki ders Diyafram; ISO 4. ders. Düzeltme: "ISO dersinin konusu" yaz.
+- **L02_S01, L02_S02, L07_S03, L08_S02**: Portre sahnesinde arka plan bulanıklığı f sayısına göre değişmiyor ya da yetersiz değişiyor; f/16'da bile güçlü bokeh var. Kursun en önemli görsel hatası. Düzeltme: bulanıklık yarıçapı f sayısıyla orantılı olsun; f/11–16'da yapraklar seçilebilir netlikte görünsün.
+- **L02_S00**: "f/2.8, odak uzaklığının 2,8'de biri" cümlesi neyin 2,8'de biri olduğunu söylemiyor. Düzeltme: "f/2.8: delik çapı, odak uzaklığının 2,8'de biri".
+- **L05_S04 açıklaması**: "ND filtre gündüz uzun pozlamanın tek yolu budur" doğru değil. Polarize filtre (~1,5–2 durak), f/22'ye kısmak ve çok kare çekip ortalamak da yollar. Ayrıca soru f/16'nın sabit kalacağını söylemiyor; f/22 ile 2 durak da yeter. Düzeltme: "en pratik yolu" yaz, soruya "diyafram f/16'da kalsın" ekle.
+- **L01_S02 ve L06_S01 geri bildirimi**: "koşucu birkaç piksel yol aldı", "arabalar 5 piksel ilerledi" ifadeleri simülatörün iç dili, gerçek fotoğrafçılığa taşınmıyor. Düzeltme: "1/125'te koşucu yaklaşık 4 cm yol alır" gibi gerçek dünya birimleri kullan.
+- **L09_S02**: Hedef ışık izi (saniyeler), ama geri bildirim "Sehpa kullan ya da en az 1/60 seç" diyor; 1/60 ışık izi hedefiyle çelişiyor. Düzeltme: sadece "sehpayı aç" desin. Aynı ekranda hedef etiketleri alt panelin altında kesik kalıyor.
+- **L08_S01 ipucu**: "güneşli 16" kuralı ilk kez sınavın ipucunda geçiyor; öğretmeden soruluyor. Düzeltme: kuralı 4. derste (Durak) bir kartla öğret.
+- **L09_S01**: Metin pasta ve parti diyor, sahnede ikisi de yok. Düzeltme: sahneye pasta ve mum ekle (mum ışığı aynı zamanda gerçek bir az ışık kaynağı) ya da metni sahneye uydur.
+- **L10_S04**: "Pro modla ... f sayısını en küçüğe al" deniyor ama telefonların neredeyse hepsinde diyafram sabit, Pro modda değiştirilemez. L04_S05 de bu yüzden zaten sadece "S ve ISO" diyor. Düzeltme: "konuya çok yaklaş, arka planı uzak seç ya da portre modunu dene" yaz ve telefonda diyaframın sabit olduğunu bir kartta söyle.
+- **L00_S03 açıklaması**: "iç mekân güneşli parktan yaklaşık 250 kat karanlık" ~8 durak demek ve kabaca doğru. Ama bu oran odadan odaya çok değişir (100–1000 kat); "yüzlerce kat" demek daha güvenli.
+- **L03_S04**: "Titreme bulanıklığı hiçbir düzenlemeyle geri gelmez" bugün tam doğru değil (sınırlı yapay zekâ netleştirmesi var). "Neredeyse hiç kurtarılamaz" de.
+- **L07_S02, L07_S03, sınavlar**: Küçük histogram şeridinde siyah/beyaz eksen etiketi yok, açık bej zemin üstünde kontrastı düşük. Düzeltme: L07_S00'daki gibi "siyah / beyaz" etiketlerini ekle, kırpılan kenarı kırmızı çiz.
+- **L07_S01**: Kart sol kenara yapışan dağı (gömülen gölgeler) anlatıyor ama sadece sağa yapışık grafik gösteriyor. Düzeltme: ikinci bir sola yapışık grafik ekle.
+
+## En iyi anlar
+- Kamera simülatörünün kendisi (L01_S00, L03_S02, L05_S01, L06_S01): kadranlar gerçek durak matematiğiyle çalışıyor, öncelikli modlarda "A" etiketiyle makinenin seçtiği ayar gösteriliyor, sehpa düğmesi ve hedef etiketleri (Hareketi dondur / İpeksi su / Titremesiz) iyi fikir. Kurs bunun üstüne kurulmalı.
+- L03_S03: f/8 ve ISO 12800'lü karıncalı kare, sonra "diyaframı 4 durak aç, ISO'yu 16'ya böl" düşüncesi. Gerçek hayattaki doğru alışkanlığı (önce ISO'yu artırmak değil, ışığı başka yerden almak) öğretiyor.
+- L04_S05 ve L10_S04 görevleri: telefonun Pro modunda musluk suyunu 1/1000 ve 1/15 ile çekmek gerçek, yapılabilir ve beceriyi dünyaya taşıyan bir ödev.
+
+## Bu kurs nasıl harika olur?
+- **Yapıyı "bir çekim günü" gibi kur, kart→quiz ritmini bırak.** Her ders bir müşteri isteği olsun ("Düğünde loş salonda dans eden çift", "Kapadokya'da gündoğumu balonları", "Maçta kaleye giden forvet", "Karaköy'de gece trafiği", "Kar üstünde siyah köpek"). Kullanıcı önce çeksin, sonucu görsün, sonra kural tek bir kartla gelsin. Her dersin sonunda 3–4 karelik bir "kontak baskı" olsun; kullanıcı en iyi karesini seçip nedenini işaretlesin.
+- **Simülatörü genişlet: netleme ve alan derinliği.** Dokunarak odak noktası seçilsin. Konu uzaklığı ve odak uzaklığı kaydırıcısı eklensin (24 mm ve 85 mm farkı, arka plan sıkışması). Bokeh hatası düzeltilsin. "Odak kaçtı" ile "hareket bulanıklığı" ile "makine titremesi" karelerini ayırt etme oyunu, uzman seviyesinde gerçek bir teşhis becerisi.
+- **Gerçek çekim araçları:** Otomatik ISO ile M modu, pozlama telafisi kadranı (+/−), spot ve matris ölçüm farkını gösteren ters ışıklı portre ve kar sahnesi. Histogramda patlayan bölgeler vizörde yanıp sönsün (blinkies). Telefon katmanı da olsun: ekrana dokun-kaydır, gece modu sayacı, portre modunun saç kenarındaki sahte bulanıklık hatası.
+- **"Vay be" ve tarih anları, her biri simülatörde oynanabilir:** Muybridge 1878, at dört ayağını da yerden kaldırıyor mu? 1/1000'de dondur, gör. Daguerre 1838, 10 dakikalık pozlamada Paris bulvarı boş, sadece ayakkabı boyatan adam kalıyor. Kullanıcı ND filtreyle Eminönü kalabalığını "silsin". Picasso'nun 1949 ışıkla resmi. Robert Capa'nın bulanık D-Day kareleri neden kült? LED ışıkta 1/4000'de şerit çıkması.
+- **His:** Deklanşör sesi ve titreşimi, uzun pozlamada geri sayan halka, dönen diyafram yaprakları animasyonu, çekilen karenin film şeridine düşmesi. Her sahne kendi saatiyle (gündoğumu, mavi saat, öğle güneşi) ışık rengini değiştirsin, beyaz dengesi de böylece oyuna girsin.

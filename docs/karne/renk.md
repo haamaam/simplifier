@@ -1,0 +1,49 @@
+# Renk (renk)
+Puanlar (1–10): Gerçek beceri 4 · Derinlik 3 · Görsel ve his 4 · Doğruluk ve dil 6 · Genel 4
+Karar: derinleştir (karıştırma kabı, kontrast sürgüsü ve ampul sahnesi iyi araçlar, ama üstlerine kurulu içerik ince, tekrarlı ve 37 adımda bitiyor; bir amatöre yeni hiçbir şey öğretmiyor)
+
+## Acemi gözüyle
+- Her ders aynı kalıpta: bir karşılaştırma kartı, ardından aynı aracın 3–4 tekrarı, sonra bir çoktan seçmeli soru (L00_S01–S04 dört kez "X yap" kabı, L03_S01–S04 dört kez "X yap" sürgüsü). Üçüncü turda düşünmeden tıklıyorsun.
+- L03_S01–S04 ve L06_S02 boş tekrar: hedefler hep 0 ya da %100 (sarı = kırmızı+yeşil tam, beyaz = üçü tam, macenta, camgöbeği). Bir kere anlayınca geri kalanı mekanik. Ayrıca L03_S02'deki "beyaz yap" sorusunun cevabı, hemen önceki kartta (L03_S00) "Üçü birden beyaz olur" diye zaten verilmiş. Önce bilgiyi verip sonra aynı bilgiyi sormuş oluyor.
+- L01_S05'teki doğru/yanlış sorusu da aynı sorunda: "siyah yerine tamamlayıcı renkle koyult" bilgisi üç ekran önce L01_S00'da madde olarak yazılı. Düşündürmüyor, ezber yokluyor.
+- L04 (Okunur yazı) bilgi kartı olmadan başlıyor. 4,5 : 1 eşiği, "sadece büyük yazı" etiketinin ne demek olduğu ve kontrast oranının nasıl hesaplandığı ancak yanlış yaptıktan sonra geri bildirimde çıkıyor (L04_S00, 2. ekran). Bu, önce öğret sonra sor kuralına aykırı.
+- Ekranların alt yarısı neredeyse her adımda bomboş (L00_S00, L01_S00, L02_S00, L05_S00 bilgi kartları ve bütün karıştırma ekranları). Ders "telefonda form doldurma" gibi görünüyor, bir atölye gibi değil.
+- L00_S01'in 2. ekranı 1. ekranla birebir aynı: boş karışımla "Rengi tuttur" pasif kalıyor ve hiçbir geri bildirim yok. Kapların içinde "Bu oldu" düğmesi, altta da "Rengi tuttur" var. Hangisine basacağın belli değil.
+
+## Uzman gözüyle
+- Kurs çelişkili iki renk modelini çözmeden bırakıyor: L00_S04 "yazıcılar RYB değil CMY kullanır, daha temiz" diyor, ama L02'deki çark ve sınav sorusu L06_S01 ressamların RYB çarkı. Çark mavinin karşısına turuncuyu koyuyor; ışıkta ve CMY'de mavinin karşısında sarı, kırmızının karşısında camgöbeği var. Bir meraklı tam bu noktada "hangisi doğru?" diye sorar, kurs cevap vermiyor. Asıl "vay be" anı (iki çark da doğru, çünkü biri pigment geleneği, öbürü göz/ışık) burada kaçırılmış.
+- Renkte bir uygulayıcının ilk öğrettiği şey eksik: **değer** (açıklık–koyuluk). Ressamın "gözünü kıs" testi, gri tonlamada fotoğraf, "değer işi yapar, renk övgüyü alır" fikri yok. Kontrast dersi bunun en iyi giriş kapısı olabilirdi.
+- Algı tarafı tamamen yok. Eşzamanlı kontrast (aynı gri iki farklı zeminde farklı görünür, Albers), metamerizm (dükkânda tutan boya evde tutmaz), "elbise mavi-siyah mı beyaz-altın mı" (2015), beyaz dengesi ve kameranın Kelvin ayarı... Bunlar hem gerçek beceri, hem de amatörü şaşırtan konular.
+- Ampul dersinde en önemli pratik değer **CRI/Ra** (renk sadakati) hiç geçmiyor. Kelvin'i doğru seçip Ra 80 ampul alan kişi yine soluk ten rengi görür. Lümen sadece bir cümlede geçiyor; oda büyüklüğüne göre kaç lümen gerektiği öğretilmiyor.
+- Hiç tarih ya da insan yok. Newton'un prizması ve çarkı, Goethe'nin itirazı, Munsell, Pantone, mumya kahvesi, Tyros moru, Prusya mavisi, Paris yeşilinin zehri, Türk kırmızısı (Edirne kırmızısı) gibi konular "kült" ve hikâyeli içerikler. Kurs bunların hiçbirine değmiyor.
+- Kurs 7 ders ve 37 adım. Her ders "9 dk" diye etiketli, ama L04 ve L06 dörder adım ve 2–3 dakikada bitiyor. Ana sayfada (home.png) yazan "yaklaşık 61 dakika" gerçekçi değil.
+
+## Yapay alıştırmalar
+- L03_S01–S04, L06_S02 (RGB sürgüleri): hedef köşe değerlerde, yani sürgüleri uca çekmekle bitiyor. Bir beceri kurmuyor. Gerçek bir alıştırma: bir fotoğraftan alınmış ara ton (ten rengi, gün batımı, haki) hex/RGB ile tutturulur, ya da bir web sitesinin ana rengi verilip ondan %20 açık bir hover tonu yapılır.
+- L02_S01, S02, S04, S05, L06_S01 (çark): "karşıdakine dokun" geometri sorusu. Renk bilgisi gerekmiyor, çarkın şekli cevabı veriyor. Gerçek bir alıştırma: bir afiş ya da oda maketi üzerinde vurgu rengini seçtirmek. Kullanıcı mavi bir kanepe için yastık rengi seçer ve sonucu sahnede görür. Ya da kızarık bir ten fotoğrafına kapatıcı tonu sürükleyip nötrlenmeyi görür.
+- L04_S00–S02 (kontrast sürgüsü): tek sürgü var ve yön "daha açık" ya da "daha koyu" olarak hep belli. Sağa çekip yeşil yazıyı beklemek yeterli. Gerçek bir alıştırma: aynı zemine sınırlı bir paletten yazı rengi seçmek; marka rengini koruyarak zemini mi yazıyı mı değiştireceğine karar vermek; telefonu güneşte tutuyormuş gibi parlama filtresiyle test etmek; renk körü simülasyonuyla grafiği düzeltmek.
+- L05_S03 ilk madde (6500 K daha parlak mı): az önce bilgi kartında "parlaklığı lümen söyler" deniyor. Hemen ardından aynı bilgiyi soruyor. Gerçek bir alıştırma: iki gerçek ampul paketi gösterilir (lümen, K, Ra, watt yazılı), "bu mutfağa hangisi?" diye sorulur.
+- L01_S02 (beyaza koyuyu ekle): cevabı L01_S00'ın gövdesinde ve L01_S01'in açıklamasında zaten yazılı. Bunun yerine şu yapılabilir: kullanıcı ters sırayla karıştırmaya başladığında kaç kap boyanın boşa gittiğini sayaçla göster.
+
+## Hatalar
+- L04_S02 açıklaması: "Turuncu üstünde beyaz sadece 2,7 : 1. Siyah yaklaşık 8 : 1". #f47d20 için WCAG hesabı yaklaşık beyaz 2,9 : 1, siyah 7,3 : 1 çıkıyor. Ekran (%96 sürgüde) 2,5 : 1 gösteriyor. Üç sayı birbirini tutmuyor. Düzeltme: açıklamadaki sayıları araçtan üret, "yaklaşık 2,9" ve "yaklaşık 7,3; iki buçuk kattan fazla" yaz.
+- L03_S04 ve L06_S02 ipuçları: macenta için "daha açık, daha mavi" ipucu yanlış yönlendiriyor (kırmızı da tam açık olmalı). Camgöbeği için de yeşil hiç anılmıyor. L03_S03'te turuncu için "daha sarı" da siyahtan başlayan biri için anlamsız. Düzeltme: ipucunda hangi ışığın eksik ya da fazla olduğunu söyle ("kırmızı ışık az").
+- L03_S01–S04: büyük siyah önizleme ile "Üçü birden" etiketli küçük siyah kutu aynı şeyi gösteriyor. Hangisinin senin karışımın olduğu belli değil. Düzeltme: tek önizleme olsun, adı "Senin ışığın" olsun. Daha iyisi, sahnede üç spot ışığının üst üste bindiği bir görsel kullanmak.
+- L03_S05: "Ekranlarda beyaz piksel yoktur" ifadesi büyük ölçüde doğru, ama bazı OLED televizyonlarda (WRGB) beyaz alt piksel var. Düzeltme: "Telefon ekranlarında beyaz alt piksel yoktur".
+- L05_S03 ikinci madde: "farklı Kelvin değerinde ampuller duvarları lekeli gösterir" mutlak bir doğru olarak sorulmuş. Oysa iç mimaride katmanlı aydınlatmada bilerek farklı tonlar kullanılır. Tek kesin cevabı olan bir soru değil. Düzeltme: "Aynı tavandaki spotlarda farklı Kelvin kullanmak..." gibi daraltmak.
+- L05_S00 ölçeği: etiketler "2.000 K, 3.200, 5.000, 7.000 K" diye yazılmış; K birimi bazılarında var, bazılarında yok. Metnin andığı 2700, 4000 ve 6500 değerleri ölçekte işaretli değil. Düzeltme: bu üç değeri ölçeğe işaretle ve gerçek ışık rengiyle boya.
+- L00_S00: sağ kutunun simgesi 🟨 turuncu gibi görünüyor ve "sarı + mavi" yazısının üstünde yanıltıcı duruyor. Sol kutunun simgesi de pembe-kırmızı. Düzeltme: emoji yerine iki boya lekesi ve karışımın sonucunu çiz.
+- L04_S03: "renk körü" yerine "renk görme eksikliği" daha doğru, çünkü çoğu kişi renkleri görür ama karıştırır. Seçeneklerden biri ("gözü yorar, o kadar") cevabı belli ediyor; soruda yalnız iki seçenek var.
+- Karıştırma ekranları (L00_S01 vb.): yanlış denemede görünür bir geri bildirim yok. "Bu oldu" ile "Rengi tuttur" iki ayrı düğme olarak duruyor ve bu kafa karıştırıyor.
+
+## En iyi anlar
+- Karıştırma kabı (L00, L01, L06_S00) doğru bir fikir: elinle dokunup ölçü sayıyorsun. "Kahverengi kapta yok, elindekiyle yap" (L01_S03) ve "haki, ipucu yok" (L06_S00) gerçek bir boyacı problemi.
+- Kontrast sürgüsü ve canlı oran göstergesi (L04_S00–S02) gerçek bir tasarım aracının küçük bir kopyası. Turuncu üstüne beyaz yazının "sanıldığından zayıf" olması da doğru bir sürpriz.
+- Ampul sahnesi (L05_S01–S02): oda ışığının rengi sürgüyle değişiyor ve "yatak odası/masa" gibi somut bir bağlamı var. Kursun en çok gerçek hayata geçen kısmı bu.
+
+## Bu kurs nasıl harika olur?
+- **Yapı: bir boya atölyesi + bir ışık odası + bir göz laboratuvarı.** Dersler kart-test döngüsü yerine üç mekânda geçsin. Atölyede sürekli bir tuval olsun ve her ders bir resmi ilerletsin (gökyüzü, gölge, ten). Işık odasında bir oda maketi üzerinde üç spot ve bir ampul olsun. Göz laboratuvarında illüzyonlar ve renk körlüğü simülasyonu olsun.
+- **Merkez simülasyon: "Rengi eşle" (renk eşleme).** Gerçek bir fotoğraftan (duvar, ten, deniz) bir parça göster. Kullanıcı önce hangi boyalar gerektiğini, sonra açıklık ve doygunluk düzeltmesini yapar. Hata kör denemeyle değil, "çok sıcak", "çok doygun", "çok açık" gibi üç eksende geri bildirilir. Bu, duvar boyası alırken ya da resim yaparken doğrudan işe yarayan bir beceri.
+- **Algı dersi ("vay be"):** aynı gri karenin iki zeminde farklı görünmesi (sürükleyip birleştirince aynı çıkması), metamerizm (iki numune mağaza ışığında aynı, evde farklı), 2015'teki elbise tartışması ve nedeni, beyaz dengesi. Ampul dersi buraya bağlansın; CRI karşılaştırmasında aynı yüz Ra 80 ve Ra 95 altında gösterilsin.
+- **İki çarkın hikâyesi:** Newton'un yedi rengi ve çarkı, ressamların RYB'si, yazıcının CMY'si, ekranın RGB'si. Kullanıcı aynı mavinin karşısını üç çarkta bulsun ve neden farklı çıktığını görsün. Buna pigment tarihi eklensin: Tyros moru (binlerce salyangozdan bir gram boya), Prusya mavisinin kazayla bulunuşu, Paris yeşili ve arsenik, mumya kahvesi, Edirne kırmızısı. Bunlar kült konular ve her biri bir rengin neden değerli ya da tehlikeli olduğunu anlatıyor.
+- **His ve görsel:** her kap dokununca damla sesi ve titreşim versin, karışım kapta girdap animasyonuyla dönsün, ışık odasında spotlar duvara gerçekten renkli gölgeler düşürsün (kırmızı+yeşil ışıkta camgöbeği ve macenta gölgeler; bu başlı başına bir "vay be" deneyi). Kontrast dersi gerçek bir otobüs durağı ve menü sahnesinde güneş parlaması efektiyle sınansın.
