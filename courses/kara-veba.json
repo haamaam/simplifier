@@ -1,7 +1,7 @@
 {
  "id": "kara-veba",
  "title": "Kara Veba ve karantina",
- "sub": "1347’de gemilerle gelen bir salgın Avrupa’nın üçte birini öldürdü. Sebebini bilmeden onu durdurmanın yolunu buldular: beklemek. Salgının nasıl büyüdüğünü hesapla, limanda karantina süresini sen seç.",
+ "sub": "1347’de gemilerle gelen bir salgın Avrupa’nın üçte birini öldürdü. Nedenini bilmeden durdurmanın yolunu buldular: beklemek. Kenti sen yönet, limanda süreyi sen seç, Marsilya’da kararı sen ver.",
  "cat": "kultur",
  "icon": "🐀",
  "theme": "lacivert",
@@ -9,233 +9,547 @@
  "flag": true,
  "review": [
   {
-   "k": "1347",
-   "v": "Kırım’daki Kefe’den kaçan Cenevizli gemiler hastalığı Sicilya’ya, Messina’ya getirdi. Dört yılda Avrupa’nın üçte biri ile yarısı öldü."
+   "k": "Kara Veba nasıl bulaşıyordu?",
+   "v": "Ölen sıçanların pireleri insana geçiyordu; akciğere yerleşirse öksürükle de."
   },
   {
-   "k": "R",
-   "v": "Bir hastanın bulaştırdığı ortalama kişi: temas × gün × şans. 1’in üstünde salgın büyür, altında söner."
+   "k": "R sayısı",
+   "v": "Bir hastanın ortalama kaç kişiye bulaştırdığı. 1’in üstünde salgın büyür, altında söner."
   },
   {
-   "k": "Karantina",
-   "v": "Kuluçka süresi kadar beklemek: hasta olan, belirti vermeden şehre giremez. Ragusa 1377’de 30, Venedik 40 gün (quaranta)."
+   "k": "Karantina neden işe yarar?",
+   "v": "En uzun kuluçka süresi kadar bekleyince hasta olan belli olur. Yolda hasta çıkarsa sayaç yeniden başlar."
   },
   {
-   "k": "Yanlış teori, doğru önlem",
-   "v": "Sebebi “kötü hava” sandılar; ama hastaya yakın olanın hastalandığını gördüler. Ayırmak ve beklemek teoriden bağımsız işe yaradı."
+   "k": "“Karantina” sözcüğü",
+   "v": "İtalyanca kırk gün: quaranta giorni."
   },
   {
-   "k": "Ücretler",
-   "v": "İşçi azaldı, iş azalmadı: ücretler yükseldi. 1351’de İngiltere ücretleri dondurmaya çalıştı, tutmadı."
+   "k": "Gagalı doktor maskesi",
+   "v": "Kara Veba’dan yaklaşık 300 yıl sonra, 1600’lerde çıktı."
   },
   {
-   "k": "Bugün",
-   "v": "COVID’de 14 günlük karantina da aynı hesap: en uzun kuluçka süresi."
+   "k": "Salgından sonra ücretler",
+   "v": "İşçi azaldığı için yükseldi; 1351’de yasayla dondurmak tutmadı."
+  },
+  {
+   "k": "Marsilya 1720",
+   "v": "Kural vardı ama tüccar baskısıyla delindi; kentin yarısı öldü."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Salgın nasıl büyür?",
-   "desc": "Hastalık gemilerle geldi, kuşaktan kuşağa katlandı.",
+   "title": "Bölüm 1: Salgın",
+   "desc": "1347’de gemilerle geldi; önce ne olduğunu, sonra nasıl duracağını buldular.",
    "lessons": [
     {
      "id": "geldi",
      "title": "1347: Gemiler geldi",
-     "tag": "Öğren",
-     "mins": 7,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Ekim 1347, Messina",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1346",
-          "e": "🏰",
-          "t": "Kırım’da Kefe kuşatılır; hastalık şehre girer"
-         },
-         {
-          "y": "Eki 1347",
-          "e": "⛵",
-          "t": "Kaçan Ceneviz gemileri Sicilya’da, Messina’da"
-         },
-         {
-          "y": "1348",
-          "e": "🏙️",
-          "t": "Floransa, Paris, Londra"
-         },
-         {
-          "y": "1349–53",
-          "e": "❄️",
-          "t": "İskandinavya, sonra Rusya"
-         }
-        ]
-       },
-       "b": "Hastalık ticaret yollarından, limandan limana yayıldı. Dört yılda Avrupa’nın üçte biri ile yarısı öldü. Bu salgına sonradan **Kara Veba** dendi."
-      },
-      {
-       "t": "info",
-       "h": "İki yoldan bulaşır",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🐀",
-         "t": "Hıyarcıklı veba",
-         "items": [
-          "Fare piresi ısırır",
-          "Koltuk altı, kasık şişer"
-         ],
-         "tone": "warn"
-        },
-        "r": {
-         "e": "😷",
-         "t": "Akciğer vebası",
-         "items": [
-          "Öksürükle insandan insana",
-          "En ölümcülü"
-         ],
-         "tone": "bad"
-        }
-       },
-       "b": "Mikrobu ancak 1894’te Alexandre Yersin buldu. Yani insanlar beş yüz yıl boyunca vebayla sebebini bilmeden savaştı."
-      },
-      {
-       "t": "info",
-       "h": "Bir hasta kaç kişiye bulaştırır?",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "4",
-          "s": "günde temas"
-         },
-         {
-          "t": "5",
-          "s": "hastanın dolaştığı gün"
-         },
-         {
-          "t": "%10",
-          "s": "her temasta bulaşma şansı"
-         }
-        ],
-        "ops": [
-         "×",
-         "×"
-        ],
-        "res": {
-         "t": "R = 2",
-         "s": "her hasta 2 yeni hasta"
-        }
-       },
-       "b": "Bu sayıya **R** denir. Salgının bütün hikâyesi bu üç sayının çarpımında."
-      },
-      {
-       "t": "info",
-       "h": "R kuşaktan kuşağa katlanır",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "📈",
-         "t": "R = 2",
-         "items": [
-          "10 → 20 → 40 → 80 → 160"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "📉",
-         "t": "R = 0,5",
-         "items": [
-          "16 → 8 → 4 → 2 → 1"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "R 1’in üstündeyse her kuşak bir öncekinden büyük, altındaysa küçük. Salgını durdurmak için herkesi kurtarmak gerekmez: R’yi 1’in altına indirmek yeter."
-      },
-      {
-       "t": "vbgrow",
-       "h": "Tek bir önlem",
-       "b": "Bir kasabada salgın başladı. Hastalar hasta oldukları 6 gün boyunca çarşıda dolaşıyor. Önlemlerden birini seç: R 1’in altına insin, bedel şehrin dayanabileceğini aşmasın.",
-       "base": {
-        "c": 4,
-        "d": 6,
-        "p": 7.5
-       },
-       "budget": 3,
-       "ms": [
-        {
-         "n": "Hastayı ayrı bir eve al",
-         "e": "🏚️",
-         "f": "d",
-         "x": 0.3333333333333333,
-         "cost": 2
-        },
-        {
-         "n": "Şehir kapılarını kapat",
-         "e": "🚪",
-         "f": "c",
-         "x": 0.8,
-         "cost": 3
-        }
-       ],
-       "ex": "Hastanın dolaştığı gün 6’dan 2’ye indi, R 1,8’den 0,6’ya düştü. Kapıları kapatmak pahalı ve hastalık zaten içeride."
-      },
-      {
-       "t": "estimate",
-       "q": "Bir salgında R = 3. Tek bir hastayla başladı (0. kuşak). 5. kuşakta kaç yeni hasta olur?",
-       "min": 0,
-       "max": 500,
-       "step": 1,
-       "answer": 243,
-       "tol": 5,
-       "unit": "hasta",
-       "ex": "3 × 3 × 3 × 3 × 3 = 243. Altıncı kuşakta 729. Bir hastalığın “yavaş” başlayıp birden patlaması bu yüzden."
-      }
-     ]
-    },
-    {
-     "id": "onlem",
-     "title": "R’yi 1’in altına indir",
      "tag": "Yap",
      "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Üç kol",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "👥",
-          "t": "Temas",
-          "s": "çarşı, han, kalabalık"
-         },
-         {
-          "e": "📅",
-          "t": "Gün",
-          "s": "hasta ne kadar dolaşıyor"
-         },
-         {
-          "e": "🎲",
-          "t": "Şans",
-          "s": "pire, eşya, öksürük"
+       "t": "anlat",
+       "h": "Limana giren ölü gemiler",
+       "beats": [
+        {
+         "b": "Ekim 1347, Sicilya’nın Messina limanı. On iki Ceneviz gemisi yanaşıyor. İskelede bekleyenler güverteye çıkınca donup kalıyor.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#bfd3df"
+          },
+          "d": {
+           "k": "zemin",
+           "x": 240,
+           "y": 214,
+           "c": "#5f8aa0"
+          },
+          "g1": {
+           "k": "gemi",
+           "x": 110,
+           "y": 222,
+           "s": 1.3,
+           "f": {
+            "x": -80
+           },
+           "an": "salla"
+          },
+          "g2": {
+           "k": "gemi",
+           "x": 250,
+           "y": 226,
+           "s": 1.1,
+           "f": {
+            "x": 40
+           },
+           "an": "salla"
+          },
+          "r": {
+           "k": "zemin",
+           "x": 835,
+           "y": 196,
+           "c": "#c9b48e",
+           "h": 140,
+           "z": 2
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 430,
+           "y": 200,
+           "n": 5,
+           "w": 16,
+           "z": 3
+          }
          }
-        ]
-       },
-       "b": "Her önlem bu üç sayıdan birini küçültür. Hangisini, kaça mal olarak? Asıl soru bu."
+        },
+        {
+         "b": "Denizcilerin çoğu ölmüş, kalanların koltuk altında ve kasığında yumurta büyüklüğünde **siyah şişler** var. Kent gemileri hemen kovuyor. Ama artık geç.",
+         "a": {
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 120,
+           "x2": 150,
+           "y2": 120,
+           "w": 5,
+           "t": "gidin!"
+          }
+         }
+        },
+        {
+         "b": "Hastalık birkaç yıldır Asya’dan batıya geliyordu. 1346’da Kırım’daki Kefe’ye, 1347 yazında **İstanbul’a**, oradan gemilerle Sicilya’ya ulaştı.",
+         "g": "veb-harita",
+         "z": [
+          0.72,
+          0.5,
+          1.8
+         ]
+        },
+        {
+         "b": "Beyaz okları izle: önce limanlar, sonra ırmaklar ve yollar boyunca içeri. 1348’de Paris ve Londra, 1353’te Moskova.",
+         "g": "veb-harita",
+         "z": [
+          0.4,
+          0.45,
+          1.3
+         ]
+        },
+        {
+         "b": "Dört beş yılda Avrupa’nın üçte biri ile yarısı öldü. Belçika’nın Tournai kentinde olayı yaşayan bir rahibin yazmasından: tabut taşıyacak adam yetişmiyor.",
+         "g": "veb-tournai3"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Peki kim taşıyordu?",
+       "beats": [
+        {
+         "b": "Kimse bilmiyordu. Yanıtı beş yüz elli yıl sonra, 1894’te Hong Kong’da **Alexandre Yersin** buldu: gözle görülmeyen bir bakteri. Onu taşıyan da insan değildi.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "y": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sakal": 1,
+           "t": "Yersin"
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 130,
+           "w": 70,
+           "c": "#e9dcc0"
+          },
+          "b1": {
+           "k": "daire",
+           "x": 310,
+           "y": 115,
+           "w": 9,
+           "c": "#b5483a"
+          },
+          "b2": {
+           "k": "daire",
+           "x": 345,
+           "y": 140,
+           "w": 9,
+           "c": "#b5483a"
+          },
+          "b3": {
+           "k": "daire",
+           "x": 330,
+           "y": 165,
+           "w": 9,
+           "c": "#b5483a"
+          },
+          "b4": {
+           "k": "daire",
+           "x": 352,
+           "y": 105,
+           "w": 9,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Taşıyan bu: **sıçan piresi**, iki milimetre. Karnındaki koyu leke, emdiği kan. Mikrop midesini tıkar, pire doyamaz ve önüne çıkanı durmadan ısırır.",
+         "g": "veb-pire"
+        },
+        {
+         "b": "Zincir şöyle işler: önce sıçanlar hastalanıp ölür. Pireler aç kalır. Yanlarında kim varsa ona atlar: **insana**.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "s": {
+           "k": "sican",
+           "x": 100,
+           "y": 232,
+           "s": 1.3,
+           "olu": 1
+          },
+          "p": {
+           "k": "pirecik",
+           "x": 150,
+           "y": 190,
+           "an": "zipla",
+           "s": 1.3
+          },
+          "o": {
+           "k": "ok",
+           "x": 160,
+           "y": 170,
+           "x2": 300,
+           "y2": 150,
+           "dash": 1
+          },
+          "i": {
+           "k": "kisi",
+           "x": 360,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "evin sahibi",
+           "yuz": "saskin"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İkinci bir yol daha var. Mikrop akciğere yerleşirse hasta öksürdükçe karşısındakine bulaştırır. Bunda pireye gerek yok; daha hızlı ve neredeyse her zaman ölümcül.",
+         "a": {
+          "s": null,
+          "p": null,
+          "o": null,
+          "i": {
+           "x": 130,
+           "c": "#b5483a",
+           "yuz": "uzgun",
+           "t": "hasta"
+          },
+          "j": {
+           "k": "kisi",
+           "x": 340,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "komşusu"
+          },
+          "d1": {
+           "k": "daire",
+           "x": 200,
+           "y": 120,
+           "w": 5,
+           "c": "#b5483a",
+           "f": {
+            "x": 150
+           }
+          },
+          "d2": {
+           "k": "daire",
+           "x": 235,
+           "y": 132,
+           "w": 4,
+           "c": "#b5483a",
+           "f": {
+            "x": 150
+           }
+          },
+          "d3": {
+           "k": "daire",
+           "x": 262,
+           "y": 114,
+           "w": 4,
+           "c": "#b5483a",
+           "f": {
+            "x": 150
+           }
+          },
+          "d4": {
+           "k": "daire",
+           "x": 290,
+           "y": 126,
+           "w": 3,
+           "c": "#b5483a",
+           "f": {
+            "x": 150
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bir hasta kaç kişi hasta eder?",
+       "beats": [
+        {
+         "b": "Salgının kaderini tek bir sayı belirler. Diyelim her hasta, iyileşene ya da ölene kadar **iki** kişiye bulaştırıyor.",
+         "a": {
+          "a": {
+           "k": "kisi",
+           "x": 60,
+           "y": 200,
+           "s": 0.75,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "İkisi de ikişer kişiye. Dört, sekiz, on altı… Her basamak öncekinin iki katı. Başta kimse fark etmez, sonra bir hafta içinde mezarlık dolar.",
+         "a": {
+          "a": {
+           "x": 40
+          },
+          "b1": {
+           "k": "kisi",
+           "x": 130,
+           "y": 130,
+           "s": 0.69,
+           "c": "#b5483a"
+          },
+          "b2": {
+           "k": "kisi",
+           "x": 130,
+           "y": 250,
+           "s": 0.69,
+           "c": "#b5483a"
+          },
+          "c1": {
+           "k": "kisi",
+           "x": 220,
+           "y": 95,
+           "s": 0.62,
+           "c": "#b5483a"
+          },
+          "c2": {
+           "k": "kisi",
+           "x": 220,
+           "y": 155,
+           "s": 0.62,
+           "c": "#b5483a"
+          },
+          "c3": {
+           "k": "kisi",
+           "x": 220,
+           "y": 215,
+           "s": 0.62,
+           "c": "#b5483a"
+          },
+          "c4": {
+           "k": "kisi",
+           "x": 220,
+           "y": 275,
+           "s": 0.62,
+           "c": "#b5483a"
+          },
+          "d": {
+           "k": "kalabalik",
+           "x": 310,
+           "y": 180,
+           "n": 8,
+           "w": 11,
+           "c": "#b5483a"
+          },
+          "e": {
+           "k": "kalabalik",
+           "x": 420,
+           "y": 180,
+           "n": 16,
+           "w": 7,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Şimdi her hasta **yarım** kişiye bulaştırsın, yani iki hastadan yalnız biri birine. On altı, sekiz, dört, iki, bir. Salgın kendiliğinden söner.",
+         "a": {
+          "a": {
+           "k": "kalabalik",
+           "x": 80,
+           "y": 190,
+           "n": 16,
+           "w": 8,
+           "c": "#b5483a"
+          },
+          "b": {
+           "k": "kalabalik",
+           "x": 210,
+           "y": 190,
+           "n": 8,
+           "w": 11,
+           "c": "#b5483a"
+          },
+          "c": {
+           "k": "kalabalik",
+           "x": 300,
+           "y": 190,
+           "n": 4,
+           "w": 14,
+           "c": "#b5483a"
+          },
+          "d": {
+           "k": "kalabalik",
+           "x": 375,
+           "y": 190,
+           "n": 2,
+           "w": 16,
+           "c": "#b5483a"
+          },
+          "e": {
+           "k": "kalabalik",
+           "x": 435,
+           "y": 190,
+           "n": 1,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bu sayıya **R** denir. Sınır 1’dir: üstünde büyür, altında söner. Demek ki herkesi kurtarmak gerekmez; R’yi 1’in altına indirmek yeter.",
+         "a": {
+          "c": {
+           "k": "cizgi",
+           "x": 50,
+           "y": 150,
+           "x2": 430,
+           "y2": 150,
+           "dash": 1,
+           "c": "#1d1d22"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 400,
+           "y": 140,
+           "t": "R = 1",
+           "z1": 18,
+           "c": "#1d1d22"
+          },
+          "u": {
+           "k": "ok",
+           "x": 140,
+           "y": 140,
+           "x2": 140,
+           "y2": 50,
+           "w": 7,
+           "c": "#b5483a"
+          },
+          "yu": {
+           "k": "yazi",
+           "x": 140,
+           "y": 36,
+           "t": "büyür",
+           "z1": 20,
+           "c": "#b5483a"
+          },
+          "a": {
+           "k": "ok",
+           "x": 320,
+           "y": 160,
+           "x2": 320,
+           "y2": 250,
+           "w": 7,
+           "c": "#2f7d43"
+          },
+          "ya": {
+           "k": "yazi",
+           "x": 320,
+           "y": 276,
+           "t": "söner",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "R üç şeyin çarpımı: hasta günde kaç kişiye yaklaşıyor, kaç gün ortalıkta dolaşıyor, her yaklaşmada bulaşma ihtimali ne. Birini küçültürsen R küçülür.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "kaç kişi\nyanında?"
+          },
+          "x1": {
+           "k": "yazi",
+           "x": 168,
+           "y": 138,
+           "t": "×",
+           "z1": 26,
+           "c": "#b85a00"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 245,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "kaç gün\ndolaşıyor?"
+          },
+          "x2": {
+           "k": "yazi",
+           "x": 323,
+           "y": 138,
+           "t": "×",
+           "z1": 26,
+           "c": "#b85a00"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 400,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "bulaşma\nihtimali"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "vbgrow",
-       "h": "Bütçe sınırlı",
-       "b": "Bu sefer hastalık daha hızlı: R 3. Şehrin dayanabileceği bedel 4. Önlemleri birleştir.",
+       "h": "Kenti sen yönet",
+       "b": "Hastalık kapıda, R = 3. Kentin dayanabileceği bedel 4. Önlemleri birleştir, R’yi 1’in altına indir.",
        "base": {
         "c": 5,
         "d": 6,
@@ -280,104 +594,162 @@
         }
        ],
        "ex": "Hastayı ayırmak ve eşyalarını yakmak: R 0,84, bedel 3. Eşyayı yakmak pireleri de yok ediyordu. Dua alayı ise temas sayısını artırır."
-      },
-      {
-       "t": "info",
-       "h": "Ucuz olan bazen en etkilisi",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🚪",
-         "t": "Kapıları kapat",
-         "items": [
-          "Bedel 4",
-          "Temas ×0,8"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "🏚️",
-         "t": "Hastayı ayır",
-         "items": [
-          "Bedel 2",
-          "Gün ×0,4"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Bir önlemi seçerken iki şeye bakarsın: R’yi ne kadar küçültüyor, kime ne kadara mal oluyor."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "R’si 3 olan bir salgında temaslar yarıya inerse salgın söner.",
-         "v": false,
-         "ex": "3 × 0,5 = 1,5: hâlâ 1’in üstünde, sadece daha yavaş büyür. Bir kol yetmiyorsa ikincisi gerekir."
-        },
-        {
-         "s": "Kalabalık bir tören, hastalığın kendisi değişmese de R’yi büyütür.",
-         "v": true,
-         "ex": "Temas sayısı artar. Tören hastalığı değiştirmez, temas sayısını değiştirir."
-        }
-       ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Beklemek",
-   "desc": "Sebebini bilmeden işe yarayan önlem: karantina.",
-   "lessons": [
+    },
     {
      "id": "ragusa",
-     "title": "Ragusa 1377: Bekle ve gör",
+     "title": "Beklemeyi bulanlar",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Ragusa’nın kararı",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "⚓",
-        "t": "1377: Gelen herkes 30 gün şehir dışında bekler",
-        "s": "Ragusa, bugünkü Dubrovnik"
-       },
-       "b": "Ticaretle yaşayan bir liman şehri limanını kapatamazdı. Bunun yerine bekletmeyi seçti: hastalıklı bir yerden gelen gemiler, şehre girmeden önce şehrin dışında, bir adada ya da yakın bir kasabada 30 gün kaldı."
-      },
-      {
-       "t": "info",
-       "h": "Beklemek neden işe yarar?",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🦠",
-          "t": "Mikrobu kapmış ama hasta değil",
-          "s": "buna kuluçka denir"
-         },
-         {
-          "e": "⏳",
-          "t": "Beklerken belirti çıkar"
-         },
-         {
-          "e": "🛑",
-          "t": "Hasta şehre girmeden yakalanır"
+       "t": "anlat",
+       "h": "Kapatamayacağın bir liman",
+       "beats": [
+        {
+         "b": "Ragusa, bugünkü Dubrovnik. Ticaretle yaşayan küçük bir liman kenti. Limanı kapatsa açlıktan, açsa vebadan ölecek.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#cfe0e8"
+          },
+          "d": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "c": "#5f8aa0"
+          },
+          "kl": {
+           "k": "bina",
+           "x": 90,
+           "y": 232,
+           "h": 80,
+           "w": 130,
+           "c": "#d8c39a",
+           "cc": "#b0563a",
+           "t": ""
+          },
+          "y": {
+           "k": "yazi",
+           "x": 90,
+           "y": 130,
+           "t": "Ragusa",
+           "z1": 19,
+           "c": "#1d1d22"
+          },
+          "g": {
+           "k": "gemi",
+           "x": 330,
+           "y": 232,
+           "s": 1.2,
+           "an": "salla"
+          }
          }
-        ]
-       },
-       "b": "Bekleme, en uzun kuluçka süresini kapsıyorsa hiçbir hasta belirti vermeden geçemez."
+        },
+        {
+         "b": "1377’de kent meclisi dünyada ilk kez bilinen bir karar aldı: vebalı bir yerden gelen herkes, kente girmeden önce yakındaki bir adada **30 gün** bekleyecek.",
+         "a": {
+          "ad": {
+           "k": "daire",
+           "x": 330,
+           "y": 236,
+           "w": 52,
+           "c": "#8fae6a",
+           "z": -1
+          },
+          "g": {
+           "x": 420,
+           "s": 0.8
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 330,
+           "y": 214,
+           "n": 5,
+           "w": 14
+          },
+          "o": {
+           "k": "ok",
+           "x": 270,
+           "y": 190,
+           "x2": 170,
+           "y2": 190,
+           "dash": 1,
+           "t": "30 gün sonra"
+          }
+         }
+        },
+        {
+         "b": "Neden işe yarar? Mikrobu yeni kapmış biri birkaç gün boyunca **sapasağlam** görünür. Buna **kuluçka** denir. Kapıda baksan hiçbir şey anlamazsın.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 110,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "1. gün"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 240,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "3. gün"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 370,
+           "y": 235,
+           "s": 1.25,
+           "c": "#b5483a",
+           "yuz": "uzgun",
+           "t": "6. gün: hastalandı"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Ama beklerse hastalık kendini gösterir. En uzun kuluçka kadar bekleyip hâlâ sağlıklıysan, **taşımıyorsun** demektir.",
+         "a": {
+          "a": null,
+          "b": null,
+          "c": {
+           "x": 130,
+           "t": "adada kaldı"
+          },
+          "d": {
+           "k": "kisi",
+           "x": 350,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "kente girebilir"
+          },
+          "t": {
+           "k": "tik",
+           "x": 350,
+           "y": 70,
+           "w": 16
+          }
+         }
+        }
+       ]
       },
       {
        "t": "vbport",
-       "h": "Kaç gün bekletirsin?",
-       "b": "Bu hastalıkta kuluçka 2 ile 8 gün arası. Limana 40 gemi geldi; birkaçında hastalık olabilir ama hangisi olduğu belli değil. Karantinayı ayarla, sonra belirtilerin ne zaman çıktığını gör.",
+       "h": "Limanın sağlık memuru sensin",
+       "b": "Kuluçka 2 ile 8 gün arası. Limana gemiler geldi; birkaçında hastalık var ama hangisinde olduğu belli değil. Az bekletirsen kente girer, çok bekletirsen yük çürür.",
        "inc": [
         2,
         8
@@ -386,35 +758,101 @@
        "ex": "Biri limandan çıkmadan hemen önce hastalık kapmış olabilir; ona 8 gün gerekir. Karantina en uzun kuluçka süresi kadar olmalı."
       },
       {
-       "t": "info",
-       "h": "Denizde geçen günler de sayılır",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "en uzun kuluçka",
-          "s": "20 gün"
-         },
-         {
-          "t": "denizde geçen",
-          "s": "15 gün"
+       "t": "anlat",
+       "h": "Denizde geçen günler sayılır mı?",
+       "beats": [
+        {
+         "b": "Gemi yolda hiçbir limana uğramadıysa yolculuk da bir beklemedir. Kuluçka en çok 20 günse ve gemi 15 gündür denizdeyse, limanda **5 gün** yeter.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 190,
+           "h": 36,
+           "w": 400,
+           "c": "#d8cdb8"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 190,
+           "y": 190,
+           "h": 36,
+           "w": 300,
+           "c": "#5f8aa0"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 190,
+           "y": 178,
+           "t": "15 gün denizde",
+           "z1": 17,
+           "c": "#fff"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 390,
+           "y": 190,
+           "h": 36,
+           "w": 100,
+           "c": "#b85a00"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 390,
+           "y": 178,
+           "t": "5 gün",
+           "z1": 17,
+           "c": "#fff"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "en uzun kuluçka: 20 gün",
+           "z1": 18,
+           "c": "#1d1d22"
+          }
          }
-        ],
-        "ops": [
-         "−"
-        ],
-        "res": {
-         "t": "5 gün",
-         "s": "limanda bekleme"
+        },
+        {
+         "b": "Bir istisna var. Yolda biri hastalandıysa mikrop gemide dolaşıyor demektir. O zaman sayaç, **son hastadan** itibaren sıfırdan başlar.",
+         "a": {
+          "b": {
+           "x": 130,
+           "w": 180
+          },
+          "y1": {
+           "x": 130,
+           "t": "denizde"
+          },
+          "h": {
+           "k": "kisi",
+           "x": 235,
+           "y": 150,
+           "s": 0.75,
+           "c": "#b5483a",
+           "yuz": "uzgun"
+          },
+          "c": {
+           "x": 340,
+           "w": 220
+          },
+          "y2": {
+           "x": 340,
+           "t": "yeniden 20 gün"
+          },
+          "y3": {
+           "y": 50,
+           "t": "yolda hasta çıktı"
+          }
+         }
         }
-       },
-       "b": "Gemi yolda hiçbir limana uğramadıysa, yolculuk da bir bekleme sayılır. Ama yolda bir vaka çıktıysa ya da biri bir limanda hastalık kaptıysa sayaç son vakadan başlar."
+       ]
       },
       {
        "t": "vbport",
-       "h": "Uzun yoldan gelen gemiler",
-       "b": "Başka bir hastalık: kuluçka 2 ile 20 gün arası. Gemiler 12 gündür denizde, hiçbir limana uğramadılar. Limanda kaç gün yeter?",
+       "h": "Uzun yoldan gelenler",
+       "b": "Başka bir hastalık: kuluçka 2 ile 20 gün arası. Gemiler 12 gündür denizde, hiçbir limana uğramadılar ve yolda kimse hastalanmadı.",
        "inc": [
         2,
         20
@@ -424,85 +862,155 @@
        "ex": "20 − 12 = 8. Yolda belirti veren bir gemi olsaydı, onun sayacı son vakadan başlardı ve ayrıca tutulurdu."
       },
       {
-       "t": "info",
-       "h": "30 günden 40 güne",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⚓",
-         "t": "Ragusa, 1377",
-         "items": [
-          "30 gün: trentino"
-         ],
-         "tone": "plain"
+       "t": "anlat",
+       "h": "30’dan 40’a",
+       "beats": [
+        {
+         "b": "Venedik 1423’te bir adayı yalnızca hastalar için ayırdı: dünyanın ilk veba hastanelerinden biri. Fotoğraftaki uzun binalarda yüzlerce kişi kalırdı.",
+         "g": "veb-ada"
         },
-        "r": {
-         "e": "🏛️",
-         "t": "Venedik ve başka İtalyan limanları, 1400’ler",
-         "items": [
-          "40 gün: quaranta giorni",
-          "Venedik’in karantina adası 1423’te açıldı",
-          "Kelime İtalyanca “kırk”tan"
-         ],
-         "tone": "key"
+        {
+         "b": "İkinci bir adada da gemiler ve mallar bekletildi. Süre uzayıp **40 güne** çıktı. İtalyanca kırk gün: “quaranta giorni”. Bugün kullandığımız **karantina** sözcüğü buradan geliyor.",
+         "g": "veb-guardi"
         }
-       },
-       "b": "40’ın seçilmesinde bu sayının dinî anlamı da rol oynamış olabilir. Yüklerdeki pireler de uzun süre yaşayabildiği için yükler ayrıca havalandırıldı."
+       ]
       }
      ]
     },
     {
      "id": "teori",
-     "title": "Yanlış teori, doğru önlem",
-     "tag": "Yap",
+     "title": "Yanlış neden, doğru önlem",
+     "tag": "Öğren",
      "mins": 8,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Ne sanıyorlardı?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🌫️",
-         "t": "O zaman",
-         "items": [
-          "Bozuk, kötü kokulu hava",
-          "Yıldızların dizilişi",
-          "Tanrı’nın cezası"
-         ],
-         "tone": "plain"
+       "beats": [
+        {
+         "b": "Paris’in en ünlü hekimleri 1348’de rapor yazdı: üç gezegen bir araya gelmiş, **havayı bozmuştu**. Yani hastalık kötü kokan havadan bulaşıyordu.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#1f2740"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "c": "#3a4058"
+          },
+          "h": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b3a4a",
+           "sapka": "fotr",
+           "sc": "#4a2a34",
+           "el": 1
+          },
+          "p1": {
+           "k": "daire",
+           "x": 290,
+           "y": 70,
+           "w": 15,
+           "c": "#e8c37a"
+          },
+          "p2": {
+           "k": "daire",
+           "x": 335,
+           "y": 58,
+           "w": 10,
+           "c": "#d98a5a"
+          },
+          "p3": {
+           "k": "daire",
+           "x": 372,
+           "y": 72,
+           "w": 12,
+           "c": "#cfd6e0"
+          }
+         }
         },
-        "r": {
-         "e": "🔬",
-         "t": "Bugün",
-         "items": [
-          "Bir bakteri",
-          "Fare piresi",
-          "Öksürük damlası"
-         ],
-         "tone": "blue"
+        {
+         "b": "Bu kurama göre çiçek koklayan, ateş yakan, çan çalan korunurdu. Hiçbiri işe yaramadı. Ama aynı insanlar gözleriyle başka bir şey de gördüler.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "el": 1,
+           "t": "çiçek kokluyor"
+          },
+          "c": {
+           "k": "daire",
+           "x": 154,
+           "y": 118,
+           "w": 8,
+           "c": "#d9738a"
+          },
+          "b": {
+           "k": "carpi",
+           "x": 120,
+           "y": 60,
+           "w": 13
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Hastaya yaklaşan hastalanıyordu.** Nedenini yanlış bilseler de bu gözlem doğruydu. Hastayı ayırmak, eşyasını yakmak, geleni bekletmek hep buradan çıktı.",
+         "a": {
+          "a": {
+           "o": 0.3,
+           "t": ""
+          },
+          "b": null,
+          "c": null,
+          "h": {
+           "k": "kisi",
+           "x": 300,
+           "y": 235,
+           "s": 1.25,
+           "c": "#b5483a",
+           "yuz": "uzgun",
+           "t": "hasta"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 385,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "yuz": "saskin",
+           "t": "bakan"
+          },
+          "o": {
+           "k": "halka",
+           "x": 342,
+           "y": 170,
+           "w": 84,
+           "c": "#b5483a"
+          }
+         }
         }
-       },
-       "b": "Çoğu hekim hastalığın “kötü havadan” geldiğine inanıyordu. Bu yüzden bazı önlemler isabetliydi, bazıları boşa gitti."
-      },
-      {
-       "t": "info",
-       "h": "Gözlem teoriden önce gelir",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "👀",
-        "t": "Hastaya yakın olan hastalanıyor",
-        "s": "sebebini bilmesen de bu gözlem doğru"
-       },
-       "b": "Hastayı ayırmak, eşyasını yakmak, gelenleri bekletmek: hepsi bu gözleme dayanıyordu ve teori yanlış olsa da işe yaradı."
+       ]
       },
       {
        "t": "fmsort",
-       "q": "Önlem işe yaradı mı?",
-       "b": "R formülünü düşün: hangi sayıyı değiştiriyor?",
+       "q": "İşe yaradı mı?",
+       "b": "Dönemin gerçek önlemleri. Pireyi, sıçanı ve hastaya yaklaşmayı düşün.",
        "bins": [
         {
          "k": "down",
@@ -520,167 +1028,211 @@
        "items": [
         {
          "i": "🏚️",
-         "t": "Hastalar şehir dışındaki ayrı bir binaya alındı.",
+         "t": "Milano: hasta çıkan evin kapısı, içindekilerle birlikte örüldü.",
          "a": "down",
-         "ex": "Hastanın sağlam insanlarla geçirdiği gün azaldı.",
-         "no": "Hasta kaç gün başkalarıyla temas ediyor?"
+         "ex": "Acımasızdı ama hastaların dolaşmasını kesti. Milano birçok kente göre daha az kayıp verdi.",
+         "no": "Hasta artık kaç kişinin yanına gidebiliyor?"
         },
         {
-         "i": "🌸",
-         "t": "Kötü havaya karşı burna güzel kokulu çiçek ve otlar tutuldu.",
-         "a": "none",
-         "ex": "Koku bakteriyi ve pireyi durdurmaz. Hastalık havadaki kokudan gelmiyordu.",
-         "no": "Hastalık gerçekten kötü kokudan mı geliyordu?"
-        },
-        {
-         "i": "🔥",
-         "t": "Ölenlerin yatakları ve giysileri yakıldı.",
-         "a": "down",
-         "ex": "Yataktaki ve giysideki pireler de yandı.",
-         "no": "Pireler nerede yaşar?"
-        },
-        {
-         "i": "🚶",
-         "t": "Kendini kırbaçlayan tövbekâr kalabalıklar şehir şehir dolaştı.",
+         "i": "🐈",
+         "t": "Londra, 1665: “hastalık taşıyorlar” diye kediler ve köpekler toplanıp öldürüldü.",
          "a": "up",
-         "ex": "Kalabalık yolculuk muhtemelen temas sayısını artırdı ve hastalığı yeni şehirlere taşıdı.",
-         "no": "Kalabalık ve yolculuk temas sayısına ne yapar?"
+         "ex": "Kediler sıçanları avlıyordu. Sıçan azaltan azalınca işler büyük olasılıkla kötüleşti.",
+         "no": "Kediler ne avlar?"
         },
         {
          "i": "🔔",
-         "t": "Kötü havayı dağıtmak için kilise çanları gün boyu çalındı.",
+         "t": "Bozuk havayı dağıtmak için kilise çanları gün boyu çalındı.",
          "a": "none",
-         "ex": "Ses ne bakteriye ne pireye dokunur.",
-         "no": "Ses pireyi ya da bakteriyi etkiler mi?"
+         "ex": "Ses pireye de bakteriye de dokunmaz.",
+         "no": "Ses pireyi etkiler mi?"
         },
         {
-         "i": "⛵",
-         "t": "Hastalıklı limandan gelen gemi şehre girmeden 40 gün bekletildi.",
+         "i": "🏇",
+         "t": "Zenginler salgını duyunca kentten köşklerine kaçtı.",
+         "a": "up",
+         "ex": "Kaçanlardan biri kuluçkadaysa hastalık yeni bir köye gitti. Kaçan kurtulabilir ama salgın yayılır.",
+         "no": "Kaçanlardan biri hastalığı yeni kapmışsa?"
+        },
+        {
+         "i": "🔥",
+         "t": "Ölenlerin yatağı ve giysileri yakıldı.",
          "a": "down",
-         "ex": "Kuluçkadaki hastalar belirti verdi, şehre girmeden yakalandı.",
-         "no": "Beklerken gemideki hastaya ne olur?"
+         "ex": "Pireler kumaşın arasında haftalarca yaşar; onlar da yandı.",
+         "no": "Pireler nerede saklanır?"
+        },
+        {
+         "i": "🌿",
+         "t": "Burna sirkeli sünger ve güzel kokulu otlar tutuldu.",
+         "a": "none",
+         "ex": "Hastalık kokudan gelmiyordu.",
+         "no": "Hastalık gerçekten kokudan mı geliyordu?"
         }
        ]
       },
       {
-       "t": "info",
+       "t": "anlat",
+       "h": "Gagalı doktor gerçek mi?",
+       "beats": [
+        {
+         "b": "Kara Veba denince herkesin aklına bu gelir. Gaganın içine “kötü havayı” süzsün diye kokulu otlar konurdu. Peki 1348’de sokaklarda bunlar mı dolaşıyordu?",
+         "g": "veb-gaga"
+        },
+        {
+         "b": "**Hayır.** Bu kıyafet 1600’lerde, Kara Veba’dan yaklaşık üç yüz yıl sonra çıktı. Yine de tesadüfen biraz işe yarıyordu: baştan ayağa mumlu deri, piresiz bir doktor demekti.",
+         "g": "veb-gaga",
+         "z": [
+          0.6,
+          0.3,
+          1.7
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
        "h": "Korku suçlu arar",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "😨",
-          "t": "Korku"
-         },
-         {
-          "e": "🗣️",
-          "t": "Söylenti",
-          "s": "“kuyuları zehirlediler”"
-         },
-         {
-          "e": "🔥",
-          "t": "Katliam",
-          "s": "Strazburg, 1349"
-         }
-        ]
-       },
-       "b": "Birçok şehirde Yahudi toplulukları hastalığı yaymakla suçlandı ve öldürüldü. Suçlu bulmak salgını bir gün bile kısaltmadı; hastalık aynı hızla sürdü."
+       "beats": [
+        {
+         "b": "Bazıları Tanrı’nın kızdığına inandı. Binlerce kişi kendini kırbaçlayarak kentten kente yürüdü. Amaç affedilmekti; kalabalık muhtemelen hastalığı da yanında götürdü.",
+         "g": "veb-kirbac"
+        },
+        {
+         "b": "Bazıları ise suçlu aradı ve Yahudileri “kuyuları zehirlemekle” suçladı. 1349’da Strazburg’da yüzlerce, belki iki bin kişi yakıldı. Veba o kente **henüz gelmemişti bile**.",
+         "g": "veb-tournai"
+        },
+        {
+         "b": "Papa, “Yahudiler de aynı hastalıktan ölüyor” diyerek suçlamayı yalanladı; dinleyen az oldu. Suçlu bulmak salgını bir gün bile kısaltmadı.",
+         "g": "veb-tournai",
+         "z": [
+          0.62,
+          0.5,
+          1.4
+         ]
+        }
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "u3",
-   "title": "Bölüm 3: Salgından sonra",
-   "desc": "Az işçi, yüksek ücret; İstanbul’da karantina; bugüne aktarım.",
+   "id": "u2",
+   "title": "Bölüm 2: Sonrası",
+   "desc": "Hayatta kalanlar, kuralı delenler ve bugün.",
    "lessons": [
     {
      "id": "ucret",
-     "title": "Az işçi, yüksek ücret",
+     "title": "Hayatta kalanların pazarlığı",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "İş azalmadı, işçi azaldı",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "Salgından önce",
-          "v": 100,
-          "l": "100 işçi",
-          "tone": "plain"
-         },
-         {
-          "t": "Salgından sonra",
-          "v": 60,
-          "l": "~60 işçi",
-          "tone": "warn"
+       "t": "anlat",
+       "h": "Tarla aynı, insan yarısı kadar",
+       "beats": [
+        {
+         "b": "Salgın geçti. Tarlalar, değirmenler, hayvanlar yerinde duruyor. Ama köyün yarısı mezarda.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5,
+           "c": "#c9b46a"
+          },
+          "ev": {
+           "k": "ev",
+           "x": 90,
+           "y": 232
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 300,
+           "y": 236,
+           "n": 14
+          }
          }
-        ]
-       },
-       "b": "Tarlalar, hayvanlar, değirmenler aynı yerde duruyordu. Onları işleyecek insan ise azalmıştı. Rakamlar yuvarlak bir model."
-      },
-      {
-       "t": "vbwage",
-       "h": "Salgından önce hasat",
-       "b": "Sen bir toprak sahibisin; hasat için 10 işçi gerekiyor. Köylerde 200 işçi var. Komşu efendilerin verdiği ücretler aşağıda. En düşük kaç peniyle 10 işçi bulursun?",
-       "pool": 200,
-       "need": 10,
-       "rivals": [
-        {
-         "n": "Baron",
-         "w": 3,
-         "need": 40
         },
         {
-         "n": "Manastır",
-         "w": 2,
-         "need": 40
+         "b": "Salgından önce toprak sahibi rahattı: iş isteyen çoktu, beğenmeyen gidebilirdi, yerine on kişi hazırdı.",
+         "a": {
+          "l": {
+           "k": "kisi",
+           "x": 180,
+           "y": 235,
+           "s": 1.19,
+           "c": "#6b3a4a",
+           "sapka": "fotr",
+           "t": "toprak sahibi"
+          },
+          "k": {
+           "x": 350
+          },
+          "b": {
+           "k": "balon",
+           "x": 180,
+           "y": 86,
+           "t": "2 peni.\nBeğenmeyen gitsin!"
+          }
+         }
         },
         {
-         "n": "Kont",
-         "w": 4,
-         "need": 30
+         "b": "Şimdi hasat bekliyor, buğday dökülmek üzere. Üç toprak sahibi aynı işçinin peşinde. Pazarlık gücü ilk kez **işçinin** elinde.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5,
+           "c": "#c9b46a"
+          },
+          "i": {
+           "k": "kisi",
+           "x": 240,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a7a4a",
+           "sapka": "kasket",
+           "t": "işçi"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 70,
+           "y": 235,
+           "s": 1.12,
+           "c": "#6b3a4a",
+           "sapka": "fotr"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 400,
+           "y": 235,
+           "s": 1.12,
+           "c": "#3f5a6a",
+           "sapka": "fotr"
+          },
+          "b1": {
+           "k": "balon",
+           "x": 90,
+           "y": 92,
+           "t": "3 peni!"
+          },
+          "b2": {
+           "k": "balon",
+           "x": 390,
+           "y": 92,
+           "t": "4 peni!"
+          }
+         },
+         "yeni": 1
         }
-       ],
-       "min": 2,
-       "max": 6,
-       "step": 0.5,
-       "ex": "İşçi boldu: en düşük ücrete bile yetecek kadar insan vardı.",
-       "start": 5
-      },
-      {
-       "t": "info",
-       "h": "Kıtlık fiyatı yükseltir",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "👷",
-          "t": "İşçi azalır"
-         },
-         {
-          "e": "🤝",
-          "t": "Toprak sahipleri işçi kapışır"
-         },
-         {
-          "e": "💰",
-          "t": "Ücret yükselir"
-         }
-        ]
-       },
-       "b": "Mal azalınca fiyatı yükselir; emek de öyle. Bu sefer pazarlık gücü işçinin elindeydi."
+       ]
       },
       {
        "t": "vbwage",
-       "h": "Salgından sonra hasat",
-       "b": "Aynı efendiler, aynı ücretler. Ama artık köylerde yalnız 75 işçi kaldı. 10 işçiyi en düşük kaç peniyle bulursun?",
+       "h": "Hasadı kurtar",
+       "b": "Toprak sahibisin ve 10 işçi lazım. Köylerde eskiden 200 işçi vardı, şimdi 75. Komşularının verdiği ücretler aşağıda. En düşük kaç peniyle 10 kişi bulursun?",
        "pool": 75,
        "need": 10,
        "rivals": [
@@ -706,179 +1258,609 @@
        "ex": "3,5 peniyle Baron’un önüne geçtin. Artık hasatı tarlada çürüyecek olan o."
       },
       {
-       "t": "info",
-       "h": "Ücreti yasayla dondurmak",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1351",
-          "e": "📜",
-          "t": "İngiltere ücretleri salgın öncesi düzeyde dondurur"
-         },
-         {
-          "y": "1351’den sonra",
-          "e": "🏃",
-          "t": "İşçiler daha çok ödeyen efendiye gider"
-         },
-         {
-          "y": "1381",
-          "e": "🔥",
-          "t": "Vergiye karşı büyük köylü isyanı"
+       "t": "anlat",
+       "h": "Kral ücreti yasaklıyor",
+       "beats": [
+        {
+         "b": "İngiltere’de toprak sahipleri krala koştu. 1351’de yasa çıktı: ücretler salgından **önceki** düzeyde kalacak, fazlasını isteyen de veren de ceza alacak.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "k": {
+           "k": "kisi",
+           "x": 110,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a2c3a",
+           "sapka": "fotr",
+           "sc": "#c9a24a",
+           "t": "kral"
+          },
+          "b": {
+           "k": "belge",
+           "x": 260,
+           "y": 120,
+           "w": 110,
+           "h": 120,
+           "t": "YASA 1351",
+           "muhur": 1
+          },
+          "p": {
+           "k": "yazi",
+           "x": 260,
+           "y": 196,
+           "t": "",
+           "z1": 10,
+           "c": "#1d1d22"
+          }
          }
-        ]
-       },
-       "b": "Yasa ücreti düşük tutmaya çalıştı ama işçi az olduğu için efendiler gizlice fazlasını ödedi. Ücretler yükselmeye devam etti."
+        },
+        {
+         "b": "Tutmadı. İşçi az olduğu için toprak sahipleri gece gizlice fazlasını ödedi; ödemeyenin buğdayı tarlada kaldı. Yüzyılın sonunda işçinin alım gücü belirgin biçimde artmıştı.",
+         "a": {
+          "k": null,
+          "b": {
+           "x": 90,
+           "s": 0.8,
+           "o": 0.6
+          },
+          "a1": {
+           "k": "cubuk",
+           "x": 230,
+           "y": 225,
+           "h": 70,
+           "d": "önce",
+           "t": "1340’lar",
+           "c": "#8a8f96",
+           "w": 60
+          },
+          "a2": {
+           "k": "cubuk",
+           "x": 350,
+           "y": 225,
+           "h": 140,
+           "d": "sonra",
+           "t": "1400’ler",
+           "c": "#5f9f68",
+           "w": 60
+          }
+         }
+        },
+        {
+         "b": "1381’de yeni bir vergi bardağı taşırdı. Köylüler Londra’ya yürüdü. Atın üstündeki rahip John Ball’un sorusu dillerden düşmedi: “Âdem toprağı kazıp Havva yün eğirirken **efendi kimdi?**”",
+         "g": "veb-isyan"
+        },
+        {
+         "b": "İsyan kanla bastırıldı. Ama efendisine bağlı, toprağı bırakıp gidemeyen köylülük Batı Avrupa’da adım adım çözüldü. Doğu Avrupa’da ise tersi oldu: efendiler köylüyü toprağa daha sıkı bağladı.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 125,
+           "y": 110,
+           "w": 200,
+           "h": 110,
+           "t": "Batı Avrupa\nücretli işçi,\nkiracı köylü",
+           "c": "#dcefdf"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 355,
+           "y": 110,
+           "w": 200,
+           "h": 110,
+           "t": "Doğu Avrupa\ntoprağa bağlı\nköylü",
+           "c": "#f6d9cf"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "mcq",
-       "q": "Bir ülkede hemşire sayısı azaldı ama devlet hastaneleri ücreti sabit tutuyor. Büyük olasılıkla ne olur?",
+       "q": "Bir ülkede hemşire açığı var. Hastaneler maaşı artırmak yerine istifayı zorlaştıran bir kural koyuyor. 1351’i düşünürsen ne beklersin?",
        "o": [
-        "Hemşireler daha çok ödeyen özel hastanelere ya da başka ülkelere gider",
-        "Hemşireler aynı ücretle daha çok çalışır",
-        "Ücret sabit kaldığı için hiçbir şey değişmez"
+        "Hemşireler yurt dışına ya da başka mesleğe kayar, açık büyür",
+        "Kimse ayrılamayacağı için açık birkaç ayda kapanır",
+        "Maaş aynı kaldığı için hiçbir şey değişmez"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "1351’deki gibi: emek azken ücreti tutmak işçiyi tutmaz, başka yere gönderir."
+       "ex": "Az olanın fiyatını yasayla tutamazsın; başka bir kapıdan çıkıp gider. 1351’de de işçiler gece başka köye geçti."
       }
      ]
     },
     {
-     "id": "istanbul",
-     "title": "İstanbul’da karantina",
-     "tag": "Öğren",
-     "mins": 7,
+     "id": "marsilya",
+     "title": "Kuralı delen gemi",
+     "tag": "Yap",
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Veba gitmedi",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1347",
-          "e": "⛵",
-          "t": "Kara Veba İstanbul’a da ulaşır"
-         },
-         {
-          "y": "1400–1800",
-          "e": "🔁",
-          "t": "Veba her birkaç on yılda bir geri döner"
-         },
-         {
-          "y": "1838",
-          "e": "⚓",
-          "t": "Osmanlı’da karantina kurulur"
+       "t": "anlat",
+       "h": "Marsilya, 1720",
+       "beats": [
+        {
+         "b": "Üç yüz yıl sonra karantina düzenli bir kurum; Marsilya’nın limanı Avrupa’nın en sıkılarından. 25 Mayıs 1720’de bir gemi yanaşıyor: **Grand-Saint-Antoine**. Ambarında bir servet değerinde ipek ve pamuk.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#cfe0e8"
+          },
+          "d": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "c": "#5f8aa0"
+          },
+          "g": {
+           "k": "gemi",
+           "x": 240,
+           "y": 240,
+           "s": 1.8,
+           "an": "salla",
+           "f": {
+            "x": 520
+           }
+          }
          }
-        ]
-       },
-       "b": "Avrupa’nın birçok limanı karantinayı 1400’lerde kurmuştu. Osmanlı bunu 1838’de yaptı ve işi yönetmesi için bir karantina meclisi oluşturdu."
-      },
-      {
-       "t": "info",
-       "h": "Karantinaya kim itiraz eder?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "📦",
-         "t": "Tüccar",
-         "items": [
-          "Yükü bekler, para kaybeder",
-          "“Gemim temiz!”"
-         ],
-         "tone": "warn"
         },
-        "r": {
-         "e": "🏙️",
-         "t": "Şehir",
-         "items": [
-          "Bir hasta yeni bir salgın başlatır"
-         ],
-         "tone": "blue"
+        {
+         "b": "Doğu Akdeniz’den geliyor. Yolda dokuz kişi ölmüş, biri geminin hekimi. Bir İtalyan limanı onu içeri almamış.",
+         "a": {
+          "m": {
+           "k": "kutu",
+           "x": 240,
+           "y": 46,
+           "w": 260,
+           "h": 44,
+           "t": "yolda ölen: 9 kişi",
+           "c": "#f6d9cf"
+          }
+         }
+        },
+        {
+         "b": "Bunlar o gemiden kalanlar. Salgından sonra yakılıp batırıldı; dalgıçlar 1978’de batığını buldu. Makaralar, denizcilerin pipoları, bir kaşık.",
+         "g": "veb-gemi"
         }
-       },
-       "b": "Her bekleme günü birilerine para kaybettirir. Bu yüzden süre gerektiği kadar olmalı, fazlası değil."
+       ]
       },
       {
-       "t": "vbport",
-       "h": "İskenderiye’den gelenler",
-       "b": "Mısır’dan gelen gemilerde veba şüphesi var. Bu hastalıkta kuluçka 2 ile 10 gün arası. Gemiler yolda 3 gün geçirdi ama Rodos’ta limana uğradılar. Limanda kaç gün bekletirsin?",
-       "inc": [
-        2,
-        10
+       "t": "karar",
+       "h": "Limanın sağlık görevlisi",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "25 Mayıs",
+         "b": "Kaptan belgelerini uzatıyor. Ölümlerin nedeni “kötü yiyecekten gelen ateş” diye yazılmış. Kural açık: yolda ölüm varsa gemi ıssız adaya gider, tam karantina.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#cfe0e8"
+          },
+          "d": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "c": "#5f8aa0"
+          },
+          "g": {
+           "k": "gemi",
+           "x": 360,
+           "y": 240,
+           "s": 1.4,
+           "an": "salla"
+          },
+          "i": {
+           "k": "zemin",
+           "x": -300,
+           "y": 222,
+           "c": "#c9b48e",
+           "h": 140,
+           "z": 1
+          },
+          "k": {
+           "k": "kisi",
+           "x": 80,
+           "y": 224,
+           "s": 1.25,
+           "c": "#3f5a6a",
+           "ceket": 1,
+           "t": "sen",
+           "z": 2
+          },
+          "b": {
+           "k": "belge",
+           "x": 190,
+           "y": 110,
+           "t": "TEMİZ",
+           "muhur": 1
+          }
+         },
+         "o": [
+          [
+           "Issız adaya gönder",
+           "Doğrusu buydu. Gerçekte gemi önce adaya yönlendirildi, birkaç gün sonra “hatırlı kişiler” araya girdi ve liman girişine alındı."
+          ],
+          [
+           "Belge temiz diyor, limana al",
+           "Gerçekte de böyle oldu: gemi birkaç gün içinde liman girişine alındı."
+          ]
+         ]
+        },
+        {
+         "z": "Haziran",
+         "b": "Gemiden mal taşıyan üç hamal ölüyor. Cerrah “yaşlılıktan” diyor. Tüccarlar kapında: temmuzda büyük fuar var, kumaş yetişmezse batacaklar. Malların bir kısmı **belediye yöneticisinin**.",
+         "a": {
+          "b": null,
+          "g": {
+           "x": 410,
+           "s": 1
+          },
+          "t": {
+           "k": "kisi",
+           "x": 250,
+           "y": 228,
+           "s": 1.25,
+           "c": "#6b3a4a",
+           "sapka": "fotr",
+           "z": 2,
+           "t": "tüccar"
+          },
+          "bl": {
+           "k": "balon",
+           "x": 250,
+           "y": 60,
+           "t": "Fuar kaçıyor!",
+           "z": 3
+          }
+         },
+         "o": [
+          [
+           "Kumaşlar karantinada kalsın",
+           "Bunu savunanlar oldu ama baskı ağır bastı: değerli kumaşlar erkenden kente bırakıldı. Pireler de."
+          ],
+          [
+           "İpekleri bırak, pamuk beklesin",
+           "Gerçekte tam bu yapıldı. “Değerli mal zarar görmesin” dendi. Pireler hangisinin değerli olduğunu bilmiyordu."
+          ]
+         ]
+        },
+        {
+         "z": "9 Temmuz",
+         "b": "Eski mahallede bir çocuk, koltuk altında şişle ölüyor. İki doktor sana gelip açıkça söylüyor: “Bu **veba**.” Duyurursan ticaret durur, kent paniğe kapılır.",
+         "a": {
+          "t": null,
+          "bl": null,
+          "g": {
+           "x": 440,
+           "s": 0.8
+          },
+          "d1": {
+           "k": "kisi",
+           "x": 230,
+           "y": 228,
+           "s": 1.25,
+           "c": "#33353d",
+           "sapka": "fotr",
+           "z": 2
+          },
+          "d2": {
+           "k": "kisi",
+           "x": 310,
+           "y": 228,
+           "s": 1.25,
+           "c": "#4a4f5a",
+           "z": 2,
+           "t": "doktorlar"
+          },
+          "bl2": {
+           "k": "balon",
+           "x": 270,
+           "y": 60,
+           "t": "Bu veba.",
+           "z": 3
+          }
+         },
+         "o": [
+          [
+           "Hemen duyur, kenti kapat",
+           "Doktorlar bunu istedi. Yönetim ise günlerce “ateşli bir hastalık” dedi. Ağustosta günde bin kişi ölüyordu.",
+           "son",
+           "Olması gereken buydu"
+          ],
+          [
+           "Panik olmasın, bekle",
+           "Yönetim de bekledi ve günlerce “ateşli bir hastalık” dedi. Ağustosta günde bin kişi ölüyordu.",
+           "son",
+           "Aynısı oldu"
+          ]
+         ]
+        }
        ],
-       "max": 30,
-       "ex": "Rodos’ta biri hastalık kapmış olabilir: denizde geçen günler sayılmaz. En uzun kuluçka, 10 gün."
+       "ex": "Kural vardı, ada vardı, uyaran da vardı. Delik kuralda değil, onu uygulayanlardaydı."
       },
       {
-       "t": "info",
-       "h": "Sonrası",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "📉",
-        "t": "1838’de karantina kurulduktan sonra İstanbul’da büyük bir veba salgını görülmedi",
-        "s": "tarihçiler karantinanın payını tartışır"
-       },
-       "b": "Hijyen, ticaret yollarındaki değişim ve karantina birlikte etkili oldu. Hangisinin ne kadar etkili olduğu hâlâ tartışılıyor."
+       "t": "anlat",
+       "h": "Bedeli",
+       "beats": [
+        {
+         "b": "Ressam **Michel Serre** o yaz kentte kaldı, ölüleri kaldıran ekiplere yardım etti, sonra gördüğünü çizdi. 90 bin kişilik kentin yaklaşık yarısı öldü.",
+         "g": "veb-serre"
+        },
+        {
+         "b": "Mahkûmlar kürekle ceset topluyor; karşılığında özgürlük sözü verilmişti. Çoğu birkaç gün içinde kendisi öldü.",
+         "g": "veb-marsilya",
+         "z": [
+          0.3,
+          0.72,
+          2
+         ]
+        },
+        {
+         "b": "Fransa bölgeyi kapattı, iki metrelik taş bir **veba duvarı** ördürdü, geçmeye çalışanı vurdu. Salgın ülkeye yayılmadı. Batı Avrupa’daki son büyük veba buydu.",
+         "g": "veb-marsilya2"
+        }
+       ]
       }
      ]
     },
     {
      "id": "bugun",
-     "title": "Bugüne aktar",
+     "title": "İstanbul’dan bugüne",
      "tag": "Yap",
      "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "1377 ile 2020",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⚓",
-         "t": "1377",
-         "items": [
-          "Karantina: 30–40 gün",
-          "Hastayı ayırmak",
-          "Çarşıyı kapatmak"
-         ],
-         "tone": "plain"
+       "t": "anlat",
+       "h": "İstanbul’da karantina",
+       "beats": [
+        {
+         "b": "Veba İstanbul’a yüzyıllarca tekrar tekrar geldi. 1838’de II. Mahmud karantinayı kurdu ve yönetmesi için bir meclis oluşturdu; içinde yabancı ülkelerin temsilcileri de vardı.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#d8e4ea"
+          },
+          "d": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "c": "#5f8aa0"
+          },
+          "c": {
+           "k": "cami",
+           "x": 130,
+           "y": 236,
+           "s": 1.1
+          },
+          "g": {
+           "k": "gemi",
+           "x": 360,
+           "y": 240,
+           "s": 1.1,
+           "an": "salla"
+          }
+         }
         },
-        "r": {
-         "e": "🏥",
-         "t": "2020",
-         "items": [
-          "Karantina: 14 gün",
-          "İzolasyon",
-          "Uzaktan çalışma, maske"
-         ],
-         "tone": "blue"
+        {
+         "b": "Tepki büyüktü. Kimi “kaderden kaçılmaz” dedi, kimi kadınların muayene edilmesine karşı çıktı, tüccar da bekleyen malına yanıyordu.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 100,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6a7a4a",
+           "sakal": 1
+          },
+          "b": {
+           "k": "kisi",
+           "x": 240,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a3a",
+           "sakal": 1
+          },
+          "e": {
+           "k": "kisi",
+           "x": 380,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b3a4a",
+           "t": "tüccar"
+          },
+          "b1": {
+           "k": "balon",
+           "x": 110,
+           "y": 86,
+           "t": "Kader bu."
+          },
+          "b3": {
+           "k": "balon",
+           "x": 375,
+           "y": 86,
+           "t": "Malım çürüyor!"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yanıt aynı kaynaktan geldi. Bir hadis hatırlatıldı: “Bir yerde veba varsa oraya girmeyin; bulunduğunuz yerdeyse **oradan çıkmayın**.” Şeyhülislam karantinanın dine uygun olduğunu açıkladı.",
+         "a": {
+          "b": {
+           "c": "#f4efe2",
+           "sapka": "esarp",
+           "sc": "#f4efe2",
+           "t": "şeyhülislam"
+          },
+          "b1": null,
+          "b3": null,
+          "b2": {
+           "k": "balon",
+           "x": 240,
+           "y": 86,
+           "t": "Girmeyin, çıkmayın."
+          }
+         }
+        },
+        {
+         "b": "O tarihten sonra İstanbul’da büyük bir veba salgını görülmedi. Karantinanın payı ne kadar, tarihçiler hâlâ tartışıyor; temizlik ve ticaret yolları da değişmişti.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "c": {
+           "k": "cami",
+           "x": 240,
+           "y": 236,
+           "s": 1.3
+          },
+          "t": {
+           "k": "tik",
+           "x": 400,
+           "y": 120,
+           "w": 20
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Araçlar aynı, yalnız sayılar değişti. Bugün bir de aşı ve ilaç var: veba hâlâ görülür ama antibiyotikle tedavi edilir."
+       ]
       },
       {
-       "t": "vbport",
-       "h": "14 gün nereden geliyor?",
-       "b": "COVID’de kuluçka 2 ile 14 gün arası. Yurt dışından dönenler için karantina kaç gün olmalı?",
-       "inc": [
-        2,
-        14
-       ],
-       "max": 30,
-       "ex": "Çoğu kişi 5 gün civarında hastalanır, ama en uzun süre 14 gün. Karantina en kötü durumu kapsamalı.",
-       "who": "yolcu"
+       "t": "anlat",
+       "h": "14 gün nereden çıktı?",
+       "beats": [
+        {
+         "b": "2020. Yeni bir hastalık, COVID-19. Yurt dışından dönenlere “14 gün evde kal” dendi. Artık bu sayının nereden geldiğini biliyorsun.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "u": {
+           "k": "ucak",
+           "x": 130,
+           "y": 90
+          },
+          "e": {
+           "k": "ev",
+           "x": 340,
+           "y": 236,
+           "s": 1.4,
+           "isik": 1
+          },
+          "k": {
+           "k": "kisi",
+           "x": 200,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "yolcu"
+          }
+         }
+        },
+        {
+         "b": "Çoğu kişi 5. gün civarında hastalanıyordu, ama en geç kalanlar **14. günü** buluyordu. Süre ortalamaya göre değil, en geç kalana göre seçilir; yoksa birkaç kişi elekten kaçar.",
+         "a": {
+          "b1": {
+           "k": "cubuk",
+           "x": 60,
+           "y": 220,
+           "h": 20,
+           "t": "2",
+           "w": 34
+          },
+          "b2": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 70,
+           "t": "4",
+           "w": 34
+          },
+          "b3": {
+           "k": "cubuk",
+           "x": 160,
+           "y": 220,
+           "h": 130,
+           "t": "5",
+           "w": 34,
+           "d": "çoğu"
+          },
+          "b4": {
+           "k": "cubuk",
+           "x": 210,
+           "y": 220,
+           "h": 90,
+           "t": "7",
+           "w": 34
+          },
+          "b5": {
+           "k": "cubuk",
+           "x": 260,
+           "y": 220,
+           "h": 45,
+           "t": "9",
+           "w": 34
+          },
+          "b6": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 220,
+           "h": 20,
+           "t": "11",
+           "w": 34
+          },
+          "b7": {
+           "k": "cubuk",
+           "x": 360,
+           "y": 220,
+           "h": 8,
+           "t": "14. gün",
+           "w": 34,
+           "c": "#b5483a"
+          },
+          "o": {
+           "k": "ok",
+           "x": 420,
+           "y": 120,
+           "x2": 370,
+           "y2": 200,
+           "tx": -10,
+           "ty": -46,
+           "t": "en geç kalan"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "vbgrow",
-       "h": "Bir şehir, 2020",
-       "b": "R 2,5. Şehrin dayanabileceği bedel 4. Hangi önlemleri birlikte alırsın?",
+       "h": "Aynı hesap, 2020",
+       "b": "Bu kez kent senin: R = 2,5, dayanabileceğin bedel 4. Ragusa’dan bildiğin üç sayıyı düşün.",
        "base": {
         "c": 5,
         "d": 5,
@@ -916,6 +1898,111 @@
         }
        ],
        "ex": "Maske ve test: R 0,75, bedel 3. Ucuz iki önlem, tek pahalı önlemden çoğu zaman daha çok iş görür."
+      },
+      {
+       "t": "anlat",
+       "h": "Son bir soru: nereden başlamıştı?",
+       "beats": [
+        {
+         "b": "Kırgızistan’da, Issık Göl’ün yakınında eski bir mezarlık var. 1338 ve 1339’da birden çok fazla kişi gömülmüş. Bazı taşlarda aynı sözcük yazıyor: “**salgından öldü**.”",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#cfd9d2"
+          },
+          "d1": {
+           "k": "dag",
+           "x": 120,
+           "y": 190,
+           "s": 1.2
+          },
+          "d2": {
+           "k": "dag",
+           "x": 350,
+           "y": 190,
+           "s": 1.5
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 190,
+           "c": "#b8b48a"
+          },
+          "m1": {
+           "k": "mezar",
+           "x": 110,
+           "y": 250
+          },
+          "m2": {
+           "k": "mezar",
+           "x": 200,
+           "y": 256,
+           "s": 1.1
+          },
+          "m3": {
+           "k": "mezar",
+           "x": 300,
+           "y": 250
+          },
+          "m4": {
+           "k": "mezar",
+           "x": 385,
+           "y": 256,
+           "s": 1.1
+          }
+         }
+        },
+        {
+         "b": "2022’de bilim insanları o mezarlardaki dişlerden 700 yıllık bakterinin DNA’sını çıkardı. Kara Veba’yı yapan soyların **hemen öncesindeki** ataydı. Messina’ya varan gemilerin yolu büyük olasılıkla buradan başlıyordu.",
+         "a": {
+          "o": {
+           "k": "ok",
+           "x": 236,
+           "y": 60,
+           "x2": 90,
+           "y2": 60,
+           "w": 5,
+           "t": "batıya, Messina’ya"
+          }
+         }
+        },
+        {
+         "b": "Veba bugün de var. Her yıl birkaç yüz kişi hastalanıyor, ama erken fark edilirse antibiyotikle iyileşiyor. Karantina ise hâlâ aynı: nedenini bilmesen de **bekleyerek** korunabilirsin.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 235,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "t": "doktor"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 300,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "iyileşen"
+          },
+          "t": {
+           "k": "tik",
+           "x": 300,
+           "y": 64,
+           "w": 16
+          }
+         },
+         "yeni": 1
+        }
+       ]
       }
      ]
     }
