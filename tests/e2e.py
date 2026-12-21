@@ -21,7 +21,7 @@ def step(pg):
 def answer(pg, s):
     t = s['t']
     click = pg.click
-    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'chessq', 'soapq', 'breadq'):
+    if t in ('mcq', 'listen', 'fill', 'guess', 'camq', 'fodx', 'chessq', 'soapq', 'breadq'):
         right = s['o'][s['a']]
         for b in pg.query_selector_all('.opt'):
             if b.inner_text().strip() == right: b.click(); break
@@ -84,6 +84,16 @@ def answer(pg, s):
     elif t == 'yksail':
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yksail geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
+        click('#main')
+    elif t == 'fosh':
+        pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('fosh geçmedi: ' + pg.inner_text('#bar')[:200].replace('\n', ' '))
+        click('#main')
+    elif t == 'fopick':
+        a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
+        pg.query_selector_all('.shot')[a].click()
+        click('#main')
+        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('fopick yanlış')
         click('#main')
     elif t == 'ykpic':
         a = pg.evaluate('()=>{const c=window.__simp.cur;return c.L.steps[c.q[c.pos]]._ans}')
