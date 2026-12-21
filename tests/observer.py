@@ -53,7 +53,11 @@ try:
                         try:
                             pg.evaluate(f'window.__simp.open({li},{si})'); pg.wait_for_timeout(700)
                             shots = [pg.screenshot()]
-                            if s['t'] not in ('info', 'mission'):
+                            if s['t'] == 'anlat':
+                                pg.wait_for_timeout(1600); shots = [pg.screenshot()]
+                                for _ in s['beats'][1:]:
+                                    pg.click('#main'); pg.wait_for_timeout(2300); shots.append(pg.screenshot())
+                            elif s['t'] not in ('info', 'mission'):
                                 has_auto = pg.evaluate(f'()=>!!({GET})()._auto')
                                 if s['t'] in ('mcq', 'tf') or pg.query_selector('.opt'):
                                     right = s['o'][s['a']] if s.get('o') and isinstance(s.get('a'), int) else None

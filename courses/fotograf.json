@@ -50,66 +50,353 @@
    "title": "Bölüm 1: Netlik",
    "lessons": [
     {
-     "id": "odak",
-     "title": "Netlik: fotoğraf neden bulanır?",
-     "tag": "Yap",
+     "id": "makine",
+     "title": "Makinenin içinde ne var?",
+     "tag": "Öğren",
      "mins": 8,
      "steps": [
       {
-       "t": "fosh",
-       "h": "Arkadaşının portresi",
-       "b": "Kafede arkadaşın yeni bir profil fotoğrafı istiyor. Çekmeden önce ekrana iyi bak: bir terslik var.",
-       "scene": "kafe",
-       "goal": [
-        "focus"
+       "t": "info",
+       "h": "Aynı yer, aynı kişi, aynı makine",
+       "b": "İlk karede yapraklar yüzle yarışıyor. İkincide göz doğrudan yüze gidiyor. Farkı pahalı bir makine değil, içindeki **tek bir parça** yaratıyor. Bu kursta o parçaları tanıyıp istediğin sonucu bilerek seçeceksin. Önce kapağı açalım.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "portre",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 16,
+          "iso": 100,
+          "fl": 85,
+          "tri": true
+         },
+         "cap": "Birinci kare"
+        },
+        {
+         "scene": "portre",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 1.8,
+          "iso": 100,
+          "fl": 85,
+          "tri": true
+         },
+         "cap": "İkinci kare"
+        }
        ],
-       "sol": {
-        "fo": "kisi"
-       },
-       "body": "ff",
-       "mode": "A",
-       "ro": [],
-       "set": {
-        "f": 1.8,
-        "iso": 800,
-        "fo": "bardak"
-       },
-       "ctl": [
-        "focus"
+       "big": true
+      },
+      {
+       "t": "anlat",
+       "h": "Kapağı açalım",
+       "story": "makine",
+       "beats": [
+        {
+         "b": "Bu, yandan gördüğün bir fotoğraf makinesi. Solda, önünde arkadaşın duruyor. İçinde dört önemli parça var. Sırayla bakalım."
+        },
+        {
+         "b": "**Lens:** makinenin önündeki kavisli cam. Arkadaşından gelen ışığı toplar ve içeri yollar."
+        },
+        {
+         "b": "**Diyafram:** lensin içindeki delik. Göz bebeğin gibi büyüyüp küçülür. Büyükse içeri çok ışık girer, küçükse az."
+        },
+        {
+         "b": "**Perde:** kapalı duran bir kapı. Fotoğraf çekme düğmesine, yani **deklanşöre** basınca açılır ve hemen kapanır."
+        },
+        {
+         "b": "**Sensör:** en arkadaki yüzey. Üstüne düşen ışığı kaydeder; fotoğraf burada oluşur. Eskiden burada film vardı."
+        },
+        {
+         "b": "Şimdi hepsi birlikte: düğmeye basılıyor, perde açılıyor, ışık lensten ve delikten geçip sensöre düşüyor, perde kapanıyor.",
+         "p": [
+          {
+           "scene": "portre",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 5.6,
+            "iso": 100,
+            "fl": 85,
+            "tri": true
+           },
+           "cap": "Sensörün kaydettiği"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "parca",
+       "h": "Hangi parça nerede?"
+      },
+      {
+       "t": "anlat",
+       "h": "Hangi parça neyi değiştirir?",
+       "story": "ayar",
+       "beats": [
+        {
+         "b": "**Lens** ileri geri kayar. Bu, fotoğrafta **neyin keskin** olacağını seçer: fincan mı, arkadaşın mı?",
+         "p": [
+          {
+           "scene": "kafe",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 1.8,
+            "iso": 800,
+            "fo": "bardak"
+           },
+           "cap": "Fincan keskin"
+          },
+          {
+           "scene": "kafe",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 1.8,
+            "iso": 800,
+            "fo": "kisi"
+           },
+           "cap": "Arkadaşın keskin"
+          }
+         ]
+        },
+        {
+         "b": "**Diyafram** büyüyüp küçülür. Bu, **arkanın ne kadar bulanık** olacağını belirler.",
+         "p": [
+          {
+           "scene": "kule",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 1.8,
+            "iso": 100,
+            "tri": true
+           },
+           "cap": "Delik büyük"
+          },
+          {
+           "scene": "kule",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 22,
+            "iso": 100,
+            "tri": true
+           },
+           "cap": "Delik küçük"
+          }
+         ]
+        },
+        {
+         "b": "**Perde** kısa ya da uzun açık kalır. Bu, **hareketin** donmasını ya da iz bırakmasını belirler.",
+         "p": [
+          {
+           "scene": "kosu",
+           "body": "ff",
+           "mode": "S",
+           "set": {
+            "s": "1/1000",
+            "iso": 100
+           },
+           "cap": "Kısa açıldı",
+           "ev": 13
+          },
+          {
+           "scene": "kosu",
+           "body": "ff",
+           "mode": "S",
+           "set": {
+            "s": "1/30",
+            "iso": 100
+           },
+           "cap": "Uzun açıldı",
+           "ev": 13
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "cift",
+       "q": "İki kare arasında hangi parçanın ayarı değişti?",
+       "o": [
+        "Lens (netlik)",
+        "Diyafram",
+        "Perde"
        ],
-       "target": "kisi",
-       "gl": {
-        "focus": "Arkadaşın net"
-       },
-       "hint": "Ekranda arkadaşının yüzüne dokun.",
-       "ex": "Fincan keskinken yüz bulanıktı; yüz keskinleşince fincan bulandı. İkisi neden aynı anda net olmuyor? Bunu anlamak için makinenin içine bakalım."
+       "a": 2,
+       "ex": "Kayalar iki karede de aynı; değişen yalnızca akan su. Hareketi perdenin açık kalma süresi belirler.",
+       "p": [
+        {
+         "scene": "selale",
+         "body": "ff",
+         "mode": "S",
+         "set": {
+          "s": "1/500",
+          "iso": 100,
+          "tri": true
+         }
+        },
+        {
+         "scene": "selale",
+         "body": "ff",
+         "mode": "S",
+         "set": {
+          "s": "1/2",
+          "iso": 100,
+          "tri": true
+         }
+        }
+       ]
+      },
+      {
+       "t": "cift",
+       "q": "Peki burada?",
+       "o": [
+        "Lens (netlik)",
+        "Diyafram",
+        "Perde"
+       ],
+       "a": 0,
+       "ex": "Birinde tel, ötekinde papağan keskin. Keskinlik bir uzaklıktan ötekine taşındı: lens kaydı.",
+       "p": [
+        {
+         "scene": "kafes",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 11,
+          "iso": 400,
+          "fo": "tel",
+          "tri": true,
+          "fl": 135
+         }
+        },
+        {
+         "scene": "kafes",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 11,
+          "iso": 400,
+          "fo": "papagan",
+          "tri": true,
+          "fl": 135
+         }
+        }
+       ]
+      },
+      {
+       "t": "cift",
+       "q": "Son çift: ne değişti?",
+       "o": [
+        "Lens (netlik)",
+        "Diyafram",
+        "Perde"
+       ],
+       "a": 1,
+       "ex": "Yüz iki karede de keskin, yani lens yerinde. Hareket eden bir şey de yok. Yalnızca öndeki fincanla arkadaki rafların bulanıklığı değişti: diyafram.",
+       "p": [
+        {
+         "scene": "kafe",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 22,
+          "iso": 400,
+          "tri": true,
+          "fo": "kisi"
+         }
+        },
+        {
+         "scene": "kafe",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 1.4,
+          "iso": 400,
+          "tri": true,
+          "fo": "kisi"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "odak",
+     "title": "Lens: neresi keskin?",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir şey neden bulanık çıkar?",
+       "story": "net",
+       "beats": [
+        {
+         "b": "Arkadaşın yakında, çalı uzakta. İkisinden de makineye ışık geliyor. Önce arkadaşının yalnızca gözünü izleyelim."
+        },
+        {
+         "b": "Gözünden çıkan ışık lensin her yerine çarpar. Lens bu ışığı büker ve arkada yeniden bir araya getirir."
+        },
+        {
+         "b": "Buluşma yeri tam sensörün üstü. Göz, fotoğrafta da küçücük bir **nokta** oldu. Her nokta böyle düşerse yüz **keskin** çıkar."
+        },
+        {
+         "b": "Şimdi çalının bir yaprağı. O daha uzakta, bu yüzden ışığı daha **erken** buluşuyor ve sensöre varana kadar yeniden dağılıyor."
+        },
+        {
+         "b": "Yaprağın bir noktası sensörde bir **lekeye** yayıldı. Binlerce leke üst üste binince çalı **bulanık** çıkar.",
+         "p": [
+          {
+           "scene": "portre",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 1.8,
+            "iso": 100,
+            "fl": 85,
+            "fo": "kisi",
+            "tri": true
+           },
+           "cap": "Yüz keskin, çalı bulanık"
+          }
+         ]
+        },
+        {
+         "b": "Lens biraz geri kayınca bu kez yaprak nokta oldu, göz leke. Buna **netlemek** denir: hangi uzaklığın keskin olacağını seçersin.",
+         "p": [
+          {
+           "scene": "portre",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 1.8,
+            "iso": 100,
+            "fl": 85,
+            "fo": "cali",
+            "tri": true
+           },
+           "cap": "Çalı keskin, yüz bulanık"
+          }
+         ]
+        }
+       ]
       },
       {
        "t": "info",
-       "h": "Makinenin içi: lens ne yapar?",
-       "b": "Yüzün her noktası ışığı her yöne saçar. Lensin arkasında **sensör** durur: ışığı kaydeden yüzey. Önce lensi çıkar, sonra tak.",
-       "w": "optik",
-       "mode": "lens",
-       "note": "Lensten geçen görüntü baş aşağı düşer; makine çevirip gösterir."
-      },
-      {
-       "t": "info",
-       "h": "Net ve bulanık ne demek?",
-       "b": "Şimdi tek bir noktayı izle: arkadaşının gözü. Netleme, lensi ileri geri oynatmaktır. Kaydır ve çizgilerin nerede buluştuğuna bak.",
-       "w": "optik",
-       "mode": "bir"
-      },
-      {
-       "t": "info",
-       "h": "Neden ikisi birden net olmuyor?",
-       "b": "Fincan yakında, yüz uzakta. İkisinin ışığı farklı yerlerde buluşur ama sensör tek. Netlemek, **hangi uzaklığın** keskin olacağını seçmektir.",
-       "w": "optik",
-       "mode": "iki"
+       "h": "Netleme emrini nasıl verirsin?",
+       "b": "Lensi elinle kaydırmazsın, makineye yerini söylersin. Telefonda konuya dokunursun. Fotoğraf makinesinde deklanşör iki kademelidir; üç konumu dene.",
+       "w": "half"
       },
       {
        "t": "fosh",
        "h": "Tel örgünün ardında",
-       "b": "Hayvanat bahçesi. Papağanla aranda tel örgü var; makine en yakındakini, teli seçti. Papağan arkada bulanık bir leke.",
+       "b": "Hayvanat bahçesi. Makine en yakındakini, teli seçti. Papağan arkada kırmızı bir leke. Papağanı keskin çek.",
        "scene": "kafes",
        "goal": [
         "focus"
@@ -131,24 +418,18 @@
        ],
        "target": "papagan",
        "gl": {
-        "focus": "Papağan net"
+        "focus": "Papağan keskin"
        },
        "hint": "Tellerin arasından papağana dokun.",
-       "ex": "Tel hâlâ orada! Ama netlenen uzaklığın o kadar önünde kaldı ki her noktası kocaman, soluk bir lekeye yayıldı ve görünmez oldu."
-      },
-      {
-       "t": "info",
-       "h": "Netliği makineye nasıl söylersin?",
-       "b": "Telefonda konuya dokunursun. Fotoğraf makinesinde ise deklanşör iki kademelidir. Üç konumu dene.",
-       "w": "half"
+       "ex": "Tel hâlâ orada! Ama ışığı sensörde o kadar geniş lekelere yayıldı ki görünmez oldu. Hayvanat bahçesinde tele yaklaşıp uzaktaki hayvanı netlemek bu yüzden işe yarar."
       },
       {
        "t": "mission",
-       "h": "Şimdi telefonunla dene",
+       "h": "Telefonunla dene",
        "b": "Bir fincanı ya da çiçeği telefona 10–15 cm yaklaştır; arkasında uzak bir şey de görünsün.",
        "list": [
         "Yakındakine dokun, arkadakinin bulanıklaşmasını izle",
-        "Arkadakine dokun, bu kez yakındaki bulansın",
+        "Arkadakine dokun: telefonun içinde lens kaydı, bu kez yakındaki bulandı",
         "Konuya basılı tut: netlik kilitlenir, telefonu biraz kaydırsan da değişmez"
        ]
       }
@@ -156,27 +437,114 @@
     },
     {
      "id": "diyafram",
-     "title": "Diyafram: ne kadarı net?",
+     "title": "Diyafram: arkası ne kadar bulanık?",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Lensin içindeki delik",
-       "b": "Lensin içinde genişleyip daralan bir delik var: **diyafram**. Netlik yüzde duruyor, ona dokunmuyoruz. Yalnızca deliği küçült ve çalıların lekesine bak.",
-       "w": "optik",
-       "mode": "delik"
+       "t": "anlat",
+       "h": "Delik küçülünce ne olur?",
+       "story": "delik",
+       "beats": [
+        {
+         "b": "Lens yerinde duruyor, yüz keskin. Bu derste ona dokunmuyoruz; yalnızca turuncu parçayı, **diyaframı** oynatacağız.",
+         "p": [
+          {
+           "scene": "portre",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 1.8,
+            "iso": 100,
+            "fl": 85,
+            "tri": true
+           },
+           "cap": "Delik büyük"
+          }
+         ]
+        },
+        {
+         "b": "Delik büyükken yapraktan geniş bir ışık demeti giriyor. Demet geniş olduğu için sensöre düşen leke de geniş."
+        },
+        {
+         "b": "Delik küçülüyor. Kenardan gelen ışık (kesik çizgiler) artık diyaframa çarpıp kalıyor; içeri yalnızca ince bir demet giriyor."
+        },
+        {
+         "b": "İnce demet, küçük leke. Leke nokta kadar küçülünce çalı da keskin görünür.",
+         "p": [
+          {
+           "scene": "portre",
+           "body": "ff",
+           "mode": "A",
+           "set": {
+            "f": 22,
+            "iso": 100,
+            "fl": 85,
+            "tri": true
+           },
+           "cap": "Delik küçük"
+          }
+         ]
+        },
+        {
+         "b": "Yüz neden değişmedi? Onun ışığı zaten sensörde buluşuyordu. Demet geniş de olsa ince de olsa aynı noktaya varıyor."
+        },
+        {
+         "b": "Bir bedeli var: delikten az ışık girdi. Perde aynı süre açık kalırsa fotoğraf **karanlık** çıkar.",
+         "p": [
+          {
+           "scene": "portre",
+           "body": "ff",
+           "ev": 12,
+           "set": {
+            "f": 2.8,
+            "s": "1/500",
+            "iso": 100,
+            "fl": 85,
+            "tri": true
+           },
+           "cap": "Büyük delik"
+          },
+          {
+           "scene": "portre",
+           "body": "ff",
+           "ev": 12,
+           "set": {
+            "f": 8,
+            "s": "1/500",
+            "iso": 100,
+            "fl": 85,
+            "tri": true
+           },
+           "cap": "Küçük delik, aynı süre"
+          }
+         ]
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "f sayısı neden ters işler?",
-       "b": "Makinede deliğin boyu f/2,8 ya da f/16 diye yazar. Bu bir bölme işlemi: lensin uzunluğu ÷ sayı. Pastayı 16’ya bölersen dilim küçülür; delik de öyle.",
-       "w": "fnum"
+       "t": "anlat",
+       "h": "Deliğin boyu nasıl yazılır?",
+       "story": "fsayi",
+       "beats": [
+        {
+         "b": "Makine deliğin boyunu f/2, f/4, f/16 gibi yazar. Bu bir bölme işlemi. Örneğin **50 mm** yazan bir lens alalım."
+        },
+        {
+         "b": "**f/2:** 50’yi 2’ye böl. Delik 25 mm genişliğinde, kocaman."
+        },
+        {
+         "b": "**f/4:** 50’yi 4’e böl. Delik 12,5 mm’ye indi."
+        },
+        {
+         "b": "**f/16:** 50’yi 16’ya böl. Delik yaklaşık 3 mm. Sayı bu yüzden ters işler: **küçük sayı, büyük delik.**"
+        }
+       ]
       },
       {
        "t": "fosh",
        "h": "“Buradaydık” fotoğrafı",
-       "b": "Tepede arkadaşın, arkada şehrin kulesi. Bu sefer ikisi de keskin çıksın.",
+       "b": "Tepede arkadaşın, arkada şehrin kulesi. İkisi de keskin çıksın. Makine perdenin süresini kendi ayarlıyor, ışığı düşünme.",
        "scene": "kule",
        "goal": [
         "deep"
@@ -199,15 +567,15 @@
         "f"
        ],
        "gl": {
-        "deep": "Arkadaşın da kule de net"
+        "deep": "Arkadaşın da kule de keskin"
        },
-       "hint": "Netliği taşımak yetmez, biri hep bulanık kalır. Lekeleri küçültmek için deliği daralt.",
-       "ex": "Küçük delik kulenin lekelerini nokta kadar küçülttü. Net görünen bu aralığa **alan derinliği** denir. Manzara ve grup fotoğraflarında f/8–f/16 bu yüzden seçilir."
+       "hint": "Netliği kuleye taşırsan yüz bulanır. Kulenin lekelerini küçültmen gerek: deliği küçült.",
+       "ex": "Küçük delik, kulenin lekelerini nokta kadar küçülttü. Manzara ve kalabalık grup fotoğraflarında f/8–f/16 bu yüzden seçilir."
       },
       {
        "t": "fosh",
        "h": "Yapraklar yüzle yarışıyor",
-       "b": "Parkta bir portre. Arkadaki her yaprak seçiliyor ve göz yüze gitmiyor. Yalnızca yüz öne çıksın.",
+       "b": "Parkta bir portre. Arkadaki her yaprak tek tek seçiliyor. Yalnızca yüz öne çıksın.",
        "scene": "portre",
        "goal": [
         "bokeh"
@@ -234,39 +602,37 @@
        "target": "kisi",
        "minBl": 10,
        "gl": {
-        "bokeh": "Yapraklar flu"
+        "bokeh": "Yapraklar bulanık"
        },
        "why": "Yaprakların lekesini büyüt.",
-       "hint": "Leke büyüsün diye delik büyümeli: küçük f sayısı.",
-       "ex": "Büyük delik, yaprakların her noktasını geniş lekelere yaydı. Portrelerde f/1,8–f/2,8 bu yüzden sevilir."
+       "hint": "Büyük leke için büyük delik gerekir: küçük f sayısı.",
+       "ex": "Kursun ilk sayfasındaki ikinci kareyi az önce kendin çektin. Portrelerde f/1,8–f/2,8 bu yüzden sevilir."
       },
       {
        "t": "info",
-       "h": "Bedeli: ışık",
-       "b": "Küçük delikten daha az ışık girer. İki karede de sensör ışığı aynı süre topladı; sağdaki karanlık kaldı. Önceki iki görevde bunu görmedin, çünkü makine **A modundaydı**: deliği sen seçersin, makine eksik ışığı daha uzun süre toplayarak kapatır.",
+       "h": "Az önce kim ışığı ayarladı?",
+       "b": "Deliği sen küçülttün ama fotoğraf kararmadı. Çünkü makine **A modundaydı**: deliği sen seçersin, makine de perdeyi gerektiği kadar uzun açık tutar. İki kare de aynı parlaklıkta. Makinenin üstündeki kadranda A ya da Av yazar.",
        "w": "shot",
        "shots": [
         {
          "scene": "kule",
          "body": "ff",
-         "ev": 14,
+         "mode": "A",
          "set": {
-          "f": 4,
-          "s": "1/1000",
+          "f": 2.8,
           "iso": 100
          },
-         "cap": "Büyük delik, f/4"
+         "cap": "Büyük delik, perde kısa açık"
         },
         {
          "scene": "kule",
          "body": "ff",
-         "ev": 14,
+         "mode": "A",
          "set": {
-          "f": 11,
-          "s": "1/1000",
+          "f": 16,
           "iso": 100
          },
-         "cap": "Küçük delik, f/11"
+         "cap": "Küçük delik, perde uzun açık"
         }
        ]
       },
@@ -279,7 +645,7 @@
         "Aynı uzaklıkta, kartonu gözüne dayayıp delikten bak",
         "Yazılar keskinleşti ama karardı: küçük delik, küçük leke, az ışık"
        ],
-       "tip": "Telefonların çoğunda diyafram sabittir, değiştiremezsin. Telefonla arka planı bulanıklaştırmanın yolları sonraki derste."
+       "tip": "Telefonların çoğunda diyafram sabittir. Telefonla arka planı bulanıklaştırmanın yolları sonraki derste."
       }
      ]
     },

@@ -378,7 +378,7 @@ W.irisrow={html:()=>`<canvas class="irow" id="irw" width="480" height="120" aria
  bind:()=>{const x=hi2('irw'),lt=['1','½','¼','⅛','1/16','1/32','1/64','1/128','1/256'];x.textAlign='center';
   [1.4,2,2.8,4,5.6,8,11,16,22].forEach((N,i)=>{const cx=28+i*53,cy=50,R=23,r=Math.max(1,R*1.4/N);x.fillStyle='#2b2b31';x.beginPath();x.arc(cx,cy,R+2,0,7);x.fill();x.fillStyle='#ffe9a8';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
    x.fillStyle='#1d1d22';x.font='800 12px system-ui';x.fillText(fLab(N),cx,cy+R+18);x.fillStyle='#6b645c';x.font='600 11px system-ui';x.fillText(lt[i],cx,cy+R+34);x.fillText(i?'':'ışık',cx,12);});}};
-W.shot={html:s=>`<div class="shots">${s.shots.map((x,i)=>`<figure><div class="lcd"><canvas id="wsh${i}" width="${CW}" height="${CH}"></canvas></div><figcaption>${fmt(x.cap||'')}</figcaption></figure>`).join('')}</div>`,
+W.shot={html:s=>`<div class="shots${s.big?' one':''}">${s.shots.map((x,i)=>`<figure><div class="lcd"><canvas id="wsh${i}" width="${CW}" height="${CH}"></canvas></div><figcaption>${fmt(x.cap||'')}</figcaption></figure>`).join('')}</div>`,
   bind:s=>s.shots.forEach((x,i)=>camRender($('wsh'+i),x.scene||s.scene,camState(Object.assign({scene:x.scene||s.scene},x))))};
 W.cam={html:s=>camUI(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w'),bind:s=>camBind(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w')};
 /* ── explainers 2: every rule card shows its mechanism ── */
@@ -393,57 +393,7 @@ const dialH=(id,lab,n,v)=>`<div class="dial"><label for="${id}">${lab}</label><i
 const meterH=id=>`<div class="meter" aria-hidden="true"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><i id="${id}"></i></div>`;
 const meterSet=(id,e)=>{const mt=$(id);if(!mt)return;const v=Math.max(-3.4,Math.min(3.4,e));mt.style.left=`calc(${(v+3.5)/7*100}% - 2px)`;mt.classList.toggle('off',Math.abs(e)>3.2);};
 
-/* ── how a photo forms: light leaves the scene, the lens gathers it, the sensor catches it ──
-   Thin lens, schematic but geometrically consistent: sensor fixed at SX, the lens slides, focal length OF.
-   A point at (ox,oy) is imaged at di behind the lens; on the sensor it leaves a disc of radius a·|v−di|/di. */
 const hi2=id=>{const c=$(id),x=c.getContext('2d');if(!c._hi){c._hi=1;c.width*=2;c.height*=2;}x.setTransform(2,0,0,2,0,0);return x;};
-const SX=346,OF=52.8,OPT={far:{x:24,y:-26,c:'#2b6cb0'},near:{x:130,y:30,c:'#d9730d'}};
-function optGlyph(x,k,cx,cy){x.save();x.translate(cx,cy);
-  if(k==='kisi'){x.fillStyle='#7a3b5e';x.beginPath();x.moveTo(-19,44);x.quadraticCurveTo(0,6,19,44);x.fill();blob(x,0,-6,15,'#2a1a10');blob(x,0,-2,11,'#e2ad88');blob(x,-4,-3,1.4,'#2a1a10');blob(x,4,-3,1.4,'#2a1a10');}
-  else if(k==='fincan'){x.fillStyle='#fff';x.strokeStyle='#6b4a32';x.lineWidth=2.5;x.beginPath();x.rect(-13,-10,26,24);x.fill();x.stroke();x.beginPath();x.arc(16,2,6,-1.4,1.4);x.stroke();x.fillStyle='#6b4a32';x.fillRect(-18,15,36,3);}
-  else if(k==='cali'){for(const [a,b,r] of [[-9,-12,13],[8,-16,12],[0,4,16],[-11,18,12],[10,20,13]])blob(x,a,b,r,'#3f7a35');}
-  x.restore();}
-function optFrame(x,H){panelBg(x,480,H);x.fillStyle='#1d1d22';x.fillRect(SX,34,7,H-68);x.font='800 14px system-ui';x.textAlign='center';x.fillText('sensör',SX+2,H-16);}
-function optLens(x,lx,yc,a,no){if(no)return;const R=46;x.fillStyle='rgba(120,170,220,.45)';x.strokeStyle='#4a7fb5';x.lineWidth=2;x.beginPath();x.moveTo(lx,yc-R);x.quadraticCurveTo(lx+17,yc,lx,yc+R);x.quadraticCurveTo(lx-17,yc,lx,yc-R);x.fill();x.stroke();
-  if(a<R-6){x.fillStyle='#1d1d22';x.fillRect(lx-3,yc-R-4,6,R+4-a);x.fillRect(lx-3,yc+a,6,R+4-a);}
-  x.fillStyle='#4a7fb5';x.font='800 14px system-ui';x.textAlign='center';x.fillText('lens',lx,yc-R-10);}
-/* rays of one point through the lens; returns the disc radius on the sensor */
-function optRays(x,P,lx,yc,a){const oy=yc+P.y,d0=lx-P.x,di=1/(1/OF-1/d0),v=SX-lx,yi=yc-P.y*di/d0,ys=y=>y+(yi-y)*v/di;
-  x.strokeStyle=P.c;x.lineWidth=1.6;x.globalAlpha=0.16;x.fillStyle=P.c;x.beginPath();x.moveTo(P.x,oy);x.lineTo(lx,yc-a);x.lineTo(SX,ys(yc-a));x.lineTo(SX,ys(yc+a));x.lineTo(lx,yc+a);x.fill();x.globalAlpha=0.95;
-  for(let i=-2;i<=2;i++){const y=yc+a*i/2;x.beginPath();x.moveTo(P.x,oy);x.lineTo(lx,y);x.lineTo(SX,ys(y));x.stroke();}
-  x.globalAlpha=1;blob(x,P.x,oy,5,P.c);x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.arc(P.x,oy,5,0,7);x.stroke();return a*Math.abs(v-di)/di;}
-/* magnified mark the point leaves on the sensor */
-function optMark(x,cy,r,P,lab){const R=Math.max(3.5,Math.min(33,r*3)),sharp=r<1.3;x.globalAlpha=sharp?1:Math.max(0.35,Math.min(0.9,12/R));blob(x,424,cy,R,P.c);x.globalAlpha=1;
-  x.textAlign='center';x.font='800 14px system-ui';x.fillStyle=sharp?'#2f7d43':'#a0522d';x.fillText(lab+(sharp?': nokta ✓':': leke'),424,cy+50);return sharp;}
-const vNear=88,vFar=66.3;
-W.optik={html:s=>{const m=s.mode;return `<div class="dofw opw"><canvas id="opd" width="480" height="${m==='bir'||m==='lens'?200:220}" aria-label="Yandan görünüş: ışık sahneden lense, lensten sensöre gidiyor"></canvas>
-  ${m==='lens'?segBtns('opm',['Lens yok','Lens var'],0):`<div class="dial"><label for="ops">${m==='delik'?'Delik':'Netlik'}</label><input type="range" id="ops" min="0" max="${m==='delik'?CF.length-1:20}" step="1" value="${m==='iki'?18:0}"><output id="opo"></output></div>`}
-  <p class="odt" id="opt" aria-live="polite"></p><div class="lcd"><canvas id="opp" width="${CW}" height="${CH}"></canvas></div></div>`;},
- bind:s=>{const m=s.mode;let on1=false;
-  const go=()=>{const x=hi2('opd'),H=m==='bir'||m==='lens'?200:220,yc=H/2;optFrame(x,H);let t='';
-   if(m==='lens'){const lx=SX-vFar,A={x:44,y:-24,c:'#2b6cb0'},B={x:44,y:34,c:'#c0392b'};optGlyph(x,'kisi',44,yc-18);
-     if(on1){optRays(x,A,lx,yc,40);optRays(x,B,lx,yc,40);optLens(x,lx,yc,99);}
-     else for(const P of [A,B]){x.strokeStyle=P.c;x.lineWidth=1.6;for(let i=0;i<7;i++){x.beginPath();x.moveTo(P.x,yc+P.y);x.lineTo(SX,42+i*(H-84)/6);x.stroke();}blob(x,P.x,yc+P.y,5,P.c);}
-     x.font='800 14px system-ui';x.textAlign='center';if(on1){const k=vFar/(lx-44);blob(x,424,yc-34*k*2.2,5,'#c0392b');blob(x,424,yc+24*k*2.2,5,'#2b6cb0');x.fillStyle='#2f7d43';x.fillText('her nokta',424,yc+48);x.fillText('kendi yerinde',424,yc+65);}
-     else{x.globalAlpha=.5;x.fillStyle='#2b6cb0';x.fillRect(396,yc-34,56,56);x.fillStyle='#c0392b';x.fillRect(396,yc-34,56,56);x.globalAlpha=1;x.fillStyle='#a0522d';x.fillText('hepsi her',424,yc+48);x.fillText('yerde',424,yc+65);}
-     const c=$('opp'),q=c.getContext('2d');camRender(c,'kafe',camState({body:'ff',mode:'A',set:{f:16,iso:100,fo:'kisi',tri:true}}));
-     if(!on1){const z=mk(2,2);z.getContext('2d').drawImage(c,0,0,2,2);q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(z,-CW/2,-CH/2,CW*2,CH*2);}
-     t=on1?'<b>Lens var:</b> yüzün bir noktasından lense giren bütün ışık, sensörde tek noktada buluşuyor. Görüntü ortaya çıkıyor.':'<b>Lens yok:</b> yüzün ışığı da gömleğin ışığı da sensörün her yerine düşüyor. Hepsi karışıyor, geriye düz bir renk kalıyor.';}
-   else if(m==='delik'){const N=CF[+$('ops').value],a=37*1.4/N,lx=SX-vNear,F=Object.assign({},OPT.far),K=Object.assign({},OPT.near);
-     optGlyph(x,'cali',F.x+2,yc+F.y);optGlyph(x,'kisi',K.x,yc+K.y);const rf=optRays(x,F,lx,yc,a),rk=optRays(x,K,lx,yc,a);optLens(x,lx,yc,a);optMark(x,48,rk,K,'yüz');const ok=optMark(x,152,rf,F,'çalı');
-     $('opo').textContent=N<=2?'büyük':N<=8?'orta':'küçük';camRender($('opp'),'portre',camState({body:'ff',mode:'A',set:{f:N,iso:100,fl:85,tri:true}}));
-     t=N<=2?'<b>Büyük delik:</b> çalıdan geniş bir ışık demeti giriyor ve sensöre geniş bir leke olarak düşüyor.':ok?'<b>Küçük delik:</b> demet incecik. Çalının lekesi nokta kadar küçüldü; yüz de çalılar da net.':'Delik küçüldükçe demet inceliyor, çalının lekesi de küçülüyor. Yüz zaten noktaydı, değişmiyor.';}
-   else{const u=+$('ops').value/20,v=m==='bir'?58+u*30:92-u*29,lx=SX-v;
-     if(m==='bir'){const P={x:24,y:0,c:'#2b6cb0'};optGlyph(x,'kisi',24,yc);const r=optRays(x,P,lx,yc,37);optLens(x,lx,yc,99);const ok=optMark(x,yc-16,r,P,'göz'),d=v-vFar;
-       $('opo').textContent=ok?'net':'bulanık';camRender($('opp'),'portre',camState({body:'ff',mode:'A',set:{f:1.8,iso:100,fl:85,fd:1/(1/2.21+(ok?0:d*0.028)),tri:true}}));
-       t=ok?'Çizgiler tam sensörde buluşuyor: gözün bir noktası, fotoğrafta da bir nokta. <b>Net.</b>':d<0?'Çizgiler buluşamadan sensöre çarptı. Gözün bir noktası fotoğrafta bir lekeye yayıldı. <b>Bulanık.</b>':'Çizgiler sensörden önce buluşup yeniden açıldı. Yine leke, yine <b>bulanık.</b>';}
-     else{optGlyph(x,'kisi',OPT.far.x,yc+OPT.far.y);optGlyph(x,'fincan',OPT.near.x,yc+OPT.near.y);const rf=optRays(x,OPT.far,lx,yc,37),rn=optRays(x,OPT.near,lx,yc,37);optLens(x,lx,yc,99);
-       const f=optMark(x,48,rf,OPT.far,'yüz'),n=optMark(x,152,rn,OPT.near,'fincan');$('opo').textContent=f?'yüz':n?'fincan':'arası';
-       const dp=f?1/1.5:n?1/0.6:1/1.5+(v-vFar)/(vNear-vFar);camRender($('opp'),'kafe',camState({body:'ff',mode:'A',set:{f:1.8,iso:800,fd:1/Math.max(0.3,dp),tri:true}}));
-       t=n?'<b>Fincan net.</b> Yüz daha uzakta: onun çizgileri sensörden önce buluştu, leke oldu.':f?'<b>Yüz net.</b> Fincan daha yakında: onun çizgileri sensöre kadar buluşamadı, leke oldu.':'Lens arada bir yerde: ne fincanın ne yüzün çizgileri sensörde buluşuyor.';}}
-   $('opt').innerHTML=t;};
-  if($('ops'))$('ops').oninput=go;if(m==='lens')segBind('opm',i=>{on1=!!i;go();});go();}};
-
 /* half press: what the shutter button does */
 W.half={html:()=>`<div class="dofw"><canvas id="hbd" width="480" height="120" aria-label="Deklanşörün üç konumu"></canvas>${segBtns('hbm',['Dokun','Yarım bas','Tam bas'],0)}<p class="odt" id="hbt" aria-live="polite"></p><div class="lcd"><canvas id="hbp" width="${CW}" height="${CH}"></canvas></div></div>`,
  bind:()=>{let i=0;const go=()=>{const x=hi2('hbd'),y=[34,48,62][i];panelBg(x,480,120);
@@ -453,16 +403,6 @@ W.half={html:()=>`<div class="dofw"><canvas id="hbd" width="480" height="120" ar
    if(i===1){q.strokeStyle='#3ddc6a';q.lineWidth=4;q.strokeRect(205,92,90,98);}if(i===2){q.strokeStyle='#fff';q.lineWidth=16;q.strokeRect(0,0,CW,CH);}
    $('hbt').innerHTML=['Parmağın düğmenin üstünde. Makine henüz hiçbir şey yapmadı.','Düğmede hafif bir direnç hissedersin. Makine seçtiğin noktaya netler ve yeşil kutu yanar. Parmağını orada tuttukça netlik <b>kilitli</b> kalır; bu sırada kadrajı kaydırabilirsin.','Direnci geçince fotoğraf çekilir. Tek hamlede sonuna kadar basarsan makinenin nereye netlediğini görecek zamanın olmaz.'][i];};
   segBind('hbm',k=>{i=k;if(i&&navigator.vibrate)try{navigator.vibrate(i===1?8:25)}catch(e){}go();});go();}};
-
-/* the f-number is a division: focal length ÷ N = width of the hole */
-W.fnum={html:()=>`<div class="dofw"><canvas id="fnd" width="480" height="250" aria-label="50 milimetrelik çubuk f sayısına bölünüyor, bir parçası deliğin çapı"></canvas>${dialH('fns','f sayısı',CF.length,3)}<p class="odt" id="fnt" aria-live="polite"></p></div>`,
- bind:()=>{const go=()=>{const N=CF[+$('fns').value],x=hi2('fnd'),L=230,x0=16,d=L/N,cx=364,cy=116;panelBg(x,480,250);$('fnso').textContent=fLab(N);
-   x.font='800 15px system-ui';x.textAlign='left';x.fillStyle='#1d1d22';x.fillText('lens: 50 mm',x0,74);
-   for(let k=0;k*d<L-0.5;k++){const w=Math.min(d,L-k*d);x.fillStyle=k?'#ddd3c2':'#d9730d';x.fillRect(x0+k*d,86,w,34);x.strokeStyle='#f7f3ec';x.lineWidth=N>12?1:2;x.strokeRect(x0+k*d,86,w,34);}
-   x.fillStyle='#6b645c';x.font='700 14px system-ui';x.fillText(`${fmtN(N)} parçaya bölündü`,x0,142);x.fillStyle='#d9730d';x.fillText('turuncu parça = deliğin çapı',x0,162);
-   blob(x,cx,cy,98,'#2b2b31');blob(x,cx,cy,d/2,'#ffe9a8');x.strokeStyle='#d9730d';x.lineWidth=3;x.beginPath();x.moveTo(cx-d/2,cy);x.lineTo(cx+d/2,cy);x.stroke();x.fillStyle='#1d1d22';x.font='800 15px system-ui';x.textAlign='center';x.fillText('önden bakınca delik',cx,238);
-   const mm=50/N;$('fnt').innerHTML=`50 ÷ ${fmtN(N)} = <b>${mm<10?fmtN(Math.round(mm*10)/10):Math.round(mm)} mm</b> genişliğinde bir delik. ${N<=2.8?'Az parçaya bölünce parça büyük kalır.':N>=11?'Çok parçaya bölünce parça küçülür.':''}`;};
-  $('fns').oninput=go;go();}};
 
 /* how short is short enough: four subjects, one shutter */
 const SPD=[{n:'Yürüyen',v:1.4,ppm:90,d:(x,u)=>figure(x,120+u,160,150,{shirt:'#2f4f8f',step:0.6})},
@@ -609,4 +549,96 @@ W.walk={html:()=>`<div class="dofw"><canvas id="wkd" width="480" height="170" ar
    x.font='600 14px system-ui';x.fillStyle='#6b645c';x.fillText('yüz hep aynı genişlikte',12,46);x.fillStyle='#a0522d';x.font='800 14px system-ui';x.fillText(`kule hizasında görünen: ${bw} m`,12,68);x.fillStyle='#6b645c';x.font='600 14px system-ui';x.fillText('kule 400 m ötede ↑',12,90);
    camRender($('wkp'),'kule',camState({body:'ff',mode:'A',set:{f:22,iso:100,fl,tri:true}}));};
   $('wks').oninput=go;go();}};
+/* ── guided explanation: one cutaway camera, one part at a time ──
+   anlat: s.story draws the scene for each beat, s.beats[i].b is the sentence, .p the photo(s) it leads to.
+   parca: tap the named part on the same camera. cift: two photos, which part was changed? */
+const AY=150,LX0=226,STOP=34,SENS=408;
+const ez=u=>u<0?0:u>1?1:u*u*(3-2*u);
+function anRR(x,a,b,w,h,r,c){x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();}
+function anFriend(x,cx,cy,k){x.save();x.translate(cx,cy);x.scale(k,k);x.fillStyle='#7a3b5e';x.beginPath();x.moveTo(-24,52);x.quadraticCurveTo(-22,20,0,18);x.quadraticCurveTo(22,20,24,52);x.fill();
+  blob(x,0,-4,20,'#2a1a10');x.fillRect(-20,-4,40,24);x.fillStyle='#e2ad88';x.fillRect(-5,10,10,12);x.beginPath();x.ellipse(0,0,13,16,0,0,7);x.fill();blob(x,-5,-2,1.9,'#2a1a10');blob(x,5,-2,1.9,'#2a1a10');x.strokeStyle='#a5503e';x.lineWidth=1.6;x.beginPath();x.arc(0,5,5,0.4,2.7);x.stroke();x.restore();}
+function anBush(x,cx,cy){x.fillStyle='#5a3d26';x.fillRect(cx-3,cy+14,6,26);for(const [a,b,r,c] of [[-11,4,14,'#2f6a2c'],[11,3,14,'#357a33'],[0,-11,16,'#3f8a3a'],[-3,8,13,'#4f9c43']])blob(x,cx+a,cy+b,r,c);}
+/* o: open (0 closed body, 1 cut open), lx lens x, h hole half-height, perde 0..1, act active part, lab parts to label */
+function anCam(x,o){const lx=o.lx??LX0,h=o.h??26,op=o.open??1,act=o.act,lab=o.lab||[],gl=o.t?0.5+0.5*Math.sin(o.t*4):1;
+  anRR(x,362,62,54,26,7,'#23242a');anRR(x,330,70,24,14,4,o.press?'#e0342b':'#8a8a92');
+  anRR(x,316,78,126,146,14,'#2b2d35');anRR(x,190,92,132,116,8,'#1f2026');
+  if(op>0){x.globalAlpha=op;anRR(x,324,88,104,126,8,'#eef2f6');anRR(x,192,100,136,100,4,'#eef2f6');x.globalAlpha=1;}
+  if(op<1){x.globalAlpha=1-op;x.fillStyle='#3a3c46';for(let i=0;i<5;i++)x.fillRect(214+i*16,92,6,116);x.fillStyle='#7fb0de';x.beginPath();x.ellipse(191,AY,7,44,0,0,7);x.fill();x.globalAlpha=1;}
+  if(op<=0)return;x.globalAlpha=op;
+  const hot=k=>{if(act===k){x.shadowColor='#e07b00';x.shadowBlur=14+10*gl;}},cold=()=>{x.shadowBlur=0;};
+  hot('lens');x.fillStyle='#9cc7ee';x.strokeStyle=act==='lens'?'#e07b00':'#3f77ad';x.lineWidth=act==='lens'?3.5:2;x.beginPath();x.moveTo(lx,AY-47);x.quadraticCurveTo(lx+20,AY,lx,AY+47);x.quadraticCurveTo(lx-20,AY,lx,AY-47);x.fill();x.stroke();cold();
+  hot('diyafram');x.fillStyle=act==='diyafram'?'#e07b00':'#33353d';x.fillRect(lx+STOP-3,AY-49,6,49-h);x.fillRect(lx+STOP-3,AY+h,6,49-h);cold();
+  const pd=(o.perde??0)*46;hot('perde');x.fillStyle=act==='perde'?'#e07b00':'#7a5b46';x.fillRect(388,AY-54,5,Math.max(8,54-pd));x.fillRect(388,AY+Math.min(46,pd),5,Math.max(8,54-pd));cold();
+  hot('sensor');x.fillStyle=act==='sensor'?'#e07b00':'#2f7d62';x.fillRect(SENS,AY-50,8,100);cold();
+  const L={lens:[lx,'lens',240,lx-14],diyafram:[lx+STOP,'diyafram',262,lx+STOP+6],perde:[390,'perde',240,374],sensor:[SENS+4,'sensör',262,SENS+8]};
+  for(const k of lab){const [px,t,ty,tx]=L[k],a=k===act;x.strokeStyle=a?'#c86400':'#a89a86';x.lineWidth=1.5;x.beginPath();x.moveTo(px,AY+54);x.lineTo(tx,ty-14);x.stroke();x.font=(a?'900 19':'700 15')+'px system-ui';x.textAlign='center';x.fillStyle=a?'#b85a00':'#6b645c';x.fillText(t,tx,ty);}
+  x.globalAlpha=1;}
+/* light from P passes the lens and the hole and meets di behind the lens; drawn up to x=lim. Returns blob radius on the sensor */
+function anRays(x,P,o){const lx=o.lx??LX0,h=o.h??26,di=P.di,yi=(AY-P.y)*di/(lx-P.x),e=STOP/di,end=o.end??SENS,lim=o.lim??999;
+  const at=ys=>Math.max(-46,Math.min(46,(ys-yi*e)/(1-e))),yS=y=>y+(yi-y)*(end-lx)/di;
+  x.save();x.beginPath();x.rect(0,0,lim,300);x.clip();
+  if(o.blocked)for(const s of [-1,1])for(const f of [0.62,0.95]){const ys=s*32*f;if(Math.abs(ys)<=h+1)continue;const y=at(ys);x.strokeStyle='#a9a196';x.setLineDash([4,4]);x.lineWidth=1.4;x.beginPath();x.moveTo(P.x,P.y);x.lineTo(lx,AY+y);x.lineTo(lx+STOP,AY+ys);x.stroke();x.setLineDash([]);}
+  const a=at(-h),b=at(h);x.fillStyle=P.c;x.globalAlpha=0.2;const cross=lx+di;x.beginPath();x.moveTo(P.x,P.y);x.lineTo(lx,AY+a);
+  if(cross<end-0.5){x.lineTo(cross,AY+yi);x.lineTo(end,AY+yS(b));x.lineTo(end,AY+yS(a));x.lineTo(cross,AY+yi);}else{x.lineTo(end,AY+yS(a));x.lineTo(end,AY+yS(b));}
+  x.lineTo(lx,AY+b);x.fill();x.globalAlpha=1;x.strokeStyle=P.c;x.lineWidth=1.8;for(const k of [-1,-0.5,0,0.5,1]){const y=at(h*k);x.beginPath();x.moveTo(P.x,P.y);x.lineTo(lx,AY+y);x.lineTo(end,AY+yS(y));x.stroke();}
+  x.restore();blob(x,P.x,P.y,4.5,P.c);return {r:Math.abs(yS(a)-yS(b))/2,y:AY+(yS(a)+yS(b))/2};}
+/* loupe on the sensor */
+function anLoupe(x,cx,cy,q,c,t,u){if(u<=0)return;x.globalAlpha=u;x.strokeStyle='#1d1d22';x.lineWidth=1.5;x.beginPath();x.moveTo(SENS+4,q.y);x.lineTo(cx,cy);x.stroke();blob(x,cx,cy,32,'#fff');x.lineWidth=3;x.beginPath();x.arc(cx,cy,32,0,7);x.stroke();const R=Math.max(3.5,Math.min(27,q.r*2.6));x.globalAlpha=u*(R<6?1:0.65);blob(x,cx,cy,R,c);x.globalAlpha=u;x.font='900 16px system-ui';x.textAlign='right';x.fillStyle=R<6?'#2f7d43':'#a0522d';x.fillText(t||(R<6?'sensörde: nokta':'sensörde: leke'),cx-42,cy<150?34:cy+14);x.globalAlpha=1;}
+function anIris(x,cx,cy,R,r){blob(x,cx,cy,R,'#23242a');for(let i=0;i<7;i++){const a=i*2*Math.PI/7,b=a+2*Math.PI/7;x.fillStyle=i%2?'#4a4d58':'#3a3c46';x.beginPath();x.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a));x.lineTo(cx+(R-3)*Math.cos(a+0.5),cy+(R-3)*Math.sin(a+0.5));x.arc(cx,cy,R-3,a+0.5,b+0.5);x.lineTo(cx+r*Math.cos(b),cy+r*Math.sin(b));x.fill();}
+  x.fillStyle='#ffe9a8';x.beginPath();for(let i=0;i<7;i++){const a=i*2*Math.PI/7;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}x.fill();}
+function anEye(x,cx,cy,r){x.save();x.beginPath();x.moveTo(cx-46,cy);x.quadraticCurveTo(cx,cy-46,cx+46,cy);x.quadraticCurveTo(cx,cy+46,cx-46,cy);x.fillStyle='#fff';x.fill();x.clip();blob(x,cx,cy,22,'#6b8f4e');blob(x,cx,cy,r,'#111');blob(x,cx-6,cy-7,3,'#fff');x.restore();x.strokeStyle='#5a3424';x.lineWidth=2.5;x.beginPath();x.moveTo(cx-46,cy);x.quadraticCurveTo(cx,cy-46,cx+46,cy);x.quadraticCurveTo(cx,cy+46,cx-46,cy);x.stroke();}
+const EYE={x:108,y:168,c:'#2b6cb0',di:182},BUS={x:30,y:112,c:'#d9730d',di:150};
+const ALL4=['lens','diyafram','perde','sensor'];
+const STORY={
+ makine(x,i,u,t){const parts=[[],['lens'],['lens','diyafram'],['lens','diyafram','perde'],ALL4,ALL4][i]||ALL4,act=[null,'lens','diyafram','perde','sensor',null][i];
+  if(i===2){const w=0.5+0.5*Math.sin(t*1.5),r=6+w*22;anIris(x,70,78,44,r);x.font='800 15px system-ui';x.textAlign='center';x.fillStyle='#1d1d22';x.fillText('önden diyafram',84,142);anEye(x,70,196,5+w*11);x.fillText('göz bebeği',72,248);anCam(x,{act,lab:parts,h:5+w*27,t});return;}
+  anFriend(x,96,150,1.55);
+  if(i===0){anCam(x,{open:u<0.55?0:ez((u-0.55)/0.45)});return;}
+  if(i===1){anCam(x,{act,lab:parts,t});for(const y of [118,150,182])anRays(x,{x:96,y:150,c:'#e0a100',di:182},{h:30,lim:96+u*330,end:386});return;}
+  if(i===3){const c=t%2.4,p=c<0.8?0:c<1.0?(c-0.8)/0.2:c<1.6?1:c<1.8?1-(c-1.6)/0.2:0;anCam(x,{act,lab:parts,perde:p,press:c>0.7&&c<1.1,t});return;}
+  if(i===4){anCam(x,{act,lab:parts,perde:0,t});return;}
+  const c=u*5,p=c<1?0:c<1.4?(c-1)/0.4:c<3.4?1:c<3.8?1-(c-3.4)/0.4:0;anCam(x,{lab:parts,perde:p,press:c>0.6&&c<1.4,act:c>1.8&&c<3.6?'sensor':null,t});if(c<3.6)anRays(x,{x:96,y:150,c:'#e0a100',di:182},{h:26,lim:p<=0?387:p<1?389:c<2.2?389+(c-1.4)*30:999});},
+ ayar(x,i,u,t){const w=0.5-0.5*Math.cos(t*1.6);anFriend(x,96,150,1.55);
+  if(i===0){const lx=LX0+w*24;anCam(x,{act:'lens',lab:['lens'],lx,t});x.strokeStyle='#e07b00';x.lineWidth=3;x.beginPath();x.moveTo(212,76);x.lineTo(268,76);x.stroke();x.fillStyle='#e07b00';for(const [a,d] of [[212,-1],[268,1]]){x.beginPath();x.moveTo(a+d*10,76);x.lineTo(a,69);x.lineTo(a,83);x.fill();}}
+  else if(i===1)anCam(x,{act:'diyafram',lab:['diyafram'],h:4+w*28,t});
+  else{const L=t%4,p=L<0.5?0:L<0.6?(L-0.5)*10:L<0.7?1:L<0.8?1-(L-0.7)*10:L<1.8?0:L<1.9?(L-1.8)*10:L<3.4?1:L<3.5?1-(L-3.4)*10:0;anCam(x,{act:'perde',lab:['perde'],perde:p,t});x.font='900 18px system-ui';x.textAlign='center';x.fillStyle='#b85a00';x.fillText(L<1.2?'kısa':'uzun',390,50);}},
+ net(x,i,u,t){anBush(x,30,112);anFriend(x,108,170,1.3);
+  const lx=i===5?LX0+ez(u*1.6)*32:LX0,o={lx,h:30,perde:1};anCam(x,Object.assign({lab:i===5?['lens','sensor']:i>0?['lens','sensor']:[],act:i===5?'lens':null,t},o));
+  if(i===0){x.font='800 15px system-ui';x.textAlign='center';x.fillStyle='#1d1d22';x.fillText('yakında',108,262);x.fillText('uzakta',36,78);return;}
+  const P1=Object.assign({},EYE,{di:182}),P2=Object.assign({},BUS,{di:150});
+  if(i===1){anRays(x,P1,Object.assign({lim:108+ez(u)*320},o));return;}
+  if(i===2){const q=anRays(x,P1,o);anLoupe(x,440,42,q,P1.c,null,ez(u*2));return;}
+  if(i===3){anRays(x,P2,Object.assign({lim:30+ez(u)*400},o));return;}
+  if(i===4){const q=anRays(x,P2,o);anLoupe(x,440,42,q,P2.c,null,ez(u*2));return;}
+  const a=anRays(x,P2,o),b=anRays(x,P1,o);anLoupe(x,440,42,a,P2.c,null,1);anLoupe(x,352,255,b,P1.c,null,ez(u*2-0.8));},
+ delik(x,i,u,t){anBush(x,30,112);anFriend(x,108,170,1.3);const big=30,sm=5,h=i===0||i===1?big:i===2?big+(sm-big)*ez(u*1.3):sm,o={h,perde:1};
+  anCam(x,Object.assign({act:i===2||i===0?'diyafram':null,lab:['diyafram','sensor'],t},o));
+  if(i===4){const q=anRays(x,EYE,Object.assign({blocked:true},o));anLoupe(x,440,42,q,EYE.c,null,1);return;}
+  if(i===5){x.font='800 15px system-ui';anRays(x,BUS,Object.assign({blocked:true},o));anRays(x,EYE,Object.assign({blocked:true},o));return;}
+  if(i>0){const q=anRays(x,BUS,Object.assign({blocked:i>=2},o));anLoupe(x,440,42,q,BUS.c,null,i===1?ez(u*2-0.6):1);}},
+ fsayi(x,i,u){const N=[1,2,4,16][i],k=ez(u*1.5),L=230,x0=16,d=L/N,cx=364,cy=140;x.font='800 17px system-ui';x.textAlign='left';x.fillStyle='#1d1d22';x.fillText('50 mm',x0,104);x.fillStyle='#ddd3c2';x.fillRect(x0,114,L,38);
+  x.fillStyle='#e07b00';if(i)x.fillRect(x0,114,d,38);x.strokeStyle='#f7f3ec';x.lineWidth=2;for(let j=1;j<N;j++){x.globalAlpha=k;x.beginPath();x.moveTo(x0+j*d,112);x.lineTo(x0+j*d,154);x.stroke();}x.globalAlpha=1;
+  blob(x,cx,cy,100,'#23242a');if(i){const p=[1,1,2,4][i],r=(L/p+(L/N-L/p)*k)/2;anIris(x,cx,cy,100,Math.min(96,r));x.strokeStyle='#e07b00';x.lineWidth=4;x.beginPath();x.moveTo(cx-d/2,cy);x.lineTo(cx+d/2,cy);x.stroke();x.fillStyle='#b85a00';x.font='900 20px system-ui';x.fillText(`50 ÷ ${N} = ${fmtN(Math.round(500/N)/10)} mm`,x0,188);x.textAlign='center';x.fillText('f/'+N,cx,272);}
+  else{blob(x,cx,cy,92,'#9cc7ee');x.fillStyle='#6b645c';x.textAlign='center';x.font='800 15px system-ui';x.fillText('lensin önden görünüşü',cx,268);}}
+};
+const DUR={makine:[1.8,1.6,1,1,1,5],ayar:[1,1,1],net:[1,1.6,1,1.6,1,1.8],delik:[1,1,2.2,1,1,1],fsayi:[1,1,1,1]};
+const shotsH=(p,pre)=>`<div class="shots${p.length===1?' one':''}">${p.map((q,j)=>`<figure><div class="lcd"><canvas id="${pre}${j}" width="${CW}" height="${CH}"></canvas></div>${q.cap?`<figcaption>${esc(q.cap)}</figcaption>`:''}</figure>`).join('')}</div>`;
+const shotsR=(p,pre)=>p.forEach((q,j)=>camRender($(pre+j),q.scene,camState(q)));
+Object.assign(R,{
+ anlat(s){let i=0,t0=0;const n=s.beats.length,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="dofw anw"><canvas id="anc" width="480" height="290" role="img" aria-label="${esc(s.h)}: makinenin kesiti"></canvas></div><div class="and" aria-hidden="true">${s.beats.map(()=>'<i></i>').join('')}</div><p class="ant" id="ant" aria-live="polite"></p><div id="anp"></div>`;
+  const loop=now=>{const c=$('anc');if(!c)return;const u=still?1:Math.min(1,(now-t0)/1000/DUR[s.story][i]),x=hi2('anc');panelBg(x,480,290);STORY[s.story](x,i,u,still?0.9:(now-t0)/1000);if(!still)raf=requestAnimationFrame(loop);};
+  const show=()=>{cancelAnimationFrame(raf);const b=s.beats[i];t0=performance.now();$('ant').innerHTML=fmt(b.b);stage.querySelectorAll('.and i').forEach((e,k)=>e.className=k<=i?'on':'');
+   $('anp').innerHTML=b.p?shotsH(b.p,'anq'):'';if(b.p)shotsR(b.p,'anq');raf=requestAnimationFrame(loop);
+   bar({alt:i?{l:'Geri',on:()=>{i--;show();}}:null,main:{l:i<n-1?'İleri':'Devam',on:()=>{if(i<n-1){i++;show();}else pass();}}});};
+  s._auto=()=>{i=n-1;show();};show();},
+ parca(s){const Q=shuffle([['sensor','Işığı kaydeden yüzey hangisi?'],['diyafram','Büyüyüp küçülen delik hangisi?'],['perde','Deklanşöre basınca kısa süre açılan kapı hangisi?'],['lens','Işığı toplayan cam hangisi?']]),NM={lens:'lens',diyafram:'diyafram',perde:'perde',sensor:'sensör'},hit={lens:[190,246],diyafram:[247,300],perde:[360,399],sensor:[400,440]};let k=0,miss=0,done=[];
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="ant" id="pcq" aria-live="polite"></p><div class="dofw"><canvas id="pcc" width="480" height="290" aria-label="Makinenin kesiti: parçaya dokun"></canvas></div><p class="note" id="pcn"></p>`;
+  const draw=()=>{const x=hi2('pcc');panelBg(x,480,290);anFriend(x,96,150,1.55);anCam(x,{lab:done,h:20});$('pcq').innerHTML=k<4?`<b>${Q[k][1]}</b> Çizimde dokun.`:'Dört parçayı da tanıdın.';};
+  const ans=p=>{if(k>=4)return;const ok=p===Q[k][0];if(ok){done.push(p);k++;$('pcn').textContent='';ding(1);}else{miss++;buzz();$('pcn').textContent=`Orası ${NM[p]}.`;}draw();
+   if(k>=4){cur.tot++;if(!miss)cur.ok++;cur.xp+=15;cur.done++;upd();bar({fb:{ok:true,t:miss?'Tamam!':'Hepsi ilk seferde!',x:'Bundan sonra bir ayarı değiştirdiğinde makinenin içinde neyin kıpırdadığını biliyorsun.'},main:{l:'Devam',on:next}});}};
+  $('pcc').onpointerdown=e=>{const b=$('pcc').getBoundingClientRect(),X=(e.clientX-b.left)/b.width*480,Y=(e.clientY-b.top)/b.height*290;if(Y<80||Y>228)return;for(const p in hit)if(X>=hit[p][0]&&X<=hit[p][1])return ans(p);};
+  s._auto=()=>{while(k<4)ans(Q[k][0]);};bar({main:{l:'Devam',dis:true,on:()=>{}}});draw();},
+ cift(s){choice(s.o,s.a,s.ex,`<h2>${esc(s.q)}</h2>${shotsH(s.p,'cfq')}`,()=>shotsR(s.p,'cfq'));}
+});
 HERO.cam={html:()=>`<div class="hcam"><canvas id="cvh" width="${CW}" height="${CH}"></canvas></div>`,bind:()=>camRender($('cvh'),'portre',camState({body:'ff',set:{f:1.8,s:'1/500',iso:100,fl:85}}))};
