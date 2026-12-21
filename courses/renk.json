@@ -1,557 +1,558 @@
 {
-  "id": "renk",
-  "title": "Renk",
-  "sub": "Boyayı karıştırıp hedef rengi tuttur, ışıkla renk yap, renk çarkında tamamlayıcıyı bul, okunur tabela ayarla ve odana doğru ampulü seç. Renklerin nasıl çalıştığını elinle dene.",
-  "cat": "hobi",
-  "icon": "🎨",
-  "theme": "pembe",
-  "hero": "color",
-  "flag": true,
-  "review": [
+ "id": "renk",
+ "title": "Renk",
+ "sub": "Boyayı karıştırıp hedef rengi tuttur, ışıkla renk yap, renk çarkında tamamlayıcıyı bul, okunur tabela ayarla ve odana doğru ampulü seç. Renklerin nasıl çalıştığını elinle dene.",
+ "cat": "hobi",
+ "icon": "🎨",
+ "theme": "pembe",
+ "hero": "color",
+ "flag": true,
+ "review": [
+  {
+   "k": "Boya çıkarır",
+   "v": "Her boya ışığın bir kısmını yutar. Karıştırdıkça daha çok yutulur: renk koyulaşır ve bulanıklaşır."
+  },
+  {
+   "k": "Işık ekler",
+   "v": "Kırmızı + yeşil ışık = sarı. Üçü birden = beyaz. Ekranlar böyle çalışır."
+  },
+  {
+   "k": "Tamamlayıcı",
+   "v": "Çarkta tam karşıdaki renk. Yan yana en çok öne çıkar, karışınca birbirini söndürür."
+  },
+  {
+   "k": "Kontrast",
+   "v": "Küçük yazı için en az 4,5 : 1. Turuncu ve kırmızı üstünde beyaz sanıldığından zayıf."
+  },
+  {
+   "k": "Kelvin",
+   "v": "2700 K sıcak sarı (akşam, yatak odası), 4000 K nötr (mutfak, masa), 6500 K gün ışığı."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Boya",
+   "desc": "Karıştır, aç, koyult",
+   "lessons": [
     {
-      "k": "Boya çıkarır",
-      "v": "Her boya ışığın bir kısmını yutar. Karıştırdıkça daha çok yutulur: renk koyulaşır ve bulanıklaşır."
+     "id": "karistir",
+     "title": "Boyayı karıştır",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Boya ışığı yutar",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🔴🟢",
+         "t": "Kırmızı + yeşil boya",
+         "items": [
+          "Biri öbürünün ışığını yutar",
+          "Bulanık kahverengi"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🟡🔵",
+         "t": "Sarı + mavi boya",
+         "items": [
+          "İkisi de yeşili geri yansıtır",
+          "Yeşil çıkar"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Her boya ışığın bir kısmını yutar. Karıştırınca geriye az ışık kalır. Temiz renk için birbirinin ışığını yutmayan boyaları seçersin."
+      },
+      {
+       "t": "mix",
+       "q": "Yeşil yap",
+       "rec": {
+        "Y": 1,
+        "B": 1
+       },
+       "b": "Kaplardan boya ekle. Her dokunuş bir ölçü.",
+       "ex": "Klasik sarı ve mavi soluk bir yeşil verir. Neden canlı değil, birazdan göreceğiz."
+      },
+      {
+       "t": "mix",
+       "q": "Turuncu yap",
+       "rec": {
+        "Y": 4,
+        "R": 1
+       },
+       "b": "Kırmızı çok güçlü bir boya: az kullan.",
+       "ex": "Kırmızı çok baskın: turuncu için sarının yanına çok az kırmızı yeter. Boyacılıkta koyu rengi açığın içine damla damla eklersin."
+      },
+      {
+       "t": "mix",
+       "q": "Mor yap",
+       "rec": {
+        "R": 1,
+        "B": 1
+       },
+       "b": "Kırmızı ve maviden bir mor.",
+       "ex": "Çıkan mor bulanık. Kırmızı boya biraz sarıyı da yansıtır, mavi boya biraz yeşili. Karışınca bunlar birbirini söndürür."
+      },
+      {
+       "t": "mix",
+       "q": "Canlı yeşil",
+       "rec": {
+        "C": 1,
+        "Y": 1
+       },
+       "pal": [
+        "Y",
+        "M",
+        "C",
+        "W",
+        "K"
+       ],
+       "b": "Bu sefer kaplarda yazıcı mürekkebinin renkleri var: camgöbeği, macenta, sarı.",
+       "ex": "Camgöbeği ile sarı çok daha canlı bir yeşil verir. Yazıcılar bu yüzden kırmızı-sarı-mavi değil, camgöbeği-macenta-sarı (CMY) kullanır."
+      }
+     ]
     },
     {
-      "k": "Işık ekler",
-      "v": "Kırmızı + yeşil ışık = sarı. Üçü birden = beyaz. Ekranlar böyle çalışır."
-    },
-    {
-      "k": "Tamamlayıcı",
-      "v": "Çarkta tam karşıdaki renk. Yan yana en çok öne çıkar, karışınca birbirini söndürür."
-    },
-    {
-      "k": "Kontrast",
-      "v": "Küçük yazı için en az 4,5 : 1. Turuncu ve kırmızı üstünde beyaz sanıldığından zayıf."
-    },
-    {
-      "k": "Kelvin",
-      "v": "2700 K sıcak sarı (akşam, yatak odası), 4000 K nötr (mutfak, masa), 6500 K gün ışığı."
+     "id": "ton",
+     "title": "Açmak ve koyultmak",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Açmak ve koyultmak",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "⬜",
+         "t": "Açmak",
+         "items": [
+          "Beyaz ekle"
+         ],
+         "tone": "plain"
+        },
+        "r": {
+         "e": "⬛",
+         "t": "Koyultmak",
+         "items": [
+          "Siyah rengi kirletir",
+          "Tamamlayıcı renkten azıcık: maviye biraz turuncu"
+         ],
+         "tone": "key"
+        }
+       },
+       "b": "Koyu boyalar çok güçlüdür: hep açık olanın içine azar azar eklenir."
+      },
+      {
+       "t": "mix",
+       "q": "Pastel pembe",
+       "rec": {
+        "R": 1,
+        "W": 8
+       },
+       "b": "Bebek odası için açık bir pembe.",
+       "ex": "Beyaz bir kabın içine kırmızıyı damla damla ekle. Tersini yaparsan çok fazla beyaz harcarsın."
+      },
+      {
+       "t": "mcq",
+       "q": "Boyacıda beyaz boyayı biraz renklendirmek istiyorsun. Hangisi doğru yöntem?",
+       "o": [
+        "Beyazın içine koyu rengi azar azar eklemek",
+        "Koyu rengin içine beyazı azar azar eklemek",
+        "İkisi de aynı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Koyu boya çok güçlüdür. Bir damla kırmızı bir kova beyazı pembeleştirir, ama bir damla beyaz bir kova kırmızıyı pek değiştirmez."
+      },
+      {
+       "t": "mix",
+       "q": "Kahverengi",
+       "rec": {
+        "R": 2,
+        "Y": 2,
+        "B": 1
+       },
+       "b": "Paletinde kahverengi yok. Elindekilerle yap.",
+       "ex": "Kahverengi, turuncunun biraz mavi ile söndürülmüş hâlidir. Üç ana rengin karışımı hep kahve ya da gri tarafına gider."
+      },
+      {
+       "t": "mix",
+       "q": "Taş grisi",
+       "rec": {
+        "K": 1,
+        "W": 6
+       },
+       "b": "Bir duvar için orta ton gri.",
+       "ex": "Siyah çok güçlü: bir ölçü siyaha altı ölçü beyaz."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Bir rengi koyulaştırmak için siyah yerine tamamlayıcı rengini azıcık eklemek daha canlı bir koyu ton verir.",
+         "v": true,
+         "ex": "Ressamlar kırmızıyı koyultmak için biraz yeşil, maviyi koyultmak için biraz turuncu kullanır: siyah rengi kirli gösterir."
+        }
+       ]
+      }
+     ]
     }
-  ],
-  "units": [
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Çark ve ışık",
+   "desc": "Tamamlayıcılar ve ekranlar",
+   "lessons": [
     {
-      "id": "u1",
-      "title": "Bölüm 1: Boya",
-      "desc": "Karıştır, aç, koyult",
-      "lessons": [
-        {
-          "id": "karistir",
-          "title": "Boyayı karıştır",
-          "tag": "Yap",
-          "mins": 9,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Boya ışığı yutar",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "🟥",
-                  "t": "Kırmızı + yeşil boya",
-                  "items": [
-                    "Biri öbürünün ışığını yutar",
-                    "Bulanık kahverengi"
-                  ],
-                  "tone": "bad"
-                },
-                "r": {
-                  "e": "🟨",
-                  "t": "Sarı + mavi boya",
-                  "items": [
-                    "İkisi de yeşili geri yansıtır",
-                    "Yeşil çıkar"
-                  ],
-                  "tone": "good"
-                }
-              },
-              "b": "Her boya ışığın bir kısmını yutar. Karıştırınca geriye az ışık kalır. Temiz renk için birbirinin ışığını yutmayan boyaları seçersin."
-            },
-            {
-              "t": "mix",
-              "q": "Yeşil yap",
-              "rec": {
-                "Y": 1,
-                "B": 1
-              },
-              "b": "Kaplardan boya ekle. Her dokunuş bir ölçü.",
-              "ex": "Klasik sarı ve mavi soluk bir yeşil verir. Neden canlı değil, birazdan göreceğiz."
-            },
-            {
-              "t": "mix",
-              "q": "Turuncu yap",
-              "rec": {
-                "Y": 4,
-                "R": 1
-              },
-              "b": "Kırmızı çok güçlü bir boya: az kullan.",
-              "ex": "Kırmızı çok baskın: turuncu için sarının yanına çok az kırmızı yeter. Boyacılıkta koyu rengi açığın içine damla damla eklersin."
-            },
-            {
-              "t": "mix",
-              "q": "Mor yap",
-              "rec": {
-                "R": 1,
-                "B": 1
-              },
-              "b": "Kırmızı ve maviden bir mor.",
-              "ex": "Çıkan mor bulanık. Kırmızı boya biraz sarıyı da yansıtır, mavi boya biraz yeşili. Karışınca bunlar birbirini söndürür."
-            },
-            {
-              "t": "mix",
-              "q": "Canlı yeşil",
-              "rec": {
-                "C": 1,
-                "Y": 1
-              },
-              "pal": [
-                "Y",
-                "M",
-                "C",
-                "W",
-                "K"
-              ],
-              "b": "Bu sefer kaplarda yazıcı mürekkebinin renkleri var: camgöbeği, macenta, sarı.",
-              "ex": "Camgöbeği ile sarı çok daha canlı bir yeşil verir. Yazıcılar bu yüzden kırmızı-sarı-mavi değil, camgöbeği-macenta-sarı (CMY) kullanır."
-            }
-          ]
-        },
-        {
-          "id": "ton",
-          "title": "Açmak ve koyultmak",
-          "tag": "Yap",
-          "mins": 9,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Açmak ve koyultmak",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "⬜",
-                  "t": "Açmak",
-                  "items": [
-                    "Beyaz ekle"
-                  ],
-                  "tone": "plain"
-                },
-                "r": {
-                  "e": "⬛",
-                  "t": "Koyultmak",
-                  "items": [
-                    "Siyah rengi kirletir",
-                    "Tamamlayıcı renkten azıcık: maviye biraz turuncu"
-                  ],
-                  "tone": "key"
-                }
-              },
-              "b": "Koyu boyalar çok güçlüdür: hep açık olanın içine azar azar eklenir."
-            },
-            {
-              "t": "mix",
-              "q": "Pastel pembe",
-              "rec": {
-                "R": 1,
-                "W": 8
-              },
-              "b": "Bebek odası için açık bir pembe.",
-              "ex": "Beyaz bir kabın içine kırmızıyı damla damla ekle. Tersini yaparsan çok fazla beyaz harcarsın."
-            },
-            {
-              "t": "mcq",
-              "q": "Boyacıda beyaz boyayı biraz renklendirmek istiyorsun. Hangisi doğru yöntem?",
-              "o": [
-                "Beyazın içine koyu rengi azar azar eklemek",
-                "Koyu rengin içine beyazı azar azar eklemek",
-                "İkisi de aynı"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Koyu boya çok güçlüdür. Bir damla kırmızı bir kova beyazı pembeleştirir, ama bir damla beyaz bir kova kırmızıyı pek değiştirmez."
-            },
-            {
-              "t": "mix",
-              "q": "Kahverengi",
-              "rec": {
-                "R": 2,
-                "Y": 2,
-                "B": 1
-              },
-              "b": "Paletinde kahverengi yok. Elindekilerle yap.",
-              "ex": "Kahverengi, turuncunun biraz mavi ile söndürülmüş hâlidir. Üç ana rengin karışımı hep kahve ya da gri tarafına gider."
-            },
-            {
-              "t": "mix",
-              "q": "Taş grisi",
-              "rec": {
-                "K": 1,
-                "W": 6
-              },
-              "b": "Bir duvar için orta ton gri.",
-              "ex": "Siyah çok güçlü: bir ölçü siyaha altı ölçü beyaz."
-            },
-            {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Bir rengi koyulaştırmak için siyah yerine tamamlayıcı rengini azıcık eklemek daha canlı bir koyu ton verir.",
-                  "v": true,
-                  "ex": "Ressamlar kırmızıyı koyultmak için biraz yeşil, maviyi koyultmak için biraz turuncu kullanır: siyah rengi kirli gösterir."
-                }
-              ]
-            }
-          ]
-        }
-      ]
+     "id": "cark",
+     "title": "Renk çarkı",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Çarkın üç kuralı",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "↔️",
+          "t": "Tamamlayıcı",
+          "s": "tam karşıdaki; yan yana en çok öne çıkar, karışınca söner"
+         },
+         {
+          "e": "🤝",
+          "t": "Komşular",
+          "s": "yanındakiler; sakin ve uyumlu"
+         },
+         {
+          "e": "🔺",
+          "t": "Üçlü",
+          "s": "çarkı üçe böler; canlı ama dengeli"
+         }
+        ]
+       },
+       "b": "Çarkta kırmızının karşısında yeşil, mavinin karşısında turuncu, sarının karşısında mor var."
+      },
+      {
+       "t": "wheel",
+       "base": 8,
+       "ask": "comp",
+       "ex": "Mavi ile turuncu. Film afişlerinde çok kullanılır: ten rengi turuncuya, gölgeler maviye çekilir."
+      },
+      {
+       "t": "wheel",
+       "base": 4,
+       "ask": "comp",
+       "ex": "Kırmızı ile yeşil."
+      },
+      {
+       "t": "mcq",
+       "q": "Makyajda kızarıklığı kapatmak için neden yeşil tonlu kapatıcı kullanılır?",
+       "o": [
+        "Yeşil, kırmızının tamamlayıcısı: karışınca birbirini nötr bir tona söndürür",
+        "Yeşil cildi serinletir",
+        "Yeşil kapatıcı cildin rengini açar"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Aynı fikir: sarılaşan sarı saç mor şampuanla, turuncu kalan saç mavi tonlayıcıyla nötrlenir."
+      },
+      {
+       "t": "wheel",
+       "base": 10,
+       "ask": "analog",
+       "ex": "Komşu renkler doğada sık görülür: yaprakların sarı-yeşilden mavi-yeşile tonları gibi."
+      },
+      {
+       "t": "wheel",
+       "base": 4,
+       "ask": "triad",
+       "ex": "Kırmızı, sarı, mavi: çocuk oyuncaklarının ve süper kahraman kostümlerinin üçlüsü."
+      }
+     ]
     },
     {
-      "id": "u2",
-      "title": "Bölüm 2: Çark ve ışık",
-      "desc": "Tamamlayıcılar ve ekranlar",
-      "lessons": [
-        {
-          "id": "cark",
-          "title": "Renk çarkı",
-          "tag": "Yap",
-          "mins": 9,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Çarkın üç kuralı",
-              "w": "vis",
-              "v": {
-                "type": "icons",
-                "items": [
-                  {
-                    "e": "↔️",
-                    "t": "Tamamlayıcı",
-                    "s": "tam karşıdaki; yan yana en çok öne çıkar, karışınca söner"
-                  },
-                  {
-                    "e": "🤝",
-                    "t": "Komşular",
-                    "s": "yanındakiler; sakin ve uyumlu"
-                  },
-                  {
-                    "e": "🔺",
-                    "t": "Üçlü",
-                    "s": "çarkı üçe böler; canlı ama dengeli"
-                  }
-                ]
-              },
-              "b": "Çarkta kırmızının karşısında yeşil, mavinin karşısında turuncu, sarının karşısında mor var."
-            },
-            {
-              "t": "wheel",
-              "base": 8,
-              "ask": "comp",
-              "ex": "Mavi ile turuncu. Film afişlerinde çok kullanılır: ten rengi turuncuya, gölgeler maviye çekilir."
-            },
-            {
-              "t": "wheel",
-              "base": 4,
-              "ask": "comp",
-              "ex": "Kırmızı ile yeşil."
-            },
-            {
-              "t": "mcq",
-              "q": "Makyajda kızarıklığı kapatmak için neden yeşil tonlu kapatıcı kullanılır?",
-              "o": [
-                "Yeşil, kırmızının tamamlayıcısı: karışınca birbirini nötr bir tona söndürür",
-                "Yeşil cildi serinletir",
-                "Yeşil kapatıcı cildin rengini açar"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Aynı fikir: sarılaşan sarı saç mor şampuanla, turuncu kalan saç mavi tonlayıcıyla nötrlenir."
-            },
-            {
-              "t": "wheel",
-              "base": 10,
-              "ask": "analog",
-              "ex": "Komşu renkler doğada sık görülür: yaprakların sarı-yeşilden mavi-yeşile tonları gibi."
-            },
-            {
-              "t": "wheel",
-              "base": 4,
-              "ask": "triad",
-              "ex": "Kırmızı, sarı, mavi: çocuk oyuncaklarının ve süper kahraman kostümlerinin üçlüsü."
-            }
-          ]
+     "id": "isik",
+     "title": "Işıkta renk",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Işık toplanır",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🎨",
+         "t": "Boya",
+         "items": [
+          "Karışınca ışık eksilir",
+          "Koyulaşır"
+         ],
+         "tone": "plain"
         },
-        {
-          "id": "isik",
-          "title": "Işıkta renk",
-          "tag": "Yap",
-          "mins": 9,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Işık toplanır",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "🎨",
-                  "t": "Boya",
-                  "items": [
-                    "Karışınca ışık eksilir",
-                    "Koyulaşır"
-                  ],
-                  "tone": "plain"
-                },
-                "r": {
-                  "e": "💡",
-                  "t": "Işık",
-                  "items": [
-                    "Karışınca toplanır",
-                    "Açılır: kırmızı + yeşil = sarı"
-                  ],
-                  "tone": "warn"
-                }
-              },
-              "b": "Kırmızı ve yeşil ışık gözdeki iki tür hücreyi birlikte uyarır; beyin bunu sarı görür. Üçü birden beyaz olur."
-            },
-            {
-              "t": "rgb",
-              "q": "Sarı yap",
-              "c": [
-                255,
-                255,
-                0
-              ],
-              "ex": "Ekrandaki her sarı, aslında yan yana yanan kırmızı ve yeşil noktacıklardır."
-            },
-            {
-              "t": "rgb",
-              "q": "Beyaz yap",
-              "c": [
-                255,
-                255,
-                255
-              ],
-              "ex": "Üç ışık birden tam açık: beyaz. Boyada ise her şeyi karıştırmak kahverengi-siyaha gider."
-            },
-            {
-              "t": "rgb",
-              "q": "Turuncu yap",
-              "c": [
-                255,
-                130,
-                0
-              ],
-              "ex": "Turuncu: tam kırmızı, yarım yeşil."
-            },
-            {
-              "t": "rgb",
-              "q": "Macenta yap",
-              "c": [
-                255,
-                0,
-                255
-              ],
-              "ex": "Gökkuşağında macenta yok: tek bir dalga boyu değil. Beyin kırmızı ve mavinin birlikte gelişine bu rengi uydurur."
-            },
-            {
-              "t": "mcq",
-              "q": "Telefon ekranında beyaz bir yere büyüteçle bakarsan ne görürsün?",
-              "o": [
-                "Yan yana kırmızı, yeşil ve mavi noktacıklar",
-                "Beyaz noktacıklar",
-                "Sarı ve mavi çizgiler"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Ekranlarda beyaz piksel yoktur: üç renk yeterince küçük ve yakın olunca göz onları karıştırır."
-            }
-          ]
+        "r": {
+         "e": "💡",
+         "t": "Işık",
+         "items": [
+          "Karışınca toplanır",
+          "Açılır: kırmızı + yeşil = sarı"
+         ],
+         "tone": "warn"
         }
-      ]
-    },
-    {
-      "id": "u3",
-      "title": "Bölüm 3: Günlük hayatta",
-      "desc": "Okunur yazı ve ampul rengi",
-      "lessons": [
-        {
-          "id": "okunur",
-          "title": "Okunur yazı",
-          "tag": "Yap",
-          "mins": 9,
-          "steps": [
-            {
-              "t": "contrast",
-              "q": "Gece tabelası",
-              "bg": "#1f3a5f",
-              "hue": 50,
-              "sat": 90,
-              "L0": 36,
-              "b": "Koyu mavi zeminde sarı yazı. Okunur hâle getir.",
-              "ex": "Koyu zeminde açık yazı: duraklar ve otoyol tabelaları böyle."
-            },
-            {
-              "t": "contrast",
-              "q": "Açık gri zemin",
-              "bg": "#d9d9d9",
-              "hue": 0,
-              "sat": 0,
-              "L0": 72,
-              "txt": "Toplantı salonu 2. katta",
-              "sub": "Asansörden çıkınca sağa",
-              "b": "Açık gri zeminde açık gri yazı “şık” ama okunmuyor.",
-              "ex": "Gri üstüne gri ince yazı özellikle güneşte ve yaşlılar için okunmaz."
-            },
-            {
-              "t": "contrast",
-              "q": "Turuncu zemin",
-              "bg": "#f47d20",
-              "hue": 0,
-              "sat": 0,
-              "L0": 96,
-              "txt": "İNDİRİM %40",
-              "sub": "Kampanya cuma akşamına kadar",
-              "b": "Turuncu zeminde beyaz yazı çok yaygın. Ölç ve gerekirse değiştir.",
-              "ex": "Turuncu üstünde beyaz sadece 2,7 : 1. Siyah yazı yaklaşık 8 : 1: neredeyse üç kat daha okunur."
-            },
-            {
-              "t": "mcq",
-              "q": "Bir grafikte iki çizgiyi sadece kırmızı ve yeşil renkle ayırdın. Sorun ne?",
-              "o": [
-                "Erkeklerin yaklaşık %8’i kırmızı-yeşil renk körü: onlar için iki çizgi aynı görünür",
-                "Kırmızı ve yeşil yan yana gözü yorar, o kadar"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Renge ek olarak çizgi türü (düz, kesikli) ya da doğrudan etiket kullan. Mavi-turuncu çifti renk körlerinin çoğu için de ayırt edilir."
-            }
-          ]
-        },
-        {
-          "id": "ampul",
-          "title": "Ampulün rengi",
-          "tag": "Yap",
-          "mins": 8,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Kelvin",
-              "w": "vis",
-              "v": {
-                "type": "scale",
-                "min": 2000,
-                "max": 7000,
-                "unit": "K",
-                "zones": [
-                  {
-                    "a": 2000,
-                    "b": 3200,
-                    "t": "sıcak",
-                    "tone": "warn"
-                  },
-                  {
-                    "a": 3200,
-                    "b": 5000,
-                    "t": "nötr",
-                    "tone": "plain"
-                  },
-                  {
-                    "a": 5000,
-                    "b": 7000,
-                    "t": "gün ışığı",
-                    "tone": "blue"
-                  }
-                ]
-              },
-              "b": "Ampul paketinde **K** ile biten sayı ışığın rengidir: 2700 K sarımsı, 4000 K nötr beyaz, 6500 K mavimsi beyaz. Parlaklığı **lümen**, harcadığı enerjiyi **watt** söyler."
-            },
-            {
-              "t": "kelvin",
-              "q": "Yatak odası",
-              "scene": "bed",
-              "lo": 2200,
-              "hi": 3000,
-              "b": "Akşam kitap okuyup uyuyacağın oda için bir ampul seç.",
-              "why": "Akşam saatlerinde mavimsi beyaz ışık uyku hormonunu bastırır. Yatak odası için sıcak ışık (2700 K civarı) seç.",
-              "ex": "Sıcak ışık akşamları gözü yormaz, ortamı rahatlatır."
-            },
-            {
-              "t": "kelvin",
-              "q": "Çalışma masası",
-              "scene": "work",
-              "lo": 3500,
-              "hi": 5000,
-              "k0": 2200,
-              "b": "Gündüz çalışacağın, kâğıt okuyacağın masa.",
-              "why": "Çok sarı ışıkta renkler ve yazılar soluk görünür; çok mavi ışık da gözü yorar. Masa için nötr beyaz (4000 K civarı) seç.",
-              "ex": "Nötr beyaz renkleri doğru gösterir: mutfak tezgâhı ve ayna önü için de iyi."
-            },
-            {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Paketinde 6500 K yazan ampul, 2700 K yazandan daha parlaktır.",
-                  "v": false,
-                  "ex": "Kelvin rengi söyler, parlaklığı değil. Parlaklık için lümene bak."
-                },
-                {
-                  "s": "Aynı odada farklı Kelvin değerinde ampuller kullanmak duvarları lekeli gösterir.",
-                  "v": true,
-                  "ex": "Bir köşe sarı, bir köşe mavimsi görünür. Aynı odada aynı Kelvin’i seç."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "sinav",
-          "title": "Sınav",
-          "tag": "Yap",
-          "mins": 8,
-          "steps": [
-            {
-              "t": "mix",
-              "q": "Hedef: haki",
-              "rec": {
-                "Y": 4,
-                "B": 3,
-                "R": 1
-              },
-              "b": "İpucu yok.",
-              "ex": "Yeşile biraz kırmızı (tamamlayıcısı) girince doğal, toprak tonlu bir yeşil oldu."
-            },
-            {
-              "t": "wheel",
-              "base": 6,
-              "ask": "comp",
-              "ex": "Mor ile sarı: mor şampuan sarı saçtaki sarılığı bu yüzden söndürür."
-            },
-            {
-              "t": "rgb",
-              "q": "Camgöbeği yap",
-              "c": [
-                0,
-                255,
-                255
-              ],
-              "ex": "Yeşil + mavi ışık. Yazıcının camgöbeği mürekkebi tam da kırmızıyı yutan renktir."
-            },
-            {
-              "t": "mcq",
-              "q": "Bir kafe menüsünü koyu kahverengi zemin üstüne yazdıracaksın. Hangi yazı rengi en okunur?",
-              "o": [
-                "Krem ya da açık bej",
-                "Koyu kırmızı",
-                "Lacivert"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Koyu zeminde açık yazı. Koyu kırmızı ve lacivert kahverengiyle hemen hemen aynı koyulukta: renk farklı olsa da okunmaz."
-            }
-          ]
-        }
-      ]
+       },
+       "b": "Kırmızı ve yeşil ışık gözdeki iki tür hücreyi birlikte uyarır; beyin bunu sarı görür. Üçü birden beyaz olur."
+      },
+      {
+       "t": "rgb",
+       "q": "Sarı yap",
+       "c": [
+        255,
+        255,
+        0
+       ],
+       "ex": "Ekrandaki her sarı, aslında yan yana yanan kırmızı ve yeşil noktacıklardır."
+      },
+      {
+       "t": "rgb",
+       "q": "Beyaz yap",
+       "c": [
+        255,
+        255,
+        255
+       ],
+       "ex": "Üç ışık birden tam açık: beyaz. Boyada ise her şeyi karıştırmak kahverengi-siyaha gider."
+      },
+      {
+       "t": "rgb",
+       "q": "Turuncu yap",
+       "c": [
+        255,
+        130,
+        0
+       ],
+       "ex": "Turuncu: tam kırmızı, yarım yeşil."
+      },
+      {
+       "t": "rgb",
+       "q": "Macenta yap",
+       "c": [
+        255,
+        0,
+        255
+       ],
+       "ex": "Gökkuşağında macenta yok: tek bir dalga boyu değil. Beyin kırmızı ve mavinin birlikte gelişine bu rengi uydurur."
+      },
+      {
+       "t": "mcq",
+       "q": "Telefon ekranında beyaz bir yere büyüteçle bakarsan ne görürsün?",
+       "o": [
+        "Yan yana kırmızı, yeşil ve mavi noktacıklar",
+        "Beyaz noktacıklar",
+        "Sarı ve mavi çizgiler"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Telefon ekranlarında beyaz alt piksel yoktur: üç renk yeterince küçük ve yakın olunca göz onları karıştırır."
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Günlük hayatta",
+   "desc": "Okunur yazı ve ampul rengi",
+   "lessons": [
+    {
+     "id": "okunur",
+     "title": "Okunur yazı",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "contrast",
+       "q": "Gece tabelası",
+       "bg": "#1f3a5f",
+       "hue": 50,
+       "sat": 90,
+       "L0": 36,
+       "b": "Koyu mavi zeminde sarı yazı. Okunur hâle getir.",
+       "ex": "Koyu zeminde açık yazı: duraklar ve otoyol tabelaları böyle."
+      },
+      {
+       "t": "contrast",
+       "q": "Açık gri zemin",
+       "bg": "#d9d9d9",
+       "hue": 0,
+       "sat": 0,
+       "L0": 72,
+       "txt": "Toplantı salonu 2. katta",
+       "sub": "Asansörden çıkınca sağa",
+       "b": "Açık gri zeminde açık gri yazı “şık” ama okunmuyor.",
+       "ex": "Gri üstüne gri ince yazı özellikle güneşte ve yaşlılar için okunmaz."
+      },
+      {
+       "t": "contrast",
+       "q": "Turuncu zemin",
+       "bg": "#f47d20",
+       "hue": 0,
+       "sat": 0,
+       "L0": 96,
+       "txt": "İNDİRİM %40",
+       "sub": "Kampanya cuma akşamına kadar",
+       "b": "Turuncu zeminde beyaz yazı çok yaygın. Ölç ve gerekirse değiştir.",
+       "ex": "Turuncu üstünde beyaz sadece 2,7 : 1. Siyah yazı yaklaşık 8 : 1: neredeyse üç kat daha okunur."
+      },
+      {
+       "t": "mcq",
+       "q": "Bir grafikte iki çizgiyi sadece kırmızı ve yeşil renkle ayırdın. Sorun ne?",
+       "o": [
+        "Erkeklerin yaklaşık %8’inde kırmızı-yeşil renk görme eksikliği var: onlar için iki çizgi aynı görünebilir",
+        "Kırmızı ve yeşil yan yana ekranda titreşir, çizgiler okunmaz",
+        "Yeşil ekranda kırmızıdan biraz soluk görünür, o kadar"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Renge ek olarak çizgi türü (düz, kesikli) ya da doğrudan etiket kullan. Mavi-turuncu çifti renk körlerinin çoğu için de ayırt edilir."
+      }
+     ]
+    },
+    {
+     "id": "ampul",
+     "title": "Ampulün rengi",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Kelvin",
+       "w": "vis",
+       "v": {
+        "type": "scale",
+        "min": 2000,
+        "max": 7000,
+        "unit": "K",
+        "zones": [
+         {
+          "a": 2000,
+          "b": 3200,
+          "t": "sıcak 2700",
+          "tone": "warn"
+         },
+         {
+          "a": 3200,
+          "b": 5000,
+          "t": "nötr 4000",
+          "tone": "plain"
+         },
+         {
+          "a": 5000,
+          "b": 7000,
+          "t": "gün ışığı 6500",
+          "tone": "blue"
+         }
+        ]
+       },
+       "b": "Ampul paketinde **K** ile biten sayı ışığın rengidir: 2700 K sarımsı, 4000 K nötr beyaz, 6500 K mavimsi beyaz. Parlaklığı **lümen**, harcadığı enerjiyi **watt** söyler."
+      },
+      {
+       "t": "kelvin",
+       "q": "Yatak odası",
+       "scene": "bed",
+       "lo": 2200,
+       "hi": 3000,
+       "b": "Akşam kitap okuyup uyuyacağın oda için bir ampul seç.",
+       "why": "Akşam saatlerinde mavimsi beyaz ışık uyku hormonunu bastırır. Yatak odası için sıcak ışık (2700 K civarı) seç.",
+       "ex": "Sıcak ışık akşamları gözü yormaz, ortamı rahatlatır."
+      },
+      {
+       "t": "kelvin",
+       "q": "Çalışma masası",
+       "scene": "work",
+       "lo": 3500,
+       "hi": 5000,
+       "k0": 2200,
+       "b": "Gündüz çalışacağın, kâğıt okuyacağın masa.",
+       "why": "Çok sarı ışıkta renkler ve yazılar soluk görünür; çok mavi ışık da gözü yorar. Masa için nötr beyaz (4000 K civarı) seç.",
+       "ex": "Nötr beyaz renkleri doğru gösterir: mutfak tezgâhı ve ayna önü için de iyi."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Paketinde 6500 K yazan ampul, 2700 K yazandan daha parlaktır.",
+         "v": false,
+         "ex": "Kelvin rengi söyler, parlaklığı değil. Parlaklık için lümene bak."
+        },
+        {
+         "s": "Aynı tavandaki spotlarda farklı Kelvin değerinde ampuller kullanmak tavanı lekeli gösterir.",
+         "v": true,
+         "ex": "Bir spot sarı, yanındaki mavimsi görünür. Aynı ışık grubunda aynı Kelvin’i seç; farklı tonları ancak bilerek, ayrı katmanlarda kullan."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Sınav",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "mix",
+       "q": "Hedef: haki",
+       "rec": {
+        "Y": 4,
+        "B": 3,
+        "R": 1
+       },
+       "b": "İpucu yok.",
+       "ex": "Yeşile biraz kırmızı (tamamlayıcısı) girince doğal, toprak tonlu bir yeşil oldu."
+      },
+      {
+       "t": "wheel",
+       "base": 6,
+       "ask": "comp",
+       "ex": "Mor ile sarı: mor şampuan sarı saçtaki sarılığı bu yüzden söndürür."
+      },
+      {
+       "t": "rgb",
+       "q": "Camgöbeği yap",
+       "c": [
+        0,
+        255,
+        255
+       ],
+       "ex": "Yeşil + mavi ışık. Yazıcının camgöbeği mürekkebi tam da kırmızıyı yutan renktir."
+      },
+      {
+       "t": "mcq",
+       "q": "Bir kafe menüsünü koyu kahverengi zemin üstüne yazdıracaksın. Hangi yazı rengi en okunur?",
+       "o": [
+        "Krem ya da açık bej",
+        "Koyu kırmızı",
+        "Lacivert"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Koyu zeminde açık yazı. Koyu kırmızı ve lacivert kahverengiyle hemen hemen aynı koyulukta: renk farklı olsa da okunmaz."
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

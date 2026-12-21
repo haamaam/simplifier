@@ -1,809 +1,821 @@
 {
-  "id": "nefes",
-  "title": "Nefes: sakinleş, odaklan, uyu",
-  "sub": "Nefesini ölç, uzun verişle kalbini yavaşlat, panik anında doğru şeyi yap, uykuya nefesle geç. Daireyle birlikte gerçekten nefes alarak.",
-  "cat": "saglik",
-  "icon": "🌬️",
-  "theme": "mavi",
-  "hero": "breath",
-  "flag": true,
-  "review": [
+ "id": "nefes",
+ "title": "Nefes: sakinleş, odaklan, uyu",
+ "sub": "Nefesini ölç, uzun verişle kalbini yavaşlat, panik anında doğru şeyi yap, uykuya nefesle geç. Daireyle birlikte gerçekten nefes alarak.",
+ "cat": "saglik",
+ "icon": "🌬️",
+ "theme": "mavi",
+ "hero": "breath",
+ "flag": true,
+ "review": [
+  {
+   "k": "Sakinleşmek",
+   "v": "Verişi alıştan uzun tut: 4 sn al, 6–8 sn ver."
+  },
+  {
+   "k": "Ani stres",
+   "v": "Çift nefes: burundan al, üstüne bir yudum daha, ağızdan uzun ver; 1–3 kez."
+  },
+  {
+   "k": "Odak",
+   "v": "Kutu nefesi: 4 al, 4 tut, 4 ver, 4 tut."
+  },
+  {
+   "k": "Panik",
+   "v": "Kâğıt torba yok. Otur, birlikte yavaş ver; göğüs ağrısı varsa 112."
+  },
+  {
+   "k": "Rezonans",
+   "v": "Dakikada yaklaşık 6 nefes: 5 sn al, 5 sn ver."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Nefesini tanı",
+   "desc": "Ne kadar hızlı ve nereden nefes alıyorsun?",
+   "lessons": [
     {
-      "k": "Sakinleşmek",
-      "v": "Verişi alıştan uzun tut: 4 sn al, 6–8 sn ver."
+     "id": "sayi",
+     "title": "Dakikada kaç nefes?",
+     "tag": "Yap",
+     "mins": 5,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Dakikada kaç nefes?",
+       "w": "vis",
+       "v": {
+        "type": "scale",
+        "min": 0,
+        "max": 30,
+        "unit": "nefes/dk",
+        "zones": [
+         {
+          "a": 0,
+          "b": 5,
+          "t": "",
+          "tone": "plain"
+         },
+         {
+          "a": 5,
+          "b": 7,
+          "t": "hedef",
+          "tone": "key"
+         },
+         {
+          "a": 7,
+          "b": 12,
+          "t": "yavaş",
+          "tone": "plain"
+         },
+         {
+          "a": 12,
+          "b": 20,
+          "t": "dinlenirken",
+          "tone": "good"
+         },
+         {
+          "a": 20,
+          "b": 30,
+          "t": "hızlı",
+          "tone": "warn"
+         }
+        ]
+       },
+       "b": "Dinlenen bir yetişkin dakikada genelde 12–20 nefes alır. Streste bu sayı yükselir ve çoğu insan fark etmez. Bu kurs seni dakikada 5–7 nefese götürecek. Önce kendininkini ölç."
+      },
+      {
+       "t": "rate",
+       "h": "Nefesini say",
+       "b": "Rahat otur. Bir dakika boyunca her nefes verişinde düğmeye dokun.",
+       "sec": 60,
+       "ex": "Kursun sonunda bir kez daha ölçeceğiz."
+      },
+      {
+       "t": "info",
+       "h": "Nefes stresi ele verir",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "😰",
+         "t": "Stresli",
+         "items": [
+          "Hızlı, sığ",
+          "Göğüs ve omuz kalkar"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "😌",
+         "t": "Sakin",
+         "items": [
+          "Yavaş, derin",
+          "Karın ve alt kaburgalar genişler"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Nefes hem kendiliğinden işler hem de istersen yönetebilirsin. Nefesi yavaşlatınca kalp ve zihin de onu izler."
+      },
+      {
+       "t": "mcq",
+       "q": "Rahatken nefes alırken vücudunda en çok ne genişlemeli?",
+       "o": [
+        "Karın ve alt kaburgalar",
+        "Göğsün üstü ve omuzlar",
+        "Göğsün ön kısmı, kaburgaların üstü"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ana nefes kası diyafram, karnın üstünde kubbe gibi durur. İnince karnı öne iter. Omuzlar kalkıyorsa nefesi boyun kaslarıyla alıyorsun: bu stres nefesidir."
+      }
+     ]
     },
     {
-      "k": "Ani stres",
-      "v": "Çift nefes: burundan al, üstüne bir yudum daha, ağızdan uzun ver; 1–3 kez."
-    },
-    {
-      "k": "Odak",
-      "v": "Kutu nefesi: 4 al, 4 tut, 4 ver, 4 tut."
-    },
-    {
-      "k": "Panik",
-      "v": "Kâğıt torba yok. Otur, birlikte yavaş ver; göğüs ağrısı varsa 112."
-    },
-    {
-      "k": "Rezonans",
-      "v": "Dakikada yaklaşık 6 nefes: 5 sn al, 5 sn ver."
+     "id": "diyafram",
+     "title": "Karından nefes",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Bebek gibi nefes",
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "👶",
+        "t": "Uyuyan bebeğin karnı kalkıp iner",
+        "s": "diyaframla nefes"
+       },
+       "b": "**Diyafram**, karnın üstünde kubbe gibi duran ana nefes kası. Yetişkinlikte stres, dar giysi ve “karnını içeri çek” alışkanlığı bu nefesi bozar."
+      },
+      {
+       "t": "info",
+       "h": "Dene",
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Bir el göğse, bir el karna"
+         },
+         {
+          "t": "Burundan al",
+          "s": "karındaki el kalksın, göğüsteki kıpırdamasın"
+         },
+         {
+          "t": "Yavaşça ver",
+          "s": "karın iner"
+         }
+        ]
+       },
+       "b": "Şimdi daireyle birlikte 4 saniye al, 6 saniye ver. Zorlama, nefes yumuşak olsun."
+      },
+      {
+       "t": "pace",
+       "h": "Daireyle nefes al",
+       "b": "Daire büyürken burundan nefes al, küçülürken yavaşça ver. Elin karnında olsun.",
+       "seq": [
+        [
+         "in",
+         4
+        ],
+        [
+         "out",
+         6
+        ]
+       ],
+       "n": 4,
+       "mode": "follow",
+       "ex": "Dakikada 6 nefes: başta ölçtüğün hızın yarısı civarında olabilir."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Burundan nefes almak havayı süzer, ısıtır ve nemlendirir.",
+         "v": true,
+         "ex": "Burun ayrıca nefesi kendiliğinden yavaşlatır. Spor dışında burundan nefes iyi bir varsayılandır."
+        }
+       ]
+      }
+     ]
     }
-  ],
-  "units": [
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Sakinleş",
+   "desc": "Uzun veriş, çift nefes, kutu nefesi",
+   "lessons": [
     {
-      "id": "u1",
-      "title": "Bölüm 1: Nefesini tanı",
-      "desc": "Ne kadar hızlı ve nereden nefes alıyorsun?",
-      "lessons": [
-        {
-          "id": "sayi",
-          "title": "Dakikada kaç nefes?",
-          "tag": "Yap",
-          "mins": 5,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Dakikada kaç nefes?",
-              "w": "vis",
-              "v": {
-                "type": "scale",
-                "min": 0,
-                "max": 30,
-                "unit": "nefes/dk",
-                "zones": [
-                  {
-                    "a": 0,
-                    "b": 12,
-                    "t": "yavaş",
-                    "tone": "plain"
-                  },
-                  {
-                    "a": 12,
-                    "b": 20,
-                    "t": "dinlenirken",
-                    "tone": "good"
-                  },
-                  {
-                    "a": 20,
-                    "b": 30,
-                    "t": "hızlı",
-                    "tone": "warn"
-                  }
-                ]
-              },
-              "b": "Dinlenen bir yetişkin dakikada genelde 12–20 nefes alır. Streste bu sayı yükselir ve çoğu insan fark etmez. Önce kendininkini ölç."
-            },
-            {
-              "t": "rate",
-              "h": "Nefesini say",
-              "b": "Rahat otur. Bir dakika boyunca her nefes verişinde düğmeye dokun.",
-              "sec": 60,
-              "ex": "Kursun sonunda bir kez daha ölçeceğiz."
-            },
-            {
-              "t": "info",
-              "h": "Nefes stresi ele verir",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "😰",
-                  "t": "Stresli",
-                  "items": [
-                    "Hızlı, sığ",
-                    "Göğüs ve omuz kalkar"
-                  ],
-                  "tone": "bad"
-                },
-                "r": {
-                  "e": "😌",
-                  "t": "Sakin",
-                  "items": [
-                    "Yavaş",
-                    "Derin"
-                  ],
-                  "tone": "good"
-                }
-              },
-              "b": "Nefes hem kendiliğinden işler hem de istersen yönetebilirsin. Nefesi yavaşlatınca kalp ve zihin de onu izler."
-            },
-            {
-              "t": "mcq",
-              "q": "Rahatken nefes alırken vücudunda en çok ne genişlemeli?",
-              "o": [
-                "Karın ve alt kaburgalar",
-                "Göğsün üstü ve omuzlar",
-                "Göğsün ön kısmı, kaburgaların üstü"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Ana nefes kası diyafram, karnın üstünde kubbe gibi durur. İnince karnı öne iter. Omuzlar kalkıyorsa nefesi boyun kaslarıyla alıyorsun: bu stres nefesidir."
-            }
-          ]
+     "id": "uzun",
+     "title": "Uzun ver",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Verirken kalp yavaşlar",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "⬆️",
+         "t": "Nefes alırken",
+         "items": [
+          "Kalp biraz hızlanır"
+         ],
+         "tone": "warn"
         },
-        {
-          "id": "diyafram",
-          "title": "Karından nefes",
-          "tag": "Yap",
-          "mins": 6,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Bebek gibi nefes",
-              "w": "vis",
-              "v": {
-                "type": "big",
-                "e": "👶",
-                "t": "Uyuyan bebeğin karnı kalkıp iner",
-                "s": "diyaframla nefes"
-              },
-              "b": "**Diyafram**, karnın üstünde kubbe gibi duran ana nefes kası. Yetişkinlikte stres, dar giysi ve “karnını içeri çek” alışkanlığı bu nefesi bozar."
-            },
-            {
-              "t": "info",
-              "h": "Dene",
-              "w": "vis",
-              "v": {
-                "type": "steps",
-                "items": [
-                  {
-                    "t": "Bir el göğse, bir el karna"
-                  },
-                  {
-                    "t": "Burundan al",
-                    "s": "karındaki el kalksın, göğüsteki kıpırdamasın"
-                  },
-                  {
-                    "t": "Yavaşça ver",
-                    "s": "karın iner"
-                  }
-                ]
-              },
-              "b": "Şimdi daireyle birlikte 4 saniye al, 6 saniye ver. Zorlama, nefes yumuşak olsun."
-            },
-            {
-              "t": "pace",
-              "h": "Daireyle nefes al",
-              "b": "Daire büyürken burundan nefes al, küçülürken yavaşça ver. Elin karnında olsun.",
-              "seq": [
-                [
-                  "in",
-                  4
-                ],
-                [
-                  "out",
-                  6
-                ]
-              ],
-              "n": 4,
-              "mode": "follow",
-              "ex": "Dakikada 6 nefes: başta ölçtüğün hızın yarısı civarında olabilir."
-            },
-            {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Burundan nefes almak havayı süzer, ısıtır ve nemlendirir.",
-                  "v": true,
-                  "ex": "Burun ayrıca nefesi kendiliğinden yavaşlatır. Spor dışında burundan nefes iyi bir varsayılandır."
-                }
-              ]
-            }
-          ]
+        "r": {
+         "e": "⬇️",
+         "t": "Nefes verirken",
+         "items": [
+          "Kalp yavaşlar"
+         ],
+         "tone": "good"
         }
-      ]
+       },
+       "b": "Bu yüzden verişi alıştan uzun tutmak vücuda “sakin ol” sinyali verir."
+      },
+      {
+       "t": "pace",
+       "h": "Uzun veriş",
+       "b": "Daire büyürken basılı tut (nefes al), küçülürken bırak (ver). Veriş alıştan uzun.",
+       "seq": [
+        [
+         "in",
+         4
+        ],
+        [
+         "out",
+         6
+        ]
+       ],
+       "n": 5,
+       "mode": "sync",
+       "ex": "Bu ritmi her yerde yapabilirsin: kimse fark etmez.",
+       "need": 0.7
+      },
+      {
+       "t": "mcq",
+       "q": "Bir sunumdan önce kalbin küt küt atıyor, bir dakikan var. Ne yaparsın?",
+       "o": [
+        "4 saniye alıp 6–8 saniye vererek birkaç nefes",
+        "Hızlı hızlı derin nefes alırım",
+        "Nefesimi olabildiğince uzun tutarım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Bir dakikada 5–6 uzun veriş kalbi çoğu zaman biraz yavaşlatır. Hızlı derin nefes ise başı döndürür."
+      },
+      {
+       "t": "info",
+       "h": "Hızlı derin nefes ters teper",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "💨",
+         "t": "Hızlı ve derin",
+         "items": [
+          "Baş döner",
+          "Kaygı artar"
+         ],
+         "tone": "bad"
+        },
+        "r": {
+         "e": "🌬️",
+         "t": "Yavaş, uzun veriş",
+         "items": [
+          "Kalp yavaşlar"
+         ],
+         "tone": "good"
+        }
+       },
+       "b": "Gerilince hızlı ve derin nefes almak sakinleştirmez. Nedenini panik dersinde göreceksin."
+      }
+     ]
     },
     {
-      "id": "u2",
-      "title": "Bölüm 2: Sakinleş",
-      "desc": "Uzun veriş, çift nefes, kutu nefesi",
-      "lessons": [
-        {
-          "id": "uzun",
-          "title": "Uzun ver",
-          "tag": "Yap",
-          "mins": 6,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Verirken kalp yavaşlar",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "⬆️",
-                  "t": "Nefes alırken",
-                  "items": [
-                    "Kalp biraz hızlanır"
-                  ],
-                  "tone": "warn"
-                },
-                "r": {
-                  "e": "⬇️",
-                  "t": "Nefes verirken",
-                  "items": [
-                    "Kalp yavaşlar"
-                  ],
-                  "tone": "good"
-                }
-              },
-              "b": "Bu yüzden verişi alıştan uzun tutmak vücuda “sakin ol” sinyali verir."
-            },
-            {
-              "t": "pace",
-              "h": "Uzun veriş",
-              "b": "Daire büyürken basılı tut (nefes al), küçülürken bırak (ver). Veriş alıştan uzun.",
-              "seq": [
-                [
-                  "in",
-                  4
-                ],
-                [
-                  "out",
-                  6
-                ]
-              ],
-              "n": 5,
-              "mode": "sync",
-              "ex": "Bu ritmi her yerde yapabilirsin: kimse fark etmez.",
-              "need": 0.7
-            },
-            {
-              "t": "mcq",
-              "q": "Bir sunumdan önce kalbin küt küt atıyor, bir dakikan var. Ne yaparsın?",
-              "o": [
-                "4 saniye alıp 6–8 saniye vererek birkaç nefes",
-                "Hızlı hızlı derin nefes alırım",
-                "Nefesimi olabildiğince uzun tutarım"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Bir dakikada 5–6 uzun veriş kalbi gözle görülür yavaşlatır. Hızlı derin nefes ise başı döndürür."
-            },
-            {
-              "t": "info",
-              "h": "Hızlı derin nefes ters teper",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "💨",
-                  "t": "Hızlı ve derin",
-                  "items": [
-                    "Baş döner",
-                    "Kaygı artar"
-                  ],
-                  "tone": "bad"
-                },
-                "r": {
-                  "e": "🌬️",
-                  "t": "Yavaş, uzun veriş",
-                  "items": [
-                    "Kalp yavaşlar"
-                  ],
-                  "tone": "good"
-                }
-              },
-              "b": "Gerilince hızlı ve derin nefes almak sakinleştirmez. Nedenini panik dersinde göreceksin."
-            }
-          ]
-        },
-        {
-          "id": "cift",
-          "title": "Çift nefes",
-          "tag": "Yap",
-          "mins": 6,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Çift nefes",
-              "w": "vis",
-              "v": {
-                "type": "flow",
-                "items": [
-                  {
-                    "e": "⬆️",
-                    "t": "Burundan al"
-                  },
-                  {
-                    "e": "➕",
-                    "t": "Üstüne kısa bir yudum daha"
-                  },
-                  {
-                    "e": "⬇️",
-                    "t": "Ağızdan uzun ver"
-                  }
-                ]
-              },
-              "b": "Farkında olmadan birkaç dakikada bir böyle **iç çekersin**: ciğerlerdeki sönmüş küçük keseler yeniden açılır, vücut rahatlar."
-            },
-            {
-              "t": "info",
-              "h": "Bilerek yapınca",
-              "w": "vis",
-              "v": {
-                "type": "big",
-                "e": "🧪",
-                "t": "Günde 5 dakika",
-                "s": "2023, Stanford: çift nefes aynı süre meditasyondan daha çok rahatlattı"
-              },
-              "b": "Vücudun kendiliğinden yaptığını sen de bilerek yapabilirsin."
-            },
-            {
-              "t": "pace",
-              "h": "Çift nefes",
-              "b": "Burundan al, ciğer dolunca üstüne kısa bir yudum daha çek, sonra ağzından uzun ver. Alırken basılı tut.",
-              "seq": [
-                [
-                  "in",
-                  2.5
-                ],
-                [
-                  "in",
-                  1
-                ],
-                [
-                  "out",
-                  6
-                ]
-              ],
-              "n": 4,
-              "mode": "sync",
-              "ex": "En hızlı işe yarayan sakinleşme yolu: birkaç saniye, birkaç tekrar.",
-              "need": 0.7
-            },
-            {
-              "t": "mcq",
-              "q": "Trafikte biri önüne kırdı, sinirden elin titriyor. Hangisi en hızlı işe yarar?",
-              "o": [
-                "1–3 kez çift nefes: al, bir yudum daha, uzun ver",
-                "10 dakika meditasyon",
-                "Gözlerimi kapatıp sakinleşmeyi beklemek"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Çift nefes birkaç saniyede etki eder; meditasyon gibi uzun süre ya da sessiz bir yer istemez."
-            }
-          ]
-        },
-        {
-          "id": "kutu",
-          "title": "Kutu nefesi",
-          "tag": "Yap",
-          "mins": 6,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Kutu nefesi",
-              "w": "vis",
-              "v": {
-                "type": "flow",
-                "items": [
-                  {
-                    "e": "⬆️",
-                    "t": "4 sn al"
-                  },
-                  {
-                    "e": "⏸️",
-                    "t": "4 sn tut"
-                  },
-                  {
-                    "e": "⬇️",
-                    "t": "4 sn ver"
-                  },
-                  {
-                    "e": "⏸️",
-                    "t": "4 sn tut"
-                  }
-                ]
-              },
-              "b": "Sayı saymak zihni meşgul eder, eşit ritim dikkati toplar. Bazı askerî birlikler ve sporcular baskı altında odaklanmak için kullanır."
-            },
-            {
-              "t": "info",
-              "h": "Tutarken",
-              "w": "vis",
-              "v": {
-                "type": "icons",
-                "items": [
-                  {
-                    "e": "🫳",
-                    "t": "Sadece dur",
-                    "s": "boğazı, göğsü sıkma"
-                  },
-                  {
-                    "e": "💫",
-                    "t": "Baş dönerse",
-                    "s": "normal nefese dön"
-                  }
-                ]
-              },
-              "b": "Tutma bir kasılma değil, kısa bir duraktır."
-            },
-            {
-              "t": "pace",
-              "h": "Kutu",
-              "b": "Alırken basılı tut, tutarken ne yaparsan yap fark etmez, verirken bırak.",
-              "seq": [
-                [
-                  "in",
-                  4
-                ],
-                [
-                  "hold",
-                  4
-                ],
-                [
-                  "out",
-                  4
-                ],
-                [
-                  "hold",
-                  4
-                ]
-              ],
-              "n": 3,
-              "mode": "sync",
-              "ex": "Bir sınavdan, maçtan ya da zor bir konuşmadan önce birkaç tur yeter.",
-              "need": 0.7
-            },
-            {
-              "t": "mcq",
-              "q": "Kutu nefesi ile uzun verişten hangisi hangi duruma daha uygun?",
-              "o": [
-                "Kutu odak için, uzun veriş sakinleşmek ve uyku için",
-                "İkisi tamamen aynı işi yapar",
-                "Kutu uyku için, uzun veriş odak için"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Eşit ritim dengeler ve dikkat toplar; verişin uzaması ise vücudu dinlenme moduna geçirir."
-            }
-          ]
-        }
-      ]
+     "id": "cift",
+     "title": "Çift nefes",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Çift nefes",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "⬆️",
+          "t": "Burundan al"
+         },
+         {
+          "e": "➕",
+          "t": "Üstüne kısa bir yudum daha"
+         },
+         {
+          "e": "⬇️",
+          "t": "Ağızdan uzun ver"
+         }
+        ]
+       },
+       "b": "Farkında olmadan birkaç dakikada bir böyle **iç çekersin**: ciğerlerdeki sönmüş küçük keseler yeniden açılır, vücut rahatlar."
+      },
+      {
+       "t": "info",
+       "h": "Bilerek yapınca",
+       "w": "vis",
+       "v": {
+        "type": "big",
+        "e": "🧪",
+        "t": "Günde 5 dakika",
+        "s": "2023, Stanford: bir ay günde 5 dakika çift nefes yapanların ruh hâli, meditasyon yapanlarınkinden daha çok düzeldi"
+       },
+       "b": "Vücudun kendiliğinden yaptığını sen de bilerek yapabilirsin."
+      },
+      {
+       "t": "pace",
+       "h": "Çift nefes",
+       "b": "Burundan al, ciğer dolunca üstüne kısa bir yudum daha çek, sonra ağzından uzun ver. Alırken basılı tut.",
+       "seq": [
+        [
+         "in",
+         2.5
+        ],
+        [
+         "in",
+         1
+        ],
+        [
+         "out",
+         6
+        ]
+       ],
+       "n": 4,
+       "mode": "sync",
+       "ex": "Kısa ve kolay: birkaç tekrar, sessiz bir yer gerekmez.",
+       "need": 0.7
+      },
+      {
+       "t": "mcq",
+       "q": "Trafikte biri önüne kırdı, sinirden elin titriyor. Hangisi en hızlı işe yarar?",
+       "o": [
+        "1–3 kez çift nefes: al, bir yudum daha, uzun ver",
+        "10 dakika meditasyon",
+        "Gözlerimi kapatıp sakinleşmeyi beklemek"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Çift nefes birkaç tekrarla yapılır; meditasyon gibi uzun süre ya da sessiz bir yer istemez."
+      }
+     ]
     },
     {
-      "id": "u3",
-      "title": "Bölüm 3: Panik ve uyku",
-      "desc": "Zor anlarda ve yatakta",
-      "lessons": [
-        {
-          "id": "panik",
-          "title": "Panik anı",
-          "tag": "Yap",
-          "mins": 7,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Hızlı nefes ve karıncalanma",
-              "w": "vis",
-              "v": {
-                "type": "flow",
-                "items": [
-                  {
-                    "e": "💨",
-                    "t": "Hızlı nefes"
-                  },
-                  {
-                    "e": "📉",
-                    "t": "Kanda karbondioksit düşer"
-                  },
-                  {
-                    "e": "✋",
-                    "t": "Parmak ve dudak karıncalanır"
-                  }
-                ]
-              },
-              "b": "Buna **hiperventilasyon** denir. Korkutucu ama kendi başına tehlikeli değil; nefes yavaşlayınca geçer. Göğüs ya da kola yayılan ağrı varsa veya ilk kez oluyorsa 112’yi ara."
-            },
-            {
-              "t": "mcq",
-              "q": "Biri “kâğıt torbaya nefes aldır” diyor. Ne yaparsın?",
-              "o": [
-                "Yapmam: oksijeni de düşürebilir, belirtiler kalp ya da astım krizi olabilir",
-                "Yaparım: kaybettiği karbondioksiti geri solur",
-                "Yalnız birkaç nefes için kullandırırım"
-              ],
-              "a": 0,
-              "sh": 1,
-              "ex": "Kâğıt torba artık önerilmiyor. Torba asla plastik poşet olmaz. Doğrusu: oturt, sakin bir sesle onunla birlikte yavaşça nefes ver."
-            },
-            {
-              "t": "info",
-              "h": "Yanındaki panikteyse",
-              "w": "vis",
-              "v": {
-                "type": "steps",
-                "items": [
-                  {
-                    "t": "Sakin bir yere oturt",
-                    "s": "kısa cümle: “Buradayım. Geçecek.”"
-                  },
-                  {
-                    "t": "Onunla birlikte nefes al",
-                    "s": "“Benimle ver… uzun… şimdi al.”"
-                  },
-                  {
-                    "t": "Geçmiyorsa 112",
-                    "s": "göğüs ağrısı, bayılma, ilk kez olması"
-                  }
-                ]
-              },
-              "b": "Panik atak genelde 10–20 dakikada zirve yapıp geçer."
-            },
-            {
-              "t": "pace",
-              "h": "Onunla birlikte",
-              "b": "Arkadaşına bu ritmi gösteriyorsun: 3 saniye al, 6 saniye ver. Alırken basılı tut.",
-              "seq": [
-                [
-                  "in",
-                  3
-                ],
-                [
-                  "out",
-                  6
-                ]
-              ],
-              "n": 5,
-              "mode": "sync",
-              "ex": "Senin sakin ritmin ona yol gösterir. İnsanlar yanındakinin nefesine kendiliğinden uyar.",
-              "need": 0.7
-            }
-          ]
-        },
-        {
-          "id": "uyku",
-          "title": "Uyumadan önce",
-          "tag": "Yap",
-          "mins": 7,
-          "steps": [
-            {
-              "t": "info",
-              "h": "4-7-8",
-              "w": "vis",
-              "v": {
-                "type": "flow",
-                "items": [
-                  {
-                    "e": "👃",
-                    "t": "4 sn burundan al"
-                  },
-                  {
-                    "e": "⏸️",
-                    "t": "7 sn tut"
-                  },
-                  {
-                    "e": "💨",
-                    "t": "8 sn ağızdan ver"
-                  }
-                ]
-              },
-              "b": "Yatakta 4 tur. Yöntemin kendisi üzerine araştırma az; işe yarayan büyük ihtimalle uzun veriş ve sayıya bağlanan zihin. Tutmak zor gelirse kısalt."
-            },
-            {
-              "t": "pace",
-              "h": "Yatakta",
-              "b": "Sadece daireyi takip et. Gözlerini kapatabilirsin: yazıyı değil sesi takip et.",
-              "seq": [
-                [
-                  "in",
-                  4
-                ],
-                [
-                  "hold",
-                  7
-                ],
-                [
-                  "out",
-                  8
-                ]
-              ],
-              "n": 4,
-              "mode": "follow",
-              "ex": "Bir dakikada kalp ve nefes yavaşlar; uyku kendiliğinden gelir, zorlanınca kaçar."
-            },
-            {
-              "t": "tf",
-              "items": [
-                {
-                  "s": "Yatakta 20 dakikadır uyuyamıyorsan kalkıp loş ışıkta sakin bir şey yapmak işe yarar.",
-                  "v": true,
-                  "ex": "Uykusuzluk tedavisinin temel kurallarından biri: yatak “uyanık yatma” yeri olmasın. Uyku gelince geri dön."
-                },
-                {
-                  "s": "Nefes egzersizi, uzun süren uykusuzlukta doktora gitmenin yerine geçer.",
-                  "v": false,
-                  "ex": "Haftalardır süren uykusuzluk, horlama ya da gündüz uyuklama bir doktora danışılmalı. Nefes yardımcıdır, tedavi değil."
-                }
-              ]
-            },
-            {
-              "t": "mission",
-              "h": "Bu gece",
-              "b": "Yatağa yatınca:",
-              "list": [
-                "Telefonu yataktan uzağa koy",
-                "4 tur 4-7-8 ya da 4 al, 8 ver",
-                "Uyuyamazsan 20 dakika sonra kalk, loş ışıkta kitap oku"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "u4",
-      "title": "Bölüm 4: Ritmini bul",
-      "desc": "Kalp ve nefes, her gün 5 dakika",
-      "lessons": [
-        {
-          "id": "rezonans",
-          "title": "Kalbinle nefes",
-          "tag": "Yap",
-          "mins": 7,
-          "steps": [
-            {
-              "t": "info",
-              "h": "Nefesle dalgalanan kalp",
-              "w": "vis",
-              "v": {
-                "type": "flow",
-                "items": [
-                  {
-                    "e": "⬆️",
-                    "t": "Alırken kalp hızlanır"
-                  },
-                  {
-                    "e": "⬇️",
-                    "t": "Verirken yavaşlar"
-                  },
-                  {
-                    "e": "🌊",
-                    "t": "Bir dalga oluşur"
-                  }
-                ]
-              },
-              "b": "Dalga ne kadar büyükse vücut o kadar esnek ve rahattır. Birazdan kendi dalganı göreceksin."
-            },
-            {
-              "t": "reso",
-              "h": "Dalgayı büyüt",
-              "b": "Nabız her nefeste biraz yükselip iner. Nefes hızını değiştir: dalga nerede en büyük?",
-              "start": 14,
-              "min": 11,
-              "ex": "Çoğu insanda dalga dakikada 5–7 nefeste en büyük olur. Buna rezonans denir: kalp ve nefes aynı ritme oturur."
-            },
-            {
-              "t": "info",
-              "h": "Dakikada 6 nefes",
-              "w": "vis",
-              "v": {
-                "type": "formula",
-                "parts": [
-                  {
-                    "t": "5 sn",
-                    "s": "al"
-                  },
-                  {
-                    "t": "5 sn",
-                    "s": "ver"
-                  }
-                ],
-                "ops": [
-                  "+"
-                ],
-                "res": {
-                  "t": "6 nefes",
-                  "s": "dakikada"
-                }
-              },
-              "b": "Araştırmalarda bu hızda günde 5–10 dakika nefes almak kalp dalgasını büyüttü ve kaygıyı azalttı. En iyisi her gün aynı saatte yapmak."
-            },
-            {
-              "t": "pace",
-              "h": "Rezonans",
-              "b": "5 saniye al, 5 saniye ver. Alırken basılı tut.",
-              "seq": [
-                [
-                  "in",
-                  5
-                ],
-                [
-                  "out",
-                  5
-                ]
-              ],
-              "n": 6,
-              "mode": "sync",
-              "ex": "Bir dakika. Her gün 5 dakika yapmak için tek gereken bir zamanlayıcı.",
-              "need": 0.7
-            }
-          ]
-        },
-        {
-          "id": "gunluk",
-          "title": "Hangisi ne zaman?",
-          "tag": "Yap",
-          "mins": 6,
-          "steps": [
-            {
-              "t": "rate",
-              "h": "Bir kez daha say",
-              "b": "Kursun başındaki gibi: bir dakika, her nefes verişinde dokun.",
-              "sec": 60,
-              "cmp": true,
-              "ex": "Dinlenme hızın her gün değişebilir; önemli olan istediğinde yavaşlatabilmen."
-            },
-            {
-              "t": "match",
-              "q": "Durumu en uygun nefesle eşleştir.",
-              "pairs": [
-                [
-                  "Sunumdan önce",
-                  "4 al, 6–8 ver"
-                ],
-                [
-                  "Ani bir sinir anı",
-                  "Çift nefes"
-                ],
-                [
-                  "Sınavda odaklanmak",
-                  "Kutu nefesi"
-                ],
-                [
-                  "Yatakta",
-                  "4-7-8"
-                ],
-                [
-                  "Arkadaşın panikte",
-                  "Onunla birlikte yavaş ver"
-                ]
-              ]
-            },
-            {
-              "t": "info",
-              "h": "Nefes ne zaman yetmez?",
-              "w": "vis",
-              "v": {
-                "type": "compare",
-                "l": {
-                  "e": "🌬️",
-                  "t": "Nefes tekniği",
-                  "items": [
-                    "Stres, gerginlik",
-                    "Uykuya geçiş"
-                  ],
-                  "tone": "good"
-                },
-                "r": {
-                  "e": "🚑",
-                  "t": "Hemen 112",
-                  "items": [
-                    "Göğüste baskı",
-                    "Kola, çeneye yayılan ağrı",
-                    "Geçmeyen nefes darlığı"
-                  ],
-                  "tone": "bad"
-                }
-              },
-              "b": "Nefes teknikleri sağlıklı bir bedende stres içindir. Kalp krizi belirtisinde önce nefes denenmez."
-            },
-            {
-              "t": "mission",
-              "h": "Her gün 5 dakika",
-              "b": "Bir hafta boyunca:",
-              "list": [
-                "Her gün aynı saatte 5 dakika: 5 sn al, 5 sn ver",
-                "Stresli bir anda 1–3 çift nefes",
-                "Yatakta 4 tur uzun veriş",
-                "Hafta sonunda nefesini yeniden say"
-              ]
-            }
-          ]
-        }
-      ]
+     "id": "kutu",
+     "title": "Kutu nefesi",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Kutu nefesi",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "⬆️",
+          "t": "4 sn al"
+         },
+         {
+          "e": "⏸️",
+          "t": "4 sn tut"
+         },
+         {
+          "e": "⬇️",
+          "t": "4 sn ver"
+         },
+         {
+          "e": "⏸️",
+          "t": "4 sn tut"
+         }
+        ]
+       },
+       "b": "Sayı saymak zihni meşgul eder, eşit ritim dikkati toplar. Bazı askerî birlikler ve sporcular baskı altında odaklanmak için kullanır."
+      },
+      {
+       "t": "info",
+       "h": "Tutarken",
+       "w": "vis",
+       "v": {
+        "type": "icons",
+        "items": [
+         {
+          "e": "🫳",
+          "t": "Sadece dur",
+          "s": "boğazı, göğsü sıkma"
+         },
+         {
+          "e": "💫",
+          "t": "Baş dönerse",
+          "s": "normal nefese dön"
+         }
+        ]
+       },
+       "b": "Tutma bir kasılma değil, kısa bir duraktır."
+      },
+      {
+       "t": "pace",
+       "h": "Kutu",
+       "b": "Alırken basılı tut, tutarken düğmeye dokunma ve sadece bekle, verirken bırak.",
+       "seq": [
+        [
+         "in",
+         4
+        ],
+        [
+         "hold",
+         4
+        ],
+        [
+         "out",
+         4
+        ],
+        [
+         "hold",
+         4
+        ]
+       ],
+       "n": 3,
+       "mode": "sync",
+       "ex": "Bir sınavdan, maçtan ya da zor bir konuşmadan önce birkaç tur yeter.",
+       "need": 0.7
+      },
+      {
+       "t": "mcq",
+       "q": "Kutu nefesi ile uzun verişten hangisi hangi duruma daha uygun?",
+       "o": [
+        "Kutu odak için, uzun veriş sakinleşmek ve uyku için",
+        "İkisi tamamen aynı işi yapar",
+        "Kutu uyku için, uzun veriş odak için"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Eşit ritim dengeler ve dikkat toplar; verişin uzaması ise vücudu dinlenme moduna geçirir."
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Panik ve uyku",
+   "desc": "Zor anlarda ve yatakta",
+   "lessons": [
+    {
+     "id": "panik",
+     "title": "Panik anı",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Hızlı nefes ve karıncalanma",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "💨",
+          "t": "Hızlı nefes"
+         },
+         {
+          "e": "📉",
+          "t": "Kanda karbondioksit düşer"
+         },
+         {
+          "e": "✋",
+          "t": "Parmak ve dudak karıncalanır"
+         }
+        ]
+       },
+       "b": "Buna **hiperventilasyon** denir. Korkutucu ama kendi başına tehlikeli değil; nefes yavaşlayınca geçer. Göğüs ya da kola yayılan ağrı varsa veya ilk kez oluyorsa 112’yi ara."
+      },
+      {
+       "t": "mcq",
+       "q": "Biri “kâğıt torbaya nefes aldır” diyor. Ne yaparsın?",
+       "o": [
+        "Yapmam: oksijeni de düşürebilir, belirtiler kalp ya da astım krizi olabilir",
+        "Yaparım: kaybettiği karbondioksiti geri solur",
+        "Yalnız birkaç nefes için kullandırırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kâğıt torba artık önerilmiyor. Torba asla plastik poşet olmaz. Doğrusu: oturt, sakin bir sesle onunla birlikte yavaşça nefes ver."
+      },
+      {
+       "t": "info",
+       "h": "Yanındaki panikteyse",
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "Sakin bir yere oturt",
+          "s": "kısa cümle: “Buradayım. Geçecek.”"
+         },
+         {
+          "t": "Onunla birlikte nefes al",
+          "s": "“Benimle ver… uzun… şimdi al.”"
+         },
+         {
+          "t": "Geçmiyorsa 112",
+          "s": "göğüs ağrısı, bayılma, ilk kez olması"
+         }
+        ]
+       },
+       "b": "Panik atak genelde birkaç dakikada zirveye çıkar, çoğu yarım saat içinde geçer."
+      },
+      {
+       "t": "pace",
+       "h": "Onunla birlikte",
+       "b": "Arkadaşına bu ritmi gösteriyorsun: 3 saniye al, 6 saniye ver. Alırken basılı tut.",
+       "seq": [
+        [
+         "in",
+         3
+        ],
+        [
+         "out",
+         6
+        ]
+       ],
+       "n": 5,
+       "mode": "sync",
+       "ex": "Senin sakin ritmin ona yol gösterir. İnsanlar yanındakinin nefesine kendiliğinden uyar.",
+       "need": 0.7
+      }
+     ]
+    },
+    {
+     "id": "uyku",
+     "title": "Uyumadan önce",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "4-7-8",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "👃",
+          "t": "4 sn burundan al"
+         },
+         {
+          "e": "⏸️",
+          "t": "7 sn tut"
+         },
+         {
+          "e": "💨",
+          "t": "8 sn ağızdan ver"
+         }
+        ]
+       },
+       "b": "Yatakta 4 tur. Yöntemin kendisi üzerine araştırma az; işe yarayan büyük ihtimalle uzun veriş ve sayıya bağlanan zihin. Tutmak zor gelirse kısalt."
+      },
+      {
+       "t": "pace",
+       "h": "Yatakta",
+       "b": "Sadece daireyi takip et. Gözlerini kapatabilirsin: yazıyı değil sesi takip et.",
+       "seq": [
+        [
+         "in",
+         4
+        ],
+        [
+         "hold",
+         7
+        ],
+        [
+         "out",
+         8
+        ]
+       ],
+       "n": 4,
+       "mode": "follow",
+       "ex": "Kalp ve nefes yavaşlar. Uyku zorlanınca kaçar; amaç uyumak değil, gevşemek."
+      },
+      {
+       "t": "tf",
+       "items": [
+        {
+         "s": "Yatakta 20 dakikadır uyuyamıyorsan kalkıp loş ışıkta sakin bir şey yapmak işe yarar.",
+         "v": true,
+         "ex": "Uykusuzluk tedavisinin temel kurallarından biri: yatak “uyanık yatma” yeri olmasın. Uyku gelince geri dön."
+        },
+        {
+         "s": "Nefes egzersizi, uzun süren uykusuzlukta doktora gitmenin yerine geçer.",
+         "v": false,
+         "ex": "Haftalardır süren uykusuzluk, horlama ya da gündüz uyuklama bir doktora danışılmalı. Nefes yardımcıdır, tedavi değil."
+        }
+       ]
+      },
+      {
+       "t": "mission",
+       "h": "Bu gece",
+       "b": "Yatağa yatınca:",
+       "list": [
+        "Alıştırmadan sonra telefonu yataktan uzağa koy",
+        "4 tur 4-7-8 ya da 4 al, 8 ver",
+        "Uyuyamazsan 20 dakika sonra kalk, loş ışıkta kitap oku"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Bölüm 4: Ritmini bul",
+   "desc": "Kalp ve nefes, her gün 5 dakika",
+   "lessons": [
+    {
+     "id": "rezonans",
+     "title": "Kalbinle nefes",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "info",
+       "h": "Nefesle dalgalanan kalp",
+       "w": "vis",
+       "v": {
+        "type": "flow",
+        "items": [
+         {
+          "e": "⬆️",
+          "t": "Alırken kalp hızlanır"
+         },
+         {
+          "e": "⬇️",
+          "t": "Verirken yavaşlar"
+         },
+         {
+          "e": "🌊",
+          "t": "Bir dalga oluşur"
+         }
+        ]
+       },
+       "b": "Dalga ne kadar büyükse vücut o kadar esnek ve rahattır. Birazdan örnek bir kalbin dalgasını göreceksin."
+      },
+      {
+       "t": "reso",
+       "h": "Dalgayı büyüt",
+       "b": "Nabız her nefeste biraz yükselip iner. Nefes hızını değiştir: dalga nerede en büyük?",
+       "start": 14,
+       "min": 11,
+       "ex": "Çoğu insanda dalga dakikada 5–7 nefeste en büyük olur. Buna rezonans denir: kalp ve nefes aynı ritme oturur."
+      },
+      {
+       "t": "info",
+       "h": "Dakikada 6 nefes",
+       "w": "vis",
+       "v": {
+        "type": "formula",
+        "parts": [
+         {
+          "t": "5 sn",
+          "s": "al"
+         },
+         {
+          "t": "5 sn",
+          "s": "ver"
+         }
+        ],
+        "ops": [
+         "+"
+        ],
+        "res": {
+         "t": "6 nefes",
+         "s": "dakikada"
+        }
+       },
+       "b": "Araştırmalarda bu hızda günde 5–10 dakika nefes almak kalp dalgasını büyüttü ve kaygıyı azalttı. En iyisi her gün aynı saatte yapmak."
+      },
+      {
+       "t": "pace",
+       "h": "Rezonans",
+       "b": "5 saniye al, 5 saniye ver. Alırken basılı tut.",
+       "seq": [
+        [
+         "in",
+         5
+        ],
+        [
+         "out",
+         5
+        ]
+       ],
+       "n": 6,
+       "mode": "sync",
+       "ex": "Bir dakika. Her gün 5 dakika yapmak için tek gereken bir zamanlayıcı.",
+       "need": 0.7
+      }
+     ]
+    },
+    {
+     "id": "gunluk",
+     "title": "Hangisi ne zaman?",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "rate",
+       "h": "Bir kez daha say",
+       "b": "Kursun başındaki gibi: bir dakika, her nefes verişinde dokun.",
+       "sec": 60,
+       "cmp": true,
+       "ex": "Dinlenme hızın her gün değişebilir; önemli olan istediğinde yavaşlatabilmen."
+      },
+      {
+       "t": "match",
+       "q": "Durumu en uygun nefesle eşleştir.",
+       "pairs": [
+        [
+         "Sunumdan önce, birkaç dakikan var",
+         "4 al, 6–8 ver"
+        ],
+        [
+         "Trafikte sinirlendin, 10 saniyen var",
+         "Çift nefes"
+        ],
+        [
+         "Sınavda odaklanmak",
+         "Kutu nefesi"
+        ],
+        [
+         "Yatakta, uyku tutmuyor",
+         "4-7-8"
+        ],
+        [
+         "Arkadaşın panikte",
+         "Onunla birlikte yavaş ver"
+        ]
+       ]
+      },
+      {
+       "t": "info",
+       "h": "Nefes ne zaman yetmez?",
+       "w": "vis",
+       "v": {
+        "type": "compare",
+        "l": {
+         "e": "🌬️",
+         "t": "Nefes tekniği",
+         "items": [
+          "Stres, gerginlik",
+          "Uykuya geçiş"
+         ],
+         "tone": "good"
+        },
+        "r": {
+         "e": "🚑",
+         "t": "Hemen 112",
+         "items": [
+          "Göğüste baskı",
+          "Kola, çeneye yayılan ağrı",
+          "Geçmeyen nefes darlığı"
+         ],
+         "tone": "bad"
+        }
+       },
+       "b": "Nefes teknikleri sağlıklı bir bedende stres içindir. Kalp krizi belirtisinde önce nefes denenmez."
+      },
+      {
+       "t": "mission",
+       "h": "Her gün 5 dakika",
+       "b": "Bir hafta boyunca:",
+       "list": [
+        "Her gün aynı saatte 5 dakika: 5 sn al, 5 sn ver",
+        "Stresli bir anda 1–3 çift nefes",
+        "Yatakta 4 tur uzun veriş",
+        "Hafta sonunda nefesini yeniden say"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

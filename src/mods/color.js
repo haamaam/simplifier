@@ -52,15 +52,15 @@ R.rgb=function(s){const id=++RNSID,tgt=rn8(s.c),tol=s.tol||10;let v=[0,0,0],trie
   const nm=['Kırmızı','Yeşil','Mavi'],cc=['#d42020','#1a8a2a','#2a4bdf'];
   stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}
     <div class="rnlit"><svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#000"/><g style="mix-blend-mode:screen" id="rnlg">${[[78,60],[122,60],[100,98]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="44" id="rnlc${i}" style="mix-blend-mode:screen"/>`).join('')}</g></svg>
-    <div class="rnsw rnsw2"><div><div class="rnc" style="background:${rnHex(tgt)}"></div><small>Hedef</small></div><div><div class="rnc" id="rnme"></div><small>Üçü birden</small></div></div></div>
+    <div class="rnsw rnsw2"><div><div class="rnc" style="background:${rnHex(tgt)}"></div><small>Hedef</small></div><div><div class="rnc" id="rnme"></div><small>Senin ışığın</small></div></div></div>
     ${[0,1,2].map(i=>`<div class="rnrow"><label for="rnl${i}" style="color:${cc[i]}">${nm[i]} ışık</label><input type="range" id="rnl${i}" min="0" max="255" step="5" value="0"><output id="rnl${i}v">0</output></div>`).join('')}
     <p class="rntip" id="rntip"></p>`;
   const draw=()=>{const lin=rn8(v);[0,1,2].forEach(i=>{const c=[0,0,0];c[i]=v[i];$('rnlc'+i).setAttribute('fill',`rgb(${c.join(',')})`);$('rnl'+i+'v').textContent=Math.round(v[i]/2.55)+'%';});
-    $('rnme').style.background=rnHex(lin);$('rntip').textContent=rnTip(lin,tgt);};
+    $('rnme').style.background=rnHex(lin);const ch=[0,1,2].filter(i=>Math.abs(v[i]-s.c[i])>30).map(i=>`${nm[i].toLowerCase()} ışık ${v[i]<s.c[i]?'az':'fazla'}`);$('rntip').textContent=tries&&ch.length?'İpucu: '+ch.join(', ')+'.':'';};
   [0,1,2].forEach(i=>$('rnl'+i).oninput=e=>{if(RNSID!==id)return;v[i]=+e.target.value;draw();});
   const chk=()=>{if(won)return;tries++;const de=rnDE(rn8(v),tgt);
     if(de<=tol){won=true;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(tries===1);upd();bar({fb:{ok:true,t:tries===1?cheer():'Oldu',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});}
-    else{if(tries===1)cur.tot++;buzz();bar({fb:{ok:false,t:'Henüz değil',x:rnTip(rn8(v),tgt)+'.'},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Ayarlamaya devam',on:()=>bar({main:{l:'Bu oldu',on:chk}})}});}};
+    else{if(tries===1)cur.tot++;buzz();draw();bar({fb:{ok:false,t:'Henüz değil',x:$('rntip').textContent||'Biraz daha ayarla.'},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Ayarlamaya devam',on:()=>bar({main:{l:'Bu oldu',on:chk}})}});}};
   s._set=t=>{v=[...t];[0,1,2].forEach(i=>$('rnl'+i).value=v[i]);draw();};
   draw();bar({main:{l:'Bu oldu',on:chk}});};
 

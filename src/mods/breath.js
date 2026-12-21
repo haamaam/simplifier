@@ -13,7 +13,7 @@ const BRL={in:'Nefes al',hold:'Tut',out:'Ver'};
 R.pace=function(s){const id=++BRSID,seq=s.seq,n=s.n||4,sync=s.mode==='sync',cyc=seq.reduce((a,x)=>a+x[1],0);let tries=0;
   const plan=seq.map(([p,t])=>(p==='hold'?'tut ':p==='in'?'al ':'ver ')+t).join(' · ');
   const run=()=>{let raf=0,t0=0,down=false,good=0,all=0,done=false;tries++;
-    stage.innerHTML=`<h2>${esc(s.h||'Nefes')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="brw"><svg viewBox="0 0 200 200" class="brc"><circle cx="100" cy="100" r="92" class="brg"/><circle cx="100" cy="100" r="40" id="brc" class="brf"/><text x="100" y="98" id="brl" class="brl">Hazır</text><text x="100" y="122" id="brt" class="brt">${plan} sn</text></svg>
+    stage.innerHTML=`<h2>${esc(s.h||'Nefes')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="brw"><svg viewBox="0 0 200 200" class="brc"><circle cx="100" cy="100" r="92" class="brg"/><circle cx="100" cy="100" r="40" id="brc" class="brf"/><text x="100" y="98" id="brl" class="brl">Hazır</text><text x="100" y="122" id="brt" class="brt"></text></svg><p class="brpl">${plan} sn</p>
       <div class="brm"><span id="brn">Tur 0 / ${n}</span>${sync?`<span id="brs">Uyum —</span>`:''}</div>${sync?`<button class="brb" id="brb">Nefes alırken basılı tut</button>`:''}</div>`;
     const fin=sc=>{if(done)return;done=true;cancelAnimationFrame(raf);s._skip=null;const ok=!sync||sc>=s.need;
       $('brl').textContent=sync?'%'+Math.round(sc*100):'Bitti';$('brt').textContent=sync?'uyum':'';
@@ -26,7 +26,7 @@ R.pace=function(s){const id=++BRSID,seq=s.seq,n=s.n||4,sync=s.mode==='sync',cyc=
       document.addEventListener('keydown',kd);document.addEventListener('keyup',ku);}
     let last=-1,lp='';
     const loop=ts=>{if(id!==BRSID||!$('brc')||done)return;if(!t0)t0=ts;const el=(ts-t0)/1000-3;
-      if(el<0){$('brl').textContent='Başlıyor';$('brt').textContent=Math.ceil(-el)+'';raf=requestAnimationFrame(loop);return;}
+      if(el<0){$('brl').textContent='Hazır';$('brt').textContent=Math.ceil(-el)+'';raf=requestAnimationFrame(loop);return;}
       const k=Math.floor(el/cyc);if(k>=n){fin(all?good/all:1);return;}
       let u=el-k*cyc,i=0;while(u>=seq[i][1]){u-=seq[i][1];i++;}const [p,d]=seq[i];
       let prevIn=0;for(let j=0;j<i;j++)if(seq[j][0]==='in')prevIn+=seq[j][1];const totIn=seq.filter(x=>x[0]==='in').reduce((a,x)=>a+x[1],0);

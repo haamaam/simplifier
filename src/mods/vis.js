@@ -16,7 +16,7 @@ const VST={good:'#2f9a3a',bad:'#c9581a',warn:'#d9a93a',plain:'#8a8f96',key:'var(
 const vsT=t=>VST[t]||VST.key;
 const vsTx=t=>fmt(String(t??''));
 const VSR={
- flow:v=>`<div class="vsflow">${v.items.map((x,i)=>`${i?'<span class="vsar">→</span>':''}<div class="vsfi">${x.e?`<span class="vse">${x.e}</span>`:''}<b>${vsTx(x.t)}</b>${x.s?`<small>${vsTx(x.s)}</small>`:''}</div>`).join('')}</div>`,
+ flow:v=>`<div class="vsflow${v.items.length>3?' vert':''}">${v.items.map((x,i)=>`${i?`<span class="vsar">${v.items.length>3?'↓':'→'}</span>`:''}<div class="vsfi">${x.e?`<span class="vse">${x.e}</span>`:''}<b>${vsTx(x.t)}</b>${x.s?`<small>${vsTx(x.s)}</small>`:''}</div>`).join('')}</div>`,
  compare:v=>`<div class="vscmp">${['l','r'].map(k=>{const x=v[k];return `<div class="vscs" style="--c:${vsT(x.tone||'plain')}">${x.e?`<span class="vse">${x.e}</span>`:''}<b>${vsTx(x.t)}</b>${(x.items||[]).length?`<ul>${x.items.map(i=>`<li>${vsTx(i)}</li>`).join('')}</ul>`:''}</div>`;}).join(`<span class="vsvs">${v.mid||'vs'}</span>`)}</div>`,
  timeline:v=>`<div class="vstl">${v.items.map(x=>`<div class="vsti"><span class="vsy">${esc(x.y)}</span><i></i><span class="vstt">${x.e?x.e+' ':''}${vsTx(x.t)}</span></div>`).join('')}</div>`,
  scale:v=>{const P=x=>(x-v.min)/(v.max-v.min)*100;
