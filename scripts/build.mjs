@@ -60,12 +60,21 @@ for (let n = 0; decks.some(d => d.length); n++) {
 mkdirSync(join(root, 'dist/k'), { recursive: true });
 const feedFiles = [];
 for (let i = 0; i < feed.length; i += 150) { const json = JSON.stringify(feed.slice(i, i + 150)), f = `k${i / 150}.${hash(json)}.json`; writeFileSync(join(root, 'dist/k', f), json); feedFiles.push(f); }
+// Pictures (courses/gorsel/*.jpg, credits in kaynak.json): copied under dist/g with a content hash, cached for offline use.
+const SRC = JSON.parse(read('courses/gorsel/kaynak.json')), used = JSON.stringify(bundles), IMGS = {}, imgFiles = [];
+mkdirSync(join(root, 'dist/g'), { recursive: true });
+for (const n in SRC) {
+  if (!used.includes(`"${n}"`)) continue;
+  const buf = readFileSync(join(root, 'courses/gorsel', n + '.jpg')), f = `g/${n}.${hash(buf)}.jpg`;
+  writeFileSync(join(root, 'dist', f), buf); IMGS[n] = { u: f, k: SRC[n].k, a: SRC[n].a }; imgFiles.push('./' + f);
+}
+const mods = s => s.replace('/*@IMGS*/{}', () => JSON.stringify(IMGS));
 const html = read('src/index.html')
   .replace('/*@STYLE*/', () => read('src/styles.css').trim())
   .replace('/*@DATA*/', () => safe(JSON.stringify({ cats: CATS, courses: catalog, feed: { files: feedFiles, n: feed.length } })))
   .replace('/*@APP*/', () => read('src/app.js').trim()
     // feature modules (src/mods/*.js) run inside the app's scope, after the step table R exists
-    .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => read('src/mods/' + f).trim()).join('\n'))
+    .replace('/*@MODS*/', () => readdirSync(join(root, 'src/mods')).filter(f => f.endsWith('.js')).sort().map(f => mods(read('src/mods/' + f)).trim()).join('\n'))
     // page notes: write-only GitHub token from the NOTE_TOKEN Actions secret; never in the repo, empty in local builds
     .replace("/*@NOTETOKEN*/''", () => JSON.stringify(process.env.NOTE_TOKEN || '')));
 // parse the joined script once: a name declared twice (app + a module) only fails at runtime otherwise
@@ -73,7 +82,7 @@ const html = read('src/index.html')
   try { new Function(js); } catch (e) { console.error('Betik hatası (app.js + src/mods):', e.message); process.exit(1); } }
 writeFileSync(join(root, 'dist/index.html'), html);
 for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) copyFileSync(join(root, 'src/pwa', f), join(root, 'dist', f));
-const files = [...new Set(catalog.map(c => './c/' + c.f)), ...feedFiles.map(f => './k/' + f)];
+const files = [...new Set(catalog.map(c => './c/' + c.f)), ...feedFiles.map(f => './k/' + f), ...imgFiles];
 writeFileSync(join(root, 'dist/sw.js'), read('src/pwa/sw.js')
   .replace('__VERSION__', hash(html + files.join()))
   .replace('/*@COURSES*/', () => JSON.stringify(files)));

@@ -36,7 +36,8 @@ let KRK_ = null; const KRK = () => KRK_ ||= (() => { const src = readFileSync(ne
 let TVK_ = null; const TVK = () => TVK_ ||= (() => { const src = readFileSync(new URL('../src/mods/tavla.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*TVCORE*/'), src.indexOf('/*TVCORE-END*/')) + ';return {tvNew,tvFinals,tvGoal,tvDice,tvMax,tvLegal,tvMove,tvKey,tvCnt};')(); })();
 let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(new URL('../src/mods/ferment.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*FMCORE*/'), src.indexOf('/*FMCORE-END*/')) + ';return {fmYog};')(); })();
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
-const STORIES = { makine: 6, ayar: 3, net: 6, delik: 6, fsayi: 4, mm: 5, yakin: 3, kadran: 5, kadranS: 3, arka: 4, perde: 5, pan: 2, hiz: 4, kova: 6, durak: 4 };
+const GORSEL = JSON.parse(readFileSync(new URL('../courses/gorsel/kaynak.json', import.meta.url), 'utf8'));
+const STORIES = { makine: 6, ayar: 3, net: 6, delik: 6, fsayi: 4, mm: 5, yakin: 3, kadran: 5, kadranS: 3, arka: 5, titre: 5, gece: 3, nd: 3, sarsinti: 2, gri: 4, yuru: 3, burun: 3, perde: 5, pan: 2, hiz: 4, kova: 6, durak: 4 };
 const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'fosh', 'fopick', 'fodx', 'anlat', 'parca', 'cift', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick']);
 const MODSRC = readdirSync(new URL('../src/mods/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => readFileSync(new URL('../src/mods/' + f, import.meta.url), 'utf8')).join('\n');
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', ...[...MODSRC.matchAll(/^W\.(\w+)=/gm)].map(m => m[1])]);
@@ -754,12 +755,17 @@ function checkStep(where, s) {
       checkChoice(where, s);
       checkChess(where, s);
       break;
-    case 'anlat':
-      if (!isStr(s.h) || !STORIES[s.story]) err(where, 'anlat: h ve story gerekli');
-      if (!Array.isArray(s.beats) || !s.beats.length || s.beats.some(b => !isStr(b.b))) err(where, 'anlat: beats listesi');
-      else { const need = STORIES[s.story];
-        if (s.beats.length !== need) err(where, `anlat ${s.story}: ${need} adım olmalı`);
-        s.beats.forEach((b, i) => { checkText(`${where}.${i + 1}`, b.b); if (b.b.length > 210) warn(where, `uzun adım (${b.b.length})`); }); }
+    case 'anlat': {
+      const kinds = new Set([...MODSRC.matchAll(/^ (\w+):\(x,a\)=>/gm)].map(m => m[1]));
+      if (!isStr(s.h)) err(where, 'anlat: h gerekli');
+      if (s.story && !STORIES[s.story]) err(where, `anlat: bilinmeyen çizim "${s.story}"`);
+      if (!Array.isArray(s.beats) || !s.beats.length || s.beats.some(b => !isStr(b.b))) { err(where, 'anlat: beats listesi'); break; }
+      if (s.story && s.beats.length !== STORIES[s.story]) err(where, `anlat ${s.story}: ${STORIES[s.story]} adım olmalı`);
+      s.beats.forEach((b, i) => { const w = `${where}.${i + 1}`; checkText(w, b.b); if (b.b.length > 215) warn(w, `uzun adım (${b.b.length})`);
+        if (b.g && !GORSEL[b.g]) err(w, `görsel yok: ${b.g}`);
+        if (!s.story && !b.g && !b.a && i === 0) err(w, 'ilk adımda çizim ya da görsel yok');
+        for (const [id, a] of Object.entries(b.a || {})) if (a) { if (a.k && !kinds.has(a.k)) err(w, `${id}: bilinmeyen oyuncu "${a.k}"`); if (a.k === 'resim' && !GORSEL[a.n]) err(w, `görsel yok: ${a.n}`); } });
+      }
       break;
     case 'parca':
       if (!isStr(s.h)) err(where, 'parca: h gerekli');
