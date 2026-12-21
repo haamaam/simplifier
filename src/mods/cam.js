@@ -349,6 +349,70 @@ Object.assign(R,{
          lp.style.left=(e.clientX-b.left)/b.width*100+'%';lp.style.top=(e.clientY-b.top)/b.height*100+'%';lp.classList.add('on');};
        cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);look(e);});cv.addEventListener('pointermove',e=>{if(e.buttons)look(e);});cv.addEventListener('pointerup',()=>lp.classList.remove('on'));});}
 });
+/* explainer widgets: what the knobs physically do */
+/* side view: aperture → light cone → focus point; green band = sharp zone; objects blur as the cone widens */
+const DOFS={focus:{scene:'kafe',fl:50,iso:800,objs:[['bardak','Fincan','Fincana'],['kisi','Yüz','Yüze'],['duvar','Raflar','Raflara']],dmax:6.2},
+  iris:{scene:'portre',fl:85,iso:100,objs:[['kisi','Yüz','Yüze'],['cali','Çalılar','Çalılara']],dmax:9}};
+function glyph(x,id,cx,cy){x.save();if(id==='bardak'){x.fillStyle='#fff';x.strokeStyle='#6b4a32';x.lineWidth=2.5;x.beginPath();x.rect(cx-11,cy+10,22,20);x.fill();x.stroke();x.beginPath();x.arc(cx+13,cy+20,6,-1.4,1.4);x.stroke();x.fillStyle='#6b4a32';x.fillRect(cx-10,cy+11,20,4);x.fillRect(cx-16,cy+30,32,3);}
+  else if(id==='kisi'){x.fillStyle='#7a3b5e';x.beginPath();x.moveTo(cx-17,cy+34);x.quadraticCurveTo(cx,cy+4,cx+17,cy+34);x.fill();x.fillStyle='#2a1a10';x.beginPath();x.arc(cx,cy-12,13,0,7);x.fill();x.fillStyle='#e2ad88';x.beginPath();x.arc(cx,cy-9,10,0,7);x.fill();}
+  else if(id==='duvar'){x.fillStyle='#4b3526';x.fillRect(cx-14,cy-38,28,72);const cs=['#c0392b','#2e86c1','#d4ac0d','#27ae60'];for(let r=0;r<3;r++)for(let i=0;i<4;i++){x.fillStyle=cs[(i+r)%4];x.fillRect(cx-12+i*6,cy-34+r*24,5,18);}}
+  else if(id==='cali'){x.fillStyle='#3f7a35';[[-10,-20,14],[8,-26,13],[0,-6,16],[-12,12,13],[10,14,14],[0,26,12]].forEach(([a,b,r])=>{x.beginPath();x.arc(cx+a,cy+b,r,0,7);x.fill();});}
+  x.restore();}
+function dofDraw(cv,mode,N,fo){const D=DOFS[mode],sc=SCN[D.scene],x=cv.getContext('2d'),W=cv.width,H=cv.height,yc=82,x0=104;
+  const st={body:'ff'},o={fl:D.fl,N},p=sc.p0*D.fl/50,dist=id=>p+sc.layers.find(L=>L.id===id).z,fd=dist(fo),X=d=>x0+(W-30-x0)*Math.sqrt(d/D.dmax);
+  x.clearRect(0,0,W,H);x.fillStyle='#f7f3ec';x.fillRect(0,0,W,H);
+  /* sharp zone */
+  let nr=null,fr=null;for(let d=0.2;d<=D.dmax;d+=0.01){if(blurPx(o,st,fd,d)<=2.4){if(nr==null)nr=d;fr=d;}}
+  x.fillStyle='rgba(70,170,90,.22)';x.fillRect(X(nr),8,Math.max(2,X(fr)-X(nr)),H-44);
+  x.fillStyle='#2f7d43';x.font='700 12px system-ui';x.textAlign='center';x.fillText('netlik bölgesi',Math.min(W-50,Math.max(X(nr)+40,(X(nr)+X(fr))/2)),20);
+  /* aperture: iris seen face-on */
+  const R=34,cx=46,r=Math.max(1.6,R*0.9*1.4/N);x.fillStyle='#2b2b31';x.beginPath();x.arc(cx,yc,R+6,0,7);x.fill();
+  x.fillStyle='#ffe9a8';x.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+0.3;x[i?'lineTo':'moveTo'](cx+r*Math.cos(a),yc+r*Math.sin(a));}x.closePath();x.fill();
+  x.strokeStyle='#55555f';x.lineWidth=1;for(let i=0;i<6;i++){const a=i*Math.PI/3+0.3;x.beginPath();x.moveTo(cx+r*Math.cos(a),yc+r*Math.sin(a));x.lineTo(cx+(R+5)*Math.cos(a+0.9),yc+(R+5)*Math.sin(a+0.9));x.stroke();}
+  x.fillStyle='#1d1d22';x.font='800 13px system-ui';x.fillText(fLab(N),cx,yc+R+24);x.font='600 11px system-ui';x.fillStyle='#6b645c';x.fillText('diyafram',cx,yc+R+38);
+  /* light cone through the hole, meeting at the focus distance */
+  const a=r,xf=X(fd);x.fillStyle='rgba(255,196,60,.28)';x.strokeStyle='rgba(220,150,20,.8)';x.lineWidth=1.5;
+  const end=W-6,k=(end-xf)/(xf-x0);x.beginPath();x.moveTo(x0-14,yc-a);x.lineTo(xf,yc);x.lineTo(end,yc+a*k);x.lineTo(end,yc-a*k);x.lineTo(xf,yc);x.lineTo(x0-14,yc+a);x.closePath();x.fill();
+  x.beginPath();x.moveTo(x0-14,yc-a);x.lineTo(end,yc+a*k);x.moveTo(x0-14,yc+a);x.lineTo(end,yc-a*k);x.stroke();
+  x.strokeStyle='#ccbfae';x.beginPath();x.moveTo(x0-14,H-34);x.lineTo(W-8,H-34);x.stroke();
+  /* objects, blurred as much as the photo blurs them */
+  const res=[];D.objs.forEach(([id,lab])=>{const d=dist(id),b=blurPx(o,st,fd,d),ok=b<=2.4,gx=X(d);res.push([lab,ok]);
+    const g=mk(80,110),gc=g.getContext('2d');gc.translate(40,55);gc.scale(1.25,1.25);glyph(gc,id,0,0);x.save();if(hasFilter())x.filter=`blur(${Math.min(7,b*0.35).toFixed(1)}px)`;x.drawImage(g,gx-40,yc-55);x.restore();
+    x.fillStyle=ok?'#2f7d43':'#a0522d';x.font='800 12px system-ui';x.fillText((ok?'✓ ':'')+lab,gx,H-18);x.font='600 11px system-ui';x.fillText(fmtN(Math.round(d*10)/10)+' m',gx,H-5);});
+  return res;}
+W.dof={html:s=>{const D=DOFS[s.mode||'focus'];return `<div class="dofw"><canvas id="dfd" width="480" height="190" aria-label="Yandan görünüş: diyafram, ışık konisi ve netlik bölgesi"></canvas>
+  ${s.mode==='iris'?`<div class="dial"><label for="dfs">Diyafram</label><input type="range" id="dfs" min="0" max="${CF.length-1}" step="1" value="1"><output id="dfo"></output></div>`
+   :`<div class="dfb">${'<span class="dfl">Netle:</span>'+D.objs.map(([id,l])=>`<button class="toggle tri" data-id="${id}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>`}
+  <div class="lcd"><canvas id="dfp" width="${CW}" height="${CH}"></canvas></div></div>`;},
+ bind:s=>{const mode=s.mode||'focus',D=DOFS[mode];let N=1.8,fo=mode==='iris'?'kisi':'bardak';
+  const go=()=>{dofDraw($('dfd'),mode,N,fo);camRender($('dfp'),D.scene,camState({body:'ff',mode:'A',set:{f:N,iso:D.iso,fl:D.fl,fo,tri:true}}));
+    if($('dfo'))$('dfo').textContent=fLab(N);document.querySelectorAll('.dfb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===fo));};
+  const sl=$('dfs');if(sl)sl.oninput=()=>{N=CF[+sl.value];go();};
+  document.querySelectorAll('.dfb button').forEach(b=>b.onclick=()=>{fo=b.dataset.id;go();});go();}};
+/* lens: what the mm number does, seen from above, standing still */
+W.fov={html:()=>`<div class="dofw"><canvas id="fvd" width="480" height="170" aria-label="Yukarıdan görünüş: lensin görüş açısı"></canvas>
+  <div class="dial"><label for="fvs">Lens</label><input type="range" id="fvs" min="0" max="${FLS.length-1}" step="1" value="0"><output id="fvo"></output></div>
+  <div class="lcd"><canvas id="fvp" width="${CW}" height="${CH}"></canvas></div></div>`,
+ bind:()=>{const go=()=>{const fl=FLS[+$('fvs').value],x=$('fvd').getContext('2d'),W=480,H=170,cx=240,cy=H-20,th=Math.atan(18/fl),deg=Math.round(2*th*180/Math.PI);
+   x.clearRect(0,0,W,H);x.fillStyle='#f7f3ec';x.fillRect(0,0,W,H);const L=170;
+   x.fillStyle='rgba(255,196,60,.3)';x.strokeStyle='rgba(220,150,20,.9)';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-L*Math.tan(th),cy-L);x.lineTo(cx+L*Math.tan(th),cy-L);x.closePath();x.fill();x.stroke();
+   x.fillStyle='#1d1d22';x.fillRect(cx-12,cy,24,12);x.fillStyle='#55555f';x.fillRect(cx-5,cy-6-fl/16,10,6+fl/16);
+   x.fillStyle='#c0392b';x.beginPath();x.arc(cx-8,cy-52,7,0,7);x.fill();x.fillStyle='#1d1d22';x.font='700 11px system-ui';x.textAlign='left';x.fillText('arkadaşın',cx+2,cy-48);
+   x.fillStyle='#8a7a64';x.fillRect(cx+30,8,8,16);x.fillText('kule, 400 m',cx+44,20);
+   x.textAlign='left';x.font='800 13px system-ui';x.fillStyle='#1d1d22';x.fillText(fl+' mm',12,22);x.font='600 12px system-ui';x.fillStyle='#6b645c';x.fillText('görüş açısı '+deg+'°',12,40);
+   const tel=fl===24?'telefonun 1× kamerası ≈ 26 mm':fl===85?'telefonun 3× kamerası ≈ 77 mm':'';if(tel)x.fillText(tel,12,58);
+   $('fvo').textContent=fl+' mm';camRender($('fvp'),'kule',camState({body:'ff',mode:'A',set:{f:8,iso:100,fl,p:1.3,tri:true}}));};
+  $('fvs').oninput=go;go();}};
+/* one stop apart: slide the same frame from −2 to +2 */
+W.stops={html:()=>`<div class="dofw"><div class="lcd"><canvas id="sto" width="${CW}" height="${CH}"></canvas></div>
+  <div class="dial"><label for="sts">Işık</label><input type="range" id="sts" min="0" max="4" step="1" value="2"><output id="stt"></output></div></div>`,
+ bind:()=>{const lab=['−2 durak: ¼ ışık','−1 durak: ½ ışık','0: doğru pozlama','+1 durak: 2 kat ışık','+2 durak: 4 kat ışık'];
+  const go=()=>{const c=+$('sts').value-2;$('stt').textContent=lab[c+2];camRender($('sto'),'portre',camState({body:'ff',mode:'A',set:{f:2.8,iso:100,fl:85,comp:c}}));};$('sts').oninput=go;go();}};
+/* the f-number row, holes drawn to scale */
+W.irisrow={html:()=>`<canvas class="irow" id="irw" width="480" height="120" aria-label="Diyafram dizisi: delikler gerçek oranlarında"></canvas>`,
+ bind:()=>{const x=$('irw').getContext('2d'),lt=['1','½','¼','⅛','1/16','1/32','1/64','1/128','1/256'];x.textAlign='center';
+  [1.4,2,2.8,4,5.6,8,11,16,22].forEach((N,i)=>{const cx=28+i*53,cy=50,R=23,r=Math.max(1,R*1.4/N);x.fillStyle='#2b2b31';x.beginPath();x.arc(cx,cy,R+2,0,7);x.fill();x.fillStyle='#ffe9a8';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+   x.fillStyle='#1d1d22';x.font='800 12px system-ui';x.fillText(fLab(N),cx,cy+R+18);x.fillStyle='#6b645c';x.font='600 11px system-ui';x.fillText(lt[i],cx,cy+R+34);x.fillText(i?'':'ışık',cx,12);});}};
 W.shot={html:s=>`<div class="shots">${s.shots.map((x,i)=>`<figure><div class="lcd"><canvas id="wsh${i}" width="${CW}" height="${CH}"></canvas></div><figcaption>${fmt(x.cap||'')}</figcaption></figure>`).join('')}</div>`,
   bind:s=>s.shots.forEach((x,i)=>camRender($('wsh'+i),x.scene||s.scene,camState(Object.assign({scene:x.scene||s.scene},x))))};
 W.cam={html:s=>camUI(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w'),bind:s=>camBind(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w')};

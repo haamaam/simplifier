@@ -118,7 +118,9 @@ function checkStep(where, s) {
       if (s.t === 'info' && s.b && s.b.length > 320) warn(where, `uzun kart (${s.b.length} karakter): böl`);
       if (s.w === 'fretboard') checkChord(where, s);
       if (s.w === 'groove') checkPattern(where, s.pattern);
-      if (s.w === 'cam') checkCam(where, s);
+      if (s.w === 'cam' && !s.ctl) checkCam(where, s);
+      if (s.w === 'cam' && s.ctl && !MODSRC.includes(`\n ${s.scene}:{name:`)) err(where, `bilinmeyen sahne "${s.scene}"`);
+      if (s.w === 'dof' && !['focus', 'iris'].includes(s.mode)) err(where, 'dof mode focus ya da iris olmalı');
       if (s.w === 'chess') checkChess(where, s);
       break;
     case 'cam':

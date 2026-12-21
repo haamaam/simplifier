@@ -56,40 +56,9 @@
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Netliği belirleyen dört şey",
-       "b": "Bu bölümde her birini tek tek deneyeceksin. Ekrandaki ISO gibi öteki sayılara şimdilik takılma; sırası gelecek.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🎯",
-          "t": "Odak",
-          "s": "hangi uzaklık net"
-         },
-         {
-          "e": "⭕",
-          "t": "Diyafram (f/…)",
-          "s": "netlik ne kadar derin"
-         },
-         {
-          "e": "🔭",
-          "t": "Lens (mm)",
-          "s": "büyük sayı daha yakın gösterir; telefon ≈ 26 mm"
-         },
-         {
-          "e": "⏱️",
-          "t": "Enstantane",
-          "s": "hareket donar mı, akar mı"
-         }
-        ]
-       }
-      },
-      {
        "t": "fosh",
        "h": "Arkadaşının portresi",
-       "b": "Kafede arkadaşın yeni bir profil fotoğrafı istiyor. 50 mm lens. Makine bir yere netledi; basmadan önce ekrana iyi bak.",
+       "b": "Kafede arkadaşın yeni bir profil fotoğrafı istiyor. Makine bir yere netledi; basmadan önce ekrana iyi bak.",
        "scene": "kafe",
        "goal": [
         "focus"
@@ -117,59 +86,22 @@
       {
        "t": "info",
        "h": "Netlik bir düzlemdir",
-       "b": "Makine tek bir uzaklığa netler. O uzaklıktaki her şey keskin; önü ve arkası uzaklaştıkça yumuşar. Keskin kalan bu bölgenin derinliğine **alan derinliği** denir.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "☕",
-          "t": "0,6 m: fincan",
-          "s": "yumuşak"
-         },
-         {
-          "e": "🙂",
-          "t": "1,5 m: yüz",
-          "s": "keskin"
-         },
-         {
-          "e": "📚",
-          "t": "5,5 m: raflar",
-          "s": "yumuşak"
-         }
-        ]
-       }
+       "b": "Üstte sahneyi yandan görüyorsun. Işık lensteki delikten bir koni gibi girer ve netlenen uzaklıkta tek noktada toplanır. Koninin ince olduğu yeşil bölge keskin çıkar; önünde ve arkasında koni genişler, oradaki her nokta bir lekeye yayılır. Düğmelerle netliği taşı, alttaki fotoğrafa bak.",
+       "w": "dof",
+       "mode": "focus"
       },
       {
        "t": "info",
-       "h": "Diyafram: netlik ne kadar derin?",
-       "b": "Lensin içinde açılıp kısılan bir delik var: **diyafram**. f sayısı küçüldükçe delik büyür, netlik bölgesi incelir: yüz keskin kalır, arkası erir. f sayısı büyüdükçe önden arkaya her şey netleşir.",
-       "w": "shot",
-       "shots": [
-        {
-         "scene": "portre",
-         "body": "ff",
-         "set": {
-          "f": 1.8,
-          "s": "1/1000",
-          "iso": 100,
-          "fl": 85
-         },
-         "cap": "f/1,8: büyük delik"
-        },
-        {
-         "scene": "portre",
-         "body": "ff",
-         "set": {
-          "f": 16,
-          "s": "1/15",
-          "iso": 100,
-          "fl": 85,
-          "tri": true
-         },
-         "cap": "f/16: küçük delik"
-        }
-       ]
+       "h": "Diyafram: lensin içindeki delik",
+       "b": "Soldaki delik **diyafram**; f sayısı onun ölçüsü. f sayısı büyüdükçe delik küçülür, koni incelir ve yeşil netlik bölgesi uzar: arkadaki çalılar da keskinleşir. Delik küçülünce içeri giren ışık da azalır. Kaydırıcıyı oynat.",
+       "w": "dof",
+       "mode": "iris"
+      },
+      {
+       "t": "info",
+       "h": "Lens: mm ne demek?",
+       "b": "Lensin mm sayısı ne kadar geniş bir açıyı gördüğünü söyler. Hiç kıpırdamadan lensi değiştir: küçük sayı geniş bir alanı sığdırır, büyük sayı uzaktakini yakına getirir.",
+       "w": "fov"
       },
       {
        "t": "fosh",
@@ -283,33 +215,42 @@
      "steps": [
       {
        "t": "info",
-       "h": "Dört düğme",
-       "b": "Arka planın ne kadar eriyeceğini dört şey belirler. Diyafram yalnızca biri: lensin daha fazla açılmıyorsa öteki üçü var.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "⭕",
-          "t": "Diyaframı aç",
-          "s": "küçük f sayısı"
-         },
-         {
-          "e": "🚶",
-          "t": "Konuya yaklaş"
-         },
-         {
-          "e": "🌳",
-          "t": "Arka planı uzaklaştır",
-          "s": "konu duvardan uzak dursun"
-         },
-         {
-          "e": "🔭",
-          "t": "Uzun lens",
-          "s": "85–135 mm"
-         }
-        ]
-       }
+       "h": "Dört düğmeyi dene",
+       "b": "Arka planın ne kadar eriyeceğini dört şey belirler: diyafram, konuya uzaklığın, konunun arka plana uzaklığı ve lens. Her birini tek tek oynat; yapraklara bak.",
+       "w": "cam",
+       "scene": "portre",
+       "body": "ff",
+       "mode": "A",
+       "frame": false,
+       "set": {
+        "f": 5.6,
+        "iso": 100,
+        "fl": 50,
+        "gap": 0.5,
+        "p": 3,
+        "tri": true
+       },
+       "ctl": [
+        "f",
+        "p",
+        "gap",
+        "fl"
+       ],
+       "pv": [
+        1,
+        1.5,
+        2,
+        3,
+        5
+       ],
+       "gv": [
+        0.5,
+        1,
+        2,
+        4,
+        8,
+        16
+       ]
       },
       {
        "t": "fosh",
@@ -615,27 +556,30 @@
        "t": "info",
        "h": "Tersini yap: zamanı akıt",
        "b": "Süre uzayınca hareket eden her şey akar, duran her şey keskin kalır. Tek şart: makine kıpırdamamalı.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "💧",
-          "t": "Şelale, dere",
-          "s": "1/4–1 sn: ipek gibi"
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "gece",
+         "body": "ff",
+         "set": {
+          "s": "1/30",
+          "f": 5.6,
+          "iso": 3200
          },
-         {
-          "e": "🚗",
-          "t": "Gece trafiği",
-          "s": "birkaç saniye: ışık çizgisi"
+         "cap": "1/30 sn"
+        },
+        {
+         "scene": "gece",
+         "body": "ff",
+         "set": {
+          "s": "4",
+          "f": 11,
+          "iso": 100,
+          "tri": true
          },
-         {
-          "e": "☁️",
-          "t": "Bulutlar, deniz",
-          "s": "dakikalar: sis gibi"
-         }
-        ]
-       }
+         "cap": "4 sn, sehpada"
+        }
+       ]
       },
       {
        "t": "fosh",
@@ -722,28 +666,21 @@
       {
        "t": "info",
        "h": "Üç musluk, üç bedel",
-       "b": "Fotoğrafın ne kadar aydınlık çıkacağına **pozlama** denir: sensöre ne kadar ışık düştüğü. Üç ayar bunu belirler; her biri ışığı bir bedel karşılığında verir.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "⏱️",
-          "t": "Enstantane: süre",
-          "s": "bedeli: hareket izi"
-         },
-         {
-          "e": "⭕",
-          "t": "Diyafram: delik",
-          "s": "bedeli: alan derinliği"
-         },
-         {
-          "e": "📶",
-          "t": "ISO: sinyali yükseltme",
-          "s": "bedeli: gren"
-         }
-        ]
-       }
+       "b": "Fotoğrafın ne kadar aydınlık çıkacağına **pozlama** denir. Üç ayar da parlaklığı değiştirir ama her biri kendi izini bırakır: uzun enstantane koşucuyu sürükler, açık diyafram arkayı yumuşatır, yüksek ISO karıncalandırır. Alttaki ölçer 0’dayken pozlama doğru. Üçünü de oynat.",
+       "w": "cam",
+       "scene": "kosu",
+       "body": "ff",
+       "ev": 13,
+       "set": {
+        "s": "1/250",
+        "f": 5.6,
+        "iso": 100
+       },
+       "ctl": [
+        "s",
+        "f",
+        "iso"
+       ]
       },
       {
        "t": "info",
@@ -776,40 +713,14 @@
       {
        "t": "info",
        "h": "Durak: ışığın para birimi",
-       "b": "Her biri **1 durak**: ışığı iki katına çıkarır. Birinden 1 durak alıp ötekine 1 durak verirsen parlaklık değişmez.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "⏱️",
-          "t": "1/250 → 1/125",
-          "s": "iki kat süre"
-         },
-         {
-          "e": "⭕",
-          "t": "f/4 → f/2,8",
-          "s": "iki kat delik alanı"
-         },
-         {
-          "e": "📶",
-          "t": "ISO 200 → 400",
-          "s": "iki kat yükseltme"
-         }
-        ]
-       }
+       "b": "Kaydırıcıyı birer **durak** oynat. Her durak ışığı iki katına çıkarır ya da yarıya indirir. 1/250 → 1/125, f/4 → f/2,8, ISO 200 → 400: üçü de tam 1 durak. Birinden 1 durak alıp ötekine verirsen parlaklık değişmez.",
+       "w": "stops"
       },
       {
        "t": "info",
        "h": "Diyafram dizisi",
-       "b": "Her adımda delik alanı yarıya iner; bunun için çapın 1,4 (√2) kat küçülmesi gerekir, sayılar bu yüzden garip. Ezberlemen gereken tek şey: dizide bir adım = 1 durak.",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "⭕",
-        "t": "1,4 · 2 · 2,8 · 4 · 5,6 · 8 · 11 · 16 · 22",
-        "s": "her adım 1 durak"
-       }
+       "b": "Delikler gerçek oranlarında. Her adımda deliğin alanı, yani içeri giren ışık yarıya iner; bunun için çapın 1,4 kat küçülmesi gerekir, sayılar bu yüzden garip. Ezberlemen gereken tek şey: dizide bir adım = 1 durak.",
+       "w": "irisrow"
       },
       {
        "t": "fosh",
@@ -1001,28 +912,32 @@
       {
        "t": "info",
        "h": "1 / odak uzaklığı",
-       "b": "Elde güvenli en uzun enstantane, kabaca lensin odak uzaklığının tersidir. Uzun lens görüntüyü büyüttüğü gibi titremeyi de büyütür.",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "📷",
-          "t": "24 mm",
-          "s": "1/25"
+       "b": "İki kare de elde, 1/30 sn. Uzun lens görüntüyü büyüttüğü gibi titremeyi de büyütür. Elde güvenli en uzun süre kabaca 1/odak uzaklığı: 24 mm’de 1/25, 50 mm’de 1/50, 200 mm’de 1/200.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "kule",
+         "body": "ff",
+         "set": {
+          "s": "1/30",
+          "f": 22,
+          "iso": 100,
+          "fl": 24
          },
-         {
-          "e": "📷",
-          "t": "50 mm",
-          "s": "1/50"
+         "cap": "24 mm, 1/30"
+        },
+        {
+         "scene": "kule",
+         "body": "ff",
+         "set": {
+          "s": "1/30",
+          "f": 22,
+          "iso": 100,
+          "fl": 200
          },
-         {
-          "e": "🔭",
-          "t": "200 mm",
-          "s": "1/200"
-         }
-        ]
-       }
+         "cap": "200 mm, 1/30"
+        }
+       ]
       },
       {
        "t": "fosh",
@@ -1055,27 +970,33 @@
       {
        "t": "info",
        "h": "Sabitleme: 3–5 durak",
-       "b": "Lensteki ya da gövdedeki sabitleme senin titremeni dengeler. 85 mm’de 1/125 yerine 1/15, hatta 1/8 elde tutulabilir. Ama yalnızca **senin** titremeni: yürüyen insanı dondurmaz.",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "✋",
-         "t": "Sabitleme yok",
-         "items": [
-          "85 mm → en uzun 1/125"
-         ],
-         "tone": "plain"
+       "b": "Lensteki ya da gövdedeki sabitleme senin titremeni dengeler: 85 mm’de 1/125 yerine 1/15, hatta 1/8 elde tutulabilir. Ama yalnızca **senin** titremeni; yürüyen insanı dondurmaz.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "muze",
+         "body": "ff",
+         "set": {
+          "s": "1/15",
+          "f": 4,
+          "iso": 400,
+          "fl": 85
+         },
+         "cap": "85 mm, 1/15, elde"
         },
-        "r": {
-         "e": "🧲",
-         "t": "Sabitleme var",
-         "items": [
-          "85 mm → 1/15 ve daha uzun"
-         ],
-         "tone": "good"
+        {
+         "scene": "muze",
+         "body": "ff",
+         "set": {
+          "s": "1/15",
+          "f": 4,
+          "iso": 400,
+          "fl": 85,
+          "stab": true
+         },
+         "cap": "Aynısı, sabitlemeyle"
         }
-       }
+       ]
       },
       {
        "t": "fosh",
@@ -1176,21 +1097,32 @@
       {
        "t": "info",
        "h": "1838: boş bulvar",
-       "b": "Bulvar at arabası ve yayayla doluydu ama fotoğraf boş çıktı. Yürüyen herkes plakaya o kadar kısa süre düştü ki iz bırakmadı. Duranlar kaldı.",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1838",
-          "t": "Louis Daguerre, Paris’te Temple Bulvarı’nı birkaç dakikalık pozlamayla çeker."
+       "b": "Louis Daguerre 1838’de Paris’in kalabalık Temple Bulvarı’nı birkaç dakikalık pozlamayla çekti; fotoğrafta bulvar boş çıktı. Yürüyen herkes her noktada saniyenin küçük bir kesri kadar kaldı, iz bırakmadı. Kalan tek kişi ayakkabısını boyatan bir adamdı: fotoğraftaki ilk insanlardan.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "meydan",
+         "body": "ff",
+         "set": {
+          "s": "1/250",
+          "f": 8,
+          "iso": 100
          },
-         {
-          "y": "Fotoğrafta",
-          "t": "Bulvar boş. Yalnızca ayakkabısını boyatan bir adam ve boyacısı görünür: fotoğraftaki ilk insanlardan."
-         }
-        ]
-       }
+         "cap": "1/250 sn"
+        },
+        {
+         "scene": "meydan",
+         "body": "ff",
+         "set": {
+          "s": "15",
+          "f": 16,
+          "iso": 100,
+          "nd": true,
+          "tri": true
+         },
+         "cap": "15 sn"
+        }
+       ]
       },
       {
        "t": "info",
@@ -1246,18 +1178,6 @@
        "ex": "30 m ÷ 15 m/sn = 2 sn. Daha uzun tutarsan birkaç arabanın izi üst üste biner, çizgiler kalınlaşır."
       },
       {
-       "t": "info",
-       "h": "Mavi saat",
-       "b": "Gün batımından sonraki 20–40 dakikada gökyüzü koyu mavidir ve şehir ışıklarıyla aşağı yukarı aynı parlaklıktadır. Tam karanlıkta gökyüzü simsiyah çıkar.",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🌆",
-        "t": "Mavi saat",
-        "s": "gün batımından ~20–40 dk sonra"
-       }
-      },
-      {
        "t": "fosh",
        "h": "Işık izleri",
        "b": "Gece, ana cadde, sehpa var. Farlar kadrajı geçen çizgilere dönsün, gren olmasın (ISO en fazla 200), pozlama doğru olsun.",
@@ -1311,7 +1231,7 @@
         "ISO’yu en düşüğe al",
         "Zamanlayıcıyla çek ve farlar geçerken bekle"
        ],
-       "tip": "Mavi saatte çekersen gökyüzü de lacivert çıkar."
+       "tip": "Gün batımından 20–40 dakika sonra (mavi saat) çekersen gökyüzü simsiyah değil lacivert çıkar."
       }
      ]
     }
@@ -1359,29 +1279,31 @@
       {
        "t": "info",
        "h": "Makine dünyayı gri sanır",
-       "b": "Ölçer, sahnenin ortalamasının **orta gri** olduğunu varsayar. Çoğu sahnede tutar; tek bir tonun baskın olduğu yerde tutmaz ve o tonu griye çeker. Telafiyi baskın tonun yönüne ver.",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⛄",
-         "t": "Beyaz baskın",
-         "items": [
-          "Kar, kumsal, gelinlik",
-          "Gri çıkar → telafi artıya"
-         ],
-         "tone": "plain"
+       "b": "Ölçer, sahnenin ortalamasının **orta gri** olduğunu varsayar. Çoğu sahnede tutar; tek bir tonun baskın olduğu yerde o tonu griye çeker. Kar griye kararır: telafi artıya. Siyah baskın sahnede tersi olur, kara kedi griye açılır: telafi eksiye.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "kar",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 8,
+          "iso": 100
+         },
+         "cap": "Makinenin seçtiği"
         },
-        "r": {
-         "e": "🐈‍⬛",
-         "t": "Siyah baskın",
-         "items": [
-          "Siyah kedi yakın plan, kara tahta",
-          "Gri çıkar → telafi eksiye"
-         ],
-         "tone": "plain"
+        {
+         "scene": "kar",
+         "body": "ff",
+         "mode": "A",
+         "set": {
+          "f": 8,
+          "iso": 100,
+          "comp": 1.67
+         },
+         "cap": "+1⅔ telafiyle"
         }
-       }
+       ]
       },
       {
        "t": "fosh",
@@ -1571,29 +1493,32 @@
       {
        "t": "info",
        "h": "Asıl sebep: uzaklık oranı",
-       "b": "Boyutu belirleyen lens değil, **uzaklıkların oranı**. Yüzden 1 m uzaktaysan kule 400 kat uzakta, minicik. 4 m geri çekilince yüz 5 m, kule 404 m: oran 1:81, kule yüze göre beş kat büyüdü. Uzun lens yalnızca yüzü aynı boyda tutmanı sağlar.",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🚶",
-         "t": "Yakından",
-         "items": [
-          "Yüz 1 m · kule 400 m",
-          "Oran 1:400"
-         ],
-         "tone": "plain"
+       "b": "İki karede yüz aynı boyda. Boyutu belirleyen lens değil, **uzaklıkların oranı**. Yüzden 1 m uzaktaysan kule 400 kat uzakta, minicik. 4 m geri çekilince yüz 5 m, kule 404 m: oran 1:81, kule yüze göre beş kat büyür. Uzun lens yalnızca yüzü aynı boyda tutmanı sağlar.",
+       "w": "shot",
+       "shots": [
+        {
+         "scene": "kule",
+         "body": "ff",
+         "set": {
+          "f": 8,
+          "s": "1/250",
+          "iso": 100,
+          "fl": 24
+         },
+         "cap": "24 mm, yakından"
         },
-        "r": {
-         "e": "🔭",
-         "t": "Uzaktan",
-         "items": [
-          "Yüz 5 m · kule 404 m",
-          "Oran 1:81"
-         ],
-         "tone": "good"
+        {
+         "scene": "kule",
+         "body": "ff",
+         "set": {
+          "f": 8,
+          "s": "1/250",
+          "iso": 100,
+          "fl": 135
+         },
+         "cap": "135 mm, uzaktan"
         }
-       }
+       ]
       },
       {
        "t": "estimate",
@@ -1801,7 +1726,7 @@
       {
        "t": "fodx",
        "q": "Teşhis 3: Ya bu?",
-       "scene": "kule",
+       "scene": "portre",
        "o": [
         "Makine titredi",
         "Odak yanlış yere gitti",
@@ -1810,13 +1735,13 @@
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Yüz, binalar, çimen: her şey aynı yöne çift görünüyor. 200 mm lensle 1/30 elde tutulmaz.",
+       "ex": "Yüz, saçlar, yapraklar: her şey aynı yöne çift görünüyor. 85 mm lensle 1/8 elde tutulmaz.",
        "body": "ff",
        "set": {
         "f": 22,
-        "s": "1/30",
+        "s": "1/8",
         "iso": 100,
-        "fl": 200
+        "fl": 85
        },
        "hide": true,
        "kicker": "Karışık teşhis"
