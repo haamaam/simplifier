@@ -101,7 +101,7 @@ const SCN={
      x.fillStyle='#cfe3f2';x.fillRect(330,20,170,150);x.strokeStyle='#2b1d16';x.lineWidth=8;x.strokeRect(330,20,170,150);x.beginPath();x.moveTo(415,20);x.lineTo(415,170);x.stroke();
      for(const sy of [70,130]){x.fillStyle='#3b2618';x.fillRect(-60,sy,300,8);for(let bx=-50;bx<230;bx+=16+R()*10){x.fillStyle=['#2f6b3c','#8a2c22','#c7a24a','#e7e2d6'][(R()*4)|0];const bh=18+R()*22;x.fillRect(bx,sy-bh,9,bh);}}},
      pts:(()=>{const a=[];for(let i=0;i<22;i++){const t=i/21;a.push([-80+t*640,8+Math.sin(t*9)*10+t*14,2.2,'#ffd88a']);}return a;})(),mk:0.3},
-   {id:'kisi',nm:'arkadaşın',nma:'arkadaşına',z:0,d:x=>bust(x,250,178,0.95,{shirt:'#7a3b5e',shirt2:'#64304d',hair:'#2a1a10',long:true}),mk:0},
+   {id:'kisi',nm:'arkadaşın',nma:'arkadaşına',z:0,d:x=>bust(x,250,178,0.95,{shirt:'#7a3b5e',shirt2:'#64304d',hair:'#2a1a10',long:true,strands:true}),mk:0},
    {id:'bardak',nm:'öndeki fincan',nma:'fincana',z:-0.9,d:x=>{x.fillStyle='#8a5a3a';x.fillRect(X0,262,X1-X0,Y1-262);x.fillStyle='#6f4630';x.fillRect(X0,262,X1-X0,5);
      x.fillStyle='#f4efe6';x.beginPath();x.ellipse(96,300,70,14,0,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.moveTo(52,232);x.lineTo(140,232);x.lineTo(130,292);x.quadraticCurveTo(96,304,62,292);x.closePath();x.fill();
      x.strokeStyle='#ffffff';x.lineWidth=9;x.beginPath();x.arc(146,258,15,-1.2,1.3);x.stroke();x.fillStyle='#4a2c1a';x.beginPath();x.ellipse(96,234,42,8,0,0,7);x.fill();
