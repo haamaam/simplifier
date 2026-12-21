@@ -63,9 +63,9 @@
           "s": "davulla akorlar arasında zemin"
          },
          {
-          "e": "🎹",
-          "t": "Gitar / klavye",
-          "s": "akorlar: şarkının rengi"
+          "e": "🎶",
+          "t": "Gitar",
+          "s": "akorlar: şarkının rengi (klavye de olabilir)"
          },
          {
           "e": "🎤",
@@ -172,7 +172,7 @@
       {
        "t": "bnkit",
        "q": "İlk ayın listesi",
-       "b": "4 prova yapacaksınız, herkes kendi enstrümanını getiriyor. Bütçe **12.000 ₺**. Gerekenlerin hepsini karşıla. (Fiyatlar örnek.)",
+       "b": "4 prova yapacaksınız, davulcunun seti yok; diğerleri enstrümanını getiriyor. Bütçe **12.000 ₺**. Gerekenlerin hepsini karşıla. (Fiyatlar örnek.)",
        "goal": {
         "budget": 12000,
         "need": [
@@ -452,7 +452,7 @@
       },
       {
        "t": "mcq",
-       "q": "Kayıtta şarkı 100 vuruşla başlayıp 112 ile bitiyor. Herkes “ben tam çaldım” diyor. Sonraki provada neyi denersiniz?",
+       "q": "Kayıtta şarkı dakikada 100 vuruşla (100 BPM) başlayıp 112 BPM’de bitiyor. Herkes “ben tam çaldım” diyor. Sonraki provada neyi denersiniz?",
        "o": [
         "Amfilerin sesini açmayı",
         "Davulcuya kulaklıktan metronom verip aynı parçayı yeniden kaydetmeyi",
@@ -587,7 +587,7 @@
         "fb": "Monitör mikrofonun önünde ses veriyor. Mikrofonun duymadığı bir yer var mı?",
         "mon": "Solist hâlâ kendini duymuyor."
        },
-       "ex": "Sahne mikrofonları kalp şeklinde (kardioid) duyar: önü hassas, arkası sağır. Monitörü tam arkaya koyunca çok daha fazla açabilirsin.",
+       "ex": "Sahne mikrofonları kalp şeklinde (kardioid) duyar: önü hassas, arkası sağır. Monitörü tam arkaya koyunca çok daha fazla açabilirsin. Süperkardioid mikrofonlarda en sağır nokta tam arka değil, yaklaşık 120–130°; monitör iki yana açılı konur.",
        "sol": {
         "mon": 100,
         "wedge": "back"
@@ -632,7 +632,7 @@
         "mon": "Solist kendini duymuyor.",
         "hear": "Bir enstrüman kayboldu."
        },
-       "ex": "Hot rod (çubuk demeti) davulu yaklaşık 7 dB kısar: küçük mekânın en ucuz ses çözümü.",
+       "ex": "Rods baget (çubuk demeti) davulu birkaç dB kısar, ne kadar kıstığı çalışa göre değişir: küçük mekânın en ucuz ses çözümü.",
        "sol": {
         "rods": true,
         "gt": 4,
@@ -678,17 +678,6 @@
        "b": "Hangisinin iyi olduğu, gerçekte kaç kişinin geleceğine bağlı."
       },
       {
-       "t": "estimate",
-       "q": "Kapı anlaşması: bilet 300 ₺. Mekân ilk 50 bileti alıyor, sonrasının %70’i grubun. 120 kişi geldi. Grup kaç ₺ alır?",
-       "min": 0,
-       "max": 40000,
-       "step": 100,
-       "answer": 14700,
-       "tol": 300,
-       "unit": "₺",
-       "ex": "(120 − 50) × 300 × 0,7 = 14.700 ₺. İlk 50 kişi mekânın masrafını karşılıyor."
-      },
-      {
        "t": "info",
        "h": "Kapı anlaşmasının hesabı",
        "w": "vis",
@@ -717,16 +706,27 @@
        "b": "Önce mekânın aldığı biletleri düş, kalanı bölüş."
       },
       {
+       "t": "estimate",
+       "q": "Kapı anlaşması: bilet 300 ₺. Mekân ilk 50 bileti alıyor, sonrasının %70’i grubun. 120 kişi geldi. Grup kaç ₺ alır?",
+       "min": 0,
+       "max": 40000,
+       "step": 100,
+       "answer": 14700,
+       "tol": 300,
+       "unit": "₺",
+       "ex": "(120 − 50) × 300 × 0,7 = 14.700 ₺. İlk 50 kişi mekânın masrafını karşılıyor."
+      },
+      {
        "t": "mcq",
-       "q": "Aynı mekân seçenek de sunuyor: kapı anlaşması yerine sabit 10.000 ₺. Gerçekçi tahminin 80 kişi. Hangisi?",
+       "q": "Aynı mekân seçenek de sunuyor: kapı anlaşması yerine sabit 10.000 ₺. Gerçekçi tahminin 80 kişi. Hangisi?",
        "o": [
-        "Kapı anlaşması: 80 kişiden 16.800 ₺ gelir",
-        "Sabit ücret: kapıdan 6.300 ₺ gelir",
-        "Kapı anlaşması: 80 kişiden 11.700 ₺ gelir"
+        "Kapı anlaşması: 80 kişiden 16.800 ₺ gelir",
+        "Sabit ücret: kapıdan 6.300 ₺ gelir",
+        "Kapı anlaşması: 80 kişiden 11.700 ₺ gelir"
        ],
        "a": 1,
        "sh": 1,
-       "ex": "(80 − 50) × 300 × 0,7 = 6.300 ₺. İlk 50 bileti unutursan 16.800 çıkar ve yanlış anlaşmayı seçersin. Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
+       "ex": "(80 − 50) × 300 × 0,7 = 6.300 ₺. İlk 50 bileti unutursan 16.800 çıkar ve yanlış anlaşmayı seçersin. Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
       },
       {
        "t": "info",
@@ -736,7 +736,7 @@
         "type": "formula",
         "parts": [
          {
-          "t": "300 ₺"
+          "t": "300 ₺"
          },
          {
           "t": "%70"
@@ -746,7 +746,7 @@
          "×"
         ],
         "res": {
-         "t": "210 ₺",
+         "t": "210 ₺",
          "s": "gruba"
         }
        },
@@ -754,14 +754,14 @@
       },
       {
        "t": "estimate",
-       "q": "Kapı anlaşması, 10.000 ₺ sabit ücreti kaç kişiden sonra geçer?",
+       "q": "Kapı anlaşması, 10.000 ₺ sabit ücreti kaç kişiden sonra geçer?",
        "min": 50,
        "max": 200,
        "step": 1,
        "answer": 98,
        "tol": 4,
        "unit": "kişi",
-       "ex": "Fazladan her kişi 300 × 0,7 = 210 ₺ getirir. 10.000 ÷ 210 ≈ 48; ilk 50 kişiyle birlikte 98. Teklif gelince ilk hesaplanacak sayı bu."
+       "ex": "Fazladan her kişi 300 × 0,7 = 210 ₺ getirir. 10.000 ÷ 210 ≈ 48; ilk 50 kişiyle birlikte 98. Teklif gelince ilk hesaplanacak sayı bu."
       },
       {
        "t": "info",
@@ -827,7 +827,7 @@
          }
         ]
        },
-       "b": "Bas ve klavye masaya **DI kutusuyla** gider: sinyali uzun kabloya uygun hâle getirir. Vokal ve davul gibi akustik sesler mikrofon ister."
+       "b": "Klavye masaya **DI kutusuyla** gider: sinyali uzun kabloya uygun hâle getirir. Bas çoğu zaman amfisinin **DI çıkışından** gider; amfinin sesi de masaya ulaşır. Vokal ve davul gibi akustik sesler mikrofon ister."
       },
       {
        "t": "match",
@@ -862,7 +862,7 @@
         "t": "Temelden çatıya",
         "s": "her yeni ses, altındakilere göre ayarlanır"
        },
-       "b": "Önce zemini kuran sesler, en son hepsinin üstünde duyulması gereken ses. Setlistte de yaygın düzen: güçlü açılış, ortada nefes, en bilineni sona."
+       "b": "Önce zemini kuran sesler, en son hepsinin üstünde duyulması gereken ses."
       },
       {
        "t": "order",

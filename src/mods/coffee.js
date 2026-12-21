@@ -37,8 +37,9 @@ function brewUI(s,esp){const m=esp?'esp':s.method||'v60',L=s.lock||[],st=Object.
   SL.forEach(([k])=>$('c'+k).addEventListener('input',()=>{tasted=false;draw();}));draw();
   const check=()=>{tries++;tasted=true;const {r}=draw(),b=COF[m].box;trail.push([r.ey,r.tds]);draw();const bad=[];
     if(BL&&tries<3){if(r.ey<b[0])bad.push('Ekşi, tuzumsu, kısa bir bitiş.');else if(r.ey>b[1])bad.push('Acı, ağızda kuruluk bırakıyor.');if(r.tds<b[2])bad.push('Sulu, ince.');else if(r.tds>b[3])bad.push('Ağır, çok yoğun.');}else{
-    if(r.ey<b[0])bad.push('Az demlenmiş (ekşi): daha ince öğüt'+(esp?'.':', daha sıcak su ya da daha uzun süre.'));else if(r.ey>b[1])bad.push('Fazla demlenmiş (acı): daha iri öğüt'+(esp?'.':' ya da süreyi kısalt.'));
-    if(r.tds<b[2])bad.push('Sulu: oranı sıkılaştır (daha çok kahve ya da daha az su).');else if(r.tds>b[3])bad.push('Fazla yoğun: daha çok su kullan.');}
+    const adv=(h,o)=>{const k=o.filter(([q])=>!L.includes(q)&&SL.some(x=>x[0]===q)).map(x=>x[1]);return h+(k.length?': '+k.join(' ya da ')+'.':'.');};
+    if(r.ey<b[0])bad.push(adv('Az demlenmiş (ekşi)',[['grind','daha ince öğüt'],['temp','daha sıcak su kullan'],['time','daha uzun beklet'],['yield','biraz daha akıt']]));else if(r.ey>b[1])bad.push(adv('Fazla demlenmiş (acı)',[['grind','daha iri öğüt'],['temp','suyu biraz soğut'],['time','süreyi kısalt'],['yield','biraz daha az akıt']]));
+    if(r.tds<b[2])bad.push(adv('Sulu',esp?[['dose','daha çok kahve koy'],['yield','daha az akıt']]:[['dose','daha çok kahve koy'],['water','daha az su kullan']]));else if(r.tds>b[3])bad.push(adv('Fazla yoğun',esp?[['yield','daha çok akıt'],['dose','daha az kahve koy']]:[['water','daha çok su kullan'],['dose','daha az kahve koy']]));}
     if(esp&&(r.t<24||r.t>32))bad.push(`Shot ${Math.round(r.t)} sn; 24–32 sn olmalı.`);
     if(!bad.length){reveal=true;draw();if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'Kupa tamam',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
     if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:BL&&tries<3?'Tadı':'Tadına bak',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden demle',on:check}});};

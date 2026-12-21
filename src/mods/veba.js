@@ -47,17 +47,17 @@ R.vbgrow=function(s){const n0=s.n0||10,G=s.gens||6;let on=s.ms.map(()=>false),tr
 
 R.vbport=function(s){const sh=vbShips(s),ans=vbPortAns(s),tol=s.tol??1,mx=s.max||40,N=s.n||40;let q=s.start||0,tries=0,shown=false,done=false;s._ans=ans;
   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>
-    <div class="vbinfo"><span>🦠 Kuluçka <b>${s.inc[0]}–${s.inc[1]} gün</b></span>${s.sea?`<span>🌊 Denizde <b>${s.sea} gün</b>, limana uğramadı</span>`:''}<span>⛵ ${N} gemi, kaçında hasta olduğu bilinmiyor</span></div>
+    <div class="vbinfo"><span>🦠 Kuluçka <b>${s.inc[0]}–${s.inc[1]} gün</b></span>${s.sea?`<span>🌊 Denizde <b>${s.sea} gün</b>, limana uğramadı</span>`:''}${s.sea?'':`<span>🌊 Yolculuk 0–${s.spread??6} gün</span>`}<span>⛵ ${N} ${s.who||'gemi'} geldi; hastalığı taşıyabilecek ${sh.length} ${s.who||'gemi'} aşağıda</span></div>
     <div class="vbrow"><label for="vbq">Karantina</label><input type="range" id="vbq" min="0" max="${mx}" step="1" value="${q}"><output id="vbqo"></output></div>
     <div class="vbcost" id="vbcost"></div><div class="vbships" id="vbsh"></div>`;
   const P=x=>Math.max(0,Math.min(100,x/mx*100));
-  const draw=()=>{$('vbqo').textContent=q+' gün';$('vbcost').innerHTML=`Bekleyen yük: <b>${fmtN(N*q)} gemi-gün</b>`;
+  const draw=()=>{$('vbqo').textContent=q+' gün';$('vbcost').innerHTML=`Bekleyen yük: <b>${fmtN(N*q)} ${s.who==='yolcu'?'kişi':'gemi'}-gün</b>`;
     $('vbsh').innerHTML=`<div class="vbax"><span>varış</span><span>${mx}. gün</span></div>`+sh.map((o,i)=>{const pre=o.sym<=0,in_=o.sym<=q;
-      return `<div class="vbs"><span class="vbsn">⛵</span><div class="vbst"><i class="vbq" style="width:${P(q)}%"></i>${shown?pre?'<em>yolda belirti verdi</em>':`<b class="vbdot ${in_?'in':'out'}" style="left:${P(o.sym)}%">${o.sym}</b>`:'<em>?</em>'}</div></div>`;}).join('');};
+      return `<div class="vbs"><span class="vbsn">${s.who==='yolcu'?'🧳':'⛵'}</span><div class="vbst"><i class="vbq" style="width:${P(q)}%"></i>${shown?pre?'<em>yolda belirti verdi: ayrı tutulur, sayaç son vakadan başlar</em>':`<b class="vbdot ${in_?'in':'out'}" style="left:${P(o.sym)}%">${o.sym}</b>`:'<em>?</em>'}</div></div>`;}).join('');};
   const sl=$('vbq');sl.addEventListener('input',()=>{q=+sl.value;if(!done)shown=false;draw();});sl.disabled=false;
   const check=()=>{tries++;shown=true;const slip=sh.filter(o=>o.sym>q);draw();
     if(vbFin(s,!slip.length&&q<=ans+tol,tries,`${q} gün: hastaların hepsi limanda yakalandı`)){done=true;sl.disabled=true;return;}
-    vbMiss(tries);bar({fb:{ok:false,t:slip.length?`${slip.length} gemide hastalık şehre girdi`:'Gemiler boşuna bekliyor',x:slip.length?`Belirtiler ${slip.map(o=>o.sym+'.').join(', ')} günde çıktı. Gemide biri limandan çıkmadan hemen önce hastalık kapmış olabilir.`:`Hiç kaçan yok, ama son belirti ${Math.max(...sh.map(o=>o.sym))}. günde çıktı. Daha kısa bir bekleme de yeterdi.`},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Kontrol et',on:check}});};
+    vbMiss(tries);bar({fb:{ok:false,t:slip.length?`${slip.length} ${s.who||'gemi'} hastalığı şehre soktu`:'Gemiler boşuna bekliyor',x:slip.length?`Belirtiler ${slip.map(o=>o.sym+'.').join(', ')} günde çıktı. Gemide biri limandan çıkmadan hemen önce hastalık kapmış olabilir.`:`Hiç kaçan yok, ama son belirti ${Math.max(...sh.map(o=>o.sym))}. günde çıktı. Daha kısa bir bekleme de yeterdi.`},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Kontrol et',on:check}});};
   draw();bar({main:{l:'Kontrol et',on:check}});
   s._auto=()=>{q=ans;sl.value=q;draw();check();};};
 

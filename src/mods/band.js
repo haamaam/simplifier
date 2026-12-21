@@ -41,7 +41,7 @@ function bnKitSolve(items,G){let best=null;for(let m=0;m<1<<items.length;m++){co
 let BNSID=0;
 const BNLAB={gt:['Gitar amfisi (sahnede)',v=>String(v).replace('.',',')],bs:['Bas amfisi (sahnede)',v=>String(v).replace('.',',')],ky:['Klavye (salon hoparlörü)',v=>v+' dB'],vo:['Vokal (salon hoparlörü)',v=>v+' dB'],mon:['Solistin monitörü',v=>v+' dB']};
 function bnStage(x){const w=x.wedge==='back';return`<svg viewBox="0 0 300 120" class="bnsvg"><rect x="4" y="4" width="292" height="70" rx="8" class="bnstg"/>
-  <g transform="translate(150 28)"><circle r="13" class="bndr"/><circle cx="-22" cy="4" r="8" class="bndr"/><circle cx="22" cy="4" r="8" class="bndr"/><text y="-15" class="bnt">davul${x.rods?' (hot rod)':''}</text></g>
+  <g transform="translate(150 28)"><circle r="13" class="bndr"/><circle cx="-22" cy="4" r="8" class="bndr"/><circle cx="22" cy="4" r="8" class="bndr"/><text y="-15" class="bnt">davul${x.rods?' (rods)':''}</text></g>
   <rect x="30" y="14" width="34" height="26" rx="3" class="bnamp"/><text x="47" y="50" class="bnt">gitar ${String(x.gt).replace('.',',')}</text><rect x="236" y="12" width="34" height="30" rx="3" class="bnamp"/><text x="253" y="52" class="bnt">bas ${String(x.bs).replace('.',',')}</text>
   <g transform="translate(150 58)"><circle r="6" class="bnsing"/><line x1="0" y1="6" x2="0" y2="14" class="bnmic"/>${w?`<path d="M-12 22 h24 l-4 -6 h-16z" class="bnwdg"/>`:`<path d="M20 4 h22 l-4 6 h-14z" class="bnwdg"/>`}<text x="${w?0:31}" y="${w?33:-2}" class="bnt">monitör</text></g>
   <path d="M10 76 h280" class="bnedge"/>${[...Array(11)].map((_,i)=>`<circle cx="${30+i*24}" cy="${96+(i%2)*10}" r="6" class="bnaud"/>`).join('')}<text x="150" y="118" class="bnt">seyirci</text></svg>`;}
@@ -57,7 +57,7 @@ R.bnmix=function(s){const id=++BNSID,G=s.goal||{},AL=s.allow||['gt','vo'];let x=
     h+=`<div class="bnlv">${Object.entries(r.L).map(([k,v])=>`<div><i style="height:${Math.max(4,(v-70)*2.2)}px" class="${k==='vo'?'vo':''}${(G.hear||[]).includes(k)&&v<r.L.vo-(G.under||10)?' low':''}"></i><small>${BNNAME[k]}</small></div>`).join('')}</div>`;
     $('bnm').innerHTML=h;if(r.fb>0&&!howl&&SOUND&&A()){howl=1;try{const o=ac.createOscillator(),gg=ac.createGain();o.frequency.value=2400;gg.gain.value=0.04;o.connect(gg);gg.connect(ac.destination);o.start();o.stop(ac.currentTime+0.35);}catch(e){}}if(r.fb<=0)howl=0;};
   const ctl=()=>{let h='';AL.forEach(k=>{if(BNCTL[k]){const[a,b,st]=BNCTL[k];h+=`<div class="rnrow bnrow"><label for="bn${k}">${BNLAB[k][0]}</label><input type="range" id="bn${k}" min="${a}" max="${b}" step="${st}" value="${x[k]}"><output id="bn${k}v">${BNLAB[k][1](x[k])}</output></div>`;}});
-    if(AL.includes('rods'))h+=`<button class="bntog${x.rods?' on':''}" data-k="rods">Davulcu: ${x.rods?'hot rod (çubuk demeti)':'normal baget'}</button>`;
+    if(AL.includes('rods'))h+=`<button class="bntog${x.rods?' on':''}" data-k="rods">Davulcu: ${x.rods?'rods baget (çubuk demeti)':'normal baget'}</button>`;
     if(AL.includes('wedge'))h+=`<button class="bntog${x.wedge==='back'?' on':''}" data-k="wedge">Monitör: ${x.wedge==='back'?'mikrofonun tam arkasında':'mikrofonun yanında'}</button>`;
     $('bnc').innerHTML=h;AL.forEach(k=>{const e=$('bn'+k);if(e)e.oninput=()=>{if(BNSID!==id||won)return;x[k]=+e.value;$('bn'+k+'v').textContent=BNLAB[k][1](x[k]);draw();};});
     $('bnc').querySelectorAll('.bntog').forEach(b=>b.onclick=()=>{if(won)return;const k=b.dataset.k;if(k==='rods')x.rods=!x.rods;else x.wedge=x.wedge==='back'?'side':'back';if(SOUND&&A())tok();ctl();draw();});};
@@ -80,7 +80,7 @@ R.bnkit=function(s){const id=++BNSID,G=s.goal,IT=s.items;let sel=new Set(),tries
   s._sel=a=>{sel=new Set(a);draw();};
   draw();bar({main:{l:'Bu listeyle başla',on:chk}});};
 /* loop */
-const BNW={dr:['🥁','Davul','Zaman kayboldu: herkes çalıyor ama nabız yok, parça havada duruyor.'],bs:['🎸','Bas','Zemin gitti: ses inceldi, davulla akorların arası boşaldı.'],gt:['🎶','Gitar','Dolgu gitti: melodi tek başına kaldı, şarkının rengi (akorlar) yok.'],vo:['🎤','Melodi','Şarkı altyapıya döndü: akılda kalacak şey yok.']};
+const BNW={dr:['🥁','Davul','Zaman kayboldu: herkes çalıyor ama nabız yok, parça havada duruyor.'],bs:['🎸','Bas','Zemin gitti: ses inceldi, davulla akorların arası boşaldı.'],gt:['🎶','Gitar','Dolgu gitti: melodi tek başına kaldı, şarkının rengi (akorlar) yok.'],vo:['🎤','Vokal','Şarkı altyapıya döndü: akılda kalacak şey yok.']};
 const BNCH=[[45,[57,60,64]],[41,[53,57,60]],[48,[55,60,64]],[43,[55,59,62]]],BNMEL=[76,0,74,72,0,72,74,0,69,0,72,69,0,67,69,0,67,0,72,76,0,74,72,0,74,0,71,67,0,71,74,0];
 const bnHz=m=>440*2**((m-69)/12);
 function bnPlay(el,mute,lag){if(!A())return null;const bus=newBus(),step=60/104/2,G={};for(const k of ['dr','bs','gt','vo']){G[k]=ac.createGain();G[k].gain.value=mute[k]?0:1;G[k].connect(bus);}

@@ -152,7 +152,7 @@
          "e": "📉",
          "t": "R = 0,5",
          "items": [
-          "10 → 5 → 2,5 → 1"
+          "16 → 8 → 4 → 2 → 1"
          ],
          "tone": "good"
         }
@@ -189,7 +189,7 @@
       },
       {
        "t": "estimate",
-       "q": "Bir salgında R = 3. Tek bir hastayla başladı. Beşinci kuşakta kaç yeni hasta olur?",
+       "q": "Bir salgında R = 3. Tek bir hastayla başladı (0. kuşak). 5. kuşakta kaç yeni hasta olur?",
        "min": 0,
        "max": 500,
        "step": 1,
@@ -319,7 +319,7 @@
         {
          "s": "Kalabalık bir tören, hastalığın kendisi değişmese de R’yi büyütür.",
          "v": true,
-         "ex": "Temas sayısı artar. Formülde hastalığa ait olan yalnızca bulaşma şansı."
+         "ex": "Temas sayısı artar. Tören hastalığı değiştirmez, temas sayısını değiştirir."
         }
        ]
       }
@@ -377,7 +377,7 @@
       {
        "t": "vbport",
        "h": "Kaç gün bekletirsin?",
-       "b": "Bu hastalıkta kuluçka 2 ile 8 gün arası. Limana 40 gemi geldi; birkaçında hasta var ama hangisi olduğu belli değil. Karantinayı ayarla, sonra belirtilerin ne zaman çıktığını gör.",
+       "b": "Bu hastalıkta kuluçka 2 ile 8 gün arası. Limana 40 gemi geldi; birkaçında hastalık olabilir ama hangisi olduğu belli değil. Karantinayı ayarla, sonra belirtilerin ne zaman çıktığını gör.",
        "inc": [
         2,
         8
@@ -409,7 +409,7 @@
          "s": "limanda bekleme"
         }
        },
-       "b": "Gemi yolda hiçbir limana uğramadıysa, yolculuk da bir bekleme sayılır. Ama biri yolda bir limanda hastalık kaptıysa sayaç oradan başlar."
+       "b": "Gemi yolda hiçbir limana uğramadıysa, yolculuk da bir bekleme sayılır. Ama yolda bir vaka çıktıysa ya da biri bir limanda hastalık kaptıysa sayaç son vakadan başlar."
       },
       {
        "t": "vbport",
@@ -421,7 +421,7 @@
        ],
        "sea": 12,
        "max": 30,
-       "ex": "20 − 12 = 8. Daha önce hastalanan olsaydı yolda belirti vermiş olurdu."
+       "ex": "20 − 12 = 8. Yolda belirti veren bir gemi olsaydı, onun sayacı son vakadan başlardı ve ayrıca tutulurdu."
       },
       {
        "t": "info",
@@ -439,10 +439,11 @@
         },
         "r": {
          "e": "🏛️",
-         "t": "Venedik, 1400’ler",
+         "t": "Venedik ve başka İtalyan limanları, 1400’ler",
          "items": [
           "40 gün: quaranta giorni",
-          "Karantina kelimesi buradan"
+          "Venedik’in karantina adası 1423’te açıldı",
+          "Kelime İtalyanca “kırk”tan"
          ],
          "tone": "key"
         }
@@ -542,15 +543,15 @@
          "i": "🚶",
          "t": "Kendini kırbaçlayan tövbekâr kalabalıklar şehir şehir dolaştı.",
          "a": "up",
-         "ex": "Kalabalık yolculuk temas sayısını artırdı ve hastalığı yeni şehirlere taşıdı.",
+         "ex": "Kalabalık yolculuk muhtemelen temas sayısını artırdı ve hastalığı yeni şehirlere taşıdı.",
          "no": "Kalabalık ve yolculuk temas sayısına ne yapar?"
         },
         {
-         "i": "🩸",
-         "t": "Hastaların kanı alındı.",
+         "i": "🔔",
+         "t": "Kötü havayı dağıtmak için kilise çanları gün boyu çalındı.",
          "a": "none",
-         "ex": "Kan almak hastayı zayıflattı ama bulaşmayı değiştirmedi.",
-         "no": "Hastanın kanını almak başkalarına bulaşmayı değiştirir mi?"
+         "ex": "Ses ne bakteriye ne pireye dokunur.",
+         "no": "Ses pireyi ya da bakteriyi etkiler mi?"
         },
         {
          "i": "⛵",
@@ -650,7 +651,8 @@
        "min": 2,
        "max": 6,
        "step": 0.5,
-       "ex": "İşçi boldu: en düşük ücrete bile yetecek kadar insan vardı."
+       "ex": "İşçi boldu: en düşük ücrete bile yetecek kadar insan vardı.",
+       "start": 5
       },
       {
        "t": "info",
@@ -673,7 +675,7 @@
          }
         ]
        },
-       "b": "Malın fiyatı gibi emeğin fiyatı da azalınca yükselir. Bu sefer pazarlık gücü işçinin elindeydi."
+       "b": "Mal azalınca fiyatı yükselir; emek de öyle. Bu sefer pazarlık gücü işçinin elindeydi."
       },
       {
        "t": "vbwage",
@@ -819,7 +821,7 @@
        "v": {
         "type": "big",
         "e": "📉",
-        "t": "1840’lardan sonra İstanbul’da büyük bir veba salgını görülmedi",
+        "t": "1838’de karantina kurulduktan sonra İstanbul’da büyük bir veba salgını görülmedi",
         "s": "tarihçiler karantinanın payını tartışır"
        },
        "b": "Hijyen, ticaret yollarındaki değişim ve karantina birlikte etkili oldu. Hangisinin ne kadar etkili olduğu hâlâ tartışılıyor."
@@ -870,7 +872,8 @@
         14
        ],
        "max": 30,
-       "ex": "Çoğu kişi 5 gün civarında hastalanır, ama en uzun süre 14 gün. Karantina en kötü durumu kapsamalı."
+       "ex": "Çoğu kişi 5 gün civarında hastalanır, ama en uzun süre 14 gün. Karantina en kötü durumu kapsamalı.",
+       "who": "yolcu"
       },
       {
        "t": "vbgrow",
