@@ -11,3 +11,11 @@ git add -A
 git commit -q -m "$Message`n`nCo-Authored-By: Claude Code <noreply@anthropic.com>"
 git push -q origin main 2>&1 | Out-Null
 git log --oneline -1
+# Pushed is not published: wait for the Pages run of this commit, retry once, and say so if it still fails.
+$sha = git rev-parse HEAD; $run = $null
+for ($i = 0; $i -lt 12 -and -not $run; $i++) { Start-Sleep 5; $run = gh run list --commit $sha --limit 1 --json databaseId --jq '.[0].databaseId' }
+if (-not $run) { 'YAYIN: calisma bulunamadi'; exit 1 }
+gh run watch $run --exit-status | Out-Null
+if ($LASTEXITCODE -ne 0) { gh run rerun $run; Start-Sleep 8; gh run watch $run --exit-status | Out-Null }
+if ($LASTEXITCODE -ne 0) { 'YAYIN BASARISIZ'; exit 1 }
+'YAYINDA'
