@@ -81,7 +81,7 @@ const SOAPR={
      bar({fb:{ok:false,t:'Henüz değil',x:esc(bad.join(' '))},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on:check}});};
    bar({main:{l:'Formülü dene',on:check}});},
  lye(s){const need=lyeOf(s.recipe,s.sf),tol=Math.max(1,need*0.01);s._need=need;let w=0,tries=0;
-   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><table class="recipe">${Object.entries(s.recipe).map(([k,g])=>`<tr><td>${esc(OIL[k].n)}</td><td>${g} g</td><td class="sap">SAP ${OIL[k].sap}</td></tr>`).join('')}<tr class="sf"><td>Süper yağ</td><td>%${s.sf||0}</td><td></td></tr></table>${scaleUI()}<p class="note" id="hn"></p>`;
+   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><table class="recipe">${Object.entries(s.recipe).map(([k,g])=>`<tr><td>${esc(OIL[k].n)}</td><td>${g} g</td><td class="sap">SAP ${String(OIL[k].sap).replace(".",",")}</td></tr>`).join('')}<tr class="sf"><td>Süper yağ</td><td>%${s.sf||0}</td><td></td></tr></table>${scaleUI()}<p class="note" id="hn"></p>`;
    const show=()=>{$('sw').textContent=w;$('main').disabled=!w;};
    stage.querySelectorAll('.sbtn button').forEach(b=>b.onclick=()=>{w=Math.max(0,w+ +b.dataset.d);show();if(SOUND&&A())tok();});
    const how=`${Object.entries(s.recipe).map(([k,g])=>`${g} × ${OIL[k].sap}`).join(' + ')} = ${fmtN(Math.round(lyeOf(s.recipe,0)*10)/10)} g${s.sf?`; %${s.sf} süper yağ için × ${fmtN(1-s.sf/100)} = ${fmtN(Math.round(need*10)/10)} g`:''}.`;

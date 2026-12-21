@@ -72,7 +72,7 @@ function tvSvg(S,o){o=o||{};const T=12,src=o.src||new Set(),dst=o.dst||[],lit=o.
   for(let k=0;k<S.om;k++)h+=`<rect x="319" y="${T+240-k*7}" width="15" height="5.5" rx="1.5" fill="#fbf6ea"/>`;
   for(let k=0;k<S.oo;k++)h+=`<rect x="319" y="${T+6+k*7}" width="15" height="5.5" rx="1.5" fill="#2a1f19" stroke="#000" stroke-width=".6"/>`;
   for(const t of dst){if(t===0){h+=`<rect x="317" y="${T+130}" width="19" height="114" rx="3" fill="#27ae60" opacity=".45"/>`;continue;}
-    const top=t>=13,n=S.p[t]>0?S.p[t]:0,k=Math.min(n,4),y=top?T+15+k*21:T+235-k*21;h+=`<circle cx="${tvX(t)}" cy="${y}" r="10" fill="#27ae60" opacity=".55" stroke="#1e8449" stroke-width="2"/>`;}
+    const top=t>=13,n=S.p[t]>0?S.p[t]:0,k=Math.min(n,4),y=top?T+15+k*21:T+235-k*21;h+=`<circle cx="${tvX(t)}" cy="${y}" r="11" fill="none" stroke="#1e8449" stroke-width="3.5" stroke-dasharray="4 2.5"/>`;}
   if(o.tap){for(let i=1;i<=24;i++){const top=i>=13;h+=`<rect data-p="${i}" x="${tvX(i)-12}" y="${top?T:T+125}" width="24" height="125" fill="transparent"/>`;}
     h+=`<rect data-p="25" x="148" y="${T}" width="22" height="250" fill="transparent"/><rect data-p="0" x="314" y="${T}" width="26" height="250" fill="transparent"/>`;}
   return h+'</svg>';}

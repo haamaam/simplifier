@@ -76,7 +76,7 @@ R.hydro=function(s){const id=++HYSID,mode=s.mode||'run',step=s.step||3,G=s.goal|
   const met=(k,l,v,u,bad)=>!s.hide||seen[k]?`<div class="hym1${bad?' bad':''}"><small>${l}</small><b>${v}</b><i>${u}</i></div>`:`<button class="hym1 hyms" data-m="${k}"><small>${l}</small><b>Ölç</b><i>&nbsp;</i></button>`;
   const btn=(a,l,v)=>AL.includes(a)?`<button class="hyb" data-a="${a}" data-v="${v??''}">${l}</button>`:'';
   const draw=()=>{$('hyv').innerHTML=hySvg(st);const f=hyF(st),T=st.cool?st.T-4:st.T;
-    $('hym').innerHTML=met('ph','pH',hyN(st.ph,1),'',st.ph<5.5||st.ph>6.5)+met('ec','EC',hyN(st.ec,2),'mS/cm',st.ec<0.8||st.ec>1.8)+met('t','Su',hyN(T,0),'°C',T>23)+met('v','Seviye',Math.round(st.V/st.Vmax*100),'%',f.lvl<0.5)+
+    $('hym').innerHTML=met('ph','pH',hyN(st.ph,1),'',st.ph<5.5||st.ph>6.5)+met('ec','EC',hyN(st.ec,2),'mS/cm',st.ec<(G.ec?G.ec[0]:0.8)||st.ec>(G.ec?G.ec[1]:1.8))+met('t','Su',hyN(T,0),'°C',T>23)+met('v','Seviye',Math.round(st.V/st.Vmax*100),'%',f.lvl<0.5)+
       (mode==='run'?`<div class="hym1"><small>Gün</small><b>${st.d}</b><i>/ ${s.days}</i></div><div class="hym1"><small>Bitki</small><b>${Math.round(st.B)}</b><i>g</i></div>`:`<div class="hym1"><small>A / B</small><b>${hyN(st.a,0)} / ${hyN(st.b,0)}</b><i>ml</i></div>`);
     $('hym').querySelectorAll('.hyms').forEach(b=>b.onclick=()=>{seen[b.dataset.m]=1;if(SOUND&&A())tok();draw();});
     const sy=hySym(st);$('hysym').innerHTML=mode==='run'&&sy.length?`<b>Gözlem</b>${sy.map(x=>`<span>${esc(x[1])}</span>`).join('')}`:'';
@@ -94,7 +94,7 @@ R.hydro=function(s){const id=++HYSID,mode=s.mode||'run',step=s.step||3,G=s.goal|
   const WHY={ec:['EC hedefte değil',`Hedef ${hyN(G.ec?.[0]||0,1)}–${hyN(G.ec?.[1]||0,1)} mS/cm. Az ise A ve B’yi eşit ekle; çoksa su ekle.`],ph:['pH hedefte değil','Besin ekledikten sonra pH’ı ayarla: çoğu bitki 5,5–6,5 arasında besin alır.'],ab:['A ve B eşit değil','İki şişe birlikte bir besin takımı: hep eşit miktarda, ayrı ayrı suya katılır.'],
     g:['Hasat zayıf',''],rot:['Kökler çürüdü','Durgun ve ılık su oksijensiz kalır. Hava pompası ve serin su kökü korur.']};
   const judge=()=>{tries++;const r=hyGoal(st,G);
-    if(!r){won=true;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(tries===1);upd();bar({fb:{ok:true,t:mode==='run'?`${Math.round(st.B)} g marul, kökler ${st.rot<0.1?'bembeyaz':'sağlam'}`:`EC ${hyN(st.ec,2)}, pH ${hyN(st.ph,1)}: çözelti hazır`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(!r){won=true;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(tries===1);upd();bar({fb:{ok:true,t:mode==='run'?`${Math.round(st.B)} g marul, kökler ${st.rot<0.1?'bembeyaz':'sağlam'}${(st.cool?st.T-4:st.T)>23?'; su hâlâ ılık, 22 °C altı daha güvenli':''}`:`EC ${hyN(st.ec,2)}, pH ${hyN(st.ph,1)}: çözelti hazır`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
     const sy=hySym(st);fail(r.startsWith('sym:')?['Bitki hâlâ sorunlu',sy[0][1]+' '+(s.why||'')]:r==='g'?['Hasat zayıf',`Bitki ${Math.round(st.B)} g, hedef ${G.g} g. `+(sy.length?sy.map(x=>x[1]).join(' '):'Ölçümleri sık kontrol et: pH yükselir, su azaldıkça EC artar.')]:WHY[r]);};
   const adv=()=>{if(won||HYSID!==id)return;let msg='';for(let i=0;i<step&&st.d<s.days;i++){const e=s.ev&&s.ev[st.d];if(e)Object.assign(st,e);if(s.evt&&s.evt[st.d])msg=s.evt[st.d];hyDay(st);}
     log=msg;if(s.hide)seen={};draw();if(st.d>=s.days)judge();};

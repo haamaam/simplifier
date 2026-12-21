@@ -157,8 +157,8 @@
        },
        "q": "5-5 geldi",
        "o": [
-        "Hayır: 5 hane ileride 19 var, orada rakibin pulları duruyor",
-        "Evet, 19’a gider",
+        "Hayır: 19’da rakibin pulları var, kapalı",
+        "Evet, 19’a gider ve orada durur",
         "Evet ama sadece bir kez oynayabilir"
        ],
        "a": 0,
@@ -332,9 +332,9 @@
        },
        "q": "Çubuktaki pul",
        "o": [
-        "Hiç oynayamazsın: 6 ile gireceğin 19 kapalı ve pul girmeden başka hamle yok",
+        "Hiç oynayamazsın: 19 kapalı, pul girmeden hamle yok",
         "Diğer pullarını 6’şar oynarsın",
-        "Pul 24’e girer"
+        "Pul 24’e girer, sonra üç hamle oynarsın"
        ],
        "a": 0,
        "sh": 1,
@@ -744,8 +744,8 @@
        "q": "Rakibin çubukta ve sen 4-4 attın. Evinde 4. hanede rakibin tek pulu var, 8’de ve 12’de ikişer pulun var. En güçlü hamle hangisi?",
        "o": [
         "8’den iki pulla 4’e gelip kırmak ve kapı yapmak",
-        "12’den iki pulu 8’e getirmek",
-        "Hiç kırmadan pulları arkaya toplamak"
+        "12’deki iki pulu 8’e getirip güvenli oynamak",
+        "12’den bir pulu 4 kez oynayıp 4’ü geçmek"
        ],
        "a": 0,
        "sh": 1,
@@ -962,7 +962,7 @@
        "t": "tf",
        "items": [
         {
-         "s": "Rakibin bütün pulları senin pullarının önünden geçtiyse (temas kalmadıysa) açık pul bırakmanın bir sakıncası yoktur.",
+         "s": "Pulların rakibinkilerin yanından tamamen geçtiyse, kimse kimseye ulaşamıyorsa açık pul bırakmanın bir sakıncası yoktur.",
          "v": true,
          "ex": "Seni kırabilecek pul kalmadıysa vurulma ihtimali 0. O andan sonra oyun bir yarıştır: tek önemli şey hız."
         },
@@ -1194,11 +1194,11 @@
       },
       {
        "t": "mcq",
-       "q": "Rakip pullarını toplamaya başladı. Senin üç pulun hâlâ onun evinde duruyor ve hiç pul toplamadın. Önceliğin ne olmalı?",
+       "q": "Rakip pullarını toplamaya başladı, evinde hiç kapısı yok. Senin üç pulun hâlâ onun evinde tek tek duruyor ve hiç pul toplamadın. Önceliğin ne olmalı?",
        "o": [
         "Pulları hızla eve getirip en az bir pul toplamak",
         "Rakibi kırmak için onun evinde beklemek",
-        "Pulları tahtaya yaymak"
+        "Pulları kendi tarafında tahtaya yaymak"
        ],
        "a": 0,
        "sh": 1,
@@ -1294,7 +1294,7 @@
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Senin pip sayın 83, rakibinki 87. Fark 4 pip: yarışta öndesin, en hızlı şekilde topla. Üstelik sıra sende; sıranın değeri yaklaşık 8 pip.",
+       "ex": "Senin pip sayın 83, rakibinki 87. Fark 4 pip: yarışta öndesin, en hızlı şekilde topla. Üstelik sıra sende; sıranın değeri yaklaşık yarım atış, 4 pip kadar.",
        "b": "Temas yok: kimse kimseyi kıramaz. Pullara bak ve say. Kim önde?"
       },
       {
@@ -1326,8 +1326,8 @@
        "q": "Pip sayısında 30 öndesin, temas bitmek üzere. Arkadaki son pulunu kaçırmak için açık pul bırakman gerekiyor. Ne yaparsın?",
        "o": [
         "Kaçarım: öndeyken risk alıp temastan çıkmak doğru",
-        "Hiç kıpırdamam, rakibin kırmasını beklerim",
-        "Kapı yapmak için pullarımı geri çekerim"
+        "Güvenli ama yavaş bir hamle yapar, bir tur beklerim",
+        "Son pulun yanına bir pul daha getirip kapı yaparım"
        ],
        "a": 0,
        "sh": 1,
@@ -1630,7 +1630,7 @@
        "t": "tavla",
        "mode": "game",
        "q": "Bilgisayara karşı",
-       "b": "Açık pullar senin. İlk zarı sen atıyorsun.",
+       "b": "Açık pullar senin. İlk zarı sen atıyorsun. Burada Türk usulü oynuyoruz: açılışı kazanan zarları yeniden atar, çift de gelebilir.",
        "ex": "Rakip pulunu hiç toplayamadan bitirirsen **mars**: iki oyun sayılır."
       }
      ]

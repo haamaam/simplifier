@@ -38,28 +38,28 @@ R.syflow=function(s){const t=s.tech,n=s.n||12;let sp=s.start??Math.round(n/2),tr
   draw();bar({main:{l:'Bu bölüşümle çalış',on:check}});
   s._auto=()=>{sp=best.s;draw();check();};};
 
-R.sycost=function(s){const m=s.machine,L=s.lands,mode=s.mode||'mark',show=s.show||[];let tries=0,mark=L.map(()=>false),price=s.start??m.price,done=false;
+R.sycost=function(s){const m=s.machine,L=s.lands,mode=s.mode||'mark',show=s.show||[];let tries=0,mark=L.map(()=>null),price=s.start??m.price,done=false;
   s._ans=L.map(l=>syPays(m,l));show.forEach(i=>mark[i]=s._ans[i]);
   const row=(l,i,full)=>{const g=syGain(m,l),c=syCost(m,l,mode==='price'?price:undefined),ok=g>c,mx=Math.max(g,c);
-    return `<div class="syl"><div class="sylh"><b>${esc(l.n)}</b><span>ücret <b>${syN(l.w)}</b>/gün · faiz <b>%${Math.round(l.i*100)}</b></span>${mode==='mark'?`<button class="sychip${mark[i]?' on':''}" data-i="${i}" ${done||show.includes(i)?'disabled':''}>${mark[i]?'Kâr eder':'Kâr etmez'}</button>`:''}</div>
+    return `<div class="syl"><div class="sylh"><b>${esc(l.n)}</b><span>ücret <b>${syN(l.w)}</b>/gün · faiz <b>%${Math.round(l.i*100)}</b></span>${mode==='mark'?`<button class="sychip${mark[i]?' on':''}" data-i="${i}" ${done||show.includes(i)?'disabled':''}>${mark[i]===null?'Seç':mark[i]?'Kâr eder':'Kâr etmez'}</button>`:''}</div>
       ${full?`<div class="sybars"><div><span>Kazanç: ${syN(l.w)} × ${m.save} gün</span><div class="syb"><i class="g" style="width:${g/mx*100}%"></i></div><b>${syN(g)}</b></div>
       <div><span>Maliyet: ${syN(mode==='price'?price:m.price)} × (${syN(l.i)} + 1/${m.life})</span><div class="syb"><i class="r" style="width:${c/mx*100}%"></i></div><b>${syN(c)}</b></div><p class="${ok?'syok':'syno'}">${ok?'Yılda '+syN(g-c)+' artı: makine kâr eder.':'Yılda '+syN(c-g)+' eksi: el emeği daha ucuz.'}</p></div>`:''}</div>`;};
   const draw=()=>{$('syls').innerHTML=L.map((l,i)=>row(l,i,done||show.includes(i)||mode==='price')).join('');
     if(mode==='price')$('sypv').textContent=syN(price);
-    $('syls').querySelectorAll('.sychip').forEach(b=>b.onclick=()=>{mark[+b.dataset.i]=!mark[+b.dataset.i];draw();});};
+    $('syls').querySelectorAll('.sychip').forEach(b=>b.onclick=()=>{const k=+b.dataset.i;mark[k]=mark[k]===null?true:!mark[k];draw();});};
   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>
     <div class="symach"><b>${esc(m.n)}</b><span>fiyat <b id="sypv0">${mode==='price'?'':syN(m.price)}</b>${mode==='price'?'<b id="sypv"></b>':''} · ömür <b>${m.life} yıl</b> · yılda <b>${m.save} iş günü</b> kurtarır</span></div>
     <div class="syfml">Yıllık kazanç = ücret × kurtarılan gün<br>Yıllık maliyet = fiyat × (faiz + 1 / ömür)</div>
     ${mode==='price'?`<div class="mrow"><label for="syp">Makinenin fiyatı</label><input type="range" id="syp" min="${s.min}" max="${s.max}" step="${s.step}" value="${price}"><output id="sypo"></output></div>`:''}
     <div id="syls"></div>`;
   if(mode==='price'){const sl=$('syp');const f=()=>{price=+sl.value;$('sypo').textContent=syN(price);draw();};sl.addEventListener('input',f);f();}
-  const tgt=mode==='price'?L[s.land||0]:null,maxP=tgt?syMaxPrice(m,tgt):0;if(mode==='price')s._ans=Math.floor(maxP/s.step)*s.step;
+  const tgt=mode==='price'?L[s.land||0]:null,maxP=tgt?syMaxPrice(m,tgt):0;if(mode==='price')s._ans=Math.ceil(maxP/s.step-1e-9)*s.step-s.step;
   const check=()=>{tries++;
     if(mode==='mark'){const ok=mark.every((v,i)=>v===s._ans[i]);done=ok||tries>=3;draw();
       if(syFin(s,ok,tries,'Hesap doğru'))return;
       const wrong=L.filter((l,i)=>mark[i]!==s._ans[i]).map(l=>l.n);
       bar({fb:{ok:false,t:'Hesabı yeniden yap',x:esc(wrong.join(', '))+' için kazancı ve maliyeti hesapla, karşılaştır.'},alt:tries>=2?{l:'Şimdilik geç',on:pass}:null,main:{l:'Kontrol et',on:check}});return;}
-    const ok=price<=maxP&&price>maxP-s.step-1e-9;
+    const ok=price<maxP-1e-9&&price>=maxP-s.step-1e-9;
     if(syFin(s,ok,tries,`${syN(price)} birime inince kâr ediyor`))return;
     bar({fb:{ok:false,t:price>maxP?'Hâlâ pahalı':'Daha ucuzu gerekmiyor',x:price>maxP?`${esc(tgt.n)} için maliyet kazancı aşıyor.`:`Makine bundan daha pahalıyken de kâr ediyordu. Kâr ettiği en yüksek fiyatı bul.`},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Kontrol et',on:check}});};
   draw();bar({main:{l:'Kontrol et',on:check}});

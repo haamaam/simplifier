@@ -262,7 +262,7 @@
        "h": "Rüzgâra göre isimler",
        "w": "ykfig",
        "fig": "angles",
-       "b": "Rotanın adı, rüzgârla arasındaki açıdan gelir. Rüzgâra yaklaşık 40°’den dar gidemezsin: orası **kör nokta**. En hızlı açı çoğu teknede **apaz**, yani rüzgâr tam yandan."
+       "b": "Rotanın adı, rüzgârla arasındaki açıdan gelir. Rüzgâra yaklaşık 45°’den dar gidemezsin: orası **kör nokta**. En hızlı açı çoğu teknede **apaz**, yani rüzgâr tam yandan."
       },
       {
        "t": "info",
@@ -312,7 +312,7 @@
         2,
         3
        ],
-       "q": "Bu tekne ilerler mi?",
+       "q": "Bu tekne hangi bölgede?",
        "ex": "Rüzgâra 28°: kör nokta. Yelken titrer, tekne yavaşlayıp durur. Bu yöne zikzakla gidilir."
       },
       {
@@ -438,11 +438,11 @@
        "t": "yksail",
        "task": "trim",
        "h0": 90,
-       "sh0": 52,
+       "sh0": 72,
        "v0": 0,
        "T": 50,
        "q": "Duran tekneyi hızlandır",
-       "b": "Tekne duruyor. Hızlandıkça sarı ok öne gelecek; yelkeni ona göre çek.",
+       "b": "Tekne duruyor; yelken şimdilik dolu. Hızlandıkça sarı ok öne gelecek ve yelken titremeye başlayacak: o zaman çek.",
        "tip": "Hızlandıkça yelken titremeye başlar: biraz daha çek.",
        "ex": "Başta doğru olan ayar, hız artınca yelkeni titretti. Görünür rüzgâr öne geldi, yelken içeri alındı."
       }
@@ -672,7 +672,7 @@
       },
       {
        "t": "info",
-       "h": "Sert havada: tavuk kavançası",
+       "h": "Sert havada: kavança yerine tramola",
        "w": "vis",
        "v": {
         "type": "flow",
@@ -691,7 +691,7 @@
          }
         ]
        },
-       "b": "Hava sertse kavança riskine girme: orsa et, tramola at, sonra rüzgâr altına dön. Yol uzar ama bumba hiç savrulmaz. Yelkenciler buna yarı şaka “tavuk kavançası” der."
+       "b": "Hava sertse kavança riskine girme: orsa et, tramola at, sonra rüzgâr altına dön. Yol uzar ama bumba hiç savrulmaz. İngilizcede buna yarı şaka “chicken gybe” (tavuk kavançası) denir."
       }
      ]
     }
@@ -713,7 +713,7 @@
        "h": "Koyu su geliyor",
        "w": "ykfig",
        "fig": "gust",
-       "b": "Rüzgâr düzgün esmez. **Ani rüzgâr** (sağanak) suyun üstünde koyu, kırışık bir leke olarak yaklaşır; birkaç saniye önceden görülür."
+       "b": "Rüzgâr düzgün esmez. **Ani rüzgâr** (ani rüzgâr) suyun üstünde koyu, kırışık bir leke olarak yaklaşır; birkaç saniye önceden görülür."
       },
       {
        "t": "info",
@@ -724,7 +724,7 @@
       },
       {
        "t": "info",
-       "h": "Sağanak gelince",
+       "h": "Ani rüzgâr gelince",
        "w": "vis",
        "v": {
         "type": "steps",
@@ -780,10 +780,10 @@
         "noease",
         "direct"
        ],
-       "q": "Sağanaklı orsa",
+       "q": "Ani rüzgârlı orsa",
        "b": "Rüzgâr üstündeki şamandıraya git. Arada koyu su gelecek: yatma göstergesini izle, 40°’yi geçerse devrilirsin.",
        "tip": "Koyu su gelince iskotayı hemen laçka et; rüzgâr geçince yeniden çek.",
-       "ex": "Sağanakta yelkeni boşaltıp tekneyi dik tuttun. Devrilmeden önce yavaşlamak her zaman daha hızlıdır."
+       "ex": "Ani rüzgârta yelkeni boşaltıp tekneyi dik tuttun. Biraz yavaşlamak, devrilip yeniden toparlanmaktan her zaman daha hızlıdır."
       }
      ]
     },
@@ -984,7 +984,7 @@
          }
         ]
        },
-       "b": "Biri denize düşerse ilk saniyeler, onu gözden kaybetmemek için."
+       "b": "Biri denize düşerse ilk saniyelerde tek iş var: onu gözden kaybetmemek."
       },
       {
        "t": "info",
@@ -1052,7 +1052,7 @@
        "h": "Üç şamandıra",
        "w": "ykfig",
        "fig": "course",
-       "b": "Yarış parkurları çoğunlukla üç koldan oluşur: rüzgâr üstü (orsa ve tramola), apaz (en hızlı açı) ve rüzgâr altı (kontrollü kavança). Arada sağanak gelecek."
+       "b": "Yarış parkurları çoğunlukla üç koldan oluşur: rüzgâr üstü (orsa ve tramola), apaz (en hızlı açı) ve rüzgâr altı (kontrollü kavança). Arada ani rüzgâr gelecek."
       },
       {
        "t": "yksail",
@@ -1088,8 +1088,8 @@
        ],
        "q": "Üçgen parkur",
        "b": "Sırayla 1, 2, 3. Kontrolsüz kavança ve devrilme parkuru bitirir.",
-       "tip": "Rüzgâr üstüne zikzakla git, sağanakta laçka et, kavançadan önce iskotayı çek.",
-       "ex": "Parkuru bitirdin: tramola, iskota ayarı, sağanak ve kavança bir arada."
+       "tip": "Rüzgâr üstüne zikzakla git, ani rüzgârta laçka et, kavançadan önce iskotayı çek.",
+       "ex": "Parkuru bitirdin: tramola, iskota ayarı, ani rüzgâr ve kavança bir arada."
       },
       {
        "t": "info",
@@ -1124,7 +1124,7 @@
       },
       {
        "t": "info",
-       "h": "Rüzgârı oku",
+       "h": "Denize çıkmadan önce",
        "w": "vis",
        "v": {
         "type": "compare",

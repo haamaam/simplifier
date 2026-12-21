@@ -323,7 +323,7 @@ function runner(s,kind){
 }
 
 const R={
- info(s){const w=s.w&&W[s.w],top=w&&w.top;stage.innerHTML=top?`<h2>${esc(s.h)}</h2><div class="vfig">${w.html(s)}</div><p class="lead">${fmt(s.b)}</p>${s.note?`<p class="note">${fmt(s.note)}</p>`:''}<p class="swh">kaydır ›</p>`:`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${w?w.html(s):''}${s.note?`<p class="note">${fmt(s.note)}</p>`:''}`;if(w)w.bind(s);if(top)stage.classList.add('vcard');
+ info(s){const w=s.w&&W[s.w],top=w&&w.top;stage.innerHTML=top?`<h2>${esc(s.h)}</h2><div class="vfig">${w.html(s)}</div><p class="lead">${fmt(s.b)}</p>${s.note?`<p class="note">${fmt(s.note)}</p>`:''}<p class="swh">sonraki karta geçmek için sola kaydır ›</p>`:`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${w?w.html(s):''}${s.note?`<p class="note">${fmt(s.note)}</p>`:''}`;if(w)w.bind(s);if(top)stage.classList.add('vcard');
    let x0=null,y0=0;stage.onpointerdown=e=>{x0=e.target.closest('.wdrag,button,input,canvas')?null:e.clientX;y0=e.clientY;};stage.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(dx<-60&&Math.abs(dy)<60)pass();};
    bar({main:{l:'Devam',on:pass}});},
  mcq(s){const {o,a}=shuf(s);choice(o,a,s.ex,`<h2>${esc(s.q)}</h2>${s.chord?chordBlock('qc',s.chord,s.fingers,''):''}`,s.chord?()=>bindChord('qc',s.chord):null);},

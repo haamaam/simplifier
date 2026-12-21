@@ -86,7 +86,7 @@
          }
         ]
        },
-       "b": "Latin alfabesi Yunan alfabesinden doğdu; bu yüzden bu harfler bizdeki gibi okunur. Tabelalar çoğunlukla büyük harfle yazılır. Her harfin altındaki sesi seç."
+       "b": "Latin alfabesi Yunan alfabesinden, Etrüskler üzerinden doğdu; bu yüzden bu harfler bizdeki gibi okunur. Tabelalar çoğunlukla büyük harfle yazılır. Her harfin altındaki sesi seç."
       },
       {
        "t": "cyr",
@@ -101,16 +101,8 @@
        "sc": "gr",
        "w": "ΚΟΜΜΑ",
        "m": "virgül; siyasi parti",
-       "q": "Gazetede",
+       "q": "Gazete başlığında",
        "ex": "Çift Μ yazılır, tek m gibi okunur: koma."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΖΩΝΗ",
-       "m": "bölge, kemer",
-       "q": "Sürpriz",
-       "ex": "Ζ tanıdık; Ω ve Η’yi birazdan öğreneceksin: ikisi de o ve i."
       }
      ]
     },
@@ -205,12 +197,13 @@
         "items": [
          {
           "e": "Γ",
-          "t": "g"
+          "t": "ğ",
+          "s": "e/i önünde y"
          },
          {
           "e": "Δ",
-          "t": "d",
-          "s": "yumuşak"
+          "t": "dh",
+          "s": "İngilizce this’teki ses"
          },
          {
           "e": "Θ",
@@ -249,7 +242,7 @@
          }
         ]
        },
-       "b": "Δ’yi dil dişlerin arasındayken yumuşak bir d gibi söylersin."
+       "b": "Δ’yi dil dişlerin arasındayken söylersin: İngilizce “this” kelimesinin başındaki ses. Γ ise ğ gibi; e ve i önünde y gibi okunur."
       },
       {
        "t": "cyr",
@@ -297,7 +290,15 @@
        "w": "ΦΑΡΟΣ",
        "m": "deniz feneri",
        "q": "Kıyıda",
-       "ex": "Φ = f. Türkçe “fener”le akraba."
+       "ex": "Φ = f. Adı İskenderiye’deki Faros adasının ünlü fenerinden gelir. Türkçe “fener” ise başka bir kelimeden, φανάρι’den (ışık) gelir."
+      },
+      {
+       "t": "cyr",
+       "sc": "gr",
+       "w": "ΖΩΝΗ",
+       "m": "bölge, kemer",
+       "q": "Sürpriz",
+       "ex": "Ζ tanıdık; Ω o, Η i diye okunur: zoni."
       }
      ]
     },
@@ -456,12 +457,12 @@
        "q": "Yangın alarmı çaldı",
        "o": [
         "Bu tabelayı izlersin: çıkış",
-        "Bu kapı giriş",
-        "Bu yazı tuvaleti gösteriyor"
+        "Bu kapı giriş, çıkış değil",
+        "Bu tabela tuvaleti gösterir"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Eksodos: çıkış. Giriş ΕΙΣΟΔΟΣ (isodos). Türkçedeki “eksod”, toplu göç, aynı kelime.",
+       "ex": "Eksodos: çıkış. Giriş ΕΙΣΟΔΟΣ (isodos). İncil’deki Exodus (Çıkış) aynı kelime.",
        "b": "Koridorda yeşil bir tabela."
       },
       {
@@ -473,8 +474,8 @@
        "q": "Başın ağrıyor",
        "o": [
         "Buraya girersin: eczane",
-        "Burası market",
-        "Burası postane"
+        "Burası bir market",
+        "Burası bir postane"
        ],
        "a": 0,
        "sh": 1,
@@ -602,6 +603,37 @@
        "b": "Bilimde Yunan harfleri her yerde, çoğu küçük harfle."
       },
       {
+       "t": "info",
+       "h": "Önekler",
+       "w": "vis",
+       "v": {
+        "type": "steps",
+        "items": [
+         {
+          "t": "k (kilo)",
+          "s": "bin"
+         },
+         {
+          "t": "tek birim",
+          "s": "1"
+         },
+         {
+          "t": "m (mili)",
+          "s": "binde bir"
+         },
+         {
+          "t": "μ (mikro)",
+          "s": "milyonda bir"
+         },
+         {
+          "t": "n (nano)",
+          "s": "milyarda bir"
+         }
+        ]
+       },
+       "b": "Her basamak bir öncekinin binde biri: 1 g = 1.000 mg, 1 mg = 1.000 μg."
+      },
+      {
        "t": "mcq",
        "q": "Bir vitamin kutusunda “500 μg” yazıyor. Bu kaç miligram?",
        "o": [
@@ -612,41 +644,6 @@
        "a": 0,
        "sh": 1,
        "ex": "μ milyonda bir demek: 1 mg = 1.000 μg. 500 μg yarım miligram. μg ile mg’yi karıştırmak bin kat hata demek."
-      },
-      {
-       "t": "info",
-       "h": "Önekler",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "k (kilo)",
-          "v": 4,
-          "l": "bin",
-          "tone": "plain"
-         },
-         {
-          "t": "m (mili)",
-          "v": 3,
-          "l": "binde bir",
-          "tone": "blue"
-         },
-         {
-          "t": "μ (mikro)",
-          "v": 2,
-          "l": "milyonda bir",
-          "tone": "key"
-         },
-         {
-          "t": "n (nano)",
-          "v": 1,
-          "l": "milyarda bir",
-          "tone": "warn"
-         }
-        ]
-       },
-       "b": "Her basamak bin kat: 1 mg = 1.000 μg."
       },
       {
        "t": "mcq",
@@ -691,8 +688,8 @@
        "q": "Bir fizik formülünde “v = Δx / Δt” görüyorsun. Δx neyi anlatır?",
        "o": [
         "Konumdaki değişimi: alınan yolu",
-        "x’in karesini",
-        "Bir sabiti"
+        "x’in karesini, yani x çarpı x",
+        "Formüldeki sabit bir sayıyı"
        ],
        "a": 0,
        "sh": 1,
@@ -729,8 +726,8 @@
        "q": "Bir tabloda “Σ = 1.250” yazıyor. Bu ne olabilir?",
        "o": [
         "Sütundaki sayıların toplamı",
-        "Ortalaması",
-        "En büyüğü"
+        "Sütundaki sayıların ortalaması",
+        "Sütundaki en büyük sayı"
        ],
        "a": 0,
        "sh": 1,
