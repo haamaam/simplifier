@@ -1,0 +1,172 @@
+{
+ "evre2": {
+  "t": "phase",
+  "h": "Dolunay yap",
+  "b": "Sürgüyle Ay’ı yörüngesinde döndür. Soldaki şemada Güneş ışığı soldan geliyor; sağda Ay’ı Dünya’dan nasıl gördüğün var. **Dolunay** olsun.",
+  "day": 14.8,
+  "tol": 1.5,
+  "start": 3,
+  "hint": "Ay, Dünya’nın Güneş’e göre tam arkasında olmalı.",
+  "ex": "Dolunayda Ay, Dünya’nın Güneş’e göre arka tarafında. Güneş’in aydınlattığı yarıyı tam karşıdan görüyoruz."
+ },
+ "evre3": {
+  "t": "phase",
+  "h": "İlk dördün",
+  "b": "Şimdi Ay’ın **sağ yarısı** aydınlık olsun: ilk dördün.",
+  "day": 7.4,
+  "tol": 1.5,
+  "start": 20,
+  "hint": "Yeni aydan bir hafta sonrası.",
+  "ex": "Adı ‘dördün’ ama aydınlık olan, yuvarlağın yarısı. Ad, ayın akışını anlatır: bir tam evre döngüsünün dörtte biri geçti."
+ },
+ "dogus1": {
+  "t": "phase",
+  "h": "Gece yarısı doğan Ay",
+  "b": "Bu gece Ay tam gece yarısı doğdu. Hangi evrede? Sürgüyü ayarla, şemadaki **Ay doğuşu** saatine bak.",
+  "day": 22.1,
+  "tol": 1.5,
+  "start": 5,
+  "hint": "Ay her gün yaklaşık 50 dakika geç doğar. Dolunay 18:00 civarı doğuyorsa, 24:00’te doğan Ay dolunaydan bir hafta sonradır.",
+  "ex": "Son dördün: gece yarısı doğar, öğlene doğru batar. Sabah okula ya da işe giderken gökyüzünde gördüğün yarım Ay budur."
+ },
+ "dogus2": {
+  "t": "phase",
+  "h": "Akşam hilali",
+  "b": "Güneş battıktan hemen sonra, batı ufkunda ince bir hilal görüyorsun. Ay’ı o evreye getir.",
+  "day": 3,
+  "tol": 2,
+  "start": 15,
+  "hint": "Akşam görünen hilal, Güneş’in hemen ardından batan genç Ay’dır.",
+  "ex": "Yeni aydan 2–4 gün sonra Ay, Güneş’in biraz doğusundadır. Güneş batınca kısa bir süre görünür, sonra o da batar. Ramazan ve bayram başlangıçlarında aranan hilal budur; Türkiye’de Diyanet bu tarihleri hesapla belirler."
+ },
+ "neden1": {
+  "t": "season",
+  "h": "En uzun gün",
+  "b": "İstanbul’dasın (41° K). Tarihi değiştir: günün **en uzun** olduğu zamanı bul.",
+  "start": {
+   "doy": 30,
+   "lat": 41
+  },
+  "lock": [
+   "lat"
+  ],
+  "q": "len",
+  "min": 14.92,
+  "sol": {
+   "sd": 172
+  },
+  "miss": "Gündüz daha da uzayabilir.",
+  "hint": "Sağdaki şemada Güneş’in en yüksek olduğu zamana bak.",
+  "ex": "21 Haziran civarı: gündüz yaklaşık 15 saat, öğlen Güneş 72° yükseklikte. Güneş ışığı dik geldikçe aynı ışık daha küçük bir alana düşer ve zemini daha çok ısıtır."
+ },
+ "neden2": {
+  "t": "season",
+  "h": "Güney yarımküre",
+  "b": "Şimdi Sidney’desin (34° G). Aynı soru: gündüzün en uzun olduğu tarih?",
+  "start": {
+   "doy": 172,
+   "lat": -34
+  },
+  "lock": [
+   "lat"
+  ],
+  "q": "len",
+  "min": 14.24,
+  "sol": {
+   "sd": 355
+  },
+  "miss": "Gündüz daha da uzayabilir.",
+  "hint": "Güney yarımkürede mevsimler tersine döner.",
+  "ex": "21 Aralık. Avustralyalılar Noel’i plajda kutlar. Aynı gün İstanbul’da gündüz 9 saat 20 dakika kadardır."
+ },
+ "kutup0": {
+  "t": "season",
+  "h": "Gece yarısı güneşi",
+  "b": "Tarih 21 Haziran’da sabit. Kuzeye doğru git: **Güneş’in hiç batmadığı** ilk enlemi bul.",
+  "start": {
+   "doy": 172,
+   "lat": 41
+  },
+  "lock": [
+   "doy"
+  ],
+  "q": "len",
+  "min": 23.99,
+  "sol": {
+   "sl": 67
+  },
+  "miss": "Güneş burada hâlâ batıyor.",
+  "hint": "Kutup dairesi, ekvatordan 90 − 23,4 = 66,6° uzakta.",
+  "ex": "Kuzey Kutup Dairesi’nin (66,6° K) kuzeyinde, yaz ortasında Güneş hiç batmaz. Norveç’in kuzeyinde buna ‘gece yarısı güneşi’ denir. Kışın da tersine, Güneş günlerce hiç doğmaz."
+ },
+ "kutup1": {
+  "t": "season",
+  "h": "Tepedeki Güneş",
+  "b": "Hem tarih hem enlem serbest. Öğlen Güneş’in **neredeyse tam tepede** (en az 89°) olduğu bir yer ve tarih bul.",
+  "start": {
+   "doy": 30,
+   "lat": 41
+  },
+  "q": "alt",
+  "min": 89,
+  "sol": {
+   "sd": 172,
+   "sl": 23
+  },
+  "miss": "Güneş henüz tam tepede değil.",
+  "hint": "Haziran’da Güneş tam tepeye en kuzeyde Yengeç Dönencesi’nde (23,4° K) çıkar.",
+  "ex": "Güneş’in tam tepeye çıkabildiği yerler, iki dönence (23,4° K ve G) arasındaki kuşaktır. İstanbul’da Güneş öğlen bile hiçbir zaman tam tepede olmaz."
+ },
+ "kutup5": {
+  "t": "season",
+  "h": "Uzun gölgeler",
+  "b": "İstanbul’dasın. Öğlen Güneş’in **en fazla 30°** yükseldiği, gölgelerin boyunun neredeyse iki katı olduğu bir tarih bul.",
+  "start": {
+   "doy": 172,
+   "lat": 41
+  },
+  "lock": [
+   "lat"
+  ],
+  "q": "alt",
+  "max": 30,
+  "sol": {
+   "sd": 355
+  },
+  "miss": "Güneş öğlen hâlâ 30°’nin üstünde.",
+  "hint": "Kış gündönümüne (21 Aralık) yaklaş.",
+  "ex": "Kasım sonundan Ocak sonuna kadar İstanbul’da öğlen Güneş 30°’yi geçmez. Kışın soğuk olmasının ikinci nedeni bu: alçaktan gelen ışık yere daha geniş bir alana yayılarak düşer."
+ },
+ "tutulma1": {
+  "t": "eclipse",
+  "h": "Güneş tutulması",
+  "b": "İki sürgün var: Ay’ın evresi ve yılın ayı. Örnek bir yılda Ay yörüngesinin düğüm noktaları Mart ve Eylül’de Güneş yönüne denk geliyor. Bir **güneş tutulması** yakala.",
+  "want": "gunes",
+  "start": {
+   "ed": 10,
+   "em": 5
+  },
+  "sol": {
+   "ed": 0,
+   "em": 2.5
+  },
+  "hint": "Önce evreyi yeni aya getir, sonra yılın ayını Mart’a.",
+  "ex": "Yeni ay + Ay düğümde = Güneş tutulması. Ay’ın gölgesi Dünya’ya düşer; gölgenin geçtiği dar şeritte gündüz birkaç dakikalığına gece olur."
+ },
+ "tutulma2": {
+  "t": "eclipse",
+  "h": "Ay tutulması",
+  "b": "Şimdi bir **ay tutulması** yakala: Ay, Dünya’nın gölgesine girsin.",
+  "want": "ay",
+  "start": {
+   "ed": 0,
+   "em": 2.5
+  },
+  "sol": {
+   "ed": 15,
+   "em": 8.5
+  },
+  "hint": "Ay tutulması dolunayda olur. Yılın ayını düğüm aylarından birine getir.",
+  "ex": "Dolunay + düğüm = Ay tutulması. Ay kararmaz, kızıla döner: Dünya’nın atmosferi, Güneş ışığının kırmızı kısmını gölgeye büker. Dünya’daki bütün gün batımları o an Ay’ı aydınlatır."
+ }
+}

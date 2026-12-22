@@ -28,7 +28,8 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | **ekmek** | bitti |
 | **iskambil** (kullanıcı: önemli, ayrı özen) | bitti: 19 ders; pişti, batak, king, maça kızı, pis yedili, konken, solitaire baştan sona oynanıyor (kagit2.js, kagit3.js), koç rastgele dağıtımlarla değerlendiriyor |
 | sabun, elektrik | baştan yazıldı (22 Ara) |
-| gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes | sonra: emoji kartı en çok olanlar |
+| gokyuzu | baştan yazıldı (22 Ara): gerçek gökyüzü (src/mods/sky2.js), tarih ve saate göre hesaplanıyor |
+| topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes | sonra: emoji kartı en çok olanlar |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
 
 Bütün kurslarda yapılan: ödevler kaldırıldı.

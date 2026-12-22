@@ -85,6 +85,9 @@ def answer(pg, s):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('yksail geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
+    elif t == 'gok':
+        if s.get('hedef'): pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
+        click('#main')
     elif t == 'anlat':
         for _ in s['beats']: click('#main')
     elif t in ('bardak', 'takip'):

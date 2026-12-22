@@ -1,0 +1,122 @@
+from kur import *
+_E=os.path.dirname(os.path.abspath(__file__))+'/gokyuzu.eski.json'
+if not os.path.exists(_E): json.dump({f'{l}{i}':s for l,ss in adimlar(oku('gokyuzu')).items() for i,s in enumerate(ss) if s['t'] in('phase','season','eclipse')},open(_E,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+E=json.load(open(_E,encoding='utf-8'))
+W='#ffffff';SR='#ffd98a';AC='#b9c7e6';KR='#ff9a8a'
+def eski(k,**q): return dict(E[k],**q)
+U=ob('uzay',240,145,z=-9)
+def Y(x,y,t,z=17,c=W,**k): return yazi(x,y,t,z,c,**k)
+def gk(t,az,alt,fov=80,**k): return ob('gokkare',240,145,n=t,az=az,alt=alt,fov=fov,z=-8,**k)
+def ay(x,y,gun,**k): return ob('ay',x,y,gun=gun,tc=W,**k)
+def G(h,b,zaman,az,alt,hedef=None,**k):
+  r=dict(t='gok',h=h,b=b,zmn=zaman,az=az,alt=alt,**k)
+  if hedef:r['hedef']=hedef
+  return r
+
+ayd=D('ay','Ay neden değişir?',9,
+ A('Ay hep yarı aydınlık',
+  T('Bu gece Ay hilal, haftaya yarım, sonra yuvarlak. Ay küçülüp büyümüyor; yalnız **aydınlık yarısını** farklı yandan görüyorsun.',fon=U,a=ay(90,130,3.5,w=42,t='hilal'),b=ay(240,130,7.4,w=42,t='yarım'),c=ay(390,130,14.8,w=42,t='dolunay')),
+  T('Güneş, Ay’ın hep **bir yarısını** aydınlatır, tıpkı lambanın önündeki portakal gibi. Öteki yarısı karanlıktır.',yeni=1,fon=U,o=ok(30,145,150,145,'güneş ışığı',c=SR),m=ob('kure',260,145,w=56,c='#d8d2bd',kara=0,golge=1)),
+  T('Ay **Güneş tarafındaysa** aydınlık yüzü öbür yana bakar: göremeyiz, **yeni ay**. Bizim **arkamızdaysa** aydınlık yüzü tam karşımızdadır: **dolunay**.',yeni=1,fon=U,o=ok(20,60,110,60,'güneş',c=SR),d=ob('kure',250,150,w=26,t='Dünya',tc=W),y=ob('kure',130,150,w=15,c='#d8d2bd',kara=0,golge=1,t='yeni ay',tc=AC),z=ob('kure',390,150,w=15,c='#d8d2bd',kara=0,golge=1,t='dolunay',tc=SR)),
+  T('Bir tur **29,5 gün** sürer. Türkiye’den bakınca: **sağı** aydınlıksa Ay **büyüyor**, **solu** aydınlıksa küçülüyor.',yeni=1,fon=U,a=ay(140,130,5,w=52,t='büyüyor'),b=ay(340,130,24,w=52,t='küçülüyor'))),
+ eski('evre3',h='Sağ yarısı aydınlık',b='Sürgü Ay’ı yörüngesinde döndürür: solda yukarıdan görünüş, sağda Dünya’dan gördüğün. Sağ yarısı aydınlık olan evreyi bul; **kaçıncı güne** geldiğine de bak.'),
+ S('Pazartesi akşamı incecik, sağı aydınlık bir hilal gördün. Ay ışığında yürümek istiyorsun; gece en aydınlık ne zaman olur?',['Yaklaşık 12 gün sonra','Ertesi gece','Yaklaşık 20 gün sonra','Aynı hafta sonu'],'Hilal 2–3 günlük, dolunay 15. günde: arada **12 gün** dolayı var. Sağı aydınlık olduğu için büyümekte olduğunu biliyorsun.'),
+ A('Küçük bir sır: karanlık taraf',
+  T('İnce hilalde Ay’ın geri kalanı da **soluk** görünür. O ışık Güneş’ten değil, **bizden** gider: Dünya’nın parlaklığı Ay’a vurup geri döner.',fon=U,a=ay(170,140,3,w=70),d=ob('kure',400,220,w=30),o=ok(370,200,262,160,c='#8fc0ff',dash=1)),
+  T('Ufuktaki dev Ay ise bir **göz yanılgısı**. Kolunu uzatıp serçe parmağınla kapat: tepedeyken de aynı boydadır, parmağın ikisini de örter.',yeni=1,fon=U,a=ay(120,190,14.8,w=26,t='ufukta'),b=ay(360,70,14.8,w=26,t='tepede'),t=Y(240,150,'aynı boy',22,SR))))
+
+saat=D('dogus','Ay ne zaman, nerede?',9,
+ A('Dolunay ile Güneş nöbet değişir',
+  T('Dolunayda Ay, Güneş’in **tam karşısında**. Güneş batarken Ay doğudan **doğar**, bütün gece kalır, sabah batar.',s=gk('2026-12-23T18:10',62,20,90)),
+  T('Ay her gün yaklaşık **50 dakika geç** doğar. Dolunaydan bir hafta sonra gece yarısı doğar: sabah işe giderken gördüğün **yarım Ay** odur.',yeni=1,fon=U,a=ay(80,130,14.8,w=34,t='akşam 6’da doğar',z1=13),b=ay(240,130,18.5,w=34,t='akşam 9’da',z1=13),c=ay(400,130,22.1,w=34,t='gece yarısı',z1=13)),
+  T('Yeni aydan sonraki ince hilal ise Güneş’in **hemen arkasındadır**: gün batınca batıda alçakta görünür, bir iki saatte batar.',yeni=1,s=gk('2027-03-10T19:35',262,22,80))),
+ eski('dogus1',h='Gece yarısı doğan Ay',b='Saat gece yarısı; Ay **şimdi** ufuktan çıkıyor. Hangi evrede? Sürgüyü çevir, şemadaki doğuş saatine bak.'),
+ eski('dogus2',h='İftardan hemen sonra',b='Güneş yeni battı. Batıda, alçakta bir Ay var. Onu o yere yakışan evreye getir.'),
+ S('Bir romanda şöyle yazıyor: “Gece yarısıydı. Batı ufkunda ince bir hilal parlıyordu.” Bir gökbilimci bu cümleye ne der?',['Olmaz: ince hilal gece yarısı ufkun altındadır','Olur: hilal bütün gece gökyüzünde kalır','Olur ama yalnız yaz gecelerinde','Olmaz: hilal hep doğu ufkunda görünür'],'İnce hilal Güneş’e yakındır. Akşamki hilal Güneş’ten kısa süre sonra **batar**, sabahki ise şafaktan kısa süre önce doğar.'),
+ G('Dolunay gecesi',"**23 Aralık 2026** akşamı. Güneş yarım saat önce battı. Ay’ı bul: hangi yöne bakman gerektiğini biliyorsun.",'2026-12-23T18:10',200,28,'ay',ip='Dolunayda Ay, batan Güneş’in tam karşısındadır.',ex='Güneş güneybatıda battı, Ay kuzeydoğudan doğdu. Kışın dolunay çok **yükseğe** çıkar: Güneş’in yazın gittiği yoldan gider.'),tag='Yap')
+
+mevsim=D('mevsim','Güneşin yolu',10,
+ A('Yaz neden sıcak?',
+  T('Dünya Güneş’e en yakın **ocak** başında gelir. Yani yazın sebebi yakınlık **değil**.',fon=U,g=ob('daire',240,145,w=34,c='#ffc93c'),d=ob('kure',140,145,w=16,t='ocak: yakın',tc=W),e=ob('kure',410,145,w=16,t='temmuz: uzak',tc=W)),
+  T('Sebep **eğiklik**. Dünya’nın ekseni 23,4 derece yatık. Haziranda bizim yarımız Güneş’e doğru **eğilir**.',yeni=1,fon=U,g=ob('daire',70,145,w=38,c='#ffc93c'),o=ok(120,145,250,145,c=SR),d=ob('kure',340,145,w=52,eksen=1,r=-23)),
+  T('İki sonucu var: Güneş **daha dik** gelir, aynı ışık daha küçük yere düşer. Ve gündüz **uzar**. İkisi birleşince yaz olur.',yeni=1,fon=ob('fon',240,145,z=-9,c='#dcebf7'),z=dict(k='zemin',x=240,y=235,z=-5,c='#a9c78a'),a=ok(80,40,110,228,c='#e08a00',w=9),b=ok(260,150,430,228,c='#e0b060',w=9),t=yazi(110,30,'yaz: dik',18),u=yazi(300,130,'kış: yatık',18))),
+ eski('neden1',h='İstanbul’da en uzun gün',b='Tarihi değiştir, **gündüzün en uzun** olduğu günü bul. Sağda Güneş’in öğlen yüksekliği görünüyor; ikisinin birlikte değişmesine bak.'),
+ eski('kutup0',h='Batmayan Güneş',b='21 Haziran. Kuzeye git ve Güneş’in **hiç batmadığı** ilk yeri bul.'),
+ A('Gölge bir saattir',
+  T('Güneş 45 derecedeyse gölgen **boyun kadardır**. Daha kısaysa Güneş yüksek, daha uzunsa alçak.',fon=ob('fon',240,145,z=-9,c='#dcebf7'),z=dict(k='zemin',x=240,y=235,z=-5,c='#a9c78a'),k=kisi(200,235),g=ob('cizgi',200,240,x2=337,y2=240,c='#5a6a4a',w=10),o=ok(70,50,170,150,c='#e08a00',w=6),t=yazi(400,215,'gölge = boy',18)),
+  T('Güneş öğlen **güneydedir**, yani gölgen **kuzeyi** gösterir. Pusulan yoksa öğlen gölgene bak. Türkiye’de öğlen saat **13** dolayıdır.',t=dict(t='kuzey →'))),
+ S('Balkonuna domates dikeceksin, günde altı saat güneş istiyor. Dört dairen seçenek: balkonu hangi yöne bakanı tutarsın?',['Güney: güneş gün boyu o yanda dolaşır','Kuzey: gölgede kalmaz, serin olur','Doğu: güneş oradan doğar, akşama kadar kalır','Fark etmez: güneş öğlen tam tepededir'],'Türkiye’de Güneş hiç **tam tepeye** gelmez; doğudan güneye, oradan batıya döner. Kuzey balkon neredeyse hiç güneş görmez, doğu yalnız sabah.'),tag='Yap')
+
+tutul=D('tutulma','Tutulma günü',9,
+ A('Üçü bir çizgide',
+  T('**29 Mart 2006**, Side. Öğlen vakti hava karardı, yıldızlar çıktı, kuşlar sustu. Neredeyse dört dakika sürdü: **tam Güneş tutulması**.',fon=U,g=ob('daire',240,130,w=52,c='#ffffff',o=0.35),m=ob('daire',240,130,w=42,c='#05070f')),
+  T('Güneş, **Ay** ve Dünya sıraya girdi; Ay’ın gölgesi Dünya’ya düştü. Gölge küçüktür: yalnız dar bir şeritten **tam** görünür.',yeni=1,fon=U,g=ob('daire',60,145,w=40,c='#ffc93c'),m=ob('kure',270,145,w=12,c='#8a8a90',kara=0),d=ob('kure',400,145,w=34),a=ob('cizgi',270,134,x2=372,y2=143,c='#5a6480',w=2),b=ob('cizgi',270,156,x2=372,y2=147,c='#5a6480',w=2),t=Y(270,190,'Ay',16)),
+  T('**Ay tutulmasında** sıra değişir: Dünya ortada. Bizim koca gölgemiz Ay’a düşer, Ay **kızarır**. Gece olan her yerden görünür.',yeni=1,fon=U,g=ob('daire',60,145,w=40,c='#ffc93c'),d=ob('kure',250,145,w=34),m=ay(410,145,0,w=16,kizil=1),t=Y(410,190,'kızıl Ay',16,KR)),
+  T('Neden her ay olmaz? Ay’ın yolu **5 derece eğik**: çoğu ay gölge üstten ya da alttan geçer. Yılda iki dönemde yollar kesişir.',yeni=1,fon=U,g=ob('daire',60,145,w=34,c='#ffc93c'),d=ob('kure',400,145,w=26),m=ob('kure',290,95,w=10,c='#8a8a90',kara=0),a=ob('cizgi',60,145,x2=400,y2=145,c='#5a6480',w=2,dash=1),t=Y(290,65,'bu ay üstten geçti',15,AC))),
+ eski('tutulma1',h='Güneş tutulması yakala',b='İki sürgü var: Ay’ın evresi ve yılın ayı. Örnek yılda yollar Mart ve Eylül’de kesişiyor. Ay’ın gölgesini Dünya’ya **düşür**.'),
+ eski('tutulma2',h='Ay tutulması yakala',b='Bu kez Ay, **Dünya’nın gölgesine** girsin.'),
+ A('Gözünü koru',
+  T('Parçalı tutulmada kalan ince Güneş bile gözün arkasını **yakar**; acı duymazsın, sonradan görürsün. Güneş gözlüğü yetmez.',fon=U,g=ob('daire',240,135,w=52,c='#ffc93c'),m=ob('daire',262,122,w=48,c='#05070f'),x=ob('carpi',380,135,w=20)),
+  T('Güvenli iki yol: **ISO 12312-2** yazılı tutulma gözlüğü ya da **yere bakmak**. Ağaç yaprakları arasından düşen ışık benekleri küçük küçük hilallere döner.',yeni=1,fon=ob('fon',240,145,z=-9,c='#cfc8b6'),a=ob('ay',110,120,gun=5,w=20),b=ob('ay',190,180,gun=5,w=20),c=ob('ay',270,110,gun=5,w=20),d=ob('ay',350,190,gun=5,w=20),t=yazi(240,255,'kaldırımda yüzlerce minik Güneş',17))),
+ karar('2 Ağustos 2027',
+  dict(z='Öğleden sonra',b='Türkiye’den **parçalı** tutulma görünüyor. Tutulma gözlüğün yok; arkadaşın iki güneş gözlüğünü üst üste takmış, sana uzatıyor.',a=dict(s=gk('2027-08-02T13:00',180,60,70)),
+   o=[['Bir an bakıp geri veririm','O “bir an” bile yeter: ertesi gün görüşünün ortasında bir leke vardı.'],['Ağacın altına, yere bakarım','Kaldırım hilallerle doluydu. Herkes sana özendi.'],['Kevgiri tutar gölgesine bakarım','Her delik küçük bir Güneş çizdi. Mutfaktan bir teleskop!']]),
+  dict(z='Çocuk telefonla',b='Yeğenin telefonunu doğrudan Güneş’e tutuyor, ekrandan bakıyor.',a=dict(s=gk('2027-08-02T13:20',185,60,70)),
+   o=[['İzin veririm, ekran göze zarar vermez','Ekran zararsız; ama telefonu hizalarken gözü kenardan Güneş’e kaydı.','son','Tehlike ekranda değil'],['Telefonu yere, beneklere çevirtirim','Yüzlerce hilalin fotoğrafını çekti.','son','Daha güzel kare']]),
+  ex='Tam tutulma **şeridinde** ve yalnız Güneş tamamen örtülüyken çıplak gözle bakılır. Şerit Türkiye’den geçmiyorsa o an hiç gelmez.'),tag='Yap')
+
+kutup=D('kutup','Pusulasız kuzey',10,
+ A('Yerinden kımıldamayan yıldız',
+  T('Bu, kuzey gökyüzü. Dünya döndüğü için bütün yıldızlar gece boyunca **döner**. Biri hariç: **Kutup Yıldızı**.',s=gk('2027-03-20T20:30',0,42,85,isim=0)),
+  T('Altı saat ilerlettik. Hepsi yer değiştirdi, o yerinde. Eski Türkler ona **Demirkazık** dermiş: göğün çakıldığı kazık.',s=dict(dk=360)),
+  T('Parlak sanılır ama değildir; ellinci sıralarda gelir. O yüzden **kepçeyle** bulunur: yedi yıldızlı **Büyük Kepçe**.',s=dict(dk=0,az=25,alt=48,l='uma',isim=1)),
+  T('Kepçenin sapına değil, **ağzının ucundaki** iki yıldıza bak. Aralarını aynı yönde **beş kez** uzat: Kutup Yıldızı.',s=dict(cizgi='merak-dubhe-6.4 polaris-polaris'))),
+ G('Kepçeden kuzeye','İlkbahar akşamı. Kepçe çizgilerle duruyor. **Kutup Yıldızı’na** dokun.','2027-03-20T20:30',25,48,'polaris',ciz=['uma'],goster=[['merak','polaris',1]],ip='Kepçenin ağız ucundaki iki yıldızdan çık, aralarının beş katı kadar git.'),
+ G('Çizgisiz gökyüzü','Haziran akşamı. Kepçe başka bir yerde ve kimse çizgi çekmemiş. Önce onu gözünle kur, sonra **Kutup Yıldızı’na** dokun.','2026-06-10T21:45',345,48,'polaris',ciz2=['uma'],goster=[['merak','polaris',1]],ip='Kepçe sol üstte, sapı yukarı bakıyor.'),
+ A('Kepçe yoksa W',
+  T('Sonbaharda kepçe ufka iner, binaların arkasında kalır. O zaman tam **karşısındaki** W’ye bak: **Kraliçe**.',s=gk('2026-10-15T20:30',15,40,95,l='uma cas',isim=1)),
+  T('W’nin ortadaki sivri ucu, kabaca **Kutup Yıldızı’nı** gösterir. Kepçe alçaktayken W yüksekte olur; biri hep göğündedir.',s=dict(cizgi='gcas-polaris-1'))),
+ G('Sonbahar gecesi','Kepçe çatıların arkasında. W’yi bul, oradan **Kutup Yıldızı’na** git.','2026-11-20T21:00',10,48,'polaris',ciz2=['cas'],goster=[['gcas','polaris',1]],ip='W tepeye yakın. Ortadaki ucunun baktığı yöne, aşağı in.'),
+ S('Kaptan Kutup Yıldızı’nın ufuktan 41 derece yukarıda olduğunu ölçtü. Aylar sonra başka bir limanda 60 derece ölçtü. Ne olmuş?',['Gemi kuzeye gitmiş','Gemi güneye gitmiş','Mevsim değişmiş','Yıldız yer değiştirmiş'],'Kutup Yıldızı’nın yüksekliği **enleme eşittir**. 41 İstanbul, 60 ise Helsinki, Oslo dolayı. Kolunu uzatıp yumruğunu üst üste koy: her yumruk **10 derece**.'),tag='Yap')
+
+yildiz=D('yildizlar','Mevsimin yıldızları',10,
+ A('Kışın anahtarı: Avcı',
+  T('Kış akşamı güneye dön. Yan yana dizilmiş üç yıldız: **Avcı’nın kemeri**. Gökyüzünde bundan kolay bulunan şekil yoktur.',s=gk('2027-01-15T21:00',140,36,75,l='ori',isim=0)),
+  T('Omzundaki turuncu yıldız **Betelgeuse**, ayağındaki mavi beyaz **Rigel**. Renk **sıcaklıktır**: mavi olan çok daha sıcak.',s=dict(isim=1,az=130,alt=40,fov=55)),
+  T('Kemer bir **ok** gibidir. Sola, aşağı uzat: göğün en parlak yıldızı **Sirius**. Sağa, yukarı uzat: turuncu **Aldebaran**, sonra küçük bir yıldız öbeği, **Ülker**.',s=dict(az=142,alt=44,fov=105,cizgi='mintaka-sirius-1 alnitak-aldebaran-1'))),
+ G('Kemeri izle','Ocak akşamı, çizgi yok. Avcı’nın kemerini bul ve onu **sola, aşağı** uzatıp en parlak yıldıza dokun.','2027-01-15T21:30',165,36,'sirius',ciz2=['ori'],goster=[['mintaka','sirius',1]],ip='Kemer üç eş yıldızdır; Sirius hepsinden parlak, ufka daha yakın.'),
+ G('Öteki yön','Aynı kemer, bu kez **sağa, yukarı**. Turuncu yıldıza, boğanın gözüne dokun.','2027-01-15T20:00',130,45,'aldebaran',ciz2=['ori','tau'],goster=[['alnitak','aldebaran',1]],ip='Kemeri kendi boyunun yaklaşık sekiz katı kadar uzat. Rengi turuncu.'),
+ A('Yazın anahtarı: üçgen',
+  T('Yaz gecesi tepeye yakın üç parlak yıldız, dev bir üçgen kurar: **Vega**, **Deneb**, **Altair**. Şehirden bile görünür.',s=gk('2026-07-20T22:30',110,58,95,isim=0,cizgi='vega-deneb-1 deneb-altair-1 altair-vega-1')),
+  T('En parlağı ve en yükseği **Vega**. Güneye yakın, ötekilerden uzak duran **Altair**. **Deneb** ise Kuğu’nun kuyruğu.',s=dict(isim=1,l='lyr cyg aql'))),
+ G('Üçgenin uzak köşesi','Temmuz gecesi, güneydoğuya bakıyorsun. Üçgeni gözünle kur; ötekilerden **en uzak** köşeye, Altair’e dokun.','2026-07-20T22:30',115,55,'altair',ciz2=['lyr','cyg','aql'],goster=[['vega','deneb',1],['deneb','altair',1],['altair','vega',1]],ip='Vega ile Deneb tepeye yakın, Altair daha aşağıda, güneye doğru.'),
+ A('Neden az yıldız görüyorsun?',
+  T('Karanlık bir köyden: **binlerce** yıldız. Çıplak gözle görebileceğin en uzak şey de burada: **Andromeda gökadası**, 2,5 milyon ışık yılı.',s=gk('2026-11-20T21:00',200,68,90,isim=1,l='peg and')),
+  T('Aynı gökyüzü, şehrin ortasından. Sokak lambaları göğü aydınlatır, sönük olanlar kaybolur. Gökyüzü yerinde; **kontrast** gitti.',s=dict(isik=1)),
+  T('Gözün karanlığa **20–30 dakikada** alışır. Telefona bir kez bakarsan başa dönersin; ekranı kırmızıya çevir. Sönük bir şeye bakarken **biraz yanına** bak, daha iyi görürsün.',s=dict(isik=0))),tag='Yap')
+
+gezegen=D('gezegen','Gezgin yıldızlar',9,
+ A('Hangisi gezegen?',
+  T('Beş “yıldız” aslında **gezegendir**. İlk ipucu: yıldızlar titrer, gezegenler **sabit** parlar. Çünkü yıldız bir noktadır, gezegen küçük bir yuvarlak.',s=gk('2027-03-20T20:30',130,45,75,isim=0,l='leo')),
+  T('İkinci ipucu: hep **aynı yolda** dizilirler. Güneş’in ve Ay’ın geçtiği yol. Kuzeyde, kepçenin yanında gezegen **olmaz**.',s=dict(isim=1)),
+  T('Üçüncüsü parlaklık ve renk. **Venüs**: en parlak, hep alacakaranlıkta. **Jüpiter**: bütün gece, beyaz sarı. **Mars** turuncu, **Satürn** solgun sarı.',yeni=1,fon=U,a=ob('daire',75,120,w=20,c='#fff6d8'),b=ob('daire',190,120,w=15,c='#ffeccb'),c=ob('daire',300,120,w=10,c='#ff9a6a'),d=ob('daire',405,120,w=9,c='#f3dc9a'),t=Y(75,175,'Venüs',16),u=Y(190,175,'Jüpiter',16),v=Y(300,175,'Mars',16),w=Y(405,175,'Satürn',16))),
+ G('Akşam yıldızı','Güneş az önce battı. Batıda göze ilk çarpan ışığa halk **Çoban Yıldızı** der. Ona dokun.','2026-07-01T21:30',270,25,'venus',ip='Batı ufkunun üstünde, en parlak nokta.',ex='Çoban Yıldızı yıldız değil, **Venüs**. Güneş’e bizden yakın olduğu için ondan hiç uzaklaşmaz: gece yarısı tepede görünen parlak şey asla Venüs değildir.'),
+ G('Aslan’ın misafiri','Mart gecesi, Aslan takımyıldızının yanında iki yabancı var. **En parlak** olana, Jüpiter’e dokun.','2027-03-20T20:30',128,48,'jupiter',ciz=['leo'],ip='Öteki yabancı daha sönük ve turuncu: o Mars.',ex='Dürbünle bakarsan Jüpiter’in yanında dizilmiş **dört nokta** görürsün: uyduları. Galileo 1610’da onları gördü ve “her şey Dünya’nın çevresinde dönmüyor” dedi.'),
+ S('Gece 1’de tepeye yakın, çok parlak, titremeyen, beyaz sarı bir ışık görüyorsun; yarım saattir yerinden kımıldamadı. Ne olabilir?',['Jüpiter','Venüs','Uzay istasyonu','Uçak'],'Venüs gece yarısı tepede olamaz. Uzay istasyonu da çok parlaktır ama birkaç dakikada göğü **boydan boya geçer**. Titremeyen ve bekleyen: Jüpiter.'),
+ G('Bu gece, senin göğün','Burası **bugünün** gökyüzü, İstanbul’dan, saat 21’den başlıyor. Parmağınla dön, sürgüyle saati ilerlet. Sonra pencereden bak: aynısı orada.','gece',180,35,None,ad=1,saat=1,ciz=['uma','umi','cas','ori','tau','gem','leo','boo','lyr','cyg','aql','peg','and','aur','sco']),tag='Yap')
+
+olcek=D('olcek','Ne kadar uzak?',8,
+ A('Güneş bir futbol topu olsun',
+  T('Gerçek uzaklıklar akla sığmaz; küçültelim. Güneş **futbol topu** olsun, 22 santim. Orta noktaya koy.',f=ob('fon',240,145,z=-9,c='#4f9a4a'),c=ob('halka',240,145,w=60,h=4,c='#dff0dc'),l=ob('cizgi',240,0,x2=240,y2=290,c='#dff0dc',w=4),g=ob('daire',240,145,w=17,c='#ffc93c')),
+  T('Dünya kaç santim? **İki milimetre**: bir susam tanesi. Topun yanında değil, **24 metre** ötede.',g=dict(x=60),c=None,l=None,o=ok(80,145,400,145,'24 metre',c='#ffffff',z1=22),d=ob('daire',415,145,w=3,c='#cfe6ff'),t=Y(415,180,'susam: Dünya',15)),
+  T('Jüpiter bir **kiraz**, 125 metre ötede: sahanın dışında. Neptün 700 metre uzakta bir nohut. Arada neredeyse **hiçbir şey** yok.',yeni=1,f=ob('fon',240,145,z=-9,c='#4f9a4a'),g=ob('daire',30,145,w=12,c='#ffc93c'),d=ob('daire',42+3,145,w=2,c='#cfe6ff'),j=ob('daire',110,145,w=5,c='#c0392b'),n=ob('daire',440,145,w=4,c='#6fa8ff'),t=Y(110,175,'Jüpiter\n125 m',14),u=Y(430,175,'Neptün\n700 m',14))),
+ S('Aynı ölçekte en yakın yıldızı, Proxima’yı da koyacaksın. Nereye?',['Yaklaşık 6.400 km öteye, başka bir kıtaya','Yaklaşık 2 km öteye, yan mahalleye','Yaklaşık 20 km öteye, komşu ilçeye','Yaklaşık 300 km öteye, başka bir şehre'],'İstanbul’dan neredeyse **Pekin’e**. Top burada, öteki top orada; arada yalnız susamlar ve kirazlar. Gökyüzünün siyah olması boşuna değil.'),
+ A('Işık da yolda',
+  T('Işık saniyede **300.000 kilometre** gider: Dünya’yı bir saniyede yedi buçuk kez dolanır. Yine de Ay’dan **1,3 saniyede**, Güneş’ten **8 dakikada** gelir.',fon=U,g=ob('daire',60,145,w=36,c='#ffc93c'),d=ob('kure',420,145,w=20),o=ok(100,145,392,145,'8 dakika 20 saniye',c=SR,z1=18)),
+  T('Kutup Yıldızı’ndan gelen ışık yaklaşık **430 yıldır** yolda. Sen onu **şimdiki** haliyle değil, 1500’lerin sonundaki haliyle görüyorsun.',yeni=1,fon=U,a=ob('daire',70,110,w=9,c='#ffffff'),o=ok(90,115,380,190,c=SR,dash=1),k=kisi(410,250,s=0.8),t=Y(210,215,'430 yıl',24,SR)),
+  T('Yıldızlara bakmak **geçmişe** bakmaktır. Yan yana görünen iki yıldızın ışığı, yüzyıllar arayla yola çıkmış olabilir.',t=dict(t='gökyüzü bir albüm'))),
+ S('Güneş şu an birdenbire sönse (sönmez ama diyelim), ne zaman fark ederdin?',['Yaklaşık 8 dakika sonra','Hemen, aynı anda','Ertesi sabah doğmayınca','Yaklaşık 1 saniye sonra'],'Son ışık 8 dakika daha gelir. **Çekimi** de aynı hızda yol alır: Dünya da 8 dakika boyunca olmayan bir Güneş’in çevresinde dönmeyi sürdürürdü.'))
+
+yaz('gokyuzu',[('Bölüm 1: Ay','Neden değişir, ne zaman doğar',[ayd,saat]),('Bölüm 2: Güneş','Mevsimler ve tutulmalar',[mevsim,tutul]),('Bölüm 3: Gece','Kuzeyi, mevsim yıldızlarını ve gezegenleri bul',[kutup,yildiz,gezegen]),('Bölüm 4: Uzaklık','Topla susam arasında',[olcek])],
+ sub='İstanbul ufkundan gerçek gökyüzü: Ay’ın saatini bil, pusulasız kuzeyi bul, Avcı’dan Sirius’a yürü, gezegeni yıldızdan ayır. Son durak: bu gecenin göğü.',
+ review=[dict(k='Ay büyüyor mu?',v='Türkiye’den bakınca sağı aydınlıksa büyüyor, solu aydınlıksa küçülüyor.'),dict(k='Ay’ın saati',v='Dolunay gün batarken doğar; her gün 50 dakika gecikir. Yarım Ay sabah görünüyorsa küçülüyordur.'),dict(k='Yazın sebebi',v='Eksenin eğikliği: ışık daha dik, gündüz daha uzun. Yakınlık değil.'),dict(k='Tutulmalar',v='Güneş tutulması yeni ayda, Ay tutulması dolunayda. Yörünge eğik olduğu için her ay olmaz.'),dict(k='Tutulmaya bakmak',v='ISO 12312-2 gözlük ya da yerdeki benekler. Güneş gözlüğü yetmez.'),dict(k='Kutup Yıldızı',v='Kepçenin ağız ucundaki iki yıldızın arası, beş kez. Kepçe yoksa W’nin ortası.'),dict(k='Kutup Yıldızı’nın yüksekliği',v='Bulunduğun enlem. Uzatılmış yumruk 10 derece.'),dict(k='Avcı’nın kemeri',v='Sola aşağı Sirius, sağa yukarı Aldebaran ve Ülker.'),dict(k='Yaz üçgeni',v='Vega, Deneb, Altair.'),dict(k='Gezegen mi yıldız mı?',v='Gezegen titremez ve hep Güneş’in yolundadır. Venüs yalnız alacakaranlıkta.'),dict(k='Karanlığa alışmak',v='20–30 dakika. Kırmızı ekran; sönük şeye biraz yanından bak.')])
