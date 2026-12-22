@@ -419,7 +419,7 @@ function checkStep(where, s) {
       break;
     }
     case 'drift': {
-      if (!['grip', 'kick', 'hold', 'circle', 'trans'].includes(s.task)) { err(where, 'drift: task'); break; }
+      if (!['grip', 'kick', 'hold', 'circle', 'trans', 'kurtar'].includes(s.task)) { err(where, 'drift: task'); break; }
       const r = DFK().dfSim(s); if (!r.ok) err(where, 'drift: örnek sürücü başaramıyor (' + r.why + ')');
       break;
     }

@@ -1,5 +1,6 @@
 import json
-P='C:/Users/orhnk/OneDrive/Desktop/simplifier/courses/fotograf.json'
+import os
+P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fotograf.json')
 old=json.load(open(P,encoding='utf-8'))
 
 def info(h,b,**k): return dict(t='info',h=h,b=b,**k)

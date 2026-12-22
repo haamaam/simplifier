@@ -1,7 +1,7 @@
 {
  "id": "drift",
  "title": "Drift: kaymayı kontrol etmek",
- "sub": "Arkadan itişli bir aracı ıslak pistte kaydır, karşı direksiyonla yakala, açıyı gazla tut. Aynı refleks, buzlu yolda arkası kayan aracı kurtarır.",
+ "sub": "Araba neden kayar, buzlu yolda nasıl kurtarılır, bir sürücü yan yan nasıl gider? Önce kaymayı yakala, sonra pistte bilerek kaydır.",
  "cat": "arac",
  "icon": "🏁",
  "theme": "kirmizi",
@@ -9,232 +9,510 @@
  "flag": true,
  "review": [
   {
-   "k": "Sürtünme çemberi",
-   "v": "Lastiğin yola tutunma gücü sınırlı: gaz ya da frene harcanan kısım dönüşten eksilir."
+   "k": "Lastik neden kayar?",
+   "v": "Tutma gücü sınırlı. Aynı anda fazla fren ya da gaz ve dönüş istersen sınır aşılır."
   },
   {
    "k": "Önden kayma",
-   "v": "Araç dönmüyor, düz gidiyor: gazı yavaşça azalt, direksiyonu daha fazla çevirme."
+   "v": "Direksiyonu çeviriyorsun ama araba düz gidiyor: gazı ya da freni yumuşak bırak, daha fazla çevirme."
   },
   {
    "k": "Arkadan kayma",
-   "v": "Arka dışa kayıyor, burun içeri dönüyor: direksiyonu arkanın kaydığı yöne çevir (karşı direksiyon)."
+   "v": "Direksiyonu arkanın kaydığı yana çevir; araba doğrulurken hemen ortala."
   },
   {
-   "k": "Driftte",
-   "v": "Gaz açıyı, direksiyon yönü belirler. Açı büyürse gaz azalt, küçülürse gaz ver."
+   "k": "İkinci savrulma",
+   "v": "Karşı direksiyonu geç toplayınca araba öbür yana savrulur; buz kazalarının çoğu budur."
   },
   {
-   "k": "Nerede",
-   "v": "Yalnız kapalı pistte, drift okulunda. Trafikte suç; ehliyet ve araç yaptırımı var."
+   "k": "Gazı aniden kesmek",
+   "v": "Ağırlık öne biner, arka hafifler ve kayar."
+  },
+  {
+   "k": "Driftte gaz ve direksiyon",
+   "v": "Gaz açıyı, direksiyon gidilen yolu belirler."
+  },
+  {
+   "k": "Drift yarışını kim kazanır?",
+   "v": "En hızlı değil; çizgi, açı ve akıcılıkta en çok puanı alan."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Kaymanın fiziği",
-   "desc": "Tutuş, kayma, karşı direksiyon",
+   "title": "Bölüm 1: Kaymak ve kurtarmak",
+   "desc": "Lastiğin sınırı, buzlu yolda yakalamak",
    "lessons": [
     {
      "id": "tutus",
-     "title": "Lastiğin sınırı",
-     "tag": "Yap",
-     "mins": 8,
+     "title": "Araba neden kayar?",
+     "tag": "Öğren",
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Lastiğin bir sınırı var",
-       "w": "dfgrip",
-       "b": "Lastik yola sınırlı bir güçle tutunur. Gaz, fren ve direksiyon bu gücü **paylaşır**. Noktayı sürükle: çemberin dışına çıkınca lastik kayar."
+       "t": "anlat",
+       "h": "Aynı refleks, iki yer",
+       "beats": [
+        {
+         "b": "Bu araba kaza yapmıyor. Sürücü arka tekerlekleri bilerek kaydırdı, araç yan yan gidiyor ve kontrol tamamen onda. Buna **drift** denir.",
+         "g": "dri-e36"
+        },
+        {
+         "b": "Ön tekerleklere bak: araç bir yana dönerken onlar **öbür yana** çevrili. Kursun sonunda bunun nedenini bileceksin.",
+         "g": "dri-s15",
+         "z": [
+          0.5,
+          0.6,
+          1.8
+         ]
+        },
+        {
+         "b": "Trafikte drift yapmayacaksın. Ama kışın buzlu bir yolda arabanın arkası kayarsa kurtaracak olan **tam da bu hareket**. Onu ekranda öğreneceğiz.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#dfe7ec",
+           "z": -9
+          },
+          "y": {
+           "k": "duzyol",
+           "x": 0,
+           "y": 150
+          },
+          "a": {
+           "k": "oto",
+           "x": 230,
+           "y": 150,
+           "r": -24,
+           "fw": 26
+          },
+          "o": {
+           "k": "ok",
+           "x": 196,
+           "y": 196,
+           "x2": 176,
+           "y2": 246,
+           "c": "#c0392b",
+           "tx": 66,
+           "ty": 8,
+           "t": "arka kaydı"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Lastiğin gücü sınırlı",
+       "beats": [
+        {
+         "b": "Arabayı yola bağlayan tek şey dört lastiğin yere değen kısmı. Her biri kabaca **avucun kadar**.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 240,
+           "y": 140,
+           "r": -90,
+           "s": 1.5
+          },
+          "d1": {
+           "k": "halka",
+           "x": 214,
+           "y": 104,
+           "w": 17,
+           "c": "#ffd86b"
+          },
+          "d2": {
+           "k": "halka",
+           "x": 266,
+           "y": 104,
+           "w": 17,
+           "c": "#ffd86b"
+          },
+          "d3": {
+           "k": "halka",
+           "x": 214,
+           "y": 178,
+           "w": 17,
+           "c": "#ffd86b"
+          },
+          "d4": {
+           "k": "halka",
+           "x": 266,
+           "y": 178,
+           "w": 17,
+           "c": "#ffd86b"
+          }
+         }
+        },
+        {
+         "b": "Bu küçücük alanın tutma gücü sınırlı. Düz yolda gücün hepsini hızlanmaya ya da frene harcayabilirsin.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 240,
+           "y": 90,
+           "r": 0
+          },
+          "p": {
+           "k": "pay",
+           "x": 240,
+           "y": 210,
+           "g": 80,
+           "d": 0
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 258,
+           "t": "lastiğin tutma gücü",
+           "z1": 16,
+           "c": "#fff"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Virajda dönmek de güç ister. Dönerken fren yaparsan ikisi **aynı kutuyu** paylaşır. Kutu yetiyorsa sorun yok.",
+         "a": {
+          "a": {
+           "r": -14,
+           "fw": -18
+          },
+          "p": {
+           "g": 35,
+           "d": 50
+          }
+         }
+        },
+        {
+         "b": "Kutu taşarsa lastik tutunamaz ve **kayar**. Bütün kaymaların nedeni budur: aynı anda fazla şey istemek.",
+         "a": {
+          "p": {
+           "g": 55,
+           "d": 62
+          },
+          "a": {
+           "an": "titre"
+          },
+          "y": {
+           "t": "sınır aşıldı!",
+           "c": "#ff9a85"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "info",
-       "h": "Virajda sert fren",
-       "w": "dffig",
-       "fig": "under",
-       "b": "Virajın ortasında sert frene basarsan direksiyona güç kalmaz. Ön tekerlekler kayar, araç dönmez, düz gider. Buna **önden kayma** denir."
+       "h": "Sınırı parmağınla bul",
+       "b": "Noktayı sürükle: yukarı gaz, aşağı fren, yanlar dönüş. Çember lastiğin gücü. Önce yalnız fren yap, sonra frendeyken dönmeye çalış.",
+       "w": "dfgrip"
       },
       {
-       "t": "info",
-       "h": "Drift nedir?",
-       "w": "dffig",
-       "fig": "angle",
-       "b": "Drift, arka tekerlekleri bilerek kaydırıp aracı yan yan sürmektir. Burnun baktığı yönle aracın gittiği yön arasındaki açıya **drift açısı** denir."
-      },
-      {
-       "t": "info",
-       "h": "Ekranı tanı",
-       "w": "dffig",
-       "fig": "tour",
-       "b": "Araç **arkadan itişli**: gaz yalnız arka tekerleklere gider. Numaralara bak, sonra ilk tura çık."
-      },
-      {
-       "t": "drift",
-       "q": "Kaymadan bir tur",
-       "b": "İlk görev kaymadan sürmek. Koninin çevresinde bir tam tur at, kesik çizgili çemberden çıkma. İbre yeşil bölgede kalsın.",
-       "task": "grip",
-       "R": 30,
-       "v0": 8,
-       "T": 60,
-       "ex": "Hafif gaz, yumuşak direksiyon. Kaymayan araçta mavi çizgi burnun baktığı yöne bakar."
+       "t": "anlat",
+       "h": "İki türlü kayma var",
+       "beats": [
+        {
+         "b": "**Önden kayma.** Virajda fren çok gelince ön lastikler kayar. Direksiyonu çeviriyorsun ama araba **dinlemiyor**, dümdüz gidiyor.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#6f9a5f",
+           "z": -9
+          },
+          "v": {
+           "k": "viraj",
+           "x": 0,
+           "y": 0
+          },
+          "a": {
+           "k": "oto",
+           "x": 120,
+           "y": 176,
+           "r": -42,
+           "fw": 30,
+           "f": {
+            "x": 30,
+            "y": 262,
+            "r": -72
+           }
+          },
+          "o": {
+           "k": "ok",
+           "x": 150,
+           "y": 146,
+           "x2": 226,
+           "y2": 60,
+           "c": "#ffd0c4",
+           "tx": 70,
+           "w": 5,
+           "t": "araba buraya gidiyor"
+          }
+         }
+        },
+        {
+         "b": "Çoğu kişi panikle direksiyonu daha çok çevirir. Yanlış: kayan lastikten daha fazlasını istiyorsun. **Gazı ya da freni yumuşak bırak**; ön lastik yeniden tutar ve araba döner.",
+         "a": {
+          "a": {
+           "x": 210,
+           "y": 112,
+           "r": -24,
+           "fw": 12
+          },
+          "o": null,
+          "t": {
+           "k": "tik",
+           "x": 330,
+           "y": 40,
+           "w": 14
+          }
+         }
+        },
+        {
+         "b": "**Arkadan kayma.** Bu kez arka lastikler kaydı. Arka dışarı savrulur, burun içeri döner. Bırakırsan araba kendi çevresinde döner.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#6f9a5f",
+           "z": -9
+          },
+          "v": {
+           "k": "viraj",
+           "x": 0,
+           "y": 0
+          },
+          "a": {
+           "k": "oto",
+           "x": 200,
+           "y": 116,
+           "r": 16,
+           "fw": 0,
+           "duman": 1,
+           "f": {
+            "x": 90,
+            "y": 200,
+            "r": -50
+           }
+          },
+          "o": {
+           "k": "ok",
+           "x": 152,
+           "y": 94,
+           "x2": 112,
+           "y2": 52,
+           "c": "#ffd0c4",
+           "tx": -30,
+           "ty": -4,
+           "w": 5,
+           "t": "arka dışarı"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bunun ilacı **karşı direksiyon**. Yani direksiyonu arkanın kaydığı yana çevirmek. Şimdi bunu adım adım yapacağız.",
+         "a": {
+          "a": {
+           "fw": -40
+          },
+          "o": null,
+          "y": {
+           "k": "yazi",
+           "x": 330,
+           "y": 190,
+           "t": "ön tekerlekler\ngidilen yöne bakıyor",
+           "z1": 16,
+           "c": "#fff"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "mcq",
-       "q": "Hızlı girdiğin virajda direksiyonu çeviriyorsun ama araç dönmüyor, düz gidiyor. Bu ne, ne yaparsın?",
+       "q": "Yağmurda viraja hızlı girdin. Direksiyonu çeviriyorsun ama araba düz gidiyor. İlk işin ne?",
        "o": [
-        "Arkadan kayma: gaza basarım",
-        "Önden kayma: gazı yavaşça azaltırım, direksiyonu daha fazla çevirmem",
-        "Önden kayma: frene sert basıp direksiyonu sonuna kadar çeviririm"
+        "Gazı yumuşakça bırakırım, direksiyonu daha fazla çevirmem",
+        "Direksiyonu sonuna kadar çevirip frene asılırım",
+        "Arka kaydığı için karşı direksiyon veririm"
        ],
-       "a": 1,
+       "a": 0,
        "sh": 1,
-       "ex": "Ön lastikler sınırda. Daha çok direksiyon onları daha çok kaydırır. Yavaşlayınca ön tekrar tutar ve araç döner."
+       "ex": "Kayan ön lastiklerdi; onlardan daha azını istemek gerekir. Karşı direksiyon arkadan kaymanın ilacı."
       }
      ]
     },
     {
      "id": "yakala",
-     "title": "Kaydır ve yakala",
+     "title": "Kaydır, yakala, topla",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Fazla gaz, arka kayar",
-       "w": "dffig",
-       "fig": "over",
-       "b": "Virajda fazla gaz verirsen arka tekerlekler yola tutunamaz ve dışa kayar. Araç kendi etrafında dönmeye başlar."
-      },
-      {
-       "t": "info",
+       "t": "anlat",
        "h": "Karşı direksiyon",
-       "w": "dffig",
-       "fig": "counter",
-       "b": "Kaymayı durdurmak için direksiyonu **arkanın kaydığı yöne** çevir ve gazı azalt. Ön tekerlekler aracın gittiği yöne bakmalı. Ters yöne çevirirsen araç fırıldak gibi döner."
+       "beats": [
+        {
+         "b": "Araba düz gidiyor. Bakış yönü ile gidiş yönü **aynı**.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "y": {
+           "k": "duzyol",
+           "x": 0,
+           "y": 150,
+           "c": "#4f5358"
+          },
+          "a": {
+           "k": "oto",
+           "x": 130,
+           "y": 150,
+           "r": 0
+          },
+          "o": {
+           "k": "ok",
+           "x": 180,
+           "y": 150,
+           "x2": 330,
+           "y2": 150,
+           "c": "#8fd0ff",
+           "w": 5,
+           "t": "gidiş"
+          }
+         }
+        },
+        {
+         "b": "Arka sağa kaydı, burun sola döndü. Ama araba hâlâ **eski yönüne** gidiyor. Aradaki bu açıya **drift açısı** denir.",
+         "a": {
+          "a": {
+           "r": -32
+          },
+          "b": {
+           "k": "ok",
+           "x": 176,
+           "y": 120,
+           "x2": 270,
+           "y2": 62,
+           "c": "#fff",
+           "tx": 20,
+           "ty": -12,
+           "t": "burnun baktığı yön"
+          }
+         }
+        },
+        {
+         "b": "Ön tekerlekleri gidiş yönüne çevir: burun sola döndüyse direksiyonu **sağa**. Ön lastikler yeniden tutunur ve burnu geri çeker.",
+         "a": {
+          "a": {
+           "fw": 32
+          }
+         }
+        },
+        {
+         "b": "Araba doğrulurken en çok unutulan adım: **direksiyonu ortaya geri getir**. Hâlâ sağa çevriliyse araba bu kez sağa savrulur.",
+         "a": {
+          "a": {
+           "r": -6,
+           "fw": 6,
+           "x": 200
+          },
+          "b": null,
+          "y2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 250,
+           "t": "doğruldukça direksiyonu ortala",
+           "z1": 17,
+           "c": "#ffd86b"
+          }
+         }
+        },
+        {
+         "b": "Buzlu yol kazalarının çoğu ilk kaymada değil, bu **ikinci savrulmada** olur. İlkini yakalayıp sevinen sürücü direksiyonu geç toplar.",
+         "a": {
+          "a": {
+           "x": 300,
+           "y": 176,
+           "r": 40,
+           "fw": 20
+          },
+          "o": null,
+          "y2": {
+           "t": "geç toplandı: öbür yana savruldu",
+           "c": "#ff9a85"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "drift",
-       "q": "Arkayı kaydır, sonra toparla",
-       "b": "Direksiyonu sola çevir ve gaza sonuna kadar bas: arka kayacak. İbre 25 dereceyi geçince direksiyonu sağa çevir, gazı azalt ve aracı düzelt.",
+       "task": "kurtar",
+       "q": "Buzlu yol",
+       "b": "Düz gidiyorsun, birazdan arka **sağa** kayacak ve burun sola dönecek. Yakala, sonra direksiyonu ortala. Ağır çekimde; yolda kal.",
+       "mu": 0.35,
+       "v0": 14,
+       "side": 1,
+       "y0": 0,
+       "T": 14,
+       "hiz": 0.55,
+       "ex": "İki hareket: kaydığı yana çevir, doğrulurken geri getir. İkincisi birincisi kadar önemli."
+      },
+      {
+       "t": "drift",
+       "task": "kurtar",
+       "q": "Bu kez öbür yana, daha hızlı",
+       "b": "Arka **sola** kayacak. Gerçek hıza daha yakın.",
+       "mu": 0.35,
+       "v0": 15,
+       "side": -1,
+       "y0": 0,
+       "T": 12,
+       "hiz": 0.8,
+       "ex": "Düşünmeye vakit yok, bu yüzden refleks olması gerekir. Gerçek arabada da bunu kapalı kayma pistinde, eğitmenle çalışırlar."
+      },
+      {
+       "t": "info",
+       "h": "Drift ekranını tanı",
+       "b": "Şimdi pistteyiz. Araba **arkadan itişli**: gaz yalnız arka tekerlekleri döndürür. Numaralara bak, sonra kendin kaydıracaksın.",
+       "w": "dffig",
+       "fig": "tour"
+      },
+      {
+       "t": "drift",
+       "q": "Bu kez sen kaydır",
+       "b": "Direksiyonu sola çevir, gaza sonuna kadar bas: arka lastiğe fazla güç gider ve kayar. Açı 25 dereceyi geçince karşı direksiyon ver, gazı azalt, düzelt.",
        "task": "kick",
        "b1": 25,
        "v0": 10,
        "T": 25,
        "ex": "Kayma başlayınca önce direksiyon kaydığı yöne, sonra gaz azalır. Yağmurda arkası kayan araç da böyle kurtarılır."
-      },
-      {
-       "t": "drift",
-       "q": "Şimdi sağa",
-       "b": "Aynısını bu kez sağa: direksiyon sağa, bol gaz, sonra karşı direksiyon.",
-       "task": "kick",
-       "b1": 25,
-       "v0": 10,
-       "side": -1,
-       "T": 25,
-       "ex": "İki yöne de aynı refleks."
-      },
-      {
-       "t": "info",
-       "h": "Fren ve gaz kesme: ağırlık öne geçer",
-       "w": "dffig",
-       "fig": "weight",
-       "b": "Fren yapınca ya da gazı birden kesince aracın ağırlığı öne biner: ön tekerlekler daha iyi tutar, arkadakiler hafifler."
-      },
-      {
-       "t": "mcq",
-       "q": "Yağmurlu virajda araç hafifçe kaymaya başladı. Gazdan ayağını ani çekersen ne olabilir?",
-       "o": [
-        "Ağırlık öne kayar, arka hafifler ve daha çok kayabilir",
-        "Araç hemen düzelir",
-        "Ön lastikler kilitlenir"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Virajda gazı birden kesmek ağırlığı öne atar, arka hafifler ve daha çok kayar. Gazı yumuşak azalt, direksiyonu kaydığı yöne çevir."
-      }
-     ]
-    },
-    {
-     "id": "elfreni",
-     "title": "El freniyle giriş",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "El freni",
-       "w": "dffig",
-       "fig": "hb",
-       "b": "El freni yalnız arka tekerlekleri kilitler. Kilitli lastik yana tutunamaz, arka savrulur. Kısa çek, bırak, hemen gaza geç."
-      },
-      {
-       "t": "drift",
-       "q": "El freni ile kaydır",
-       "b": "Bu kez daha hızlısın. Direksiyonu çevir, **EL FRENİ**’ne kısa bas, ibre 30 dereceyi geçince karşı direksiyonla düzelt.",
-       "task": "kick",
-       "b1": 30,
-       "hb": 1,
-       "v0": 13,
-       "T": 25,
-       "ex": "Kısa bir çekiş yeter. Uzun çekersen hızın ve kontrolün gider."
-      },
-      {
-       "t": "info",
-       "h": "Çekiş nerede?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🚗",
-         "t": "Arkadan itişli (güç arka aksta)",
-         "items": [
-          "Gaz arka tekerleri döndürür",
-          "Arka kayar: drift tutulur"
-         ],
-         "tone": "good"
-        },
-        "r": {
-         "e": "🚗",
-         "t": "Önden çekişli (güç ön aksta)",
-         "items": [
-          "Gaz önü çeker",
-          "Arka sadece sürüklenir"
-         ],
-         "tone": "plain"
-        }
-       },
-       "b": "Önden çekişli araçta arka ancak el freniyle ya da ağırlık aktarımıyla kısa bir an kayar."
-      },
-      {
-       "t": "mcq",
-       "q": "Önden çekişli bir araçla gazla uzun drift tutmak neden zor?",
-       "o": [
-        "Motor önde olduğu için arka fazla hafif kalır, savrulur",
-        "Gaz ön tekerleklere gider: arkayı kaydırmaz, önü düz çeker"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Önden çekişlide arka ancak el freni ya da ağırlık transferiyle kısa süre kayar; gaz aracı düzeltir. Drift için arkadan itiş gerekir."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "El freni arka tekerlekleri kilitler.",
-         "v": true,
-         "ex": "Çoğu araçta el freni arka akstadır."
-        },
-        {
-         "s": "Fren yapınca ağırlık arkaya biner.",
-         "v": false,
-         "ex": "Öne biner: ön tutar, arka hafifler."
-        },
-        {
-         "s": "Kilitli lastik, dönen lastikten daha iyi yana tutunur.",
-         "v": false,
-         "ex": "Kilitli lastik kayar; yana tutunma neredeyse biter."
-        }
-       ]
       }
      ]
     }
@@ -242,26 +520,294 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Drift tutmak",
-   "desc": "Açı, tur, geçiş, gerçek dünya",
+   "title": "Bölüm 2: Kaymayı tutmak",
+   "desc": "Başlatmak, dengelemek, kültürü",
    "lessons": [
+    {
+     "id": "elfreni",
+     "title": "Kaymayı başlatmanın yolları",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ağırlık kimin üstünde?",
+       "beats": [
+        {
+         "b": "Araba dururken ağırlığı dört lastiğe dağılır. Üstünde ağırlık olan lastik **daha iyi tutunur**.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 240,
+           "y": 140,
+           "r": 0,
+           "on1": 3,
+           "ark1": 3,
+           "s": 1.4
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 230,
+           "t": "ön ve arka dengede",
+           "z1": 17,
+           "c": "#fff"
+          }
+         }
+        },
+        {
+         "b": "Fren yapınca herkes öne doğru eğilir ya; arabanın ağırlığı da öne gider. Ön lastikler tutar, **arka hafifler**.",
+         "a": {
+          "a": {
+           "on1": 7,
+           "ark1": 0
+          },
+          "o": {
+           "k": "ok",
+           "x": 180,
+           "y": 60,
+           "x2": 300,
+           "y2": 60,
+           "c": "#ffd86b",
+           "w": 6,
+           "t": "fren: ağırlık öne"
+          },
+          "y": {
+           "t": "arka hafif: kaymaya hazır"
+          }
+         }
+        },
+        {
+         "b": "Yağmurlu virajda gazı **birden** kesmek bu yüzden tehlikelidir: arka tam dönerken hafifler. Gazı bırakacaksan yumuşak bırak.",
+         "a": {
+          "a": {
+           "r": -20,
+           "duman": 1
+          },
+          "o": null,
+          "y": {
+           "t": "gaz aniden kesildi: arka gitti",
+           "c": "#ff9a85"
+          }
+         }
+        },
+        {
+         "b": "Drift sürücüsü aynı şeyi bilerek yapar: viraja girerken gazı kısa keser, arkayı hafifletir ve kaydırır.",
+         "a": {
+          "a": {
+           "r": -38,
+           "fw": 34
+          },
+          "y": {
+           "t": "bilerek yapınca: giriş tekniği",
+           "c": "#9fe0a8"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "El freni ve çekiş",
+       "beats": [
+        {
+         "b": "**El freni** çoğu arabada yalnız arka tekerlekleri kilitler. Kilitli lastik yana tutunamaz; arka hemen savrulur. Kısa bir çekiş yeter.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 240,
+           "y": 140,
+           "r": -12,
+           "kil": 1,
+           "s": 1.4,
+           "duman": 1
+          },
+          "o": {
+           "k": "ok",
+           "x": 150,
+           "y": 170,
+           "x2": 96,
+           "y2": 206,
+           "c": "#ff9a85",
+           "tx": 6,
+           "ty": 40,
+           "t": "arka savrulur"
+          }
+         }
+        },
+        {
+         "b": "Güç hangi tekerlekte? **Arkadan itişli** arabada gaz arkayı döndürür: kayan arkayı gazla kaydırmaya devam edersin.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 130,
+           "y": 130,
+           "r": -30,
+           "guc": "arka",
+           "duman": 1,
+           "fw": 28,
+           "t": "arkadan itişli"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 130,
+           "y": 240,
+           "t": "gaz = kaymaya devam",
+           "z1": 16,
+           "c": "#9fe0a8"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Önden çekişli** arabada gaz önü çeker, araba düzelir. Arka bir an kayar ama tutamazsın. Yoldaki arabaların çoğu böyledir; drift arabaları bu yüzden arkadan itişlidir.",
+         "a": {
+          "c": {
+           "k": "oto",
+           "x": 350,
+           "y": 130,
+           "r": -6,
+           "guc": "on",
+           "t": "önden çekişli"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 350,
+           "y": 240,
+           "t": "gaz = düzelir",
+           "z1": 16,
+           "c": "#ffd86b"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "drift",
+       "q": "El freni ile kaydır",
+       "b": "Daha hızlısın. Direksiyonu çevir, **EL FRENİ**’ne kısa bas; açı 30 dereceyi geçince karşı direksiyonla düzelt.",
+       "task": "kick",
+       "b1": 30,
+       "hb": 1,
+       "v0": 13,
+       "T": 25,
+       "ex": "Kısa bir çekiş yeter. Uzun çekersen hızın ve kontrolün gider."
+      }
+     ]
+    },
     {
      "id": "tut",
      "title": "Açıyı tut",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 11,
      "steps": [
       {
-       "t": "info",
-       "h": "Gaz açıyı ayarlar",
-       "w": "dffig",
-       "fig": "gas",
-       "b": "Drift başladıktan sonra **gaz** açıyı ayarlar: daha çok gaz, daha büyük açı. **Direksiyon** ise gidilen yönü ayarlar ve genellikle karşıya çevrili kalır."
+       "t": "anlat",
+       "h": "Gaz açıyı, direksiyon yolu belirler",
+       "beats": [
+        {
+         "b": "Araba kayıyor ve sen durdurmak istemiyorsun. **Az gaz:** arka lastikler yeniden tutunur, açı kapanır, drift biter.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 150,
+           "y": 140,
+           "r": -14,
+           "fw": 12,
+           "s": 1.2
+          },
+          "y": {
+           "k": "yazi",
+           "x": 150,
+           "y": 230,
+           "t": "az gaz: açı kapanır",
+           "z1": 16,
+           "c": "#fff"
+          }
+         }
+        },
+        {
+         "b": "**Çok gaz:** arka iyice savrulur, açı büyür. Fazla kaçırırsan araba fırıldak gibi döner.",
+         "a": {
+          "b": {
+           "k": "oto",
+           "x": 350,
+           "y": 140,
+           "r": -74,
+           "fw": 40,
+           "duman": 1,
+           "s": 1.2
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 350,
+           "y": 230,
+           "t": "çok gaz: açı büyür",
+           "z1": 16,
+           "c": "#ff9a85"
+          }
+         }
+        },
+        {
+         "b": "Arada bir denge var. Sağ ayak açıyı ayarlar, eller ise arabanın **gideceği yolu**. Ön tekerlekler hep gitmek istediğin yere bakar.",
+         "a": {
+          "a": null,
+          "y": null,
+          "b": {
+           "x": 240,
+           "r": -40,
+           "fw": 38
+          },
+          "y2": {
+           "x": 240,
+           "t": "denge: yan yan bir çember"
+          },
+          "o": {
+           "k": "ok",
+           "x": 292,
+           "y": 120,
+           "x2": 420,
+           "y2": 112,
+           "c": "#8fd0ff",
+           "w": 5,
+           "t": "gidiş"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "drift",
        "q": "4 saniye drift",
-       "b": "Sola kaydır ve ibreyi yeşil bölgede (15–60°) toplam 4 saniye tut. Araç fırıldak gibi dönerse sayaç sıfırlanır.",
+       "b": "Sola kaydır ve ibreyi yeşil bölgede toplam 4 saniye tut. Açı büyüyorsa gazı azalt, küçülüyorsa gaz ver.",
        "task": "hold",
        "need": 4,
        "v0": 10,
@@ -269,62 +815,9 @@
        "ex": "Gazı aç-kapa yapma; açıyı küçük gaz ayarlarıyla tut."
       },
       {
-       "t": "info",
-       "h": "Açı büyüyorsa",
-       "w": "dffig",
-       "fig": "counter",
-       "b": "Açı yavaş yavaş büyüyüp fırıldağa gidiyorsan gazı biraz azalt, karşı direksiyonu artır. Arka tekerleklere daha az güç gidince arka yeniden tutunur."
-      },
-      {
-       "t": "drift",
-       "q": "Sağa 6 saniye",
-       "b": "Bu kez sağa, 6 saniye.",
-       "task": "hold",
-       "need": 6,
-       "side": -1,
-       "v0": 10,
-       "T": 45,
-       "ex": "Zayıf tarafın hangisiyse orada daha çok tur at."
-      }
-     ]
-    },
-    {
-     "id": "tur",
-     "title": "Tur ve geçiş",
-     "tag": "Yap",
-     "mins": 10,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Drifti gaz ve direksiyon tutar",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⛽",
-         "t": "Gaz",
-         "items": [
-          "Fazla: arka dışa savrulur, açı büyür",
-          "Az: tutuş döner, araç düzelir"
-         ],
-         "tone": "warn"
-        },
-        "r": {
-         "e": "🎯",
-         "t": "Karşı direksiyon",
-         "items": [
-          "Ön tekerler gidilecek yere bakar",
-          "Açıyı sabitler"
-         ],
-         "tone": "blue"
-        }
-       },
-       "b": "İkisi dengede kalınca araç yan yan bir çember çizer."
-      },
-      {
        "t": "drift",
        "q": "Drift ederek tam tur",
-       "b": "Açıyı koruyarak aracı drift ederken tam bir tur döndür.",
+       "b": "Aynı dengeyi koruyarak araba tam bir tur dönsün.",
        "task": "circle",
        "laps": 1,
        "v0": 10,
@@ -332,16 +825,71 @@
        "ex": "Sabit drift bir çember çizer. Gaz ve direksiyonla çemberi büyütüp küçültebilirsin."
       },
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Bir yandan öbür yana",
-       "w": "dffig",
-       "fig": "trans",
-       "b": "Öbür yana geçmek için gazı kısa kes: ağırlık öne savrulur. Direksiyonu yeni yöne çevir, yeniden gaz ver. Araç sarkaç gibi öbür yana döner."
+       "beats": [
+        {
+         "b": "Sola kayıyorsun, sıradaki viraj sağa. Kaymayı durdurup yeniden başlatmak yerine arabayı **sarkaç** gibi kullanırsın.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 120,
+           "y": 190,
+           "r": -60,
+           "fw": 40,
+           "duman": 1
+          }
+         }
+        },
+        {
+         "b": "Gazı bir an kes: ağırlık öne biner, araba doğrulmak ister ve hızla öbür yana döner.",
+         "a": {
+          "a": {
+           "x": 230,
+           "y": 140,
+           "r": -20,
+           "fw": 0,
+           "duman": 0
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "gaz kes",
+           "z1": 18,
+           "c": "#ffd86b"
+          }
+         }
+        },
+        {
+         "b": "Tam o anda direksiyonu geçir ve yeniden gaz ver. Savrulma artık **sağa**; bunu yeni drifte çevirdin.",
+         "a": {
+          "a": {
+           "x": 350,
+           "y": 130,
+           "r": 42,
+           "fw": -38,
+           "duman": 1
+          },
+          "y": {
+           "t": "yeni yöne gaz",
+           "c": "#9fe0a8"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "drift",
        "q": "Soldan sağa geçiş",
-       "b": "Önce sola drift et ve 1,2 saniye tut. Sonra sağa geç, orada da 1,2 saniye tut.",
+       "b": "Sola drift et, 1,2 saniye tut. Gazı kes, sağa geç, orada da 1,2 saniye tut.",
        "task": "trans",
        "v0": 10,
        "T": 40,
@@ -351,99 +899,255 @@
     },
     {
      "id": "gercek",
-     "title": "Gerçek dünyada",
+     "title": "Dağ yolundan pistlere",
      "tag": "Öğren",
-     "mins": 7,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Nerede öğrenilir?",
-       "w": "vis",
-       "b": "Drift yalnız kapalı pistte, drift okulunda ya da ıslak kayma pistinde, kasklı ve eğitmenle öğrenilir. Trafikte drift yasaktır: ağır para cezası var, ehliyete ve araca el konur; başkasını tehlikeye atarsa suç olur.",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🏁",
-          "t": "Kapalı pist"
-         },
-         {
-          "e": "🎓",
-          "t": "Drift okulu"
-         },
-         {
-          "e": "💧",
-          "t": "Islak kayma pisti"
-         },
-         {
-          "e": "⛑️",
-          "t": "Kask ve eğitmen"
+       "t": "anlat",
+       "h": "Nereden çıktı?",
+       "beats": [
+        {
+         "b": "1970’lerin Japonya’sı. Gençler gece dağ yollarında (**touge**) yarışıyor. Virajı en hızlı alan değil, en gösterişli kayan konuşulmaya başlıyor.",
+         "g": "dri-dag"
+        },
+        {
+         "b": "**Keiichi Tsuchiya** o yollardan çıkıp yarış pilotu oldu, kaymayı yarışa taşıdı. 1987’de çektiği video öyle ünlendi ki “Drift Kralı” diye anıldı; o videonun ardından ehliyeti geçici olarak elinden alındı.",
+         "g": "dri-dag",
+         "z": [
+          0.5,
+          0.6,
+          1.5
+         ]
+        },
+        {
+         "b": "1995’te bir çizgi roman, dağ yolunda gece tofu dağıtan bir genci anlattı: “Initial D”. Çizgi roman ve çizgi film, eski ve ucuz arabaları bir kuşağın hayali yaptı.",
+         "g": "dri-ebisu"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Birinci kim olur?",
+       "beats": [
+        {
+         "b": "Drift yarışında **en hızlı kazanmaz**. Hakemler puan verir: çizilen yola ne kadar sadıksın, açın ne kadar büyük, hareketlerin ne kadar akıcı?",
+         "g": "dri-lexus"
+        },
+        {
+         "b": "Pistte **dokunma noktaları** vardır: arabanın burnu birinin, arkası ötekinin dibinden geçmeli. Duvara santimle yaklaşan puan toplar.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "d": {
+           "k": "duvar",
+           "x": 240,
+           "y": 40,
+           "w": 460,
+           "h": 28
+          },
+          "a": {
+           "k": "oto",
+           "x": 250,
+           "y": 92,
+           "r": 24,
+           "fw": -30,
+           "duman": 1
+          },
+          "n1": {
+           "k": "halka",
+           "x": 210,
+           "y": 62,
+           "w": 16,
+           "c": "#ffd86b"
+          },
+          "n2": {
+           "k": "halka",
+           "x": 360,
+           "y": 220,
+           "w": 16,
+           "c": "#ffd86b"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 360,
+           "y": 256,
+           "t": "sıradaki nokta",
+           "z1": 15,
+           "c": "#ffd86b"
+          }
          }
-        ]
-       }
-      },
-      {
-       "t": "info",
-       "h": "ESP ne yapar?",
-       "w": "dffig",
-       "fig": "esp",
-       "b": "ESP (denge kontrolü) kaymayı algılar, tek tek tekerlere fren yapar ve motor gücünü kısar. Günlük sürüşte hayat kurtarır."
-      },
-      {
-       "t": "mcq",
-       "q": "Pist gününde drift çalışacaksın. Aracın ESP’si açık kalırsa ne olur?",
-       "o": [
-        "Kaymaya başladığın anda tekerlere fren yapıp gücü keser, drift başlamaz",
-        "Hiçbir şey: ESP yalnız yağmurda çalışır",
-        "Motoru korumak için devri sınırlar, kayma yine olur"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Pistte drift için ESP kapatılır. Trafikte asla kapatma: savrulmayı senden hızlı yakalar."
-      },
-      {
-       "t": "info",
-       "h": "Diferansiyel",
-       "w": "dffig",
-       "fig": "diff",
-       "b": "Viraj dönerken dıştaki teker içtekinden fazla yol alır. **Diferansiyel** bu farka izin verir, ama iki tekere eşit tork verir; bu tork, en az tutunan tekerin taşıyabildiğiyle sınırlıdır. Virajda yükü azalan iç teker boşa dönmeye başlar."
-      },
-      {
-       "t": "mcq",
-       "q": "Aracında açık diferansiyel var. Islak pistte gaz verdiğinde ne olmasını beklersin?",
-       "o": [
-        "İç arka teker boşa dönmeye başlar, kaymayı uzun tutmak zorlaşır",
-        "İki arka teker birlikte kayar, drift kolaylaşır",
-        "Ön tekerler kilitlenir"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Açık diferansiyelde iki tekerin torku, en az tutunan tekerin taşıyabildiği kadardır; iç teker boşa döner. Drift arabalarına bu yüzden kilitli ya da sınırlı kaymalı diferansiyel takılır."
-      },
-      {
-       "t": "info",
-       "h": "Buzlu yolda savrulma",
-       "w": "dffig",
-       "fig": "counter",
-       "b": "Kışın buzlu yolda arkası kayan araçta: direksiyonu kaydığı yöne çevir, gazı yumuşak bırak, kayma sürerken frene asılma. Driftte öğrendiğin refleks budur."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Drift lastiği çok hızlı aşındırır.",
-         "v": true,
-         "ex": "Bir pist gününde bir takım arka lastik bitebilir."
         },
         {
-         "s": "Islak zeminde drift öğrenmek daha kolaydır.",
-         "v": true,
-         "ex": "Daha az hızda, daha az güçle kayma başlar; hata daha az pahalıya patlar."
+         "b": "Finalde ikişer ikişer çıkılır: **tandem**. Öndeki kusursuz bir çizgi çizer, arkadaki ona yapışık kalıp aynısını yapmaya çalışır. Sonra yer değiştirirler.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 300,
+           "y": 110,
+           "r": -38,
+           "fw": 36,
+           "duman": 1,
+           "t": "öndeki"
+          },
+          "b": {
+           "k": "oto",
+           "x": 180,
+           "y": 180,
+           "r": -42,
+           "fw": 36,
+           "duman": 1,
+           "c": "#d9534a",
+           "t": "takipçi"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bir drift arabasında ne farklı?",
+       "beats": [
+        {
+         "b": "**Kilitli diferansiyel.** Normal arabada iki arka tekerlek ayrı hızda dönebilir; virajda içteki boşa döner, güç kaçar. Driftte ikisi birlikte dönsün istenir.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#5d6166",
+           "z": -9
+          },
+          "a": {
+           "k": "oto",
+           "x": 240,
+           "y": 130,
+           "r": -90,
+           "s": 1.6,
+           "guc": "arka"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 258,
+           "t": "iki arka tekerlek birlikte",
+           "z1": 16,
+           "c": "#fff"
+          }
+         }
         },
         {
-         "s": "Önden çekişli araçlar gazla sürekli drift yapabilir.",
-         "v": false,
-         "ex": "Gaz önü çeker, aracı düzeltir."
+         "b": "**Büyük direksiyon açısı.** Karşı direksiyonu daha çok verebilmek için ön tekerlekler normalden fazla döner.",
+         "a": {
+          "a": {
+           "fw": 50,
+           "guc": ""
+          },
+          "y": {
+           "t": "ön tekerlek: normalden çok döner"
+          }
+         }
+        },
+        {
+         "b": "**ESP kapalı.** ESP kaymayı sezer, tek tek tekerleklere fren yapıp gücü keser. Pistte kapatılır. **Yolda asla kapatma**: seni senden hızlı kurtarır.",
+         "a": {
+          "a": {
+           "fw": 0
+          },
+          "y": {
+           "t": "yolda ESP hep açık",
+           "c": "#9fe0a8"
+          },
+          "t": {
+           "k": "tik",
+           "x": 330,
+           "y": 130,
+           "w": 16
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yasal ve gerçek hayat",
+       "beats": [
+        {
+         "b": "Türkiye’de trafikte drift yasak: yüksek para cezası, ehliyete ve araca el koyma. Yeri kapalı pist. Birçok kentte **drift okulu** ve **ileri sürüş** eğitimi var.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "p": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "trafik\nyasak, tehlikeli",
+           "c": "#f6d9cf"
+          },
+          "q": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 190,
+           "h": 90,
+           "t": "kapalı pist\neğitmen, kask",
+           "c": "#dcefdf"
+          }
+         }
+        },
+        {
+         "b": "Yolda arkan kayarsa: **1)** direksiyonu kaydığı yana çevir, **2)** gazı yumuşak bırak, **3)** doğrulurken direksiyonu topla. Gözün gitmek istediğin yerde olsun; araba baktığın yere gider.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "c": "#dfe7ec",
+           "z": -9
+          },
+          "y": {
+           "k": "duzyol",
+           "x": 0,
+           "y": 150
+          },
+          "a": {
+           "k": "oto",
+           "x": 170,
+           "y": 150,
+           "r": -18,
+           "fw": 20
+          },
+          "k": {
+           "k": "ok",
+           "x": 225,
+           "y": 150,
+           "x2": 430,
+           "y2": 150,
+           "c": "#2f7d43",
+           "w": 6,
+           "t": "buraya bak"
+          }
+         },
+         "yeni": 1
         }
        ]
       }

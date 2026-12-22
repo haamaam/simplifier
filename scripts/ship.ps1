@@ -8,6 +8,8 @@ if ($LASTEXITCODE -ne 0) { node scripts/validate.mjs 2>&1 | Select-String 'HATA'
 python tests/e2e.py dist tests/shots $Filter 2>&1 | Select-Object -Last 3
 if ($LASTEXITCODE -ne 0) { exit 1 }
 git add -A
+# The repository is public: stop if a staged file contains this computer's user name (home paths leak it).
+$leak = git grep --cached -l -i -I -F $env:USERNAME; if ($leak) { 'ISIM SIZINTISI:'; $leak; exit 1 }
 git commit -q -m "$Message`n`nCo-Authored-By: Claude Code <noreply@anthropic.com>"
 git push -q origin main 2>&1 | Out-Null
 git log --oneline -1

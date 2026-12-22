@@ -16,5 +16,17 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 ## Durum
 | Kurs | Durum |
 |---|---|
-| fotograf | bitti (2026-12-22), kullanıcı 1–6. dersleri gördü |
-| diğer 30 | ödevler kaldırıldı; anlatım sırayla: almanya-1945, kara-veba, buyuk-buhran, sanayi-neden, sonra beceri kursları |
+| fotograf | bitti (22 Ara), kullanıcı 1–6. dersleri gördü |
+| almanya-1945, kara-veba, buyuk-buhran, drift | baştan yazıldı (22 Ara), kullanıcı henüz görmedi |
+| kahve, direksiyon, muzik-grubu | sırada: kullanıcının notlarında (#3, #5, #6) kötü dediği kurslar |
+| sanayi-neden, para, ilk-yardim, ekmek, sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes, iskambil | sonra: emoji kartı en çok olanlar |
+| satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
+
+Bütün kurslarda yapılan: ödevler kaldırıldı.
+
+## Yeni kurs yazma akışı
+1. `docs/karne/<id>.md` ve kursun JSON'u okunur; iyi alıştırmalar `courses/uret/<id>.eski.json` içine alınır.
+2. Görseller: Wikimedia kategorilerinden (arama servisi yavaş), curl ile; lisans ve kaynak `kaynak.json` içinde. Görselin ne olduğu gözle doğrulanır (22 Ara'da iki görsel sanılandan başka çıktı).
+3. `courses/uret/<id>.py` (kur.py yardımcılarıyla) → `courses/<id>.json`.
+4. `tests/observer.py` ile her adım görüntülenir ve tek tek bakılır; yön, ölçü ve sıra hataları burada çıkar.
+5. `scripts/ship.ps1 <id> "mesaj"` test eder, yayınlar ve yayının tamamlandığını doğrular.
