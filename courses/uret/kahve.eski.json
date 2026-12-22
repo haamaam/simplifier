@@ -1,0 +1,221 @@
+{
+ "eksi2": {
+  "t": "brew",
+  "h": "Sadece öğütme",
+  "b": "**Filtre kahve**: öğütülmüş kahvenin üstüne sıcak su dökülür, kâğıt filtreden süzülür. 15 g kahve, 250 g su. Bu kahve ekşi çıktı. Sadece **öğütme** kaydırıcısını oynat: kahveyi daha ince ya da daha iri öğüt ve noktayı yeşil kutuya sok.",
+  "method": "v60",
+  "lock": [
+   "dose",
+   "water",
+   "temp"
+  ],
+  "start": {
+   "dose": 15,
+   "water": 250,
+   "grind": 7.5,
+   "temp": 93
+  },
+  "sol": {
+   "cgrind": 5
+  },
+  "hint": "Daha ince öğütünce su kahveyle daha uzun ve daha geniş yüzeyde temas eder.",
+  "ex": "İnce öğütme hem yüzeyi artırır hem suyun filtreden geçişini yavaşlatır. İkisi birlikte demlenmeyi artırır."
+ },
+ "oran1": {
+  "t": "brew",
+  "h": "Çok yoğun",
+  "b": "Bu kahvede 25 g kahve 250 g suya giriyor: tadı dengeli ama çok yoğun. **Kahve miktarını** değiştir.",
+  "method": "v60",
+  "lock": [
+   "water",
+   "grind",
+   "temp"
+  ],
+  "start": {
+   "dose": 25,
+   "water": 250,
+   "grind": 5,
+   "temp": 93
+  },
+  "sol": {
+   "cdose": 15
+  },
+  "hint": "Filtre kahvede 1:15–1:17 iyi bir başlangıç.",
+  "ex": "Kahve miktarı noktayı tabloda dikey hareket ettirdi, yatayda pek oynamadı. Oran gövdeyi, öğütme tat dengesini yönetir."
+ },
+ "oran2": {
+  "t": "estimate",
+  "q": "1:16 oranla 500 g suyla demleyeceksin. Kaç gram kahve gerekir?",
+  "min": 10,
+  "max": 60,
+  "step": 1,
+  "answer": 31,
+  "tol": 1,
+  "unit": "g",
+  "ex": "500 ÷ 16 ≈ 31 g. Telve bir miktar suyu tutar; fincana yaklaşık 440 ml kahve düşer."
+ },
+ "oran3": {
+  "t": "brew",
+  "h": "Ilık su",
+  "b": "Su ısıtıcısından yeni çıkmış su değil bu, beklemiş: 80 °C. Aynı tarifle kahve ekşi. **Sıcaklığı** düzelt.",
+  "method": "v60",
+  "lock": [
+   "dose",
+   "water",
+   "grind"
+  ],
+  "start": {
+   "dose": 15,
+   "water": 250,
+   "grind": 5,
+   "temp": 80
+  },
+  "sol": {
+   "ctemp": 93
+  },
+  "hint": "90–96 °C arası filtre kahve için doğru aralık.",
+  "ex": "Sıcak su daha hızlı çözer. Kaynayan suyu 30 saniye bekletmek ~94 °C verir. Kavruma göre de ayarlanır: açık kavrulmuş çekirdek yoğun ve zor çözünür, 94–96 °C ister; koyu kavrulmuş çekirdek gözenekli ve kolay çözünür, 88–90 °C acılığı azaltır."
+ },
+ "oran4": {
+  "t": "brew",
+  "h": "Kör demleme",
+  "blind": 1,
+  "b": "Arkadaşın kahveyi demlemiş: 22 g kahve, 300 g su, iri öğütme, beklemiş su. Grafik yok, neyin yanlış olduğunu kimse söylemiyor: **demle, tadına bak, ne değiştireceğine sen karar ver.** Her seferinde tek bir şeyi değiştir.",
+  "method": "v60",
+  "lock": [],
+  "start": {
+   "dose": 22,
+   "water": 300,
+   "grind": 7,
+   "temp": 86
+  },
+  "sol": {
+   "cgrind": 5,
+   "ctemp": 93,
+   "cdose": 18
+  },
+  "hint": "Önce tat dengesini düzelt (ekşi ya da acı: öğütme ve sıcaklık), sonra koyuluğu (oran).",
+  "ex": "Sıra önemli: önce demlenmeyi düzelttin, sonra oranı. Tersini yapsaydın, öğütmeyi düzeltince kahve yine yoğunlaşacaktı."
+ },
+ "press1": {
+  "t": "brew",
+  "h": "Acı French press",
+  "b": "30 g kahve, 500 g su, 4 dakika. Ama kahve orta incelikte öğütülmüş ve sonuç acı. **Öğütme ve süreyi** ayarla.",
+  "method": "press",
+  "lock": [
+   "dose",
+   "water",
+   "temp"
+  ],
+  "start": {
+   "dose": 30,
+   "water": 500,
+   "grind": 5,
+   "temp": 93,
+   "time": 4
+  },
+  "sol": {
+   "cgrind": 8,
+   "ctime": 4
+  },
+  "hint": "French press için iri öğüt (8 civarı), 4 dakika.",
+  "ex": "İri öğütme ve 4 dakika: tatlı, gövdeli bir fincan. Pistonu bastırdıktan sonra kahveyi hemen başka kaba al; yoksa demlenmeye devam eder."
+ },
+ "press3": {
+  "t": "brew",
+  "h": "Kör French press",
+  "blind": 1,
+  "b": "Kalabalığa 500 g su ile French press yapıyorsun. Bu sefer 40 g kahve koydun ve sohbete dalıp 8 dakika beklettin. Tadına bak ve düzelt.",
+  "method": "press",
+  "lock": [
+   "water",
+   "temp"
+  ],
+  "start": {
+   "dose": 40,
+   "water": 500,
+   "grind": 8,
+   "temp": 93,
+   "time": 8
+  },
+  "sol": {
+   "cdose": 30,
+   "ctime": 4
+  },
+  "hint": "French press’te süre de demlenmeyi değiştirir: 4 dakika iyi bir başlangıç. Oran için 1:15–1:17.",
+  "ex": "İki hatayı tat ayırdı: acılık uzun bekletmeden, ağırlık fazla kahveden."
+ },
+ "shot1": {
+  "t": "espresso",
+  "h": "İlk shot",
+  "b": "18 g kahveden 36 g espresso çekiyorsun. Shot hızlı akıyor ve ekşi. **Öğütmeyi** ayarla: 24–32 saniye, yeşil kutu.",
+  "lock": [
+   "dose",
+   "yield"
+  ],
+  "start": {
+   "grind": 3.2,
+   "dose": 18,
+   "yield": 36
+  },
+  "sol": {
+   "cgrind": 2.5
+  },
+  "hint": "Öğütmeyi küçük adımlarla incelt; her 0,1 adım saniyeleri belirgin değiştirir.",
+  "ex": "Barista değirmeni her sabah bu yüzden ayarlar: nem, sıcaklık ve çekirdeğin yaşı akışı değiştirir."
+ },
+ "shot2": {
+  "t": "espresso",
+  "h": "Doz arttı",
+  "b": "Şimdi 20 g kahve koydun ama fincana yine 30 g akıtıyorsun: shot kısa ve ekşi. **Fincandaki miktarı** ayarla.",
+  "lock": [
+   "grind",
+   "dose"
+  ],
+  "start": {
+   "grind": 2.5,
+   "dose": 20,
+   "yield": 30
+  },
+  "sol": {
+   "cyield": 40
+  },
+  "hint": "Oranı 1:2’de tut.",
+  "ex": "Kahve miktarı değişince akıtılan espresso da aynı oranda değişmeli. 20 g → 40 g. Kısa ve yoğun bir shot (ristretto) da meşru bir tercih; ama o zaman öğütme de ona göre ayarlanır."
+ },
+ "sut1": {
+  "t": "ckmilk",
+  "h": "Latte sütü",
+  "want": {
+   "vol": [
+    1.15,
+    1.3
+   ]
+  },
+  "b": "Buzdolabından çıkan sütü latte için köpürt. Termometre yok: elindeki his ve ses yeter. Süt **%15–30 kabarsın**.",
+  "hint": "Buharı açınca hemen birkaç saniye hava al, sonra ucu daldır ve avucun yanana kadar döndür.",
+  "ex": "Hava erken ve kısa, ısıtma uzun: latte sütü böyle olur."
+ },
+ "sut3": {
+  "t": "ckmilk",
+  "h": "Cappuccino sütü",
+  "want": {
+   "vol": [
+    1.4,
+    1.6
+   ]
+  },
+  "b": "Şimdi cappuccino: süt **%40–60 kabarsın**. Daha çok hava gerekiyor ama süt ısındıkça hava almak iri kabarcık yapar.",
+  "hint": "Hava almayı süt ılıkken bitir (el ‘ılık’ derken), sonra daldırıp ısıt.",
+  "ex": "Kalın köpük için hava almayı uzatırsın ama yine süt ısınmadan bitirirsin."
+ },
+ "cezve1": {
+  "t": "cezve",
+  "h": "Cezve başında",
+  "b": "Ocak **harlı** ayarlı. Ateşi ayarla, ocağı yak ve köpük cezvenin ağzına yükselince **ocaktan al**. Taşırırsan kaybedersin.",
+  "start": 5,
+  "fast": 1,
+  "hint": "Ateşi kısık ya da ortaya al. Köpük ağza gelince (‘Köpük ağza yaklaştı!’) hemen al.",
+  "ex": "Kısık ateş, yavaş yükselen ince bir köpük verdi. Köpüğü fincanlara paylaştır, kalan kahveyi bir kez daha ısıtıp üstüne dök: köpük üstte kalır."
+ }
+}
