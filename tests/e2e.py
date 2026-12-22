@@ -77,7 +77,7 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
-    elif t in ('dokus', 'kavur', 'cek', 'usta', 'karisim', 'bnduzen', 'dokun', 'basi', 'tehlike', 'frenle', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick', 'kgel', 'kgpisti', 'kgakis', 'kgihale', 'kgceza', 'kgbj', 'kgkasa', 'kgsay', 'kgkaris', 'kgyedi', 'kgkonken', 'kgfal'):
+    elif t in ('dokus', 'kavur', 'cek', 'usta', 'karisim', 'bnduzen', 'dokun', 'basi', 'tehlike', 'frenle', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick', 'kgel', 'kgpisti', 'kgakis', 'kgihale', 'kgceza', 'kgbj', 'kgkasa', 'kgsay', 'kgkaris', 'kgyedi', 'kgkonken', 'kgfal', 'vavien', 'mutfak', 'ledsec'):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
@@ -245,12 +245,7 @@ def answer(pg, s):
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('sıcaklık görevi geçmedi')
         click('#main')
     elif t == 'trace':
-        key = {'hafif': 'Hafif iz', 'orta': 'Orta iz', 'kalin': 'Kalın iz'}[s.get('want', 'hafif')]
-        pg.dispatch_event('#bl', 'pointerdown')
-        for _ in range(400):
-            if pg.inner_text('#sg').startswith(key): break
-            pg.wait_for_timeout(50)
-        pg.dispatch_event('#bl', 'pointerup'); click('#main')
+        pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')      # the consistency is no longer written on the screen
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('iz görevi geçmedi: ' + pg.inner_text('#sg'))
         click('#main')
     elif t == 'cpr':

@@ -76,7 +76,7 @@ const SOAPR={
      for(const k of s.ban||[])if(mix[k])bad.push(`Bu tarifte ${OIL[k].n} kullanılmıyor.`);
      if(s.minOils&&Object.values(mix).filter(Boolean).length<s.minOils)bad.push(`En az ${s.minOils} farklı yağ kullan.`);
      if(!bad.length){if(tries===1){cur.tot++;cur.ok++;}cur.xp+=20;cur.done++;hit(true);upd();
-       bar({fb:{ok:true,t:pick(['Sağlam formül!','Bu sabun olur!','Usta işi!']),x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+       bar({fb:{ok:true,t:pick(['Sağlam formül!','Bu sabun olur!','Usta işi!']),x:fmt(s.ex||'')+(s.kagit?kagitH(mix,s.kagit):'')},main:{l:'Devam',on:next}});return;}
      if(tries===1)cur.tot++;cur.combo=0;buzz();if(tries>=2&&s.hint)$('hn').innerHTML='<b>İpucu:</b> '+fmt(s.hint);
      bar({fb:{ok:false,t:'Henüz değil',x:esc(bad.join(' '))},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on:check}});};
    bar({main:{l:'Formülü dene',on:check}});},
@@ -84,7 +84,7 @@ const SOAPR={
    stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><table class="recipe">${Object.entries(s.recipe).map(([k,g])=>`<tr><td>${esc(OIL[k].n)}</td><td>${g} g</td><td class="sap">SAP ${String(OIL[k].sap).replace(".",",")}</td></tr>`).join('')}<tr class="sf"><td>Süper yağ</td><td>%${s.sf||0}</td><td></td></tr></table>${scaleUI()}<p class="note" id="hn"></p>`;
    const show=()=>{$('sw').textContent=w;$('main').disabled=!w;};
    stage.querySelectorAll('.sbtn button').forEach(b=>b.onclick=()=>{w=Math.max(0,w+ +b.dataset.d);show();if(SOUND&&A())tok();});
-   const how=`${Object.entries(s.recipe).map(([k,g])=>`${g} × ${OIL[k].sap}`).join(' + ')} = ${fmtN(Math.round(lyeOf(s.recipe,0)*10)/10)} g${s.sf?`; %${s.sf} süper yağ için × ${fmtN(1-s.sf/100)} = ${fmtN(Math.round(need*10)/10)} g`:''}.`;
+   const how=`${Object.entries(s.recipe).map(([k,g])=>`${g} × ${String(OIL[k].sap).replace('.',',')}`).join(' + ')} = ${fmtN(Math.round(lyeOf(s.recipe,0)*10)/10)} g${s.sf?`; %${s.sf} süper yağ için × ${fmtN(1-s.sf/100)} = ${fmtN(Math.round(need*10)/10)} g`:''}.`;
    const check=()=>{tries++;const ok=Math.abs(w-need)<=tol;
      if(ok){if(tries===1){cur.tot++;cur.ok++;}cur.xp+=20;cur.done++;hit(true);upd();bar({fb:{ok:true,t:'Terazi doğru!',x:'Hesap: '+how+' '+fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
      if(tries===1)cur.tot++;cur.combo=0;buzz();
@@ -114,7 +114,7 @@ const SOAPR={
      const now=performance.now();drip=drip.filter(d=>now-d.t<d.life);
      for(const d of drip){const al=1-(now-d.t)/d.life;x.strokeStyle=`rgba(255,250,235,${al})`;x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(d.x,d.y);x.bezierCurveTo(d.x+30,d.y-20,d.x+60,d.y+20,d.x+90,d.y);x.stroke();}
      x.fillStyle='#9aa4ab';x.fillRect(170,0,20,hold?120:70);x.fillStyle='#5b656c';x.fillRect(160,hold?112:62,40,16);
-     $('sg').textContent=stage_();};
+     $('sg').textContent=done?stage_():drip.length?'Damlaya bak: ne kadar kalıyor?':'Damlat ve izine bak.';};
    const loop=()=>{if(!$('pt'))return;if(hold&&!done)v=Math.min(1,v+speed/60*(1+v));draw();raf2=requestAnimationFrame(loop);};raf=raf2=requestAnimationFrame(loop);
    const bl=$('bl');const st=e=>{e.preventDefault();hold=true;},en=()=>{hold=false;};
    bl.addEventListener('pointerdown',st);bl.addEventListener('pointerup',en);bl.addEventListener('pointerleave',en);
@@ -123,7 +123,7 @@ const SOAPR={
      if(ok){done=true;cur.tot++;cur.ok++;cur.xp+=20;cur.done++;hit(true);upd();bar({fb:{ok:true,t:'İz yakalandı!',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
      buzz();if(over){bar({fb:{ok:false,t:'Fazla karıştırdın',x:`${stage_()} Blenderı kısa vuruşlarla kullan, arada damlatıp bak. Yeni bir karışımla tekrar dene.`},main:{l:'Yeni karışım',on:()=>{v=0;bar({main:{l:'Kalıba dök',on:check}});}}});}
      else bar({fb:{ok:false,t:'Erken',x:stage_()+' Biraz daha karıştır.'},main:{l:'Kalıba dök',on:check}});};
-   bar({main:{l:'Kalıba dök',on:check}});},
+   s._auto=()=>{v=(W[0]+W[1])/2;check();};bar({main:{l:'Kalıba dök',on:check}});},
  soapq(s){const {o,a}=shuf(s);choice(o,a,s.ex,`<p class="kicker">${esc(s.kicker||'Sabuna bak')}</p><h2>${esc(s.q)}</h2><div class="barq">${barSvg(s.look)}</div>`);}
 };
 Object.assign(R,SOAPR);
@@ -134,3 +134,22 @@ W.cure={html:()=>`<div class="cure"><div id="cbar"></div><input type="range" id=
     $('cs').innerHTML=`<span><b>${w}</b> hafta</span><span>Su kaybı <b>%${water}</b></span><span>pH <b>${fmtN(Math.round(ph*10)/10)}</b></span><span>${w<4?'Henüz değil':w<6?'Kullanılabilir':'Olgun'}</span>`;};
     $('cw').addEventListener('input',f);f();}};
 HERO.soap={html:()=>`<div class="hsoap">${barSvg({col:'#e9dba0'})}${barSvg({col:'#f6efe0'})}${barSvg({col:'#e7c9a8'})}</div>`,bind:()=>{}};
+/* recipe card in grams: oils g, 5 % superfat, water twice the lye, scent 3 % */
+function kagitH(mix,g){const R0=Object.fromEntries(Object.entries(mix).filter(([,p])=>p).map(([k,p])=>[k,g*p/100])),l=lyeOf(R0,5);return `<table class="recipe"><tr><td><b>Tarif kâğıdın</b></td><td>${g} g yağ</td></tr>${Object.entries(R0).map(([k,v])=>`<tr><td>${OIL[k].n}</td><td>${Math.round(v)} g</td></tr>`).join('')}<tr><td>Kostik (%5 süper yağ)</td><td><b>${fmtN(Math.round(l*10)/10)} g</b></td></tr><tr><td>Su (kostiğin iki katı)</td><td><b>${Math.round(l*2)} g</b></td></tr><tr><td>Koku (en çok %3)</td><td>${Math.round(g*0.03)} g</td></tr></table>`;}
+/* beher: a jug. dol 0..1 filled, c colour, buhar 1 steam, tane 1 white grains falling in */
+ACT.beher=(x,a)=>{const d=a.dol??0.5,K=a.T||0;aR(x,-44,-104,88,104,10,'rgba(205,222,232,.45)');if(d>0)aR(x,-39,-4-92*d,78,92*d,7,a.c||'#bfe0f2');x.strokeStyle='#8fa2ae';x.lineWidth=4;x.beginPath();x.roundRect(-44,-104,88,104,10);x.stroke();for(let i=1;i<4;i++)aL(x,'#8fa2ae',2,[[-42,-i*24],[-30,-i*24]]);
+  if(a.buhar)for(let i=0;i<5;i++){const u=(K*0.45+i/5)%1;aE(x,`rgba(170,180,190,${0.5*(1-u)})`,-24+i*12+Math.sin(K*2+i)*5,-110-u*52,6+u*10);}if(a.tane)for(let i=0;i<9;i++){const u=(K*0.8+i/9)%1;aE(x,'#ffffff',-14+(i*17)%28,-168+u*92,3.4);}if(a.t)aT(x,a.t,0,22,a.z1||15);};
+/* sab: soap molecule, a water-loving head and an oil-loving tail pointing right */
+const sabM=(x,X,Y,g,s)=>{x.save();x.translate(X,Y);x.rotate(g);x.scale(s,s);x.strokeStyle='#d99a2b';x.lineWidth=4.5;x.lineCap='round';x.beginPath();x.moveTo(8,0);for(let i=1;i<=5;i++)x.lineTo(8+i*8,i%2?-4:4);x.stroke();aE(x,'#3f86b5',0,0,8.5);x.restore();};
+ACT.sab=(x,a)=>{sabM(x,-22,0,0,a.w||1.6);if(a.t)aT(x,a.t,0,40,15);};
+/* misel: dirt caught by n soap molecules, kapla 0..1 how far they have closed in */
+ACT.misel=(x,a)=>{const n=a.n??14,k=a.kapla??1;aE(x,a.kc||'#6b5a2a',0,0,a.w||34);for(let i=0;i<n;i++){const g=i/n*6.283,d=(a.w||34)+34+(1-k)*(70+(i%3)*24);sabM(x,Math.cos(g)*d,Math.sin(g)*d,g+3.1416,0.95);}if(a.t)aT(x,a.t,0,5,14,'#fff');};
+/* kalip: soap in a wooden mould, dol 0..1, jel 0..1 the hot dark core */
+ACT.kalip=(x,a)=>{aR(x,-92,-62,184,62,6,'#a87848');aR(x,-82,-54,164,48,3,'#7a5230');const d=a.dol??1;if(d>0)aR(x,-82,-6-48*d,164,48*d,3,a.c||'#efe3c4');if(a.jel)aE(x,`rgba(190,120,30,${0.55*Math.min(1,a.jel)})`,0,-30,78*a.jel,22*a.jel);if(a.havlu)aR(x,-100,-74,200,30,12,'#7a9ac0');if(a.t)aT(x,a.t,0,22,15);};
+/* kalipsabun: the bar of barSvg on the stage; same look fields */
+const SBI={};
+ACT.kalipsabun=(x,a)=>{const L={col:a.c||'#e9dba0',soft:a.yum||0,ash:a.kul,pocket:a.cep,sweat:a.ter,gel:a.jel,crack:a.cat},u=JSON.stringify(L);let I=SBI[u];if(!I){I=SBI[u]=new Image();I.src='data:image/svg+xml;utf8,'+encodeURIComponent(barSvg(L).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" '));}if(I.complete&&I.width)x.drawImage(I,-80,-104,160,112);if(a.t)aT(x,a.t,0,24,a.z1||15);};
+/* gozluk + eldiven for the workbench */
+ACT.gozluk=(x,a)=>{for(const s of [-1,1]){aR(x,s*18-17,-13,34,26,9,'rgba(150,200,230,.6)');x.strokeStyle='#33353d';x.lineWidth=4;x.beginPath();x.roundRect(s*18-17,-13,34,26,9);x.stroke();}if(a.t)aT(x,a.t,0,34,15);};
+ACT.eldiven=(x,a)=>{for(const s of [-1,1]){x.save();x.translate(s*20,0);aR(x,-12,-8,24,36,7,a.c||'#e8b23a');for(let i=0;i<4;i++)aR(x,-12+i*6,-24+(i%3)*2,5.4,20,3,a.c||'#e8b23a');aR(x,s>0?-18:12,-2,6,17,3,a.c||'#e8b23a');x.restore();}if(a.t)aT(x,a.t,0,46,15);};
+ACT.pencere=(x,a)=>{aR(x,-34,-40,68,80,3,'#fff');aR(x,-28,-34,56,68,1,'#bfe0f5');const k=a.acik||0;aR(x,-28,-34,28*(1-k*0.7),68,0,'rgba(255,255,255,.55)');aR(x,28-28*(1-k*0.7),-34,28*(1-k*0.7),68,0,'rgba(255,255,255,.55)');aL(x,'#8a6a45',4,[[0,-34],[0,34]]);if(k)for(let i=0;i<3;i++){const u=((a.T||0)*0.5+i/3)%1;aL(x,`rgba(90,150,190,${1-u})`,3,[[-20+u*70,-18+i*16],[u*70,-18+i*16]]);}if(a.t)aT(x,a.t,0,58,15);};

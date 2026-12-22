@@ -1,0 +1,314 @@
+{
+ "yak1": {
+  "t": "board",
+  "h": "İlk devre",
+  "b": "Pil yerinde. Kablo ve ampulü yerleştirip ampulü yak.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 4,
+   "bulb": 1
+  },
+  "goal": "light",
+  "sol": [
+   [
+    0,
+    "wire"
+   ],
+   [
+    10,
+    "bulb"
+   ],
+   [
+    3,
+    "wire"
+   ]
+  ],
+  "hint": "Pilin bir ucundan sağa çık, aşağı inerken ampulden geç, sonra sola dönüp pilin diğer ucuna bağlan.",
+  "ex": "Kapalı bir halka kurdun. Sarı çizgiler akımı gösteriyor: pilden çıkıyor, ampulden geçiyor, pile dönüyor."
+ },
+ "yak4": {
+  "t": "board",
+  "h": "Arkadaşının devresi",
+  "b": "Arkadaşın bu devreyi kurmuş: ampul yanmıyor ve pil ısınıyor. **Sil** aracıyla hatalı kabloyu kaldır ve ampulü doğru bağla.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "pre": [
+   [
+    0,
+    "wire"
+   ],
+   [
+    10,
+    "wire"
+   ],
+   [
+    3,
+    "wire"
+   ],
+   [
+    1,
+    "bulb"
+   ]
+  ],
+  "parts": {
+   "wire": 5,
+   "bulb": 1
+  },
+  "goal": "light",
+  "sol": [
+   [
+    10,
+    "erase"
+   ],
+   [
+    11,
+    "wire"
+   ],
+   [
+    4,
+    "wire"
+   ]
+  ],
+  "hint": "Ortadaki dikey kablo, pilin iki ucunu doğrudan birleştiriyor. Onu sil; ampulün sağından aşağı inip pile dön.",
+  "ex": "Kısa devre, akımın yükü atlayıp pile dönmesidir. Gerçekte kablolar ısınır, yalıtım erir. Evlerdeki sigortalar tam bunu algılayıp devreyi keser."
+ },
+ "seri0": {
+  "t": "board",
+  "h": "Arka arkaya",
+  "b": "İki ampulü **arka arkaya** (seri) bağla: akım önce birinden, sonra diğerinden geçsin.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 4,
+   "bulb": 2
+  },
+  "goal": "series",
+  "sol": [
+   [
+    0,
+    "bulb"
+   ],
+   [
+    10,
+    "bulb"
+   ],
+   [
+    3,
+    "wire"
+   ]
+  ],
+  "hint": "Halkanın üzerine iki ampulü üst üste koy: biri yatay, biri dikey kenarda.",
+  "ex": "İki ampul de yanıyor ama sönük. Pilin gerilimi ikisi arasında paylaşıldı, akım da yarıya yakın düştü: her ampule tek başına yandığı gücün yaklaşık dörtte biri düşüyor."
+ },
+ "seri3": {
+  "t": "board",
+  "h": "Yan yana",
+  "b": "Şimdi iki ampulü **yan yana** (paralel) bağla: ikisi de tam parlak yansın.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 5,
+   "bulb": 2
+  },
+  "goal": "parallel",
+  "sol": [
+   [
+    0,
+    "wire"
+   ],
+   [
+    3,
+    "wire"
+   ],
+   [
+    10,
+    "bulb"
+   ],
+   [
+    1,
+    "wire"
+   ],
+   [
+    4,
+    "wire"
+   ],
+   [
+    11,
+    "bulb"
+   ]
+  ],
+  "hint": "Her ampulün bir ucu pilin üst ucuna, diğer ucu alt ucuna ayrı ayrı bağlansın: iki dikey kenar kullan.",
+  "ex": "Her ampul pilin tam gerilimini aldı. Bedeli: pilden iki kat akım çekiliyor, pil iki kat hızlı biter."
+ },
+ "anahtar0": {
+  "t": "board",
+  "h": "Lamba anahtarı",
+  "b": "Devreye bir anahtar koy: anahtar kapanınca ampul yansın, açılınca sönsün. Anahtara dokunarak dene.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 3,
+   "bulb": 1,
+   "switch": 1
+  },
+  "goal": "switch",
+  "sol": [
+   [
+    0,
+    "switch"
+   ],
+   [
+    10,
+    "bulb"
+   ],
+   [
+    3,
+    "wire"
+   ]
+  ],
+  "hint": "Anahtar, halkanın herhangi bir yerinde olabilir: yolu açıp kapatan bir köprü.",
+  "ex": "Anahtar halkayı kesip birleştiriyor. Evdeki duvar anahtarları da böyle çalışır, ama **faz** kablosunu kesmelidir ki lamba sökülürken duy elektriksiz kalsın."
+ },
+ "anahtar1": {
+  "t": "board",
+  "h": "VE",
+  "b": "Pres makinesi, işçinin **iki eli de** düğmedeyken çalışmalı. İki anahtar kullan: ampul **sadece ikisi de kapalıyken** yansın.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 3,
+   "bulb": 1,
+   "switch": 2
+  },
+  "goal": "and",
+  "sol": [
+   [
+    0,
+    "switch"
+   ],
+   [
+    1,
+    "switch"
+   ],
+   [
+    11,
+    "bulb"
+   ],
+   [
+    4,
+    "wire"
+   ],
+   [
+    3,
+    "wire"
+   ]
+  ],
+  "hint": "İki anahtarı arka arkaya (seri) koy.",
+  "ex": "Seri anahtarlar bir **VE kapısıdır**: yol ancak ikisi de kapalıysa tamamlanır. Gerçek preslerde iki el düğmesi tam olarak böyle bağlanır."
+ },
+ "anahtar2": {
+  "t": "board",
+  "h": "VEYA",
+  "b": "Arabanın iç lambası **herhangi bir kapı** açılınca yansın. İki anahtar: hangisi kapanırsa kapansın ampul yansın.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 4,
+   "bulb": 1,
+   "switch": 2
+  },
+  "goal": "or",
+  "sol": [
+   [
+    0,
+    "bulb"
+   ],
+   [
+    10,
+    "switch"
+   ],
+   [
+    1,
+    "wire"
+   ],
+   [
+    11,
+    "switch"
+   ],
+   [
+    4,
+    "wire"
+   ],
+   [
+    3,
+    "wire"
+   ]
+  ],
+  "hint": "İki anahtarı yan yana (paralel) iki farklı yol olarak koy.",
+  "ex": "Paralel anahtarlar bir **VEYA kapısıdır**. Bilgisayar işlemcileri milyarlarca küçük anahtarın (transistör) bu şekilde bağlanmasından oluşur."
+ },
+ "led2": {
+  "t": "board",
+  "h": "Kırmızı LED",
+  "b": "LED’i yak ama yakıp bozma. Pil 6 V; elinde bir 220 Ω direnç var. LED tek yönlüdür: üçgenin ucu akımın gittiği yönü gösterir. LED’e dokunarak çevirebilirsin.",
+  "fixed": [
+   [
+    9,
+    "battery"
+   ]
+  ],
+  "parts": {
+   "wire": 3,
+   "res": 1,
+   "led": 1
+  },
+  "r": 220,
+  "goal": "led",
+  "sol": [
+   [
+    3,
+    "res"
+   ],
+   [
+    10,
+    "led",
+    1
+   ],
+   [
+    0,
+    "wire"
+   ]
+  ],
+  "hint": "Pilin + ucu altta. Akım alttan sağa, yukarı, sola dönüyor. LED’in ucu yukarı baksın ve dirençle seri olsun.",
+  "ex": "Direnç akımı ~17 mA’de tuttu: LED parlak ve güvende. Her LED devresinde bu direnç vardır; adı ‘akım sınırlama direnci’."
+ }
+}
