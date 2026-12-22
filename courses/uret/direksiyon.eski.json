@@ -1,0 +1,251 @@
+{
+ "ayna1": {
+  "t": "mirror",
+  "h": "Aynayı ayarla",
+  "b": "Üstten bakıyorsun: sarı üçgen sol aynanın gördüğü alan, mavi iç dikiz, yeşil göz ucu. Yan şeritteki kırmızı bölgede bir araç **hiçbirinde görünmez**. Aynayı çevirerek kör noktayı 2 metrenin altına indir; sonra motosikleti geçir.",
+  "max": 2,
+  "start": 6,
+  "ex": "Arabanda dene: başını sol cama yaslayıp aynayı kendi aracının kenarını ancak görecek şekilde ayarla. Normal oturuşunda aracın aynadan neredeyse kaybolur; bu doğru."
+ },
+ "paralel1": {
+  "t": "refpark",
+  "h": "Cebe gir",
+  "b": "Araç hizalı başlıyor. **Geri**’ye bas, sonra direksiyon düğmeleriyle tarifi uygula. Sarı kesik çizgi arka tekerlerinin izi.",
+  "lvl": "paralel",
+  "sol": [
+   [
+    1,
+    -1,
+    3.5
+   ],
+   [
+    0,
+    -1,
+    3.25
+   ],
+   [
+    -1,
+    -1,
+    3.5
+   ]
+  ],
+  "hint": "Tam sağ ile açı 35-40° olunca Düz’e bas; sağ ön köşen öndeki aracı geçince Tam sol.",
+  "ex": "Dört hareket, her biri bir işarete bağlı: açı, köşe, paralellik. Gerçek arabada bu işaretleri aynalarda ve camdan görürsün."
+ },
+ "paralel3": {
+  "t": "refpark",
+  "h": "Daha dar bir cep",
+  "b": "Bu kez cep yalnızca 6,6 metre: aracının boyunun bir buçuk katı. Aynı tarif; işaretlere daha sadık kalmalısın.",
+  "lvl": "dar",
+  "sol": [
+   [
+    1,
+    -1,
+    3.25
+   ],
+   [
+    0,
+    -1,
+    4
+   ],
+   [
+    -1,
+    -1,
+    3.25
+   ]
+  ],
+  "hint": "Daha dar cepte düz geri gitme süresi kısalır; sağ ön köşeyi dikkatle izle.",
+  "ex": "Cep daraldıkça adımlar aynı kalır, sadece aralarındaki düz kısım kısalır. Sığmayacak gibi görünen yere bile tarif çoğu zaman sokar."
+ },
+ "sagdan1": {
+  "t": "yield",
+  "h": "İki araç",
+  "b": "Kavşakta levha ve ışık yok. Araçlara geçiş sırasıyla dokun.",
+  "cars": [
+   {
+    "id": "a",
+    "n": "A (aşağıdan, düz)",
+    "from": "s",
+    "turn": "s"
+   },
+   {
+    "id": "b",
+    "n": "B (sağdan, düz)",
+    "from": "e",
+    "turn": "s"
+   }
+  ],
+  "sol": [
+   "b",
+   "a"
+  ],
+  "hint1": "A’nın sağında hangi araç var?",
+  "hint": "B, A’nın sağından geliyor.",
+  "ex": "A’nın sağı, kavşağın doğu kolu. Oradan gelen B önce geçer."
+ },
+ "sagdan2": {
+  "t": "yield",
+  "h": "Üç araç",
+  "b": "Yine levha yok. C sola dönecek.",
+  "cars": [
+   {
+    "id": "a",
+    "n": "A (aşağıdan, düz)",
+    "from": "s",
+    "turn": "s"
+   },
+   {
+    "id": "b",
+    "n": "B (soldan, düz)",
+    "from": "w",
+    "turn": "s"
+   },
+   {
+    "id": "c",
+    "n": "C (yukarıdan, sola dönüyor)",
+    "from": "n",
+    "turn": "l"
+   }
+  ],
+  "sol": [
+   "a",
+   "b",
+   "c"
+  ],
+  "hint1": "Her aracın sağına bak. Sağı boş olan önce geçer.",
+  "hint": "A’nın sağı boş. B’nin sağında A var. C’nin sağında B var; üstelik C sola dönüyor.",
+  "ex": "A’nın sağı boş, ilk o geçer. B, A’yı bekledi. C hem sağındaki B’yi bekledi hem de sola döndüğü için karşıdan düz gelene zaten yol vermek zorundaydı."
+ },
+ "levha2": {
+  "t": "yield",
+  "h": "Ana yol",
+  "b": "A’nın önünde DUR levhası, B ana yolda.",
+  "signs": {
+   "s": "dur",
+   "w": "ana"
+  },
+  "cars": [
+   {
+    "id": "a",
+    "n": "A (DUR levhalı yol)",
+    "from": "s",
+    "turn": "s"
+   },
+   {
+    "id": "b",
+    "n": "B (ana yol)",
+    "from": "w",
+    "turn": "s"
+   }
+  ],
+  "sol": [
+   "b",
+   "a"
+  ],
+  "hint1": "Levha, ‘sağdan gelen’ kuralından önce gelir.",
+  "hint": "A, sağdan geliyor ama DUR levhası var.",
+  "ex": "A, B’nin sağından geliyor; levha olmasa önce A geçerdi. Ama DUR levhası bu kuralı ezer: A tamamen durur, ana yoldaki B’yi geçirir."
+ },
+ "levha3": {
+  "t": "yield",
+  "h": "Yeşil ışıkta sola dönüş",
+  "b": "A ve C’ye yeşil yanıyor, B’ye kırmızı. A sola dönecek.",
+  "signs": {
+   "s": "yesil",
+   "n": "yesil",
+   "e": "kirmizi"
+  },
+  "cars": [
+   {
+    "id": "a",
+    "n": "A (yeşil, sola dönüyor)",
+    "from": "s",
+    "turn": "l"
+   },
+   {
+    "id": "c",
+    "n": "C (yeşil, düz)",
+    "from": "n",
+    "turn": "s"
+   },
+   {
+    "id": "b",
+    "n": "B (kırmızı)",
+    "from": "e",
+    "turn": "s"
+   }
+  ],
+  "sol": [
+   "c",
+   "a",
+   "b"
+  ],
+  "hint1": "Yeşil ışık, sola dönene geçiş üstünlüğü vermez.",
+  "hint": "Sola dönen, karşıdan düz gelene yol verir.",
+  "ex": "Yeşil, ‘geçebilirsin’ demektir, ‘önceliklisin’ değil. Sola dönen A, karşıdan düz gelen C’yi bekler; kırmızıdaki B en son geçer."
+ },
+ "donel0": {
+  "t": "yield",
+  "h": "Dönel kavşak",
+  "b": "Kavşağın tüm girişlerinde ‘Yol ver’ levhası var. A kavşağın içinde dönüyor, B girmek üzere.",
+  "kind": "round",
+  "signs": {
+   "s": "yolver",
+   "e": "yolver",
+   "n": "yolver",
+   "w": "yolver"
+  },
+  "cars": [
+   {
+    "id": "a",
+    "n": "A (kavşağın içinde)",
+    "from": "n",
+    "inside": true
+   },
+   {
+    "id": "b",
+    "n": "B (girişte)",
+    "from": "s",
+    "turn": "s"
+   }
+  ],
+  "sol": [
+   "a",
+   "b"
+  ],
+  "hint1": "Levha kime ‘yol ver’ diyor?",
+  "hint": "Yol ver levhası girişte, yani B’ye bakıyor.",
+  "ex": "Girişte ‘Yol ver’ levhası varsa kavşağa giren, içerdeki trafiğe yol verir. Bu levhalar dönel kavşakların neredeyse hepsinde vardır."
+ },
+ "donel1": {
+  "t": "yield",
+  "h": "Siren sesi",
+  "b": "Yan yoldan sirenini ve ışıklarını açmış bir ambulans geliyor. Sen B’sin ve ana yoldasın.",
+  "signs": {
+   "e": "ana",
+   "s": "yolver"
+  },
+  "cars": [
+   {
+    "id": "amb",
+    "n": "Ambulans",
+    "from": "s",
+    "kind": "amb",
+    "turn": "s"
+   },
+   {
+    "id": "b",
+    "n": "B (ana yol)",
+    "from": "e",
+    "turn": "s"
+   }
+  ],
+  "sol": [
+   "amb",
+   "b"
+  ],
+  "hint1": "Görevdeki geçiş üstünlüğü olan araçlar her kuralın önünde gelir.",
+  "hint": "Siren ve tepe lambası açık ambulans.",
+  "ex": "Görevdeki ambulans, itfaiye ve polis aracına levhadan ve ışıktan bağımsız olarak yol verilir. Yavaşla, sağa yanaş, gerekirse dur."
+ }
+}

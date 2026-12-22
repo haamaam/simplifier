@@ -77,7 +77,7 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
-    elif t in ('dokus', 'kavur', 'cek', 'usta', 'karisim', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick'):
+    elif t in ('dokus', 'kavur', 'cek', 'usta', 'karisim', 'tehlike', 'frenle', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick'):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
@@ -87,8 +87,8 @@ def answer(pg, s):
         click('#main')
     elif t == 'anlat':
         for _ in s['beats']: click('#main')
-    elif t == 'bardak':
-        for _ in s['sip']:
+    elif t in ('bardak', 'takip'):
+        for _ in s.get('sip') or s['tur']:
             pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
             if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception('bardak geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
             click('#main')

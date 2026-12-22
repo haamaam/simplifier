@@ -21,7 +21,8 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | sanayi-neden | baştan yazıldı (22 Ara), kullanıcı henüz görmedi |
 | kahve | baştan yazıldı; not #12 üzerine Ninja Luxe Café Pro ile yeniden kuruldu (22 Ara) |
 | parfumler | yeni kurs (22 Ara, kullanıcı isteği) |
-| direksiyon, muzik-grubu | sırada: kullanıcının notlarında (#3, #6) kötü dediği kurslar |
+| direksiyon | baştan yazıldı (22 Ara): sürücü koltuğundan görünüm, src/mods/surus.js |
+| muzik-grubu | sırada: kullanıcının notunda (#6) kötü dediği kurs |
 | para, ilk-yardim, ekmek, sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes, iskambil | sonra: emoji kartı en çok olanlar |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
 
