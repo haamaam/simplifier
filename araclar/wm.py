@@ -9,7 +9,8 @@ def fetch(u):
 def api(**k):
   k.update(format='json');u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(k)
   for n in range(4):
-    r=json.loads(fetch(u))
+    try:r=json.loads(fetch(u))
+    except ValueError: time.sleep(20);continue
     if 'query' in r: return r
     if 'error' not in r: return {'query':{'pages':{},'search':[]}}
     print('bekle:',str(r)[:140]);time.sleep(4*(n+1))

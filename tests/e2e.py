@@ -77,7 +77,7 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
-    elif t in ('dokus', 'kavur', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick'):
+    elif t in ('dokus', 'kavur', 'cek', 'usta', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick'):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
@@ -354,12 +354,6 @@ def answer(pg, s):
             pg.eval_on_selector(f'#{k}', f'e=>{{e.value="{v}";e.dispatchEvent(new Event("input"))}}')
         if steam and t == 'oven': click('#osm')
         if steam and t == 'loaf': click('#lsm')
-        click('#main')
-        if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
-        click('#main')
-    elif t in ('brew', 'espresso'):
-        for k, v in (s.get('sol') or {}).items():
-            pg.eval_on_selector(f'#{k}', f'e=>{{e.value="{v}";e.dispatchEvent(new Event("input"))}}')
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')

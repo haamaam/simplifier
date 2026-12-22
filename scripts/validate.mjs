@@ -38,7 +38,7 @@ let FMK_ = null; const FMK = () => FMK_ ||= (() => { const src = readFileSync(ne
 let SHK_ = null; const SHK = () => SHK_ ||= (() => { const src = readFileSync(new URL('../src/mods/sheet.js', import.meta.url), 'utf8'); return new Function(src.slice(src.indexOf('/*SHCORE*/'), src.indexOf('/*SHCORE-END*/')) + ';return {shBook,shRaw,shSame};')(); })();
 const GORSEL = JSON.parse(readFileSync(new URL('../courses/gorsel/kaynak.json', import.meta.url), 'utf8'));
 const STORIES = { makine: 6, ayar: 3, net: 6, delik: 6, fsayi: 4, mm: 5, yakin: 3, kadran: 5, kadranS: 3, arka: 5, titre: 5, gece: 3, nd: 3, sarsinti: 2, gri: 4, yuru: 3, burun: 3, perde: 5, pan: 2, hiz: 4, kova: 6, durak: 4 };
-const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'fosh', 'fopick', 'fodx', 'anlat', 'parca', 'cift', 'takas', 'karar', 'dokus', 'kavur', 'bardak', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'brew', 'espresso', 'cezve', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick']);
+const STEP_TYPES = new Set(['info', 'mcq', 'listen', 'order', 'match', 'cards', 'estimate', 'compare', 'accent', 'sound', 'watch', 'build', 'tap', 'play', 'mission', 'guess', 'fill', 'tf', 'cam', 'camq', 'fosh', 'fopick', 'fodx', 'anlat', 'parca', 'cift', 'takas', 'karar', 'dokus', 'kavur', 'bardak', 'chess', 'chessq', 'soap', 'lye', 'temp', 'trace', 'soapq', 'cpr', 'spot', 'scene', 'budget', 'grow', 'card', 'life', 'keys', 'ear', 'staff', 'chord', 'park', 'brake', 'yield', 'phase', 'season', 'eclipse', 'stars', 'dough', 'starter', 'ferment', 'oven', 'loaf', 'breadq', 'cezve', 'cek', 'usta', 'board', 'drill', 'chain', 'mirror', 'refpark', 'mlist', 'mdigits', 'palace', 'faces', 'spaced', 'pace', 'rate', 'reso', 'sheet', 'phish', 'url', 'pexp', 'rgen', 'monty', 'cube', 'mix', 'rgb', 'contrast', 'wheel', 'kelvin', 'robot', 'sudoku', 'yog', 'brine', 'tavla', 'cyr', 'haggle', 'sql', 'sqlq', 'pxedit', 'pxcrop', 'dama', 'darb', 'hydro', 'drift', 'bnmix', 'bnkit', 'bnloop', 'gzmap', 'gzlift', 'gzmkt', 'gzroute', 'gzform', 'otbody', 'otcar', 'otgear', 'yksail', 'ykpic', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick']);
 const MODSRC = readdirSync(new URL('../src/mods/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => readFileSync(new URL('../src/mods/' + f, import.meta.url), 'utf8')).join('\n');
 const WIDGETS = new Set(['pulse', 'measure', 'kit', 'fretboard', 'groove', ...[...MODSRC.matchAll(/^W\.(\w+)=/gm)].map(m => m[1])]);
 const OILS = new Set(['zeytin', 'hindistan', 'palm', 'hint', 'shea', 'kakao', 'aycicek', 'badem', 'ic']);
@@ -268,16 +268,6 @@ function checkStep(where, s) {
       if (s.t === 'oven') { const o = ov(sol.ot, sol.om), c = s.crust || [2, 5]; ok = o.core >= 96 && o.brown >= c[0] && o.brown <= c[1] && (!s.needSteam || sol.steam); }
       if (s.t === 'loaf') { const H = hy(500, sol.lw, 100), r = rise(sol.lt, sol.lh, 20), o = ov(sol.lo, sol.lm); ok = H >= 68 && H <= 78 && r >= 1.5 && r <= 2.3 && o.core >= 96 && o.brown >= 2 && o.brown <= 5 && sol.steam && sol.lh <= (s.maxH || 99); }
       if (!ok) err(where, `${s.t}: sol hedefi tutmuyor`);
-      break; }
-    case 'brew': case 'espresso': {
-      const gp = g => 1 / Math.pow(g, 1.2), esp = s.t === 'espresso', m = s.method || 'v60';
-      const v = Object.assign(esp ? { grind: 3.2, dose: 18, yield: 36 } : { dose: 15, water: 250, grind: 5, temp: 93, time: 4 }, s.start);
-      for (const [k, x] of Object.entries(s.sol || {})) { const key = k.slice(1); if ((s.lock || []).includes(key)) err(where, `kilitli ${key} sol içinde`); v[key] = x; }
-      let ey, tds, t;
-      if (esp) { t = 27 * Math.pow(2.5 / v.grind, 1.5) * (v.yield / (v.dose * 2)); ey = 28 * (1 - Math.exp(-0.0804 * Math.sqrt(gp(v.grind)) * t)); tds = v.dose * ey / v.yield; }
-      else { t = m === 'v60' ? 3 * Math.pow(5 / v.grind, 0.8) : v.time; ey = 28 * (1 - Math.exp(-(m === 'v60' ? 2.88 : 3.4) * gp(v.grind) * Math.pow(2, (v.temp - 93) / 25) * t)); tds = v.dose * ey / (v.water - 2 * v.dose); }
-      const b = esp ? [18, 22, 8, 12] : [18, 22, 1.15, 1.45];
-      if (!(ey >= b[0] && ey <= b[1] && tds >= b[2] && tds <= b[3] && (!esp || (t >= 24 && t <= 32)))) err(where, `sol kutuda değil: EY ${ey.toFixed(1)}, TDS ${tds.toFixed(2)}${esp ? ', ' + t.toFixed(0) + ' sn' : ''}`);
       break; }
     case 'cezve': break;
     case 'mlist': {
@@ -780,6 +770,13 @@ function checkStep(where, s) {
     case 'dokus': { const src = readFileSync(new URL('../src/mods/coffee.js', import.meta.url), 'utf8');
       const K = new Function(src.slice(src.indexOf('/*DKCORE*/'), src.indexOf('/*DKCORE-END*/')) + ';return {dkBot,dkJudge};')(), b = K.dkJudge(K.dkBot(s), s);
       checkText(where, s.b); if (b.length) err(where, 'dokus: örnek döküş geçmiyor: ' + b.join(' ')); break; }
+    case 'cek': { const src = readFileSync(new URL('../src/mods/coffee.js', import.meta.url), 'utf8');
+      const K = new Function(src.slice(src.indexOf('/*CEKCORE*/'), src.indexOf('/*CEKCORE-END*/')) + ';return {cekIyi};')(), v = Object.assign({ g: s.iyi, str: 2, t: 1, dk: 4 }, s.start);
+      checkText(where, s.b); if (K.cekIyi(s, v)) err(where, 'cek: başlangıç zaten iyi');
+      if (Object.keys(s.sol).some(k => !s.kon.includes(k)) || !K.cekIyi(s, { ...v, ...s.sol })) err(where, 'cek: sol geçmiyor'); break; }
+    case 'usta':
+      (s.d || []).forEach((d, i) => { checkText(`${where}.${i + 1}`, d.b); if (!MODSRC.includes(`${d.hedef}:[`) || !isStr(d.ok)) err(where, `usta ${i + 1}: hedef/ok`); });
+      if (!(s.d || []).length) err(where, 'usta: adım gerekli'); break;
     case 'kavur':
       checkText(where, s.b); if (!Array.isArray(s.want) || !(s.want[1] - s.want[0] >= 7) || s.want[1] > 248) err(where, 'kavur: want aralığı');
       if (!Array.isArray(s.g) || s.g.length !== 11 || s.g.some(n => !GORSEL[n])) err(where, 'kavur: 11 görsel gerekli'); break;
