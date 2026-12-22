@@ -1,0 +1,3068 @@
+{
+ "id": "cernobil-gecesi",
+ "title": "Çernobil gecesi",
+ "sub": "26 Nisan 1986, saat 01.23. Operatör reaktörü durduran düğmeye bastı ve reaktör patladı. Gücü sen yönet, gecenin kararlarını sen ver, düğmenin neden ters çalıştığını kendin bul.",
+ "cat": "kultur",
+ "icon": "☢️",
+ "theme": "petrol",
+ "hero": "cernobil",
+ "flag": true,
+ "review": [
+  {
+   "k": "Kontrol çubuğu ne yapar?",
+   "v": "Nötron yutar. İnerse güç düşer, çekilirse artar."
+  },
+  {
+   "k": "Çernobil reaktörünün ilk kusuru",
+   "v": "Su buhara dönünce güç artıyordu; artan güç de daha çok buhar yapıyordu."
+  },
+  {
+   "k": "Durdurma düğmesi neden ters çalıştı?",
+   "v": "Çubukların grafit ucu önce alttaki suyu itti ve gücü birkaç saniye artırdı."
+  },
+  {
+   "k": "Ksenon neden önemliydi?",
+   "v": "Nötron yutar. Güç düşünce birikir; gücü tutmak için çubuklar neredeyse tamamen çekildi."
+  },
+  {
+   "k": "İbre 3,6’da durmuştu. Ne demekti?",
+   "v": "Cihazın sonu orasıydı. Gerçek değer binlerce kat yüksekti."
+  },
+  {
+   "k": "Radyasyondan korunmanın üç yolu",
+   "v": "Süreyi kısalt, uzaklaş, araya engel koy. İki kat uzaklık, dörtte bir doz."
+  },
+  {
+   "k": "1992 raporu neyi değiştirdi?",
+   "v": "Asıl nedenin operatörler değil, reaktörün tasarımı olduğunu yazdı."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Makine",
+   "desc": "Reaktör nasıl çalışır, Çernobil’inkinde ne farklıydı?",
+   "lessons": [
+    {
+     "id": "santral",
+     "title": "Atomdan gelen elektrik",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Durdurma düğmesiyle patlayan reaktör",
+       "beats": [
+        {
+         "b": "26 Nisan 1986, saat 01.23. Sovyetler Birliği’nin Çernobil santralinde, bugünkü Ukrayna’da, bir nükleer reaktör patladı. Fotoğraf aylar sonra helikopterden çekildi.",
+         "g": "cer-yikik"
+        },
+        {
+         "b": "O gece bir **güvenlik deneyi** yapılıyordu. Patlamadan saniyeler önce operatör, reaktörü **durduran** düğmeye basmıştı. Bu nasıl olur?",
+         "g": "cer-kumanda"
+        },
+        {
+         "b": "Cevap için önce makineyi tanıyacaksın, sonra o geceyi kontrol odasında yaşayacaksın. Santralde dört reaktör vardı; patlayan dördüncüsüydü.",
+         "g": "cer-santral"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Santral aslında dev bir çaydanlık",
+       "beats": [
+        {
+         "b": "**Reaktör** suyu ısıtır ve kaynatır. Üstünden **buhar** çıkar.",
+         "a": {
+          "s": {
+           "k": "santral",
+           "x": 240,
+           "y": 156,
+           "p": 0.5,
+           "b": 0.4
+          },
+          "h": {
+           "k": "halka",
+           "x": 70,
+           "y": 146,
+           "w": 66,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Buhar, kanatlı bir çark olan **türbini** döndürür. Türbin de **jeneratörü** çevirir. Elektrik burada üretilir.",
+         "a": {
+          "s": {
+           "ad": 1
+          },
+          "h": {
+           "x": 310,
+           "y": 130,
+           "w": 106
+          }
+         }
+        },
+        {
+         "b": "Buhar yeniden suya dönüşür, **pompa** onu reaktöre geri yollar. Bu su reaktörü aynı zamanda **soğutur**. Pompa durursa reaktör aşırı ısınır.",
+         "a": {
+          "h": {
+           "x": 180,
+           "y": 228,
+           "w": 28,
+           "c": "#b5302a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Peki suyu ısıtan ne?",
+       "beats": [
+        {
+         "b": "Ateş yok. Yakıt, **uranyum** denen bir metal. Çok küçük bir parçacık, yani bir **nötron**, uranyum atomuna çarpar.",
+         "a": {
+          "u": {
+           "k": "daire",
+           "x": 260,
+           "y": 140,
+           "w": 40,
+           "c": "#c98a2c",
+           "t": "uranyum",
+           "z1": 15
+          },
+          "n": {
+           "k": "daire",
+           "x": 150,
+           "y": 140,
+           "w": 8,
+           "c": "#e0b400",
+           "f": {
+            "x": 30
+           }
+          },
+          "y": {
+           "k": "yazi",
+           "x": 140,
+           "y": 118,
+           "t": "nötron",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "o": {
+           "k": "ok",
+           "x": 166,
+           "y": 140,
+           "x2": 212,
+           "y2": 140,
+           "w": 4
+          }
+         }
+        },
+        {
+         "b": "Atom ikiye bölünür, **ısı** çıkar ve iki üç yeni nötron fırlar.",
+         "a": {
+          "u": null,
+          "n": null,
+          "y": null,
+          "o": null,
+          "a": {
+           "k": "daire",
+           "x": 195,
+           "y": 150,
+           "w": 24,
+           "c": "#c98a2c",
+           "f": {
+            "x": 235
+           }
+          },
+          "b": {
+           "k": "daire",
+           "x": 285,
+           "y": 150,
+           "w": 24,
+           "c": "#c98a2c",
+           "f": {
+            "x": 245
+           }
+          },
+          "i": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "ısı",
+           "z1": 22,
+           "c": "#b5302a"
+          },
+          "n1": {
+           "k": "daire",
+           "x": 150,
+           "y": 70,
+           "w": 8,
+           "c": "#e0b400",
+           "f": {
+            "x": 240,
+            "y": 150
+           }
+          },
+          "n2": {
+           "k": "daire",
+           "x": 330,
+           "y": 70,
+           "w": 8,
+           "c": "#e0b400",
+           "f": {
+            "x": 240,
+            "y": 150
+           }
+          },
+          "n3": {
+           "k": "daire",
+           "x": 240,
+           "y": 50,
+           "w": 8,
+           "c": "#e0b400",
+           "f": {
+            "x": 240,
+            "y": 150
+           }
+          }
+         }
+        },
+        {
+         "b": "Yeni nötronlar başka atomları böler, onlar da başkalarını. Buna **zincirleme tepkime** denir. Nötron artarsa güç artar, azalırsa güç düşer.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 60,
+           "y": 145,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "b1": {
+           "k": "daire",
+           "x": 190,
+           "y": 90,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "b2": {
+           "k": "daire",
+           "x": 190,
+           "y": 200,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "c1": {
+           "k": "daire",
+           "x": 330,
+           "y": 55,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "c2": {
+           "k": "daire",
+           "x": 330,
+           "y": 120,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "c3": {
+           "k": "daire",
+           "x": 330,
+           "y": 175,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "c4": {
+           "k": "daire",
+           "x": 330,
+           "y": 240,
+           "w": 20,
+           "c": "#c98a2c"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 84,
+           "y": 136,
+           "x2": 166,
+           "y2": 98,
+           "w": 4
+          },
+          "o2": {
+           "k": "ok",
+           "x": 84,
+           "y": 154,
+           "x2": 166,
+           "y2": 192,
+           "w": 4
+          },
+          "p1": {
+           "k": "ok",
+           "x": 214,
+           "y": 84,
+           "x2": 306,
+           "y2": 60,
+           "w": 4
+          },
+          "p2": {
+           "k": "ok",
+           "x": 214,
+           "y": 96,
+           "x2": 306,
+           "y2": 116,
+           "w": 4
+          },
+          "p3": {
+           "k": "ok",
+           "x": 214,
+           "y": 194,
+           "x2": 306,
+           "y2": 178,
+           "w": 4
+          },
+          "p4": {
+           "k": "ok",
+           "x": 214,
+           "y": 206,
+           "x2": 306,
+           "y2": 234,
+           "w": 4
+          },
+          "y": {
+           "k": "yazi",
+           "x": 418,
+           "y": 150,
+           "t": "güç artıyor",
+           "z1": 16,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Reaktörü kesip içine bakalım",
+       "beats": [
+        {
+         "b": "Turuncu çizgiler **yakıt**, mavi yerler aralarından geçen **su**, sarı noktalar nötronlar. Sudaki beyaz kabarcıklar buhar.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0.4,
+           "b": 0.25,
+           "p": 0.45
+          },
+          "o1": {
+           "k": "ok",
+           "x": 76,
+           "y": 66,
+           "x2": 146,
+           "y2": 104,
+           "c": "#b85a00"
+          },
+          "e1": {
+           "k": "yazi",
+           "x": 66,
+           "y": 56,
+           "t": "yakıt",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 404,
+           "y": 66,
+           "x2": 334,
+           "y2": 110,
+           "c": "#2f6fa3"
+          },
+          "e2": {
+           "k": "yazi",
+           "x": 414,
+           "y": 56,
+           "t": "su",
+           "z1": 17,
+           "c": "#2f6fa3"
+          }
+         }
+        },
+        {
+         "b": "Siyah olanlar **kontrol çubukları**. Nötronları **yutarlar**. Bir bakıma reaktörün frenidir.",
+         "a": {
+          "o1": null,
+          "o2": null,
+          "e1": null,
+          "e2": null,
+          "k": {
+           "n": 0.45
+          },
+          "o3": {
+           "k": "ok",
+           "x": 80,
+           "y": 56,
+           "x2": 184,
+           "y2": 110,
+           "c": "#1d1d22"
+          },
+          "e3": {
+           "k": "yazi",
+           "x": 76,
+           "y": 44,
+           "t": "kontrol çubuğu",
+           "z1": 17,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Çubuklar inerse nötron azalır, güç **düşer**.",
+         "a": {
+          "o3": null,
+          "e3": null,
+          "k": {
+           "n": 0.9,
+           "p": 0.12,
+           "b": 0.08
+          },
+          "a": {
+           "k": "ok",
+           "x": 410,
+           "y": 100,
+           "x2": 410,
+           "y2": 200,
+           "c": "#2f6fa3",
+           "w": 7,
+           "tx": 34,
+           "t": "güç"
+          }
+         }
+        },
+        {
+         "b": "Çubuklar yukarı çekilirse nötron çoğalır, güç **artar**. Operatörün işi bu dengeyi tutmaktır.",
+         "a": {
+          "k": {
+           "n": 0.15,
+           "p": 0.95,
+           "b": 0.6
+          },
+          "a": null,
+          "a2": {
+           "k": "ok",
+           "x": 410,
+           "y": 200,
+           "x2": 410,
+           "y2": 100,
+           "c": "#b5302a",
+           "w": 7,
+           "tx": 34,
+           "t": "güç"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Santralde bir sorun var",
+       "a": {
+        "s": {
+         "k": "santral",
+         "x": 240,
+         "y": 156,
+         "ad": 1
+        }
+       },
+       "yer": {
+        "reaktor": [
+         70,
+         146,
+         "reaktör",
+         36
+        ],
+        "buhar": [
+         156,
+         64,
+         "buhar borusu",
+         26
+        ],
+        "turbin": [
+         254,
+         124,
+         "türbin",
+         36
+        ],
+        "jen": [
+         361,
+         126,
+         "jeneratör",
+         30
+        ],
+        "pompa": [
+         180,
+         228,
+         "pompa",
+         28
+        ]
+       },
+       "d": [
+        {
+         "b": "Reaktör sıcak ama içinden **su akmıyor**. Sıcaklık yükseliyor. Hangi parça durmuş?",
+         "a": {
+          "s": {
+           "su": 0,
+           "don": 0.4,
+           "b": 0.8
+          }
+         },
+         "hedef": "pompa",
+         "son": {
+          "s": {
+           "su": 1,
+           "don": 1,
+           "b": 0.3
+          }
+         },
+         "ok": "Pompa suyu yeniden yürüttü, sıcaklık düştü.",
+         "yan": {
+          "reaktor": "Reaktör çalışıyor; ona su ulaşmıyor. Suyu kim yolluyor?"
+         }
+        },
+        {
+         "b": "Reaktör çalışıyor, su akıyor, ama **türbin yavaşlıyor**.",
+         "a": {
+          "s": {
+           "vana": 0,
+           "don": 0.08
+          }
+         },
+         "hedef": "buhar",
+         "son": {
+          "s": {
+           "vana": 1,
+           "don": 1
+          }
+         },
+         "ok": "Buhar yolu kapanmıştı. Bunu aklında tut: gecenin deneyi tam bunu yapacak.",
+         "yan": {
+          "turbin": "Türbin sağlam. Onu döndüren şey gelmiyor."
+         }
+        },
+        {
+         "b": "Türbin hızla dönüyor ama kentte **ışık yok**.",
+         "a": {
+          "s": {
+           "isik": 0
+          }
+         },
+         "hedef": "jen",
+         "son": {
+          "s": {
+           "isik": 1
+          }
+         },
+         "ok": "Dönmeyi elektriğe çeviren parça jeneratördü.",
+         "yan": {
+          "turbin": "Türbin dönüyor. Dönmeyi elektriğe çeviren hangisi?"
+         }
+        },
+        {
+         "b": "Gece oldu, kentin **daha az elektriğe** ihtiyacı var. Gücü nereden kısarsın?",
+         "hedef": "reaktor",
+         "son": {
+          "s": {
+           "n": 0.75,
+           "p": 0.2,
+           "b": 0.1,
+           "don": 0.5
+          }
+         },
+         "ok": "Kontrol çubukları indi, daha az su kaynıyor.",
+         "yan": {
+          "buhar": "Buharı kesersen reaktör ısıtmayı sürdürür. Isının kaynağına git.",
+          "pompa": "Suyu kısmak soğutmayı keser. Isının kaynağına git."
+         }
+        }
+       ],
+       "ex": "Isı, buhar, dönme, elektrik. Zincirin başındaki kumanda kontrol çubuklarıdır."
+      },
+      {
+       "t": "nktut",
+       "h": "Gücü yarıya indir",
+       "b": "Reaktör tam güçte: 3200 megavat, kısaca MW. Çubukları ayarla, gücü **1500 ile 1700 MW** arasına getir ve 5 saniye tut. Etkisi biraz gecikir.",
+       "bas": 3200,
+       "bant": [
+        1500,
+        1700
+       ],
+       "sn": 5,
+       "ex": "Gecikmeyi fark ettin mi? Operatör de her hareketin sonucunu beklemek zorundadır."
+      }
+     ]
+    },
+    {
+     "id": "kusur",
+     "title": "İki gizli kusur",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Aynı su, iki farklı reaktör",
+       "beats": [
+        {
+         "b": "Nötron çok hızlıysa atomu zor böler; **yavaşlaması** gerekir. Dünyadaki reaktörlerin çoğunda bu işi su yapar.",
+         "a": {
+          "s": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 190,
+           "h": 130,
+           "c": "#8cc3ea",
+           "cc": "#2f6fa3",
+           "z": -1
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 112,
+           "t": "su",
+           "z1": 22,
+           "c": "#123a57"
+          },
+          "o": {
+           "k": "ok",
+           "x": 40,
+           "y": 150,
+           "x2": 150,
+           "y2": 150,
+           "c": "#b5302a",
+           "w": 6,
+           "tx": -20,
+           "t": "hızlı"
+          },
+          "n": {
+           "k": "daire",
+           "x": 240,
+           "y": 150,
+           "w": 8,
+           "c": "#e0b400",
+           "f": {
+            "x": 30
+           }
+          },
+          "o2": {
+           "k": "ok",
+           "x": 320,
+           "y": 150,
+           "x2": 356,
+           "y2": 150,
+           "w": 3,
+           "c": "#2f6b34"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 405,
+           "y": 156,
+           "t": "yavaş",
+           "z1": 16,
+           "c": "#2f6b34"
+          }
+         }
+        },
+        {
+         "b": "Böyle bir reaktörde su azalırsa nötronlar yavaşlamaz, tepkime **kendiliğinden söner**. Kaza anında bu iyi bir huydur.",
+         "a": {
+          "s": {
+           "k": "kutu",
+           "x": 190,
+           "y": 150,
+           "w": 190,
+           "h": 60,
+           "c": "#8cc3ea",
+           "cc": "#2f6fa3",
+           "t": "su azaldı"
+          },
+          "a": {
+           "k": "ok",
+           "x": 380,
+           "y": 80,
+           "x2": 380,
+           "y2": 220,
+           "w": 8,
+           "c": "#2f6fa3",
+           "tx": 34,
+           "t": "güç"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çernobil’deki reaktörün türü **RBMK** idi. Onda yavaşlatma işini kurşun kalemin içindeki madde, **grafit** yapar. Gri kısım tamamen grafit: 1700 ton.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0.4,
+           "b": 0.25,
+           "p": 0.45,
+           "uc": 0
+          },
+          "o": {
+           "k": "ok",
+           "x": 66,
+           "y": 66,
+           "x2": 172,
+           "y2": 112,
+           "c": "#33353d"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 58,
+           "y": 54,
+           "t": "grafit",
+           "z1": 17,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bu reaktörde su, nötronların bir kısmını **yutar**. Su buhara dönünce yutan azalır ve güç **artar**.",
+         "a": {
+          "o": null,
+          "e": null,
+          "k": {
+           "b": 0.9,
+           "p": 0.95
+          },
+          "a": {
+           "k": "ok",
+           "x": 410,
+           "y": 210,
+           "x2": 410,
+           "y2": 90,
+           "w": 8,
+           "c": "#b5302a",
+           "tx": 34,
+           "t": "güç"
+          }
+         }
+        },
+        {
+         "b": "Sonra güç daha çok buhar, buhar daha çok güç yapar. Döngü kendini besler. İlk kusur buydu.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 145,
+           "w": 140,
+           "h": 64,
+           "t": "daha çok\nbuhar",
+           "c": "#e3eef7"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 145,
+           "w": 140,
+           "h": 64,
+           "t": "daha çok\ngüç",
+           "c": "#f8ded8"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 150,
+           "y": 100,
+           "x2": 330,
+           "y2": 100,
+           "w": 6,
+           "c": "#b5302a"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 330,
+           "y": 190,
+           "x2": 150,
+           "y2": 190,
+           "w": 6,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "nkbosluk",
+       "h": "Hangisi kendi kendine duruluyor?",
+       "b": "A ve B, 200 MW ile çalışan iki reaktör. Biri RBMK gibi davranıyor. Pompaları kıs, birkaç saniye izle ve gücü **kaçmayanı** seç.",
+       "ters": 0,
+       "ex": "Kaçan, RBMK gibi olanı. Bu huy yüksek güçte gizli kalabiliyordu, düşük güçte ortaya çıkıyordu."
+      },
+      {
+       "t": "anlat",
+       "h": "Ucu ters çalışan fren",
+       "beats": [
+        {
+         "b": "Kontrol çubuğunun siyah kısmı nötron yutar. Ama altında **grafit bir uç** asılıdır. Çubuk yukarıdayken bu uç reaktörün ortasında durur.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0,
+           "b": 0.2,
+           "p": 0.3
+          },
+          "o": {
+           "k": "ok",
+           "x": 66,
+           "y": 100,
+           "x2": 188,
+           "y2": 158,
+           "c": "#33353d"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 58,
+           "y": 88,
+           "t": "grafit uç",
+           "z1": 17,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Ucun altında bir miktar **su** kalır. Su nötron yutuyordu, hatırla.",
+         "a": {
+          "o": null,
+          "e": null,
+          "h1": {
+           "k": "halka",
+           "x": 196,
+           "y": 222,
+           "w": 20,
+           "c": "#2f6fa3"
+          },
+          "h2": {
+           "k": "halka",
+           "x": 284,
+           "y": 222,
+           "w": 20,
+           "c": "#2f6fa3"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 275,
+           "t": "altta su var",
+           "z1": 16,
+           "c": "#2f6fa3"
+          }
+         }
+        },
+        {
+         "b": "Çubuklar inmeye başlayınca grafit uç bu suyu **iter** ve yerine geçer. Yutan gider, yavaşlatan gelir. Reaktörün altında güç birkaç saniye **artar**.",
+         "a": {
+          "k": {
+           "n": 0.17,
+           "p": 0.85,
+           "b": 0.4
+          },
+          "y": {
+           "t": "altta güç artıyor",
+           "c": "#b5302a"
+          },
+          "h1": {
+           "c": "#b5302a"
+          },
+          "h2": {
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Siyah kısım yerine vardığında güç düşer. Birkaç çubukta fark edilmez. Ya **iki yüze yakın çubuk** birden yukarıdan inmeye başlarsa?",
+         "a": {
+          "h1": null,
+          "h2": null,
+          "y": null,
+          "k": {
+           "n": 0.85,
+           "p": 0.08,
+           "b": 0.08
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bilenler vardı",
+       "beats": [
+        {
+         "b": "1983’te Litvanya’daki kardeş santral **Ignalina’da** çubuklar indirilirken güç kısa süre yükseldi. Kusur kayda geçti.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "s": {
+           "k": "blok",
+           "x": 170,
+           "y": 246,
+           "s": 0.8
+          },
+          "b": {
+           "k": "belge",
+           "x": 390,
+           "y": 140,
+           "t": "1983",
+           "w": 90,
+           "h": 110,
+           "z1": 20,
+           "muhur": 1
+          }
+         }
+        },
+        {
+         "b": "“Bunun tehlikeli olacağı koşullar hiç oluşmaz” diye düşünüldü. Çubuklar değiştirilmedi.",
+         "a": {
+          "s": null,
+          "b": {
+           "x": 330,
+           "y": 160
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#5b6b8c",
+           "ceket": 1,
+           "t": "tasarımcı"
+          },
+          "bl": {
+           "k": "balon",
+           "x": 150,
+           "y": 64,
+           "t": "O koşullar\nhiç oluşmaz."
+          }
+         }
+        },
+        {
+         "b": "Çernobil’in operatörleri ise bunu **bilmiyordu**. Kural kitabı içeride en az 15 çubukluk pay kalmasını istiyordu, ama bunun ne kadar hayati olduğunu yazmıyordu.",
+         "a": {
+          "k1": null,
+          "bl": null,
+          "b": {
+           "x": 120,
+           "t": "en az 15",
+           "w": 110,
+           "z1": 18
+          },
+          "a": {
+           "k": "kisi",
+           "x": 320,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "yuz": "saskin",
+           "t": "operatör"
+          },
+          "b2": {
+           "k": "balon",
+           "x": 320,
+           "y": 64,
+           "t": "Neden 15?"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bir asansörün acil freni, tutmadan önce kabini yarım metre aşağı bırakıyor. Üretici biliyor ama kimseye söylemiyor. En çok kim tehlikede?",
+       "o": [
+        "Eşikten çıkarken freni çektiren yolcu",
+        "Asansöre hiç binmeyen giriş kat sakini",
+        "Kabin dururken ortada bekleyen yolcu"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kusur çoğu zaman zararsız görünür. Tam o yarım metrenin önemli olduğu anda basanı vurur; o da kusuru bilmiyordur."
+      }
+     ]
+    },
+    {
+     "id": "deney",
+     "title": "Gündüze planlanan deney",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Cevabı aranan soru",
+       "beats": [
+        {
+         "b": "Santralin kendi elektriği kesilirse pompalar durur. Yedek **dizel jeneratörler** devreye girer, ama tam güce ulaşmaları yaklaşık **bir dakika** sürer.",
+         "a": {
+          "s": {
+           "k": "santral",
+           "x": 240,
+           "y": 156,
+           "ad": 1,
+           "su": 0,
+           "don": 0.5,
+           "b": 0.7
+          },
+          "h": {
+           "k": "halka",
+           "x": 180,
+           "y": 228,
+           "w": 28,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Bir fikir vardı: buharı kesilen türbin hemen durmaz, bisiklet tekeri gibi bir süre döner. O sırada ürettiği elektrik pompalara **o bir dakikayı** kazandırabilir mi?",
+         "a": {
+          "h": null,
+          "s": {
+           "vana": 0,
+           "don": 0.6,
+           "su": 0.6
+          },
+          "o": {
+           "k": "ok",
+           "x": 350,
+           "y": 186,
+           "x2": 206,
+           "y2": 226,
+           "c": "#b85a00",
+           "dash": 1,
+           "tx": 44,
+           "ty": 26,
+           "t": "elektrik"
+          }
+         }
+        },
+        {
+         "b": "Bu daha önce denenmiş, elektrik çok çabuk zayıflamıştı. Yeniden deneyeceklerdi. 25 Nisan’da 4. reaktör bakım için zaten **kapatılacaktı**; uygun gün oydu.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "b": {
+           "k": "belge",
+           "x": 240,
+           "y": 140,
+           "w": 200,
+           "h": 170,
+           "t": "DENEY PLANI",
+           "z1": 17
+          },
+          "y": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 184,
+           "h": 34,
+           "t": "25 Nisan, gündüz",
+           "cc": "#fffdf6"
+          },
+          "y2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 176,
+           "w": 184,
+           "h": 34,
+           "t": "güç: 700–1000 MW",
+           "cc": "#fffdf6"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kiev’den gelen telefon",
+       "beats": [
+        {
+         "b": "Saat 14.00. Gündüz ekibi hazır, güç yarıya inmiş. Telefon çalıyor: Kiev’in elektriğe ihtiyacı var, reaktör **akşam da** çalışsın.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 130,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "t": "gündüz ekibi"
+          },
+          "y": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 130,
+           "h": 56,
+           "t": "14.00",
+           "z1": 28,
+           "c": "#23262d",
+           "tc": "#ffd257"
+          },
+          "b": {
+           "k": "balon",
+           "x": 150,
+           "y": 58,
+           "t": "Kapatmayın,\nelektrik lazım!"
+          }
+         }
+        },
+        {
+         "b": "Deneye hazırlanan ekip evine gitti, akşam ekibi de gitti. İzin ancak 23.10’da çıktı. İş, hazırlanmaya vakti olmayan **gece ekibine** kaldı.",
+         "a": {
+          "b": null,
+          "a": {
+           "x": -60
+          },
+          "y": {
+           "t": "23.10"
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "t": "Akimov"
+          },
+          "k2": {
+           "k": "kisi",
+           "x": 220,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "t": "Toptunov"
+          }
+         }
+        },
+        {
+         "b": "Vardiya şefi **Aleksandr Akimov**. Çubukları yöneten **Leonid Toptunov** 25 yaşındaydı ve bu koltukta tek başına yalnızca üç aydır çalışıyordu. Deneyi başmühendis yardımcısı **Anatoli Dyatlov** yönetiyordu.",
+         "g": "cer-akimov"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Reaktörün zehri",
+       "beats": [
+        {
+         "b": "Atomlar bölününce artıklar birikir. Bunlardan biri saatler içinde **ksenon** gazına dönüşür. Ksenon çok güçlü bir nötron yutucudur.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0.4,
+           "b": 0.25,
+           "p": 0.5
+          },
+          "x1": {
+           "k": "daire",
+           "x": 150,
+           "y": 130,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x2": {
+           "k": "daire",
+           "x": 262,
+           "y": 180,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x3": {
+           "k": "daire",
+           "x": 318,
+           "y": 120,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 275,
+           "t": "mor: ksenon",
+           "z1": 16,
+           "c": "#6b3f91"
+          }
+         }
+        },
+        {
+         "b": "Güç yüksekken bol nötron ksenonu da temizler, miktar dengede kalır.",
+         "a": {
+          "k": {
+           "p": 0.95,
+           "b": 0.5
+          },
+          "x2": null,
+          "x3": null
+         }
+        },
+        {
+         "b": "Güç düşerse temizlik durur ama ksenon **oluşmaya devam eder**. Saatlerce birikir ve gücü daha da aşağı çeker.",
+         "a": {
+          "k": {
+           "p": 0.12,
+           "b": 0.06
+          },
+          "x2": {
+           "k": "daire",
+           "x": 262,
+           "y": 180,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x3": {
+           "k": "daire",
+           "x": 318,
+           "y": 120,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x4": {
+           "k": "daire",
+           "x": 215,
+           "y": 110,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x5": {
+           "k": "daire",
+           "x": 172,
+           "y": 205,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x6": {
+           "k": "daire",
+           "x": 300,
+           "y": 212,
+           "w": 11,
+           "c": "#6b3f91"
+          },
+          "x7": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 11,
+           "c": "#6b3f91"
+          }
+         }
+        },
+        {
+         "b": "Gücü yerinde tutmak için operatör sürekli çubuk **çeker**. Her çekilen çubuk, içeride kalan güvenlik payından eksilir.",
+         "a": {
+          "k": {
+           "n": 0.05,
+           "p": 0.25
+          },
+          "o": {
+           "k": "ok",
+           "x": 410,
+           "y": 190,
+           "x2": 410,
+           "y2": 90,
+           "c": "#1d1d22",
+           "w": 6,
+           "ty": 76,
+           "t": "çubuklar"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "nktut",
+       "h": "Deney gücüne in",
+       "b": "Şimdi Toptunov’un koltuğundasın. Gücü **700 ile 1000 MW** arasına indir ve 8 saniye tut. Bu kez ksenon da birikiyor: güç kendiliğinden aşağı kayacak.",
+       "bas": 1600,
+       "bant": [
+        700,
+        1000
+       ],
+       "sn": 8,
+       "kay": 0.3,
+       "ex": "Yerinde durmak için bile çubuk çekmek zorunda kaldın. O gece aynı şey dakikalarca sürdü."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: O gece",
+   "desc": "Kontrol odası ve Pripyat, Nisan 1986.",
+   "lessons": [
+    {
+     "id": "gece",
+     "title": "01.23",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "karar",
+       "h": "4. reaktörün kontrol odası",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "00.28",
+         "b": "Güç 500 MW’a inmişken kumanda otomatiğe geçiriliyor. Bir şey ters gidiyor: güç birden **30 MW’a** çakılıyor. Deney en az 700 istiyordu.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "g1": {
+           "k": "gosterge",
+           "x": 100,
+           "y": 110,
+           "t": "güç",
+           "d": "30 MW",
+           "v": 0.04,
+           "kir": 0.9
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 250,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "yuz": "saskin",
+           "t": "Toptunov"
+          },
+          "k2": {
+           "k": "kisi",
+           "x": 380,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "t": "Akimov"
+          }
+         },
+         "o": [
+          [
+           "Deney iptal, reaktörü kapat",
+           "Güvenli yol buydu. Ama kapatılan reaktör, ksenon dağılana kadar yaklaşık bir gün çalıştırılamazdı. Gerçekte ekip devam etti."
+          ],
+          [
+           "Çubukları çekip gücü geri getir",
+           "Gerçekte bu yapıldı. Ksenon birikmeye başlamıştı, güç çok zor yükseldi."
+          ]
+         ]
+        },
+        {
+         "z": "01.00",
+         "b": "Çubukların neredeyse hepsi yukarıda, güç ancak **200 MW**. İçeride ne kadar pay kaldığını sürekli gösteren bir gösterge yok.",
+         "a": {
+          "g1": {
+           "d": "200 MW",
+           "v": 0.12
+          },
+          "b": {
+           "k": "balon",
+           "x": 330,
+           "y": 70,
+           "t": "Kaç çubuk\nkaldı?",
+           "z": 3
+          }
+         },
+         "o": [
+          [
+           "200 MW yeter, deneye geçelim",
+           "Karar bu oldu. Sonradan hesaplandı: içeride 8 çubukluk pay kalmıştı. Kural en az 15 istiyordu."
+          ],
+          [
+           "Çubuk hesabı çıkmadan başlamayalım",
+           "Hesap, payın 15’in altında olduğunu gösterirdi. Gerçekte ekip beklemedi; sınırın altında olduğunu büyük olasılıkla bilmiyordu."
+          ]
+         ]
+        },
+        {
+         "z": "01.22",
+         "b": "Su düzeyi güçlükle toparlandı. Reaktörü kendiliğinden durduracak bazı korumalar, deney bölünmesin diye **kapatılmış**. Göstergeler şu an sakin.",
+         "a": {
+          "b": null,
+          "g1": {
+           "x": 80
+          },
+          "g2": {
+           "k": "gosterge",
+           "x": 195,
+           "y": 110,
+           "t": "su düzeyi",
+           "d": "sınırda",
+           "v": 0.45,
+           "titre": 1
+          },
+          "k1": {
+           "x": 300
+          },
+          "k3": {
+           "k": "kisi",
+           "x": 195,
+           "y": 238,
+           "s": 1.25,
+           "c": "#dfe6ee",
+           "sac": "#c9ccd0",
+           "t": "Dyatlov",
+           "z": 2
+          }
+         },
+         "o": [
+          [
+           "Deneyi başlat",
+           "Saat 01.23.04’te deney başladı.",
+           "son",
+           "Deney başlıyor"
+          ],
+          [
+           "Önce korumaları geri aç",
+           "Türbin durunca koruma, reaktörü daha erken kapatmaya kalkardı. Uzmanlara göre bu, kazayı büyük olasılıkla yalnızca öne çekerdi. Nedenini birazdan göreceksin.",
+           "son",
+           "Deney yine de başladı"
+          ]
+         ]
+        }
+       ],
+       "ex": "Hiçbiri tek başına felaket görünmüyordu. Oysa reaktör artık en kararsız hâlindeydi: az güç, çok ksenon, neredeyse hiç fren."
+      },
+      {
+       "t": "nkzehir",
+       "h": "Kurala uyarak yapılabilir miydi?",
+       "b": "Saat 00.30, güç az önce çakıldı. Reaktörü **200 MW’ta** ve içeride **en az 15 çubuk** varken teslim et. Çubukları da saati de sen yönetiyorsun.",
+       "ex": "Ksenon önce artar, yaklaşık bir gün sonra eski düzeyinin altına iner. O gece bu bekleyiş, deneyin ertelenmesi demekti."
+      },
+      {
+       "t": "anlat",
+       "h": "Son otuz dokuz saniye",
+       "beats": [
+        {
+         "b": "**01.23.04.** Türbine giden buhar kesildi, deney başladı. Türbin boşta dönüyor, ona bağlı pompalar yavaşlıyor.",
+         "a": {
+          "s": {
+           "k": "santral",
+           "x": 240,
+           "y": 156,
+           "ad": 1,
+           "vana": 0,
+           "don": 0.5,
+           "su": 0.5,
+           "b": 0.4,
+           "p": 0.25,
+           "n": 0.02
+          }
+         }
+        },
+        {
+         "b": "Daha az su geçiyor, daha çoğu buhara dönüyor. İlk kusuru hatırla: bu reaktörde buhar, gücü **artırır**.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0,
+           "b": 0.5,
+           "p": 0.35
+          },
+          "o": {
+           "k": "ok",
+           "x": 410,
+           "y": 200,
+           "x2": 410,
+           "y2": 110,
+           "c": "#b5302a",
+           "w": 5,
+           "tx": 34,
+           "t": "güç"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**01.23.40.** Biri **AZ-5** düğmesine bastı: bütün çubukları indiren acil durdurma. Neden basıldığı kesin bilinmiyor; tanıklar odanın sakin olduğunu söyledi.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 130,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "el": 1
+          },
+          "d": {
+           "k": "daire",
+           "x": 310,
+           "y": 130,
+           "w": 44,
+           "c": "#c8372d",
+           "t": "AZ-5",
+           "z1": 24
+          },
+          "h": {
+           "k": "halka",
+           "x": 310,
+           "y": 130,
+           "w": 54,
+           "c": "#8a2018"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İki yüze yakın çubuk aynı anda inmeye başladı. Önce **grafit uçlar** alttaki suyu itti. İkinci kusur, birincinin üstüne bindi.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0.17,
+           "b": 0.7,
+           "p": 0.95,
+           "f": {
+            "n": 0
+           }
+          },
+          "h1": {
+           "k": "halka",
+           "x": 196,
+           "y": 218,
+           "w": 22,
+           "c": "#b5302a"
+          },
+          "h2": {
+           "k": "halka",
+           "x": 284,
+           "y": 218,
+           "w": 22,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**01.23.43.** Güç fırladı. Yakıt parçalandı, kanallar çatladı, çubuklar yolda **sıkıştı**. Göstergede okunan son değer 30.000 MW: tam gücün yaklaşık on katı.",
+         "a": {
+          "h1": null,
+          "h2": null,
+          "k": {
+           "n": 0.3,
+           "b": 1,
+           "p": 1.9
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 275,
+           "t": "30.000 MW",
+           "z1": 22,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Buhar, reaktörün **bin tonluk** kapağını yerinden söktü. İki üç saniye sonra ikinci bir patlama geldi. Çatı açıldı, reaktör gökyüzüyle karşı karşıyaydı.",
+         "a": {
+          "g": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1c2438"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 250,
+           "z": -8,
+           "c": "#2c3346"
+          },
+          "b": {
+           "k": "blok",
+           "x": 240,
+           "y": 250,
+           "acik": 1,
+           "duman": 1,
+           "isin": 1,
+           "s": 1.1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "nkdugme",
+       "h": "Aynı düğme kaç çubukla güvenli?",
+       "b": "Bu, o anın sade bir modeli. Çubuk sayısını değiştirip AZ-5’e bas. Reaktörün **patlamadan durduğu en küçük sayıyı** bul.",
+       "ex": "En az 15 kuralı bu yüzden hayatiydi. Kazadan sonra normal çalışmada tutulan pay 26–30 çubuktan 43–48’e çıkarıldı, çubukların ucu da değiştirildi."
+      }
+     ]
+    },
+    {
+     "id": "sabah",
+     "title": "İnanılmayan sabah",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Çatıdaki siyah taşlar",
+       "beats": [
+        {
+         "b": "**01.28.** Patlamadan yaklaşık beş dakika sonra ilk itfaiye ekibi geldi. Çatı, kurallara aykırı olarak yanıcı **ziftle** kaplanmıştı ve yanıyordu.",
+         "a": {
+          "g": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1c2438"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 250,
+           "z": -8,
+           "c": "#2c3346"
+          },
+          "b": {
+           "k": "blok",
+           "x": 300,
+           "y": 250,
+           "acik": 1,
+           "duman": 1
+          },
+          "i": {
+           "k": "itfaiye",
+           "x": 90,
+           "y": 268,
+           "f": {
+            "x": -80
+           }
+          }
+         }
+        },
+        {
+         "b": "Yerde sıcak, siyah parçalar vardı. Bir itfaiyeci sordu: “Bu **grafit** mi?” Biri eline aldı. Grafit yalnız reaktörün **içinde** bulunurdu.",
+         "a": {
+          "g": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1c2438"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 250,
+           "z": -8,
+           "c": "#3a4258"
+          },
+          "p1": {
+           "k": "kutu",
+           "x": 260,
+           "y": 256,
+           "w": 48,
+           "h": 24,
+           "c": "#101216",
+           "cc": "#8a919e"
+          },
+          "p2": {
+           "k": "kutu",
+           "x": 340,
+           "y": 262,
+           "w": 36,
+           "h": 20,
+           "c": "#101216",
+           "cc": "#8a919e"
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 150,
+           "y": 250,
+           "s": 1.25,
+           "c": "#6a5a3a",
+           "sapka": "migfer",
+           "sc": "#b59a4a",
+           "yuz": "saskin"
+          },
+          "bl": {
+           "k": "balon",
+           "x": 180,
+           "y": 74,
+           "t": "Bu grafit mi?"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Pompa dairesinde görevli **Valeri Hodemçuk** patlamada kayboldu. Cesedi hiç bulunamadı. Bir çalışan daha birkaç saat sonra hastanede öldü.",
+         "g": "cer-hodemcuk"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İbre neden orada durdu?",
+       "beats": [
+        {
+         "b": "Kontrol odasında radyasyon ölçülüyor. İbre saatte **3,6 röntgende**. Kötü ama korkunç değil. Akimov reaktörün sağlam olduğunu düşünüyor.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "g1": {
+           "k": "gosterge",
+           "x": 150,
+           "y": 130,
+           "t": "radyasyon",
+           "d": "3,6",
+           "v": 1,
+           "w": 70,
+           "kir": 0.7,
+           "z1": 22
+          },
+          "k": {
+           "k": "kisi",
+           "x": 360,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "t": "Akimov"
+          },
+          "b": {
+           "k": "balon",
+           "x": 350,
+           "y": 64,
+           "t": "3,6.\nReaktör sağlam."
+          }
+         }
+        },
+        {
+         "b": "Oysa bu cihaz zaten **en fazla** 3,6 gösterebiliyordu.",
+         "a": {
+          "b": null,
+          "h": {
+           "k": "halka",
+           "x": 208,
+           "y": 166,
+           "w": 26,
+           "c": "#b5302a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 150,
+           "y": 36,
+           "t": "cihazın sonu: 3,6",
+           "z1": 18,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Yıkıntının içinde gerçek değer saatte **yirmi binin** üstündeydi. 04.30’a doğru bir cihaz daha getirildi, çok yüksek gösterdi. “Bu bozuk olmalı” denildi.",
+         "a": {
+          "h": null,
+          "y": {
+           "x": 190,
+           "t": "gerçek değer: 20.000’den çok"
+          }
+         }
+        },
+        {
+         "b": "Akimov ve arkadaşları sabaha kadar, artık var olmayan bir reaktöre **su yollamaya** çalıştı. O ve Toptunov birkaç hafta içinde öldü.",
+         "a": {
+          "g": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3c4660"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#59627a"
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "yuz": "uzgun",
+           "t": "Akimov",
+           "tc": "#ffffff"
+          },
+          "k2": {
+           "k": "kisi",
+           "x": 300,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "yuz": "uzgun",
+           "t": "Toptunov",
+           "tc": "#ffffff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Banyo tartın en çok 150 kiloyu gösteriyor. Üstüne bir piyano koydun, ibre 150’de durdu. Piyano için ne söyleyebilirsin?",
+       "o": [
+        "En az 150 kilo, belki çok daha ağır",
+        "Yaklaşık 150 kilo, birkaç kilo oynar",
+        "Tartı bozulmuş, hiçbir şey söylenemez"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Sona dayanan ibre bir ölçüm değil, bir **alt sınırdır**. O gece bu ayrım yapılmadı."
+      },
+      {
+       "t": "karar",
+       "h": "Pripyat, santral çalışanlarının kenti",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "26 Nisan, cumartesi sabahı",
+         "b": "Belediyedesin. Santral birkaç kilometre ötede yanıyor. Elli bin kişi olan bitenden habersiz; hava güzel, çocuklar okula gidiyor.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9db58a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 242,
+           "h": 130,
+           "w": 80
+          },
+          "b2": {
+           "k": "bina",
+           "x": 420,
+           "y": 242,
+           "h": 150,
+           "w": 80
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 268,
+           "n": 9
+          },
+          "d": {
+           "k": "blok",
+           "x": 250,
+           "y": 240,
+           "s": 0.45,
+           "acik": 1,
+           "duman": 1,
+           "z": -2
+          }
+         },
+         "o": [
+          [
+           "Evde kalmalarını duyur",
+           "Bu, alınan dozu azaltırdı. Gerçekte halka duyuru yapılmadı; o gün düğünler oldu, nehirde balık tutuldu."
+          ],
+          [
+           "Panik olmasın, Moskova’yı bekle",
+           "Gerçekte beklendi. O gün düğünler oldu, nehirde balık tutuldu."
+          ]
+         ]
+        },
+        {
+         "z": "26 Nisan, akşam",
+         "b": "Moskova’dan bilim insanları geldi: reaktör **yok olmuş**, radyasyon yükseliyor. Kenti boşaltmak için yüzlerce otobüs gerekiyor.",
+         "a": {
+          "o1": {
+           "k": "otobus",
+           "x": 120,
+           "y": 284,
+           "z": 3,
+           "f": {
+            "x": -60
+           }
+          },
+          "k": {
+           "x": 330,
+           "n": 6
+          }
+         },
+         "o": [
+          [
+           "Bu gece başlayın",
+           "En az dozu bu yol aldırırdı. Gerçekte karar ertesi sabaha kaldı."
+          ],
+          [
+           "Sabahı bekleyin",
+           "Gerçekte de karar 27 Nisan sabahı verildi."
+          ]
+         ]
+        },
+        {
+         "z": "27 Nisan, öğlen",
+         "b": "Otobüsler hazır. Anonsta ne diyeceksin? Dönüş belki yıllar sürecek ama kimse emin değil.",
+         "a": {
+          "o2": {
+           "k": "otobus",
+           "x": 250,
+           "y": 284,
+           "z": 3,
+           "f": {
+            "x": 560
+           }
+          },
+          "k": {
+           "x": 390,
+           "n": 5
+          }
+         },
+         "o": [
+          [
+           "“Birkaç günlüğüne gidiyorsunuz”",
+           "Gerçek anons buna yakındı: üç gün kadar sürecek geçici bir tahliye. İnsanlar eşyalarının çoğunu bıraktı. Kent aynı öğleden sonra boşaldı.",
+           "son",
+           "Aynısı söylendi"
+          ],
+          [
+           "“Ne zaman döneceğiniz belli değil”",
+           "Daha dürüst olurdu, ama tahliye yavaşlayabilirdi. Gerçekte “geçici” dendi; insanlar eşyalarının çoğunu bıraktı.",
+           "son",
+           "Zor ama dürüst"
+          ]
+         ]
+        }
+       ],
+       "ex": "Patlamadan tahliyeye yaklaşık **36 saat** geçti."
+      },
+      {
+       "t": "anlat",
+       "h": "Geri dönülmeyen kent",
+       "beats": [
+        {
+         "b": "Pripyat bugün. Elli bin kişi yaşıyordu. O öğleden sonra kapılar kilitlendi, kent bir daha **açılmadı**.",
+         "g": "cer-pripyat"
+        },
+        {
+         "b": "Lunaparkın 1 Mayıs bayramında açılması bekleniyordu. Tahliye 27 Nisan’daydı.",
+         "g": "cer-lunapark"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Haberi İsveç verdi",
+       "beats": [
+        {
+         "b": "28 Nisan sabahı, İsveç’teki Forsmark santrali. Alarm çalıyor: çalışanların **ayakkabılarında** radyasyon var. İşin tuhafı, bunlar dışarıdan **içeri giren** kişiler.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#e2b93b",
+           "yuz": "saskin",
+           "t": "işe gelen"
+          },
+          "h": {
+           "k": "halka",
+           "x": 150,
+           "y": 226,
+           "w": 26,
+           "c": "#b5302a"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 340,
+           "y": 130,
+           "w": 170,
+           "h": 64,
+           "t": "ALARM",
+           "c": "#f8ded8",
+           "tc": "#b5302a",
+           "z1": 26
+          }
+         }
+        },
+        {
+         "b": "Demek ki kaynak santralin içinde değildi; havadan gelmişti. Rüzgârın geldiği yöne baktılar: **Sovyetler Birliği**, bin kilometreden uzak.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dce8ee"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 70,
+           "w": 130,
+           "h": 50,
+           "t": "İsveç"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 380,
+           "y": 230,
+           "w": 140,
+           "h": 50,
+           "t": "Çernobil",
+           "c": "#f8ded8"
+          },
+          "o": {
+           "k": "ok",
+           "x": 320,
+           "y": 196,
+           "x2": 150,
+           "y2": 102,
+           "w": 6,
+           "c": "#2f6fa3",
+           "tx": 40,
+           "ty": -8,
+           "t": "rüzgâr"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Moskova önce reddetti. Akşam televizyonda yirmi saniyelik bir haber okundu. Patlamanın üstünden neredeyse **üç gün** geçmişti.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "t": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 290,
+           "h": 140,
+           "c": "#23262d",
+           "cc": "#5a4632",
+           "t": "“Çernobil santralinde\nbir kaza meydana geldi.”",
+           "tc": "#ffffff",
+           "z1": 20
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 234,
+           "t": "28 Nisan, 21.02",
+           "z1": 17,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Dünya hasarı uydudan görmeye çalıştı. Bu kare 1 Mayıs’ta çekildi. Ortadaki uzun, koyu alan santralin soğutma gölü.",
+         "g": "cer-uydu"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Sonrası",
+   "desc": "Temizleyenler, gizleyenler ve bize gelen bulut.",
+   "lessons": [
+    {
+     "id": "temiz",
+     "title": "Çatıda doksan saniye",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yanan reaktöre ne atılır?",
+       "beats": [
+        {
+         "b": "Helikopterler açık reaktörün üstünden kum, kurşun ve **bor** attı: yaklaşık 5000 ton. Bor nötron yutar, tepkimenin yeniden başlamasını önler. Bunlar o bölgede uçan bir mürettebat.",
+         "g": "cer-pilot"
+        },
+        {
+         "b": "Sonradan anlaşıldı: yükün neredeyse hiçbiri hedefe **ulaşmamıştı**. Üstünde durmak çok tehlikeliydi, geçerken bırakmak zorundaydılar.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cdd6de"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 256,
+           "z": -8,
+           "c": "#8a8f86"
+          },
+          "b": {
+           "k": "blok",
+           "x": 290,
+           "y": 256,
+           "acik": 1,
+           "duman": 1
+          },
+          "h": {
+           "k": "helikopter",
+           "x": 130,
+           "y": 60,
+           "yuk": 1,
+           "an": "salla"
+          },
+          "o": {
+           "k": "ok",
+           "x": 140,
+           "y": 136,
+           "x2": 200,
+           "y2": 236,
+           "dash": 1,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Reaktörün altında su dolu havuzlar vardı. Eriyen yakıtın suya değmesinden korkuluyordu. Üç çalışan karanlık, su basmış koridorda yürüyüp **vanaları açtı**.",
+         "a": {
+          "g": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#27303f"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": 3,
+           "c": "#2f6fa3",
+           "o": 0.75
+          },
+          "k1": {
+           "k": "kisi",
+           "x": 130,
+           "y": 250,
+           "s": 1.25,
+           "c": "#7d93a8",
+           "sapka": "migfer",
+           "sc": "#d9a62c"
+          },
+          "k2": {
+           "k": "kisi",
+           "x": 220,
+           "y": 250,
+           "s": 1.25,
+           "c": "#7d93a8",
+           "sapka": "migfer",
+           "sc": "#d9a62c"
+          },
+          "k3": {
+           "k": "kisi",
+           "x": 310,
+           "y": 250,
+           "s": 1.25,
+           "c": "#7d93a8",
+           "sapka": "migfer",
+           "sc": "#d9a62c"
+          },
+          "i": {
+           "k": "daire",
+           "x": 400,
+           "y": 150,
+           "w": 26,
+           "c": "#ffe9a0",
+           "o": 0.8
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çoğu yerde “birkaç gün sonra öldüler” diye anlatılır. Doğru değil: üçü de o görevden **sağ döndü**.",
+         "a": {
+          "t": {
+           "k": "tik",
+           "x": 400,
+           "y": 60,
+           "w": 20
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Göremediğin şeyden korunmak",
+       "beats": [
+        {
+         "b": "Alınan radyasyona **doz** denir, birimi milisievert, kısaca **mSv**. Doğadan bir yılda ortalama 2–3 mSv alırsın.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 140,
+           "y": 240,
+           "h": 5,
+           "w": 70,
+           "c": "#2f6b34",
+           "d": "2–3",
+           "t": "doğadan, 1 yılda"
+          },
+          "z": {
+           "k": "cizgi",
+           "x": 40,
+           "y": 240,
+           "x2": 440,
+           "y2": 240
+          }
+         }
+        },
+        {
+         "b": "Çatıya çıkan askerlerin payına ortalama **250** mSv düştü. Yüz yıllık doğal dozu iki dakikadan kısa sürede almak demek.",
+         "a": {
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 240,
+           "h": 180,
+           "w": 70,
+           "c": "#b5302a",
+           "d": "250",
+           "t": "çatıda, 1 seferde"
+          }
+         }
+        },
+        {
+         "b": "Üç şey dozu azaltır. Birincisi **süre**: yarısı kadar kal, yarısını al.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 110,
+           "w": 136,
+           "h": 80,
+           "t": "süre",
+           "z1": 22,
+           "c": "#fdf0d5"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 90,
+           "y": 185,
+           "t": "yarı süre\n½ doz",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İkincisi **uzaklık**. İki kat uzaklaşırsan doz yarıya değil, **dörtte bire** iner.",
+         "a": {
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 136,
+           "h": 80,
+           "t": "uzaklık",
+           "z1": 22,
+           "c": "#e3eef7"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 185,
+           "t": "2 kat uzak\n¼ doz",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Üçüncüsü **engel**: kurşun, beton, su. Ama kurşun ağırdır, giyeni yavaşlatır.",
+         "a": {
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 110,
+           "w": 136,
+           "h": 80,
+           "t": "engel",
+           "z1": 22,
+           "c": "#e6e6ea"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 390,
+           "y": 185,
+           "t": "araya kurşun\ndaha az doz",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Küçük bir radyoaktif parça 1 metreden dakikada 40 mSv veriyor. Uzun bir maşayla 4 metre uzağında durursan?",
+       "o": [
+        "Dakikada 2,5 mSv",
+        "Dakikada 10 mSv",
+        "Dakikada 20 mSv"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "2 metrede dörtte biri: 10. 4 metrede onun da dörtte biri: **2,5**."
+      },
+      {
+       "t": "anlat",
+       "h": "Robotların yapamadığı iş",
+       "beats": [
+        {
+         "b": "Yıkıntının üstü örtülmeden önce çatıdaki yüz tona yakın radyoaktif moloz temizlenmeliydi. Altmış kadar **robot** kullanıldı. Çoğu bozuldu: kimi molozda takıldı, kiminin devreleri radyasyona dayanamadı.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe6ec"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -8,
+           "c": "#7d828b"
+          },
+          "r": {
+           "k": "robot",
+           "x": 160,
+           "y": 240,
+           "s": 1.6,
+           "olu": 1
+          },
+          "c": {
+           "k": "carpi",
+           "x": 160,
+           "y": 110,
+           "w": 16
+          },
+          "m": {
+           "k": "komur",
+           "x": 350,
+           "y": 240,
+           "s": 1.2
+          }
+         }
+        },
+        {
+         "b": "İşin çoğunu insanlar yaptı. 3828 asker koruyucu giysiyle çatıya koştu, en fazla **doksan saniye** çalışıp döndü. Bu kare 18 Eylül 1986’dan, ilk denemeden.",
+         "g": "cer-cati"
+        }
+       ]
+      },
+      {
+       "t": "nkdoz",
+       "h": "Ekibi sen kur",
+       "b": "Çatıdan 24 kürek moloz atılacak, 6 askerin var. Kimse **250 mSv’yi** geçmesin. Koşup girmek ve çıkmak da süreden gidiyor.",
+       "is": 24,
+       "kisi": 6,
+       "ex": "Süre, uzaklık ve engel arasında seçim yaptın. Buradaki sayılar bir model, ama gerçekte de herkesin süresi önceden hesaplanıyordu."
+      },
+      {
+       "t": "anlat",
+       "h": "Lahit ve kemer",
+       "beats": [
+        {
+         "b": "Kasım 1986’da yıkıntının üstü çelik ve betonla örtülmüştü. Herkes ona **lahit** dedi. Aceleyle yapılmıştı, otuz yıl kadar dayanması bekleniyordu.",
+         "g": "cer-lahit"
+        },
+        {
+         "b": "2016’da lahdin üstüne dev bir çelik **kemer** kaydırıldı. Reaktörden uzakta kuruldu ki işçiler az doz alsın, sonra raylarla yerine itildi. Uzaklık kuralı, bu kez dev ölçekte.",
+         "g": "cer-kemer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "miras",
+     "title": "Bulut bize de geldi",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Mayıs 1986, Türkiye",
+       "beats": [
+        {
+         "b": "Radyoaktif bulutlar mayıs başında Trakya’dan girdi. Bulutun taşıdığı maddeler en çok **yağmurla** yere iner. En çok etkilenen yerlerden biri Doğu Karadeniz’in çay bahçeleri oldu.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfd9df"
+          },
+          "d1": {
+           "k": "dag",
+           "x": 130,
+           "y": 240,
+           "s": 1.5
+          },
+          "d2": {
+           "k": "dag",
+           "x": 350,
+           "y": 240,
+           "s": 1.7
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -1,
+           "c": "#3f7a36"
+          },
+          "b1": {
+           "k": "daire",
+           "x": 180,
+           "y": 60,
+           "w": 30,
+           "c": "#7a828c",
+           "z": 3
+          },
+          "b2": {
+           "k": "daire",
+           "x": 215,
+           "y": 48,
+           "w": 36,
+           "c": "#7a828c",
+           "z": 3
+          },
+          "b3": {
+           "k": "daire",
+           "x": 255,
+           "y": 60,
+           "w": 30,
+           "c": "#7a828c",
+           "z": 3
+          },
+          "y1": {
+           "k": "cizgi",
+           "x": 180,
+           "y": 96,
+           "x2": 170,
+           "y2": 130,
+           "c": "#2f6fa3"
+          },
+          "y2": {
+           "k": "cizgi",
+           "x": 215,
+           "y": 96,
+           "x2": 205,
+           "y2": 130,
+           "c": "#2f6fa3"
+          },
+          "y3": {
+           "k": "cizgi",
+           "x": 250,
+           "y": 96,
+           "x2": 240,
+           "y2": 130,
+           "c": "#2f6fa3"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 272,
+           "t": "çay bahçeleri",
+           "z1": 16,
+           "c": "#ffffff"
+          }
+         }
+        },
+        {
+         "b": "Halk sordu: çay içilir mi? Sanayi ve Ticaret Bakanı **Cahit Aral** kameraların önünde çay içti, bir gazeteye de “Türkiye’de radyasyon yok” dedi.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 170,
+           "y": 235,
+           "s": 1.25,
+           "c": "#33415c",
+           "ceket": 1,
+           "t": "bakan"
+          },
+          "b": {
+           "k": "balon",
+           "x": 200,
+           "y": 58,
+           "t": "Türkiye’de\nradyasyon yok."
+          },
+          "m": {
+           "k": "kutu",
+           "x": 370,
+           "y": 170,
+           "w": 120,
+           "h": 70,
+           "t": "çay",
+           "c": "#c0562a",
+           "tc": "#ffffff",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Sonra devlet tonlarca çayı topladı. Çay; Ankara, İstanbul ve Rize’de beton blokların içinde **toprağa gömüldü**.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe0e8"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 120,
+           "z": -1,
+           "c": "#8a6a45",
+           "h": 200
+          },
+          "b1": {
+           "k": "kutu",
+           "x": 120,
+           "y": 200,
+           "w": 100,
+           "h": 60,
+           "t": "çay",
+           "c": "#c9ccd0"
+          },
+          "b2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 100,
+           "h": 60,
+           "t": "çay",
+           "c": "#c9ccd0"
+          },
+          "b3": {
+           "k": "kutu",
+           "x": 360,
+           "y": 200,
+           "w": 100,
+           "h": 60,
+           "t": "çay",
+           "c": "#c9ccd0"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Karadeniz’deki kanserlerin ne kadarının buna bağlı olduğu hâlâ tartışılıyor. Tartışmanın bitmemesinin bir nedeni, ilk günlerde **“bir şey yok”** denmesi.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 170,
+           "h": 80,
+           "t": "“Radyasyon\nyok.”",
+           "c": "#fffdf6",
+           "z1": 19
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 170,
+           "h": 80,
+           "t": "gömülen\ntonlarca çay",
+           "c": "#f8ded8",
+           "z1": 19
+          },
+          "x": {
+           "k": "yazi",
+           "x": 240,
+           "y": 144,
+           "t": "≠",
+           "z1": 40,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Gerçek mi, efsane mi?",
+       "b": "Çernobil hakkında en çok duyulan cümleler. Kursta gördüklerini kullan.",
+       "bins": [
+        {
+         "k": "g",
+         "n": "Gerçek"
+        },
+        {
+         "k": "e",
+         "n": "Efsane"
+        }
+       ],
+       "items": [
+        {
+         "i": "💥",
+         "t": "Patlama, Hiroşima’daki gibi bir atom bombası patlamasıydı.",
+         "a": "e",
+         "ex": "Reaktörü parçalayan **buhar basıncıydı**. Asıl zararı, günlerce havaya karışan radyoaktif duman verdi.",
+         "no": "Bin tonluk kapağı ne sökmüştü?"
+        },
+        {
+         "i": "🔌",
+         "t": "Çernobil santrali 2000 yılına kadar elektrik üretti.",
+         "a": "g",
+         "ex": "Öteki reaktörler yeniden çalıştırıldı. Sonuncusu 15 Aralık 2000’de kapatıldı.",
+         "no": "Santralde yalnız bir reaktör mü vardı?"
+        },
+        {
+         "i": "🤿",
+         "t": "Havuzun vanalarını açan üç kişi birkaç gün sonra öldü.",
+         "a": "e",
+         "ex": "Üçü de o görevden sağ döndü.",
+         "no": "Koridordan çıkanları hatırla."
+        },
+        {
+         "i": "🛑",
+         "t": "Reaktörün patlamasında durdurma düğmesinin de payı vardı.",
+         "a": "g",
+         "ex": "Grafit uçlar önce gücü artırdı. Reaktör o kararsız hâlde olmasaydı düğme işini yapardı.",
+         "no": "Çubukların ucunda ne vardı?"
+        },
+        {
+         "i": "⚰️",
+         "t": "İlk aylarda on binlerce kişi radyasyondan öldü.",
+         "a": "e",
+         "ex": "İlk aylarda ölenler yaklaşık 30 kişi: çalışanlar ve itfaiyeciler. Tartışma, sonraki yılların kanser ölümleri üzerine.",
+         "no": "İlk aylarda en yüksek dozu kimler aldı?"
+        },
+        {
+         "i": "👟",
+         "t": "Kazayı dünyaya duyuran ipucu, İsveç’teki bir santralin alarmıydı.",
+         "a": "g",
+         "ex": "Alarmı içeri girenler çaldırınca kaynağın dışarıda olduğu anlaşıldı.",
+         "no": "Forsmark’ı hatırla."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kaç kişi öldü?",
+       "beats": [
+        {
+         "b": "Kesin bilinen: patlama nedeniyle **2**, ağır radyasyondan üç ay içinde **28** çalışan ve itfaiyeci.",
+         "a": {
+          "z": {
+           "k": "cizgi",
+           "x": 30,
+           "y": 236,
+           "x2": 450,
+           "y2": 236
+          },
+          "a": {
+           "k": "kalabalik",
+           "x": 110,
+           "y": 234,
+           "n": 10,
+           "w": 15,
+           "c": "#8a5a4a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 110,
+           "y": 158,
+           "t": "30",
+           "z1": 26,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "O bölgede çocuk ya da ergen olanlarda yaklaşık **6000** tiroit kanseri görüldü. Çoğu tedavi edildi; 2011’e kadar yaklaşık 15’i öldü.",
+         "a": {
+          "b": {
+           "k": "kutu",
+           "x": 260,
+           "y": 196,
+           "w": 116,
+           "h": 70,
+           "t": "6000\nhasta",
+           "c": "#fdf0d5",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Uzun vadeli kanser ölümleri ise yalnız **tahmin** edilebiliyor. En çok anılan rapor 4000’e kadar diyor, başka çalışmalar on binlere çıkıyor. Bir kanserin nedeni üstünde yazmaz.",
+         "a": {
+          "c": {
+           "k": "kutu",
+           "x": 396,
+           "y": 196,
+           "w": 124,
+           "h": 70,
+           "t": "4000?\non binler?",
+           "c": "#e6e6ea",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Kurtarma ve temizlikte çalışan yaklaşık 600 bin kişiye **likidatör** dendi. Vardiyadan çıkanlar böyle ölçülüyordu.",
+         "g": "cer-muayene"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Suçlu kimdi?",
+       "beats": [
+        {
+         "b": "1986’daki ilk uluslararası rapor asıl suçu **operatörlere** yükledi: kuralları çiğnemişlerdi. Dyatlov ile santralin yöneticileri hapis cezası aldı.",
+         "a": {
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b9b4a6"
+          },
+          "b": {
+           "k": "belge",
+           "x": 130,
+           "y": 140,
+           "w": 120,
+           "h": 140,
+           "t": "1986",
+           "z1": 22
+          },
+          "k": {
+           "k": "kisi",
+           "x": 340,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f4f4f4",
+           "sapka": "kasket",
+           "sc": "#ffffff",
+           "z": 2,
+           "yuz": "uzgun",
+           "t": "operatör"
+          },
+          "o": {
+           "k": "ok",
+           "x": 204,
+           "y": 140,
+           "x2": 300,
+           "y2": 160,
+           "w": 6,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "1992’de rapor düzeltildi. Asıl neden **tasarımdı**: gücü artıran buhar ve ters çalışan çubuk ucu. Bu kusurlar operatörlere anlatılmamıştı.",
+         "a": {
+          "b": {
+           "t": "1992"
+          },
+          "k": null,
+          "o": null,
+          "r": {
+           "k": "kor",
+           "x": 350,
+           "y": 150,
+           "w": 150,
+           "h": 110,
+           "n": 0.17,
+           "b": 0.25,
+           "p": 0.9
+          },
+          "o2": {
+           "k": "ok",
+           "x": 204,
+           "y": 140,
+           "x2": 262,
+           "y2": 140,
+           "w": 6,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Kazayı inceleyen ekibin başındaki bilim insanlarından **Valeri Legasov**, 1986’da Viyana’da olayı dünyaya saatlerce anlattı.",
+         "g": "cer-legasov"
+        },
+        {
+         "b": "Aynı tür reaktörlerin çubukları değiştirildi, içeride tutulan pay büyütüldü, acil durdurma hızlandı. Rusya’da birkaçı bu hâliyle **hâlâ çalışıyor**.",
+         "a": {
+          "k": {
+           "k": "kor",
+           "x": 240,
+           "y": 160,
+           "w": 220,
+           "h": 150,
+           "n": 0.6,
+           "b": 0.25,
+           "p": 0.4,
+           "uc": 0
+          },
+          "t": {
+           "k": "tik",
+           "x": 400,
+           "y": 80,
+           "w": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bir uçak üreticisi testte nadir bir kusur buluyor ve “bu koşullar hiç oluşmaz” diyor. Çernobil’den sonra ilk ne istersin?",
+       "o": [
+        "Kusurun pilotlara açıkça anlatılması",
+        "Pilotlara kurallara uymalarının hatırlatılması",
+        "Kusur bir daha görülene kadar beklenmesi"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "1983’te Ignalina’da kusur görülmüş, kayda geçmişti. Eksik olan, onu düğmeye basacak kişiye anlatmaktı."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
