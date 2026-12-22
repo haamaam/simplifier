@@ -1,7 +1,7 @@
 {
  "id": "yelkenli",
  "title": "Yelkenli kullanmak",
- "sub": "Rüzgâr hep yukarıdan esiyor; yekeyle dön, iskotayla yelkeni ayarla. Rüzgâra karşı zikzak çiz, kavançada bumbayı tut, ani rüzgârda devrilme, denize düşenin yanında dur.",
+ "sub": "Yekeyi parmağında hisset: yelkeni doldur, rüzgâra karşı zikzak çık, bumbayı savurmadan dön, koyu suyu gör. Son gün tam parkur ve denize düşen birini almak.",
  "cat": "hobi",
  "icon": "⛵",
  "theme": "mavi",
@@ -9,66 +9,166 @@
  "flag": true,
  "review": [
   {
-   "k": "Pruva, pupa, iskele, sancak",
-   "v": "Ön, arka, sol, sağ (pruvaya bakarken)."
-  },
-  {
    "k": "Yeke",
-   "v": "İttiğin yönün tersine döndürür. Tekne ancak hareket ederken döner."
+   "v": "Ters çalışır: sola itersen pruva sağa döner."
   },
   {
    "k": "İskota ayarı",
-   "v": "Laçka et; yelken titremeye başlayınca titreme bitene kadar biraz çek."
+   "v": "Titreyene kadar bırak, titreme durana kadar çek."
+  },
+  {
+   "k": "Arkadan rüzgâr",
+   "v": "Yelken titremez; bumbayı rüzgâra neredeyse dik aç."
   },
   {
    "k": "Kör nokta",
-   "v": "Rüzgâra yaklaşık 45°’den dar gidilmez; rüzgâra karşı zikzak (tramola) çizilir."
-  },
-  {
-   "k": "Kavança",
-   "v": "Kıç rüzgârdan geçerken bumba savrulur. Önce iskotayı çek, sonra dön, sonra laçka et."
+   "v": "Rüzgâra yaklaşık 45 dereceden dar gidilmez."
   },
   {
    "k": "Görünür rüzgâr",
-   "v": "Hızlandıkça hissedilen rüzgâr pruvaya kayar; yelken ona göre ayarlanır."
+   "v": "Hızlandıkça öne kayar: yelkeni çek. Kaçarken az, dönerken çok hissedersin."
+  },
+  {
+   "k": "Tramola",
+   "v": "Pruva rüzgârın içinden geçer. Hızlı gir, kararlı dön."
+  },
+  {
+   "k": "Kavança",
+   "v": "Kıç rüzgârdan geçer. Çek, dön, bırak; başını eğ."
+  },
+  {
+   "k": "Ani rüzgâr",
+   "v": "Koyu su. Tekne yatarsa iskotayı bırak."
   },
   {
    "k": "Yol hakkı",
-   "v": "Motorlu yelkenliye yol verir. İskele kontra sancak kontraya, rüzgâr üstündeki rüzgâr altındakine yol verir."
+   "v": "İskele kontra sancak kontraya; aynı kontrada rüzgâr üstündeki yol verir."
+  },
+  {
+   "k": "Denize adam düştü",
+   "v": "Rüzgâr altından yaklaş, iskotayı bırakıp yanında dur."
+  },
+  {
+   "k": "Bizim rüzgârlar",
+   "v": "Poyraz kuzeydoğu, lodos güneybatı ve dalgalı, meltem ikindide coşar."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Rüzgâr ve yelken",
-   "desc": "Yeke, iskota, seyir açıları",
+   "title": "Bölüm 1: Dümen ve yelken",
+   "desc": "Yeke, iskota, rüzgârın açısı",
    "lessons": [
     {
      "id": "dumen",
-     "title": "Yeke ve dümen",
+     "title": "İlk gün: dümen",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Teknenin dili",
-       "w": "ykfig",
-       "fig": "parts",
-       "b": "Teknede sağ ve sol denmez, çünkü kimin nereye baktığına göre değişir. Ön **pruva**, arka **pupa**; pruvaya bakarken sol **iskele**, sağ **sancak**."
+       "beats": [
+        {
+         "b": "Teknede her şeyin bir adı var, çünkü rüzgârda bağırırken **tek kelime** yetmeli. Beş parça öğren, gerisi gelir.",
+         "a": {
+          "b": {
+           "k": "yandan",
+           "x": 240,
+           "y": 170
+          }
+         }
+        },
+        {
+         "b": "**Direk** ayakta durur. **Bumba** yelkenin altındaki yatay çubuk; sağa sola savrulur. Adını **başına** çarpınca unutmazsın: eğil.",
+         "a": {
+          "b": {
+           "par": "bumba"
+          }
+         }
+        },
+        {
+         "b": "**İskota**, bumbayı çekip bırakan ip. Gaz pedalın bu: **çek**, yelken içeri gelir; bırak, yani **laçka et**, dışarı açılır.",
+         "a": {
+          "b": {
+           "par": "iskota"
+          }
+         }
+        },
+        {
+         "b": "Suyun altında **salma** var: yassı bir levha. Rüzgâr yandan iterken teknenin yana kaymasını o önler; kuvveti **ileriye** çevirir.",
+         "a": {
+          "b": {
+           "par": "salma"
+          }
+         }
+        },
+        {
+         "b": "**Yeke**, dümenin kolu. Ön tarafa **pruva**, arkaya **kıç** denir. Öne bakarken sağ **sancak**, sol **iskele**.",
+         "a": {
+          "b": {
+           "par": "yeke"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Yeke ters çalışır",
-       "w": "ykfig",
-       "fig": "tiller",
-       "b": "Küçük teknede dümene bir kol bağlıdır: **yeke**. Yekeyi bir yana ittiğinde pruva **öbür yana** döner. Dümen suyun akışıyla çalışır: tekne dururken yeke işe yaramaz."
-      },
-      {
-       "t": "info",
-       "h": "Ekranı tanı",
-       "w": "ykfig",
-       "fig": "tour",
-       "b": "Numaralara bak. Bu derste iskota kendi ayarlanıyor; sen yalnız yekeyi kullanacaksın."
+       "beats": [
+        {
+         "b": "Yekeyi **sola** itersen dümenin ucu sağa gider, su kıçı sola iter ve pruva **sağa** döner. Beş dakikada elin öğrenir.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "t": {
+           "k": "tekne",
+           "x": 240,
+           "y": 170,
+           "yon": 0,
+           "dum": -32,
+           "s": 1.5,
+           "motor": 1
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 70,
+           "x2": 365,
+           "y2": 95,
+           "c": "#ffd95a",
+           "tx": 45,
+           "ty": -6,
+           "t": "pruva sağa"
+          }
+         }
+        },
+        {
+         "b": "Bir kural yeter: **gitmek istemediğin** yana it. Küçük hareket yap, bekle, düzelt.",
+         "a": {
+          "o": null,
+          "t": {
+           "dum": 32
+          },
+          "o2": {
+           "k": "ok",
+           "x": 180,
+           "y": 70,
+           "x2": 115,
+           "y2": 95,
+           "c": "#ffd95a",
+           "tx": -45,
+           "ty": -6,
+           "t": "pruva sola"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -92,7 +192,7 @@
        ],
        "T": 90,
        "q": "İki şamandıra",
-       "b": "Yekeyi parmağınla sağa sola sürükle ve iki şamandırayı sırayla dolaş. Ekranın altındaki satır ne yapacağını söyleyecek.",
+       "b": "Yelken kendi ayarlanıyor; sen yalnız **yekeyi** tut. Şamandıraları sırayla dolaş.",
        "tip": "Yekeyi şamandıranın tersine it: şamandıra sağdaysa yekeyi sola.",
        "ex": "Yekeyi sola ittin, pruva sağa döndü. Bu ters his birkaç dakikada oturur."
       },
@@ -122,84 +222,135 @@
        ],
        "T": 110,
        "q": "Slalom",
-       "b": "Şamandıraları sırayla dolaş: bir sağa, bir sola.",
+       "b": "Üç şamandıra, sağ sol. Dönüşe **erken** başla: tekne arabaya benzemez, kayarak döner.",
        "tip": "Bir sonraki şamandıra ekranda değilse kenardaki turuncu ok yönü gösterir.",
        "ex": "Pruvayı istediğin yere getirdin. Sırada yelkeni ayarlamak var."
-      },
-      {
-       "t": "info",
-       "h": "Yelkenin parçaları",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "⛵",
-          "t": "Ana yelken",
-          "s": "direğe ve bumbaya bağlı"
-         },
-         {
-          "e": "➖",
-          "t": "Bumba",
-          "s": "yelkenin altındaki yatay boru"
-         },
-         {
-          "e": "🪢",
-          "t": "İskota",
-          "s": "bumbayı çeken halat"
-         },
-         {
-          "e": "🦈",
-          "t": "Salma",
-          "s": "teknenin altındaki yüzgeç"
-         }
-        ]
-       },
-       "b": "İskotayı **çekersen** bumba ortaya gelir, **laçka edersen** (bırakırsan) rüzgâr onu dışarı iter. Salma teknenin yana kaymasını önler."
-      },
-      {
-       "t": "info",
-       "h": "Bumba rüzgâr altına açılır",
-       "w": "ykfig",
-       "fig": "trim",
-       "b": "Bumba her zaman **rüzgâr altına**, yani rüzgârın gittiği yana açılır. Rüzgâr soldan geliyorsa bumba sağdadır."
       }
      ]
     },
     {
      "id": "iskota",
-     "title": "Yelkeni ayarlamak",
+     "title": "Yelkeni doldurmak",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Yelken bir kanattır",
-       "w": "ykfig",
-       "fig": "trim",
-       "b": "Rüzgâr yelkene **küçük bir açıyla** çarpmalı; o zaman uçak kanadı gibi tekneyi çeker. **Fazla laçka**: yelkenin ön kenarı titrer. **Fazla çekili**: hava kopar, tekne yavaşlar ve yatar."
+       "t": "anlat",
+       "h": "Yelken torba değil, kanat",
+       "beats": [
+        {
+         "b": "Rüzgâr **arkadan** esiyorsa yelken bir paraşüttür: iter. Kolay ama yavaş.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "t": {
+           "k": "tekne",
+           "x": 240,
+           "y": 150,
+           "yon": 180,
+           "s": 1.4,
+           "hiz": 1
+          }
+         }
+        },
+        {
+         "b": "Rüzgâr **yandan** esince yelken uçak kanadına döner: hava kıvrılarak geçer, tekneyi **çeker**. En hızlı gidiş budur.",
+         "a": {
+          "t": {
+           "yon": 90
+          }
+         }
+        },
+        {
+         "b": "Bumba hep rüzgârın **gittiği** yana açılır: **rüzgâr altı**. Rüzgârın geldiği yana da **rüzgâr üstü** denir.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "rüzgâr üstü",
+           "z1": 17,
+           "c": "#ffd95a"
+          },
+          "z": {
+           "k": "yazi",
+           "x": 240,
+           "y": 265,
+           "t": "rüzgâr altı",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "Ayar kuralı",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "İskotayı laçka et",
-          "s": "yelken titreyene kadar"
-         },
-         {
-          "t": "Titremeye başlayınca biraz çek",
-          "s": "titreme bitene kadar"
-         },
-         {
-          "t": "Rota değişince yeniden yap"
+       "t": "anlat",
+       "h": "Doğru ayar",
+       "beats": [
+        {
+         "b": "Çok **laçka**: yelken bayrak gibi **titrer**, güç yok. Çok **çekili**: hava yelkene yapışamaz, tekne yatar ama gitmez.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 130,
+           "y": 150,
+           "yon": 90,
+           "ayar": 1,
+           "s": 1.1,
+           "t": "titriyor"
+          },
+          "b": {
+           "k": "tekne",
+           "x": 350,
+           "y": 150,
+           "yon": 90,
+           "ayar": -1,
+           "s": 1.1,
+           "t": "boğuluyor"
+          }
          }
-        ]
-       },
-       "b": "Ekrandaki etiket ve hız göstergesi yol gösterir: “yelken dolu” yazıyorsa ayar doğru."
+        },
+        {
+         "b": "Ustaların tek cümlesi: **titreyene kadar bırak, durana kadar çek**. Tam titremenin bittiği yer en iyi ayardır.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 150,
+           "yon": 90,
+           "s": 1.4,
+           "hiz": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yelkende küçük **ipler** de var. İkisi de düz uçuyorsa hava iki yüzden düzgün geçiyor. Rüzgâr üstündeki sallanıyorsa **çek**, rüzgâr altındaki sallanıyorsa **bırak**.",
+         "a": {
+          "a": {
+           "ip": 1,
+           "s": 2.1
+          }
+         }
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -208,8 +359,8 @@
        "sh0": 85,
        "v0": 0.5,
        "T": 50,
-       "q": "Apaz: rüzgâr tam yandan",
-       "b": "Rota sabit. Yalnız iskota kaydırıcısını kullan. Klavyede ↑ çek, ↓ laçka.",
+       "q": "Rüzgâr tam yandan",
+       "b": "Yelken sonuna kadar açık ve titriyor. İskotayı çekerek **en hızlı** ayarı bul, üç saniye tut.",
        "tip": "Yelken titriyorsa çek; “fazla çekili” yazıyorsa laçka et.",
        "ex": "Bumba aşağı yukarı 35–40° açıkta en hızlı. Yelkenin rüzgârı yarıp geçtiği bir açı var."
       },
@@ -220,10 +371,35 @@
        "sh0": 60,
        "v0": 1,
        "T": 50,
-       "q": "Orsa: rüzgâra dar",
-       "b": "Şimdi rüzgâr önden, 50° açıyla geliyor.",
+       "q": "Rüzgâr önden, çaprazlama",
+       "b": "Aynı iş, ama rüzgâr 50 dereceden geliyor. Yelken bu kez daha içeride durmalı.",
        "tip": "Rüzgâr öne geldikçe yelken içeri alınır: çek.",
        "ex": "Rüzgâra dar giderken bumba neredeyse ortada. Yine de sonuna kadar kasarsan yelken boğulur."
+      },
+      {
+       "t": "anlat",
+       "h": "Arkadan rüzgârda kural değişir",
+       "beats": [
+        {
+         "b": "Rüzgâr arkadan gelirken yelken **titremez**, o yüzden az önceki kural çalışmaz. Bumbayı rüzgâra neredeyse **dik** olana kadar aç.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 140,
+           "yon": -150,
+           "s": 1.5,
+           "hiz": 1
+          }
+         }
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -232,88 +408,84 @@
        "sh0": 10,
        "v0": 1,
        "T": 50,
-       "q": "Geniş apaz: rüzgâr arkadan",
-       "b": "Rüzgâr arkadan çaprazlama geliyor. İskota sıkı başlıyor.",
+       "q": "Rüzgâr arkadan, çaprazlama",
+       "b": "Yelken fazla çekili, tekne sürünüyor. Aç ve hızlandığını gör.",
        "tip": "Rüzgâr arkadayken yelken neredeyse sonuna kadar açılır: laçka et.",
        "ex": "Rüzgâr arkaya geçtikçe yelken açılıyor. Burada yelken artık kanat değil, rüzgârı arkadan tutan bir paraşüt gibi çalışıyor."
       },
       {
        "t": "mcq",
-       "q": "Apazdan geniş apaza döndün: rüzgâr artık biraz arkadan geliyor. İskotaya ne yaparsın?",
+       "q": "Rüzgâr yandan, tam ayarda gidiyordun. Dümeni çevirip rüzgâra biraz daha yaklaştın; yelkenin ön kenarı titremeye başladı. İlk hareketin?",
        "o": [
-        "Laçka ederim",
-        "Çekerim",
-        "Olduğu gibi bırakırım"
+        "İskotayı çekerim",
+        "İskotayı bırakırım",
+        "Yekeyi hiç oynatmam, geçer",
+        "Öne doğru yürürüm"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Rüzgâr arkaya geçince yelkene çarpma açısı büyür. Laçka etmezsen yelken fazla çekili kalır, tekne yavaşlar. Her rota değişikliği bir iskota değişikliğidir."
+       "ex": "Rüzgâr artık daha önden geliyor; yelken de **onunla birlikte** içeri gelmeli. Rüzgâra yaklaş: çek. Uzaklaş: bırak."
       }
      ]
     },
     {
      "id": "acilar",
-     "title": "Seyir açıları",
+     "title": "Rüzgâra göre yol",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Rüzgâra göre isimler",
-       "w": "ykfig",
-       "fig": "angles",
-       "b": "Rotanın adı, rüzgârla arasındaki açıdan gelir. Rüzgâra yaklaşık 45°’den dar gidemezsin: orası **kör nokta**. En hızlı açı çoğu teknede **apaz**, yani rüzgâr tam yandan."
-      },
-      {
-       "t": "info",
-       "h": "Simülatördeki pusula",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🧭",
-        "t": "Kırmızı dilim: kör nokta",
-        "s": "tekne simgesi rotanı gösterir"
-       },
-       "b": "Sağ üstteki pusulada kırmızı dilim kör noktayı, tekne simgesi rotanı gösterir."
-      },
-      {
-       "t": "ykpic",
-       "mode": "name",
-       "h": 50,
-       "o": [
-        0,
-        1,
-        3,
-        5
-       ],
-       "q": "Bu teknenin rotası ne?",
-       "ex": "Rüzgârla arası 50°: orsa. Biraz daha dar gitse kör noktaya girer."
-      },
-      {
-       "t": "ykpic",
-       "mode": "name",
-       "h": -140,
-       "o": [
-        1,
-        3,
-        4,
-        5
-       ],
-       "q": "Ya bu?",
-       "ex": "Rüzgâr arkadan, 40° çapraz geliyor: geniş apaz. Bumba neredeyse sonuna kadar açık."
-      },
-      {
-       "t": "ykpic",
-       "mode": "name",
-       "h": -28,
-       "o": [
-        0,
-        1,
-        2,
-        3
-       ],
-       "q": "Bu tekne hangi bölgede?",
-       "ex": "Rüzgâra 28°: kör nokta. Yelken titrer, tekne yavaşlayıp durur. Bu yöne zikzakla gidilir."
+       "t": "anlat",
+       "h": "Rüzgârın saati",
+       "beats": [
+        {
+         "b": "Rüzgâr yukarıdan esiyor. Dümdüz ona doğru gidemezsin: yaklaşık **45 derecelik** dilim **kör noktadır**. Yelken titrer, tekne durur.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 160,
+           "yon": 0,
+           "s": 1.2,
+           "t": "kör nokta"
+          }
+         }
+        },
+        {
+         "b": "Kör noktanın hemen kenarı **orsa**: rüzgâra en dar gidiş. Yelken içeride, tekne yatık, su sıçrar.",
+         "a": {
+          "a": {
+           "yon": 47,
+           "hiz": 1,
+           "t": "orsa"
+          }
+         }
+        },
+        {
+         "b": "Rüzgâr tam yandan: **apaz**. En rahat, en hızlı yol. Yelken yarı açık.",
+         "a": {
+          "a": {
+           "yon": 90,
+           "t": "apaz"
+          }
+         }
+        },
+        {
+         "b": "Çaprazlama arkadan: **geniş apaz**. Tam arkadan: **pupa**. Yelken sonuna kadar açık.",
+         "a": {
+          "a": {
+           "yon": 138,
+           "t": "geniş apaz"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -336,103 +508,93 @@
         ]
        ],
        "T": 100,
-       "q": "Apaz, sonra geniş apaz",
-       "b": "Bu sefer iskota da sende. Dönünce yelkeni yeniden ayarlamayı unutma.",
+       "q": "İki açı, iki ayar",
+       "b": "İlk şamandıra apazda, ikincisi daha **rüzgâr altında**. Dönünce iskotayı da değiştirmeyi unutma.",
        "tip": "Dönünce iskotayı yeniden ayarla: rüzgâr arkaya geçtiyse laçka.",
        "ex": "İki farklı açı, iki farklı iskota. Hız göstergesi ve yeşil etiket ayarın doğru olduğunu söyledi."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Rüzgâra karşı, rüzgâr altına",
-   "desc": "Görünür rüzgâr, tramola, kavança",
-   "lessons": [
-    {
-     "id": "gorunur",
-     "title": "Görünür rüzgâr",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Görünür rüzgâr",
-       "w": "ykfig",
-       "fig": "apparent",
-       "b": "Rüzgârsız bir günde bisiklet sürünce yüzüne rüzgâr vurur. Teknede hissettiğin rüzgâr da gerçek rüzgârla kendi hızının toplamıdır: **görünür rüzgâr**."
       },
       {
-       "t": "info",
-       "h": "Hızlandıkça yelkeni çek",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "⛵",
-          "t": "Tekne hızlanır"
-         },
-         {
-          "e": "↗️",
-          "t": "Görünür rüzgâr öne gelir"
-         },
-         {
-          "e": "🪢",
-          "t": "İskotayı çek"
+       "t": "anlat",
+       "h": "Yüzüne vuran rüzgâr",
+       "beats": [
+        {
+         "b": "Rüzgârsız günde bisiklete binince yüzüne rüzgâr vurur. Tekne de öyle: hissettiğin, gerçek rüzgârla **kendi hızının** toplamıdır. Adı **görünür rüzgâr**.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "ruz": 0
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 160,
+           "yon": 90,
+           "s": 1.2,
+           "hiz": 1
+          },
+          "o1": {
+           "k": "ok",
+           "x": 120,
+           "y": 40,
+           "x2": 120,
+           "y2": 110,
+           "c": "#ffffff",
+           "tx": -34,
+           "t": "gerçek"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 400,
+           "y": 160,
+           "x2": 320,
+           "y2": 160,
+           "c": "#a8dcff",
+           "ty": -6,
+           "t": "kendi hızın"
+          }
          }
-        ]
-       },
-       "b": "Direğin tepesindeki rüzgâr gülü (ekranda sarı ok) görünür rüzgârı gösterir. Yelken ona göre ayarlanır."
-      },
-      {
-       "t": "estimate",
-       "q": "Rüzgâr tam yandan 10 knot esiyor, tekne 6 knot gidiyor. Sarı ok pruvadan kaç derece açıda?",
-       "min": 0,
-       "max": 90,
-       "step": 1,
-       "answer": 59,
-       "tol": 6,
-       "unit": "°",
-       "ex": "Yandan 10, önden 6 knot rüzgâr: açı = arctan(10/6) ≈ 59°. Gerçek rüzgâr 90°’deyken sen 59° hissediyorsun; yelkeni de buna göre çekiyorsun."
-      },
-      {
-       "t": "info",
-       "h": "Arkadan esen rüzgâr",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "gerçek rüzgâr",
-          "s": "15 knot, arkadan"
-         },
-         {
-          "t": "teknenin hızı",
-          "s": "5 knot"
+        },
+        {
+         "b": "İkisi birleşince rüzgâr **öne kayar**. Yani tekne hızlandıkça yelkeni biraz daha **çekmen** gerekir.",
+         "a": {
+          "o3": {
+           "k": "ok",
+           "x": 330,
+           "y": 60,
+           "x2": 262,
+           "y2": 118,
+           "c": "#ffd95a",
+           "tx": 34,
+           "ty": -10,
+           "t": "hissettiğin"
+          }
          }
-        ],
-        "ops": [
-         "−"
-        ],
-        "res": {
-         "t": "10 knot",
-         "s": "teknede hissedilen"
+        },
+        {
+         "b": "Arkadan rüzgârda tersi olur: rüzgârla birlikte gittiğin için hava **sakin** gelir. Sonra dönersin ve birden fırtına varmış gibi olur.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 150,
+           "yon": 180,
+           "s": 1.4,
+           "hiz": 1,
+           "t": "15 esiyor, 10 hissediyorsun"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Tekne rüzgârla aynı yöne gidince rüzgârdan kaçar; hissedilen rüzgâr azalır. Rüzgâra doğru giderken tam tersi olur."
-      },
-      {
-       "t": "estimate",
-       "q": "Rüzgâr tam arkadan 10 knot. Tekne aynı yönde 6 knot gidiyor. Teknede kaç knot rüzgâr hissedersin?",
-       "min": 0,
-       "max": 16,
-       "step": 1,
-       "answer": 4,
-       "tol": 0.5,
-       "unit": "knot",
-       "ex": "10 − 6 = 4 knot. Pupada rüzgâr olduğundan hafif görünür; orsaya dönünce birden sertleşir. Bu yüzden hava sertleşiyorsa geri dönüşü pupa giderken hesaba kat."
+       ]
       },
       {
        "t": "yksail",
@@ -441,84 +603,173 @@
        "sh0": 72,
        "v0": 0,
        "T": 50,
-       "q": "Duran tekneyi hızlandır",
-       "b": "Tekne duruyor; yelken şimdilik dolu. Hızlandıkça sarı ok öne gelecek ve yelken titremeye başlayacak: o zaman çek.",
+       "q": "Kalkış",
+       "b": "Tekne duruyor, yelken duran tekne için doğru ayarda. Hızlandıkça ne olduğuna bak ve **yetiş**.",
        "tip": "Hızlandıkça yelken titremeye başlar: biraz daha çek.",
        "ex": "Başta doğru olan ayar, hız artınca yelkeni titretti. Görünür rüzgâr öne geldi, yelken içeri alındı."
+      },
+      {
+       "t": "mcq",
+       "q": "Rüzgâr arkandan esiyor, tişörtle güneşleniyorsun, her şey sakin. Dönüp rüzgâra karşı eve gideceksin. Dönmeden önce ne yaparsın?",
+       "o": [
+        "Montu giyer, yelkeni küçültmeyi düşünürüm",
+        "Hiçbir şey: hava zaten sakin",
+        "Yelkeni sonuna kadar açık bırakırım",
+        "Rüzgâr dinene kadar bekleyip dönerim"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "15 knot rüzgârda 5 knotla kaçarken **10** hissedersin; dönüp üstüne gidince **20**. Rüzgâr değişmedi, sen değiştin. Dönüş yolu her zaman daha serttir."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Dönüşler",
+   "desc": "Rüzgâra karşı ve rüzgârla",
+   "lessons": [
     {
      "id": "tramola",
-     "title": "Orsa ve tramola",
+     "title": "Rüzgâra karşı eve dönmek",
      "tag": "Yap",
      "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Rüzgâra karşı zikzak",
-       "w": "ykfig",
-       "fig": "tack",
-       "b": "Rüzgârın estiği yere dümdüz gidemezsin. Rüzgâra yaklaşık 45° açıyla bir yana, sonra öbür yana gidersin. Her dönüşe **tramola** denir: pruva rüzgârın içinden geçer."
-      },
-      {
-       "t": "info",
-       "h": "Kontra",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "t": "Sancak kontra",
-         "items": [
-          "Rüzgâr sancaktan (sağdan)",
-          "Bumba iskelede"
-         ],
-         "tone": "good"
-        },
-        "r": {
-         "t": "İskele kontra",
-         "items": [
-          "Rüzgâr iskeleden (soldan)",
-          "Bumba sancakta"
-         ],
-         "tone": "plain"
-        }
-       },
-       "b": "Rüzgârı hangi yanından aldığına **kontra** denir. Yol hakkı derslerinde işine yarayacak."
-      },
-      {
-       "t": "info",
-       "h": "İyi bir tramola",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Hızlı gir",
-          "s": "yavaş girersen kör noktada durursun"
-         },
-         {
-          "t": "Kararlı dön",
-          "s": "yarıda bırakma"
-         },
-         {
-          "t": "Doğru anda dön",
-          "s": "şamandıra öbür kontrada tam pruvana gelecekken"
+       "t": "anlat",
+       "h": "Zikzak",
+       "beats": [
+        {
+         "b": "Hedef tam rüzgâr üstünde. Dümdüz gidemezsin ama **45 dereceyle** bir yana, sonra öbür yana gidebilirsin. Merdiven çıkar gibi.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "h": {
+           "k": "daire",
+           "w": 9,
+           "c": "#ff8a1a",
+           "x": 240,
+           "y": 30
+          },
+          "a1": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 270,
+           "x2": 330,
+           "y2": 180,
+           "c": "#ffd95a",
+           "w": 3,
+           "dash": 1
+          },
+          "a2": {
+           "k": "cizgi",
+           "x": 330,
+           "y": 180,
+           "x2": 210,
+           "y2": 60,
+           "c": "#ffd95a",
+           "w": 3,
+           "dash": 1
+          },
+          "a3": {
+           "k": "cizgi",
+           "x": 210,
+           "y": 60,
+           "x2": 240,
+           "y2": 30,
+           "c": "#ffd95a",
+           "w": 3,
+           "dash": 1
+          },
+          "t": {
+           "k": "tekne",
+           "x": 285,
+           "y": 225,
+           "yon": 45,
+           "s": 0.7,
+           "hiz": 1
+          }
          }
-        ]
-       },
-       "b": "Tramolaya hızlı gir ve kararlı dön. Yavaş girersen tekne kör noktada durur, dümen de işlemez."
+        },
+        {
+         "b": "Köşede pruvayı **rüzgârın içinden** geçirip öbür yana dönersin. Buna **tramola** denir. Bumba da öbür tarafa geçer: **eğil**.",
+         "a": {
+          "t": {
+           "x": 270,
+           "y": 120,
+           "yon": -45
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "estimate",
-       "q": "Şamandıra tam rüzgâr üstünde, 100 m ötede. Tekne rüzgâra en dar 45° gidebiliyor. Zikzakla yaklaşık kaç metre yol gidersin?",
-       "min": 100,
-       "max": 250,
-       "step": 1,
-       "answer": 141,
-       "tol": 10,
-       "unit": "m",
-       "ex": "Her kol rüzgârla 45° yapıyor: yol = 100 ÷ cos 45° ≈ 141 m. Kaç kez döndüğün bunu değiştirmez; yalnız her tramola biraz hız kaybettirir."
+       "t": "anlat",
+       "h": "Takılmadan dönmek",
+       "beats": [
+        {
+         "b": "Dönüşün ortasında yelken boşalır, seni yalnız **hızın** taşır. O yüzden önce hızlan, sonra kararlı dön. Yarıda bırakma.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 110,
+           "y": 200,
+           "yon": 50,
+           "s": 0.9,
+           "hiz": 1,
+           "t": "1 hızlan"
+          },
+          "b": {
+           "k": "tekne",
+           "x": 240,
+           "y": 90,
+           "yon": 2,
+           "s": 0.9,
+           "t": "2 geç"
+          },
+          "c": {
+           "k": "tekne",
+           "x": 370,
+           "y": 200,
+           "yon": -50,
+           "s": 0.9,
+           "hiz": 1,
+           "t": "3 topla"
+          }
+         }
+        },
+        {
+         "b": "Kör noktada kaldın mı panik yok: tekne geri geri gider. Yekeyi bir yana tut, pruva açılınca yelkeni doldur.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 150,
+           "yon": 0,
+           "s": 1.3,
+           "dum": 30
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -541,9 +792,67 @@
         "direct"
        ],
        "q": "Rüzgâr üstündeki şamandıra",
-       "b": "Şamandıra tam rüzgârın geldiği yerde. Önce bir yana orsa git, şamandıra yanına gelince tramola at.",
+       "b": "Şamandıra tam yukarıda. Dümdüz gitmeyi denersen durursun. Zikzakla ulaş.",
        "tip": "Kör noktaya girdin. Rüzgâra 45° açıyla bir yana git; şamandıra yanından geçince öbür kontraya dön.",
        "ex": "Rüzgâra karşı ilerledin. Yelkenliler yüzyıllardır böyle gider."
+      },
+      {
+       "t": "anlat",
+       "h": "Rüzgâr da kıpırdar",
+       "beats": [
+        {
+         "b": "Rüzgâr hiç tam aynı yerden esmez, 5–10 derece oynar. Bazen seni hedefe **yaklaştırır**, bazen **uzaklaştırır**.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "h": {
+           "k": "daire",
+           "w": 9,
+           "c": "#ff8a1a",
+           "x": 360,
+           "y": 40
+          },
+          "a": {
+           "k": "tekne",
+           "x": 200,
+           "y": 190,
+           "yon": 38,
+           "s": 1,
+           "hiz": 1,
+           "t": "şans: hedefe dönük"
+          }
+         }
+        },
+        {
+         "b": "Seni uzağa iterse **hemen tramola at**: öbür yanda aynı değişim sana yarar. Yarışları kazandıran sır, budur.",
+         "a": {
+          "h": {
+           "x": 240
+          },
+          "a": {
+           "yon": 62,
+           "t": "itiliyorsun: dön"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Orsa gidiyorsun, yelken tam ayarda. Rüzgâr on derece öne döndü, yelken titredi; titremesin diye dümeni kırınca pruvan hedeften iyice uzaklaştı. En iyi karar?",
+       "o": [
+        "Tramola atarım: öbür yan şimdi daha kısa",
+        "Aynen giderim, rüzgâr geri döner",
+        "Yelkeni iyice çekip aynı yöne zorlarım",
+        "Yelkeni bırakıp beklerim"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Rüzgâr bir tarafı **cezalandırınca** öteki tarafı ödüllendirir. Zorlarsan yavaşlarsın, kör noktaya girersin."
       },
       {
        "t": "yksail",
@@ -569,8 +878,8 @@
        "need": [
         "direct"
        ],
-       "q": "İki kol",
-       "b": "İki şamandıra da rüzgâr üstünde. Tramolaları kendin planla.",
+       "q": "İki şamandıra, rüzgâra karşı",
+       "b": "Kaç tramola atacağına sen karar ver. Az tramola hız kazandırır, geç kalan tramola yol kaybettirir.",
        "tip": "Her tramolada pruva rüzgârdan hızlı geçmeli. Yavaş dönersen tekne durur.",
        "ex": "Kaç tramola attın? Daha az tramola daha az hız kaybı demek, ama şamandırayı ıskalamamak da var."
       }
@@ -578,41 +887,100 @@
     },
     {
      "id": "kavanca",
-     "title": "Pupa ve kavança",
+     "title": "Rüzgâr arkadayken dönmek",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Kavança",
-       "w": "ykfig",
-       "fig": "gybe",
-       "b": "Rüzgâr arkadayken dönersen kıç rüzgârın içinden geçer ve bumba öbür yana geçer: **kavança**. Bumba sonuna kadar açık olduğu için bütün genişliğiyle savrulur: kafaya çarpabilir, tekneyi yatırabilir."
-      },
-      {
-       "t": "info",
-       "h": "Kontrollü kavança",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "“Kavança!” diye uyar"
-         },
-         {
-          "t": "İskotayı çek",
-          "s": "bumbayı ortaya getir"
-         },
-         {
-          "t": "Dön",
-          "s": "bumba yavaşça öbür yana geçsin"
-         },
-         {
-          "t": "Yeni rotada laçka et"
+       "beats": [
+        {
+         "b": "Rüzgâr arkadayken dönersen rüzgârın içinden bu kez **kıç** geçer. Adı **kavança**. Aynı dönüş değil: yelken hiç boşalmaz.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 130,
+           "yon": 150,
+           "s": 1.4,
+           "hiz": 1
+          }
          }
-        ]
-       },
-       "b": "Bumbayı önce ortaya getirirsen savrulacak yeri kalmaz."
+        },
+        {
+         "b": "Rüzgâr yelkenin **arkasına** geçtiği an bumba, bir yandan öbürüne bütün gücüyle **savrulur**. Yelkencilikte baş yaralanmalarının çoğu buradan gelir.",
+         "a": {
+          "a": {
+           "yon": -150
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 265,
+           "t": "BAŞINI EĞ!",
+           "z1": 24,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Güvenli yolu: “Kavança!” diye bağır, iskotayı **çek** (bumba ortaya gelsin), dön, sonra yavaşça **bırak**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "1 çek",
+           "c": "#fff",
+           "z1": 22
+          },
+          "o1": {
+           "k": "ok",
+           "x": 153,
+           "y": 130,
+           "x2": 177,
+           "y2": 130
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "2 dön",
+           "c": "#fff",
+           "z1": 22
+          },
+          "o2": {
+           "k": "ok",
+           "x": 303,
+           "y": 130,
+           "x2": 327,
+           "y2": 130
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "3 bırak",
+           "c": "#fff",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -635,8 +1003,8 @@
        "need": [
         "loose"
        ],
-       "q": "Rüzgâr altındaki şamandıra",
-       "b": "Şamandıra rüzgâr altında, öbür tarafta. Bir yerde kavança atman gerekecek: önce iskotayı çek.",
+       "q": "Kontrollü kavança",
+       "b": "Şamandıra arkada, öbür yanda. Bumba sonuna kadar açık. **Önce çek**, sonra dön.",
        "tip": "Kıç rüzgârdan geçmeden iskotayı çekip bumbayı ortala, sonra dön.",
        "ex": "Bumba ortadayken geçti, kimseye çarpmadı. Yeni rotada laçka ettin."
       },
@@ -665,33 +1033,23 @@
        "need": [
         "loose"
        ],
-       "q": "Rüzgâr altında slalom",
-       "b": "İki şamandıra: arada bir kavança.",
+       "q": "İki kavança",
+       "b": "Bir sağa, bir sola. Her birinde aynı sıra.",
        "tip": "Kavançadan önce iskotayı çek: bumba 20°’nin içine gelsin.",
        "ex": "İki kontra arasında kontrollü geçtin."
       },
       {
-       "t": "info",
-       "h": "Sert havada: kavança yerine tramola",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "↩️",
-          "t": "Rüzgâra doğru dön"
-         },
-         {
-          "e": "🔄",
-          "t": "Tramola at"
-         },
-         {
-          "e": "↪️",
-          "t": "Rüzgâr altına dön"
-         }
-        ]
-       },
-       "b": "Hava sertse kavança riskine girme: orsa et, tramola at, sonra rüzgâr altına dön. Yol uzar ama bumba hiç savrulmaz. İngilizcede buna yarı şaka “chicken gybe” (tavuk kavançası) denir."
+       "t": "mcq",
+       "q": "Rüzgâr sertleşti, dalga var, arkadan geliyor. Rotanı sola almalısın ve bu bir kavança demek. Teknede iki acemi var. En akıllıcası?",
+       "o": [
+        "Rüzgâra doğru dönüp tramola ile dolanırım",
+        "Hızlıca kavança atarım, çabuk biter",
+        "Yelkeni açık bırakıp dümeni kırarım",
+        "Acemileri bumbayı tutmaya yollarım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Uzun yol, güvenli yol. Rüzgâr üstüne dönüp tramola atınca bumba yelken **boşken** geçer. Ustalar da sert havada bunu yapar."
       }
      ]
     }
@@ -700,63 +1058,66 @@
   {
    "id": "u3",
    "title": "Bölüm 3: Gerçek deniz",
-   "desc": "Ani rüzgâr, yol hakkı, kazazede, tam parkur",
+   "desc": "Ani rüzgâr, yol hakkı, kurtarma",
    "lessons": [
     {
-     "id": "bora",
-     "title": "Ani rüzgâr",
+     "id": "yol",
+     "title": "Ani rüzgâr ve kalabalık",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Koyu su geliyor",
-       "w": "ykfig",
-       "fig": "gust",
-       "b": "Rüzgâr düzgün esmez. **Ani rüzgâr** (ani rüzgâr) suyun üstünde koyu, kırışık bir leke olarak yaklaşır; birkaç saniye önceden görülür."
-      },
-      {
-       "t": "info",
-       "h": "Kuvvet karesiyle büyür",
-       "w": "ykfig",
-       "fig": "force",
-       "b": "Yelkendeki kuvvet rüzgâr hızının **karesiyle** büyür: rüzgâr iki katına çıkınca kuvvet dört katına çıkar. Tekne birden yatar."
-      },
-      {
-       "t": "info",
-       "h": "Ani rüzgâr gelince",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "İskotayı laçka et",
-          "s": "yelken biraz titresin, güç boşalsın"
-         },
-         {
-          "t": "Ya da biraz orsa et",
-          "s": "rüzgâra doğru dön"
-         },
-         {
-          "t": "Ağırlığını rüzgâr üstüne ver"
-         },
-         {
-          "t": "Geçince yeniden çek"
+       "beats": [
+        {
+         "b": "Suda koyu, kırışık bir leke yaklaşıyor: orada rüzgâr **daha sert**. Birkaç saniyen var. Denizi okumak budur.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "koyu": 0.4
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 215,
+           "yon": 50,
+           "s": 1.1,
+           "hiz": 1
+          }
          }
-        ]
-       },
-       "b": "Hava sertleşecekse denize çıkmadan **camadan vur**: yelkeni küçült."
-      },
-      {
-       "t": "estimate",
-       "q": "Ani rüzgârda rüzgâr 10 knottan 15 knota çıktı. Yelkendeki kuvvet kaç katına çıkar?",
-       "min": 1,
-       "max": 4,
-       "step": 0.05,
-       "answer": 2.25,
-       "tol": 0.15,
-       "unit": "kat",
-       "ex": "(15 ÷ 10)² = 2,25. Rüzgâr yüzde 50 arttı, kuvvet iki katından fazla. Rüzgâra göre yelken alanı seçmenin nedeni bu."
+        },
+        {
+         "b": "Rüzgâr **iki katına** çıkınca yelkendeki kuvvet **dört katına** çıkar. 10’dan 15 knota çıkış, iki kattan fazlasıdır.",
+         "a": {
+          "d": {
+           "koyu": 1.6
+          },
+          "y": {
+           "k": "yazi",
+           "x": 395,
+           "y": 120,
+           "t": "2 kat rüzgâr\n4 kat kuvvet",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Tekne yatmaya başlarsa: iskotayı **bırak**. Yelken titrer, güç boşalır, tekne doğrulur. Sonra yavaşça yeniden çek.",
+         "a": {
+          "a": {
+           "ayar": 1
+          },
+          "y": {
+           "t": "bırak!"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -780,76 +1141,86 @@
         "noease",
         "direct"
        ],
-       "q": "Ani rüzgârlı orsa",
-       "b": "Rüzgâr üstündeki şamandıraya git. Arada koyu su gelecek: yatma göstergesini izle, 40°’yi geçerse devrilirsin.",
+       "q": "Koyu suyu bekle",
+       "b": "Şamandıraya giderken üstüne ani rüzgârlar gelecek. Geleni **gör**, iskotayı hazır tut.",
        "tip": "Koyu su gelince iskotayı hemen laçka et; rüzgâr geçince yeniden çek.",
        "ex": "Ani rüzgârta yelkeni boşaltıp tekneyi dik tuttun. Biraz yavaşlamak, devrilip yeniden toparlanmaktan her zaman daha hızlıdır."
-      }
-     ]
-    },
-    {
-     "id": "yol",
-     "title": "Yol hakkı",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Motor yelkenliye yol verir",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🚤",
-         "t": "Motorlu tekne",
-         "items": [
-          "Yol verir"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "⛵",
-         "t": "Yelkenli",
-         "items": [
-          "Yol hakkı"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Motorlu tekne yelkenliye yol verir. Dar kanalda ya da manevrası kısıtlı büyük gemiye karşı ise sen uzak durursun."
       },
       {
-       "t": "info",
-       "h": "Farklı kontra",
-       "w": "ykfig",
-       "fig": "row",
-       "b": "İki yelkenli farklı kontradaysa **iskele kontra, sancak kontraya** yol verir. Kontrayı bumbadan oku: bumba sancaktaysa rüzgâr iskeleden geliyordur."
-      },
-      {
-       "t": "info",
-       "h": "Aynı kontra",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "⬆️",
-          "t": "Rüzgâr üstündeki",
-          "s": "yol verir"
-         },
-         {
-          "e": "⬇️",
-          "t": "Rüzgâr altındaki",
-          "s": "yol hakkı"
-         },
-         {
-          "e": "🏃",
-          "t": "Arkadan yetişen",
-          "s": "öndekine yol verir"
+       "t": "anlat",
+       "h": "Kim yol verir?",
+       "beats": [
+        {
+         "b": "Önce kural: rüzgâr **sağından** geliyorsa **sancak kontrasın**, soldan geliyorsa **iskele kontra**. Bumban hep öbür yandadır.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 130,
+           "y": 150,
+           "yon": -50,
+           "s": 1.1,
+           "t": "sancak kontra"
+          },
+          "b": {
+           "k": "tekne",
+           "x": 350,
+           "y": 150,
+           "yon": 50,
+           "s": 1.1,
+           "t": "iskele kontra"
+          }
          }
-        ]
-       },
-       "b": "Aynı kontradaysalar rüzgâr üstündeki yol verir. Arkadan yetişen her zaman öndekine yol verir."
+        },
+        {
+         "b": "Yollar kesişirse **iskele kontra, sancak kontraya** yol verir. Karşıdakinin bumbasına bak: kime ait olduğunu o söyler.",
+         "a": {
+          "a": {
+           "x": 350,
+           "y": 190,
+           "t": "yol hakkı"
+          },
+          "b": {
+           "x": 130,
+           "y": 190,
+           "t": "yol verir"
+          }
+         }
+        },
+        {
+         "b": "İkisi de **aynı** kontradaysa **rüzgâr üstündeki** yol verir: rüzgârı o keser, manevra yeri de onda.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 250,
+           "y": 70,
+           "yon": 95,
+           "s": 0.95,
+           "t": "üstte: yol verir"
+          },
+          "b": {
+           "k": "tekne",
+           "x": 290,
+           "y": 185,
+           "yon": 85,
+           "s": 0.95,
+           "t": "altta: yol hakkı"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "ykpic",
@@ -892,44 +1263,6 @@
        "mode": "rule",
        "B": [
         {
-         "x": 0,
-         "y": -60,
-         "h": 0,
-         "k": "motor"
-        },
-        {
-         "x": -70,
-         "y": 10,
-         "h": 90
-        }
-       ],
-       "q": "Motorlu tekne ve yelkenli",
-       "ex": "Açık denizde motorlu tekne yelkenliye yol verir. Ama yelkenli de kural uğruna çarpışmaya gitmez."
-      },
-      {
-       "t": "ykpic",
-       "mode": "rule",
-       "B": [
-        {
-         "x": -40,
-         "y": -45,
-         "h": -60,
-         "lx": -18
-        },
-        {
-         "x": 30,
-         "y": 40,
-         "h": -130
-        }
-       ],
-       "q": "İkisi de sancak kontra",
-       "ex": "İkisinin de rüzgârı sancaktan geliyor. B rüzgâr üstünde (yukarıda): B yol verir."
-      },
-      {
-       "t": "ykpic",
-       "mode": "rule",
-       "B": [
-        {
          "x": -45,
          "y": 30,
          "h": 160
@@ -944,54 +1277,105 @@
        "ex": "A’nın bumbası sancakta, yani rüzgâr iskeleden geliyor: iskele kontra. Pupaya yakın giderken bile kural aynı: A yol verir."
       },
       {
-       "t": "info",
-       "h": "Kural sende olsa da",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "⚠️",
-        "t": "Yol hakkı çarpma hakkı değildir",
-        "s": "erken ve belirgin davran"
-       },
-       "b": "Karşıdaki seni görmeyebilir ya da kuralı bilmeyebilir; büyük gemi dönemez, duramaz. Yol verirken rotanı erken ve açıkça değiştir."
+       "t": "mcq",
+       "q": "Yol hakkı sende. Karşıdaki tekne yaklaşıyor, hiç yön değiştirmiyor; dümencisi telefonuna bakıyor. Ne yaparsın?",
+       "o": [
+        "Seslenir, erkenden belirgin biçimde kaçarım",
+        "Yoluma devam ederim: kural benden yana",
+        "Son anda dönmek için beklerim",
+        "Biraz hızlanıp önünden geçerim"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Yol hakkı, **çarpma hakkı değildir**. Kurallar da son sözü buna bırakır: çatışmayı önlemek herkesin görevi. Kocaman gemiler ise dar geçitte sana hiç yol veremez."
       }
      ]
     },
     {
      "id": "kazazede",
-     "title": "Denize adam düştü",
+     "title": "Gerçek denizde bir gün",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Denize adam düştü",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Bağır",
-          "s": "“Denize adam düştü!”"
-         },
-         {
-          "t": "Can simidi at",
-          "s": "ya da yüzen herhangi bir şey"
-         },
-         {
-          "t": "Birini göstermekle görevlendir",
-          "s": "dalgada baş bir an kaybolur"
+       "beats": [
+        {
+         "b": "**Bağır**, yüzen bir şey at, bir kişi **gözünü ondan ayırmasın** ve koluyla göstersin. Dalgada bir baş on saniyede kaybolur.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 330,
+           "y": 130,
+           "yon": 90,
+           "s": 1.1,
+           "hiz": 1
+          },
+          "h": {
+           "k": "halka",
+           "x": 130,
+           "y": 170,
+           "w": 14,
+           "h": 7,
+           "c": "#ff4a3a"
+          },
+          "k": {
+           "k": "daire",
+           "x": 130,
+           "y": 170,
+           "w": 6,
+           "c": "#f3c9a0"
+          }
          }
-        ]
-       },
-       "b": "Biri denize düşerse ilk saniyelerde tek iş var: onu gözden kaybetmemek."
-      },
-      {
-       "t": "info",
-       "h": "Yanına nasıl durulur?",
-       "w": "ykfig",
-       "fig": "mob",
-       "b": "Kazazedenin **rüzgâr altına** geç ve ona **dar apazla** yaklaş. Son metrelerde iskotayı tamamen bırak: yelken boşalır, tekne yanında durur. Pupadan gelirsen rüzgâr seni iter, üstünden geçersin."
+        },
+        {
+         "b": "Dönüşte ona **rüzgâr altından** yaklaş ve son metrelerde iskotayı **bırak**. Yelken boşalır, tekne yanında durur.",
+         "a": {
+          "a": {
+           "x": 235,
+           "y": 190,
+           "yon": -48,
+           "hiz": 0,
+           "ayar": 1
+          },
+          "h": {
+           "x": 185,
+           "y": 125
+          },
+          "k": {
+           "x": 185,
+           "y": 125
+          }
+         }
+        },
+        {
+         "b": "Rüzgâr üstünden gelirsen tekne üstüne **sürüklenir** ve yelken boşalmaz. Hızla geçip gidersin.",
+         "a": {
+          "a": {
+           "x": 185,
+           "y": 62,
+           "yon": 170,
+           "ayar": 0,
+           "hiz": 0
+          },
+          "y": {
+           "k": "yazi",
+           "x": 330,
+           "y": 80,
+           "t": "✗ üstüne sürüklenir",
+           "z1": 17,
+           "c": "#ffb0a0"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "yksail",
@@ -1011,48 +1395,138 @@
        "need": [
         "nostop"
        ],
-       "q": "Kazazede arkada kaldı",
-       "b": "Biri tam şimdi düştü, kıçta kaldı. Dön ve yanında dur: 7 m içinde, neredeyse durmuş.",
+       "q": "Dön ve al",
+       "b": "Kazazede arkanda. Dolan, **rüzgâr altından** yaklaş, yanında **dur**.",
        "tip": "Kazazedenin rüzgâr altına geç, dar apazla yaklaş, 20 m kala iskotayı tamamen laçka et.",
        "ex": "Yelken boşaldı, tekne yanında durdu. Gerçekte kazazedeyi rüzgâr altı tarafından teknenin içine alırsın."
       },
       {
-       "t": "yksail",
-       "task": "mob",
-       "p0": [
-        0,
-        0
-       ],
-       "h0": 170,
-       "v0": 3,
-       "sh0": 80,
-       "p": [
-        25,
-        70
-       ],
-       "T": 140,
-       "need": [
-        "nostop"
-       ],
-       "q": "Kazazede rüzgâr üstünde",
-       "b": "Bu kez kazazede rüzgâr üstünde kaldı. Orsa git, rüzgâr altından yaklaş.",
-       "tip": "Kazazedenin rüzgâr altına geç ve dar apazla yaklaş. Son metrelerde iskotayı tamamen laçka et.",
-       "ex": "Rüzgâr altından yaklaşınca yelkeni boşaltıp durabildin. Gerçek hayatta bunu sakin havada can simidiyle defalarca prova edersin."
-      }
-     ]
-    },
-    {
-     "id": "parkur",
-     "title": "Tam parkur",
-     "tag": "Yap",
-     "mins": 10,
-     "steps": [
+       "t": "anlat",
+       "h": "Bizim denizin huyu",
+       "beats": [
+        {
+         "b": "**Poyraz** kuzeydoğudan eser: serin, düzgün, yazın Marmara’nın her günkü rüzgârı. **Lodos** güneybatıdan: ılık, dengesiz, **sert dalgalı**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 180,
+           "h": 80,
+           "t": "poyraz\nkuzeydoğu",
+           "c": "#cfe6f5",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 180,
+           "h": 80,
+           "t": "lodos\ngüneybatı",
+           "c": "#f5d2b0",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Ege’de yazın **meltem**: öğlene doğru başlar, ikindide coşar, akşam diner. Acemi için en iyi saat **sabahtır**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 100,
+           "y": 220,
+           "h": 30,
+           "w": 70,
+           "c": "#7db4d6",
+           "t": "sabah"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 100,
+           "w": 70,
+           "c": "#5a94c0",
+           "t": "öğle"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 220,
+           "h": 165,
+           "w": 70,
+           "c": "#2f6a9a",
+           "t": "ikindi"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
       {
-       "t": "info",
-       "h": "Üç şamandıra",
-       "w": "ykfig",
-       "fig": "course",
-       "b": "Yarış parkurları çoğunlukla üç koldan oluşur: rüzgâr üstü (orsa ve tramola), apaz (en hızlı açı) ve rüzgâr altı (kontrollü kavança). Arada ani rüzgâr gelecek."
+       "t": "karar",
+       "h": "Çıkalım mı?",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Sabah 10",
+         "b": "Kiralık küçük tekne, sen ve bir arkadaşın. Hava pırıl pırıl, deniz çarşaf. Tahminde “öğleden sonra güneybatıdan 25 knot” yazıyor.",
+         "a": {
+          "d": {
+           "k": "deniz",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "tekne",
+           "x": 240,
+           "y": 150,
+           "yon": 90,
+           "s": 1.3
+          }
+         },
+         "o": [
+          [
+           "Çıkarız, 12’de dönmek üzere",
+           "11.40’ta kıyıdaydınız. 13.00’te deniz köpürüyordu."
+          ],
+          [
+           "Çıkarız, hava bozarsa döneriz",
+           "Bozduğunda kıyıdan bir saat uzaktaydınız ve rüzgâr tam karşıdan esiyordu."
+          ],
+          [
+           "Bugün kalır, başka gün geliriz",
+           "Bir gün kaybettiniz. Hiç kimse pişman olmadı."
+          ]
+         ]
+        },
+        {
+         "z": "Can yeleği",
+         "b": "Arkadaşın “iyi yüzerim, terletir” diyor.",
+         "a": {
+          "a": {
+           "yon": 60
+          }
+         },
+         "o": [
+          [
+           "O takmasa da olur, ben takarım",
+           "Bumba başına çarptı, sersemledi. İyi yüzücü ama baygın yüzülmez.",
+           "son",
+           "Yüzmek yetmez"
+          ],
+          [
+           "Yelek takılmadan iskeleden ayrılmam",
+           "Söylendi, taktı. Öğlen unutmuştu bile.",
+           "son",
+           "Kaptan sensin"
+          ]
+         ]
+        }
+       ],
+       "ex": "Denizde en büyük beceri manevra değil, **karada verilen karar**. Eğitimi bir kulüpte al: Optimist ya da ILCA ile başlatırlar."
       },
       {
        "t": "yksail",
@@ -1086,66 +1560,10 @@
         "noease",
         "loose"
        ],
-       "q": "Üçgen parkur",
-       "b": "Sırayla 1, 2, 3. Kontrolsüz kavança ve devrilme parkuru bitirir.",
+       "q": "Son sınav: tam parkur",
+       "b": "Önce rüzgâra karşı zikzak, sonra apaz, sonra kavança. Arada ani rüzgâr da var. Bütün bir hafta, tek parkurda.",
        "tip": "Rüzgâr üstüne zikzakla git, ani rüzgârta laçka et, kavançadan önce iskotayı çek.",
        "ex": "Parkuru bitirdin: tramola, iskota ayarı, ani rüzgâr ve kavança bir arada."
-      },
-      {
-       "t": "info",
-       "h": "Gerçek denize",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🏫",
-          "t": "Kulüpte başla",
-          "s": "Optimist, Laser, Hobie Cat"
-         },
-         {
-          "e": "🦺",
-          "t": "Can yeleği",
-          "s": "her zaman"
-         },
-         {
-          "e": "🌬️",
-          "t": "Hava",
-          "s": "başlarken 4 bofor üstü zor"
-         },
-         {
-          "e": "📄",
-          "t": "Belge",
-          "s": "Amatör Denizci Belgesi"
-         }
-        ]
-       },
-       "b": "Simülatör yelkenin mantığını öğretir; denizde akıntı, dalga ve ön yelken (flok) da işin içine girer. Yelken kulüpleri sakin havada küçük teknelerle ders verir."
-      },
-      {
-       "t": "info",
-       "h": "Denize çıkmadan önce",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🌊",
-         "t": "Marmara’da lodos",
-         "items": [
-          "Sert ve dalgalı"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "☀️",
-         "t": "Ege’de meltem",
-         "items": [
-          "Yazın öğleden sonra güçlenir"
-         ],
-         "tone": "warn"
-        }
-       },
-       "b": "Türkiye’de özel tekne kullanmak için genellikle Amatör Denizci Belgesi istenir. Güncel kuralları liman başkanlığından öğren."
       }
      ]
     }

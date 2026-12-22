@@ -53,8 +53,8 @@ isik=D('isik','Işık ve serinlik',9,
   T('Işık azsa bitki ona **uzanır**: ince, uzun, seyrek. LED’i yaklaştır (çoğu ev lambasında **20–30 santim**), yaprak ucu yanıyorsa uzaklaştır.',yeni=1,a=hd(130,s=0.8,uzun=1,yc='#8fbf6a',b=0.8,t='uzuyor'),b=hd(350,s=0.8,hava=1,t='tombul'))),
  eski('isik2',q='İnce uzun fideler',b='Pencere kenarında duruyorlar. 12 günde bitkileri **75 grama** çıkar.'),
  A('Tankı gölgede tut',
-  T('Suya ışık girerse içinde **yosun** büyür: besinini yer, oksijenini tüketir, kokar. O yüzden tank **ışık geçirmez** olmalı.',a=hd(240,s=1.1,yc='#8fbf6a'),y=Y(420,120,'yeşil su\n= yosun',19,YS)),
-  T('Yazın bir de **ısı** var. Dışı beyaz ya da folyo kaplı tank serin kalır. Çok sıcak günde içine **donmuş su şişesi** bırak; eriyen su tanka karışmaz.',y=dict(t='donmuş şişe',c=MV))),
+  T('Suya ışık girerse içinde **yosun** büyür: besinini yer, oksijenini tüketir, kokar. O yüzden tank **ışık geçirmez** olmalı.',a=hd(240,s=1.1,yc='#8fbf6a',suc='#8fc07a'),y=Y(420,120,'yeşil su\n= yosun',19,YS)),
+  T('Yazın bir de **ısı** var. Dışı beyaz ya da folyo kaplı tank serin kalır. Çok sıcak günde içine **donmuş su şişesi** bırak; eriyen su tanka karışmaz.',a=dict(suc='#9fd0ea',yc='#3f9e3a'),b=ob('kutu',205,190,w=24,h=54,t='',c='#eaf6ff'),y=dict(t='donmuş şişe',c=MV))),
  eski('isik4',q='Sıcak hafta',b='Hava dalgası: su 28 derece. 9 gün boyunca kökleri koru.'),
  S('Tankın kenarları ve hava hortumu yeşermiş, su hafif kokuyor. Marullar şimdilik iyi. Ne yaparsın?',['Boşaltıp fırçalar, tankı ışık geçirmez yaparım','Çamaşır suyu ekler, bitkiyi içinde bırakırım','Besini artırırım: yosun payını alsın','Bırakırım: yeşil, sağlıklı demektir'],'Yosunun tek ihtiyacı **ışık**. Işığı kes, temizle, çözeltiyi tazele. Şeffaf kutu kullanıyorsan dışını folyo ya da koyu bantla kapla.'),tag='Yap')
 

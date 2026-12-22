@@ -28,15 +28,15 @@ function hyDay(s){const f=hyF(s),g=f.nut*f.li*f.root*f.temp,K=260;
   s.V=Math.max(0,s.V-w);s.ec=s.V>0.5?Math.max(0.05,salt/s.V):s.ec;
   s.ph=Math.min(8.2,s.ph+0.04+0.07*Math.min(1.5,s.B/120));s.age++;s.d++;s.g=g;return s;}
 function hySym(s){const f=hyF(s),out=[];
-  if(s.rot>0.25)out.push(['rot','Kökler kahverengi, kaygan, kötü kokulu: kök çürüklüğü.']);
-  if(f.lvl<0.35)out.push(['dry','Su seviyesi kök uçlarının altına indi: kökler kuruyor.']);
-  if(s.ph>6.8)out.push(['phhi','Yeni yapraklar sararıyor, damarlar yeşil kalıyor: demir alınamıyor.']);
-  if(s.ph<5.0)out.push(['phlo','Kök uçları kararıyor, yaprak kenarlarında lekeler.']);
-  if(s.ec>2.3)out.push(['echi','Yaprak uçları kahverengi, kavrulmuş; bitki solgun.']);
+  if(s.rot>0.25)out.push(['rot','Kökler kahverengi, elinde kayıyor, kötü kokuyor.']);
+  if(f.lvl<0.35)out.push(['dry','Kök uçları suya değmiyor, yapraklar pörsük.']);
+  if(s.ph>6.8)out.push(['phhi','En üstteki yeni yapraklar sararıyor ama damarları yeşil.']);
+  if(s.ph<5.0)out.push(['phlo','Kök uçları kısa ve koyu, yaprak kenarlarında lekeler var.']);
+  if(s.ec>2.3)out.push(['echi','Yaprak uçları kahverengi ve kuru, bitki solgun.']);
   if(s.ec<0.55)out.push(['eclo','Bütün bitki soluk; önce yaşlı alt yapraklar sararıyor.']);
-  if(f.li<0.6)out.push(['dark','Gövde uzuyor, yapraklar seyrek ve ince: ışık az.']);
-  if(f.temp<0.8&&s.rot<=0.25)out.push(['hot','Su ılık: bitki öğlen pörsüyor.']);
-  if(f.ab<0.7)out.push(['ab','A ve B dengesiz: bir besin grubu eksik kalıyor.']);
+  if(f.li<0.6)out.push(['dark','Gövde ince uzun, yapraklar seyrek.']);
+  if(f.temp<0.8&&s.rot<=0.25)out.push(['hot','Bitki öğlenleri pörsüyor, akşam toparlanıyor.']);
+  if(f.ab<0.7)out.push(['ab','Yeni yapraklar buruşuk ve lekeli çıkıyor.']);
   return out;}
 function hyAct(s,a,v){v=v??1;
   if(a==='A'||a==='B'){const k=a==='A'?'a':'b';s[k]+=v;s.ec+=0.3*v/Math.max(1,s.V);s.ph=Math.max(5.9,s.ph-0.5*v/Math.max(1,s.V));}
@@ -102,3 +102,9 @@ R.hydro=function(s){const id=++HYSID,mode=s.mode||'run',step=s.step||3,G=s.goal|
   s._auto=()=>{if(mode==='mix'){hyAuto(st,G.ec?(G.ec[0]+G.ec[1])/2:1.3);draw();judge();return;}while(!won&&st.d<s.days){hyAuto(st,s.ecT);adv();}};
   draw();start();};
 HERO.hydro={html:()=>`<div class="hhy">${hySvg(Object.assign(hyNew(),{B:120}))}</div>`,bind:()=>{}};
+/* hidro: a tank cut open. su 0..1 level, hava 1 bubbles, b plant size 0.3..1.4, kc root colour, yc leaf colour, tip 1 burnt tips, uzun 1 leggy, kapak 0 no lid */
+ACT.hidro=(x,a)=>{const w=190,h=110,su=a.su??0.85,b=a.b??1,K=a.T||0,yc=a.yc||'#3f9e3a';aR(x,-w/2,-h,w,h,8,'#dfe6ea');const wy=-h*su+4;aR(x,-w/2+6,wy,w-12,-wy-6,4,a.suc||'#9fd0ea');if(a.hava)for(let i=0;i<12;i++){const u=(K*0.35+i/12)%1;aE(x,'rgba(255,255,255,.85)',-w/2+20+(i*37)%(w-40),-8+u*(wy+10),2+i%3);}if(a.hava)aR(x,-34,-12,68,7,3,'#5b656c');
+  if(a.kapak!==0)aR(x,-w/2-6,-h-9,w+12,12,4,'#f3f1ea');for(let i=-3;i<=3;i++){x.strokeStyle=a.kc||'#f6f2e2';x.lineWidth=3.4;x.lineCap='round';x.beginPath();x.moveTo(i*3,-h+4);x.bezierCurveTo(i*9,-h+30*b,i*4+Math.sin(K*1.3+i)*3,-h+50*b,i*10+Math.sin(K*1.1+i)*4,-h+(66+Math.abs(i%2)*12)*Math.min(1.15,b));x.stroke();}
+  const s=b,uz=a.uzun?26:0;if(uz)aR(x,-3,-h-9-uz-8,6,uz+10,3,'#9cc47a');for(const [g,l] of [[-78,46],[78,46],[-48,54],[48,54],[-18,52],[18,52],[0,44]]){x.save();x.translate(0,-h-6-uz);x.rotate(g*Math.PI/180);x.scale(s*(uz?0.75:1),s*(uz?0.8:1));aE(x,yc,0,-l*0.6,uz?8:14,l*0.55);aL(x,'rgba(255,255,255,.35)',2,[[0,-6],[0,-l]]);if(a.tip)aE(x,'#7a4a22',0,-l*1.08,7,5);x.restore();}if(a.t)aT(x,a.t,0,24,15);};
+/* yaprak: one leaf close up. tur saglam | damar (yellow between green veins) | soluk (all pale) | uc (burnt edge) */
+ACT.yaprak=(x,a)=>{const k=a.tur||'saglam',c=k==='damar'?'#d9d84a':k==='soluk'?'#c9d58a':'#4aa043',v=k==='damar'?'#3f8a35':k==='soluk'?'#b3c072':'#357a30';x.fillStyle=c;x.beginPath();x.moveTo(0,52);x.bezierCurveTo(-52,30,-46,-40,0,-58);x.bezierCurveTo(46,-40,52,30,0,52);x.fill();if(k==='uc'){x.save();x.clip();aE(x,'#7a4a22',0,-62,44,26);aE(x,'#7a4a22',-46,0,12,40);aE(x,'#7a4a22',46,0,12,40);x.restore();}aL(x,v,5,[[0,70],[0,-46]]);for(const y of [-24,-4,16,34])for(const s of [-1,1])aL(x,v,3,[[0,y+8],[s*(28-Math.abs(y)*0.25),y-10]]);if(a.t)aT(x,a.t,0,92,a.z1||15);};

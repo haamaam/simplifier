@@ -1,0 +1,228 @@
+{
+ "kok3": {
+  "t": "hydro",
+  "q": "Kökler kararmaya başladı. Kurtar.",
+  "b": "Pompa bir haftadır kapalı, su ılık. 6 gün içinde kökler toparlanmalı. **3 gün ilerle** ile zamanı ilerlet.",
+  "st": {
+   "ec": 1.3,
+   "ph": 5.9,
+   "a": 35,
+   "b": 35,
+   "air": false,
+   "T": 25,
+   "B": 60,
+   "rot": 0.32
+  },
+  "days": 6,
+  "allow": [
+   "air",
+   "cool"
+  ],
+  "goal": {
+   "rot": 0.25,
+   "ok": true
+  },
+  "ex": "Pompa ile su oksijen alır; serin su da daha çok oksijen tutar. Çürük yeni beyaz köklerle yer değiştirdi."
+ },
+ "cozelti4": {
+  "t": "hydro",
+  "mode": "mix",
+  "q": "Marul tankını hazırla",
+  "b": "20 litre musluk suyu. Hedef: **EC 1,1–1,4**, **pH 5,6–6,2**, A ve B eşit.",
+  "st": {},
+  "goal": {
+   "ec": [
+    1.1,
+    1.4
+   ],
+   "ph": [
+    5.6,
+    6.2
+   ],
+   "ab": true
+  },
+  "allow": [
+   "A",
+   "B",
+   "dn",
+   "up",
+   "w",
+   "fresh"
+  ],
+  "ex": "Etiketlerdeki ml/L değeri bir başlangıç. Asıl ölçü EC metresi: musluk suyu bölgeden bölgeye değişir."
+ },
+ "cozelti6": {
+  "t": "hydro",
+  "mode": "mix",
+  "q": "Domates tankı",
+  "b": "Meyve veren bitkiler daha tuzlu çözelti ister. 20 L, hedef **EC 2,0–2,5**, **pH 5,8–6,3**.",
+  "st": {},
+  "goal": {
+   "ec": [
+    2,
+    2.5
+   ],
+   "ph": [
+    5.8,
+    6.3
+   ],
+   "ab": true
+  },
+  "allow": [
+   "A",
+   "B",
+   "dn",
+   "up",
+   "w",
+   "fresh"
+  ],
+  "ex": "Marul yaprak verir, düşük EC ile yetinir. Domates, biber, çilek meyve için daha çok potasyum ve kalsiyum çeker: EC 2–3."
+ },
+ "ph1": {
+  "t": "hydro",
+  "q": "Sararmanın sebebini bul ve düzelt",
+  "b": "Göstergeler gizli: her birine dokunarak ölç. 6 gün içinde yeni yapraklar yeşermeli.",
+  "st": {
+   "ec": 1.3,
+   "ph": 7.4,
+   "a": 35,
+   "b": 35,
+   "B": 80
+  },
+  "hide": true,
+  "days": 6,
+  "goal": {
+   "ok": true
+  },
+  "ex": "Ölçmeden tahmin, çoğu zaman yanlış ilaç. Besin ekleseydin EC yükselir, sorun sürerdi."
+ },
+ "ph3": {
+  "t": "hydro",
+  "q": "Aşırı düzeltme",
+  "b": "Biri pH düşürücüyü bol koymuş. Kök uçları kararıyor. 6 günde toparla.",
+  "st": {
+   "ec": 1.3,
+   "ph": 4,
+   "a": 35,
+   "b": 35,
+   "B": 70
+  },
+  "hide": true,
+  "days": 6,
+  "goal": {
+   "ok": true
+  },
+  "ex": "pH yükseltici (potasyum hidroksit) de güçlüdür: ml ml, ölçerek."
+ },
+ "ec1": {
+  "t": "hydro",
+  "q": "Yaprak uçları yanıyor",
+  "b": "Tatile gidip döndün. 6 günde yanığı durdur.",
+  "st": {
+   "ec": 2.7,
+   "ph": 6,
+   "V": 13,
+   "a": 35,
+   "b": 35,
+   "B": 130
+  },
+  "hide": true,
+  "days": 6,
+  "goal": {
+   "ok": true
+  },
+  "ex": "Yüksek EC kökten su çekilmesini zorlaştırır. Marulda uç yanığı çoğunlukla genç yapraklara kalsiyum yetişmemesidir; yüksek EC ve sıcak, durgun hava bunu hızlandırır."
+ },
+ "ec2": {
+  "t": "hydro",
+  "q": "Soluk marullar",
+  "b": "Komşunun tankı. Bitkiler soluk, alt yapraklar sararıyor. 6 günde toparla.",
+  "st": {
+   "ec": 0.45,
+   "ph": 6,
+   "a": 10,
+   "b": 10,
+   "B": 90
+  },
+  "hide": true,
+  "days": 6,
+  "goal": {
+   "ok": true
+  },
+  "ex": "Aç bitki önce yaşlı yapraklardaki azotu yeni yapraklara taşır: sararma alttan başlar. pH sorununda ise üstten."
+ },
+ "isik2": {
+  "t": "hydro",
+  "q": "Cılız fideler",
+  "b": "Pencere kenarında, ışık günde 8 saat. 12 günde fideleri **75 g**’a çıkar.",
+  "st": {
+   "ec": 1.3,
+   "ph": 5.9,
+   "a": 35,
+   "b": 35,
+   "light": 8,
+   "B": 20
+  },
+  "days": 12,
+  "goal": {
+   "g": 75,
+   "ok": true
+  },
+  "allow": [
+   "light",
+   "A",
+   "B",
+   "dn",
+   "up",
+   "w"
+  ],
+  "ecT": 1.3,
+  "ex": "Işık süresini 8’den 16 saate çıkarmak büyümeyi neredeyse ikiye katlar. 18 saatten sonra kazanç azalır."
+ },
+ "isik4": {
+  "t": "hydro",
+  "q": "Sıcak hafta",
+  "b": "Hava dalgası: su 28 °C. 9 gün boyunca kökleri koru.",
+  "st": {
+   "ec": 1.3,
+   "ph": 5.9,
+   "a": 35,
+   "b": 35,
+   "T": 28,
+   "B": 100,
+   "air": false
+  },
+  "days": 9,
+  "goal": {
+   "rot": 0.15,
+   "ok": true
+  },
+  "ex": "Hava + serinlik birlikte: pompa tek başına sıcak suyu kurtarmaya yetmeyebilir."
+ },
+ "sezon2": {
+  "t": "hydro",
+  "q": "Sezon: 35 gün",
+  "b": "Fideler yeni dikildi; çözelti hazır.",
+  "st": {
+   "ec": 1.3,
+   "ph": 5.9,
+   "a": 35,
+   "b": 35,
+   "B": 3
+  },
+  "days": 35,
+  "ev": {
+   "20": {
+    "T": 28
+   }
+  },
+  "evt": {
+   "20": "Hava dalgası geldi: su 28 °C’ye çıktı."
+  },
+  "goal": {
+   "g": 200,
+   "rot": 0.2
+  },
+  "ex": "Ticari seralar da aynısını yapar: düzenli ölçüm, küçük düzeltmeler. Hidroponikte bitkiyi değil suyu yönetirsin."
+ }
+}
