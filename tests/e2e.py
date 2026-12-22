@@ -77,7 +77,7 @@ def answer(pg, s):
         click('#main')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
-    elif t in ('dokus', 'kavur', 'cek', 'usta', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick'):
+    elif t in ('dokus', 'kavur', 'cek', 'usta', 'karisim', 'gzroute', 'gzform', 'mnstmt', 'mncut', 'mnspread', 'fmsort', 'ckmilk', 'syflow', 'sycost', 'systeam', 'pqgrid', 'pqtree', 'phchat', 'otads', 'vbgrow', 'vbport', 'vbwage', 'bblev', 'bbrun', 'kgout', 'kgpis', 'kgtrick'):
         pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         if 'good' not in (pg.get_attribute('#bar', 'class') or ''): raise Exception(t + ' geçmedi: ' + pg.inner_text('#bar')[:160].replace('\n', ' '))
         click('#main')
