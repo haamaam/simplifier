@@ -1,7 +1,7 @@
 {
  "id": "kup",
  "title": "Rubik küp",
- "sub": "Telefonda çevrilebilen bir küple yeni başlayan yöntemini katman katman öğren: beyaz artı, köşeler, orta katman, sarı artı ve son köşeler. Her adımda gerçek bir karışık küp seni bekliyor.",
+ "sub": "Parmağınla çevirdiğin bir küp, gerçek karışıklıklar ve nedenini söyleyen bir koç. Kat kat ilerleyip baştan sona çözüyorsun; sonra elindeki küpün renklerini gir, onu da çözün.",
  "cat": "zihin",
  "icon": "🧊",
  "theme": "kirmizi",
@@ -9,154 +9,415 @@
  "flag": true,
  "review": [
   {
-   "k": "Merkezler sabit",
-   "v": "Merkez parçalar yer değiştirmez: her yüzün rengini merkezi belirler."
+   "k": "Merkezler",
+   "v": "Yerinden oynamaz; yüzün rengini merkez söyler. Bir parçanın evi, renklerinin merkezlerinin buluştuğu yerdir."
   },
   {
    "k": "Hamle dili",
-   "v": "R sağ yüzü, o yüze bakarken saat yönünde çevirir. R’ ters yönde, R2 iki kez."
+   "v": "R sağ, L sol, U üst, D alt, F ön, B arka: karşıdan bakıp saat yönünde. R’ ters, R2 yarım tur. y küpün tamamı."
   },
   {
-   "k": "Sağ el",
-   "v": "R U R’ U’: köşeleri yerine sokar; 6 kez yapınca küp başa döner."
+   "k": "Papatya ve artı",
+   "v": "Beyaz kenarları sarının çevresine topla. Yan rengi merkeziyle eşle, o yüzü iki kez çevir."
   },
   {
-   "k": "Orta katman",
-   "v": "Sağa: U R U’ R’ U’ F’ U F. Sola: U’ L’ U L U F U’ F’."
+   "k": "Alt kat",
+   "v": "Beyaz köşeyi evinin üstüne getir; R U R’ U’, oturana kadar."
+  },
+  {
+   "k": "Orta kat",
+   "v": "Sağa: U R U’ R’ U’ F’ U F. Sola: U’ L’ U L U F U’ F’. Üst renk yönü söyler."
   },
   {
    "k": "Sarı artı",
-   "v": "F R U R’ U’ F’: nokta → L → çizgi → artı."
+   "v": "F R U R’ U’ F’. Yatık çizgi bir kez; kolları arka ve solda L iki kez."
   },
   {
-   "k": "Son köşeler",
-   "v": "R’ D’ R D tekrar et; alt katman bozulur, köşe dönünce kendiliğinden düzelir. Sadece U ile sonraki köşeye geç."
+   "k": "Sarı kenarlar",
+   "v": "Uyan ikisi arkada ve sağda: R U R’ U R U2 R’ U."
+  },
+  {
+   "k": "Köşeler",
+   "v": "Yer: U R U’ L’ U R’ U’ L. Yön: R’ D’ R D, sarı yukarı bakana kadar; sonra yalnız U ile sıradaki."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Küpü tanı",
-   "desc": "Parçalar ve hamle dili",
+   "title": "Küpü tanı",
+   "desc": "Parçalar ve hamlelerin dili",
    "lessons": [
     {
      "id": "tani",
-     "title": "Parçalar",
+     "title": "Yirmi altı parça",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Merkezler yerinde kalır",
-       "w": "kfig",
-       "setup": "R U F' L D2 B",
-       "both": 1,
-       "b": "Küp karışık ama her yüzün ortasındaki **merkez** yerinde: beyaz altta, sarı üstte, yeşil önde. Merkez hiçbir hamleyle yer değiştirmez; diğer parçaları ona göre yerleştirirsin."
-      },
-      {
-       "t": "info",
-       "h": "Üç çeşit parça",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🎯",
-          "t": "6 merkez",
-          "s": "tek renk, yerinden oynamaz"
-         },
-         {
-          "e": "➖",
-          "t": "12 kenar",
-          "s": "iki renk"
-         },
-         {
-          "e": "📐",
-          "t": "8 köşe",
-          "s": "üç renk"
+       "t": "anlat",
+       "h": "Çözülmez sanılan oyuncak",
+       "beats": [
+        {
+         "b": "Budapeşte, 1974. Mimarlık hocası **Ernő Rubik**, öğrencilerine uzayı anlatmak için dönen bir küp yapar. Karıştırır. Kendi icadını çözmesi **bir aydan** uzun sürer.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 300,
+           "y": 140,
+           "w": 34,
+           "oy": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 90,
+           "y": 235,
+           "s": 1.25,
+           "c": "#5a4a3a",
+           "ceket": 1
+          }
          }
-        ]
-       },
-       "b": "Büyük çizim küpü üstten-önden-sağdan, küçük çizim alttan-arkadan-soldan gösterir."
+        },
+        {
+         "b": "Tam **43.252.003.274.489.856.000** farklı hâli var. Her saniye birini denesen evrenin yaşı yetmez. Rastgele çevirerek kimse çözemez.",
+         "a": {
+          "a": null,
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'",
+           "oy": "",
+           "sal": 16
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 28,
+           "t": "43 kentilyon",
+           "z1": 24,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Ama doğru sırayla herkes çözer. Bu kursun sonunda **karışık bir küpü baştan sona** çözeceksin; elinde gerçek bir küp varsa onu da.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "n": "",
+           "oy": "",
+           "sal": 16
+          },
+          "y": null
+         }
+        }
+       ]
       },
       {
-       "t": "mcq",
-       "q": "Beyaz-kırmızı kenar parçası bittiğinde nerede durur?",
-       "o": [
-        "Beyaz ve kırmızı merkezlerin arasında",
-        "Herhangi bir beyaz kenar yerinde",
-        "Kırmızı yüzün ortasında"
+       "t": "anlat",
+       "h": "Renk değil, parça",
+       "beats": [
+        {
+         "b": "Herkes küpü 54 renkli kare sanır. Aslında **26 parçadır** ve parçalar üç çeşittir. Küpü çözmek, kareleri boyamak değil, **parçaları evine götürmektir**.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 138,
+           "w": 36,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'",
+           "sal": 10
+          }
+         }
+        },
+        {
+         "b": "**Merkez**: tek renk, altı tane. İçerideki çekirdeğe vidalıdır, komşuluğu hiç değişmez. Bu yüzden yüzün rengini **merkez söyler**.",
+         "a": {
+          "k": {
+           "gri": "merkez"
+          }
+         }
+        },
+        {
+         "b": "**Kenar**: iki renk, on iki tane. Hep iki merkezin arasında durur.",
+         "a": {
+          "k": {
+           "gri": "kenar"
+          }
+         }
+        },
+        {
+         "b": "**Köşe**: üç renk, sekiz tane. Kenar asla köşe olmaz, köşe asla kenar olmaz.",
+         "a": {
+          "k": {
+           "gri": "kose"
+          }
+         }
+        },
+        {
+         "b": "Her parçanın **tek bir evi** var: renklerinin merkezlerinin buluştuğu yer. Beyaz-yeşil kenar, beyaz ile yeşil merkezin arasına aittir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 138,
+           "w": 36,
+           "n": "",
+           "pit": -27,
+           "hl": "WG"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kpev",
+       "h": "Evini bul",
+       "b": "Karışık küp. Parça **yanlış yerde**, ama merkezler sana evini söyler. Oraya dokun; görünmüyorsa arkasına bak.",
+       "tur": [
+        {
+         "tohum": 3,
+         "p": "YG"
+        },
+        {
+         "tohum": 8,
+         "p": "YGO"
+        },
+        {
+         "tohum": 12,
+         "p": "BO"
+        },
+        {
+         "tohum": 21,
+         "p": "WGR"
+        }
        ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Her parçanın tek bir yeri var: renklerinin merkezlerinin buluştuğu yer."
+       "ex": "Karışık bir küpe bakınca artık renk yığını değil, **evinden uzakta parçalar** görüyorsun. Bütün yöntem bunun üzerine kurulu."
       },
       {
-       "t": "cube",
-       "setup": "R'",
-       "sol": "R",
-       "goal": "solved",
-       "q": "Tek hamle",
-       "b": "Her tuş bir yüzü çevirir: **R** sağ, **L** sol, **U** üst, **D** alt, **F** ön, **B** arka. Kesme işaretli olan ters yöne. Küp tek hamleyle bozuldu: düzelt.",
-       "ex": "Küpü “sağ yüz bir kez çevrilmiş” olarak tanıdın."
-      },
-      {
-       "t": "cube",
-       "setup": "F U'",
-       "sol": "U F'",
-       "goal": "solved",
-       "q": "İki hamle",
-       "b": "Bu sefer iki hamleyle bozuldu. Hangi yüzlerin kaydığına bak.",
-       "hint": "Son yapılan hamleyi önce geri alırsın: önce üst (U), sonra ön (F’).",
-       "ex": "Ters sırayla geri sardın: son bozulan ilk düzelir."
+       "t": "kpcoz",
+       "h": "Çevir bakalım",
+       "b": "Bir **kareyi** parmağınla sürükle, dilimi döner. Küpün **dışından** sürüklersen bakış açın değişir. Tek hamleyle bozuldu: düzelt.",
+       "kur": "R'",
+       "koc": 0,
+       "ex": "Gerçek küpte olduğu gibi: tut ve çevir."
       }
      ]
     },
     {
      "id": "hamle",
-     "title": "Hamle dili",
+     "title": "Hamlelerin alfabesi",
      "tag": "Yap",
      "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Saat yönü neye göre?",
-       "w": "kfig",
-       "setup": "R",
-       "algo": "R",
-       "b": "**R**: sağ yüze karşıdan bakarken saat yönünde çevir. **R’** ters yön, **R2** iki kez. **y** bütün küpü çevirir, hiçbir şeyi bozmaz. Bir hamleyi geri almak için son yapılanı önce, ters yönde yaparsın."
+       "t": "anlat",
+       "h": "Altı harf yeter",
+       "beats": [
+        {
+         "b": "Bütün dünya hamleleri aynı harflerle yazar. **R** (right) sağ yüz demek: o yüze karşıdan bakıyormuş gibi **saat yönünde** çeyrek tur.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "oy": "R",
+           "harf": 1,
+           "hx": 0,
+           "hy": -118
+          }
+         }
+        },
+        {
+         "b": "Kesme işareti **ters yön**: R’. İki ise **yarım tur**: R2.",
+         "a": {
+          "a": {
+           "k": "kup",
+           "x": 130,
+           "y": 150,
+           "w": 28,
+           "oy": "R'",
+           "harf": 1,
+           "hy": -96
+          },
+          "b": {
+           "k": "kup",
+           "x": 350,
+           "y": 150,
+           "w": 28,
+           "oy": "R2",
+           "harf": 1,
+           "hy": -96
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**U** üst, **F** ön. Karşılarındakiler: **D** alt, **B** arka, **L** sol. Harfler merkezlerin üstünde yazılı duracak.",
+         "a": {
+          "a": {
+           "k": "kup",
+           "x": 130,
+           "y": 150,
+           "w": 28,
+           "oy": "U",
+           "harf": 1,
+           "hy": -96
+          },
+          "b": {
+           "k": "kup",
+           "x": 350,
+           "y": 150,
+           "w": 28,
+           "oy": "F",
+           "harf": 1,
+           "hy": -96
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**y** bir hamle değil: bütün küpü elinde döndürürsün, hiçbir şey bozulmaz. Yalnız **önündeki yüz** değişir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "oy": "y",
+           "harf": 1,
+           "hy": -118
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "mcq",
-       "q": "R U yaptın. Küpü geri almak için ne yaparsın?",
-       "o": [
-        "U’ R’",
-        "R’ U’",
-        "U R"
+       "t": "kpcoz",
+       "h": "Üç adım geri",
+       "b": "Küp şu sırayla bozuldu: **F, R, U’**. Geri sar.",
+       "kur": "F R U'",
+       "koc": 0,
+       "ex": "**U, R’, F’**. Çorap ve ayakkabı gibi: son giydiğin ilk çıkar, her biri ters yönde."
+      },
+      {
+       "t": "anlat",
+       "h": "Dört hamlelik sihir",
+       "beats": [
+        {
+         "b": "Şu dört hamleyi izle: **R U R’ U’**. Küp dağılmış gibi durur.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "oy": "R U R' U'",
+           "hy": -118
+          }
+         }
+        },
+        {
+         "b": "Bir daha, bir daha… **Altıncı** kez yapınca küp kendiliğinden çözülür. Hiçbir hamle kaybolmaz; hepsi bir döngünün parçasıdır.",
+         "a": {
+          "k": {
+           "oy": "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'",
+           "hiz1": 0.3
+          }
+         }
+        },
+        {
+         "b": "Her turda küpün **çok azı** değişir: birkaç köşe ve kenar. Kalanı yerinde. İşte böyle kısa dizilere **algoritma** denir: şunu oynat, gerisine dokunma.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "n": "R U R' U'",
+           "sal": 10
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "bozulan yer az",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kpkarar",
+       "h": "Hangisi geri alır?",
+       "tur": [
+        {
+         "kur": "R U",
+         "hedef": "solved",
+         "q": "Küpe önce **R**, sonra **U** yapıldı. Hangisi çözer?",
+         "o": [
+          [
+           "U’ R’",
+           "U' R'",
+           "Son yapılan önce geri alındı."
+          ],
+          [
+           "R’ U’",
+           "R' U'",
+           "Sıra yanlış: üst katman hâlâ dönükken sağ yüzü çevirdin, başka parçalar gitti."
+          ],
+          [
+           "U R",
+           "U R",
+           "Sıra doğru ama yön yanlış: aynı yöne devam ettin."
+          ]
+         ]
+        },
+        {
+         "kur": "F2 R'",
+         "hedef": "solved",
+         "q": "Bu kez **F2**, sonra **R’**.",
+         "o": [
+          [
+           "R F2",
+           "R F2",
+           "Yarım turun tersi yine yarım turdur; yönü yoktur."
+          ],
+          [
+           "R’ F2",
+           "R' F2",
+           "R’ iki kez yapılmış oldu: sağ yüz yarım tur döndü."
+          ],
+          [
+           "F2 R",
+           "F2 R",
+           "Önce son yapılanı geri almalıydın."
+          ]
+         ]
+        }
        ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Ayakkabı ve çorap gibi: son giyileni önce çıkarırsın. Ters sırayla, ters yönde."
+       "ex": "Bu düşünce bir güvence: ne yaparsan yap, **tersini ters sırayla** yapınca geri dönersin."
       },
       {
-       "t": "cube",
-       "setup": "F' U' R'",
-       "sol": "R U F",
-       "goal": "solved",
-       "q": "Geri sar",
-       "b": "Küp üç hamleyle bozuldu: F’, U’, R’. Geri sar.",
-       "ex": "R U F. Bu düşünce tüm yöntemin temeli: algoritmalar bir şeyi bozar, başka bir şeyi düzeltir."
-      },
-      {
-       "t": "cube",
-       "setup": "",
-       "sol": "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'",
-       "goal": "solved",
-       "q": "Sağ el hareketi",
+       "t": "kpcoz",
+       "h": "Elin alışsın",
+       "b": "Çözük küpte **R U R’ U’** dizisini altı kez yap. Dördüncüden sonra düğmelere bakmamayı dene.",
+       "kur": "",
+       "koc": 0,
        "min": 24,
-       "algo": "R U R' U'",
-       "b": "Çözülmüş küpte **R U R’ U’** hareketini 6 kez arka arkaya yap ve izle.",
-       "ex": "Küp bozuldu, sonra kendiliğinden geri geldi. Bu hareket köşe yerleştirmenin temeli: parmakların ezberlesin diye 6’lı tekrar iyi bir ısınmadır."
+       "cip": "R U R' U'",
+       "hedef": "solved",
+       "ex": "Kursta en çok bu diziyi kullanacaksın. Yarışçılar bunu bir saniyenin altında yapar."
       }
      ]
     }
@@ -164,136 +425,386 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Alt katman",
-   "desc": "Beyaz artı ve beyaz köşeler",
+   "title": "Alt kat",
+   "desc": "Papatya, beyaz artı, köşeler",
    "lessons": [
+    {
+     "id": "papatya",
+     "title": "Papatya",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Nereden başlanır?",
+       "beats": [
+        {
+         "b": "Bir yüzü bitirip ötekine geçmek işe **yaramaz**: ikinciyi yaparken birinci bozulur. Küp yüz yüz değil, **kat kat** çözülür. Alttan başlarız.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 150,
+           "y": 140,
+           "w": 30,
+           "oy": "",
+           "sf": "{\"tohum\":9,\"asama\":3}",
+           "gri": "alt",
+           "t": "1. kat"
+          },
+          "b": {
+           "k": "kup",
+           "x": 350,
+           "y": 140,
+           "w": 30,
+           "sf": "{\"tohum\":9,\"asama\":4}",
+           "gri": "iki",
+           "t": "1 ve 2. kat"
+          }
+         }
+        },
+        {
+         "b": "Tutuş hep aynı: **sarı merkez yukarıda**, beyaz merkez altta. Beyazı alta kuracağız.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 138,
+           "w": 36,
+           "gri": "merkez"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Acemiler beyaz kenarları doğrudan alta koymaya çalışır ve kaybolur. Hile: önce onları **sarının çevresine** topla. Ortası sarı, yaprakları beyaz: **papatya**.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":9,\"asama\":1}",
+           "pit": 48,
+           "gri": "arti"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Beyaz yukarı baksın",
+       "beats": [
+        {
+         "b": "Kenar **ortadaki katta** ise tek hamle yeter: bulunduğu yüzü çevir, yukarı çıkar.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":9,\"asama\":1}",
+           "n": "R'",
+           "oy": "R",
+           "hy": -118,
+           "gri": "arti"
+          }
+         }
+        },
+        {
+         "b": "Altta ve beyazı **aşağı** bakıyorsa o yüzü **iki kez** çevir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":9,\"asama\":1}",
+           "n": "F2",
+           "oy": "F2",
+           "hy": -118,
+           "gri": "arti",
+           "pit": 20
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Beyazı **yana** bakıyorsa doğrudan çıkmaz, ters oturur. Önce yüzü bir kez çevirip orta kata al, sonra yan yüzle çıkar.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":9,\"asama\":1}",
+           "n": "R' F'",
+           "oy": "F R",
+           "hy": -118,
+           "gri": "arti"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yukarıdaki yer **doluysa** önce **U** ile üstü çevirip boş yaprağı oraya getir. Yoksa bir beyazı koyarken ötekini düşürürsün.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":9,\"asama\":1}",
+           "n": "R' U",
+           "oy": "U' R",
+           "hy": -118,
+           "gri": "arti",
+           "pit": 40
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kpcoz",
+       "h": "Son yaprak",
+       "b": "Üç yaprak tamam, biri altta kaldı. Çıkarmadan önce sor: üstünde **yer var mı**?",
+       "kur": "F2 D",
+       "tohum": 9,
+       "asama": 1,
+       "hedef": "papatya",
+       "ex": "Boş yaprağı önce onun üstüne getirdin ya da onu boş yaprağın altına. İkisi de olur."
+      },
+      {
+       "t": "kpcoz",
+       "h": "Gerçek karışıklık",
+       "b": "Bu küp 22 hamleyle karıştırıldı. Papatyayı baştan sen topla. Takılırsan ipucu iste: parçayı ve **nedenini** söyler.",
+       "tohum": 5,
+       "hedef": "papatya",
+       "ex": "Papatyanın tek yolu yok; koç en kısasını söyler ama seninki de doğru."
+      }
+     ]
+    },
     {
      "id": "arti",
      "title": "Beyaz artı",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Hedef: beyaz artı",
-       "w": "kfig",
-       "setup": "U",
-       "both": 1,
-       "b": "Küçük çizimde alttaki beyaz artıya bak: dört beyaz kenar ortada. Yetmez: her kenarın **yan rengi** de kendi merkeziyle aynı olmalı. Beyaz-yeşil kenar yeşil merkezin altında."
+       "t": "anlat",
+       "h": "Yaprakları indir",
+       "beats": [
+        {
+         "b": "Kenarın iki rengi var. Beyazı yukarıda; **yan rengine** bak. O renk hangi merkezin üstündeyse evi orasıdır.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":5,\"asama\":1}",
+           "gri": "arti",
+           "pit": 22
+          }
+         }
+        },
+        {
+         "b": "**U** ile üstü çevir, yan renk **kendi merkeziyle** alt alta gelsin. Sonra o yüzü iki kez çevir: beyaz tam yerine, aşağı iner.",
+         "a": {
+          "k": {
+           "n": "F2",
+           "oy": "F2",
+           "hy": -118,
+           "sf": "{\"kur\":\"\"}"
+          }
+         }
+        },
+        {
+         "b": "Dördü inince altta **beyaz artı** olur ve her kolunun yan rengi merkeziyle aynıdır. Yan renkler tutmuyorsa artı değil, **süs**tür: üst katlar oturmaz.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 130,
+           "w": 36,
+           "sf": "{\"tohum\":5,\"asama\":2}",
+           "gri": "arti",
+           "pit": -27
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "F2",
-       "sol": "F2",
-       "goal": "cross",
-       "q": "Kenar üstte",
-       "b": "Beyaz-yeşil kenar üstte, yeşil merkezin üstünde, beyazı yukarı bakıyor. Onu yerine indir.",
-       "hint": "Ön yüzü iki kez çevir.",
-       "ex": "Beyazı yukarı bakan bir kenar, kendi merkezinin üstündeyken 2 hamlede iner."
+       "t": "kpkarar",
+       "h": "İnsin mi, dönsün mü?",
+       "tur": [
+        {
+         "tohum": 1,
+         "asama": 1,
+         "hedef": "piece:BW",
+         "q": "Öndeki yaprağın yan rengine ve ön merkeze bak. Ne yaparsın?",
+         "o": [
+          [
+           "Hemen indiririm: F2",
+           "F2",
+           "Yan renk merkezle aynıydı."
+          ],
+          [
+           "Önce U, sonra F2",
+           "U F2",
+           "Eşleşme hazırdı; çevirince öne başka bir yaprak geldi ve yanlış yere indi."
+          ]
+         ]
+        },
+        {
+         "tohum": 6,
+         "asama": 1,
+         "hedef": "piece:BW",
+         "q": "Burada ön merkezin rengini taşıyan yaprak nerede?",
+         "o": [
+          [
+           "Sağda: önce U, sonra F2",
+           "U F2",
+           "U üstü saat yönünde çevirir: sağdaki yaprak öne gelir."
+          ],
+          [
+           "Önde: hemen F2",
+           "F2",
+           "Öndeki yaprağın yan rengi başkaydı. Beyaz aşağı indi ama yanlış yere oturdu."
+          ],
+          [
+           "Sağda: önce U’, sonra F2",
+           "U' F2",
+           "U’ sağdakini arkaya götürdü; öne soldaki geldi."
+          ]
+         ]
+        }
+       ],
+       "ex": "Üst katı çevirmek alttakilere dokunmaz: hizalamak **bedava**."
       },
       {
-       "t": "cube",
-       "setup": "F2 U'",
-       "sol": "U F2",
-       "goal": "cross",
-       "q": "Önce hizala",
-       "b": "Beyaz kenar üstte ama yanlış merkezin üstünde. Önce kendi merkezinin üstüne getir.",
-       "hint": "Kenarın yan rengi hangi merkezle aynı? U ile o merkezin üstüne getir, sonra o yüzü iki kez çevir.",
-       "ex": "Üst katmanı çevirmek alttaki artıyı bozmaz: hizalamak bedava."
+       "t": "kpcoz",
+       "h": "Artıyı kur",
+       "b": "Papatya hazır. Dört yaprağı evlerine indir. Başka bir yüzü öne almak için **y** var.",
+       "tohum": 5,
+       "asama": 1,
+       "hedef": "cross",
+       "ex": "Altına bakıp denetle: beyaz artı, her kolunun yanı kendi merkeziyle aynı renk."
       },
       {
-       "t": "cube",
-       "setup": "R' F' R U",
-       "sol": "U' R' F R",
-       "goal": "cross",
-       "q": "Ters duran kenar",
-       "b": "Kenar üstte ama beyazı yana bakıyor. Doğrudan indirirsen ters oturur.",
-       "hint": "U’ ile kenarı sağa al, R’ ile sağ yüzün ortasına indir, F ile yerine koy, R ile sağ tarafı eski hâline getir.",
-       "algo": "U' R' F R",
-       "ex": "R’ … R çifti, araya F girsin diye sağ tarafı geçici olarak kenara çeker."
-      },
-      {
-       "t": "cube",
-       "setup": "F2 U' y' F2 U' y' F2",
-       "sol": "F2 y U F2 y U F2",
-       "goal": "cross",
-       "q": "Artıyı bitir",
-       "b": "Bu sefer birden çok beyaz kenar yerinde değil; karıştırırken küp de döndürüldü, önde başka bir renk var. Önceki hamleleri kullan; başka bir yüzü öne almak için **y** var.",
-       "hint": "Her seferinde bir kenar: üstte beyazı yukarı bakan kenarı U ile kendi merkezinin üstüne getir ve o yüzü iki kez çevir.",
-       "ex": "Gerçek küpte artı genelde 6–10 hamle sürer. Önce yerleşmiş kenarları bozmayan hamleyi düşün."
+       "t": "kpcoz",
+       "h": "Hepsi birden",
+       "b": "Yeni bir küp, hiç yardım almadan karıştırıldı. Papatya, sonra artı.",
+       "tohum": 11,
+       "hedef": "cross",
+       "ex": "Ustalar papatyayı atlar, artıyı doğrudan altta **en çok 8 hamlede** kurar; bunu da çözmeye başlamadan kafalarında planlarlar."
       }
      ]
     },
     {
      "id": "kose",
-     "title": "Beyaz köşeler",
+     "title": "Alt kat",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Beyaz köşeler",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Köşeyi U ile yerinin tam üstüne getir",
-          "s": "sağ ön"
-         },
-         {
-          "t": "R U R’ U’"
-         },
-         {
-          "t": "Köşe oturana kadar tekrarla",
-          "s": "1, 3 ya da 5 kez"
+       "t": "anlat",
+       "h": "Köşeyi asansöre bindir",
+       "beats": [
+        {
+         "b": "Dört beyaz köşe kaldı. Üst katta **beyazlı** bir köşe bul. Öteki iki rengi evini söyler: o iki merkezin arası.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "sf": "{\"kur\":\"U R U' R'\"}",
+           "hl": "GOW"
+          }
          }
-        ]
-       },
-       "b": "Arada küp bozuluyor gibi görünür; korkma, tekrarlayınca toparlanır."
+        },
+        {
+         "b": "Evi **sağ önde altta** olacak biçimde küpü tut, köşeyi de **U** ile tam üstüne getir. Sonra tanıdığın dizi: **R U R’ U’**.",
+         "a": {
+          "k": {
+           "oy": "R U R' U'",
+           "hy": -112
+          }
+         }
+        },
+        {
+         "b": "Bir kez yetmezse köşe yerine **ters** oturmuştur. Aynı diziyi sürdür: köşe her turda biraz döner. En çok **beş** tur.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"kur\":\"U R U' R' U R U' R' U R U' R'\"}",
+           "oy": "R U R' U' R U R' U' R U R' U'",
+           "hiz1": 0.45,
+           "hl": "",
+           "hy": -118
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Üstte beyaz köşe kalmadı ama kat bitmedi mi? Biri altta **yanlış yuvada** saklanıyor. Diziyi bir kez yap, yukarı çıksın; sonra evine götür.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"kur\":\"R U R' U' R U R' U'\"}",
+           "oy": "R U R' U'",
+           "hy": -118,
+           "pit": 12
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "U R U' R'",
-       "sol": "R U R' U'",
-       "goal": "f1",
-       "q": "Bir kez",
-       "algo": "R U R' U'",
-       "b": "Beyaz köşe sağ önde, gideceği yerin üstünde.",
-       "ex": "Bir kerede oturdu."
+       "t": "kpcoz",
+       "h": "Bir köşe",
+       "b": "Köşenin evi sağ önde, tam altında.",
+       "tohum": 37,
+       "asama": 2,
+       "hedef": "piece:GOW",
+       "cip": "R U R' U'",
+       "koc": 0
       },
       {
-       "t": "cube",
-       "setup": "U R U' R' U R U' R' U R U' R'",
-       "sol": "R U R' U' R U R' U' R U R' U'",
-       "goal": "f1",
-       "q": "Birkaç kez",
-       "algo": "R U R' U'",
-       "b": "Aynı köşe, ama başka bir yöne dönük.",
-       "hint": "Bir kerede olmazsa tekrar et: köşenin beyazı her tekrarda başka bir yüze döner.",
-       "ex": "Kaç kez gerektiği köşenin beyazının nereye baktığına bağlı. Saymana gerek yok: oturana kadar tekrarla."
+       "t": "kpcoz",
+       "h": "Dört köşe",
+       "b": "Beyaz artı hazır. Sırayla: köşeyi **bul**, **üstüne getir**, dizi oturana kadar **tekrarla**.",
+       "tohum": 5,
+       "asama": 2,
+       "hedef": "f1",
+       "cip": "R U R' U'",
+       "ex": "Dizinin ortasında artı dağılmış gibi görünür; turu **tamamlayınca** geri gelir. Yarıda bırakmamak bütün işin sırrı."
       },
       {
-       "t": "cube",
-       "setup": "U R U' R' U'",
-       "sol": "U R U R' U'",
-       "goal": "f1",
-       "q": "Önce taşı",
-       "algo": "R U R' U'",
-       "b": "Köşe üstte ama yanlış yerde.",
-       "hint": "Köşenin renklerine bak (beyazın dışındaki iki renk). U ile o iki merkezin arasındaki yerin tam üstüne, sağ öne getir. Sonra hareketi tekrarla.",
-       "ex": "Alt katmana dokunmadan sadece U ile taşıdın."
-      },
-      {
-       "t": "cube",
-       "setup": "U R U' R' U R U' R'",
-       "sol": "R U R' U' R U R' U'",
-       "goal": "f1",
-       "q": "Yerinde ama ters",
-       "algo": "R U R' U'",
-       "b": "Köşe yerinde ama dönük: beyazı yana bakıyor. Onu da aynı hareketle düzeltebilirsin.",
-       "hint": "Ters köşe sağ önde, altta olsun. Hareketi düzelene kadar tekrarla.",
-       "ex": "Alttaki ters köşe aynı tekrarla döner. Tek hareket, dört durum."
+       "t": "mcq",
+       "q": "Köşeyi yerleştirirken R U yaptın, telefon çaldı. Döndüğünde beyaz artının bozulduğunu gördün. En kısa kurtuluş?",
+       "o": [
+        "R’ U’ ile turu tamamlarım",
+        "Beyaz artıyı baştan kurarım",
+        "R U R’ U’ dizisine baştan başlarım",
+        "Küpü çevirip başka köşeye geçerim"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Artı bozulmadı, **yolda**. R yukarı kaldırdı, R’ geri indirecek. Nerede kaldığını bilmiyorsan son yaptıklarını tersinden geri al."
       }
      ]
     }
@@ -301,79 +812,152 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Orta katman",
-   "desc": "Kenarları sağa ve sola sok",
+   "title": "Orta kat",
+   "desc": "Kenarı yana sokmak",
    "lessons": [
     {
      "id": "orta",
-     "title": "Orta katman",
+     "title": "Orta kat",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Orta katman",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⬅️",
-         "t": "Sola",
-         "items": [
-          "U’ L’ U L U F U’ F’"
-         ],
-         "tone": "blue"
+       "t": "anlat",
+       "h": "Kenarı yana sok",
+       "beats": [
+        {
+         "b": "Alt kat bitti. Ortada dört kenar eksik. Üst katta **sarısı olmayan** bir kenar ara: sarılılar üst kata ait, onlara dokunma.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "sf": "{\"tohum\":1,\"asama\":3}",
+           "hl": "GO"
+          }
+         }
         },
-        "r": {
-         "e": "➡️",
-         "t": "Sağa",
-         "items": [
-          "U R U’ R’ U’ F’ U F"
-         ],
-         "tone": "key"
+        {
+         "b": "**U** ile çevir, kenarın **yan rengi** ön merkezle birleşsin. Kenarın **üst rengi** nereye gideceğini söyler: sağdaki merkezle mi aynı, soldakiyle mi?",
+         "a": {
+          "k": {
+           "yaw": 20
+          }
+         }
+        },
+        {
+         "b": "Sağa gidecekse önce **kaçır**: U ile soldan uzaklaşır. Sonra sağ köşeyi yukarı al, kenarla **buluştur**, ikisini birlikte yerine indir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":1,\"asama\":3}",
+           "oy": "U R U' R' U' F' U F",
+           "hl": "GO",
+           "hy": -118,
+           "hiz1": 0.9
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Sola gidiş bunun **aynadaki** hâli. Ezberlemen gereken iki dizi değil, tek hareket: kaçır, köşeyi kaldır, buluştur, indir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":3}",
+           "oy": "U' L' U L U F U' F'",
+           "hl": "BR",
+           "hy": -118,
+           "hiz1": 0.9
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Üstte sarı olmayan bir kenar bul. U ile ön rengini ön merkezle eşle: bir “T” görürsün. Kenarın üst rengi hangi taraftaysa o algoritma."
+       ]
       },
       {
-       "t": "cube",
-       "setup": "F' U' F U R U R' U'",
-       "sol": "U R U' R' U' F' U F",
-       "goal": "f2",
-       "q": "Sağa",
-       "algo": "U R U' R' U' F' U F",
-       "b": "Ön yüzde T hazır, kenar sağa gidecek.",
-       "ex": "İlk yarı (U R U’ R’) köşeyi kaldırır, ikinci yarı (U’ F’ U F) onu kenarla birlikte geri koyar."
+       "t": "kpkarar",
+       "h": "Sağa mı, sola mı?",
+       "tur": [
+        {
+         "tohum": 23,
+         "asama": 3,
+         "hl": "BO",
+         "hedef": "piece:BO",
+         "q": "İşaretli kenarın yan rengi ön merkezle aynı. **Üst rengine** bak.",
+         "o": [
+          [
+           "Sağa giden dizi",
+           "U R U' R' U' F' U F",
+           "Üst rengi sağdaki merkezle aynıydı."
+          ],
+          [
+           "Sola giden dizi",
+           "U' L' U L U F U' F'",
+           "Kenar yanlış yuvaya oturdu; üst rengi soldaki merkezle aynı değildi."
+          ]
+         ]
+        },
+        {
+         "tohum": 15,
+         "asama": 3,
+         "hl": "GR",
+         "hedef": "piece:GR",
+         "q": "Şimdi?",
+         "o": [
+          [
+           "Sola giden dizi",
+           "U' L' U L U F U' F'",
+           "Doğru yuva."
+          ],
+          [
+           "Sağa giden dizi",
+           "U R U' R' U' F' U F",
+           "Kenar sağa gitti ama evi soldaydı."
+          ]
+         ]
+        },
+        {
+         "tohum": 20,
+         "asama": 3,
+         "hl": "GR",
+         "hedef": "piece:GR",
+         "q": "Bir de bu.",
+         "o": [
+          [
+           "Sağa giden dizi",
+           "U R U' R' U' F' U F",
+           "Evet."
+          ],
+          [
+           "Sola giden dizi",
+           "U' L' U L U F U' F'",
+           "Üst rengi sağdaki merkezle aynıydı."
+          ],
+          [
+           "Önce U ile çevirir, sonra sağa",
+           "U U R U' R' U' F' U F",
+           "Yan renk zaten ön merkezdeydi. Çevirince eşleşme bozuldu."
+          ]
+         ]
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "F U F' U' L' U' L U",
-       "sol": "U' L' U L U F U' F'",
-       "goal": "f2",
-       "q": "Sola",
-       "algo": "U' L' U L U F U' F'",
-       "b": "Bu kenar sola gidecek.",
-       "ex": "Sola giden, sağa gidenin ayna görüntüsü."
-      },
-      {
-       "t": "cube",
-       "setup": "F' U' F U R U R' U' U'",
-       "sol": "U U R U' R' U' F' U F",
-       "goal": "f2",
-       "q": "Önce hizala, sonra çevir",
-       "b": "Kenar üstte ama T henüz yok.",
-       "hint": "U ile kenarın ön rengini bir merkezle eşleştir. Gerekirse y ile o yüzü öne al. Sonra kenarın üst rengine göre sağa ya da sola algoritma.",
-       "ex": "Önce hizala, sonra yön seç: her orta kenarda aynı iki adım."
-      },
-      {
-       "t": "cube",
-       "setup": "F' U' F U R U R' U' U2 F' U' F U R U R' U'",
-       "sol": "U R U' R' U' F' U F U2 U R U' R' U' F' U F",
-       "goal": "f2",
-       "q": "Yanlış oturmuş kenar",
-       "b": "Bir orta kenar yerinde ama ters. Önce onu üste çıkar.",
-       "hint": "Sağa algoritmasını bir kez yaparsan ters kenar üste çıkar. Sonra normal bir kenar gibi yerleştir.",
-       "ex": "Sıkıştığında aynı algoritma kenarı çıkarmak için de işe yarar."
+       "t": "kpcoz",
+       "h": "Dört kenar",
+       "b": "Alt kat tamam. Kenarı **eşle**, yönünü **oku**, diziyi yap. Dizileri ezberlemeye çalışma; ipucu düğmesi ne zaman istersen yazar.",
+       "tohum": 8,
+       "asama": 3,
+       "hedef": "f2",
+       "ex": "Üstteki kenarların hepsi sarılıysa aranan kenar ortada **ters** oturmuştur: herhangi bir dizi onu yukarı çıkarır."
       }
      ]
     }
@@ -381,88 +965,184 @@
   },
   {
    "id": "u4",
-   "title": "Bölüm 4: Son katman",
-   "desc": "Sarı artı, kenarlar, köşeler",
+   "title": "Üst kat",
+   "desc": "Sarı artıdan son köşeye",
    "lessons": [
     {
      "id": "sari",
      "title": "Sarı artı",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Sarı artı: dört şekil",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "•",
-          "t": "Nokta",
-          "s": "bir kez yap, L çıkar"
-         },
-         {
-          "e": "⌐",
-          "t": "L",
-          "s": "sol arkaya koy, iki kez"
-         },
-         {
-          "e": "➖",
-          "t": "Çizgi",
-          "s": "yatay tut, bir kez"
-         },
-         {
-          "e": "➕",
-          "t": "Artı",
-          "s": "tamam"
+       "t": "anlat",
+       "h": "Üç şekil, bir dizi",
+       "beats": [
+        {
+         "b": "İki kat bitti. Üst yüze yukarıdan bak, **yalnız kenarlara**. Köşelerdeki sarıları görmezden gel.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":7,\"asama\":4}",
+           "pit": 62,
+           "gri": "ust"
+          }
          }
-        ]
-       },
-       "b": "Üstteki sarıya bak, köşeleri boş ver. Algoritma: **F R U R’ U’ F’**."
+        },
+        {
+         "b": "Üç şekilden biri çıkar: **nokta**, **L** ya da **çizgi**. Şanslıysan artı hazırdır.",
+         "a": {
+          "a": {
+           "k": "kup",
+           "x": 90,
+           "y": 140,
+           "w": 24,
+           "sf": "{\"tohum\":33,\"asama\":4}",
+           "pit": 62,
+           "yaw": 0,
+           "gri": "ust",
+           "t": "nokta",
+           "ty": 70
+          },
+          "b": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 24,
+           "sf": "{\"tohum\":1,\"asama\":4}",
+           "pit": 62,
+           "yaw": 0,
+           "gri": "ust",
+           "t": "L",
+           "ty": 70
+          },
+          "c": {
+           "k": "kup",
+           "x": 390,
+           "y": 140,
+           "w": 24,
+           "sf": "{\"tohum\":3,\"asama\":4}",
+           "pit": 62,
+           "yaw": 0,
+           "gri": "ust",
+           "t": "çizgi",
+           "ty": 70
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Üçüne de aynı dizi: **F, R U R’ U’, F’**. Ortadaki dört hamleyi tanıdın mı? Öndeki yüz bir kapı: aç, bildiğin işi yap, kapat.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":3,\"asama\":4}",
+           "oy": "F R U R' U' F'",
+           "hy": -118,
+           "pit": 40,
+           "gri": "ust"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Tutuş önemli. **Çizgi** soldan sağa yatsın: bir kez. **L**’nin kolları **arkaya ve sola** baksın: iki kez.",
+         "a": {
+          "b": {
+           "k": "kup",
+           "x": 130,
+           "y": 140,
+           "w": 30,
+           "sf": "{\"tohum\":1,\"asama\":4}",
+           "pit": 62,
+           "yaw": 0,
+           "gri": "ust",
+           "t": "kollar arka ve sol",
+           "ty": 86
+          },
+          "c": {
+           "k": "kup",
+           "x": 350,
+           "y": 140,
+           "w": 30,
+           "sf": "{\"tohum\":3,\"asama\":4}",
+           "pit": 62,
+           "yaw": 0,
+           "gri": "ust",
+           "t": "yatık çizgi",
+           "ty": 86
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "F U R U' R' F'",
-       "sol": "F R U R' U' F'",
-       "goal": "ycross",
-       "q": "Çizgi",
-       "algo": "F R U R' U' F'",
-       "b": "Üstte yatay bir sarı çizgi var.",
-       "ex": "Çizgi tek hamlede artıya döndü."
+       "t": "kpkarar",
+       "h": "Şekli oku, tut, yap",
+       "tur": [
+        {
+         "tohum": 7,
+         "asama": 4,
+         "hedef": "ycross",
+         "q": "Üst yüzde hangi şekil var, dizi nasıl uygulanır?",
+         "o": [
+          [
+           "Çizgi, ama dik: önce U, sonra bir kez",
+           "U F R U R' U' F'",
+           "Yatırdın, sonra tek seferde artı oldu."
+          ],
+          [
+           "Çizgi: hemen bir kez",
+           "F R U R' U' F'",
+           "Çizgi önden arkaya uzanıyordu. Dizi onu artı yapmadı."
+          ],
+          [
+           "L: iki kez",
+           "F R U R' U' F' F R U R' U' F'",
+           "L değil, düz bir çizgiydi."
+          ]
+         ]
+        },
+        {
+         "tohum": 4,
+         "asama": 4,
+         "hedef": "ycross",
+         "q": "Ya bunda?",
+         "o": [
+          [
+           "L ters duruyor: önce U2, sonra iki kez",
+           "U2 F R U R' U' F' F R U R' U' F'",
+           "Kollar arkaya ve sola geldi: L, çizgi, artı."
+          ],
+          [
+           "L: hemen iki kez",
+           "F R U R' U' F' F R U R' U' F'",
+           "Kollar öne ve sağa bakıyordu; dizi başka bir şekle götürdü."
+          ],
+          [
+           "L: önce U2, sonra bir kez",
+           "U2 F R U R' U' F'",
+           "Bir kez L’yi **çizgi** yapar. Bir tur daha gerekiyordu."
+          ]
+         ]
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "F U R U' R' F' U'",
-       "sol": "U F R U R' U' F'",
-       "goal": "ycross",
-       "q": "Dik çizgi",
-       "algo": "F R U R' U' F'",
-       "b": "Çizgi dik duruyor.",
-       "hint": "Önce U ile yatay yap.",
-       "ex": "Yatay tutmak şart: dik çizgide algoritma işe yaramaz."
-      },
-      {
-       "t": "cube",
-       "setup": "F U R U' R' F' F U R U' R' F'",
-       "sol": "F R U R' U' F' F R U R' U' F'",
-       "goal": "ycross",
-       "q": "L şekli",
-       "algo": "F R U R' U' F'",
-       "b": "Üstte bir L var.",
-       "hint": "L’nin kolları arkaya ve sola bakıyor mu? Bakmıyorsa U ile çevir. Sonra algoritmayı iki kez yap.",
-       "ex": "L → çizgi → artı."
-      },
-      {
-       "t": "cube",
-       "setup": "F U R U' R' F' F U R U' R' F' U2 F U R U' R' F'",
-       "sol": "F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'",
-       "goal": "ycross",
-       "q": "Nokta",
-       "algo": "F R U R' U' F'",
-       "b": "Üstte sadece merkez sarı.",
-       "hint": "Bir kez yap, L çıkar. L’yi sol arkaya getir, iki kez daha.",
-       "ex": "En uzun durum ama aynı algoritma."
+       "t": "kpcoz",
+       "h": "Noktadan artıya",
+       "b": "En uzun hâli: üstte yalnız merkez sarı. Şekil her turda değişecek, **her seferinde yeniden bak**.",
+       "tohum": 33,
+       "asama": 4,
+       "hedef": "ycross",
+       "cip": "F R U R' U' F'"
       }
      ]
     },
@@ -470,267 +1150,684 @@
      "id": "kenar",
      "title": "Sarı kenarlar",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Kenarları eşle",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "U ile çevir, iki kenar eşleşsin"
-         },
-         {
-          "t": "Eşleşenler arkada ve sağda dursun"
-         },
-         {
-          "t": "R U R’ U R U2 R’ U"
+       "t": "anlat",
+       "h": "Artının yan renkleri",
+       "beats": [
+        {
+         "b": "Sarı artı tamam ama kollarının **yan renkleri** merkezlerle tutmuyor olabilir. Beyaz artıdaki aynı mesele.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "sf": "{\"tohum\":3,\"asama\":5}",
+           "pit": 22
+          }
          }
-        ]
-       },
-       "b": "Eşleşenler karşılıklıysa algoritmayı bir kez yap, sonra yeniden dene."
+        },
+        {
+         "b": "**U** ile çevirirken say: her duruşta kaç kenar kendi merkezine uyuyor? En iyi duruşta ya **ikisi** uyar ya **dördü**.",
+         "a": {
+          "k": {
+           "oy": "U U U U",
+           "hiz1": 1.4,
+           "hy": -112
+          }
+         }
+        },
+        {
+         "b": "Uyan ikisini **arkaya ve sağa** al. Dizi öndekiyle soldakini değiştirir: **R U R’ U R U2 R’ U**.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":3,\"asama\":5}",
+           "n": "U' y'",
+           "oy": "R U R' U R U2 R' U",
+           "hy": -118,
+           "hiz1": 0.7
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Uyan ikisi **karşılıklıysa** nasıl tutarsan tut: bir kez yap, sonra uyanlar yan yana gelir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":5}",
+           "oy": "R U R' U R U2 R' U",
+           "hy": -118,
+           "hiz1": 0.7
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "U' R U2 R' U' R U' R'",
-       "sol": "R U R' U R U2 R' U",
-       "goal": "yedges",
-       "q": "Kenarları değiştir",
-       "algo": "R U R' U R U2 R' U",
-       "b": "İki kenar yerinde, diğer ikisi yer değiştirmeli.",
-       "hint": "Algoritmadan önce U ile yerinde olan iki kenarın arkada ve sağda olduğundan emin ol.",
-       "ex": "Bu algoritma köşeleri de çevirir: sorun değil, sonra düzelteceğiz."
+       "t": "kpkarar",
+       "h": "Uyanlar nerede?",
+       "tur": [
+        {
+         "tohum": 9,
+         "asama": 5,
+         "kur": "U'",
+         "hedef": "yedges",
+         "q": "Üst kat çevrildi, iki kenar merkezine uyuyor. **Arkasına da bak.** Diziden önce ne yaparsın?",
+         "o": [
+          [
+           "Küpü y’ ile döndürürüm: uyanlar arkaya ve sağa gelsin",
+           "y' R U R' U R U2 R' U",
+           "Uyanlar korundu, öteki ikisi yer değiştirdi."
+          ],
+          [
+           "Hiçbir şey, tutuş uygun",
+           "R U R' U R U2 R' U",
+           "Uyanlardan biri öndeydi ya da soldaydı; dizi onu yerinden etti."
+          ],
+          [
+           "Küpü y2 ile döndürürüm",
+           "y2 R U R' U R U2 R' U",
+           "Uyanlar arka ve sağda değildi."
+          ]
+         ]
+        }
+       ]
       },
       {
-       "t": "cube",
-       "setup": "U' R U2 R' U' R U' R' U'",
-       "sol": "U R U R' U R U2 R' U",
-       "goal": "yedges",
-       "q": "Önce bul",
-       "algo": "R U R' U R U2 R' U",
-       "b": "Önce U ile hangi kenarların eşleştiğini bul.",
-       "hint": "U’yu birkaç kez çevir ve her seferinde kaç kenarın merkezle aynı olduğuna bak. İkisi aynı anda eşleştiğinde onları arkaya ve sağa getir.",
-       "ex": "Önce bak, sonra çevir: son katmanın tamamı böyle."
+       "t": "kpcoz",
+       "h": "Dört yan renk",
+       "b": "Uyanları **bul**, arkaya ve sağa **al**, diziyi yap.",
+       "tohum": 6,
+       "asama": 5,
+       "hedef": "yedges",
+       "cip": "R U R' U R U2 R' U"
       },
       {
-       "t": "mcq",
-       "q": "Dört kenarın da yerinde olduğunu nasıl anlarsın?",
-       "o": [
-        "U ile çevirdiğimde dördünün de yan rengi aynı anda merkezlerle eşleşiyor",
-        "Üstte sarı artı var",
-        "Köşeler sarı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Sarı artı sadece sarıların yukarı baktığını söyler. Yan renkler ayrı bir kontrol."
+       "t": "kpcoz",
+       "h": "Karşılıklı durum",
+       "b": "Bu kez uyan iki kenar karşı karşıya.",
+       "tohum": 2,
+       "asama": 5,
+       "hedef": "yedges",
+       "cip": "R U R' U R U2 R' U"
       }
      ]
     },
     {
      "id": "koseyer",
-     "title": "Köşeleri yerine götür",
+     "title": "Köşe yerleri",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Önce yer, sonra yön",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "✅",
-         "t": "Doğru yerde",
-         "items": [
-          "Üç rengi etrafındaki üç merkezin renkleri",
-          "Dönük olabilir"
-         ],
-         "tone": "good"
+       "beats": [
+        {
+         "b": "Geriye dört köşe kaldı. İki ayrı iş var: önce **yerine** götür, sonra **yönünü** düzelt. İkisini karıştırmak acemilerin en sık hatası.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":6}",
+           "gri": ""
+          }
+         }
         },
-        "r": {
-         "e": "↪️",
-         "t": "Yanlış yerde",
-         "items": [
-          "Renklerden biri bile uymuyor"
-         ],
-         "tone": "bad"
+        {
+         "b": "Bu köşe **doğru yerde** mi? Renklerin **nereye baktığına** değil, **hangi renkler** olduğuna bak: üç rengi de çevresindeki üç merkezde varsa yerindedir.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":6}",
+           "n": "",
+           "hl": "GOY"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yerinde olanı **sağ öne** al. Dizi ona dokunmaz, öteki **üçünü** sırayla kaydırır: **U R U’ L’, U R’ U’ L**. İki el nöbetleşe çalışır.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":6}",
+           "n": "y'",
+           "oy": "U R U' L' U R' U' L",
+           "hy": -118,
+           "hiz1": 0.75
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Hepsi yerine gelmediyse bir kez daha. **Hiçbiri** yerinde değilse de aynı dizi: bir turdan sonra biri mutlaka oturur.",
+         "a": {
+          "k": {
+           "oy": "",
+           "n": ""
+          }
+         }
         }
-       },
-       "b": "Doğru yerdeki köşeyi sağ öne koy: **U R U’ L’ U R’ U’ L**. Diğer üç köşe yer değiştirir; gerekirse bir kez daha."
+       ]
       },
       {
-       "t": "cube",
-       "setup": "L' U R U' L U R' U'",
-       "sol": "U R U' L' U R' U' L",
-       "goal": "ycornpos",
-       "q": "Üç köşe",
-       "algo": "U R U' L' U R' U' L",
-       "b": "Sağ öndeki köşe doğru yerde, diğer üçü sırayla yer değiştirmeli.",
-       "ex": "Köşeler yerinde ama hâlâ dönük olabilir; sıradaki ders bunu çözer."
+       "t": "kpcoz",
+       "h": "Üç köşe",
+       "b": "Yerinde olan köşeyi bul, sağ öne al.",
+       "tohum": 4,
+       "asama": 6,
+       "hedef": "ycornpos",
+       "cip": "U R U' L' U R' U' L"
       },
       {
-       "t": "cube",
-       "setup": "L' U R U' L U R' U' L' U R U' L U R' U'",
-       "sol": "U R U' L' U R' U' L U R U' L' U R' U' L",
-       "goal": "ycornpos",
-       "q": "Bir tur daha",
-       "algo": "U R U' L' U R' U' L",
-       "b": "Yine sağ ön doğru yerde, ama üç köşe ters sırada yer değiştirmeli.",
-       "hint": "Bir kez yap ve köşelere bak: çoğu zaman bir kez daha gerekir.",
-       "ex": "Üç köşe hep aynı sırayla yer değiştirir: ters sıra için iki tur gerekir."
-      },
-      {
-       "t": "mcq",
-       "q": "Hiçbir köşe doğru yerde değilse ne yaparsın?",
-       "o": [
-        "Algoritmayı bir kez yaparım; sonra bir köşe doğru yere gelir",
-        "Küpü karıştırıp baştan başlarım",
-        "Köşeleri tek tek çeviririm"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Bir tur sonra en az bir köşe yerine oturur; onu sağ öne alıp devam edersin."
+       "t": "kpcoz",
+       "h": "Hiçbiri yerinde değil",
+       "b": "Dört köşe de yabancı.",
+       "tohum": 1,
+       "asama": 6,
+       "hedef": "ycornpos",
+       "cip": "U R U' L' U R' U' L",
+       "ex": "Tek bir köşenin yanlış yerde olduğunu görürsen sayımda hata var: köşeler hep **üçerli** ya da dörtlü yer değiştirir."
       }
      ]
     },
     {
      "id": "cevir",
-     "title": "Köşeleri çevir",
+     "title": "Son köşeler",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Son adım: köşeleri çevir",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Sarı üstte kalsın",
-          "s": "küpü çevirme"
-         },
-         {
-          "t": "Dönük köşe sağ öne"
-         },
-         {
-          "t": "R’ D’ R D, sarı yukarı bakana kadar",
-          "s": "2 ya da 4 kez"
-         },
-         {
-          "t": "Sadece U ile sıradaki köşe"
+       "t": "anlat",
+       "h": "Küp dağılacak, korkma",
+       "beats": [
+        {
+         "b": "Her parça evinde, yalnız bazı köşeler **dönük**. Son dizi dört hamle: **R’ D’ R D**.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":7}",
+           "n": "U",
+           "oy": "R' D' R D",
+           "hy": -118
+          }
          }
-        ]
-       },
-       "b": "Arada alt katman bozulur: korkma. Son köşede kendiliğinden düzelir."
-      },
-      {
-       "t": "cube",
-       "setup": "U D' R' D R D' R' D R D' R' D R D' R' D R U' D' R' D R D' R' D R",
-       "sol": "R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'",
-       "goal": "solved",
-       "q": "İki dönük köşe",
-       "algo": "R' D' R D",
-       "b": "İki köşe dönük. Sağ öndekinden başla.",
-       "hint": "Sarısı yukarı bakana kadar R’ D’ R D. Sonra U ile diğer dönük köşeyi sağ öne getir. Son olarak U ile üst katmanı hizala.",
-       "ex": "Ortada küp dağılmış gibi göründü, ama son köşede her şey yerine geldi. Yöntemin en çok bırakıldığı yer burası."
+        },
+        {
+         "b": "Dönük köşeyi sağ öne al, sarısı **yukarı** bakana kadar tekrarla: **iki** ya da **dört** tur. Bu sırada alt kat dağılır.",
+         "a": {
+          "k": {
+           "oy": "R' D' R D R' D' R D",
+           "hiz1": 0.6
+          }
+         }
+        },
+        {
+         "b": "Şimdi can alıcı yer: küpü **döndürme**. Yalnız **U** ile sıradaki dönük köşeyi sağ öne getir ve aynısını yap. Son köşede her şey yerine **oturur**.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "sf": "{\"tohum\":4,\"asama\":7}",
+           "n": "U R' D' R D R' D' R D",
+           "oy": "U R' D' R D R' D' R D R' D' R D R' D' R D U2",
+           "hiz1": 0.38,
+           "hy": -118
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Neden? Altı tur başa döndürüyordu. Köşelerin turları toplamı hep **altının katı** çıkar; alt kat da o an geri gelir.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 300,
+           "h": 76,
+           "t": "2 tur + 4 tur = 6 tur",
+           "c": "#d9f0dd",
+           "z1": 26
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 215,
+           "t": "alt kat geri geldi",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "mcq",
-       "q": "R’ D’ R D yaparken alt katman bozuldu ve köşe henüz düzelmedi. Ne yaparsın?",
+       "q": "İlk köşenin sarısı yukarı baktı ama alt kat darmadağın. Sırada ne var?",
        "o": [
-        "Aynı köşeyle devam ederim; sarı yukarı bakınca dururum",
-        "Alt katmanı düzeltmek için başka hamle yaparım",
-        "Bu köşeyi yarım bırakıp U ile başka bir köşeye geçerim"
+        "U ile öteki dönük köşeyi sağ öne getiririm",
+        "Alt katı düzeltir, sonra devam ederim",
+        "Küpü döndürüp öteki köşeyi sağ öne alırım",
+        "Sarı yine de aynı köşede diziyi altıya tamamlarım"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Bu aşamada sadece U ve R’ D’ R D kullanılır. Köşe yarım kalırsa alt katman geri gelmez; aynı köşeyle sarı yukarı bakana kadar devam et."
+       "ex": "Kursu bırakanların çoğu **burada** bırakır: alt kat bozuldu sanıp düzeltmeye kalkarlar. Küpü döndürmek de olmaz; dizi bu kez başka bir alt köşeyi bozar."
       },
       {
-       "t": "cube",
-       "setup": "U2 D' R' D R D' R' D R U2 D' R' D R D' R' D R D' R' D R D' R' D R",
-       "sol": "R' D' R D R' D' R D R' D' R D R' D' R D U2 R' D' R D R' D' R D U2",
-       "goal": "solved",
-       "q": "Karşılıklı köşeler",
-       "algo": "R' D' R D",
-       "b": "İki dönük köşe karşılıklı.",
-       "hint": "Sağ öndekini düzelt, sonra U2 ile öteki köşeyi sağ öne getir.",
-       "ex": "Küp çözüldü."
+       "t": "kpcoz",
+       "h": "Bitir şunu",
+       "b": "Her parça evinde. Dönük köşeleri düzelt.",
+       "tohum": 4,
+       "asama": 7,
+       "cip": "R' D' R D",
+       "ex": "Bir küp çözdün."
+      },
+      {
+       "t": "kpcoz",
+       "h": "Dört köşe de dönük",
+       "b": "Aynı iş, daha uzun yol. Sabırla say.",
+       "tohum": 5,
+       "asama": 7,
+       "cip": "R' D' R D"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Baştan sona",
+   "desc": "Karışık küp, kendi küpün, hız",
+   "lessons": [
     {
      "id": "son",
      "title": "Baştan sona",
      "tag": "Yap",
-     "mins": 12,
+     "mins": 15,
      "steps": [
       {
-       "t": "cube",
-       "setup": "U D' R' D R D' R' D R D' R' D R D' R' D R U' D' R' D R D' R' D R L' U R U' L U R' U' U' R U2 R' U' R U' R'",
-       "sol": "R U R' U R U2 R' U U R U' L' U R' U' L R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'",
-       "goal": "solved",
-       "q": "Son katmanın tamamı",
-       "b": "Alt iki katman bitmiş. Sarı artı var. Gerisini sen çöz.",
-       "hint": "Sıra: sarı kenarlar (R U R’ U R U2 R’ U), köşeleri yerine (U R U’ L’ U R’ U’ L), köşeleri çevir (R’ D’ R D).",
-       "ex": "Son katman tamam: gerçek küpte de aynı sıra."
-      },
-      {
-       "t": "mcq",
-       "q": "Hangi sıra doğru?",
-       "o": [
-        "Beyaz artı → beyaz köşeler → orta katman → sarı artı → sarı kenarlar → köşe yerleri → köşe çevirme",
-        "Beyaz yüz → sarı yüz → orta katman",
-        "Köşeler → kenarlar → merkezler"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Her adım bir öncekini bozmadan ilerler: bu yüzden sıra önemli."
-      },
-      {
-       "t": "info",
-       "h": "Yedi adım",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Beyaz artı"
-         },
-         {
-          "t": "Beyaz köşeler"
-         },
-         {
-          "t": "Orta katman"
-         },
-         {
-          "t": "Sarı artı"
-         },
-         {
-          "t": "Sarı kenarlar"
-         },
-         {
-          "t": "Köşe yerleri"
-         },
-         {
-          "t": "Köşe çevirme"
-         }
-        ]
-       },
-       "b": "Her adım bir öncekini bozmadan ilerler."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Sekiz durak",
+       "beats": [
         {
-         "s": "Bu yöntemle ilk çözüm genelde birkaç dakika, hatta daha uzun sürer.",
-         "v": true,
-         "ex": "Hız, algoritmaları ezberleyip bakmadan yapmakla gelir. Yarışmacılar başka yöntemlerle 10 saniyenin altına iner; çoğu bu katman mantığıyla başladı."
+         "b": "Papatya, beyaz artı, alt kat, orta kat, sarı artı, sarı kenarlar, köşe yerleri, köşe yönleri. Her durak bir öncekini **korur**.",
+         "a": {
+          "k0": {
+           "k": "kup",
+           "x": 68,
+           "y": 80,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":1}",
+           "pit": 40,
+           "t": "papatya",
+           "ty": 56
+          },
+          "k1": {
+           "k": "kup",
+           "x": 183,
+           "y": 80,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":2}",
+           "pit": -27,
+           "t": "beyaz artı",
+           "ty": 56
+          },
+          "k2": {
+           "k": "kup",
+           "x": 298,
+           "y": 80,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":3}",
+           "pit": -20,
+           "t": "alt kat",
+           "ty": 56
+          },
+          "k3": {
+           "k": "kup",
+           "x": 413,
+           "y": 80,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":4}",
+           "pit": 20,
+           "t": "orta kat",
+           "ty": 56
+          },
+          "k4": {
+           "k": "kup",
+           "x": 68,
+           "y": 210,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":5}",
+           "pit": 35,
+           "t": "sarı artı",
+           "ty": 56
+          },
+          "k5": {
+           "k": "kup",
+           "x": 183,
+           "y": 210,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":6}",
+           "pit": 27,
+           "t": "sarı kenarlar",
+           "ty": 56
+          },
+          "k6": {
+           "k": "kup",
+           "x": 298,
+           "y": 210,
+           "w": 17,
+           "sf": "{\"tohum\":5,\"asama\":7}",
+           "pit": 27,
+           "t": "köşe yerleri",
+           "ty": 56
+          },
+          "k7": {
+           "k": "kup",
+           "x": 413,
+           "y": 210,
+           "w": 17,
+           "sf": "{\"kur\":\"\"}",
+           "pit": 27,
+           "t": "bitti",
+           "ty": 56
+          }
+         }
+        },
+        {
+         "b": "Takılırsan tek soru sor: **hangi duraktayım?** Küpe bak, bitmiş katları say; sıradaki iş kendiliğinden belli olur.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "sf": "{\"tohum\":5,\"asama\":4}",
+           "sal": 14
+          }
+         },
+         "yeni": 1
         }
        ]
+      },
+      {
+       "t": "kpcoz",
+       "h": "Karışık küp",
+       "b": "22 hamleyle karıştırılmış, hiçbir hazırlık yok. Üstteki çubuk hangi durakta olduğunu gösterir. İlk çözüm uzun sürer; **acelen yok**.",
+       "tohum": 77,
+       "sure": 1,
+       "ex": "Karışık bir küpü baştan sona çözdün. Dünyada küpü olanların çoğu bunu hiç yapamadı."
+      },
+      {
+       "t": "kpcoz",
+       "h": "Kendi küpün",
+       "b": "Koç şimdi **senin** küpünü biliyor. İpucu iste, hamleyi elindeki küpte yap, ekranda da **Göster**e bas.",
+       "serbest": 1,
+       "ex": "Evde çözülmemiş duran her küp için geri dönebilirsin."
+      }
+     ]
+    },
+    {
+     "id": "neden",
+     "title": "Merak edilenler",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Sökülüp takılan küp",
+       "beats": [
+        {
+         "b": "Bir küpü söküp parçaları **rastgele** taksan, çözülebilme ihtimali **12’de 1**. Tek bir köşeyi elle çevirsen bile bir daha hiçbir hamle onu düzeltemez.",
+         "a": {
+          "k0": {
+           "k": "kup",
+           "x": 75,
+           "y": 95,
+           "w": 11,
+           "n": ""
+          },
+          "k1": {
+           "k": "kup",
+           "x": 141,
+           "y": 95,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k2": {
+           "k": "kup",
+           "x": 207,
+           "y": 95,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k3": {
+           "k": "kup",
+           "x": 273,
+           "y": 95,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k4": {
+           "k": "kup",
+           "x": 339,
+           "y": 95,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k5": {
+           "k": "kup",
+           "x": 405,
+           "y": 95,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k6": {
+           "k": "kup",
+           "x": 75,
+           "y": 180,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k7": {
+           "k": "kup",
+           "x": 141,
+           "y": 180,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k8": {
+           "k": "kup",
+           "x": 207,
+           "y": 180,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k9": {
+           "k": "kup",
+           "x": 273,
+           "y": 180,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k10": {
+           "k": "kup",
+           "x": 339,
+           "y": 180,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          },
+          "k11": {
+           "k": "kup",
+           "x": 405,
+           "y": 180,
+           "w": 11,
+           "n": "R B2 L' F2 U F2 B' R L F L' R'"
+          }
+         }
+        },
+        {
+         "b": "Bu yüzden iki tane küp aldıysan ve biri bir türlü bitmiyorsa suç sende olmayabilir. **Bir köşesi dönük** kalıyorsa sökülüp yanlış takılmıştır.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "n": "",
+           "sal": 14
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 268,
+           "t": "son köşede tek dönük = takma hatası",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "En fazla kaç hamle?",
+       "beats": [
+        {
+         "b": "En berbat karışıklık bile **20 hamlede** çözülür. Buna “Tanrı’nın sayısı” denir. 2010’da bilgisayarlarla, bütün hâller taranarak kanıtlandı.",
+         "a": {
+          "k": {
+           "k": "yazi",
+           "x": 240,
+           "y": 170,
+           "t": "20",
+           "z1": 120,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Bizim yöntemimiz yaklaşık **170** hamle sürer. Daha uzun ama akılda **yedi kısa dizi** yetiyor. Kısa çözüm bulmak için insan beyni değil, işlemci gerekir.",
+         "a": {
+          "k": null,
+          "a": {
+           "k": "cubuk",
+           "x": 160,
+           "y": 225,
+           "h": 20,
+           "w": 80,
+           "c": "#7ab08a",
+           "d": "20",
+           "t": "bilgisayar"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 320,
+           "y": 225,
+           "h": 165,
+           "w": 80,
+           "c": "#e0b060",
+           "d": "~170",
+           "t": "bizim yöntem"
+          }
+         }
+        },
+        {
+         "b": "Yarışçılar ortada durur: köşe ile kenarı **birlikte** yerleştirir, son kat için onlarca dizi ezberler. Yaklaşık **55** hamle. En iyiler dört saniyenin altına indi.",
+         "a": {
+          "b": {
+           "d": "~170",
+           "x": 390
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 275,
+           "y": 225,
+           "h": 54,
+           "w": 80,
+           "c": "#7db4d6",
+           "d": "~55",
+           "t": "yarışçı"
+          },
+          "a": {
+           "x": 110
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Hızlanmak istersen",
+       "beats": [
+        {
+         "b": "İlk hızlanma parmakta değil **gözde**. Eller bir diziyi yaparken göz sıradaki parçayı arar. Yavaş ama **durmadan** çevirmek, hızlı çevirip durmaktan çabuktur.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 140,
+           "w": 36,
+           "oy": "R U R' U' y R U R' U'",
+           "hiz1": 0.5,
+           "hy": -112
+          }
+         }
+        },
+        {
+         "b": "Sonra orta kat: köşeyle kenarı üstte **eşleştirip** birlikte sokmak. Bu, iki kat işini teke indirir. Adı **F2L**; ezber değil, bildiğin “buluştur ve indir” fikri.",
+         "a": {
+          "k": {
+           "k": "kup",
+           "x": 240,
+           "y": 150,
+           "w": 36,
+           "n": "R U' R'",
+           "oy": "R U R'",
+           "hy": -118,
+           "hl": "GO GOW"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kpcoz",
+       "h": "Saatle yarış",
+       "b": "Yeni bir karışık küp. İpucu istemeden dene, süren sonda yazacak. Kendi süreni geçmek için bu adıma istediğin zaman dön.",
+       "tohum": 2026,
+       "sure": 1,
+       "ex": "İlk çözümler 5–15 dakika sürer. Diziler ele yerleşince 2 dakikanın altına inmek yalnız **tekrar** işidir."
       }
      ]
     }

@@ -88,24 +88,25 @@ function kpCozum(S,kac){const o=[];let X=kpKop(S);
 function kpKur(q){let S=rkNew();if(q.tohum!=null){S=rkDo(S,kpKar(q.tohum));if(q.asama){const r=kpCozum(S,q.asama);if(!r)return null;S=r.S;}}if(q.kur)rkDo(S,q.kur);return S;}
 /*KPCORE-END*/
 const kpHm=t=>rkParse(t).map(m=>m.t),kpTr=m=>m.replace("'",'’');
-/* drawing: orthographic, yaw and pitch in degrees; o.mv = {f, a} a layer at an angle; returns the sticker polygons for touching */
+const KPD=9;
+/* drawing: slight perspective from distance KPD, yaw and pitch in degrees; o.mv = {f, a} a layer at an angle; returns the sticker polygons for touching */
 function kpCiz(x,S,X0,Y0,k,yaw,pit,o){o=o||{};const g=Math.PI/180,cy=Math.cos(yaw*g),sy=Math.sin(yaw*g),cp=Math.cos(pit*g),sp=Math.sin(pit*g),V=v=>{const a=v[0]*cy-v[2]*sy,b=v[0]*sy+v[2]*cy;return [a,v[1]*cp-b*sp,v[1]*sp+b*cp];};
-  let ax=-1,ly=0,an=0;if(o.mv){[ax,ly]=RKM[o.mv.f];an=o.mv.a;}
+  const u3=v=>Math.max(0,Math.min(0.34,0.1-0.16*v[1]+0.12*(v[0]>0?v[0]:0)));let ax=-1,ly=0,an=0;if(o.mv){[ax,ly]=RKM[o.mv.f];an=o.mv.a;}
   const ca=Math.cos(an),sa=Math.sin(an),D=(v,m)=>{if(!m)return v;const [p,q,r]=v;return ax===0?[p,q*ca-r*sa,q*sa+r*ca]:ax===1?[p*ca+r*sa,q,-p*sa+r*ca]:[p*ca-q*sa,p*sa+q*ca,r];};
   const cub={};for(const t of S){const id=rkK(t.p);(cub[id]=cub[id]||{p:t.p,s:[]}).s.push(t);}
   const eks=ax<0?0:V([0,1,2].map(i=>i===ax?1:0))[2];
   /* slabs along the turning axis go back to front, then the pieces inside a slab */
   const L=Object.values(cub).map(c=>{const m=ax>=0&&(!ly||c.p[ax]===ly),z=V(D(c.p,m))[2];return {c,m,z:ax>=0&&ly&&m?z+ly*(eks>0?1:-1)*20:z};}).sort((a,b)=>a.z-b.z),out=[];
   for(const {c,m} of L){const hl=o.hl&&o.hl.length&&o.hl.includes(kpAd(c.s));
-    for(let i=0;i<3;i++)for(const s of [-1,1]){const n=[0,0,0];n[i]=s;if(V(D(n,m))[2]<=0.001)continue;
-      const u=[0,1,2].filter(j=>j!==i),kos=r=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([p,q])=>{const v=[...c.p];v[i]+=s*0.5;v[u[0]]+=p;v[u[1]]+=q;const w=V(D(v,m));return [X0+w[0]*k,Y0-w[1]*k];});
+    for(let i=0;i<3;i++)for(const s of [-1,1]){const n=[0,0,0];n[i]=s;{const N=V(D(n,m)),O=V(D(c.p.map((v,j)=>v+n[j]*0.5),m));if(N[2]*KPD-(N[0]*O[0]+N[1]*O[1]+N[2]*O[2])<=0.01)continue;}
+      const u=[0,1,2].filter(j=>j!==i),kos=r=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([p,q])=>{const v=[...c.p];v[i]+=s*0.5;v[u[0]]+=p;v[u[1]]+=q;const w=V(D(v,m)),e=(KPD-0.6)/(KPD-w[2]);return [X0+w[0]*k*e,Y0-w[1]*k*e];});
       aP(x,'#18181c',kos(0.505));const st=c.s.find(t=>kpEs(t.n,n));if(!st)continue;const q=kos(0.43);aP(x,o.gri&&o.gri(st,c)?'#74757d':RKC[st.c],q);
-      if(hl){x.strokeStyle='#ff2fb3';x.lineWidth=Math.max(3,k*0.12);x.lineJoin='round';x.beginPath();kos(0.4).forEach(([a,b],j)=>x[j?'lineTo':'moveTo'](a,b));x.closePath();x.stroke();}
+      const gol=u3(V(D(n,m)));if(gol>0.01)aP(x,`rgba(0,0,30,${gol})`,q);if(hl){x.strokeStyle='#ff2fb3';x.lineWidth=Math.max(3,k*0.12);x.lineJoin='round';x.beginPath();kos(0.4).forEach(([a,b],j)=>x[j?'lineTo':'moveTo'](a,b));x.closePath();x.stroke();}
       if(o.harf&&c.s.length===1){const M=q.reduce((a,b)=>[a[0]+b[0]/4,a[1]+b[1]/4],[0,0]);aT(x,i===0?(s>0?'R':'L'):i===1?(s>0?'U':'D'):s>0?'F':'B',M[0],M[1]+k*0.24,k*0.68,'rgba(20,20,24,.72)');}
       out.push({q,p:[...c.p],n});}}
   return out;}
 const kpAci=t=>{const m=rkParse(t)[0];return -Math.PI/2*RKM[m.f][2]*(m.q===3?-1:m.q);};
-const KPOYN={},KPGRI={merkez:(t,c)=>c.s.length!==1,kenar:(t,c)=>c.s.length!==2,kose:(t,c)=>c.s.length!==3,ust:(t,c)=>!(t.c==='Y'&&c.s.length<3),arti:(t,c)=>!(c.s.length===1||(c.s.length===2&&c.s.some(q=>q.c==='W'))),alt:(t,c)=>!(c.s.length===1||c.s.some(q=>q.c==='W')),iki:(t,c)=>c.s.length>1&&c.s.some(q=>q.c==='Y')};
+const KPOYN={},KPGRI={merkez:(t,c)=>c.s.length!==1,kenar:(t,c)=>c.s.length!==2,kose:(t,c)=>c.s.length!==3,ust:(t,c)=>!(t.c==='Y'&&t.n[1]===1&&c.s.length<3),arti:(t,c)=>!(c.s.length===1||(c.s.length===2&&c.s.some(q=>q.c==='W'))),alt:(t,c)=>!(c.s.length===1||c.s.some(q=>q.c==='W')),iki:(t,c)=>c.s.length>1&&c.s.some(q=>q.c==='Y')};
 ACT.kup=(x,a)=>{const id=[a.n,a.oy,a.sf].join('|');let K=KPOYN[id];if(!K){const L=[rkDo(a.sf?kpKur(JSON.parse(a.sf)):rkNew(),a.n||'')],H=kpHm(a.oy||'');for(const t of H)L.push(kpUyg(L[L.length-1],t));K=KPOYN[id]={L,H};}
   let S=K.L[0],mv=null;const n=K.H.length;
   if(n){const hz=a.hiz1||0.75,T=(a.T||0)%(n*hz+2.4),i=Math.floor((T-0.5)/hz);if(!a.T||i>=n)S=K.L[a.T||a.son?n:0];else if(T>=0.5){const u=Math.min(1,((T-0.5)/hz-i)*1.35);S=K.L[i];mv={f:rkParse(K.H[i])[0].f,a:kpAci(K.H[i])*ez(u)};aT(x,kpTr(K.H[i]),a.hx??0,a.hy??-104,26,'#b85a00');}}
@@ -138,19 +139,19 @@ const kpArka=T=>{$('kpb').onclick=()=>{$('kpb').textContent=T.bak()?'Öne dön':
 R.kpcoz=function(s){s._bit=0;cancelAnimationFrame(raf);if(s.serbest&&!s._S)return kpGir(s);
   const S0=s._S?kpKop(s._S):kpKur(s),hd=s.hedef||'solved',hdN=KPH.indexOf(hd),koc=s.koc!==0,cip=s.cip?kpHm(s.cip):null,b0=kpSev(S0),pad=['R','L','U','D','F','B','y'];
   let hist=[],mx,cp,plan=null,pi=0,won=false,t0=0,ip=0,T;
-  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${hd==='solved'&&(s.tohum!=null||s._S)||hdN<7?'<div class="kpr" id="kpr"></div>':''}<div class="kpw"><canvas id="kpc" width="330" height="236" role="img" aria-label="Çevrilebilen küp"></canvas><button class="kpb" id="kpb">Arkasına bak</button><span class="kpn" id="kpn"></span></div>
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead" id="kpl">${fmt(s.b)}</p>${hdN>=0&&(hdN<7||s.tohum!=null||s._S)?'<div class="kpr" id="kpr"></div>':''}<div class="kpw"><canvas id="kpc" width="330" height="236" role="img" aria-label="Çevrilebilen küp"></canvas><button class="kpb" id="kpb">Arkasına bak</button>${koc?'<button class="kpb kpi" id="kpi">İpucu</button>':''}<span class="kpn" id="kpn"></span></div>
     <div class="kpk" id="kpk" aria-live="polite"></div><div class="rkpad">${pad.map(a=>`<button class="rkb" data-m="${a}">${a}</button>`).join('')}${pad.map(a=>`<button class="rkb pr" data-m="${a}'">${a}’</button>`).join('')}</div>
-    <div class="rkx"><button class="btn ghost" id="kpg">↶ Geri al</button>${koc?'<button class="btn ghost" id="kpi">İpucu</button>':''}<button class="btn ghost" id="kps">Baştan</button></div>`;
+    <div class="rkx"><button class="btn ghost" id="kpg">↶ Geri al</button><button class="btn ghost" id="kps">Baştan</button></div>`;
   const ser=()=>{if(!$('kpr'))return;const L=kpSev(T.S);$('kpr').innerHTML=KPAD.slice(0,hdN+1).map((a,i)=>`<i class="${i<L?'on':i===L?'sim':''}"></i>`).join('')+`<small>${L>hdN?'Hizala':KPAD[L]}</small>`;};
   const yazK=t=>{$('kpk').innerHTML=t;},say=()=>{$('kpn').textContent=hist.length?`${hist.length} hamle`:'';};
-  const cipYaz=()=>{if(plan){yazK(`<p>${fmt(plan.neden)}</p><div class="rkal">${kpCip(plan.L,pi)}<button class="kpgo" id="kpgo">▶ Göster</button></div>`);$('kpgo').onclick=()=>{if(T.mesgul||won||!plan)return;for(const m of plan.L.slice(pi))T.cevir(m,()=>ek(m));};}else yazK(cip&&!won?`<div class="rkal">${kpCip(cip,-1)}</div>`:'');};
+  const cipYaz=()=>{$('kpl').style.display=plan||hist.length>3?'none':'';if(plan){yazK(`<p>${fmt(plan.neden)}</p><div class="rkal">${kpCip(plan.L,pi)}<button class="kpgo" id="kpgo">▶ Göster</button></div>`);$('kpgo').onclick=()=>{if(T.mesgul||won||!plan)return;for(const m of plan.L.slice(pi))T.cevir(m,()=>ek(m));};}else yazK(cip&&!won?`<div class="rkal">${kpCip(cip,-1)}</div>`:'');};
   const bitP=()=>{plan=null;T.hl([]);};
   const ek=m=>{if(won)return;if(!t0)t0=performance.now();hist.push(m);say();const L=kpSev(T.S);if(L>=mx){mx=L;cp={S:kpKop(T.S),n:hist.length};}ser();
     if(plan){const b=plan.L[pi];if(b===m)pi++;else if(b[1]==='2'&&m[0]===b[0])plan.L[pi]=m;else bitP();if(plan&&pi>=plan.L.length)bitP();cipYaz();}
     if(kpHedef(T.S,hd)&&(!s.min||hist.length>=s.min))bit();};
-  const bit=()=>{won=true;bitP();T.kur(T.S);T.on();yazK('');stage.querySelectorAll('.rkb,.rkx .btn').forEach(b=>b.disabled=true);const sn=Math.round((performance.now()-t0)/1000);if($('kpr'))stage.querySelectorAll('.kpr i').forEach(i=>i.className='on');
+  const bit=()=>{won=true;bitP();T.kur(T.S);T.on();yazK('');stage.querySelectorAll('.rkb,.rkx .btn,.kpi').forEach(b=>b.disabled=true);const sn=Math.round((performance.now()-t0)/1000);if($('kpr'))stage.querySelectorAll('.kpr i').forEach(i=>i.className='on'),$('kpr').querySelector('small').textContent='Tamam';
     ktBit(s,true,`Oldu: ${hist.length} hamle${s.sure?` · ${Math.floor(sn/60)}:${String(sn%60).padStart(2,'0')}`:''}${ip?` · ${ip} ipucu`:''}`,'');};
-  const oyna=m=>{if(won||T.mesgul)return;T.cevir(m,()=>ek(m));};
+  const oyna=m=>{if(won||T.mesgul)return;s._son=m;T.cevir(m,()=>ek(m));};
   const ipucu=()=>{if(won||T.mesgul)return;if(plan)return cipYaz();ip++;const L=kpSev(T.S),ara=hist.slice(cp.n);let p=null;
     if(L>=mx)p=kpSira(T.S);else if(mx===7&&/^((U['2]?|R' D' R D) ?)*$/.test(ara.join(' ')))p=kpYon(T.S);
     if(!p||!p.hamle){yazK(`<p>Bir dizinin ortasındasın: daha önce bitirdiğin bir katman şu an <b>dağınık</b>. Diziyi tamamla ya da ${ara.length} hamle geri dön.</p><div class="rkal"><button class="kpgo" id="kpgd">↶ Sağlam hâle dön</button></div>`);$('kpgd').onclick=()=>{T.kur(kpKop(cp.S));hist.length=cp.n;say();ser();cipYaz();};return;}
