@@ -60,9 +60,9 @@ try:
                                     pg.click('#main'); pg.wait_for_timeout(2300); shots.append(pg.screenshot())
                             elif s['t'] not in ('info', 'mission'):
                                 has_auto = pg.evaluate(f'()=>!!({GET})()._auto')
-                                if s['t'] in ('mcq', 'tf') or pg.query_selector('.opt'):
+                                if s['t'] in ('mcq', 'tf') or pg.query_selector('.opt:not([disabled])'):
                                     right = s['o'][s['a']] if s.get('o') and isinstance(s.get('a'), int) else None
-                                    for o in pg.query_selector_all('.opt'):
+                                    for o in pg.query_selector_all('.opt:not([disabled])'):
                                         if o.inner_text().strip() != right: o.click(); break
                                 st = bar_state(pg)
                                 if not st['dis'] and st['main'] not in ('Devam', 'Geç', ''):

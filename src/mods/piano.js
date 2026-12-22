@@ -39,7 +39,7 @@ const CHQ={maj:[[0,4,7],'Majör (aydınlık)'],min:[[0,3,7],'Minör (hüzünlü)
 
 Object.assign(R,{
  keys(s){const id=++PSID,seq=s.seq.map(midi),lo=midi(s.lo||'C4'),hi=midi(s.hi||'B5'),mode=s.mode||'guide',maxE=s.maxErr??3;let i=0,err=0,heard=mode!=='ear';
-   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${mode==='staff'?`<div class="stw sscroll">${staffSvg(s.seq)}</div><div class="nseq"><span class="cnt" id="kc">0 / ${seq.length}</span></div>`:mode!=='blind'?`<div class="nseq">${seq.map((m,k)=>`<span data-k="${k}">${mode==='ear'?'•':nm(m)}</span>`).join('')}</div>`:`<div class="nseq"><span class="cnt" id="kc">0 / ${seq.length}</span></div>`}
+   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${mode==='staff'?`<div class="pstw">${staffSvg(s.seq)}</div><div class="nseq"><span class="cnt" id="kc">0 / ${seq.length}</span></div>`:mode!=='blind'?`<div class="nseq">${seq.map((m,k)=>`<span data-k="${k}">${mode==='ear'?'•':nm(m)}</span>`).join('')}</div>`:`<div class="nseq"><span class="cnt" id="kc">0 / ${seq.length}</span></div>`}
      ${s.bpm||mode==='ear'?`<button class="btn ghost lis" id="ls">${ico('play','f')} ${mode==='ear'?'Dinle':'Nasıl duyulmalı?'}</button>`:''}${kbd(lo,hi,s.labels!==false)}<p class="note" id="kn"></p>`;pMark(id);
    const seqPlay=()=>playSeq(seq.map((m,k)=>[m,(s.dur||[])[k]||1]),s.bpm||100,k=>{flashKey(seq[k],'lit2',300);});
    const mark=()=>{stage.querySelectorAll('.nseq span[data-k]').forEach(e=>{const k=+e.dataset.k;e.className=k<i?'done':k===i?'now':'';if(k<i&&mode==='ear')e.textContent=nm(seq[k]);});
@@ -77,7 +77,7 @@ Object.assign(R,{
      else bar({fb:{ok:false,t:`${n} turda ${right} doğru`,x:`Geçmek için ${need} gerekiyor. Kulak tekrarla açılır: bir tur daha.`},alt:{l:'Şimdilik geç',on:pass},main:{l:'Yeni tur',on:()=>{r=0;right=0;hist.length=0;bar({main:{l:'Seçerek ilerle',dis:true,on:()=>{}}});round();}}});});
    bar({main:{l:'Seçerek ilerle',dis:true,on:()=>{}}});round();},
  staff(s){const id=++PSID,pool=s.pool,n=s.n||8,need=s.need||n-1;let r=0,right=0,note='',lock=false;const rnd=rng(11+Date.now()%997);
-   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="stw" id="sw"></div><div class="erow"><span id="sr" class="cnt"></span></div>${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),!!s.labels)}<p class="note" id="sn"></p>`;pMark(id);
+   stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="pstw" id="sw"></div><div class="erow"><span id="sr" class="cnt"></span></div>${kbd(midi(s.lo||'C4'),midi(s.hi||'B5'),!!s.labels)}<p class="note" id="sn"></p>`;pMark(id);
    const show=()=>{let p;do{p=pool[Math.floor(rnd()*pool.length)];}while(p===note&&pool.length>1);note=p;s._ans=midi(p);$('sw').innerHTML=staffSvg([p]);$('sr').textContent=`${right} doğru · ${r}/${n}`;lock=false;};
    kbdBind(stage,m=>{if(lock||r>=n||!pAlive(id))return;lock=true;const ok=m===s._ans;r++;if(ok){right++;flashKey(m,'good',500);}else{flashKey(m,'bad',600);flashKey(s._ans,'good',900);buzz();}
      $('sn').innerHTML=ok?'':`Bu nota <b>${nm(s._ans)}</b>${Math.abs(m-s._ans)%12===0?' (doğru nota, yanlış oktav)':''}.`;

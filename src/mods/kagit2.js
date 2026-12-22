@@ -143,7 +143,7 @@ const ksHtml=d=>`<div class="kss">${d.map(i=>`<i style="background:hsl(${i*6.6} 
 ACT.serit=(x,a)=>{ksDeste(a.yol||'r',Math.round(a.kez||0),a.sd||4).forEach((i,j)=>{x.fillStyle=`hsl(${i*6.6} 72% 52%)`;x.fillRect(-208+j*8,-24,7.4,48);});if(a.t)aT(x,a.t,0,46,15,a.tc);};
 
 /* shared: finish a step; `ok` false = target missed, may go on or play again */
-const ktBit=(s,ok,t,x,again)=>{if(!s._bit){s._bit=1;cur.tot++;if(ok)cur.ok++;cur.done++;cur.xp+=ok?25:10;upd();}if(ok)ding(1);bar({fb:{ok,n:ok?0:1,t,x:x+(s.ex?'<br><br>'+fmt(s.ex):'')},alt:again?{l:'Yeni el',on:again}:null,main:{l:'Devam',on:next}});};
+const ktBit=(s,ok,t,x,again)=>{if(!s._bit){s._bit=1;cur.tot++;if(ok)cur.ok++;cur.done++;cur.xp+=ok?25:10;upd();}if(ok)ding(1);bar({fb:{ok,n:ok?0:1,t,x:[x,s.ex&&fmt(s.ex)].filter(Boolean).join('<br><br>')},alt:again?{l:/^kg/.test(s.t)?'Yeni el':'Yeniden',on:again}:null,main:{l:'Devam',on:next}});};
 const ktBasla=(s,extra)=>`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${extra||''}`;
 const ktSuit=k=>`<b class="kts${k==='H'||k==='D'?' r':''}">${KGSY[k]}</b> ${KGSN[k]}`;
 function ktElHtml(h,L,pick){const n=h.length,sat=n>7?[h.slice(0,Math.ceil(n/2)),h.slice(Math.ceil(n/2))]:[h];return sat.map(r=>`<div class="kth">${r.map(c=>`<button class="ktc${L&&!L.includes(c)?' yok':''}${pick===c?' on':''}" data-c="${c}" aria-label="${ktAdi(c)}">${kk(c)}</button>`).join('')}</div>`).join('');}

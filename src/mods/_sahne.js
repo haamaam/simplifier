@@ -90,7 +90,7 @@ R.anlat=s=>{let i=0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&
      const z=b.z||[0.5,0.5,1],g=$('gin'),lim=(z[2]-1)/2,sh=p=>Math.max(-lim,Math.min(lim,-z[2]*(p-0.5)))*100;requestAnimationFrame(()=>{g.style.transform=`translate(${sh(z[0])}%,${sh(z[1])}%) scale(${z[2]})`;});
      $('gmk').innerHTML=(b.m||[]).map(([x,y,t])=>`<span class="gm${0.5+z[2]*(x-0.5)+sh(z[0])/100>0.52?' sol':''}" style="left:${x*100}%;top:${y*100}%;transform:scale(${1/z[2]})"><i></i>${t?`<b>${esc(t)}</b>`:''}</span>`).join('');}
    else{if(vis!=='c'){W0.innerHTML=`<canvas id="anc" width="480" height="290" role="img" aria-label="${esc(s.h)}"></canvas>`;vis='c';}raf=requestAnimationFrame(loop);}
-   $('anp').innerHTML=b.p?shotsH(b.p,'anq'):'';if(b.p)shotsR(b.p,'anq');
+   $('anp').innerHTML=b.p?shotsH(b.p,'anq'):'';if(b.p)shotsR(b.p,'anq');if(b.ses)mzDugme($('anp'),b.ses);if(i&&s.beats[i-1].ses||b.ses)mzDur();
    bar({alt:i?{l:'Geri',on:()=>{i--;show();}}:null,main:{l:i<n-1?'İleri':'Devam',on:()=>{if(i<n-1){i++;show();}else pass();}}});};
   s._auto=()=>{i=n-1;show();};show();};
 /* foto: a row of real frames you can play or tap, with a caption per frame (Muybridge) */

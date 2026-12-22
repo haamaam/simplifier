@@ -6,8 +6,9 @@ import json,os
 KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 def oku(id): return json.load(open(f'{KOK}/{id}.json',encoding='utf-8'))
 def A(h,*b): return dict(t='anlat',h=h,beats=list(b))
-def T(metin,/,yeni=0,sure=None,**a):
+def T(metin,/,yeni=0,sure=None,ses=None,**a):
   r=dict(b=metin)
+  if ses:r['ses']=ses
   if a:
     # people are drawn a quarter larger than their plain size; speech bubbles move up with the heads
     for v in a.values():
