@@ -1,7 +1,7 @@
 {
  "id": "dama-turk",
  "title": "Dama",
- "sub": "Türk daması: taşlar düz gider, yemek zorunludur, en çok yiyen yol seçilir. Kuralları tahtada öğren, fedayla açılan kombinezonları bul, sonunda bilgisayara karşı oyna.",
+ "sub": "Zar yok, şans yok. Yemek zorunluluğunu silaha çevir: bir taş ver, rakibi istediğin kareye çek, üç taş al. Gerçek oyunlardan çıkmış fedalar ve koçlu maçlar.",
  "cat": "oyun",
  "icon": "⚪",
  "theme": "yesil",
@@ -9,123 +9,100 @@
  "flag": true,
  "review": [
   {
-   "k": "Yön",
-   "v": "Taş bir kare ileri ya da yana gider; geri ve çapraz gitmez."
+   "k": "Taşın yürüyüşü",
+   "v": "İleri ve yana bir kare. Geri ve çapraz yok; yana da yer."
   },
   {
-   "k": "Yemek",
-   "v": "Yanındaki rakip taşın üstünden atlayıp arkasındaki boş kareye konarsın. Taş geri yiyemez."
-  },
-  {
-   "k": "Zorunlu",
-   "v": "Yeme varsa yemek zorundasın; birkaç yol varsa en çok taş yiyeni seçersin."
+   "k": "Zorunlu yeme",
+   "v": "Yiyebiliyorsan yersin; iki yol varsa en çok yiyeni."
   },
   {
    "k": "Dama",
-   "v": "Son sıraya varan taş dama olur: düz çizgide istediği kadar gider, uzaktan yer."
+   "v": "Düz çizgide istediği kadar gider, uzaktan yer. Değeri kabaca üç taş."
   },
   {
    "k": "Feda",
-   "v": "Bir taş verip rakibi zorunlu yemeyle istediğin kareye çekersin; sonra çoklu yeme gelir."
+   "v": "Bir taş ver, rakibi istediğin kareye çek, çok al. Tersten düşün."
+  },
+  {
+   "k": "Tuzaktan kaçmak",
+   "v": "Bir hamle önce: “Bana taş verip beni nereye çeker?”"
+  },
+  {
+   "k": "Arka sıra",
+   "v": "Sonuna kadar iki üç bekçi bırak."
+  },
+  {
+   "k": "Yan yana taşlar",
+   "v": "Birbirinin arkasını kapatır; tek çıkan yemdir."
+  },
+  {
+   "k": "Hamlesizlik",
+   "v": "Oynayacak hamlesi kalmayan kaybeder."
   }
  ],
  "units": [
   {
    "id": "u1",
    "title": "Bölüm 1: Kurallar",
-   "desc": "Yön, zorunlu yeme, dama",
+   "desc": "Yürümek, yemek, dama olmak",
    "lessons": [
     {
      "id": "kural",
      "title": "Taşlar nasıl gider?",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Türk daması",
-       "w": "dmfig",
-       "pos": "........bbbbbbbbbbbbbbbb................wwwwwwwwwwwwwwww........",
-       "b": "Her oyuncunun 16 taşı var, ikinci ve üçüncü sıraya dizilir. Sen **beyazsın**, yukarı oynarsın. Taş bir kare **ileri ya da yana** gider; çapraz ve geri gitmez. Taşına dokun; gidebileceği kareler yeşil yanar."
-      },
-      {
-       "t": "dama",
-       "q": "Son sıra",
-       "b": "Taşın en üst sıraya varırsa **dama** olur. c7’deki taşını dama yap.",
-       "pos": "..........w............bb....................w..................",
-       "goal": "king",
-       "sol": [
-        [
-         10,
-         2
-        ]
-       ],
-       "ex": "c8’e vardın: taşın artık dama. Dama, düz çizgide istediği kadar gider.",
-       "why": "Taşın son sıraya varmadı."
-      },
-      {
-       "t": "dama",
-       "mode": "ask",
-       "q": "Geri yiyebilir mi?",
-       "b": "e4’teki beyaz taş, hemen arkasındaki (e3) siyah taşı yiyebilir mi?",
-       "pos": "...............b....................w.......b...w...............",
-       "o": [
-        "Hayır: taşlar geri yiyemez",
-        "Evet, üstünden atlar",
-        "Evet, taş her yöne yer"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Taş ileri ve yana yer, geri yiyemez. Dama ise dört yöne de yer. Bu yüzden arkana sızan rakip taşı taş tehdit edemez.",
-       "lit": [
-        36,
-        44
+       "t": "anlat",
+       "h": "Kahvenin öbür tahtası",
+       "beats": [
+        {
+         "b": "Tavla şakırdarken yandaki masada **sessiz** bir oyun döner: dama. Şans yok, zar yok. Türk daması dünyada az bulunur bir türdür: taşlar **düz** gider.",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": "........bbbbbbbbbbbbbbbb................wwwwwwwwwwwwwwww........"
+          }
+         }
+        },
+        {
+         "b": "Sen **beyazsın**, yukarı oynarsın. Taş bir kare **ileri**, **sola** ya da **sağa** gider. Çapraz yok, **geri yok**.",
+         "a": {
+          "t": {
+           "n": "....................................w...........................",
+           "ok": "e4e5 e4d4 e4f4"
+          }
+         }
+        },
+        {
+         "b": "Yanında ya da önünde rakip taş, onun da **arkası boşsa** üstünden atlar, yersin. Yenen taş hemen kalkar.",
+         "a": {
+          "t": {
+           "n": "............................b.......w...........................",
+           "ok": "e4e6",
+           "kot": "e5"
+          }
+         }
+        },
+        {
+         "b": "**Yana** da yenir; çapraz oyunlardan gelenin en çok unuttuğu budur. Ama **geriye** yenmez.",
+         "a": {
+          "t": {
+           "n": "....................................wb......b...................",
+           "ok": "e4g4",
+           "kot": "f4"
+          }
+         }
+        }
        ]
       },
       {
-       "t": "mcq",
-       "q": "Rakibin taşı senin taşının hemen solunda, onun solu da boş. Yiyebilir misin?",
-       "o": [
-        "Evet: yana yemek serbest",
-        "Hayır, sadece ileri yenir",
-        "Sadece dama yiyebilir"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Türk damasında taş ileri ve yana yer. Yan yemeler çoğu kombinezonun anahtarıdır."
-      }
-     ]
-    },
-    {
-     "id": "zorunlu",
-     "title": "Yemek zorunlu",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Yeme varsa ye",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Yiyebiliyorsan yemek zorundasın"
-         },
-         {
-          "t": "Yedikten sonra yine yiyebiliyorsan devam"
-         },
-         {
-          "t": "Birden çok yol varsa en çok taş yiyeni seç"
-         }
-        ]
-       },
-       "b": "Yenen taşlar hemen tahtadan kalkar."
-      },
-      {
        "t": "dama",
-       "q": "Üçlü yeme",
-       "b": "e3’teki taşınla yiyebileceğin en çok taşı ye. Her atlamada konduğun kareye sırayla dokun.",
+       "q": "Üç taş birden",
+       "b": "Yedikten sonra yine yiyebiliyorsan aynı hamlede **devam** edersin. e3’teki taşla üç taş ye; konduğun karelere sırayla dokun.",
        "pos": "b..........b........b...............b.......w...................",
        "goal": "caps:3",
        "sol": [
@@ -141,74 +118,101 @@
        "hint": "İlk atlayış e5’e."
       },
       {
+       "t": "anlat",
+       "h": "Seçme hakkın yok",
+       "beats": [
+        {
+         "b": "Damayı dama yapan kural: yiyebiliyorsan **yemek zorundasın**. İki yol varsa **en çok** taş yiyeni seçmek zorundasın.",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": "......................b...........b...b...w...w.................",
+           "ok": "g3g5 g5g7",
+           "kot": "g4 g6"
+          }
+         }
+        },
+        {
+         "b": "Bu kural senin **silahın**: rakibe bir taş uzatır, onu **istediğin kareye** çekersin. Bütün kurs bunun üstüne kurulu.",
+         "a": {
+          "t": {
+           "ok": "",
+           "kot": ""
+          }
+         }
+        }
+       ]
+      },
+      {
        "t": "dama",
        "mode": "ask",
-       "q": "Hangisi zorunlu?",
-       "b": "Sıra sende. Ne yapmalısın?",
-       "pos": ".......b..b...........b..........b.....w.w............w.........",
+       "q": "Hangi hamle zorunlu?",
+       "b": "Sıra beyazda. Kurala göre ne oynamak zorundasın?",
+       "pos": "....b...b.............b...........b...b...w...w.....w...........",
        "o": [
-        "b3 ile b4’teki taşı yemek",
-        "h4’ü ileri sürmek",
-        "İstediğim taşla oynamak"
+        "g3 ile iki taş yemek",
+        "c3 ile bir taş yemek",
+        "İkisinden dilediğimi",
+        "e2’yi ileri sürmek"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "b4’ü yiyebildiğin için başka hamle yasak. Rakip de aynı kurala uyar: ona bir taş “ikram ederek” onu istediğin yere çekebilirsin."
-      },
-      {
-       "t": "info",
-       "h": "Bedava taş tuzaktır",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🎁",
-          "t": "Rakip taş verir"
-         },
-         {
-          "e": "⛓️",
-          "t": "Yemek zorundasın"
-         },
-         {
-          "e": "📍",
-          "t": "Taşın istediği kareye gider"
-         },
-         {
-          "e": "💥",
-          "t": "Arkadan çoklu yeme"
-         }
-        ]
-       },
-       "b": "Hamleni yapmadan önce bak: rakip sana taş verip taşını nereye çekebilir? Bir taş “bedava” görünüyorsa, yedikten sonra nereye varacağına bak."
+       "ex": "c3 bir taş, g3 **iki** taş yiyor. Çoğunluk kuralı seçim bırakmaz."
       }
      ]
     },
     {
      "id": "dama",
-     "title": "Dama taşı",
+     "title": "Dama olmak",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Dama: uzun menzil",
-       "w": "dmfig",
-       "pos": "........................b...............................W.......",
-       "lit": [
-        24
-       ],
-       "dst": [
-        16,
-        8,
-        0
-       ],
-       "b": "Dama düz çizgide istediği kadar gider. Yerken de uzaktan atlar: arada **tek** bir rakip taş, arkasında boş kare olmalı; boş karelerden istediğine iner. Yine yiyebiliyorsa devam eder ama aynı çizgide geri dönemez."
+       "t": "anlat",
+       "h": "Son sıra",
+       "beats": [
+        {
+         "b": "Taşın en üst sıraya varırsa **dama** olur. Artık düz çizgide **istediği kadar** gider, dört yöne de.",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": "..........w.....................................................",
+           "ok": "c7c8"
+          }
+         }
+        },
+        {
+         "b": "Damanın yemesi de uzaktandır: yolunda **tek** bir taş, arkasında boş kare varsa atlar ve boş karelerden **istediğine** iner.",
+         "a": {
+          "t": {
+           "n": "................................b.......................W.......",
+           "ok": "a1a7",
+           "kot": "a4",
+           "hl": "a5 a6 a7 a8"
+          }
+         }
+        },
+        {
+         "b": "Nereye indiğin çok önemli: oradan **yeni** bir taş görebilirsin. Tek yasak: aynı çizgide **geri** dönmek.",
+         "a": {
+          "t": {
+           "n": "........W..b....................................................",
+           "ok": "a7e7",
+           "kot": "d7",
+           "hl": ""
+          }
+         }
+        }
+       ]
       },
       {
        "t": "dama",
        "q": "Uzaktan ye",
-       "b": "a1’deki daman ile en çok taşı ye.",
+       "b": "a1’deki daman ile **en çok** taşı ye. İneceğin kareyi seçerken bir sonraki taşa bak.",
        "pos": ".......b..b.............b...............................W.......",
        "goal": "caps:2",
        "sol": [
@@ -223,9 +227,36 @@
        "hint": "İlk inişin a7 olmalı: oradan sağa yiyebilirsin."
       },
       {
+       "t": "anlat",
+       "h": "Arka sıranı boşaltma",
+       "beats": [
+        {
+         "b": "Rakip de dama olmak istiyor. Onu durduran, kendi **arka sırandaki** taşlardır. Hepsini öne sürersen kapı açık kalır.",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": "...........................b............wwwwwwww................",
+           "hl": "a1 b1 c1 d1 e1 f1 g1 h1"
+          }
+         }
+        },
+        {
+         "b": "Ustalar oyunun sonuna kadar arkada **iki üç** bekçi bırakır. Damanın değeri kabaca **üç taş**; bedavaya verme.",
+         "a": {
+          "t": {
+           "n": "...........................b............w.www.ww.w...w..........",
+           "hl": "b2 f2"
+          }
+         }
+        }
+       ]
+      },
+      {
        "t": "dama",
        "q": "Dama ol, sonra ye",
-       "b": "Hangi taşını dama yapacağını seç: biri tuzak kurar, biri boşa gider. Rakip yemek zorunda kalacak; sonra daman çoklu yesin.",
+       "b": "İki taşın son sıraya bir adım uzakta. Biri tuzak kurar, öteki boşa gider. **Hangisi**?",
        "pos": "............wwbb.............b...w...............w..............",
        "goal": "net:2",
        "sol": [
@@ -244,19 +275,14 @@
        "hint": "İlk hamle e7 taşıyla."
       },
       {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Dama, aynı çizgide yan yana duran iki rakip taşı tek atlayışta alabilir.",
-         "v": false,
-         "ex": "Arada tek bir rakip taş olmalı. Yan yana iki taşı atlayamaz."
-        },
-        {
-         "s": "Dama, atladığı taşın arkasında üç boş kare varsa üçünden birine inebilir.",
-         "v": true,
-         "ex": "Boş karelerden istediğine iner; oradan yeni bir yeme varsa o kareyi seçmek akıllıcadır."
-        }
-       ]
+       "t": "dmgame",
+       "h": "Damayla av",
+       "b": "Bir daman var, rakibin tek taşı. Kaçamadan yakala. **Uzaktan** yaklaş: yanına gidersen seni yiyebilir.",
+       "pos": "............................b...........................W.......",
+       "sev": 3,
+       "hedef": 8,
+       "ip": "Taşın önüne değil, geçeceği karenin **çizgisine** gir. Yanına değil bir kare öteye dur.",
+       "ex": "Dama tek başına bir taşı yakalar. İki dama ise tek damayı zor yakalar: oyunların çoğu orada berabere biter."
       }
      ]
     }
@@ -264,135 +290,77 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Kombinezon",
-   "desc": "Feda ve oyun",
+   "title": "Bölüm 2: Feda",
+   "desc": "Ver ve al",
    "lessons": [
     {
      "id": "feda",
-     "title": "Feda",
+     "title": "Feda: ver ve al",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 11,
      "steps": [
       {
-       "t": "info",
-       "h": "Taş ver, çok al",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🎁",
-          "t": "Taşını ver"
-         },
-         {
-          "e": "⛓️",
-          "t": "Rakip yemek zorunda"
-         },
-         {
-          "e": "📍",
-          "t": "Onun taşı istediğin kareye gelir"
-         },
-         {
-          "e": "💥",
-          "t": "Sen iki-üç taş alırsın"
+       "t": "anlat",
+       "h": "Bir taşa iki taş",
+       "beats": [
+        {
+         "b": "Bak: beyaz **d4**’ü bir ileri sürüyor. Bedava gibi duruyor…",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": ".........bb.bbbbbbbbb.bb.........www.b.w.......w..w.www.........",
+           "hl": "d4",
+           "ok": "d4d5"
+          }
          }
-        ]
-       },
-       "b": "Buna **feda** denir. Hamlenden sonra rakibin hamlesi otomatik oynanır; sonra sıra yine sende."
+        },
+        {
+         "b": "…siyah **yemek zorunda**. d6’dan atlar, d4’e iner.",
+         "a": {
+          "t": {
+           "n": ".........bb.bbbbbbbbb.bb...w.....ww..b.w.......w..w.www.........",
+           "hl": "",
+           "ok": "d6d4",
+           "kot": "d5"
+          }
+         }
+        },
+        {
+         "b": "Ve tam istediğin yere geldi: c4’teki taş **yana** atlar, iki taş birden alır. Bir verdin, iki aldın.",
+         "a": {
+          "t": {
+           "n": ".........bb.bbbbbbb.b.bb.........wwb.b.w.......w..w.www.........",
+           "ok": "c4e4 e4g4",
+           "kot": "d4 f4"
+          }
+         }
+        },
+        {
+         "b": "Fedayı bulmanın yolu **tersten** düşünmek: “Rakip taş şurada olsa çok yerdim. Onu oraya nasıl **çekerim**?”",
+         "a": {
+          "t": {
+           "ok": "",
+           "kot": ""
+          },
+          "y": {
+           "k": "yazi",
+           "x": 425,
+           "y": 60,
+           "t": "nereye\nçekeyim?",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "dama",
-       "q": "İlk feda",
-       "b": "Bir taşını ver, rakip yemek zorunda kalsın; sonra sen daha çok ye.",
-       "pos": "..................b...............w...b.............b.ww........",
-       "goal": "net:1",
-       "sol": [
-        [
-         54,
-         46
-        ],
-        [
-         55,
-         53,
-         51
-        ]
-       ],
-       "ex": "Sıra: g2→g3, sonra h2→f2→d2.",
-       "hint": "İlk hamle g2 taşıyla."
-      },
-      {
-       "t": "dama",
-       "q": "İkinci feda",
-       "b": "Yine bir taş ver ve karşılığında fazlasını al.",
-       "pos": "...........w.............b.....w......b........ww...b..w........",
-       "goal": "net:1",
-       "sol": [
-        [
-         47,
-         46
-        ],
-        [
-         55,
-         53,
-         51
-        ]
-       ],
-       "ex": "Sıra: h3→g3, sonra h2→f2→d2.",
-       "hint": "İlk hamle h3 taşıyla."
-      },
-      {
-       "t": "dama",
-       "q": "Yandan",
-       "b": "Bu sefer anahtar bir yan hamle olabilir.",
-       "pos": "......................b....w.w......b..w......bb......b.........",
-       "goal": "net:1",
-       "sol": [
-        [
-         29,
-         30
-        ],
-        [
-         39,
-         37,
-         35
-        ]
-       ],
-       "ex": "Sıra: f5→g5, sonra h4→f4→d4.",
-       "hint": "İlk hamle f5 taşıyla."
-      }
-     ]
-    },
-    {
-     "id": "kombin",
-     "title": "Kombinezonlar",
-     "tag": "Yap",
-     "mins": 10,
-     "steps": [
-      {
-       "t": "dama",
-       "q": "Kombinezon 1",
-       "b": "Kazançlı bir feda bul.",
-       "pos": "..............w...................b.....wbb....w...w..w.........",
-       "goal": "net:1",
-       "sol": [
-        [
-         51,
-         43
-        ],
-        [
-         40,
-         42,
-         26
-        ]
-       ],
-       "ex": "Sıra: d2→d3, sonra a3→c3→c5.",
-       "hint": "İlk hamle d2 taşıyla."
-      },
-      {
-       "t": "dama",
-       "q": "Kombinezon 2",
-       "b": "Kazançlı bir feda bul.",
-       "pos": "..........b...b....w..b.............b.ww............b...........",
+       "q": "Sıra sende",
+       "b": "Bir taş ver; rakip yesin, sen iki al. İlk hamleyi yaptıktan sonra rakip kendiliğinden oynar.",
+       "pos": ".........bb.b.bbbbb..bbb.........ww.b.ww.......w....www.........",
        "goal": "net:1",
        "sol": [
         [
@@ -405,107 +373,274 @@
          35
         ]
        ],
-       "ex": "Sıra: g4→g5, sonra h4→f4→d4.",
-       "hint": "İlk hamle g4 taşıyla."
+       "ex": "g4 ileri, siyah g6’dan yedi, h4 yana atlayıp iki taş aldı.",
+       "hint": "Kenardaki h4 yana atlamak istiyor. Yanına bir siyah taş çek."
       },
       {
        "t": "dama",
-       "q": "Dama kombinezonu",
-       "b": "İki taşın dama olabilir: hangisini seçeceğine karar ver ve rakibi zorunlu yemeye çek.",
-       "pos": "........bww.............b..w.b...............b..................",
+       "q": "Bu kez yandan",
+       "b": "Feda her zaman ileri olmaz. **Yana** da verilir.",
+       "pos": "..............b.bbb..bbbb...b...ww.b..w.ww....w..w..ww.w........",
        "goal": "net:1",
        "sol": [
         [
-         10,
-         2
+         33,
+         34
         ],
         [
-         2,
-         42,
-         46
+         41,
+         25,
+         9
         ]
        ],
-       "ex": "Sıra: c7→c8, sonra c8→c3→g3.",
-       "hint": "İlk hamle c7 taşıyla."
+       "ex": "b4 yana kaydı; d4 onu yiyince b sütunu açıldı ve b3 yukarı iki taş aldı.",
+       "hint": "b sütunundaki siyahların arkası boş. Yolunu kapatan kim?"
       },
       {
        "t": "dama",
-       "q": "Son kombinezon",
-       "b": "İki taş öne geçecek bir kombinezon var. İlk hamle bir feda değil: dama olmak.",
-       "pos": ".............wwb.........w.....bb...w.....b.....................",
-       "goal": "net:2",
+       "q": "Üç taş için iki",
+       "b": "Rakip iki taş yiyecek; korkma, sonra **üç** alacaksın.",
+       "pos": ".........bb.bbbbbbbbbbbb.b.b.....ww.ww..ww.w..www.wwwwww........",
+       "goal": "net:1",
        "sol": [
         [
-         13,
-         5
+         34,
+         26
         ],
         [
-         5,
-         45,
          40,
-         24
+         24,
+         26,
+         28
         ]
        ],
-       "ex": "Sıra: f7→f8, sonra f8→f3→a3→a5."
+       "ex": "c4’ü verdin, siyah a4’e kadar geldi. a3 onu yedi, sonra iki kez yana.",
+       "hint": "Siyah taşı **a4**’e çekersen a3 zincire başlar."
       },
       {
        "t": "mcq",
-       "q": "Hamleni yapmadan önce neye bakmalısın?",
+       "q": "Rakibin bir taşı sana “bedava” uzattı: yanındaki kareye sürdü. Kurala göre ne yaparsın, aklında ne olmalı?",
        "o": [
-        "Bu hamleden sonra rakip bana taş verip beni nereye çekebilir?",
-        "Hangi taşım en ileride?",
-        "Hangi taşımı en son oynattım?"
+        "Yemek zorundayım; tuzağı bir hamle önce görmeliydim",
+        "Yemem: tuzak olduğu belli",
+        "İstersem yerim, istersem başka oynarım",
+        "Yer, sonra taşımı geri çekerim"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Yemek zorunlu olduğu için tuzak, sen taşı yemeden bir hamle önce kurulur. Onu ancak kendi hamlende görebilirsin."
+       "ex": "Yemek seçim değildir. Dolayısıyla tuzaktan ancak **önceki** hamlende kaçınabilirsin: “Bundan sonra bana taş verip beni nereye çekebilir?”"
       }
      ]
     },
     {
-     "id": "oyun",
-     "title": "Bilgisayara karşı",
+     "id": "kombin",
+     "title": "Büyük avlar",
      "tag": "Yap",
-     "mins": 15,
+     "mins": 11,
      "steps": [
       {
-       "t": "info",
-       "h": "Açılış",
-       "w": "dmfig",
-       "pos": "........bbbbbbbbbbbbbbbb................wwwwwwwwwwwwwwww........",
-       "b": "Bütün kurallar geçerli: zorunlu yeme, en çok yiyen yol, dama. Açılışta taşlarını birlikte ilerlet: tek başına öne çıkan taş kolay yenir."
-      },
-      {
-       "t": "info",
-       "h": "Tam oyun",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🧱",
-          "t": "Taşlarını dağıtma",
-          "s": "yan yana taşlar birbirini korur"
-         },
-         {
-          "e": "🕳️",
-          "t": "Arkanda boşluk bırakma"
-         },
-         {
-          "e": "🎁",
-          "t": "Feda gelince dur",
-          "s": "iki hamle ileriyi düşün"
-         }
+       "t": "dama",
+       "q": "Üç taşlık zincir",
+       "b": "Kazanç bu kez **iki taş**. Rakibi nereye çekeceğini düşün, sonra zinciri say.",
+       "pos": "W..........b..bb..bbbb.b....b.b....www..w..ww........w.w........",
+       "goal": "net:2",
+       "sol": [
+        [
+         37,
+         29
+        ],
+        [
+         36,
+         38,
+         22,
+         6
         ]
-       },
-       "b": "Rakibin taşlarını bitir ya da onu hamlesiz bırak."
+       ],
+       "ex": "f4’ü verdin; f6 f4’e indi. e4 yana, sonra iki kez yukarı.",
+       "hint": "g sütunu yukarı doğru delik deşik."
       },
       {
        "t": "dama",
-       "mode": "game",
-       "q": "Bilgisayara karşı",
-       "b": "Beyazlar senin. İlk hamle sende.",
-       "ex": "Kazandın. Gerçek bir tahtada da aynı kurallar: zorunlu yeme, en çok yiyen yol, dama."
+       "q": "Damanla bitir",
+       "b": "Bir **daman** var. Onun çizgisine rakip taş sok.",
+       "pos": "................bb.b..b..bbb...ww...w...w.w.........wW.w........",
+       "goal": "net:2",
+       "sol": [
+        [
+         36,
+         28
+        ],
+        [
+         53,
+         21,
+         18,
+         34
+        ]
+       ],
+       "ex": "e4’ü verdin, d5 yana atlayıp f5’e geldi; daman f sütunundan içeri girdi.",
+       "hint": "Daman f2’de. f sütununda bir av olsa…"
+      },
+      {
+       "t": "dama",
+       "q": "Dörtlü",
+       "b": "Bir taşa **dört** taş. Rakibin taşını b sütununa kadar taşıt.",
+       "pos": "..........b.b..b.bbbb...b......b..ww.....ww..w.w.w.wwwww........",
+       "goal": "net:2",
+       "sol": [
+        [
+         35,
+         27
+        ],
+        [
+         41,
+         25,
+         9,
+         11,
+         13
+        ]
+       ],
+       "ex": "d4’ü ve c4’ü yedirdin, b4’teki siyah b3’ün önüne geldi: iki yukarı, iki yana.",
+       "hint": "Siyah iki taş yiyip **b4**’e inecek."
+      },
+      {
+       "t": "dama",
+       "q": "Usta işi",
+       "b": "Kursun en uzun zinciri. Acele etme.",
+       "pos": ".............b.b......bb..w.bb..b...b.ww..w.w.......ww.w........",
+       "goal": "net:3",
+       "sol": [
+        [
+         26,
+         27
+        ],
+        [
+         44,
+         28,
+         30,
+         14,
+         12
+        ]
+       ],
+       "ex": "c5 yana verildi, e5 c5’e geçti; e3 dört taşın arasından dolanarak geçti.",
+       "hint": "e3’teki taşın önünü kim kapatıyor? Onu **yana** çek."
+      },
+      {
+       "t": "anlat",
+       "h": "Bir kuralın sonucu",
+       "beats": [
+        {
+         "b": "Türk damasında yenen taş **hemen** kalkar. O yüzden bir dama aynı kareden **iki kez** geçebilir; zincirler uzar gider.",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": "..........b.................b...b.................b.....W.......",
+           "ok": "a1a7"
+          }
+         }
+        },
+        {
+         "b": "Avrupa damasında ise yenen taşlar hamle bitene kadar **durur** ve engel olur. Oradaki o ünlü numaranın adı, tuhaf biçimde, “**Türk vuruşu**”.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 425,
+           "y": 60,
+           "t": "iki kural,\niki oyun",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Oyun",
+   "desc": "Çıraktan ustaya",
+   "lessons": [
+    {
+     "id": "oyun",
+     "title": "Masaya otur",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dağılma",
+       "beats": [
+        {
+         "b": "Yan yana duran iki taş birbirinin **arkasını** kapatır: üstünden atlanamaz. Tek başına öne çıkan taş ise yemdir.",
+         "a": {
+          "t": {
+           "k": "dmtahta",
+           "x": 240,
+           "y": 145,
+           "n": ".........b.........bb....w.........ww...........................",
+           "hl": "d4 e4",
+           "kot": "b5"
+          }
+         }
+        },
+        {
+         "b": "Ortayı tut: ortadaki taşın üç yolu vardır, **kenardakinin** iki. Ama kenardaki taş da yandan **yenemez**: sığınaktır.",
+         "a": {
+          "t": {
+           "n": "................................w..ww..w........................",
+           "hl": "a4 h4",
+           "kot": "",
+           "ok": "d4d5 d4c4 e4e5 e4f4"
+          }
+         }
+        },
+        {
+         "b": "Taşlar azalınca **hamlesizlik** belirir: oynayacak hamlesi kalmayan **kaybeder**. Bazen beklemek, yemekten güçlüdür.",
+         "a": {
+          "t": {
+           "n": "........b.......b.......w........w..............................",
+           "hl": "",
+           "ok": "",
+           "kot": "a6"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "dmgame",
+       "h": "Çırakla ilk oyun",
+       "b": "Rakip acemi. Her hamleden önce tek soru: **bana taş verip beni nereye çeker?** Tuzağa girersen koç durdurur.",
+       "sev": 1,
+       "seed": 5
+      },
+      {
+       "t": "dama",
+       "mode": "ask",
+       "q": "Hangi taş yem?",
+       "b": "Sıra siyahta olsaydı, beyazın hangi taşını **karşılıksız** yerdi?",
+       "pos": ".........b.bb....b....bb.w.........ww.........ww................",
+       "o": [
+        "b5: önünde siyah var, arkası boş",
+        "d4: ortada duruyor",
+        "h3: kenarda kalmış",
+        "g3: önü açık"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "b6 aşağı atlar: b5’in arkası (b4) boş. d4 ile e4 omuz omuza, h3 ise kenarda."
+      },
+      {
+       "t": "dmgame",
+       "h": "Ustayla son oyun",
+       "b": "Bu rakip fedaları **görür**. Arka sırada bekçi bırak, taşlarını yan yana yürüt.",
+       "sev": 3,
+       "seed": 8,
+       "ex": "Yenildiysen başa sar: hangi hamlenden sonra yemek **zorunda** kaldın? Damada kaybeden hamle, hep ondan bir önceki hamledir."
       }
      ]
     }

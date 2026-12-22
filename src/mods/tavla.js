@@ -129,7 +129,7 @@ function tvGame(s,id){let S=tvNew(s.pos||{me:{24:2,13:5,8:3,6:5},op:{1:2,12:5,17
     if(sel!=null){const ms=mv.filter(m=>m[0]===sel&&m[1]===p).sort((x,y)=>x[2]-y[2]);if(ms.length){play(ms[0]);return;}}
     sel=mv.some(m=>m[0]===p)&&sel!==p?p:null;draw();};
   const play=m=>{hist.push({S,left,need});S=tvMove(S,m[0],m[1]);left=[...left];left.splice(left.indexOf(m[2]),1);need--;sel=null;if(SOUND&&A())tok();draw();
-    if(S.om===15)return end(true);if(!need){msg('Hamlen bitti.');bar({main:{l:'Sıra rakipte',on:opTurn}});}};
+    if(S.om===15)return end(true);if(!need){const kn=s.koc?tkKonus(hist[0].S,all,S):null;if(kn){msg('');bar({fb:{ok:false,n:1,t:kn.t,x:kn.x},alt:{l:'Böyle kalsın',on:opTurn},main:{l:'Geri al',on:()=>{const h=hist[0];S=h.S;left=h.left;need=h.need;hist=[];sel=null;draw();bar({main:{l:'Zarları oyna',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});}}});return;}msg('Hamlen bitti.');bar({main:{l:'Sıra rakipte',on:opTurn}});}};
   $('tvu').onclick=()=>{if(busy||over||!hist.length)return;const h=hist.pop();S=h.S;left=h.left;need=h.need;sel=null;draw();bar({main:{l:'Zarları oyna',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
   const opTurn=()=>{if(over)return;busy=true;need=0;const d=roll();odice=d;const F=tvFlip(S);let best=null,bv=-1e9;
     for(const f of tvFinals(F,d).values()){const v=tvEval(F,f.S)+Math.random()*0.3;if(v>bv){bv=v;best=f;}}

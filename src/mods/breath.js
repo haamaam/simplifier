@@ -11,7 +11,7 @@
 let BRSID=0;const BRKEY='simplifier-br-rate';
 const BRL={in:'Nefes al',hold:'Tut',out:'Ver'};
 R.pace=function(s){const id=++BRSID,seq=s.seq,n=s.n||4,sync=s.mode==='sync',cyc=seq.reduce((a,x)=>a+x[1],0);let tries=0;
-  const plan=seq.map(([p,t])=>(p==='hold'?'tut ':p==='in'?'al ':'ver ')+t).join(' · ');
+  const plan=seq.map(([p,t])=>(p==='hold'?'tut ':p==='in'?'al ':'ver ')+String(t).replace('.',',')).join(' · ');
   const run=()=>{let raf=0,t0=0,down=false,good=0,all=0,done=false;tries++;
     stage.innerHTML=`<h2>${esc(s.h||'Nefes')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="brw"><svg viewBox="0 0 200 200" class="brc"><circle cx="100" cy="100" r="92" class="brg"/><circle cx="100" cy="100" r="40" id="brc" class="brf"/><text x="100" y="98" id="brl" class="brl">Hazır</text><text x="100" y="122" id="brt" class="brt"></text></svg><p class="brpl">${plan} sn</p>
       <div class="brm"><span id="brn">Tur 0 / ${n}</span>${sync?`<span id="brs">Uyum —</span>`:''}</div>${sync?`<button class="brb" id="brb">Nefes alırken basılı tut</button>`:''}</div>`;

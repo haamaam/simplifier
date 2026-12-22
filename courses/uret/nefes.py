@@ -5,7 +5,7 @@ if not os.path.exists(_E): json.dump({f'{l}{i}':s for l,ss in adimlar(oku(ID)).i
 E=json.load(open(_E,encoding='utf-8'))
 KR='#b5483a';YS='#2f7d43';TR='#b85a00';GR='#6b645c';MV='#2f76a8'
 def eski(k,**q): return dict(E[k],**q)
-def cg(x=240,y=140,**k): return ob('ciger',x,y,**k)
+def cg(x=240,y=166,**k): return ob('ciger',x,y,**k)
 def nb(y=130,**k): return ob('nabizcizgi',240,y,**k)
 def kt(x,y,t,w=170,h=64,c='#fff',**k): return ob('kutu',x,y,w=w,h=h,t=t,c=c,z1=k.pop('z1',18),**k)
 def Y(x,y,t,z=19,c=TR,**k): return yazi(x,y,t,z,c,**k)

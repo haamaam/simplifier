@@ -1,0 +1,173 @@
+{
+ "olc2": {
+  "t": "mlist",
+  "h": "Başlangıç testi",
+  "n": 12,
+  "sec": 3,
+  "mode": "free",
+  "need": 1,
+  "bench": "start",
+  "ex": "Bu senin başlangıç noktan. Kursun sonunda aynı testi teknikle tekrar yapacaksın."
+ },
+ "parca1": {
+  "t": "mdigits",
+  "h": "Önce bölmeden",
+  "b": "11 haneli bir numara, bölünmeden.",
+  "len": 11,
+  "lead": "05",
+  "group": [
+   11
+  ],
+  "sec": 7,
+  "need": 5,
+  "ex": "Zor, değil mi? Rakamlar birbirine karıştı."
+ },
+ "parca2": {
+  "t": "mdigits",
+  "h": "Şimdi parçalara bölerek",
+  "b": "Aynı uzunlukta bir numara, bu sefer dört parça.",
+  "len": 11,
+  "lead": "05",
+  "group": [
+   4,
+   3,
+   2,
+   2
+  ],
+  "sec": 7,
+  "need": 9,
+  "hint": "Rakamları tek tek değil, parça parça tekrar et: her parçayı tek bir sayı gibi söyle.",
+  "ex": "Aynı süre, aynı uzunluk; fark sadece parçalar. Bir numarayı birine okurken de parça parça oku."
+ },
+ "hikaye3": {
+  "t": "mlist",
+  "h": "10 eşya, sırasıyla",
+  "n": 10,
+  "sec": 4,
+  "mode": "order",
+  "need": 7,
+  "hint": "Her eşyayı bir öncekiyle garip bir sahnede birleştir.",
+  "ex": "Zincir hem eşyaları hem sıralarını tutar. Bir halkayı hatırlamak sonrakini çeker."
+ },
+ "market1": {
+  "t": "mlist",
+  "h": "Bugünkü liste",
+  "n": 12,
+  "sec": 4,
+  "mode": "free",
+  "pool": "market",
+  "need": 9,
+  "hint": "Zinciri kur: ilk eşyayı ikincisiyle tuhaf bir sahnede buluştur, ikinciyi üçüncüyle, böyle devam et.",
+  "ex": "Kâğıt listeyi yine yaz ama cebinde tut: sadece kasaya gelmeden kontrol et."
+ },
+ "saray1": {
+  "t": "palace",
+  "h": "Altı durak",
+  "n": 6,
+  "need": 5,
+  "ex": "Yer yöntemi zinciri de tutar, sırayı da: kaçıncı eşya olduğunu bile durağın numarasından bilirsin."
+ },
+ "saray3": {
+  "t": "palace",
+  "h": "On durak",
+  "n": 10,
+  "need": 8,
+  "ex": "On eşya, sırasıyla. Başlangıç testindeki sonucunla karşılaştır."
+ },
+ "kendi2": {
+  "t": "palace",
+  "h": "Market listesi, sarayda",
+  "n": 10,
+  "pool": "market",
+  "need": 8,
+  "ex": "Markette listeyi zincirle değil, evinde yürüyerek hatırlayacaksın."
+ },
+ "sayi5": {
+  "t": "mdigits",
+  "h": "Yeni kartının şifresi",
+  "b": "Rakamların altındaki resimleri tek bir sahnede birleştir.",
+  "len": 4,
+  "group": [
+   4
+  ],
+  "sec": 8,
+  "pegs": true,
+  "need": 4,
+  "ex": "Dört rakam, tek bir sahne. Bir hafta sonra da sahneyi hatırlayacaksın."
+ },
+ "sayi20": {
+  "t": "mdigits",
+  "h": "Telefon numarası",
+  "b": "Her parça için kısa bir sahne kur, sahneleri birbirine bağla.",
+  "len": 11,
+  "lead": "05",
+  "group": [
+   4,
+   3,
+   2,
+   2
+  ],
+  "sec": 14,
+  "pegs": true,
+  "need": 10,
+  "ex": "Gruplama ve resim birlikte: 11 rakam dört sahne."
+ },
+ "sayi22": {
+  "t": "mdigits",
+  "h": "Resimler yok, sen kur",
+  "b": "Bu sefer resimler ekranda yok: her rakamı kafanda resme çevir.",
+  "len": 8,
+  "group": [
+   4,
+   4
+  ],
+  "sec": 14,
+  "need": 7,
+  "hint": "4 yelken, 7 bumerang… Önce iki sahne kur, sonra sahneleri bağla.",
+  "ex": "Sistem artık sende. Plakalar, otopark katı, kapı şifresi: hepsi aynı yolla."
+ },
+ "isim1": {
+  "t": "faces",
+  "h": "Önce tekniksiz",
+  "n": 5,
+  "need": 3,
+  "ex": "Şimdi bir de teknikle deneyelim."
+ },
+ "isim3": {
+  "t": "faces",
+  "h": "Şimdi resimle",
+  "n": 6,
+  "hook": true,
+  "need": 5,
+  "ex": "İsimler ses olmaktan çıkıp resme dönünce yüze tutunur."
+ },
+ "aralik1": {
+  "t": "spaced",
+  "h": "Tekrar planı",
+  "b": "Sınavın 30 gün sonra. En fazla 5 tekrar yapabilirsin. Günlere dokunup tekrarları yerleştir: sınav günü en az %80’ini, sınavdan bir ay sonra da en az %50’sini hatırla.",
+  "exam": 30,
+  "max": 5,
+  "t1": 0.8,
+  "t2": 0.5,
+  "sol": [
+   1,
+   3,
+   7,
+   15,
+   28
+  ],
+  "hint": "İlk tekrar ertesi gün, sonra aralıkları her seferinde iki katına çıkar: 1, 3, 7, 15…",
+  "ex": "Tekrar, unutmaya başladığın anda gelince hafızayı en çok güçlendirir. Bu yüzden aralıklar giderek açılır. Bu uygulamadaki “Tekrar” kartları da böyle çalışır."
+ },
+ "son1": {
+  "t": "mlist",
+  "h": "Son ölçüm",
+  "n": 12,
+  "sec": 3,
+  "mode": "free",
+  "need": 6,
+  "bench": "end",
+  "hint": "Sahneyi kur: her eşyayı evindeki bir durağa koy. Durak yetmezse bir durağa iki eşya koy.",
+  "ex": "Aynı süre, aynı liste uzunluğu. Fark teknikte."
+ }
+}

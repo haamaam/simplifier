@@ -1,0 +1,1016 @@
+{
+ "tahta2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   6,
+   5
+  ],
+  "goal": "n:13:6",
+  "q": "Arka pulu kaçır",
+  "b": "Zarlar 6-5. En arkadaki (24’teki) pullarından **birini** 13’e kadar götür. Her zarı ayrı oyna.",
+  "ex": "24’ten 6 ile 18’e, 5 ile 13’e: pul rakibin evinden kurtuldu ve diğerlerinin yanına vardı.",
+  "why": "13’te 6 pul olmalı: 24’teki pullardan biri iki zarla buraya gelmeli.",
+  "hint": "Önce 24’teki pula dokun.",
+  "sol": [
+   [
+    24,
+    18
+   ],
+   [
+    18,
+    13
+   ]
+  ]
+ },
+ "tahta3": {
+  "t": "tavla",
+  "mode": "ask",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "q": "5-5 geldi",
+  "o": [
+   "Hayır: 19’da rakibin pulları var, kapalı",
+   "Evet, 19’a gider ve orada durur",
+   "Evet ama sadece bir kez oynayabilir"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Rakibin iki ya da daha çok pulu olan haneye pul koyamazsın. 24’teki pullar 5-5 ile kıpırdayamaz; bu zarla başka pulları oynarsın.",
+  "b": "5-5 (dü beş) attın. 24’teki pullarından biri 5 hane ilerleyebilir mi?",
+  "dice": [
+   5,
+   5
+  ],
+  "lit": [
+   24,
+   19
+  ]
+ },
+ "tahta4": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   3,
+   1
+  ],
+  "goal": "pt:5",
+  "q": "İlk kapı",
+  "b": "Bir hanede **iki pulun** varsa orası **kapı**: rakip oraya konamaz. 3-1 ile **5. haneye** kapı yap.",
+  "ex": "8’den 3, 6’dan 1: iki pul 5’te buluştu. Açılışta 3-1’in en iyi hamlesi budur; 5. hane evinin en değerli hanesi.",
+  "why": "5. hanede iki pulun olmalı.",
+  "hint": "5’e 3 uzaklıkta ve 1 uzaklıkta hangi pulların var?",
+  "sol": [
+   [
+    8,
+    5
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ },
+ "kirma2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 1,
+    "9": 1,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   3,
+   1
+  ],
+  "goal": "hit",
+  "q": "Kır",
+  "b": "Rakip 9’da tek pul bıraktı. 3-1 ile onu kır.",
+  "ex": "13’ten 3 ile 10’a, oradan 1 ile 9’a: rakibin pulu çubuğa gitti, 9 haneyi baştan yürüyecek.",
+  "why": "Rakibin 9’daki pulu hâlâ tahtada.",
+  "hint": "9’dan 4 hane uzakta pulun var mı? 3 ve 1’i aynı pulla oyna.",
+  "sol": [
+   [
+    13,
+    10
+   ],
+   [
+    10,
+    9
+   ]
+  ]
+ },
+ "kirma3": {
+  "t": "tavla",
+  "mode": "ask",
+  "pos": {
+   "me": {
+    "6": 4,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "bm": 1,
+   "op": {
+    "12": 2,
+    "17": 2,
+    "19": 3,
+    "20": 2,
+    "21": 2,
+    "22": 2,
+    "23": 2
+   }
+  },
+  "q": "Çubuktaki pul",
+  "o": [
+   "Hiç oynayamazsın: 19 kapalı, pul girmeden hamle yok",
+   "Diğer pullarını 6’şar oynarsın",
+   "Pul 24’e girer, sonra üç hamle oynarsın"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Kırık pulun varken önce onu sokmak zorundasın. 6 ile 19’a girilir; 19 kapalıysa 6-6’nın dört hamlesi de yanar.",
+  "b": "Bir pulun kırık ve 6-6 geldi. Ne olur?",
+  "dice": [
+   6,
+   6
+  ],
+  "lit": [
+   19
+  ]
+ },
+ "kirma5": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 4,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "bm": 1,
+   "op": {
+    "1": 2,
+    "12": 4,
+    "17": 3,
+    "19": 5,
+    "21": 1
+   }
+  },
+  "dice": [
+   4,
+   2
+  ],
+  "goal": "hit",
+  "q": "Girerken kır",
+  "b": "Bir pulun kırık. Rakip 21’de tek pul bıraktı. 4-2 ile pulunu sok ve onu kır.",
+  "ex": "4 ile 21’e girdin ve oradaki pulu kırdın. Girmek zorunda olduğun hamleyi saldırıya çevirdin.",
+  "why": "Rakibin 21’deki pulu duruyor.",
+  "hint": "Kırık pul 4 ile hangi haneye girer?",
+  "sol": [
+   [
+    25,
+    21
+   ],
+   [
+    24,
+    22
+   ]
+  ]
+ },
+ "kapi1": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   4,
+   2
+  ],
+  "goal": "pt:4",
+  "q": "4-2",
+  "b": "4-2 ile evinde yeni bir kapı yap.",
+  "ex": "8’den 4, 6’dan 2: 4. hanede kapı. 4-2’nin açılıştaki en iyi hamlesi.",
+  "why": "Evinde (1–6) yeni bir kapı olmadı.",
+  "hint": "Hangi haneye 8’den 4, 6’dan 2 ile gelinir?",
+  "sol": [
+   [
+    8,
+    4
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ "kapi2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   6,
+   1
+  ],
+  "goal": "pt:7",
+  "q": "6-1",
+  "b": "6-1 ile 7. haneye kapı yap. 7, evinin hemen önü: rakibin arka pullarının yolunu keser.",
+  "ex": "13’ten 6, 8’den 1: 7’de kapı. 6. ve 8. hanedeki kapılarla birlikte arka arkaya üç kapı oldu.",
+  "why": "7. hanede iki pulun olmalı.",
+  "hint": "7’ye 6 uzaklıkta 13, 1 uzaklıkta 8 var.",
+  "sol": [
+   [
+    13,
+    7
+   ],
+   [
+    8,
+    7
+   ]
+  ]
+ },
+ "kapi3": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "9": 1,
+    "13": 4,
+    "24": 2
+   },
+   "op": {
+    "1": 1,
+    "4": 1,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   4,
+   2
+  ],
+  "goal": [
+   "hit",
+   "pt:4"
+  ],
+  "q": "Kırarak kapı",
+  "b": "Rakip 4’te tek pul bıraktı. Hem kır hem de oraya kapı yap.",
+  "ex": "8’den 4 ile kırdın, 6’dan 2 ile üstüne kapı yaptın: rakibin pulu çubukta ve döneceği yer kapanıyor.",
+  "why": "İkisi birden olmalı: 4’teki rakip pulu kırılmalı ve 4’te iki pulun olmalı.",
+  "hint": "4’e tam 4 ve tam 2 uzakta hangi pulların var?",
+  "sol": [
+   [
+    8,
+    4
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ "kapi4": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   5,
+   3
+  ],
+  "goal": "pt:3",
+  "q": "5-3",
+  "b": "5-3 ile evinde kapı yap.",
+  "ex": "8’den 5, 6’dan 3: 3’te kapı. Evinde ne kadar kapı varsa, kırdığın pulun geri girmesi o kadar zor.",
+  "why": "Evinde yeni bir kapı olmalı.",
+  "sol": [
+   [
+    8,
+    3
+   ],
+   [
+    6,
+    3
+   ]
+  ]
+ },
+ "cift1": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   6,
+   6
+  ],
+  "goal": [
+   "pt:18",
+   "pt:7"
+  ],
+  "q": "Düşeş",
+  "b": "6-6 geldi. İki kapı yap: biri rakibin tarafında 18’de, biri evinin önünde 7’de.",
+  "ex": "24’teki iki pulu 18’e, 13’ten iki pulu 7’ye: iki yeni kapı, hiç açık pul yok. Düşeş açılışta en güçlü zar.",
+  "why": "18’de ve 7’de ikişer pulun olmalı.",
+  "hint": "İki pul 24’ten 6, iki pul 13’ten 6.",
+  "sol": [
+   [
+    24,
+    18
+   ],
+   [
+    24,
+    18
+   ],
+   [
+    13,
+    7
+   ],
+   [
+    13,
+    7
+   ]
+  ]
+ },
+ "cift2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 5,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   3,
+   3
+  ],
+  "goal": [
+   "pt:5",
+   "pt:3"
+  ],
+  "q": "Dü se",
+  "b": "3-3 geldi. Evinde **iki** kapı yap.",
+  "ex": "8’den iki pul 5’e, 6’dan iki pul 3’e: dört hamle, iki kapı.",
+  "why": "5’te ve 3’te ikişer pulun olmalı.",
+  "hint": "5’e 3 uzakta ve 3’e 3 uzakta hangi haneler var?",
+  "sol": [
+   [
+    8,
+    5
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    3
+   ]
+  ]
+ },
+ "guvenli2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "5": 1,
+    "6": 4,
+    "7": 1,
+    "8": 3,
+    "13": 4,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   2,
+   1
+  ],
+  "goal": "shots:0",
+  "q": "Açıkları kapat",
+  "b": "7’de ve 5’te açık pulların var, rakibin arka pulları 1’de. 2-1 ile en güvenli hamleyi bul.",
+  "ex": "7’den 2 ve 6’dan 1 ile ikisi de 5’e: iki açık pul birden yok oldu, ihtimal 0/36.",
+  "why": "Daha güvenli bir hamle var: rakip hâlâ çok atışla seni kırabiliyor.",
+  "hint": "İki açık pulu tek hanede birleştirebilir misin?",
+  "shots": 1,
+  "sol": [
+   [
+    7,
+    5
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ },
+ "guvenli3": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "4": 1,
+    "6": 5,
+    "8": 3,
+    "10": 1,
+    "13": 3,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   6,
+   3
+  ],
+  "goal": "shots:4",
+  "q": "Uzaktan kapat",
+  "b": "4’teki açık pul rakibin arka pullarına çok yakın. 6-3 ile en güvenli hamleyi bul.",
+  "ex": "13’ten 6 ile 7’ye, 3 ile 4’e: 4 kapandı, 10’daki tek pul rakibe 9 hane uzakta. İhtimal 4/36’ya indi.",
+  "why": "Daha güvenli bir hamle var.",
+  "hint": "İki zarı tek pulla oynayıp 4’e ulaşabilirsin.",
+  "shots": 1,
+  "sol": [
+   [
+    13,
+    7
+   ],
+   [
+    7,
+    4
+   ]
+  ]
+ },
+ "guvenli4": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "5": 1,
+    "6": 5,
+    "8": 2,
+    "9": 1,
+    "13": 4,
+    "20": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 4,
+    "14": 1,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   5,
+   4
+  ],
+  "goal": "shots:0",
+  "q": "İki açık pul",
+  "b": "9’da ve 5’te açık pulların var. 5-4 ile en güvenli hamleyi bul.",
+  "ex": "13’ten 5 ile 8’e, 9’dan 4 ile 5’e: iki açık da kapandı. İhtimal 0/36.",
+  "why": "Daha güvenli bir hamle var.",
+  "hint": "9’daki pulu 5’e götürebilirsin; kalan zarla nereye pul koyarsan açık kalmaz?",
+  "shots": 1,
+  "sol": [
+   [
+    13,
+    8
+   ],
+   [
+    9,
+    5
+   ]
+  ]
+ },
+ "topla2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3
+   },
+   "op": {
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3
+   }
+  },
+  "dice": [
+   6,
+   4
+  ],
+  "goal": "off:2",
+  "q": "İlk iki pul",
+  "b": "Bütün pulların evde. 6-4 ile iki pul topla.",
+  "ex": "6’dan bir, 4’ten bir: iki pul dışarıda. Toplanan pullar sağdaki kutuda birikir.",
+  "why": "Bu hamlede iki pul dışarı çıkmalı.",
+  "hint": "6 ile 6’daki pulu, 4 ile 4’teki pulu dışarı al: pula, sonra sağdaki yeşil kutuya dokun.",
+  "sol": [
+   [
+    6,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ]
+ },
+ "topla3": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "8": 1
+   },
+   "op": {
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3
+   }
+  },
+  "dice": [
+   6,
+   2
+  ],
+  "goal": "off:1",
+  "q": "Biri dışarıda kaldı",
+  "b": "Bir pulun hâlâ 8’de. 6-2 ile bu turda bir pul toplamayı başar.",
+  "ex": "Önce 8’deki pulu eve soktun, sonra kalan zarla bir pul topladın. Bütün pullar evde değilken toplama yapılamaz.",
+  "why": "Bu turda hiç pul toplanmadı.",
+  "hint": "Önce 8’deki pulu eve getir.",
+  "sol": [
+   [
+    8,
+    2
+   ],
+   [
+    2,
+    0
+   ]
+  ]
+ },
+ "topla4": {
+  "t": "tavla",
+  "mode": "ask",
+  "pos": {
+   "me": {
+    "1": 2,
+    "2": 3,
+    "3": 3,
+    "4": 2
+   },
+   "op": {
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3
+   }
+  },
+  "q": "Büyük zar",
+  "o": [
+   "4’teki iki pulu toplarsın",
+   "Hiç oynayamazsın",
+   "Önce pulları 6’ya taşırsın"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "6 ve 5’in hanesinde pul yok ve daha arkada pul kalmadı: büyük zar en arkadaki pulu, yani 4’tekini toplar.",
+  "b": "6-5 geldi. En arkadaki pulun 4’te. Ne olur?",
+  "dice": [
+   6,
+   5
+  ]
+ },
+ "topla5": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "2": 1,
+    "4": 2,
+    "6": 1
+   },
+   "op": {
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3
+   }
+  },
+  "dice": [
+   2,
+   2
+  ],
+  "goal": "off:2",
+  "q": "Dubara",
+  "b": "2-2 geldi: dört kez 2 oynarsın. Bu turda **iki** pul topla.",
+  "ex": "Dört hamleyi ikiye böldün: önce pulları aşağı indir, sonra 2’den topla. Pulları ileri taşımak da sonraki tur için toplamayı kolaylaştırır.",
+  "why": "İki pul toplanmadı.",
+  "hint": "2’deki pul 2 ile hemen çıkar. 4’ten 2’ye inen pul da sonra çıkabilir.",
+  "sol": [
+   [
+    6,
+    4
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ]
+ },
+ "pip1": {
+  "t": "tavla",
+  "mode": "ask",
+  "pos": {
+   "me": {
+    "3": 1,
+    "5": 2,
+    "6": 2
+   },
+   "op": {
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3
+   }
+  },
+  "q": "Pip say",
+  "o": [
+   "25",
+   "5",
+   "19",
+   "30"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "6’da iki pul: 12. 5’te iki pul: 10. 3’te bir pul: 3. Toplam 25 pip.",
+  "b": "Senin tahtada beş pulun kaldı. Pip sayın kaç?"
+ },
+ "pip2": {
+  "t": "tavla",
+  "mode": "ask",
+  "pos": {
+   "me": {
+    "2": 3,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "8": 2,
+    "10": 2
+   },
+   "op": {
+    "15": 2,
+    "17": 3,
+    "19": 3,
+    "20": 3,
+    "22": 2,
+    "23": 2
+   }
+  },
+  "q": "Kim önde?",
+  "o": [
+   "Sen öndesin",
+   "Rakip önde",
+   "Eşitsiniz"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Senin pip sayın 83, rakibinki 87. Fark 4 pip: yarışta öndesin, en hızlı şekilde topla. Üstelik sıra sende; sıranın değeri yaklaşık yarım atış, 4 pip kadar.",
+  "b": "Temas yok: kimse kimseyi kıramaz. Pullara bak ve say. Kim önde?"
+ },
+ "sinav0": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 4,
+    "7": 1,
+    "8": 3,
+    "10": 1,
+    "13": 4,
+    "24": 2
+   },
+   "op": {
+    "1": 1,
+    "5": 1,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   5,
+   3
+  ],
+  "goal": [
+   "hit",
+   "pt:5"
+  ],
+  "q": "Kır ve kapat",
+  "b": "Rakip 5’te tek pul bıraktı. 5-3 ile kır ve oraya kapı yap.",
+  "ex": "10’dan 5 ile kırdın, 8’den 3 ile kapattın.",
+  "why": "Hem kırman hem de 5’te kapı yapman gerekiyor.",
+  "sol": [
+   [
+    10,
+    5
+   ],
+   [
+    8,
+    5
+   ]
+  ]
+ },
+ "sinav1": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "6": 4,
+    "8": 3,
+    "13": 5,
+    "24": 2
+   },
+   "bm": 1,
+   "op": {
+    "1": 2,
+    "12": 4,
+    "17": 3,
+    "19": 3,
+    "20": 2,
+    "22": 1
+   }
+  },
+  "dice": [
+   3,
+   2
+  ],
+  "goal": "hit",
+  "q": "Çubuktan",
+  "b": "Bir pulun kırık. 3-2 ile gir ve rakibin açık pulunu kır.",
+  "ex": "3 ile 22’ye girdin ve kırdın.",
+  "why": "Rakibin açık pulu duruyor.",
+  "sol": [
+   [
+    25,
+    22
+   ],
+   [
+    24,
+    22
+   ]
+  ]
+ },
+ "sinav2": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "5": 1,
+    "6": 4,
+    "8": 3,
+    "9": 1,
+    "13": 4,
+    "24": 2
+   },
+   "op": {
+    "1": 2,
+    "12": 5,
+    "17": 3,
+    "19": 5
+   }
+  },
+  "dice": [
+   3,
+   1
+  ],
+  "goal": "shots:0",
+  "q": "En güvenli",
+  "b": "3-1 ile vurulma ihtimalini en aza indir.",
+  "ex": "9’dan 3 ile 6’ya, 6’dan 1 ile 5’e: iki açık pul da kapandı. İhtimal 0/36.",
+  "why": "Daha güvenli bir hamle var.",
+  "shots": 1,
+  "sol": [
+   [
+    9,
+    6
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ },
+ "sinav3": {
+  "t": "tavla",
+  "pos": {
+   "me": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "9": 1
+   },
+   "op": {
+    "19": 3,
+    "20": 3,
+    "21": 3,
+    "22": 3,
+    "23": 3
+   }
+  },
+  "dice": [
+   4,
+   3
+  ],
+  "goal": "off:1",
+  "q": "Topla",
+  "b": "4-3 ile bu turda bir pul topla.",
+  "ex": "9’dan 4 ile 5’e (ya da 3 ile 6’ya), sonra kalan zarla bir pul dışarı.",
+  "why": "Bu turda pul toplanmadı.",
+  "sol": [
+   [
+    9,
+    5
+   ],
+   [
+    3,
+    0
+   ]
+  ]
+ },
+ "sinav4": {
+  "t": "tavla",
+  "mode": "ask",
+  "pos": {
+   "me": {
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "8": 2,
+    "10": 2
+   },
+   "op": {
+    "13": 2,
+    "16": 2,
+    "18": 2,
+    "19": 3,
+    "20": 3,
+    "21": 3
+   }
+  },
+  "q": "Kim önde?",
+  "o": [
+   "Sen öndesin",
+   "Rakip önde",
+   "Eşitsiniz"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Senin pip sayın 87, rakibinki 101.",
+  "b": "Temas yok. Say: kim önde?"
+ },
+ "oyun3": {
+  "t": "tavla",
+  "mode": "game",
+  "q": "Bilgisayara karşı",
+  "b": "Açık pullar senin. İlk zarı sen atıyorsun. Burada Türk usulü oynuyoruz: açılışı kazanan zarları yeniden atar, çift de gelebilir.",
+  "ex": "Rakip pulunu hiç toplayamadan bitirirsen **mars**: iki oyun sayılır."
+ }
+}

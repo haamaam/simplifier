@@ -1,7 +1,7 @@
 {
  "id": "hafiza",
  "title": "Hafıza: liste, sayı, isim",
- "sub": "Hafızanı ölç, hikâye zinciri ve hafıza sarayı kur, numaraları resme, isimleri yüze bağla, sonunda yeniden ölç.",
+ "sub": "Önce aklında kaç eşya kaldığını ölç. Sonra kendi evini hafıza sarayına çevir; listeleri, numaraları, isimleri duraklara bırak. Sonda aynı ölçüm, bu kez yöntemle.",
  "cat": "zihin",
  "icon": "🧠",
  "theme": "pembe",
@@ -9,149 +9,335 @@
  "flag": true,
  "review": [
   {
-   "k": "Hikâye zinciri",
-   "v": "Her şeyi bir öncekine abartılı, hareketli, saçma bir sahneyle bağla."
+   "k": "Dört parça",
+   "v": "Akıl aynı anda yaklaşık dört parça tutar; parçaları büyüt."
   },
   {
    "k": "Hafıza sarayı",
-   "v": "Bildiğin bir yolda sabit duraklar; her durağa bir şey koy, hatırlarken yolu yürü."
+   "v": "Tanıdık yolun duraklarına bırak, geri yürü."
   },
   {
-   "k": "Sayı-şekil",
+   "k": "İyi sahne",
+   "v": "Büyük, hareketli, tuhaf; sesi ve kokusu olsun."
+  },
+  {
+   "k": "Boş durak",
+   "v": "Yalnız o sahne zayıftır, gerisi durur."
+  },
+  {
+   "k": "İki liste, bir gün",
+   "v": "Ayrı saray kullan, yoksa karışır."
+  },
+  {
+   "k": "Rakam resimleri",
    "v": "0 yumurta, 1 mum, 2 kuğu, 3 dudak, 4 yelken, 5 kanca, 6 salyangoz, 7 bumerang, 8 kardan adam, 9 balon."
   },
   {
-   "k": "İsimler",
-   "v": "Tekrar et, ismi resme çevir, resmi yüzdeki belirgin bir yere yapıştır, bir kez daha kullan."
+   "k": "İsim",
+   "v": "Duy, resme çevir, yüzde bir yere as."
   },
   {
-   "k": "Aralıklı tekrar",
-   "v": "İlk tekrar ertesi gün, sonra aralıkları aç: 1, 3, 7, 15 gün."
+   "k": "Tekrar aralığı",
+   "v": "1, 3, 7, 15 gün. Aralar açılır."
+  },
+  {
+   "k": "Yeniden okuma",
+   "v": "Tanıdık gelir ama kalmaz. Kapat ve aklından çek."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Hafızanı ölç",
-   "desc": "Başlangıç noktan ve kısa süreli belleğin sınırı",
+   "title": "Bölüm 1: Bugünkü halin",
+   "desc": "Ölç ve parçala",
    "lessons": [
     {
      "id": "olc",
-     "title": "Başlangıç ölçümü",
+     "title": "Önce ölçelim",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Hafızanın sınırı",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🧠",
-        "t": "Aynı anda ~4 parça",
-        "s": "kısa süreli belleğin tutabildiği"
-       },
-       "b": "Kısa süreli bellek aynı anda ancak birkaç şey tutar. Bu kurs o sınırı genişletmez; **çevresinden dolaşmayı** öğretir."
-      },
-      {
-       "t": "info",
-       "h": "Nasıl ölçeceğiz?",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "12 eşya",
-          "s": "her biri 3 saniye ekranda"
-         },
-         {
-          "t": "Izgaradan seç",
-          "s": "gördüklerini işaretle"
-         },
-         {
-          "t": "Kursun sonunda aynı test",
-          "s": "bu sefer teknikle"
+       "t": "anlat",
+       "h": "Kötü hafıza yoktur, boş el vardır",
+       "beats": [
+        {
+         "b": "2017’de bilim insanları sıradan insanlara 72 kelime gösterdi. Ortalama **26** tanesini hatırladılar. Altı hafta, günde yarım saat bir yöntem çalıştılar: **62**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 160,
+           "y": 225,
+           "h": 70,
+           "w": 90,
+           "c": "#c9d3dc",
+           "t": "önce",
+           "d": "26"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 320,
+           "y": 225,
+           "h": 168,
+           "w": 90,
+           "c": "#7ab08a",
+           "t": "altı hafta sonra",
+           "d": "62"
+          }
          }
-        ]
-       },
-       "b": "Şimdilik hiçbir teknik kullanma, nasıl hatırlıyorsan öyle."
+        },
+        {
+         "b": "Beyinleri değişmedi mi? Değişti: şampiyonların beynine **benzer** bağlantılar kurdu. O yöntemi bu kursta öğreneceksin. Adı **hafıza sarayı**, yaşı 2.500.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "yetenek değil, yöntem",
+           "z1": 19,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Önce bugünkü halini ölç ki farkı **gör**. Ezberlemek için özel bir şey yapma, her zamanki gibi bak.",
+         "a": {
+          "k": {
+           "k": "saat",
+           "x": 240,
+           "y": 130,
+           "w": 56,
+           "n": 3,
+           "t": "12 eşya, üçer saniye"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "mlist",
-       "h": "Başlangıç testi",
+       "t": "hatirla",
+       "h": "Başlangıç ölçümü",
+       "b": "On iki eşya, her biri **üç saniye**. Sonra ekran boşalacak ve aklında kalanları **yazacaksın**. Seçenek yok.",
        "n": 12,
        "sec": 3,
-       "mode": "free",
-       "need": 1,
        "bench": "start",
-       "ex": "Bu senin başlangıç noktan. Kursun sonunda aynı testi teknikle tekrar yapacaksın."
+       "need": 1,
+       "ex": "Bu sayı kötü ya da iyi değil, yalnız **başlangıç**. Çoğu insan 5–7 arasında kalır. Sonda aynısını yeniden yapacağız."
       },
       {
-       "t": "info",
-       "h": "Baştakiler ve sondakiler",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "Listenin başı",
-          "v": 70,
-          "l": "iyi",
-          "tone": "good"
-         },
-         {
-          "t": "Ortası",
-          "v": 35,
-          "l": "zayıf",
-          "tone": "bad"
-         },
-         {
-          "t": "Sonu",
-          "v": 65,
-          "l": "iyi",
-          "tone": "good"
+       "t": "anlat",
+       "h": "Hangileri kaldı?",
+       "beats": [
+        {
+         "b": "Listenin **başı** ve **sonu** çoğu zaman kalır, ortası silinir. Baştakileri tekrar edecek vaktin oldu, sondakiler hâlâ kulağında.",
+         "a": {
+          "c0": {
+           "k": "cubuk",
+           "x": 62,
+           "y": 220,
+           "h": 120,
+           "w": 24,
+           "c": "#e0b060"
+          },
+          "c1": {
+           "k": "cubuk",
+           "x": 94,
+           "y": 220,
+           "h": 95,
+           "w": 24,
+           "c": "#e0b060"
+          },
+          "c2": {
+           "k": "cubuk",
+           "x": 126,
+           "y": 220,
+           "h": 70,
+           "w": 24,
+           "c": "#e0b060"
+          },
+          "c3": {
+           "k": "cubuk",
+           "x": 158,
+           "y": 220,
+           "h": 45,
+           "w": 24,
+           "c": "#7db4d6"
+          },
+          "c4": {
+           "k": "cubuk",
+           "x": 190,
+           "y": 220,
+           "h": 35,
+           "w": 24,
+           "c": "#7db4d6"
+          },
+          "c5": {
+           "k": "cubuk",
+           "x": 222,
+           "y": 220,
+           "h": 30,
+           "w": 24,
+           "c": "#7db4d6"
+          },
+          "c6": {
+           "k": "cubuk",
+           "x": 254,
+           "y": 220,
+           "h": 28,
+           "w": 24,
+           "c": "#7db4d6"
+          },
+          "c7": {
+           "k": "cubuk",
+           "x": 286,
+           "y": 220,
+           "h": 30,
+           "w": 24,
+           "c": "#7db4d6"
+          },
+          "c8": {
+           "k": "cubuk",
+           "x": 318,
+           "y": 220,
+           "h": 38,
+           "w": 24,
+           "c": "#7db4d6"
+          },
+          "c9": {
+           "k": "cubuk",
+           "x": 350,
+           "y": 220,
+           "h": 60,
+           "w": 24,
+           "c": "#e0b060"
+          },
+          "c10": {
+           "k": "cubuk",
+           "x": 382,
+           "y": 220,
+           "h": 95,
+           "w": 24,
+           "c": "#e0b060"
+          },
+          "c11": {
+           "k": "cubuk",
+           "x": 414,
+           "y": 220,
+           "h": 125,
+           "w": 24,
+           "c": "#e0b060"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "baş           orta           son",
+           "z1": 18,
+           "c": "#b85a00"
+          }
          }
-        ]
-       },
-       "b": "Baştakileri tekrar edecek vaktin oldu, sondakiler hâlâ aklında çınlıyordu; ortadakiler kayboldu. Önemli bir şeyi başa ya da sona koy."
+        },
+        {
+         "b": "Bir sınırın daha var: akılda **aynı anda** yaklaşık **dört** parça tutabilirsin. Beşincisi gelince biri düşer. Teknikler bu sınırı kaldırmaz, **etrafından dolanır**.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 75,
+           "y": 130,
+           "w": 96,
+           "h": 60,
+           "t": "parça",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 185,
+           "y": 130,
+           "w": 96,
+           "h": 60,
+           "t": "parça",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 295,
+           "y": 130,
+           "w": 96,
+           "h": 60,
+           "t": "parça",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 405,
+           "y": 130,
+           "w": 96,
+           "h": 60,
+           "t": "parça",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "x": {
+           "k": "kutu",
+           "x": 240,
+           "y": 225,
+           "w": 120,
+           "h": 44,
+           "t": "5. parça?",
+           "c": "#ffd9cf",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
       }
      ]
     },
     {
      "id": "parca",
-     "title": "Parçalara böl",
+     "title": "Parçala",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Parçalara böl",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔢",
-         "t": "05324182763",
-         "items": [
-          "11 ayrı rakam"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Dört kutu, istediğin kadar dolu",
+       "beats": [
+        {
+         "b": "Sınır dört **parça** ama parçanın içinde ne olduğu sana kalmış. “T-B-M-M” dört harf, dört parça. “**TBMM**” ise **tek** parça.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 300,
+           "h": 70,
+           "t": "T   B   M   M",
+           "c": "#fff",
+           "z1": 30
+          }
+         }
         },
-        "r": {
-         "e": "📞",
-         "t": "0532 418 27 63",
-         "items": [
-          "4 parça"
-         ],
-         "tone": "good"
+        {
+         "b": "Telefon numarasını bu yüzden grupla söyleriz: 0532 · 418 · 27 · 63. On bir rakam değil, **dört kutu**.",
+         "a": {
+          "k": {
+           "t": "0532 · 418 · 27 · 63",
+           "c": "#d9f0dd"
+          }
+         }
         }
-       },
-       "b": "Kısa süreli bellek 11 rakam değil, 4–5 parça tutar. Gruplamak, işi o sınırın içine sokar."
+       ]
       },
       {
        "t": "mdigits",
        "h": "Önce bölmeden",
-       "b": "11 haneli bir numara, bölünmeden.",
+       "b": "On bir haneli bir numara, yan yana. Yedi saniye bak, sonra yaz.",
        "len": 11,
        "lead": "05",
        "group": [
@@ -163,8 +349,8 @@
       },
       {
        "t": "mdigits",
-       "h": "Şimdi parçalara bölerek",
-       "b": "Aynı uzunlukta bir numara, bu sefer dört parça.",
+       "h": "Şimdi dört kutuda",
+       "b": "Aynı uzunluk, aynı süre. Bu kez gruplara **ad ver**: “iki on sekiz” gibi tek nefeste söyle.",
        "len": 11,
        "lead": "05",
        "group": [
@@ -180,15 +366,16 @@
       },
       {
        "t": "mcq",
-       "q": "Arkadaşına telefonda 26 karakterlik bir IBAN okuyacaksın. En az hatayla nasıl okursun?",
+       "q": "Telefonda 26 karakterlik IBAN’ını okuyacaksın. En az hatayla nasıl gider?",
        "o": [
-        "Dörderli gruplar hâlinde okur, her grubu ona tekrar ettiririm",
-        "Hızlıca baştan sona okurum",
-        "Rakam rakam ve ara vermeden okurum"
+        "Dörder dörder okur, karşı taraf tekrar edince sürdürürüm",
+        "Baştan sona hızlıca okur, sonra bir daha okurum",
+        "Tek tek, her rakamdan sonra bir saniye beklerim",
+        "Önce sonunu, sonra başını okurum"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "IBAN zaten dörderli gruplanarak yazılır. Her grubu karşıya tekrar ettirmek yanlış duyulan rakamı anında yakalar."
+       "ex": "IBAN kâğıtta da **dörderli** yazılır; nedeni budur. Tekrar ettirmek ise yanlış duyulan grubu o anda yakalar."
       }
      ]
     }
@@ -196,133 +383,360 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Resim ve hikâye",
-   "desc": "Kelimeyi sahneye çevir",
+   "title": "Bölüm 2: Saray",
+   "desc": "Kendi evinde yürü",
    "lessons": [
     {
-     "id": "hikaye",
-     "title": "Hikâye zinciri",
+     "id": "saray",
+     "title": "Hafıza sarayı",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 11,
      "steps": [
       {
-       "t": "info",
-       "h": "Şampiyonların sırrı: teknik",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "♠️",
-        "t": "52 kart, 1 dakikadan kısa",
-        "s": "hafıza şampiyonlarının ezber süresi"
-       },
-       "b": "2003’teki bir çalışmada şampiyonların beyni ve zekâ puanları sıradan insanlarınkinden farklı çıkmadı. Fark yöntemdeydi: ezberlerken “yer ve yol” bölgelerini kullanıyorlardı."
-      },
-      {
-       "t": "info",
-       "h": "Zincir nasıl kurulur?",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🐘",
-          "t": "Abartılı",
-          "s": "kocaman ya da minicik"
-         },
-         {
-          "e": "💥",
-          "t": "Hareketli",
-          "s": "çarpıyor, fışkırıyor"
-         },
-         {
-          "e": "👃",
-          "t": "Duyulu",
-          "s": "sesi, kokusu var"
-         },
-         {
-          "e": "🤪",
-          "t": "Saçma",
-          "s": "gerçekte olmaz"
+       "t": "anlat",
+       "h": "Çöken salon",
+       "beats": [
+        {
+         "b": "Efsaneye göre şair **Simonides**, bir ziyafetten dışarı çağrılır. O çıkınca salonun tavanı çöker. Kimse tanınacak halde değildir.",
+         "a": {
+          "b": {
+           "k": "banka",
+           "x": 240,
+           "y": 220,
+           "ad": "ZİYAFET",
+           "s": 1.4
+          },
+          "k": {
+           "k": "kisi",
+           "x": 400,
+           "y": 235,
+           "s": 1.25,
+           "c": "#e8e0d0",
+           "sakal": 1
+          }
          }
-        ]
-       },
-       "b": "Beyin kelimeleri değil sahneleri hatırlar. Her eşyayı öncekine böyle bir sahneyle bağla: dev bir balık şemsiye açmış, yağmurda yürüyor."
+        },
+        {
+         "b": "Ama Simonides gözünü kapatır ve **kim nerede oturuyordu** görür. Hepsini adıyla sayar. Fark eder ki: insan **yeri** hiç zorlanmadan hatırlar.",
+         "a": {
+          "b": null,
+          "m": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 220,
+           "h": 70,
+           "t": "masa",
+           "c": "#c9a07a",
+           "z1": 18
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 140,
+           "s": 0.88
+          },
+          "c": {
+           "k": "kisi",
+           "x": 200,
+           "y": 105,
+           "s": 0.88,
+           "c": "#7a4a5a"
+          },
+          "d": {
+           "k": "kisi",
+           "x": 290,
+           "y": 105,
+           "s": 0.88,
+           "c": "#5a7a4a"
+          },
+          "e": {
+           "k": "kisi",
+           "x": 360,
+           "y": 140,
+           "s": 0.88,
+           "c": "#8a6a3a"
+          },
+          "k": null
+         }
+        },
+        {
+         "b": "Yöntem bu: tanıdığın bir yolda yürü, hatırlamak istediklerini yolun **duraklarına bırak**. Geri yürüyünce hepsi yerinde durur.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 80,
+           "y": 140,
+           "t": "🚪",
+           "z1": 54,
+           "c": "#1d1d22"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 120,
+           "y": 125,
+           "x2": 160,
+           "y2": 125
+          },
+          "b": {
+           "k": "yazi",
+           "x": 200,
+           "y": 140,
+           "t": "👟",
+           "z1": 54,
+           "c": "#1d1d22"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 240,
+           "y": 125,
+           "x2": 280,
+           "y2": 125
+          },
+          "c": {
+           "k": "yazi",
+           "x": 320,
+           "y": 140,
+           "t": "🛋️",
+           "z1": 54,
+           "c": "#1d1d22"
+          },
+          "o3": {
+           "k": "ok",
+           "x": 360,
+           "y": 125,
+           "x2": 395,
+           "y2": 125
+          },
+          "d": {
+           "k": "yazi",
+           "x": 430,
+           "y": 140,
+           "t": "🛏️",
+           "z1": 54,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "mcq",
-       "q": "Anahtar → Karpuz. Hangisi daha akılda kalıcı bir bağ?",
-       "o": [
-        "Masada bir anahtar ve bir karpuz duruyor",
-        "Dev bir karpuzu anahtarla kapı gibi açıyorsun, içinden çekirdekler fışkırıyor",
-        "Anahtar karpuz kadar ağır"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Hareket, abartı ve saçmalık bir arada. Sıradan bir sahne, sıradan bir gün gibi unutulur."
+       "t": "anlat",
+       "h": "Sahneyi nasıl kurarsın?",
+       "beats": [
+        {
+         "b": "“Ayakkabılıkta karpuz var” **unutulur**. Karpuz ayakkabılıktan **fışkırıyor**, çekirdekler duvara çarpıyor, ayakkabının içi cıvık: bu **kalır**.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 150,
+           "y": 150,
+           "t": "👟",
+           "z1": 70,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 320,
+           "y": 150,
+           "t": "🍉",
+           "z1": 90,
+           "c": "#1d1d22",
+           "an": "titre"
+          }
+         }
+        },
+        {
+         "b": "Kural 2.000 yıllık bir Roma kitabından: resim **büyük**, **hareketli**, **tuhaf** olsun. Güzel olması gerekmez; utandırıcı olması daha iyi.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 130,
+           "h": 64,
+           "t": "büyük",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 140,
+           "h": 64,
+           "t": "hareketli",
+           "c": "#d9f0dd",
+           "z1": 22
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 392,
+           "y": 130,
+           "w": 130,
+           "h": 64,
+           "t": "tuhaf",
+           "c": "#f5d6e0",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir de ses ve koku ekle. Her durakta **iki üç saniye** gerçekten bak. Acele edilen sahne silinir.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "gör, duy, kokla",
+           "z1": 22,
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "mlist",
-       "h": "10 eşya, sırasıyla",
+       "t": "palace",
+       "h": "Örnek evde altı durak",
+       "n": 6,
+       "need": 5,
+       "ex": "Yer yöntemi zinciri de tutar, sırayı da: kaçıncı eşya olduğunu bile durağın numarasından bilirsin.",
+       "b": "Hazır bir evde yürüyorsun. Eşyayı durağa **bırak**, sahneyi gözünde canlandır, ilerle. Süre yok."
+      },
+      {
+       "t": "sarayim",
+       "h": "Şimdi kendi evin",
+       "b": "Gözünü kapat, kapından gir ve yürü. **Geçtiğin sırayla** on durağa dokun. Birbirine benzemeyen yerler seç: iki dolap kapağı karışır.",
+       "ex": "Aynı sarayı yıllarca kullanabilirsin. Eski sahneler birkaç günde kendiliğinden silinir."
+      },
+      {
+       "t": "yuru",
+       "h": "Kendi sarayında on eşya",
+       "b": "Eşyaları kendi duraklarına yerleştir. Her birinde sahneyi **gerçekten gör**, sonra yürü.",
        "n": 10,
-       "sec": 4,
-       "mode": "order",
-       "need": 7,
-       "hint": "Her eşyayı bir öncekiyle garip bir sahnede birleştir.",
-       "ex": "Zincir hem eşyaları hem sıralarını tutar. Bir halkayı hatırlamak sonrakini çeker."
+       "need": 8,
+       "ex": "On eşya, hem de **sırasıyla**. Yedinci neydi diye sorsam, yedinci durağa bakar söylersin."
       }
      ]
     },
     {
      "id": "market",
-     "title": "Market listesi",
+     "title": "Listeyi evde bırak",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Reyon sırasıyla zincirle",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🥬",
-          "t": "Manav"
-         },
-         {
-          "e": "🧀",
-          "t": "Şarküteri"
-         },
-         {
-          "e": "🧴",
-          "t": "Temizlik"
+       "t": "anlat",
+       "h": "Sarayı işe koş",
+       "beats": [
+        {
+         "b": "Market listesi, sunum başlıkları, yapılacaklar: hepsi aynı. Yalnız **soyut** şeyleri önce resme çevirmen gerekir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 150,
+           "h": 76,
+           "t": "“elektrik\nfaturası”",
+           "c": "#fff",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 190,
+           "y": 130,
+           "x2": 250,
+           "y2": 130
+          },
+          "b": {
+           "k": "yazi",
+           "x": 330,
+           "y": 155,
+           "t": "💡",
+           "z1": 80,
+           "c": "#1d1d22",
+           "an": "nabiz"
+          }
          }
-        ]
-       },
-       "b": "Market listesini zincirlerken ürünleri reyon sırasına diz. Zincir hem neyi alacağını hem hangi reyona gideceğini hatırlatır."
+        },
+        {
+         "b": "Sunumda başlıkları salonun **duraklarına** koy: kapıda giriş, pencerede birinci konu, projeksiyonda sonuç. Kâğıda bakmadan, sırayı şaşırmadan konuşursun.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 110,
+           "y": 235,
+           "s": 1.25,
+           "ceket": 1,
+           "c": "#33415c"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 230,
+           "y": 130,
+           "t": "🚪",
+           "z1": 54,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 330,
+           "y": 130,
+           "t": "🪟",
+           "z1": 54,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 430,
+           "y": 130,
+           "t": "📽️",
+           "z1": 54,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "mlist",
-       "h": "Bugünkü liste",
-       "n": 12,
-       "sec": 4,
-       "mode": "free",
+       "t": "yuru",
+       "h": "Bugünkü alışveriş",
+       "b": "On parça, kendi evinde. Sıradan eşyalar daha zordur: süt masum durursa unutulur. Buzdolabında süt **şelalesi** kur.",
+       "n": 10,
+       "need": 8,
        "pool": "market",
-       "need": 9,
-       "hint": "Zinciri kur: ilk eşyayı ikincisiyle tuhaf bir sahnede buluştur, ikinciyi üçüncüyle, böyle devam et.",
-       "ex": "Kâğıt listeyi yine yaz ama cebinde tut: sadece kasaya gelmeden kontrol et."
+       "ex": "Listeyi yine cebine koy; kasaya gelince **bir kez** bakıp denetle."
       },
       {
        "t": "mcq",
-       "q": "Zincirde 7. halkayı hatırlamıyorsun. Ne olur?",
+       "q": "Sarayında yürüdün, altıncı durakta hiçbir şey görmüyorsun. Yedinci ve sekizinci ise yerinde. Bundan ne öğrenirsin?",
        "o": [
-        "Zincir orada kopar; sonrakileri bulmak da zorlaşır",
-        "Hiçbir şey, diğerleri bağımsız",
-        "Bütün liste unutulur"
+        "O sahne zayıftı; öteki duraklar etkilenmez",
+        "Saray bozuldu, baştan ezberlemeliyim",
+        "Altıdan sonrasına güvenemem",
+        "Çok durak seçmişim, beşe indirmeliyim"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Zincirin zayıf yanı bu: her halka öncekine bağlı. Bir sonraki bölümdeki hafıza sarayında her eşya kendi yerine bağlıdır; biri unutulsa yol devam eder."
+       "ex": "Sarayın hikâye zincirinden üstünlüğü bu: bir halka kopunca **gerisi durur**. Boş durakta yalnız o sahneyi büyütürsün."
+      },
+      {
+       "t": "mcq",
+       "q": "Sabah market listesini evindeki duraklara koydun. Öğleden sonra bir sunumun var, on başlık daha gerekiyor. En iyisi?",
+       "o": [
+        "Başka bir yol kullanırım: iş yerim, okul yolum",
+        "Aynı duraklara üst üste koyarım",
+        "Sunumu ezberlemem, okurum",
+        "Evi iki kez dolaşırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Aynı gün iki liste aynı durakta **karışır**. Ustaların onlarca sarayı vardır: ev, iş yeri, anneannenin evi, otobüs yolu. Bir gün sonra eski saray yeniden boştur."
       }
      ]
     }
@@ -330,317 +744,257 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Hafıza sarayı",
-   "desc": "Bildiğin bir yolda eşya bırak",
-   "lessons": [
-    {
-     "id": "saray",
-     "title": "Evinde yürü",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Yer yöntemi",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Kapıdan gir"
-         },
-         {
-          "t": "Hep aynı yolu izle"
-         },
-         {
-          "t": "Her durağa bir eşya bırak"
-         },
-         {
-          "t": "Hatırlarken aynı yolu yürü"
-         }
-        ]
-       },
-       "b": "2.500 yıllık bir teknik. Yerler sırayı tutar: bir durağı unutsan bile yol seni sonrakine götürür. Önce örnek bir evde 6 durakla dene."
-      },
-      {
-       "t": "palace",
-       "h": "Altı durak",
-       "n": 6,
-       "need": 5,
-       "ex": "Yer yöntemi zinciri de tutar, sırayı da: kaçıncı eşya olduğunu bile durağın numarasından bilirsin."
-      },
-      {
-       "t": "mcq",
-       "q": "Sarayının duraklarını seçerken hangisi en iyisi?",
-       "o": [
-        "Birbirinden farklı, hep aynı sırayla geçtiğin yerler: kapı, ayakkabılık, koltuk…",
-        "Birbirine benzeyen yerler: mutfaktaki dört dolap kapağı",
-        "Her seferinde rastgele seçtiğin yerler"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Benzer duraklar birbirine karışır, rastgele sıra sırayı kaybettirir. Belirgin ve hep aynı sırada."
-      },
-      {
-       "t": "palace",
-       "h": "On durak",
-       "n": 10,
-       "need": 8,
-       "ex": "On eşya, sırasıyla. Başlangıç testindeki sonucunla karşılaştır."
-      }
-     ]
-    },
-    {
-     "id": "kendi",
-     "title": "Kendi sarayın",
-     "tag": "Yap",
-     "mins": 7,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Sarayını kur",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "t": "Kapı"
-         },
-         {
-          "t": "Ayakkabılık"
-         },
-         {
-          "t": "Askılık"
-         },
-         {
-          "t": "Koltuk"
-         },
-         {
-          "t": "Televizyon"
-         },
-         {
-          "t": "…"
-         },
-         {
-          "t": "Yatak"
-         }
-        ]
-       },
-       "b": "Kendi evinde 10 durak seç; kapıdan başla, hep aynı yönde ilerle. Sonra gözünü kapat ve yolu bir kez yürü, her durağın adını içinden söyle."
-      },
-      {
-       "t": "info",
-       "h": "Saray yeniden kullanılır",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🏠",
-          "t": "Ev"
-         },
-         {
-          "e": "🏢",
-          "t": "İş yeri"
-         },
-         {
-          "e": "🚌",
-          "t": "Okul yolu"
-         },
-         {
-          "e": "🌳",
-          "t": "Park"
-         }
-        ]
-       },
-       "b": "Aynı sarayı ertesi gün başka bir liste için kullanabilirsin: yeni sahneler eskilerini kısa sürede bastırır. Hafıza sporcuları onlarca saray kullanır; günlük işlere tek ev yeter."
-      },
-      {
-       "t": "palace",
-       "h": "Market listesi, sarayda",
-       "n": 10,
-       "pool": "market",
-       "need": 8,
-       "ex": "Markette listeyi zincirle değil, evinde yürüyerek hatırlayacaksın."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "title": "Bölüm 4: Sayılar ve isimler",
-   "desc": "Soyut olanı resme çevir",
+   "title": "Bölüm 3: Rakamlar ve yüzler",
+   "desc": "Sayıyı resme, ismi yüze",
    "lessons": [
     {
      "id": "sayi",
-     "title": "Sayıları resme çevir",
+     "title": "Rakamların yüzü",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Rakamlar soyuttur",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "7",
-         "t": "Rakam",
-         "items": [
-          "Hiçbir şey göstermez"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Rakamlar neye benzer?",
+       "beats": [
+        {
+         "b": "Rakam hiçbir şey **göstermez**, o yüzden kayar gider. Çözüm: her rakama ona **benzeyen** bir resim ver. Bir kez öğren, ömür boyu kullan.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 150,
+           "y": 165,
+           "t": "2",
+           "z1": 110,
+           "c": "#b85a00"
+          },
+          "o": {
+           "k": "ok",
+           "x": 210,
+           "y": 130,
+           "x2": 270,
+           "y2": 130
+          },
+          "b": {
+           "k": "yazi",
+           "x": 345,
+           "y": 160,
+           "t": "🦢",
+           "z1": 90,
+           "c": "#1d1d22"
+          }
+         }
         },
-        "r": {
-         "e": "🪃",
-         "t": "Resim",
-         "items": [
-          "Görülür, sahneye girer"
-         ],
-         "tone": "good"
+        {
+         "b": "0 **yumurta**, 1 **mum**, 2 **kuğu**, 3 **dudak**, 4 **yelken**. Şekline bak, kendiliğinden görünür.",
+         "a": {
+          "n0": {
+           "k": "yazi",
+           "x": 60,
+           "y": 90,
+           "t": "0",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n1": {
+           "k": "yazi",
+           "x": 150,
+           "y": 90,
+           "t": "1",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 90,
+           "t": "2",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n3": {
+           "k": "yazi",
+           "x": 330,
+           "y": 90,
+           "t": "3",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n4": {
+           "k": "yazi",
+           "x": 420,
+           "y": 90,
+           "t": "4",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "e0": {
+           "k": "yazi",
+           "x": 60,
+           "y": 180,
+           "t": "🥚",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e1": {
+           "k": "yazi",
+           "x": 150,
+           "y": 180,
+           "t": "🕯",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "🦢",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e3": {
+           "k": "yazi",
+           "x": 330,
+           "y": 180,
+           "t": "👄",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e4": {
+           "k": "yazi",
+           "x": 420,
+           "y": 180,
+           "t": "⛵",
+           "z1": 50,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "5 **kanca**, 6 **salyangoz**, 7 **bumerang**, 8 **kardan adam**, 9 ipli **balon**.",
+         "a": {
+          "n0": {
+           "k": "yazi",
+           "x": 60,
+           "y": 90,
+           "t": "5",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n1": {
+           "k": "yazi",
+           "x": 150,
+           "y": 90,
+           "t": "6",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 90,
+           "t": "7",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n3": {
+           "k": "yazi",
+           "x": 330,
+           "y": 90,
+           "t": "8",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "n4": {
+           "k": "yazi",
+           "x": 420,
+           "y": 90,
+           "t": "9",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "e0": {
+           "k": "yazi",
+           "x": 60,
+           "y": 180,
+           "t": "🪝",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e1": {
+           "k": "yazi",
+           "x": 150,
+           "y": 180,
+           "t": "🐌",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "🪃",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e3": {
+           "k": "yazi",
+           "x": 330,
+           "y": 180,
+           "t": "⛄",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "e4": {
+           "k": "yazi",
+           "x": 420,
+           "y": 180,
+           "t": "🎈",
+           "z1": 50,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "27’yi ezberlemezsin; **kuğu bumerang fırlatır**. Sıra önemli: **ilk** rakam işi yapan, ikincisi yapılandır. 72 olsaydı bumerang kuğuya çarpardı.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 140,
+           "y": 150,
+           "t": "🦢",
+           "z1": 90,
+           "c": "#1d1d22"
+          },
+          "o": {
+           "k": "ok",
+           "x": 210,
+           "y": 110,
+           "x2": 290,
+           "y2": 80,
+           "c": "#b85a00"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 350,
+           "y": 110,
+           "t": "🪃",
+           "z1": 64,
+           "c": "#1d1d22",
+           "an": "don",
+           "hiz": 200
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Beyin resimleri ve yerleri sayılardan çok daha iyi hatırlar. Çözüm: her rakamı bir kez bir resme bağlamak."
-      },
-      {
-       "t": "info",
-       "h": "Sayı-şekil sistemi",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🥚",
-          "t": "0",
-          "s": "yumurta"
-         },
-         {
-          "e": "🕯️",
-          "t": "1",
-          "s": "mum"
-         },
-         {
-          "e": "🦢",
-          "t": "2",
-          "s": "kuğu boynu"
-         },
-         {
-          "e": "👄",
-          "t": "3",
-          "s": "yan yatmış dudak"
-         },
-         {
-          "e": "⛵",
-          "t": "4",
-          "s": "yelken"
-         },
-         {
-          "e": "🪝",
-          "t": "5",
-          "s": "kanca"
-         },
-         {
-          "e": "🐌",
-          "t": "6",
-          "s": "salyangoz"
-         },
-         {
-          "e": "🪃",
-          "t": "7",
-          "s": "bumerang"
-         },
-         {
-          "e": "⛄",
-          "t": "8",
-          "s": "kardan adam"
-         },
-         {
-          "e": "🎈",
-          "t": "9",
-          "s": "ipli balon"
-         }
-        ]
-       },
-       "b": "Her rakam şekline benzeyen bir resim olur. Bir kez öğrenirsin, sonra her sayı bir sahneye döner."
-      },
-      {
-       "t": "match",
-       "q": "Rakamı resmiyle eşleştir.",
-       "pairs": [
-        [
-         "0",
-         "🥚 yumurta"
-        ],
-        [
-         "1",
-         "🕯️ mum"
-        ],
-        [
-         "2",
-         "🦢 kuğu"
-        ],
-        [
-         "3",
-         "👄 dudak"
-        ],
-        [
-         "4",
-         "⛵ yelken"
-        ]
-       ]
-      },
-      {
-       "t": "info",
-       "h": "Sayı sahneye döner",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "t": "27"
-         },
-         {
-          "e": "🦢🪃",
-          "t": "kuğu + bumerang"
-         },
-         {
-          "t": "Kuğu gagasıyla bumerang fırlatıyor"
-         }
-        ]
-       },
-       "b": "İki basamaklı her sayı iki resimlik küçük bir sahnedir."
-      },
-      {
-       "t": "match",
-       "q": "5–9’u resmiyle eşleştir.",
-       "pairs": [
-        [
-         "5",
-         "🪝 kanca"
-        ],
-        [
-         "6",
-         "🐌 salyangoz"
-        ],
-        [
-         "7",
-         "🪃 bumerang"
-        ],
-        [
-         "8",
-         "⛄ kardan adam"
-        ],
-        [
-         "9",
-         "🎈 balon"
-        ]
        ]
       },
       {
        "t": "mdigits",
        "h": "Yeni kartının şifresi",
-       "b": "Rakamların altındaki resimleri tek bir sahnede birleştir.",
+       "b": "Dört rakam, altında resimleri. İkişer ikişer iki küçük sahne kur, **banka kapısında** oynat.",
        "len": 4,
        "group": [
         4
@@ -649,19 +1003,11 @@
        "pegs": true,
        "need": 4,
        "ex": "Dört rakam, tek bir sahne. Bir hafta sonra da sahneyi hatırlayacaksın."
-      }
-     ]
-    },
-    {
-     "id": "sayi2",
-     "title": "Uzun numaralar",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
+      },
       {
        "t": "mdigits",
        "h": "Telefon numarası",
-       "b": "Her parça için kısa bir sahne kur, sahneleri birbirine bağla.",
+       "b": "Bu kez on bir rakam. Baştaki 05’i zaten biliyorsun. Her grup için **bir** sahne yeter.",
        "len": 11,
        "lead": "05",
        "group": [
@@ -679,18 +1025,19 @@
        "t": "mcq",
        "q": "Arkadaşın 18 Mart’ta doğmuş. Sistemle nasıl bağlarsın?",
        "o": [
-        "Mum (1) ve kardan adam (8): Mart’ta karlar eriyor, kardan adam elindeki mumla eriyor",
-        "Sadece “on sekiz, on sekiz” diye tekrar ederim",
-        "Rakamları toplarım: 9"
+        "Mumlu bir kardan adam, arkadaşına öpücük gönderiyor",
+        "Üç kez “on sekiz Mart” derim",
+        "18 ile 3’ü toplarım: 21",
+        "Mart ayını kışla ilişkilendiririm"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Tarihi resme, resmi kişiye bağla: o arkadaşın kardan adamı mumla eritiyor. Doğum günleri böyle kalıcı olur."
+       "ex": "Mum 1, kardan adam 8; Mart üçüncü ay, 3 ise **dudak**. Sahnenin içinde **arkadaşının yüzü** de olsun ki kime ait olduğunu bilesin."
       },
       {
        "t": "mdigits",
-       "h": "Resimler yok, sen kur",
-       "b": "Bu sefer resimler ekranda yok: her rakamı kafanda resme çevir.",
+       "h": "Resimsiz",
+       "b": "Resimler artık ekranda yok, kafanda. Sekiz rakam, iki sahne.",
        "len": 8,
        "group": [
         4,
@@ -702,17 +1049,39 @@
        "ex": "Sistem artık sende. Plakalar, otopark katı, kapı şifresi: hepsi aynı yolla."
       },
       {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Şampiyonlar ne yapıyor?",
+       "beats": [
         {
-         "s": "Kart şifreni doğum yılın yapmak, hatırlamayı kolaylaştırdığı için iyi bir fikirdir.",
-         "v": false,
-         "ex": "Doğum yılı, kartı bulan birinin ilk deneyeceği şifredir. Sayı-şekille rastgele 4 rakamı hatırlamak zaten kolay."
+         "b": "Bir deste kartı, 52 kartı, **13 saniyenin** altında ezberleyen var. Yaptığı aynı: her karta bir kişi, her üç karta bir sahne, her sahneye bir durak.",
+         "a": {
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 120,
+           "n": "SK HQ D7 C2 SA",
+           "w": 66,
+           "ara": 60,
+           "yel": 1.2,
+           "tc": "#1d1d22"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 230,
+           "t": "resim + saray",
+           "z1": 24,
+           "c": "#2f7d43"
+          }
+         }
         },
         {
-         "s": "Hafıza teknikleri genel hafızayı da güçlendirir; anahtarını artık hiç kaybetmezsin.",
-         "v": false,
-         "ex": "Teknik, kullandığın şeyde işe yarar. Hafıza şampiyonları da anahtarlarını kaybeder. Anahtarı her gün aynı yere koymak yine en iyi yöntem."
+         "b": "Senin için sıradaki adım: her **iki rakama** hazır bir resim (00–99). Birkaç haftalık iş, sonra telefon numarası üç dört resme iner.",
+         "a": {
+          "y": {
+           "t": "27 → tek resim"
+          }
+         }
         }
        ]
       }
@@ -720,140 +1089,284 @@
     },
     {
      "id": "isim",
-     "title": "İsimler",
+     "title": "İsimleri tutmak",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Meslek mi, isim mi?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "👤",
-         "t": "Adı “Fırıncı”",
-         "items": [
-          "Yalnızca bir ses"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Fırıncı deneyi",
+       "beats": [
+        {
+         "b": "İki gruba aynı yüz gösterilir. Birine “**adı** Fırıncı”, ötekine “**mesleği** fırıncı” denir. Günler sonra mesleği duyanlar çok daha iyi hatırlar.",
+         "a": {
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 220,
+           "s": 1.25,
+           "t": "adı Fırıncı",
+           "tc": "#6b645c"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 340,
+           "y": 220,
+           "s": 1.25,
+           "sapka": "asci",
+           "onluk": 1,
+           "t": "mesleği fırıncı"
+          }
+         }
         },
-        "r": {
-         "e": "🥖",
-         "t": "Mesleği fırıncı",
-         "items": [
-          "Fırın, un, ekmek kokusu"
-         ],
-         "tone": "good"
+        {
+         "b": "Çünkü meslek **resimdir**: un, sıcak ekmek kokusu, beyaz şapka. İsim ise yalnız bir **ses**. O sesi resme çevireceksin.",
+         "a": {
+          "c": {
+           "k": "ekmek",
+           "x": 420,
+           "y": 150,
+           "an": "zipla"
+          }
+         }
         }
-       },
-       "b": "Aynı kelime meslek olarak söylenince çok daha iyi hatırlanır, çünkü bir resim çağırır. Çözüm: ismi de resme çevirmek."
+       ]
       },
       {
        "t": "faces",
-       "h": "Önce tekniksiz",
+       "h": "Önce her zamanki gibi",
        "n": 5,
        "need": 3,
-       "ex": "Şimdi bir de teknikle deneyelim."
+       "ex": "Şimdi bir de teknikle deneyelim.",
+       "b": "Bir davettesin, beş kişiyle tanışıyorsun. Yöntem yok; bakalım kaçı kalacak."
       },
       {
-       "t": "info",
-       "h": "İsim → resim → yüz",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Tekrar et",
-          "s": "“Memnun oldum Deniz.”"
-         },
-         {
-          "t": "İsmi resme çevir",
-          "s": "Deniz → dalga, Kaya → taş"
-         },
-         {
-          "t": "Resmi yüze yapıştır",
-          "s": "dalgalar kıvırcık saçından taşıyor"
-         },
-         {
-          "t": "Konuşmada bir kez daha kullan"
+       "t": "anlat",
+       "h": "Üç hareket",
+       "beats": [
+        {
+         "b": "**Bir: gerçekten duy.** İsimlerin çoğu unutulmaz, hiç **dinlenmez**. O an ne diyeceğini düşünüyordun. Adını hemen söyle: “Memnun oldum Deniz.”",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 120,
+           "h": 64,
+           "t": "duy",
+           "c": "#cfe6f5",
+           "z1": 24
+          }
          }
-        ]
-       },
-       "b": "Anlamı olmayan isimlerde ses benzerliği kullan: Mert → mert duran bir asker."
+        },
+        {
+         "b": "**İki: resme çevir.** Deniz: dalga. Kaya: kaya. Anlamı yoksa **sese** bak: Berk → **bere**, Selin → **sel**.",
+         "a": {
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 120,
+           "h": 64,
+           "t": "çevir",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         }
+        },
+        {
+         "b": "**Üç: yüze as.** Yüzünde ilk gözüne çarpan yeri seç ve resmi **oraya** koy: Deniz’in kıvırcık saçından dalga dökülüyor. Söylemezsin, yalnız görürsün.",
+         "a": {
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 120,
+           "h": 64,
+           "t": "yüze as",
+           "c": "#d9f0dd",
+           "z1": 22
+          }
+         }
+        }
+       ]
       },
       {
        "t": "faces",
-       "h": "Şimdi resimle",
+       "h": "Şimdi üç hareketle",
        "n": 6,
        "hook": true,
        "need": 5,
-       "ex": "İsimler ses olmaktan çıkıp resme dönünce yüze tutunur."
+       "ex": "İsimler ses olmaktan çıkıp resme dönünce yüze tutunur.",
+       "b": "Altı yeni kişi. Resim yardımı var; yüzde bir **yer** seç ve oraya as."
       },
       {
        "t": "mcq",
-       "q": "Tanıştığın kişinin adını daha ilk cümlede kaçırdın. Ne yaparsın?",
+       "q": "Tanıştırıldığın kişinin adını iki dakika sonra unuttun. Konuşma sürüyor. En iyisi?",
        "o": [
-        "Hemen “Pardon, adını tam duyamadım” derim",
-        "Konuşma boyunca adını kullanmamaya çalışırım",
-        "Sonra başkasına sorarım"
+        "“Adını kaçırdım, bir daha söyler misin?” derim",
+        "Gece boyu adını söylemeden idare ederim",
+        "Tahmin ederim, yanlışsa gülerim",
+        "Ayrılırken başkasına sorarım"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "İlk 10 saniyede sormak hiç garip değildir; 10 dakika sonra garipleşir, bir saat sonra imkânsız olur."
+       "ex": "İki dakikada sormak **ilgi**, iki ay sonra sormak ayıptır. İkinci kez duyduğunda bu kez hemen resme çevir ve ayrılırken adıyla vedalaş."
       }
      ]
     }
    ]
   },
   {
-   "id": "u5",
-   "title": "Bölüm 5: Kalıcı yap",
-   "desc": "Unutma eğrisi ve son ölçüm",
+   "id": "u4",
+   "title": "Bölüm 4: Kalsın",
+   "desc": "Tekrar ve son ölçüm",
    "lessons": [
     {
-     "id": "aralik",
-     "title": "Unutma eğrisi",
+     "id": "kalici",
+     "title": "Silinmesin diye",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Unutma eğrisi (anlamsız heceler)",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "20 dakika sonra",
-          "v": 58,
-          "tone": "warn"
-         },
-         {
-          "t": "1 saat sonra",
-          "v": 44,
-          "tone": "warn"
-         },
-         {
-          "t": "1 gün sonra",
-          "v": 34,
-          "tone": "bad"
-         },
-         {
-          "t": "6 gün sonra",
-          "v": 25,
-          "tone": "bad"
+       "t": "anlat",
+       "h": "Unutmak normaldir",
+       "beats": [
+        {
+         "b": "Ebbinghaus 1885’te kendi üstünde ölçtü: anlamsız heceler **bir günde** büyük ölçüde siliniyor. Anlamlı şeyler daha yavaş gider ama onlar da gider.",
+         "a": {
+          "c0": {
+           "k": "cubuk",
+           "x": 70,
+           "y": 225,
+           "h": 170,
+           "w": 48,
+           "c": "#d98a5a"
+          },
+          "c1": {
+           "k": "cubuk",
+           "x": 138,
+           "y": 225,
+           "h": 100,
+           "w": 48,
+           "c": "#d98a5a"
+          },
+          "c2": {
+           "k": "cubuk",
+           "x": 206,
+           "y": 225,
+           "h": 75,
+           "w": 48,
+           "c": "#d98a5a"
+          },
+          "c3": {
+           "k": "cubuk",
+           "x": 274,
+           "y": 225,
+           "h": 58,
+           "w": 48,
+           "c": "#d98a5a"
+          },
+          "c4": {
+           "k": "cubuk",
+           "x": 342,
+           "y": 225,
+           "h": 48,
+           "w": 48,
+           "c": "#d98a5a"
+          },
+          "c5": {
+           "k": "cubuk",
+           "x": 410,
+           "y": 225,
+           "h": 42,
+           "w": 48,
+           "c": "#d98a5a"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 300,
+           "y": 60,
+           "t": "tekrarsız",
+           "z1": 19,
+           "c": "#b5483a"
+          }
          }
-        ],
-        "unit": "%",
-        "max": 100
-       },
-       "b": "Hermann Ebbinghaus 1885’te anlamsız heceler ezberleyip kendini test etti. Çubuklar, listeyi yeniden öğrenirken ne kadar zaman kazandığını gösterir: ilk saatlerde hızla, sonra yavaşça düşer. Her tekrar düşüşü yavaşlatır. Sonraki simülasyon sade bir modeldir."
+        },
+        {
+         "b": "Her **hatırlayış** eğriyi yatıklaştırır: bir dahaki sefer daha yavaş unutursun. O yüzden aralar **açılır**: 1 gün, 3 gün, 1 hafta, 2 hafta.",
+         "a": {
+          "l": {
+           "k": "cizgi",
+           "x": 40,
+           "y": 150,
+           "x2": 440,
+           "y2": 150,
+           "c": "#a89a86",
+           "w": 4
+          },
+          "d0": {
+           "k": "daire",
+           "x": 60,
+           "y": 150,
+           "w": 15,
+           "c": "#2f7d43",
+           "t": "0",
+           "z1": 14
+          },
+          "d1": {
+           "k": "daire",
+           "x": 95,
+           "y": 150,
+           "w": 15,
+           "c": "#2f7d43",
+           "t": "1",
+           "z1": 14
+          },
+          "d2": {
+           "k": "daire",
+           "x": 150,
+           "y": 150,
+           "w": 15,
+           "c": "#2f7d43",
+           "t": "3",
+           "z1": 14
+          },
+          "d3": {
+           "k": "daire",
+           "x": 250,
+           "y": 150,
+           "w": 15,
+           "c": "#2f7d43",
+           "t": "7",
+           "z1": 14
+          },
+          "d4": {
+           "k": "daire",
+           "x": 420,
+           "y": 150,
+           "w": 15,
+           "c": "#2f7d43",
+           "t": "15",
+           "z1": 14
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 80,
+           "t": "gün",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "spaced",
        "h": "Tekrar planı",
-       "b": "Sınavın 30 gün sonra. En fazla 5 tekrar yapabilirsin. Günlere dokunup tekrarları yerleştir: sınav günü en az %80’ini, sınavdan bir ay sonra da en az %50’sini hatırla.",
+       "b": "Sınavın 30 gün sonra, en çok **beş** tekrarın var. Günlere dokun; eğri nasıl değişiyor izle. Sınav günü en az **%80**, bir ay sonra en az **%50** kalsın.",
        "exam": 30,
        "max": 5,
        "t1": 0.8,
@@ -869,119 +1382,145 @@
        "ex": "Tekrar, unutmaya başladığın anda gelince hafızayı en çok güçlendirir. Bu yüzden aralıklar giderek açılır. Bu uygulamadaki “Tekrar” kartları da böyle çalışır."
       },
       {
-       "t": "mcq",
-       "q": "Bütün çalışmanı sınavdan önceki son 3 güne yığdın. Ne olur?",
-       "o": [
-        "Sınavda büyük ihtimalle hatırlarsın ama bir ay sonra neredeyse hepsi gitmiş olur",
-        "Hem sınavda hem sonra hatırlarsın",
-        "Sınavda hiçbir şey hatırlamazsın"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Son dakika çalışması sınavı kurtarabilir ama kalıcı değildir. Öğrendiğin şeyi yıllarca kullanacaksan aralıklarla tekrar et."
-      },
-      {
-       "t": "info",
-       "h": "Tekrarları aç",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "0. gün",
-          "t": "Öğren"
-         },
-         {
-          "y": "1. gün",
-          "t": "1. tekrar"
-         },
-         {
-          "y": "3. gün",
-          "t": "2. tekrar"
-         },
-         {
-          "y": "7. gün",
-          "t": "3. tekrar"
-         },
-         {
-          "y": "15. gün",
-          "t": "4. tekrar"
-         }
-        ]
-       },
-       "b": "Her tekrar bir sonrakine kadar daha uzun süre korur. Bu yüzden aralar giderek açılır."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Bakmak mı, çekmek mi?",
+       "beats": [
         {
-         "s": "Bir şeyi hatırlamakta zorlanmak, onu kötü öğrendiğinin işaretidir.",
-         "v": false,
-         "ex": "Tersine: zorlanarak hatırlamak hafızayı en çok güçlendiren şeydir. Kolay gelen tekrar çoğu zaman boşa gider."
+         "b": "Notu **yeniden okumak** iyi hissettirir ama az kalır: tanıdık gelmesi bilmek değildir. Kapağı kapatıp **aklından çekmek** zorlar, o zorlanma öğretir.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 190,
+           "h": 84,
+           "t": "yeniden oku\nkolay, az kalır",
+           "c": "#f0ece4",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 190,
+           "h": 84,
+           "t": "kapat, hatırla\nzor, çok kalır",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         }
         },
         {
-         "s": "Kitabı kapatıp hatırlamaya çalışmak, aynı süre tekrar okumaktan daha kalıcıdır.",
-         "v": true,
-         "ex": "Tekrar okumak “biliyorum” hissi verir çünkü metin tanıdık gelir. Ama sınavda karşına metin değil soru çıkar."
+         "b": "Sarayda bu çok kolay: yatmadan önce evinde **bir kez** yürü. Bir dakika sürer. Uyku gerisini yerleştirir.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 130,
+           "y": 150,
+           "t": "🌙",
+           "z1": 70,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "🏠",
+           "z1": 80,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 350,
+           "y": 150,
+           "t": "🚶",
+           "z1": 70,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
         }
        ]
-      }
-     ]
-    },
-    {
-     "id": "son",
-     "title": "Son ölçüm",
-     "tag": "Yap",
-     "mins": 6,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Aynı test, bu sefer teknikle",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "1️⃣",
-         "t": "İlk ölçüm",
-         "items": [
-          "Teknik yok"
-         ],
-         "tone": "plain"
-        },
-        "r": {
-         "e": "🏁",
-         "t": "Şimdi",
-         "items": [
-          "Zincir ya da saray",
-          "Her eşyaya tek saçma resim"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Yine 12 eşya, her biri 3 saniye. Süre kısa: her eşyaya tek, hızlı bir resim yeter."
-      },
-      {
-       "t": "mlist",
-       "h": "Son ölçüm",
-       "n": 12,
-       "sec": 3,
-       "mode": "free",
-       "need": 6,
-       "bench": "end",
-       "hint": "Sahneyi kur: her eşyayı evindeki bir durağa koy. Durak yetmezse bir durağa iki eşya koy.",
-       "ex": "Aynı süre, aynı liste uzunluğu. Fark teknikte."
       },
       {
        "t": "mcq",
-       "q": "Bir hafta sonra bu teknikleri unutmamak için en iyisi?",
+       "q": "İki öğrenci aynı metni 40 dakika çalıştı. Biri dört kez okudu. Öteki bir kez okuyup üç kez kitabı kapatarak hatırladıklarını yazdı. Bir hafta sonra?",
        "o": [
-        "Her gün küçük bir şeye uygulamak: market listesi, bir isim, bir numara",
-        "Kursu baştan bir kez daha bitirmek",
-        "Bir ay sonra kursu yeniden açmak"
+        "Yazan daha çok hatırlar, okuyan daha emin görünür",
+        "Okuyan daha çok hatırlar: dört kez gördü",
+        "Eşittir: süre aynı",
+        "Yazan daha az hatırlar: zorlandığı için yanlış öğrendi"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Teknik bir alet gibidir: kullandıkça ele oturur. Haftada birkaç gerçek kullanım yeter."
+       "ex": "Bu deney gerçekten yapıldı. Okuyanlar **kendilerine** daha çok güveniyordu ama bir hafta sonra belirgin biçimde geride kaldılar. Zorlanmak kötü işaret değildir."
+      },
+      {
+       "t": "anlat",
+       "h": "Son ölçüm",
+       "beats": [
+        {
+         "b": "Başlangıçtaki testin aynısı: on iki eşya, üçer saniye. Bu kez **elin boş değil**. Eşyaları kendi evine bırakarak yürü.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 90,
+           "y": 150,
+           "t": "🚪",
+           "z1": 60,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 190,
+           "y": 150,
+           "t": "👟",
+           "z1": 60,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 290,
+           "y": 150,
+           "t": "🛋️",
+           "z1": 60,
+           "c": "#1d1d22"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 390,
+           "y": 150,
+           "t": "🛏️",
+           "z1": 60,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Üç saniye kısa; sahne kusursuz olmasın, **ilk gelen saçmalığı** kabul et. On durak dolunca on birinciyi ilk durağa ekle.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 235,
+           "t": "ilk saçma fikir en iyisi",
+           "z1": 19,
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "hatirla",
+       "h": "Son ölçüm",
+       "b": "On iki eşya, üçer saniye, sonra yaz. Durakların her eşyada altta görünecek.",
+       "n": 12,
+       "sec": 3,
+       "bench": "end",
+       "need": 8,
+       "saray": 1,
+       "ex": "Yarın sabah, bakmadan bir kez daha yürü: kaçı hâlâ yerinde?"
       }
      ]
     }

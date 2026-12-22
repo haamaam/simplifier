@@ -1,7 +1,7 @@
 {
  "id": "satranc",
  "title": "Satranç: taşlardan taktiğe",
- "sub": "Gerçek bir tahtada taşları yürüt, mat et, çatal ve açmazla taş kazan.",
+ "sub": "Taşların yürüyüşünden gerçek oyuna: korumasız taşı gör, çatal at, şahı köşeye sür. Bilgisayara karşı baştan sona oyna; taş bağışlayacağın an koç seni durdursun.",
  "cat": "oyun",
  "icon": "♞",
  "theme": "yesil",
@@ -9,63 +9,134 @@
  "flag": true,
  "review": [
   {
-   "k": "At",
-   "v": "L çizer: iki kare düz, bir kare yana. Taşların üstünden atlayabilen tek taş."
+   "k": "Taşların değeri",
+   "v": "Piyon 1, at ve fil 3, kale 5, vezir 9."
   },
   {
-   "k": "Taş değerleri",
-   "v": "Piyon 1, at 3, fil 3, kale 5, vezir 9. Şah paha biçilmez."
+   "k": "Bedava taş",
+   "v": "Vuruluyor ve korunmuyor. Her hamleden önce hem onunkine hem kendine bak."
   },
   {
-   "k": "Şahtan kurtulmanın 3 yolu",
-   "v": "Şahı kaçır, araya taş koy ya da saldıran taşı al."
+   "k": "Şaha üç cevap",
+   "v": "Kaç, araya koy, al. Üçü de yoksa mat."
   },
   {
-   "k": "Çatal",
-   "v": "Tek taşla aynı anda iki taşa saldırmak. Rakip ancak birini kurtarabilir."
+   "k": "Pat",
+   "v": "Şah vurulmuyor ama hamlesi yok: berabere."
   },
   {
-   "k": "Açmaz",
-   "v": "Arkasındaki daha değerli taşı açığa çıkaracağı için yerinden kıpırdayamayan taş."
+   "k": "Merdiven",
+   "v": "Bir kale sırayı kapatır, öteki şah çeker. Yaklaşırsa kaleyi uzağa at."
   },
   {
-   "k": "Şiş",
-   "v": "Açmazın tersi: öndeki değerli taş kaçınca arkadaki alınır."
+   "k": "Vezirle kutu",
+   "v": "Vezir şaha at hamlesi uzağında; sonra şahını getir."
   },
   {
-   "k": "Açılışın 3 kuralı",
-   "v": "Merkezi tut, hafif taşları geliştir, rok atıp şahı güvene al."
+   "k": "Kare kuralı",
+   "v": "Şah, piyonun karesine girebiliyorsa yetişir."
+  },
+  {
+   "k": "Çatal, açmaz, şiş",
+   "v": "İki taşa birden vur; arkasındakine çivile; öndeki kaçınca arkadakini al."
+  },
+  {
+   "k": "Açılış",
+   "v": "Ortayı tut, taş çıkar, rok at. Veziri erken çıkarma."
+  },
+  {
+   "k": "Geçerken alma",
+   "v": "İki kare atlayan piyonu, bir atlamış gibi, hemen o hamlede."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Taşları yürüt",
-   "desc": "Kuralları ezberlemeden, tahtada deneyerek öğren. Bir taşa dokun: gidebileceği kareler belirir.",
+   "title": "Bölüm 1: Taşlar",
+   "desc": "Yürüyüş, piyonlar, rok",
    "lessons": [
     {
      "id": "kale-fil",
-     "title": "Kale ve fil",
+     "title": "Taşlar yürüyor",
      "tag": "Yap",
-     "mins": 4,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Düz ve çapraz",
-       "b": "**Kale** düz gider: yukarı, aşağı, sağa, sola, önü kapanana kadar istediği kadar. **Fil** aynısını çapraz yapar.\nKareleri harf ve sayıyla adlandırırız: kale **a1**’de, fil **c1**’de.",
-       "w": "chess",
-       "fen": "8/8/8/8/8/8/8/R1B5 w - - 0 1",
-       "arrows": [
-        "a1a8",
-        "a1h1",
-        "c1h6",
-        "c1a3"
+       "t": "anlat",
+       "h": "Altmış dört kare",
+       "beats": [
+        {
+         "b": "Tahta 8 × 8 kare. Sütunların harfi, sıraların sayısı var. Sarı kare **e4**: e sütunu, 4. sıra. Bütün dünya hamleleri böyle söyler.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/8/8/8/8 w - - 0 1",
+           "hl": "e4"
+          }
+         }
+        },
+        {
+         "b": "Amaç rakibin **şahını** köşeye sıkıştırmak. Şahı kendin almazsın; kaçacak yeri kalmayınca oyun biter. Buna **mat** denir.",
+         "a": {
+          "t": {
+           "n": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+           "hl": ""
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Uzağa gidenler",
+       "beats": [
+        {
+         "b": "**Kale** düz gider: ileri, geri, sağa, sola. Önü kapanana kadar istediği kadar. Rakip taş varsa **onun karesine** girer ve alır.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+           "ok": "d4d8 d4d1 d4a4 d4h4"
+          }
+         }
+        },
+        {
+         "b": "**Fil** çapraz gider. Hep **aynı renkte** kalır; o yüzden iki filin olur, biri beyaz karelere, biri siyahlara bakar.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/3B4/8/8/8 w - - 0 1",
+           "ok": "d4h8 d4a1 d4a7 d4g1"
+          }
+         }
+        },
+        {
+         "b": "**Vezir** ikisinin toplamıdır: hem kale, hem fil. Tahtanın en güçlü taşı.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+           "ok": "d4d8 d4d1 d4a4 d4h4 d4h8 d4a1 d4a7 d4g1"
+          }
+         }
+        },
+        {
+         "b": "**Şah** her yöne gider ama yalnız **bir** kare. Rakibin vurduğu kareye **giremez**.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+           "ok": "d4d5 d4e5 d4e4 d4e3 d4d3 d4c3 d4c4 d4c5"
+          }
+         }
+        }
        ]
       },
       {
        "t": "chess",
        "h": "Kaleyi köşeye götür",
-       "b": "Kaleni **h8**’e (pembe halka) götür. Siyah fil kıpırdamaz ama gördüğü karelere basarsan kaleni alır. Taşa dokununca yasak kareler kırmızı görünür.",
+       "b": "Kaleni **h8**’e götür. Siyah fil yerinden oynamaz ama gördüğü karelere basarsan kaleni alır.",
        "goal": "reach",
        "avoid": true,
        "fen": "8/8/8/3b4/8/8/8/R7 w - - 0 1",
@@ -77,33 +148,6 @@
         "h7h8"
        ],
        "hint": "a8 ve h1 filin çaprazında. Kaleyi önce ortada bir sıraya taşı."
-      },
-      {
-       "t": "info",
-       "h": "Fil rengini değiştirmez",
-       "w": "chess",
-       "fen": "8/8/8/8/8/8/8/2B2B2 w - - 0 1",
-       "arrows": [
-        "c1h6",
-        "f1a6"
-       ],
-       "b": "Çapraz giden taşın karesinin rengi hiç değişmez. c1’deki fil hep koyu karelerde, f1’deki hep açık karelerde kalır; ikisi birlikte bütün tahtayı görür."
-      },
-      {
-       "t": "chess",
-       "h": "Engelli yol",
-       "b": "Fili **h8**’e götür. Uzun çaprazın ortasında siyah at duruyor ve L çizerek gittiği kareleri tehdit ediyor.",
-       "goal": "reach",
-       "avoid": true,
-       "fen": "8/8/8/4n3/8/8/8/2B5 w - - 0 1",
-       "target": "h8",
-       "max": 3,
-       "sol": [
-        "c1h6",
-        "h6g7",
-        "g7h8"
-       ],
-       "hint": "h8’e çıkan tek çaprazın üstünde at var. Atın ötesine, g7’ye başka yoldan gel."
       },
       {
        "t": "chess",
@@ -119,61 +163,39 @@
         "h8e8",
         "e8e6"
        ]
-      }
-     ]
-    },
-    {
-     "id": "at",
-     "title": "At: L harfi",
-     "tag": "Yap",
-     "mins": 4,
-     "steps": [
+      },
       {
-       "t": "info",
-       "h": "Atlayan taş",
-       "b": "At **L** çizer: iki kare düz, sonra bir kare yana. Aradaki taşların üstünden atlar. Ortadaki bir at 8 kareye birden saldırır; köşedeki ise sadece 2’ye.",
-       "w": "chess",
-       "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
-       "hl": [
-        "b3",
-        "b5",
-        "c2",
-        "c6",
-        "e2",
-        "e6",
-        "f3",
-        "f5"
+       "t": "anlat",
+       "h": "L çizen at",
+       "beats": [
+        {
+         "b": "**At** iki kare düz, bir kare yana gider: **L**. Yolunda taş olsa da **üstünden atlar**; bunu yapan tek taştır.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+           "hl": "c6 e6 b5 f5 b3 f3 c2 e2"
+          }
+         }
+        },
+        {
+         "b": "Tuhaf yanı: en yakın kare ona **uzaktır**. Yanındaki kareye varması üç hamle ister. Bunu bilen oyuncu attan **bir çapraz** öteye kaçar.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+           "hl": "",
+           "kot": "e5"
+          }
+         }
+        }
        ]
-      },
-      {
-       "t": "info",
-       "h": "Yanındaki kare, en uzak kare",
-       "w": "chess",
-       "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
-       "hl": [
-        "b2"
-       ],
-       "b": "At b1’de. Hemen yanındaki b2’ye tek L ile varamaz; yakın kareler ata en uzak karelerdir. Oraya nasıl gideceğini sen bulacaksın."
-      },
-      {
-       "t": "chess",
-       "h": "Bir kare yukarı",
-       "b": "Atı **b2**’ye götür.",
-       "goal": "reach",
-       "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
-       "target": "b2",
-       "max": 3,
-       "sol": [
-        "b1c3",
-        "c3a4",
-        "a4b2"
-       ],
-       "hint": "Önce b2’ye bir L uzaklıkta olan kareleri bul: a4, c4, d3, d1. Sonra oraya nasıl gidersin?"
       },
       {
        "t": "chess",
        "h": "Mayın tarlası",
-       "b": "Atı **g8**’e götür. Siyah piyonların çaprazında kalan karelere basma.",
+       "b": "Atı **g8**’e götür. Piyonlar çaprazlarına vurur; o karelere basma.",
        "goal": "reach",
        "avoid": true,
        "fen": "8/8/8/2p2p2/8/8/8/6N1 w - - 0 1",
@@ -206,79 +228,93 @@
      ]
     },
     {
-     "id": "vezir-sah-piyon",
-     "title": "Vezir, şah ve piyon",
+     "id": "piyon",
+     "title": "Piyonların gizli gücü",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Vezir ve şah",
-       "w": "chess",
-       "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
-       "arrows": [
-        "d4d8",
-        "d4h8",
-        "d4h4",
-        "d4g1",
-        "d4d1",
-        "d4a1",
-        "d4a4",
-        "d4a7"
-       ],
-       "b": "**Vezir** kale ile filin toplamı: düz ve çapraz, istediği kadar. **Şah** her yöne yalnız bir kare gider ama onu kaybeden oyunu kaybeder."
+       "t": "anlat",
+       "h": "Küçük ama inatçı",
+       "beats": [
+        {
+         "b": "**Piyon** yalnız ileri gider: bir kare, ilk hamlesinde istersen iki. Geri dönüşü yoktur; her piyon hamlesi **kalıcıdır**.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+           "ok": "e2e4"
+          }
+         }
+        },
+        {
+         "b": "Ama **çapraz** alır. Önündeki taşı alamaz, ona **takılır**.",
+         "a": {
+          "t": {
+           "n": "8/8/8/3p1p2/4P3/8/8/8 w - - 0 1",
+           "ok": "e4d5 e4f5"
+          }
+         }
+        },
+        {
+         "b": "Karşıya varan piyon istediğin taşa dönüşür; neredeyse her zaman **vezire**. Buna **terfi** denir. Tahtada iki vezirin olabilir.",
+         "a": {
+          "t": {
+           "n": "8/4P3/8/8/8/8/8/8 w - - 0 1",
+           "ok": "e7e8"
+          }
+         }
+        },
+        {
+         "b": "Az bilinen kural: rakip piyon iki kare atlayıp yanına gelirse, onu **bir kare atlamış gibi** alabilirsin. Yalnız **hemen** o hamlede. Adı **geçerken alma**.",
+         "a": {
+          "t": {
+           "n": "8/8/8/3pP3/8/8/8/8 w - - 0 1",
+           "ok": "d7d5 e5d6",
+           "hl": "d6"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "Piyon",
-       "w": "chess",
-       "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
-       "arrows": [
-        "e2e4"
-       ],
-       "hl": [
-        "d3",
-        "f3"
-       ],
-       "b": "İleri gider: bir kare, ilk hamlesinde iki. Yalnız çaprazındaki taşı alır (işaretli kareler). Son sıraya varınca istediğin taşa, genelde vezire dönüşür. Rakip piyonu yanından iki kare geçerse onu “geçerken” alabilirsin."
+       "t": "chgame",
+       "h": "Piyon savaşı",
+       "b": "Yalnız piyonlar ve şahlar. Önce **vezir çıkan** kazanır. Yan yana duran piyonlar birbirini korur; tek kalan düşer.",
+       "fen": "4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1",
+       "hedef": "terfi",
+       "sev": 1,
+       "seed": 4,
+       "ex": "Önünde ve yan sütunlarında rakip piyon kalmayan piyona **geçer piyon** denir. Büyük oyunlarda da işi o bitirir."
       },
       {
-       "t": "chess",
-       "h": "Vezirle süpürge",
-       "b": "Vezirinle dört piyonu da al.",
-       "goal": "clear",
-       "fen": "p6p/8/2p5/8/8/1p6/8/3Q4 w - - 0 1",
-       "max": 5,
-       "sol": [
-        "d1b3",
-        "b3g8",
-        "g8h8",
-        "h8a8",
-        "a8c6"
-       ],
-       "hint": "Vezir çapraz da gider: b3’ten g8’e tek hamle."
-      },
-      {
-       "t": "chess",
-       "h": "Piyon vezir olsun",
-       "b": "Beyaz piyonunu son sıraya ilerlet ve vezire dönüştür. Siyah şah yetişebilecek mi?",
-       "goal": "line",
-       "fen": "8/4P3/8/8/8/k7/8/4K3 w - - 0 1",
-       "sol": [
-        "e7e8"
-       ],
-       "ex": "Son sıraya varan piyon neredeyse her zaman vezir olur. Oyun sonlarında tek bir piyon bu yüzden çok değerlidir."
-      },
-      {
-       "t": "info",
-       "h": "Rok: iki taş tek hamlede",
-       "w": "chess",
-       "fen": "8/8/8/8/8/8/8/4K2R w K - 0 1",
-       "arrows": [
-        "e1g1",
-        "h1f1"
-       ],
-       "b": "Şah kaleye doğru iki kare gider, kale şahın üstünden atlar. Şart: ikisi de hiç oynamamış, arası boş; şah şahta değil ve tehdit altındaki kareden geçmiyor."
+       "t": "anlat",
+       "h": "Şahını sakla: rok",
+       "beats": [
+        {
+         "b": "Bir kez, iki taşı birden oynatabilirsin. Şah kaleye doğru **iki kare** gider, kale üstünden atlar. Şah güvene, kale oyuna.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/8/8/5PPP/4K2R w - - 0 1",
+           "ok": "e1g1 h1f1"
+          }
+         }
+        },
+        {
+         "b": "Şartı var: ikisi de **hiç oynamamış**, araları boş; şah o an tehdit altında değil ve vurulan bir kareden **geçmiyor**.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/8/8/5PPP/5RK1 w - - 0 1",
+           "ok": ""
+          }
+         }
+        }
+       ]
       },
       {
        "t": "chess",
@@ -297,34 +333,66 @@
        "ex": "Kale kendiliğinden şahın öteki yanına geçti. Usta oyunlarının çoğunda rok ilk 10 hamlede atılır."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Görmek",
+   "desc": "Bedava taş ve ilk oyun",
+   "lessons": [
     {
      "id": "deger",
-     "title": "Kim neye değer?",
-     "tag": "Öğren",
-     "mins": 3,
+     "title": "Bedava taş görmek",
+     "tag": "Yap",
+     "mins": 10,
      "steps": [
       {
-       "t": "cards",
-       "h": "Taşların puanı",
-       "b": "Kesin kural değil ama takas yaparken pusula olur.",
-       "cards": [
+       "t": "anlat",
+       "h": "Taşların fiyatı",
+       "beats": [
         {
-         "f": "Piyon",
-         "b": "1 puan. Tek başına zayıf ama son sıraya varırsa vezir olur."
+         "b": "Piyon **1**, at ve fil **3**, kale **5**, vezir **9**. Takas yaparken cebinde bir terazi: 3 verip 5 almak kârdır.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/1P1N1R2/3B3Q/8/8 w - - 0 1"
+          }
+         }
         },
         {
-         "f": "At ve fil",
-         "b": "3’er puan. ‘Hafif taşlar’. Kapalı konumda at, açık konumda fil parlar."
+         "b": "Acemi oyunları büyük planla değil, **bedava taşla** biter. Bir taş vuruluyor ve kimse onu **korumuyorsa** bedavadır.",
+         "a": {
+          "t": {
+           "n": "6k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+           "ok": "d1d5",
+           "kot": "d5"
+          }
+         }
         },
         {
-         "f": "Kale",
-         "b": "5 puan. Açık hatlarda ve oyun sonunda çok güçlü."
-        },
-        {
-         "f": "Vezir",
-         "b": "9 puan. Tek başına yaklaşık bir kale + bir hafif taş + bir piyon eder."
+         "b": "Aynı at, bu kez bir piyon arkasında duruyor. Alırsan **geri alınırsın**: 5 verip 3 almış olursun.",
+         "a": {
+          "t": {
+           "n": "6k1/5ppp/4p3/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+           "ok": "d1d5 e6d5",
+           "kot": ""
+          }
+         }
         }
+       ]
+      },
+      {
+       "t": "chtara",
+       "h": "Göz taraması",
+       "b": "Siyahın **korumasız ve vurulan** taşlarına dokun. Vurulan ama korunan tuzaklara aldanma.",
+       "kim": "b",
+       "tur": [
+        "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "r2q1rk1/pbp2ppp/1pnp4/2b1p3/2B1P1n1/2NP1N1P/PPP2PP1/R1BQ1RK1 w - - 0 9",
+        "r4rk1/1pp1qppp/p1n5/3b4/3P4/2N1B3/PP2QPPP/R4RK1 w - - 0 14"
        ]
       },
       {
@@ -344,78 +412,83 @@
       },
       {
        "t": "chessq",
-       "q": "Siyahın hangi taşı korumasız, yani bedavaya alınmayı bekliyor?",
-       "fen": "5rk1/5ppp/5n2/2b5/8/8/4QPPP/6K1 w - - 0 1",
+       "q": "Siyah oynuyor ve bir piyon avlamak istiyor. Her şeyden önce neye bakmalı?",
+       "fen": "r3k2r/ppp2ppp/2n1b3/3q4/8/2N5/PPP2PPP/R2QKB1R b KQkq - 0 1",
+       "arrows": [],
        "o": [
-        "c5’teki fil",
-        "f6’daki at",
-        "f8’deki kale"
+        "d5’teki kendi vezirine",
+        "e6’daki kendi filine",
+        "g2’deki beyaz piyona",
+        "Rok atıp atamayacağına"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "At g7 piyonuyla, kale şahla korunuyor. c5’teki fili ise kimse korumuyor. İyi oyuncular her hamlede ‘korumasız taş var mı?’ diye bakar."
+       "ex": "c3’teki at vezire saldırıyor. Avlanmaya çıkmadan önce **evine** bak: rakibin son hamlesi neyi tehdit ediyor?"
       },
       {
-       "t": "chessq",
-       "q": "Siyah oynuyor ve beyazın piyonlarından birini avlamayı düşünüyor. Her şeyden önce neye bakmalı?",
-       "fen": "r3k2r/ppp2ppp/2n1b3/3q4/8/2N5/PPP2PPP/R2QKB1R b KQkq - 0 1",
-       "arrows": [
-        "c3d5"
-       ],
-       "o": [
-        "Hangi piyonun daha kolay alındığına",
-        "d5’teki kendi vezirine: c3’teki at ona saldırıyor",
-        "Rok atıp atamayacağına"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Beyazın c3’teki atı d5’teki vezire saldırıyor. Piyon hesabından önce kendi taşının tehlikede olup olmadığına bak. Bu tek alışkanlık, başlangıç seviyesindeki kayıpların yarısını önler."
+       "t": "chgame",
+       "h": "İlk gerçek oyunun",
+       "b": "Rakip acemi. Kazanmaya değil, **taş bağışlamamaya** oyna. İki piyondan fazlasını kaybedeceğin hamlede koç seni durdurur.",
+       "sev": 1,
+       "seed": 9,
+       "kisa": 1,
+       "ex": "Bitirmek zorunda değilsin; öndeyken “Oyunu bitir” diyebilirsin."
       }
      ]
     }
    ]
   },
   {
-   "id": "u2",
-   "title": "Bölüm 2: Şah ve mat",
-   "desc": "Şahtan kurtul, tek hamlede mat et, sonra bilgisayara karşı mat etmeyi kendin bitir.",
+   "id": "u3",
+   "title": "Bölüm 3: Bitirmek",
+   "desc": "Mat, merdiven, piyon yarışı",
    "lessons": [
     {
      "id": "sah",
-     "title": "Şah ve tek hamlede mat",
+     "title": "Şah ve mat",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Şaha üç cevap",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🏃",
-          "t": "Kaçır",
-          "s": "tehdit olmayan kareye"
-         },
-         {
-          "e": "🛡️",
-          "t": "Araya koy",
-          "s": "bir taşını"
-         },
-         {
-          "e": "⚔️",
-          "t": "Al",
-          "s": "saldıran taşı"
+       "t": "anlat",
+       "h": "Şah çekildi!",
+       "beats": [
+        {
+         "b": "Bir taş şahı vuruyorsa **şah çekilmiştir**; o hamlede kurtulmak zorundasın. Üç yol var: **kaç**…",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "4k3/8/8/8/8/8/8/K3R3 w - - 0 1",
+           "ok": "e1e8 e8d7"
+          }
          }
-        ]
-       },
-       "b": "Şahına saldırılınca buna **şah** denir ve hemen kurtarmak zorundasın. Üçü de mümkün değilse **şah mat**: oyun biter."
+        },
+        {
+         "b": "…**araya** bir taş koy…",
+         "a": {
+          "t": {
+           "n": "4k3/8/8/1b6/8/8/8/K3R3 w - - 0 1",
+           "ok": "e1e8 b5e2"
+          }
+         }
+        },
+        {
+         "b": "…ya da şah çeken taşı **al**. Üçü de olmuyorsa: **mat**.",
+         "a": {
+          "t": {
+           "n": "4k3/8/8/8/1b6/8/8/K3R3 w - - 0 1",
+           "ok": "b4e1"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "chess",
        "h": "Doğru kaçış",
-       "b": "Siyah at f3’ten şah çekiyor ve aynı anda veziri de görüyor. Üç yoldan sadece biri hiçbir şey kaybettirmez.",
+       "b": "Siyah at şah çekti ve aynı anda vezirine bakıyor. Üç yoldan yalnız biri **hiçbir şey kaybettirmez**.",
        "goal": "line",
        "fen": "6k1/5ppp/8/8/8/5n2/3Q1PPP/6K1 w - - 0 1",
        "sol": [
@@ -429,8 +502,8 @@
       },
       {
        "t": "chess",
-       "kicker": "Mat 1/5",
-       "h": "Arka sıra",
+       "kicker": "",
+       "h": "Kendi evinde hapis",
        "b": "Siyah şahın önü kendi piyonlarıyla kapalı. Bunu cezalandır.",
        "goal": "mate",
        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
@@ -442,32 +515,7 @@
       },
       {
        "t": "chess",
-       "kicker": "Mat 2/5",
-       "h": "Şah yardım eder",
-       "b": "Vezir yalnız mat edemez; şahın onu desteklemeli.",
-       "goal": "mate",
-       "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
-       "sol": [
-        "b1b8"
-       ],
-       "hint": "Beyaz şah g7 ve h7’yi kapatıyor. Geriye son sıra kaldı.",
-       "ex": "Şah + vezir matının en sık görülen son resmi budur: rakip şah kenarda, senin şahın karşısında, vezirin son sırayı kapatıyor."
-      },
-      {
-       "t": "chess",
-       "kicker": "Mat 3/5",
-       "h": "Boğulma",
-       "b": "Siyah şahın etrafı kendi taşlarıyla dolu. Hiçbir taşın üstünden atlayamayan bir şey lazım… ya da atlayabilen.",
-       "goal": "mate",
-       "fen": "6rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1",
-       "sol": [
-        "g5f7"
-       ],
-       "ex": "**Boğulmuş mat**: şah kendi taşları arasında sıkışır, at üstlerinden atlayıp vurur. Sadece at yapabilir."
-      },
-      {
-       "t": "chess",
-       "kicker": "Mat 4/5",
+       "kicker": "",
        "h": "Batarya",
        "b": "Vezir ve fil aynı kareye nişan almış.",
        "goal": "mate",
@@ -480,7 +528,19 @@
       },
       {
        "t": "chess",
-       "kicker": "Mat 5/5",
+       "kicker": "",
+       "h": "Boğulma",
+       "b": "Siyah şahın etrafı kendi taşlarıyla dolu. Hiçbir taşın üstünden atlayamayan bir şey lazım… ya da atlayabilen.",
+       "goal": "mate",
+       "fen": "6rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1",
+       "sol": [
+        "g5f7"
+       ],
+       "ex": "**Boğulmuş mat**: şah kendi taşları arasında sıkışır, at üstlerinden atlayıp vurur. Sadece at yapabilir."
+      },
+      {
+       "t": "chess",
+       "kicker": "",
        "h": "Bu sefer siyahsın",
        "b": "Tahta senin tarafından döndü. Beyazın aynı zaafını bul.",
        "goal": "mate",
@@ -489,23 +549,82 @@
         "b8b1"
        ],
        "ex": "Aynı desen, ters taraf. Desenleri tanımak hesap yapmaktan hızlıdır: ustalar binlerce deseni ezbere bilir."
+      },
+      {
+       "t": "anlat",
+       "h": "Pat: kazanırken berabere",
+       "beats": [
+        {
+         "b": "Sıra siyahta. Şah vurulmuyor ama gidecek **hiçbir** karesi yok. Bu mat değil **pattır**: oyun **berabere** biter.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "k7/8/1Q6/8/8/8/8/K7 w - - 0 1",
+           "kot": "a7 b8 b7"
+          }
+         }
+        },
+        {
+         "b": "Çok öndeyken en büyük tehlike budur. Rakibin tek şahı kaldıysa her hamlende sor: **gidecek bir karesi** kaldı mı?",
+         "a": {
+          "t": {
+           "ok": "",
+           "hl": "a8"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "chess",
+       "h": "Son hamle",
+       "b": "Şah köşede. **Tek hamlede** mat et; yanlış yere koyarsan pat olur.",
+       "goal": "mate",
+       "n": 1,
+       "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
+       "sol": [
+        "h2h8"
+       ],
+       "hint": "Şahın kaçacağı bütün kareleri kapatan ve şah çeken hamle hangisi? Vezir c7’ye giderse şah çekmeden kareleri kapatır: pat.",
+       "ex": "Vezir h8’den şah çekti; a7 ve b7’yi senin şahın, b8’i vezir tutuyor. Vb7 de mat olurdu."
       }
      ]
     },
     {
      "id": "merdiven",
-     "title": "Merdiven matı",
+     "title": "Oyunu bitirmek",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 11,
      "steps": [
       {
-       "t": "info",
-       "h": "İki kale, bir merdiven",
-       "b": "İki kale sırayla basamak çıkar: biri şahın bir sırasını keser, öteki bir sonrakinden şah çeker. Şah her seferinde bir sıra geri itilir, sonunda kenarda mat olur.",
-       "w": "chess",
-       "fen": "4k3/R7/1R6/8/8/8/8/7K w - - 0 1",
-       "arrows": [
-        "b6b8"
+       "t": "anlat",
+       "h": "Merdiven",
+       "beats": [
+        {
+         "b": "İki kalen varsa şahı basamak basamak **kenara** sürersin. Biri bir sırayı kapatır, öteki bir sonrakinden şah çeker.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/4k3/7R/8/8/8/K5R1 w - - 0 1",
+           "ok": "h5h6",
+           "hl": "a5 b5 c5 d5 e5 f5 g5"
+          }
+         }
+        },
+        {
+         "b": "Şah kaleye yaklaşırsa kaleyi tahtanın **öbür ucuna** at. Düz çizgide uzaklık kaleye hiçbir şey kaybettirmez.",
+         "a": {
+          "t": {
+           "n": "8/8/5k1R/6R1/8/8/8/K7 w - - 0 1",
+           "ok": "h6a6",
+           "hl": ""
+          }
+         }
+        }
        ]
       },
       {
@@ -522,32 +641,6 @@
        ],
        "hint": "Önce bir kaleyle 7. sırayı kapat.",
        "ex": "Kale 7. sırayı kesti, öteki 8. sırada mat etti. Başka sırayla oynasan da aynı merdiven."
-      },
-      {
-       "t": "info",
-       "h": "Kaleleri uzak tut",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⚠️",
-         "t": "Kale şahın yanında",
-         "items": [
-          "Korumasızsa şah onu yer"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "↔️",
-         "t": "Kale sıranın öbür ucunda",
-         "items": [
-          "Aynı sırayı uzaktan keser",
-          "Şah ulaşamaz"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Kale bir sırayı her yerden keser. Şah yaklaşınca kaleyi aynı sırada tahtanın öbür ucuna kaydır, sonra merdivene devam et."
       },
       {
        "t": "chess",
@@ -570,47 +663,35 @@
        ],
        "hint": "Kaleler şaha yakın kalmasın: şah yaklaşınca kaleyi tahtanın öbür ucuna kaydır, sonra merdivene devam et.",
        "ex": "Merdiven matı, oyun sonunun ilk tekniğidir. Artık tek kaleyle bile kazanmanın yolunu öğrenmeye hazırsın."
-      }
-     ]
-    },
-    {
-     "id": "vezir-mat",
-     "title": "Şah ve vezirle mat",
-     "tag": "Yap",
-     "mins": 6,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Kutu yöntemi",
-       "w": "chess",
-       "fen": "8/8/8/4k3/8/3Q4/8/4K3 w - - 0 1",
-       "hl": [
-        "d3"
-       ],
-       "b": "Vezirini rakip şaha **at hamlesi uzaklığında** tut: şah küçük bir kutuya hapsolur. Şah her geri çekildiğinde kutuyu daralt; kenara varınca kendi şahını getir."
       },
       {
-       "t": "info",
-       "h": "Tuzak: pat",
-       "w": "chess",
-       "fen": "k7/8/1Q6/8/8/8/8/K7 b - - 0 1",
-       "hl": [
-        "a8"
-       ],
-       "b": "Sıra siyahta. Şahın gidecek karesi yok ama şahta da değil: bu **pat**, oyun berabere. Kutuyu daraltırken rakip şaha hep bir kare bırak."
-      },
-      {
-       "t": "chess",
-       "h": "Son hamle",
-       "b": "Kutu daraldı, şah köşede. **Tek hamlede** mat et; pata dikkat.",
-       "goal": "mate",
-       "n": 1,
-       "fen": "k7/8/1K6/8/8/8/8/7Q w - - 0 1",
-       "sol": [
-        "h1h8"
-       ],
-       "hint": "Şahın kaçacağı bütün kareleri kapatan ve şah çeken hamle hangisi? Vezir c7’ye giderse şah çekmeden kareleri kapatır: pat.",
-       "ex": "Vezir h8’den şah çekti; a7 ve b7’yi senin şahın, b8’i vezir tutuyor. Vb7 de mat olurdu."
+       "t": "anlat",
+       "h": "Vezirle kutu",
+       "beats": [
+        {
+         "b": "Vezirini rakip şaha **bir at hamlesi** uzağa koy. Şah küçük bir kutuya girer. O nereye giderse vezirin **aynı şekilde** onu izlesin.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/4k3/8/3Q4/8/4K3 w - - 0 1",
+           "hl": "d3",
+           "ok": ""
+          }
+         }
+        },
+        {
+         "b": "Kutu daralıp şah kenara gelince **dur** (yoksa pat!) ve kendi şahını yanına getir. Vezir tek başına mat edemez.",
+         "a": {
+          "t": {
+           "n": "7k/5Q2/8/8/8/8/8/4K3 w - - 0 1",
+           "ok": "e1f2 f2g3 g3h4",
+           "hl": "f7"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "chess",
@@ -641,52 +722,135 @@
        ],
        "hint": "Veziri şaha bir at hamlesi uzaklığa koy ve şah her kaçtığında aynı mesafeyi koru. Şah kenara gelince kendi şahınla yaklaş.",
        "ex": "Bunu bir kez yapan, bir daha kazanılmış bir oyun sonunu kaçırmaz."
+      },
+      {
+       "t": "anlat",
+       "h": "Piyon yarışı",
+       "beats": [
+        {
+         "b": "Piyonun koşuyor, şahın uzakta. Rakip şah yetişir mi? Kafanda bir **kare** çiz: piyondan son sıraya kadar, aynı genişlikte.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/1P4k1/8/8/K7 w - - 0 1",
+           "hl": "b4 c4 d4 e4 f4 b5 f5 b6 f6 b7 f7 b8 c8 d8 e8 f8"
+          }
+         }
+        },
+        {
+         "b": "Sıra ondayken şahı kareye **girebiliyorsa** yetişir, giremiyorsa yetişemez. Saymaya gerek kalmaz.",
+         "a": {
+          "t": {
+           "ok": "g4f5"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "chessq",
+       "q": "Sıra beyazda. Piyon hemen koşarsa siyah şah yakalar mı?",
+       "fen": "8/8/8/8/1P4k1/8/8/K7 w - - 0 1",
+       "o": [
+        "Yakalayamaz: kare küçüldü, şah dışarıda kaldı",
+        "Yakalar: şah piyondan hızlıdır",
+        "Yakalar: beyaz şah çok uzakta",
+        "Yakalayamaz ama ancak beyaz şah yardım ederse"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Piyon b5’e gidince kare b5–e8 olur; g4’teki şah içine giremez. Sıra **siyahta** olsaydı f5’e girer ve yakalardı. Tek hamle, bütün oyun.",
+       "hl": [
+        "b5",
+        "e5",
+        "b8",
+        "e8"
+       ]
+      },
+      {
+       "t": "chess",
+       "h": "Şahınla yol aç",
+       "b": "Beyaz oynar. Piyonunu vezir yap. **Şah önden** gider, piyon arkadan.",
+       "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+       "goal": "line",
+       "sol": [
+        "e6d6",
+        "e8d8",
+        "e5e6",
+        "d8e8",
+        "e6e7",
+        "e8f7",
+        "d6d7"
+       ],
+       "ex": "Artık hiçbir şey e8’i durduramaz. Kural: oyun sonunda şah saklanmaz, **savaşır**.",
+       "alt": {
+        "0": [
+         "e6f6"
+        ]
+       },
+       "hint": "Piyonu değil şahı oynat: rakip şahın karşısına geç."
       }
      ]
     }
    ]
   },
   {
-   "id": "u3",
-   "title": "Bölüm 3: Taktik",
-   "desc": "Oyunların çoğu güzel planlarla değil, kaçırılan bir taktikle biter. Çatal, açmaz, şiş ve açılan saldırı.",
+   "id": "u4",
+   "title": "Bölüm 4: Kazanmak",
+   "desc": "Taktik, açılış ve gerçek oyun",
    "lessons": [
     {
      "id": "catal",
-     "title": "Çatal",
+     "title": "Taktik: iki kuş",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 11,
      "steps": [
       {
-       "t": "chessq",
-       "q": "Beyaz at hangi kareye giderse siyah şaha ve veziri aynı anda saldırır?",
-       "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
-       "o": [
-        "e7",
-        "f6",
-        "c7"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "e7’den at hem g8’e (şah) hem c8’e (vezir) bakar. Buna **çatal** denir. Şimdi oyna."
+       "t": "anlat",
+       "h": "Çatal",
+       "beats": [
+        {
+         "b": "Rakip her hamlede **bir** şeyi kurtarabilir. Sen aynı anda **iki** şeye vurursan biri düşer. Buna **çatal** denir.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "2q3k1/4Nppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+           "ok": "e7g8 e7c8"
+          }
+         }
+        },
+        {
+         "b": "En sinsi çatalcı **attır**: vurduğu taşların hiçbiri ona aynı yoldan karşılık veremez. Rakip şah ve vezir aynı **renk** karedeyse gözün açılsın.",
+         "a": {
+          "t": {
+           "ok": "",
+           "hl": "g8 c8"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "chess",
-       "kicker": "Çatal 1/3",
        "h": "At çatalı",
-       "b": "Veziri kazan.",
+       "b": "Beyaz oynar. Şahı ve kaleyi aynı anda vuran kareyi bul.",
+       "fen": "r3k3/ppp2ppp/8/1N6/8/8/5PPP/6K1 w - - 0 1",
        "goal": "line",
-       "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
        "sol": [
-        "d5e7",
-        "g8f8",
-        "e7c8"
+        "b5c7",
+        "e8d7",
+        "c7a8"
        ],
-       "ex": "Şah çekildiği için siyahın veziri kurtarmaya vakti olmadı."
+       "ex": "At c7’den hem şaha hem kaleye baktı. Şah kaçmak zorundaydı.",
+       "hint": "Şahın bir hamle yanına, bir at sıçrayışıyla."
       },
       {
        "t": "chess",
-       "kicker": "Çatal 2/3",
+       "kicker": "",
        "h": "Piyon çatalı",
        "b": "En değersiz taşın en değerlilere saldırması. Bir hafif taş kazan.",
        "goal": "line",
@@ -701,9 +865,9 @@
       },
       {
        "t": "chess",
-       "kicker": "Çatal 3/3",
+       "kicker": "",
        "h": "Vezir çatalı",
-       "b": "Siyahın a5’teki kalesi korumasız. Onu şah çekerek kazan.",
+       "b": "Siyahın korumasız bir kalesi var. Şah çekerek onu kazan.",
        "goal": "line",
        "fen": "6k1/5pp1/7p/r7/8/8/5PPP/3Q2K1 w - - 0 1",
        "sol": [
@@ -713,35 +877,50 @@
        ],
        "hint": "d8’den hangi iki hatta bakarsın?",
        "ex": "Vezir d8’de hem son sıradan şah çekti hem de çaprazdan a5’i gördü. h6’daki ‘nefes deliği’ şahı kurtardı ama kaleyi değil."
-      }
-     ]
-    },
-    {
-     "id": "acmaz",
-     "title": "Açmaz, şiş, açılan saldırı",
-     "tag": "Yap",
-     "mins": 7,
-     "steps": [
+      },
       {
-       "t": "chessq",
-       "q": "Hangi siyah taş yerinden oynayamaz?",
-       "fen": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
-       "arrows": [
-        "b5e8"
-       ],
-       "o": [
-        "c6’daki at: oynarsa fil şaha şah çeker",
-        "e8’deki şah",
-        "İkisi de serbest"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "At, fil ile şah arasında sıkıştı. Arkasında şah olduğu için oynaması kural gereği yasak: buna **mutlak açmaz** denir."
+       "t": "anlat",
+       "h": "Çivi ve şiş",
+       "beats": [
+        {
+         "b": "**Açmaz**: arkasında daha değerli bir taş olduğu için kıpırdayamayan taş. Bu at oynarsa **şah** açıkta kalır; kural izin vermez.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1",
+           "ok": "b5e8",
+           "kot": "c6"
+          }
+         }
+        },
+        {
+         "b": "**Şiş** tersidir: öndeki **değerli** taş kaçmak zorunda kalır, arkadaki düşer.",
+         "a": {
+          "t": {
+           "n": "8/8/R1k3q1/8/8/8/7K/8 w - - 0 1",
+           "ok": "a6g6",
+           "kot": "c6"
+          }
+         }
+        },
+        {
+         "b": "**Açılan saldırı**: öndeki taşın çekilince arkadaki vurmaya başlar. Bir hamlede iki iş; öndeki nereye giderse gitsin bedavadır.",
+         "a": {
+          "t": {
+           "n": "4k3/1q6/8/8/4B3/8/8/4R1K1 w - - 0 1",
+           "ok": "e1e8 e4b7",
+           "kot": ""
+          }
+         }
+        }
+       ]
       },
       {
        "t": "chess",
        "h": "Veziri çivile",
-       "b": "Siyah vezir ve şah aynı hatta. Kaleni öyle bir yere koy ki vezir şahına çivilensin; kurtulmak için ancak kaleni alabilsin.",
+       "b": "Siyah vezir ile şah aynı sütunda. Veziri şahına **çivile**; kurtulmak için ancak kaleni alabilir.",
        "goal": "line",
        "fen": "4k3/4q3/8/8/8/8/5K2/7R w - - 0 1",
        "sol": [
@@ -751,26 +930,6 @@
        ],
        "hint": "e hattı.",
        "ex": "Vezir açmazdaydı; kurtulmak için kaleni aldı ama şahın geri aldı. 5 puan verip 9 puan kazandın."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Arkasında şah olan açmazdaki at hiç oynayamaz.",
-         "v": true,
-         "ex": "At açmaz hattında kalamaz, her hamlesi şahı tehdide açar: yasaktır. Kale, fil ya da vezir ise açmaz hattı boyunca oynayabilir."
-        },
-        {
-         "s": "Arkasında vezir olan açmazdaki taş da hiç oynayamaz.",
-         "v": false,
-         "ex": "Oynayabilir ama arkadaki vezir gider. Buna ‘göreli açmaz’ denir; yasak değil, sadece pahalıdır."
-        },
-        {
-         "s": "Açmaza alınmış bir taşa ikinci bir taşla saldırmak çoğu zaman onu kazandırır.",
-         "v": true,
-         "ex": "Kaçamayan taş, ancak korunarak kurtulur. ‘Açmazdaki taşa yüklen’ eski bir satranç sözüdür."
-        }
-       ]
       },
       {
        "t": "chess",
@@ -798,32 +957,13 @@
        "why": {
         "e4c6": "Bu da şah çekiyor ama siyah şaha cevap verip vezirini kurtarır. Daha iyisi var."
        },
-       "ex": "Fil veziri aldı, kale şah çekti. Siyahın fili almaya bile vakti olmadı. Açılan şah, satrancın en güçlü taktiklerinden biridir."
-      }
-     ]
-    },
-    {
-     "id": "taktik-sinav",
-     "title": "Taktik sınavı",
-     "tag": "Yap",
-     "mins": 5,
-     "steps": [
-      {
-       "t": "chess",
-       "kicker": "Soru 1/4",
-       "h": "Beyaz kazanır",
-       "b": "Beyaz oynar ve kazanır. İpucu yok.",
-       "goal": "mate",
-       "fen": "6k1/5ppp/8/8/8/1Q6/5PPP/4R1K1 w - - 0 1",
-       "sol": [
-        "e1e8"
-       ]
+       "ex": "Şah çekildiği için siyahın fili almaya bile vakti olmadı."
       },
       {
        "t": "chess",
-       "kicker": "Soru 2/4",
-       "h": "Siyah oynar",
-       "b": "Bir hafif taş kazan.",
+       "kicker": "",
+       "h": "Bu kez siyahsın",
+       "b": "İki beyaz taş yan yana, önlerinde bir piyonun var.",
        "goal": "line",
        "fen": "4k3/8/8/3pp3/8/3B1N2/8/4K3 b - - 0 1",
        "sol": [
@@ -832,89 +972,56 @@
         "e4d3"
        ],
        "ex": "Piyon çatalı: e4’ü d5 piyonu koruyordu, e4 hem fili hem atı tehdit etti."
-      },
-      {
-       "t": "chess",
-       "kicker": "Soru 3/4",
-       "h": "İki hamlede mat",
-       "b": "Beyaz oynar, iki hamlede mat eder.",
-       "goal": "mate",
-       "n": 2,
-       "fen": "k7/8/2K5/8/8/8/8/1R6 w - - 0 1",
-       "sol": [
-        "c6c7",
-        "a8a7",
-        "b1a1"
-       ],
-       "hint": "Bazen en güçlü hamle beklemektir: siyah şahın tek karesini bırak."
-      },
-      {
-       "t": "chess",
-       "kicker": "Soru 4/4",
-       "h": "Son soru",
-       "b": "Beyaz oynar ve siyahın en değerli taşını kazanır.",
-       "goal": "line",
-       "fen": "3q2k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",
-       "sol": [
-        "d1d8"
-       ],
-       "ex": "Vezir korumasızdı ve d hattında kaleyle karşı karşıyaydı. Bazen en büyük taktik, rakibin korumasız bıraktığını görmektir."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "title": "Bölüm 4: Gerçek oyuna",
-   "desc": "Açılışın üç kuralı, en bilinen tuzak ve tahtaya oturmadan önceki son kontrol listesi.",
-   "lessons": [
+    },
     {
      "id": "acilis",
-     "title": "Açılış ve ilk gerçek oyunların",
-     "tag": "Öğren",
-     "mins": 7,
+     "title": "İlk on hamle",
+     "tag": "Yap",
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "İlk 10 hamle",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Merkezi tut",
-          "s": "e4, d4, e5, d5"
-         },
-         {
-          "t": "Hafif taşları geliştir",
-          "s": "atlar ve filler oyuna girsin; aynı taşı iki kez oynama"
-         },
-         {
-          "t": "Rok at",
-          "s": "şah köşeye, kale ortaya"
+       "t": "anlat",
+       "h": "Ezber değil, üç iş",
+       "beats": [
+        {
+         "b": "**Bir: ortayı tut.** Ortadaki taş her yere yetişir. İlk hamle çoğunlukla e4 ya da d4.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w - - 0 1",
+           "hl": "d4 e4 d5 e5"
+          }
          }
-        ]
-       },
-       "b": "Veziri erken çıkarmak onu kovalanan bir hedef yapar."
-      },
-      {
-       "t": "chessq",
-       "q": "1.e4 e5 oynandı. Hangisi en sağlıklı ikinci hamle?",
-       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-       "o": [
-        "At f3: bir taş geliştirir ve e5’e saldırır",
-        "h4: kenar piyonunu ilerletir",
-        "Vezir h5: veziri hemen oyuna sokar"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "At f3 üç kuralın ikisine birden hizmet eder: gelişir ve merkeze baskı yapar. 1.e4 e5’ten sonra en çok oynanan hamledir."
+        },
+        {
+         "b": "**İki: taş çıkar.** Önce atlar, sonra filler. Aynı taşı iki kez oynatma, veziri erken çıkarma: **kovalanır**, sen vakit kaybedersin.",
+         "a": {
+          "t": {
+           "n": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+           "hl": "",
+           "ok": "g1f3 f1c4"
+          }
+         }
+        },
+        {
+         "b": "**Üç: rok at.** On hamle içinde şahın köşede, kalelerin birbirini görüyor olsun. Sonra saldırmayı düşün.",
+         "a": {
+          "t": {
+           "n": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+           "ok": ""
+          }
+         }
+        }
+       ]
       },
       {
        "t": "chess",
        "h": "Çoban matı tuzağı",
-       "b": "Sen siyahsın. Beyaz vezir ve fil f7’ye nişan almış: bir sonraki hamlede f7’yi alırsa mat. Tehdidi durdur.",
+       "b": "Sen siyahsın. Beyaz vezir ile fil **f7**’ye bakıyor: bir hamle sonra mat var. Durdur.",
        "goal": "line",
        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
        "sol": [
@@ -933,53 +1040,53 @@
        "ex": "g6 veziri kovar ve f7’yi dolaylı korur. Çoban matı, yeni başlayanların ilk 10 oyunundan birinde mutlaka karşılarına çıkar."
       },
       {
-       "t": "info",
-       "h": "Her hamleden önce",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Rakibim ne tehdit ediyor?"
-         },
-         {
-          "t": "Zorlayıcı hamlem var mı?",
-          "s": "şah, alış, tehdit"
-         },
-         {
-          "t": "Korumasız taşım kaldı mı?"
-         },
-         {
-          "t": "Planıma uyan en iyi hamle hangisi?"
+       "t": "anlat",
+       "h": "Vezirin hikâyesi",
+       "beats": [
+        {
+         "b": "Oyun Hindistan’da doğdu, İran’dan geçti. “Şah mat” Farsçadan: şah **çaresiz**. O zaman vezir yalnız bir çapraz kare giden **zayıf** bir danışmandı.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+           "ok": "d4e5 d4c5 d4e3 d4c3"
+          }
          }
-        ]
-       },
-       "b": "Önce savunma, sonra zorlayıcı hamleler, en son plan. Bu sıra kör nokta hatalarının çoğunu yakalar."
+        },
+        {
+         "b": "1475 dolaylarında İspanya ve İtalya’da kural değişti: vezir bir anda bugünkü gücüne kavuştu. Avrupalılar yeni oyuna “**çılgın vezir**” dedi. Aylar süren oyunlar saatlere indi.",
+         "a": {
+          "t": {
+           "ok": "d4d8 d4d1 d4a4 d4h4 d4h8 d4a1 d4a7 d4g1"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "Nasıl hızlı gelişilir?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "📖",
-         "t": "Açılış ezberi",
-         "items": [
-          "Yavaş ilerletir"
-         ],
-         "tone": "plain"
-        },
-        "r": {
-         "e": "🧩",
-         "t": "Günde 10 bulmaca",
-         "items": [
-          "Oyundan sonra: “Nerede taş kaybettim?”"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Başlangıç seviyesindeki oyunların çoğu bir taktikle biter. En hızlı gelişim taktik çalışmaktan gelir."
+       "t": "chess",
+       "h": "Operada bir gece",
+       "b": "Paris, 1858. **Paul Morphy** locada opera izlerken bir dükle bir konta karşı oynuyor. Beyaz oynar, **iki hamlede mat**. İlk hamle çılgınca görünür.",
+       "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16",
+       "goal": "mate",
+       "sol": [
+        "b3b8",
+        "d7b8",
+        "d1d8"
+       ],
+       "ex": "Vezirini verdi, kalan **iki** taşıyla mat etti. Satrancın en ünlü oyunlarından biri; bütün taşları oyundaydı, rakibinkiler evde uyuyordu.",
+       "n": 2,
+       "hint": "Şahı koruyan at bir yere **çekilmek** zorunda kalsın."
+      },
+      {
+       "t": "chgame",
+       "h": "Baştan sona",
+       "b": "Rakip biraz daha güçlü. Orta, taşlar, rok; sonra bedava taş ara. Koç yanında.",
+       "sev": 2,
+       "seed": 21,
+       "ex": "Bir oyunu kaybettiğinde yalnız **bir** hamleyi hatırla: her şeyin değiştiği anı. En hızlı gelişme yolu budur."
       }
      ]
     }

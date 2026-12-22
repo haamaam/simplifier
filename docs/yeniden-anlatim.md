@@ -30,8 +30,9 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | sabun, elektrik | baştan yazıldı (22 Ara) |
 | gokyuzu | baştan yazıldı (22 Ara): gerçek gökyüzü (src/mods/sky2.js), tarih ve saate göre hesaplanıyor |
 | topraksiz-tarim, yelkenli | baştan yazıldı (22 Ara) |
-| araba-dili, hafiza, nefes | sonra: emoji kartı en çok olanlar |
-| satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
+| araba-dili, hafiza, nefes | baştan yazıldı (22 Ara) |
+| satranc, dama-turk, tavla-oyna, sudoku-teknik | baştan yazıldı (22 Ara): tam oyunlar ve hatayı nedeniyle söyleyen koç (chess2, dama2, tavla2, sudoku2) |
+| kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | sırada |
 
 Bütün kurslarda yapılan: ödevler kaldırıldı.
 

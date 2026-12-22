@@ -49,7 +49,7 @@ R.mlist=function(s){const id=++HFSID,n=s.n||10,need=s.need||Math.ceil(n*0.7),ban
     s._ans=null;
     stage.innerHTML=`<h2>${esc(s.h||'Listeyi aklında tut')}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="hfw" id="hfw"><p class="hfcue">${n} ${s.pool==='digits'?'parça':'eşya'}, her biri ${String(s.sec||2).replace('.',',')} saniye.${s.mode==='order'?' <b>Sırası da önemli.</b>':''}</p></div>`;
     bar({main:{l:'Başla',on:()=>{if(id!==HFSID)return;bar({main:{l:'İzle…',dis:true,on:()=>{}}});
-      hfShow(id,s,n,(s.sec||2)*1000,i=>{$('hfw').innerHTML=hfDots(n,i+1)+hfCard(items[i][0],items[i][1],'big')+(s.hint?`<p class="hfcue">${fmt(s.hint)}</p>`:'');if(SOUND&&A())tok();},ask);}}});
+      hfShow(id,s,n,(s.sec||2)*1000,i=>{if(!$('hfw')){HFSID++;return;}$('hfw').innerHTML=hfDots(n,i+1)+hfCard(items[i][0],items[i][1],'big')+(s.hint?`<p class="hfcue">${fmt(s.hint)}</p>`:'');if(SOUND&&A())tok();},ask);}}});
     function ask(){const picked=[];s._ans=items.map(x=>x[1]);
       $('hfw').innerHTML=`<p class="hfcue" id="hfq">${s.mode==='order'?'Gördüklerine <b>sırayla</b> dokun.':'Gördüklerine dokun, sıra fark etmez.'} <span id="hfcnt">0 / ${n}</span></p><div class="hfgrid">${grid.map(x=>`<button class="hfg" data-w="${esc(x[1])}"><span>${x[0]}</span>${esc(x[1])}</button>`).join('')}</div>`;
       const bs=[...$('hfw').querySelectorAll('.hfg')];

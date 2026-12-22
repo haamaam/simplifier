@@ -49,7 +49,7 @@ market=D('market','Listeyi evde bırak',8,
  S('Sabah market listesini evindeki duraklara koydun. Öğleden sonra bir sunumun var, on başlık daha gerekiyor. En iyisi?',['Başka bir yol kullanırım: iş yerim, okul yolum','Aynı duraklara üst üste koyarım','Sunumu ezberlemem, okurum','Evi iki kez dolaşırım'],'Aynı gün iki liste aynı durakta **karışır**. Ustaların onlarca sarayı vardır: ev, iş yeri, anneannenin evi, otobüs yolu. Bir gün sonra eski saray yeniden boştur.'),tag='Yap')
 
 sayi=D('sayi','Rakamların yüzü',10,
- A('7 neye benzer?',
+ A('Rakamlar neye benzer?',
   T('Rakam hiçbir şey **göstermez**, o yüzden kayar gider. Çözüm: her rakama ona **benzeyen** bir resim ver. Bir kez öğren, ömür boyu kullan.',a=yazi(150,165,'2',110,TR),o=ok(210,130,270,130),b=em(345,160,'🦢',90)),
   T('0 **yumurta**, 1 **mum**, 2 **kuğu**, 3 **dudak**, 4 **yelken**. Şekline bak, kendiliğinden görünür.',yeni=1,**{f'n{i}':yazi(60+i*90,90,str(i),40,TR) for i in range(5)},**{f'e{i}':em(60+i*90,180,'🥚🕯️🦢👄⛵'.replace('️','')[i],50) for i in range(5)}),
   T('5 **kanca**, 6 **salyangoz**, 7 **bumerang**, 8 **kardan adam**, 9 ipli **balon**.',yeni=1,**{f'n{i}':yazi(60+i*90,90,str(i+5),40,TR) for i in range(5)},**{f'e{i}':em(60+i*90,180,'🪝🐌🪃⛄🎈'[i],50) for i in range(5)}),

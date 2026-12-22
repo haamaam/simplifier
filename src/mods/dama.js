@@ -47,7 +47,7 @@ const DMSTART='........'+'bbbbbbbb'+'bbbbbbbb'+'........'+'........'+'wwwwwwww'+
 const dmSq=i=>'abcdefgh'[i&7]+(8-(i>>3));
 function dmBoard(el,B,o){o=o||{};el.innerHTML=[...B].map((p,i)=>`<button class="dmc${(i>>3)%2===(i&7)%2?' l':''}${o.sel===i?' sel':''}${o.dst&&o.dst.has(i)?' dst':''}${o.src&&o.src.has(i)?' src':''}${o.hit&&o.hit.has(i)?' hit':''}${o.lit&&o.lit.has(i)?' lit':''}" data-i="${i}"${(i&7)===0?` data-rk="${8-(i>>3)}"`:''}${i>=56?` data-fl="${'abcdefgh'[i&7]}"`:''}>${p==='.'?'':`<i class="dmp ${p.toLowerCase()==='w'?'w':'b'}${p===p.toUpperCase()?' k':''}"></i>`}</button>`).join('');}
 R.dama=function(s){const id=++DMSID,mode=s.mode||'play';
-  if(mode==='ask'){const {o,a}=shuf(s);choice(o,a,s.ex,`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="dmb" id="dmb"></div>`,()=>dmBoard($('dmb'),s.pos,{lit:new Set(s.lit||[])}));return;}
+  if(mode==='ask'){const {o,a}=shuf(s);choice(o,a,s.ex,`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="sorutahta"><div class="dmb" id="dmb"></div></div>`,()=>dmBoard($('dmb'),s.pos,{lit:new Set(s.lit||[])}));return;}
   const game=mode==='game';let B=game?(s.pos||DMSTART):s.pos,sel=null,pre=[],ply=0,tries=0,won=false,busy=false,over=false,hits=new Set();
   stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div class="dmb" id="dmb"></div><p class="hfcue" id="dmm"></p>${game?'<p class="dmsc" id="dmsc"></p>':''}`;
   const legal=()=>busy||over?[]:dmMoves(B,'w');

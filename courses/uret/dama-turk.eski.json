@@ -1,0 +1,254 @@
+{
+ "kural1": {
+  "t": "dama",
+  "q": "Son sıra",
+  "b": "Taşın en üst sıraya varırsa **dama** olur. c7’deki taşını dama yap.",
+  "pos": "..........w............bb....................w..................",
+  "goal": "king",
+  "sol": [
+   [
+    10,
+    2
+   ]
+  ],
+  "ex": "c8’e vardın: taşın artık dama. Dama, düz çizgide istediği kadar gider.",
+  "why": "Taşın son sıraya varmadı."
+ },
+ "kural2": {
+  "t": "dama",
+  "mode": "ask",
+  "q": "Geri yiyebilir mi?",
+  "b": "e4’teki beyaz taş, hemen arkasındaki (e3) siyah taşı yiyebilir mi?",
+  "pos": "...............b....................w.......b...w...............",
+  "o": [
+   "Hayır: taşlar geri yiyemez",
+   "Evet, üstünden atlar",
+   "Evet, taş her yöne yer"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Taş ileri ve yana yer, geri yiyemez. Dama ise dört yöne de yer. Bu yüzden arkana sızan rakip taşı taş tehdit edemez.",
+  "lit": [
+   36,
+   44
+  ]
+ },
+ "zorunlu1": {
+  "t": "dama",
+  "q": "Üçlü yeme",
+  "b": "e3’teki taşınla yiyebileceğin en çok taşı ye. Her atlamada konduğun kareye sırayla dokun.",
+  "pos": "b..........b........b...............b.......w...................",
+  "goal": "caps:3",
+  "sol": [
+   [
+    44,
+    28,
+    12,
+    10
+   ]
+  ],
+  "ex": "e4, e6, sonra yana d7: üç taş. Taş yerken de yana dönebilir.",
+  "easy": 1,
+  "hint": "İlk atlayış e5’e."
+ },
+ "zorunlu2": {
+  "t": "dama",
+  "mode": "ask",
+  "q": "Hangisi zorunlu?",
+  "b": "Sıra sende. Ne yapmalısın?",
+  "pos": ".......b..b...........b..........b.....w.w............w.........",
+  "o": [
+   "b3 ile b4’teki taşı yemek",
+   "h4’ü ileri sürmek",
+   "İstediğim taşla oynamak"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "b4’ü yiyebildiğin için başka hamle yasak. Rakip de aynı kurala uyar: ona bir taş “ikram ederek” onu istediğin yere çekebilirsin."
+ },
+ "dama1": {
+  "t": "dama",
+  "q": "Uzaktan ye",
+  "b": "a1’deki daman ile en çok taşı ye.",
+  "pos": ".......b..b.............b...............................W.......",
+  "goal": "caps:2",
+  "sol": [
+   [
+    56,
+    8,
+    12
+   ]
+  ],
+  "ex": "a5’in üstünden uzaktan atladın, a7’ye kondun, oradan sağa dönüp c7’yi aldın. İndiğin yeri seçerken bir sonraki yemeyi düşün.",
+  "easy": 1,
+  "hint": "İlk inişin a7 olmalı: oradan sağa yiyebilirsin."
+ },
+ "dama2": {
+  "t": "dama",
+  "q": "Dama ol, sonra ye",
+  "b": "Hangi taşını dama yapacağını seç: biri tuzak kurar, biri boşa gider. Rakip yemek zorunda kalacak; sonra daman çoklu yesin.",
+  "pos": "............wwbb.............b...w...............w..............",
+  "goal": "net:2",
+  "sol": [
+   [
+    12,
+    4
+   ],
+   [
+    4,
+    28,
+    31,
+    7
+   ]
+  ],
+  "ex": "Sıra: e7→e8, sonra e8→e5→h5→h8. Dama olmak tek başına bir silahtır.",
+  "hint": "İlk hamle e7 taşıyla."
+ },
+ "feda1": {
+  "t": "dama",
+  "q": "İlk feda",
+  "b": "Bir taşını ver, rakip yemek zorunda kalsın; sonra sen daha çok ye.",
+  "pos": "..................b...............w...b.............b.ww........",
+  "goal": "net:1",
+  "sol": [
+   [
+    54,
+    46
+   ],
+   [
+    55,
+    53,
+    51
+   ]
+  ],
+  "ex": "Sıra: g2→g3, sonra h2→f2→d2.",
+  "hint": "İlk hamle g2 taşıyla."
+ },
+ "feda2": {
+  "t": "dama",
+  "q": "İkinci feda",
+  "b": "Yine bir taş ver ve karşılığında fazlasını al.",
+  "pos": "...........w.............b.....w......b........ww...b..w........",
+  "goal": "net:1",
+  "sol": [
+   [
+    47,
+    46
+   ],
+   [
+    55,
+    53,
+    51
+   ]
+  ],
+  "ex": "Sıra: h3→g3, sonra h2→f2→d2.",
+  "hint": "İlk hamle h3 taşıyla."
+ },
+ "feda3": {
+  "t": "dama",
+  "q": "Yandan",
+  "b": "Bu sefer anahtar bir yan hamle olabilir.",
+  "pos": "......................b....w.w......b..w......bb......b.........",
+  "goal": "net:1",
+  "sol": [
+   [
+    29,
+    30
+   ],
+   [
+    39,
+    37,
+    35
+   ]
+  ],
+  "ex": "Sıra: f5→g5, sonra h4→f4→d4.",
+  "hint": "İlk hamle f5 taşıyla."
+ },
+ "kombin0": {
+  "t": "dama",
+  "q": "Kombinezon 1",
+  "b": "Kazançlı bir feda bul.",
+  "pos": "..............w...................b.....wbb....w...w..w.........",
+  "goal": "net:1",
+  "sol": [
+   [
+    51,
+    43
+   ],
+   [
+    40,
+    42,
+    26
+   ]
+  ],
+  "ex": "Sıra: d2→d3, sonra a3→c3→c5.",
+  "hint": "İlk hamle d2 taşıyla."
+ },
+ "kombin1": {
+  "t": "dama",
+  "q": "Kombinezon 2",
+  "b": "Kazançlı bir feda bul.",
+  "pos": "..........b...b....w..b.............b.ww............b...........",
+  "goal": "net:1",
+  "sol": [
+   [
+    38,
+    30
+   ],
+   [
+    39,
+    37,
+    35
+   ]
+  ],
+  "ex": "Sıra: g4→g5, sonra h4→f4→d4.",
+  "hint": "İlk hamle g4 taşıyla."
+ },
+ "kombin2": {
+  "t": "dama",
+  "q": "Dama kombinezonu",
+  "b": "İki taşın dama olabilir: hangisini seçeceğine karar ver ve rakibi zorunlu yemeye çek.",
+  "pos": "........bww.............b..w.b...............b..................",
+  "goal": "net:1",
+  "sol": [
+   [
+    10,
+    2
+   ],
+   [
+    2,
+    42,
+    46
+   ]
+  ],
+  "ex": "Sıra: c7→c8, sonra c8→c3→g3.",
+  "hint": "İlk hamle c7 taşıyla."
+ },
+ "kombin3": {
+  "t": "dama",
+  "q": "Son kombinezon",
+  "b": "İki taş öne geçecek bir kombinezon var. İlk hamle bir feda değil: dama olmak.",
+  "pos": ".............wwb.........w.....bb...w.....b.....................",
+  "goal": "net:2",
+  "sol": [
+   [
+    13,
+    5
+   ],
+   [
+    5,
+    45,
+    40,
+    24
+   ]
+  ],
+  "ex": "Sıra: f7→f8, sonra f8→f3→a3→a5."
+ },
+ "oyun2": {
+  "t": "dama",
+  "mode": "game",
+  "q": "Bilgisayara karşı",
+  "b": "Beyazlar senin. İlk hamle sende.",
+  "ex": "Kazandın. Gerçek bir tahtada da aynı kurallar: zorunlu yeme, en çok yiyen yol, dama."
+ }
+}

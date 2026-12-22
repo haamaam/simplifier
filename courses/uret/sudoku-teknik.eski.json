@@ -1,0 +1,139 @@
+{
+ "kural1": {
+  "t": "sudoku",
+  "g": "...32.1..24.1...",
+  "mode": "solve",
+  "q": "4×4",
+  "b": "Bir hücreye dokun, sonra alttan rakam seç.",
+  "ex": "Büyük sudoku da aynı kural, sadece daha çok hücre."
+ },
+ "kural3": {
+  "t": "sudoku",
+  "g": "641....3..46.......1..53.6..2.3.2461",
+  "mode": "solve",
+  "q": "6×6",
+  "notes": 1,
+  "b": "Rakamlar 1–6, kutular 2×3. Emin olmadığın hücrelere **Not al** ile küçük adaylar yazabilirsin.",
+  "ex": "Not almak, kafanda tutamadığını kâğıda yazmak demek."
+ },
+ "tek1": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "find",
+  "cell": [
+   0,
+   0
+  ],
+  "tech": "naked",
+  "hl": [
+   "r0",
+   "c0",
+   "b0"
+  ],
+  "q": "Sol üst köşe",
+  "b": "İşaretli hücreye hangi rakam girer?",
+  "ex": "Satır, sütun ve kutu birlikte sekiz rakamı eledi."
+ },
+ "tek2": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "find",
+  "cell": [
+   3,
+   5
+  ],
+  "tech": "naked",
+  "hl": [
+   "r3",
+   "c5",
+   "b4"
+  ],
+  "q": "Ortadaki kutu",
+  "b": "İşaretli hücreye ne gelir?",
+  "ex": "Önce kutudaki rakamları, sonra satırı ve sütunu ele."
+ },
+ "tek3": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "find",
+  "cell": [
+   5,
+   4
+  ],
+  "tech": "naked",
+  "hl": [
+   "r5",
+   "c4",
+   "b4"
+  ],
+  "q": "Bir tane daha",
+  "b": "Satır, sütun, kutu.",
+  "ex": "Bu tarama gözünü bir yerden bir yere zıplatmayı alıştırır."
+ },
+ "gizli1": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "pick",
+  "unit": "b0",
+  "d": 5,
+  "q": "5 nereye?",
+  "b": "İşaretli kutuda 5 sadece bir yere gidebilir. Oraya dokun.",
+  "ex": "O hücreye başka rakamlar da sığıyordu: son aday tekniği burada işe yaramazdı."
+ },
+ "gizli2": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "pick",
+  "unit": "b3",
+  "d": 7,
+  "q": "7 nereye?",
+  "b": "Bu kutuda 7 nereye gider?",
+  "ex": "Yan kutulardaki aynı rakamlardan çizgi çekip kesişmeyen hücreyi aradın."
+ },
+ "gizli3": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "pick",
+  "unit": "r7",
+  "d": 9,
+  "q": "Satırda ara",
+  "b": "Gizli tek sadece kutuda değil, satırda da olur. Bu satırda 9 nereye gider?",
+  "ex": "Satırdaki boş hücrelerin sütunlarına bak: hangisinde zaten bu rakam var?"
+ },
+ "ikili1": {
+  "t": "sudoku",
+  "g": "6.8....5734.6...18..198..63.86..952493..426814.286.739..34768958..2...46.64.98.72",
+  "mode": "find",
+  "cell": [
+   8,
+   0
+  ],
+  "tech": "pair",
+  "notes": 1,
+  "hl": [
+   "r6",
+   "b6"
+  ],
+  "q": "Takıldın",
+  "b": "Tekniklerin hiçbiri yeni rakam vermiyor. Sarı satırdaki iki boş hücreye bak: ikisine de sadece aynı iki rakam girebilir. Bunu kullanarak işaretli hücreyi bul.",
+  "ex": "Satırın iki boş hücresine sadece 1 ve 2 girebiliyor. Bu ikisi aynı kutuda, yani kutudaki diğer hücrelere 1 gelemez. İşaretli hücrede 5 kaldı."
+ },
+ "coz1": {
+  "t": "sudoku",
+  "g": ".8..59427291.....87...68.9.9.247.3.51.59.276...86..91.529....36.......7131....54.",
+  "mode": "solve",
+  "q": "Kolay sudoku",
+  "notes": 1,
+  "b": "Baştan sona çöz. Yanlış rakam kırmızı yanar ve yerleşmez.",
+  "ex": "Bir sudoku bitti. Bu bulmaca tekillerle çözülüyordu; daha zorlarında notlar ve ikililer devreye girer."
+ },
+ "buyuk0": {
+  "t": "sudoku",
+  "g": "1...8....6.2....91.7.1256..98.36...5.43...9.22........4.5....79..62.7.84798..13..",
+  "mode": "solve",
+  "q": "46 boşluk",
+  "notes": 1,
+  "b": "Daha az ipucu, aynı teknikler.",
+  "ex": "46 boşluğa rağmen bu bulmaca tekillerle çözüldü: boşluk sayısı değil, gereken teknik zorluğu belirler."
+ }
+}

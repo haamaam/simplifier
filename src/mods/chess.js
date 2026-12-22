@@ -140,7 +140,7 @@ const CHK={
    $('cb').addEventListener('click',tap);draw();
    bar({main:{l:'Bir taşa dokun ve oyna',dis:true,on:()=>{}}});},
  chessq(s){const P=fenP(s.fen),{o,a}=shuf(s);
-   choice(o,a,s.ex,`<p class="kicker">${esc(s.kicker||(P.w?'Beyaz oynar':'Siyah oynar'))}</p><h2>${esc(s.q)}</h2>${boardUI('cbq',s.flip)}`,
+   choice(o,a,s.ex,`<p class="kicker">${esc(s.kicker||(P.w?'Beyaz oynar':'Siyah oynar'))}</p><h2>${esc(s.q)}</h2><div class="sorutahta">${boardUI('cbq',s.flip)}</div>`,
      ()=>boardDraw('cbq',P,{hl:markSq(s.hl),arrows:s.arrows||[]}));}
 };
 Object.assign(R,CHK);

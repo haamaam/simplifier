@@ -1,0 +1,268 @@
+{
+ "govde1": {
+  "t": "otbody",
+  "q": "Her gövdeye dokun",
+  "list": [
+   "sedan",
+   "hatch",
+   "station",
+   "coupe",
+   "roadster",
+   "suv",
+   "pickup"
+  ]
+ },
+ "govde2": {
+  "t": "otbody",
+  "q": "Bisikletini dik koymak istiyorsun ama yüksek araç sevmiyorsun",
+  "b": "Uzun, düz yük alanı; alçak gövde.",
+  "o": [
+   "sedan",
+   "station",
+   "suv",
+   "coupe"
+  ],
+  "a": 1,
+  "no": {
+   "suv": "Yük alanı uygun ama gövde yüksek.",
+   "sedan": "Bagaj ayrı kutu: ağzı dar, tavanı alçak."
+  },
+  "ex": "Station wagon, sedanın yol tutuşunu büyük bagajla birleştirir. Avrupa’da “kombi”, “estate”, “touring” diye de geçer."
+ },
+ "govde3": {
+  "t": "otbody",
+  "q": "Dar sokakta park ediyorsun, ayda bir dolap taşıyorsun",
+  "b": "Kısa olsun, koltuk yatınca bütün arka açılsın.",
+  "o": [
+   "hatch",
+   "sedan",
+   "roadster",
+   "pickup"
+  ],
+  "a": 0,
+  "no": {
+   "pickup": "Dolabı taşır ama dar sokakta uzun kalır.",
+   "sedan": "Koltuk yatsa da bagaj ağzı dar."
+  },
+  "ex": "Arka cam kapakla birlikte açıldığı için geniş bir ağız oluşur. “5 kapı” denirken beşinci kapı bu kapaktır."
+ },
+ "cekis1": {
+  "t": "otcar",
+  "q": "Önce kurcala",
+  "b": "Turuncu: motorun çevirdiği tekerler. Sayılar sade bir modelden, belli bir arabanın değil. En az üç düzen dene.",
+  "k": "ff",
+  "free": true
+ },
+ "cekis2": {
+  "t": "otcar",
+  "q": "Ucuz ve geniş aile arabası",
+  "b": "Beş kişi ve bagaj sığsın, karlı %11 yokuşu çıksın, en az parçayla yapılsın.",
+  "k": "ma",
+  "goal": {
+   "space": 5,
+   "snow": 11,
+   "cost": 1
+  },
+  "ex": "Motor, şanzıman ve çekiş tek pakette önde. Ortadan şaft geçmez, yer kalır. Motorun ağırlığı da çeken tekerlerin üstünde. Bugünkü arabaların çoğu bu yüzden önden çekişli."
+ },
+ "cekis3": {
+  "t": "otcar",
+  "q": "Dağ köyü",
+  "b": "Dört kişi, karlı %18 yokuş.",
+  "k": "ff",
+  "goal": {
+   "snow": 18,
+   "space": 4
+  },
+  "ex": "Dört teker de çektiğinde aracın bütün ağırlığı işe yarar. Bedeli: daha çok parça, ağırlık, yakıt ve bakım."
+ },
+ "yer1": {
+  "t": "otcar",
+  "q": "Klasik sürücü arabası",
+  "b": "Ön tekerler yalnız yön versin, dört kişi sığsın.",
+  "k": "ff",
+  "goal": {
+   "free": 1,
+   "space": 4
+  },
+  "ex": "Motor önde, çekiş arkada. Ön lastik tutuşunun tamamını dönüşe ayırır. Ortadaki tümsek, arkaya giden şaftın tüneli."
+ },
+ "yer2": {
+  "t": "otcar",
+  "q": "Pistin virajlı bölümü",
+  "b": "Yön değiştirmeye istekli olsun, ön tekerler yalnız yön versin. Bagaj önemli değil.",
+  "k": "fr",
+  "goal": {
+   "free": 1,
+   "mid": 1
+  },
+  "ex": "Ortadan motorlu düzen. Süper otomobillerin ve yarış arabalarının çoğu böyle. Bedeli: iki koltuk, az yer, zor bakım."
+ },
+ "yer3": {
+  "t": "otcar",
+  "q": "Ucuz ama iyi kalkan",
+  "b": "Dört çeker parasını vermeden lastiğin 0–100 sınırı 4,6 saniyenin altına insin.",
+  "k": "fr",
+  "goal": {
+   "launch": 4.6,
+   "cost": 2
+  },
+  "ex": "Arkadan motorlu. Motorun ağırlığı doğrudan iten tekerlerin üstünde. Eski küçük halk arabalarından bugünkü bazı spor arabalara kadar kullanılan bir düzen."
+ },
+ "kayma1": {
+  "t": "drift",
+  "q": "Arkadan itişi hisset",
+  "b": "Direksiyon sola, bol gaz: kuyruk savrulacak. Açı 25 dereceyi geçince direksiyonu kaydığı yöne çevir, gazı azalt.",
+  "task": "kick",
+  "b1": 25,
+  "v0": 10,
+  "T": 25,
+  "ex": "Oversteer’ı ve karşı direksiyonu gördün. Devamı Drift kursunda."
+ },
+ "guc4": {
+  "t": "otgear",
+  "q": "Sollama: benzinli",
+  "b": "En çok itişi veren vitesi bul.",
+  "eng": "atm",
+  "v": 80,
+  "g": 5,
+  "goal": "max",
+  "ex": "Torkun tepesi 4.200 devirdeydi ama en çok itiş onun üstünde, gücün tepesine yakın çıktı. Hızlanmayı o hızda tekere ulaşan güç belirler."
+ },
+ "guc5": {
+  "t": "otgear",
+  "q": "Sollama: dizel",
+  "b": "Aynı hız, başka motor.",
+  "eng": "diz",
+  "v": 80,
+  "g": 5,
+  "goal": "max",
+  "ex": "Dizelin devri erken biter, ikinci vitese izin yok. Buna karşılık alçak devirde torku yüksek: 5. viteste bile benzinliden çok iter. “Dizel dipten çekiyor” sözü bu."
+ },
+ "guc6": {
+  "t": "otgear",
+  "q": "Uzun rampa: 1.500 N yeter",
+  "b": "110 km/sa, benzinli. Hız kaybetmeden en düşük devirde tırman.",
+  "eng": "atm",
+  "v": 110,
+  "g": 6,
+  "goal": {
+   "need": 1500
+  },
+  "ex": "Rampada vites küçültmek motora zarar vermez; kırmızı bölgenin altında olduğun sürece işi budur."
+ },
+ "ilan3": {
+  "t": "otads",
+  "h": "En atik kalkan",
+  "b": "Şehirde iki kişi kullanacaksın; trafik ışığında **en atik kalkan** arabayı istiyorsun. Ton başına beygiri hesapla.",
+  "a": 1,
+  "ads": [
+   {
+    "t": "Aile SUV’si, 2021",
+    "price": "1.450.000 ₺",
+    "line": "2.0 turbo 190 PS 320 Nm AT AWD SUV",
+    "kv": [
+     [
+      "Ağırlık",
+      "1.900 kg"
+     ],
+     [
+      "Km",
+      "48.000"
+     ]
+    ],
+    "ex": "190 ÷ 1,9 = **100 bg/ton**. En güçlüsü ama en ağırı."
+   },
+   {
+    "t": "Sıcak hatchback, 2020",
+    "price": "1.300.000 ₺",
+    "line": "1.6 turbo 150 PS 250 Nm DCT FWD HB",
+    "kv": [
+     [
+      "Ağırlık",
+      "1.200 kg"
+     ],
+     [
+      "Km",
+      "61.000"
+     ]
+    ],
+    "ex": "150 ÷ 1,2 = **125 bg/ton**. En az güçlü ama en hafif: en atik bu."
+   },
+   {
+    "t": "Hibrit sedan, 2022",
+    "price": "1.400.000 ₺",
+    "line": "1.8 hibrit 170 PS CVT FWD sedan",
+    "kv": [
+     [
+      "Ağırlık",
+      "1.550 kg"
+     ],
+     [
+      "Km",
+      "35.000"
+     ]
+    ],
+    "ex": "170 ÷ 1,55 ≈ **110 bg/ton**. Arada."
+   }
+  ],
+  "ex": "Ton başına: SUV 100, sedan yaklaşık 110, hatchback 125 beygir. En düşük güçlü olan kazandı."
+ },
+ "ilan4": {
+  "t": "otads",
+  "h": "Karlı ilçe",
+  "b": "Karlı bir ilçede yaşıyorsunuz, **beş kişisiniz**, kışın odun ve kayak taşıyorsunuz. Bütçe **en çok 900.000 ₺**; kış lastiği şart.",
+  "a": 1,
+  "ads": [
+   {
+    "t": "Dört çeker SUV, 2016",
+    "price": "1.050.000 ₺",
+    "line": "2.0 dizel 150 PS MT AWD SUV",
+    "kv": [
+     [
+      "Lastik",
+      "4 yaz lastiği, 5 yıllık"
+     ],
+     [
+      "Koltuk",
+      "5"
+     ]
+    ],
+    "ex": "Bütçeyi aşıyor; üstüne dört kış lastiği daha gerekir. Dört çeker yalnız çekişe yardım eder; fren ve dönüşte lastik belirler."
+   },
+   {
+    "t": "Station wagon, 2017",
+    "price": "780.000 ₺",
+    "line": "1.5 dizel 115 PS MT FWD SW",
+    "kv": [
+     [
+      "Lastik",
+      "4 kış lastiği, 1 yıllık"
+     ],
+     [
+      "Koltuk",
+      "5"
+     ]
+    ],
+    "ex": "Bütçe içinde, beş kişi ve büyük bagaj, iyi kış lastikleri. Önden çekişte motorun ağırlığı çeken tekerlerin üstünde."
+   },
+   {
+    "t": "Spor coupe, 2015",
+    "price": "850.000 ₺",
+    "line": "2.0 turbo 245 PS DCT RWD coupe",
+    "kv": [
+     [
+      "Lastik",
+      "4 yaz lastiği"
+     ],
+     [
+      "Koltuk",
+      "4"
+     ]
+    ],
+    "ex": "Dört koltuk, dar bagaj, arkadan itiş ve yaz lastiği: karda en zor kombinasyon."
+   }
+  ],
+  "ex": "Kış lastiği hem çekişi hem freni hem dönüşü iyileştirir; dört çeker yalnız çekişi. Beş kişi ve bagaj da station’a sığar."
+ }
+}
