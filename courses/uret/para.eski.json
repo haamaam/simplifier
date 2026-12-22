@@ -1,0 +1,494 @@
+{
+ "nereye1": {
+  "t": "budget",
+  "h": "Bozuk bir ayı düzelt",
+  "b": "Gelir 30.000 ₺. Şu anki dağılım geliri aşıyor ve birikime hiç yer yok. Sürgüleri oynat: her lira bir yere gitsin, birikim en az %20 olsun.",
+  "income": 30000,
+  "step": 500,
+  "save": 20,
+  "cats": [
+   {
+    "k": "kira",
+    "n": "Kira",
+    "min": 11000,
+    "why": "kira sözleşmede yazıyor"
+   },
+   {
+    "k": "mutfak",
+    "n": "Mutfak",
+    "min": 5000,
+    "why": "yemek yemek zorundasın"
+   },
+   {
+    "k": "ulasim",
+    "n": "Ulaşım",
+    "min": 1500,
+    "why": "işe gitmek zorundasın"
+   },
+   {
+    "k": "fatura",
+    "n": "Fatura ve telefon",
+    "min": 2000,
+    "why": "faturalar sabit"
+   },
+   {
+    "k": "keyif",
+    "n": "Dışarıda yemek, eğlence"
+   },
+   {
+    "k": "birikim",
+    "n": "Birikim",
+    "save": 1
+   }
+  ],
+  "start": {
+   "kira": 11000,
+   "mutfak": 8000,
+   "ulasim": 3000,
+   "fatura": 2000,
+   "keyif": 7000,
+   "birikim": 0
+  },
+  "sol": {
+   "kira": 11000,
+   "mutfak": 6000,
+   "ulasim": 2000,
+   "fatura": 2000,
+   "keyif": 3000,
+   "birikim": 6000
+  },
+  "hint": "Kira ve faturayı oynatamazsın. %20 birikim 6.000 ₺ eder: onu önce ayır, sonra mutfak ve eğlenceyi kalan paraya sığdır.",
+  "ex": "Kesilen yerler esnek kalemler oldu: eğlence ve mutfak. Sabit giderler kolay küçülmez. Bu yüzden tasarrufun asıl kaldıracı kira, araba, abonelik gibi **büyük ve tekrar eden** kararlardır."
+ },
+ "nereye3": {
+  "t": "mncut",
+  "h": "Yılda 50.000 ₺ bul",
+  "b": "Bir yıl içinde 50.000 ₺ biriktirmen gerekiyor ve hayatın çekilmez olmasın: **keyif kaybı en fazla 3**. Kesintileri seç. Rakamlar aylık; yıllığı 12 ile çarp.",
+  "goal": 50000,
+  "pain": 3,
+  "items": [
+   {
+    "n": "Hiç gitmediğin spor salonu üyeliği",
+    "m": 900,
+    "pain": 0
+   },
+   {
+    "n": "İzlemediğin iki dizi aboneliği",
+    "m": 360,
+    "pain": 0
+   },
+   {
+    "n": "Dışarıda kahveyi haftada beşten ikiye indirmek",
+    "m": 1230,
+    "pain": 2
+   },
+   {
+    "n": "Yemek siparişini haftada üçten bire indirmek",
+    "m": 3200,
+    "pain": 2
+   },
+   {
+    "n": "Markete listeyle gitmek",
+    "m": 600,
+    "pain": 1
+   },
+   {
+    "n": "Telefon tarifesini kullandığın pakete indirmek",
+    "m": 250,
+    "pain": 0
+   },
+   {
+    "n": "Kirası 3.000 ₺ düşük bir eve taşınmak",
+    "m": 3000,
+    "once": 18000,
+    "pain": 3
+   },
+   {
+    "n": "Arabayı satıp toplu taşımaya geçmek",
+    "m": 4500,
+    "pain": 4
+   }
+  ],
+  "sol": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "trap": [
+   0,
+   1,
+   2,
+   4,
+   5
+  ],
+  "ex": "Kullanılmayan üyelik ve paketler hiç keyif götürmeden yılda 18.000 ₺ eder; önce onlar. Sonra tek bir büyük alışkanlık, birçok küçük fedakârlıktan çok kazandırır. Taşınmak da büyük bir kalem ama ilk yıl taşınma masrafı kazancın yarısını yer."
+ },
+ "sizinti2": {
+  "t": "mnstmt",
+  "h": "Kasım ekstresi",
+  "b": "Her satırı bir kategoriye koy. Toplamlar sen ayırdıkça yukarıda birikiyor.",
+  "cats": [
+   {
+    "k": "market",
+    "n": "Market"
+   },
+   {
+    "k": "yemek",
+    "n": "Yemek siparişi"
+   },
+   {
+    "k": "kahve",
+    "n": "Kahve, atıştırmalık"
+   },
+   {
+    "k": "ulasim",
+    "n": "Ulaşım"
+   },
+   {
+    "k": "abone",
+    "n": "Üyelik"
+   },
+   {
+    "k": "giyim",
+    "n": "Giyim"
+   }
+  ],
+  "rows": [
+   [
+    "02.11",
+    "Bereket Market",
+    1240,
+    "market"
+   ],
+   [
+    "02.11",
+    "Köşe Kahve",
+    95,
+    "kahve"
+   ],
+   [
+    "03.11",
+    "Yemekçi sipariş",
+    385,
+    "yemek"
+   ],
+   [
+    "03.11",
+    "Ulaşım kartı yükleme",
+    500,
+    "ulasim"
+   ],
+   [
+    "04.11",
+    "DiziPlus",
+    179,
+    "abone"
+   ],
+   [
+    "05.11",
+    "Köşe Kahve",
+    95,
+    "kahve"
+   ],
+   [
+    "05.11",
+    "İstasyon büfesi",
+    60,
+    "kahve"
+   ],
+   [
+    "06.11",
+    "Yemekçi sipariş",
+    420,
+    "yemek"
+   ],
+   [
+    "07.11",
+    "Taksi",
+    240,
+    "ulasim"
+   ],
+   [
+    "08.11",
+    "Bereket Market",
+    860,
+    "market"
+   ],
+   [
+    "09.11",
+    "Simitçi",
+    45,
+    "kahve"
+   ],
+   [
+    "09.11",
+    "FitSalon üyelik",
+    900,
+    "abone"
+   ],
+   [
+    "10.11",
+    "Köşe Kahve",
+    110,
+    "kahve"
+   ],
+   [
+    "11.11",
+    "Yemekçi sipariş",
+    310,
+    "yemek"
+   ],
+   [
+    "12.11",
+    "MüzikKutusu",
+    69,
+    "abone"
+   ],
+   [
+    "13.11",
+    "Kampanya Giyim",
+    1150,
+    "giyim"
+   ],
+   [
+    "14.11",
+    "İstasyon büfesi",
+    75,
+    "kahve"
+   ],
+   [
+    "15.11",
+    "Semt manavı",
+    280,
+    "market"
+   ],
+   [
+    "15.11",
+    "Köşe Kahve",
+    95,
+    "kahve"
+   ],
+   [
+    "16.11",
+    "Yemekçi sipariş",
+    455,
+    "yemek"
+   ],
+   [
+    "18.11",
+    "Bulut Depo",
+    49,
+    "abone"
+   ],
+   [
+    "19.11",
+    "Taksi",
+    190,
+    "ulasim"
+   ],
+   [
+    "20.11",
+    "Simitçi",
+    45,
+    "kahve"
+   ],
+   [
+    "21.11",
+    "Köşe Kahve",
+    120,
+    "kahve"
+   ],
+   [
+    "22.11",
+    "Yemekçi sipariş",
+    365,
+    "yemek"
+   ],
+   [
+    "23.11",
+    "İstasyon büfesi",
+    85,
+    "kahve"
+   ]
+  ],
+  "small": 200,
+  "ex": "Yemek siparişi neredeyse market kadar tutuyor. 10 küçük kahve ve atıştırmalık 825 ₺ ediyor: tek tek hiçbiri dikkat çekmez. Üyeliklerin 900 ₺’si, hiç gidilmeyen spor salonu. Bir ayın dökümü, bütçenin nereden düzeleceğini gösterir."
+ },
+ "sizinti3": {
+  "t": "budget",
+  "h": "Zam geldi",
+  "b": "Maaşın 30.000 ₺’den 36.000 ₺’ye çıktı. Bu sefer hedef: birikim en az %25, eğlence 4.000 ₺’yi geçmesin. Gerisi önceki ayın gibi.",
+  "income": 36000,
+  "step": 500,
+  "save": 25,
+  "cats": [
+   {
+    "k": "kira",
+    "n": "Kira",
+    "min": 11000,
+    "why": "kira sözleşmede yazıyor"
+   },
+   {
+    "k": "mutfak",
+    "n": "Mutfak",
+    "min": 6000,
+    "why": "geçen ayki gerçekçi seviye"
+   },
+   {
+    "k": "ulasim",
+    "n": "Ulaşım",
+    "min": 2000,
+    "why": "geçen ayki gerçekçi seviye"
+   },
+   {
+    "k": "fatura",
+    "n": "Fatura ve telefon",
+    "min": 2000,
+    "why": "faturalar sabit"
+   },
+   {
+    "k": "keyif",
+    "n": "Dışarıda yemek, eğlence",
+    "max": 4000
+   },
+   {
+    "k": "birikim",
+    "n": "Birikim",
+    "save": 1
+   }
+  ],
+  "start": {
+   "kira": 11000,
+   "mutfak": 7000,
+   "ulasim": 2000,
+   "fatura": 2000,
+   "keyif": 8000,
+   "birikim": 6000
+  },
+  "sol": {
+   "kira": 11000,
+   "mutfak": 6500,
+   "ulasim": 2000,
+   "fatura": 2000,
+   "keyif": 4000,
+   "birikim": 10500
+  },
+  "hint": "%25’i 9.000 ₺ eder. Eğlenceyi 4.000’e çek, artan parayı birikime ve biraz da mutfağa ver.",
+  "ex": "6.000 ₺’lik zammın 4.500 ₺’si birikime gitti ve yaşam standardın yine de biraz yükseldi. Zammın yarısından fazlasını birikime bağlarsan hem bugünkü sen hem gelecekteki sen kazanır."
+ },
+ "kart1": {
+  "t": "card",
+  "h": "Borçtan çık",
+  "b": "Sürgüyle aylık ödemeni seç. Grafik borcun nasıl eridiğini, altındaki rakam toplam ödeyeceğin faizi gösteriyor. Hedef: borç **en fazla 24 ayda** bitsin.",
+  "balance": 30000,
+  "rate": 4,
+  "start": 1250,
+  "pmin": 1000,
+  "pmax": 6000,
+  "step": 250,
+  "months": 24,
+  "sol": {
+   "cp": 2000
+  },
+  "ex": "Ödemeyi 1.250’den 2.000 ₺’ye çıkarmak süreyi 83 aydan 24 aya indiriyor, ödenen faizi de 72.600 ₺’den 16.700 ₺’ye, dörtte birinden azına düşürüyor. Faizin üstündeki her lira doğrudan borcu eritir; bu yüzden küçük bir artışın etkisi orantısız büyüktür."
+ },
+ "zaman2": {
+  "t": "grow",
+  "h": "Grafikle oyna",
+  "b": "Gri alan senin yatırdığın para, yeşil çizgi toplam. Aradaki boşluk, getirinin kazandırdığı. Ayda 2.000 ₺, yıllık %5 reel getiriyle **1 milyon ₺**’ye kaç yılda ulaşırsın? Sadece süreyi değiştirebilirsin.",
+  "start": {
+   "monthly": 2000,
+   "rate": 5,
+   "years": 10
+  },
+  "lock": [
+   "monthly",
+   "rate"
+  ],
+  "target": 1000000,
+  "sol": {
+   "gyears": 23
+  },
+  "ex": "23 yıl. Yatırdığın 552.000 ₺, kalanı getiri. Grafiğin sonlara doğru dikleştiğine bak: son 5 yılda kazanılan getiri, ilk 15 yıldakinden fazla. Bileşik getiri sabır ister."
+ },
+ "zaman3": {
+  "t": "grow",
+  "h": "Geç başlayan",
+  "b": "Hedef yine 1 milyon ₺ ve %5, ama artık sadece **15 yılın** var. Ayda en az ne kadar ayırman gerekiyor?",
+  "start": {
+   "monthly": 2000,
+   "rate": 5,
+   "years": 15
+  },
+  "lock": [
+   "rate",
+   "years"
+  ],
+  "target": 1000000,
+  "sol": {
+   "gmonthly": 3750
+  },
+  "ex": "Süre 23 yıldan 15 yıla inince aylık tutar 2.000’den 3.750 ₺’ye çıkıyor: yaklaşık iki katı. Kaybedilen 8 yıl, aylık tutarla ancak pahalıya telafi edilir."
+ },
+ "eriyen4": {
+  "t": "grow",
+  "h": "Reel düşün",
+  "b": "Bu bölümdeki grafikler **reel getiriyle** çiziliyor: yani enflasyon zaten düşülmüş. Getiriyi 0’a çek ve 30 yıl için ayda 2.000 ₺’ye bak. Sonra %4’e çıkar. Fark, bugünün parasıyla senin.",
+  "start": {
+   "monthly": 2000,
+   "rate": 0,
+   "years": 30
+  },
+  "lock": [
+   "monthly",
+   "years"
+  ],
+  "ex": "%0 reel getiri: 720.000 ₺, yani sadece kendi yatırdığın. %4: ~1,39 milyon ₺. Aradaki fark, birikimini enflasyonu yenen bir yerde tutmanın değeri."
+ },
+ "nerede2": {
+  "t": "mnspread",
+  "h": "Önce gör",
+  "b": "Başlangıçta paranın hepsi tek bir şirketin hissesinde. Kırmızı çubuklar, 10 yıl sonra başlangıçtan az paranın kaldığı gidişatlar. Kaydırıcılarla dağılımı değiştir, grafiğin nasıl toplandığına bak.",
+  "start": {
+   "one": 100
+  },
+  "years": 10,
+  "ex": "Tek hissede sonuçlar çok dağınık: bazı gidişatlarda para beş katına çıkıyor, yarısından fazlasında ise eriyor. Endeks fonunda ortalama benzer, dağılım çok daha dar."
+ },
+ "nerede3": {
+  "t": "mnspread",
+  "h": "Emeklilik için 10 yıl",
+  "b": "Hedef: en kötü %10’luk durumda bile en az **90.000 ₺** kalsın, ortanca en az **140.000 ₺** olsun.",
+  "start": {
+   "one": 100
+  },
+  "years": 10,
+  "goal": {
+   "p10": 90000,
+   "med": 140000
+  },
+  "sol": {
+   "idx": 100
+  },
+  "ex": "Yüzlerce şirkete yayılan bir fon, tek şirketin batma riskini ortadan kaldırıyor ama büyümeden pek bir şey götürmüyor. Bu, yatırımdaki neredeyse tek “bedava” kazançtır."
+ },
+ "nerede4": {
+  "t": "mnspread",
+  "h": "Ev peşinatı için 3 yıl",
+  "b": "Bu para 3 yıl sonra peşinat olacak. Hedef: en kötü %10’luk durumda en az **94.000 ₺**, ortanca en az **105.000 ₺**.",
+  "start": {
+   "idx": 100
+  },
+  "years": 3,
+  "goal": {
+   "p10": 94000,
+   "med": 105000
+  },
+  "sol": {
+   "idx": 30,
+   "dep": 70
+  },
+  "ex": "Üç yılda piyasanın kötü bir dönemi toparlanmaya vakit bulamayabilir. Yakın tarihte lazım olan para çoğunlukla değeri az oynayan yerde durur; uzak tarihteki para dalgalanmayı göze alabilir."
+ }
+}

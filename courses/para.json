@@ -1,7 +1,7 @@
 {
  "id": "para",
  "title": "Paranı yönet",
- "sub": "Bir yılı simülasyonda yaşa: bütçe kur, beklenmedik masraflara dayan, kart borcundan çık, bileşik getiriyi kendi grafiğinde gör.",
+ "sub": "Elif’in maaşı ayın yirmisinde bitiyor. Ekstresini ayır, kartını kapat, taksidin gerçek fiyatını bul, telefondaki sesi tanı. Türkiye’nin kurallarıyla.",
  "cat": "para",
  "icon": "💰",
  "theme": "yesil",
@@ -9,73 +9,210 @@
  "flag": true,
  "review": [
   {
-   "k": "Bütçenin ilk kuralı",
-   "v": "Maaş gelince önce birikimi ayır, kalanını harca. Ay sonunda kalanı biriktirmeye çalışmak genelde işe yaramaz."
+   "k": "Birikim ne zaman ayrılır?",
+   "v": "Maaş gelince, harcamadan önce."
   },
   {
-   "k": "Acil durum fonu",
-   "v": "3–6 aylık zorunlu gider kadar, kolay çekilebilir bir yerde. Amacı getiri değil, borca düşmemek."
+   "k": "Asgari ödeme",
+   "v": "Borcun %20–40’ı. Cezayı önler, borcu bitirmez; kalana faiz işler."
   },
   {
-   "k": "Kredi kartında asgari ödeme",
-   "v": "Borcu kapatmaz, faizi döndürür. Borcun azalması için ödemenin aylık faizden belirgin şekilde büyük olması gerekir."
+   "k": "Hangi borç önce?",
+   "v": "Hepsinin taksitini yatır, fazlasını en yüksek faizliye ver."
   },
   {
-   "k": "Bileşik getiri",
-   "v": "Getiri de getiri kazanır. En büyük kaldıraç süre: erken başlamak, daha çok yatırmaktan çoğu zaman daha güçlüdür."
+   "k": "Taksit ne zaman mantıklı?",
+   "v": "Vade farksızsa, peşin indirimi yoksa ve para zaten hesabındaysa."
+  },
+  {
+   "k": "Acil fon",
+   "v": "Önce bir aylık, sonra 3–6 aylık gider. Hemen çekilebilen yerde."
   },
   {
    "k": "72 kuralı",
-   "v": "72 ÷ yıllık getiri (%) ≈ paranın ikiye katlanma süresi (yıl). Aynı kural enflasyonda paranın yarıya inme süresini verir."
+   "v": "72 ÷ oran = ikiye katlanma yılı. Enflasyonda yarıya inme yılı."
   },
   {
-   "k": "Reel getiri",
-   "v": "Getiri eksi enflasyon (yaklaşık). %40 faiz, %50 enflasyonda alım gücünü küçültür."
+   "k": "İlandaki faiz",
+   "v": "Yıllık ve brüt. Stopajı düş, sonra enflasyonla karşılaştır."
+  },
+  {
+   "k": "Yakında lazım olan para",
+   "v": "Değeri az oynayan yerde durur; hisseye uzun vadeli para girer."
+  },
+  {
+   "k": "Bankadan aradığını söyleyen ses",
+   "v": "Kod, şifre, para istenmez. Kapat, kartın arkasındaki numarayı sen ara."
+  },
+  {
+   "k": "Saadet zinciri",
+   "v": "Garanti yüksek getiri, adam getirene prim, belirsiz kazanç."
   }
  ],
  "units": [
   {
    "id": "u1",
    "title": "Bölüm 1: Paranın yolu",
-   "desc": "Maaş hesaba yattığı an başlayan yarış.",
+   "desc": "Önce ayır, sonra harca",
    "lessons": [
     {
      "id": "nereye",
      "title": "Para nereye gidiyor?",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Önce payını ayır",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⏳",
-         "t": "Ay sonunda kalanı biriktir",
-         "items": [
-          "Harcama eldeki paraya göre genişler",
-          "Sona pek bir şey kalmaz"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Ayın yirmisi",
+       "beats": [
+        {
+         "b": "**Elif**, 26 yaşında, ilk düzenli işi. Maaş ayın birinde yatıyor, yirmisinde hesap boş. Kötü bir şey de almıyor. “Nereye gitti bu para?”",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 140,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "yuz": "uzgun",
+           "t": "Elif"
+          },
+          "b": {
+           "k": "balon",
+           "x": 180,
+           "y": 84,
+           "t": "Nereye gitti?"
+          },
+          "p": {
+           "k": "para",
+           "x": 360,
+           "y": 230,
+           "n": 1
+          }
+         }
         },
-        "r": {
-         "e": "📥",
-         "t": "Maaş günü ayır",
-         "items": [
-          "Birikim ilk gider",
-          "Kalanla yaşarsın"
-         ],
-         "tone": "good"
+        {
+         "b": "Çoğu insan böyle yapar: harcar, **kalırsa** biriktirir. Harcama ise eldeki paraya göre genişler; neredeyse hiç kalmaz.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 110,
+           "t": "maaş"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 150,
+           "y": 130,
+           "x2": 185,
+           "y2": 130,
+           "w": 3
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 250,
+           "y": 130,
+           "w": 120,
+           "t": "harcama"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 315,
+           "y": 130,
+           "x2": 350,
+           "y2": 130,
+           "w": 3
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 415,
+           "y": 130,
+           "w": 110,
+           "t": "kalan: 0",
+           "c": "#f6d9cf"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Sırayı değiştir: maaş gelince **önce** birikimi ayır, kalanla yaşa. Aynı maaş, aynı insan, başka bir ay sonu.",
+         "a": {
+          "k2": {
+           "t": "birikim",
+           "c": "#dcefdf"
+          },
+          "k3": {
+           "t": "kalanla yaşa",
+           "c": "#fff"
+          }
+         }
         }
-       },
-       "b": "Aynı maaşı alan iki kişiden biri biriktirir, öteki biriktiremez. Fark çoğu zaman **sırada**."
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç kutu",
+       "beats": [
+        {
+         "b": "Elif harcamalarını üçe ayırıyor. **Mecburi**: kira, fatura, yol, mutfak. Bunlar kısa sürede değişmez.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 140,
+           "w": 70,
+           "t": "mecburi",
+           "d": "%60",
+           "c": "#8a9aba"
+          }
+         }
+        },
+        {
+         "b": "**Keyif**: dışarıda yemek, kahve, giysi. Sıfırlarsan plan iki hafta dayanır; bu kutu **olmalı**.",
+         "a": {
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 48,
+           "w": 70,
+           "t": "keyif",
+           "d": "%20",
+           "c": "#e0a030"
+          }
+         }
+        },
+        {
+         "b": "**Gelecek**: birikim ve borç kapatma. Oranlar herkeste aynı olamaz; kira yüksekse %5’le başla. Önemli olan kutunun **boş olmaması**.",
+         "a": {
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 48,
+           "w": 70,
+           "t": "gelecek",
+           "d": "%20",
+           "c": "#5f9f68"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "budget",
-       "h": "Bozuk bir ayı düzelt",
-       "b": "Gelir 30.000 ₺. Şu anki dağılım geliri aşıyor ve birikime hiç yer yok. Sürgüleri oynat: her lira bir yere gitsin, birikim en az %20 olsun.",
+       "h": "Elif’in ayını düzelt",
+       "b": "Gelir 30.000 ₺; şu anki dağılım geliri **aşıyor**, birikime yer yok. Her lira bir yere gitsin, birikim en az %20 olsun.",
        "income": 30000,
        "step": 500,
        "save": 20,
@@ -134,24 +271,69 @@
        "ex": "Kesilen yerler esnek kalemler oldu: eğlence ve mutfak. Sabit giderler kolay küçülmez. Bu yüzden tasarrufun asıl kaldıracı kira, araba, abonelik gibi **büyük ve tekrar eden** kararlardır."
       },
       {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "En acısız kesinti",
+       "beats": [
         {
-         "s": "Gelir artınca birikim kendiliğinden artar.",
-         "v": false,
-         "ex": "Genelde yaşam standardı da aynı hızda yükselir. Zamdan sonraki ilk ay, artışın bir kısmını doğrudan birikime yönlendirmek en etkili alışkanlıktır."
+         "b": "Kısmaya kahveden başlamak en zorudur: her gün yeniden karar vermen gerekir.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1
+          },
+          "f": {
+           "k": "fincan",
+           "x": 240,
+           "y": 236,
+           "s": 1.2,
+           "koy": 0.8
+          },
+          "y": {
+           "k": "yazi",
+           "x": 360,
+           "y": 130,
+           "t": "her gün\nirade ister",
+           "z1": 19,
+           "c": "#b5483a"
+          }
+         }
         },
         {
-         "s": "200 ₺’lik dört abonelik, yılda neredeyse 10.000 ₺ eder.",
-         "v": true,
-         "ex": "4 × 200 × 12 = 9.600 ₺. Küçük ve otomatik ödemeler, fark edilmeden en çok sızan kalemlerdir."
+         "b": "**Bir kez** iptal edilen şeyler en acısızıdır: gitmediğin salon, izlemediğin üyelik, eski telefon paketi. Bir kez uğraş, her ay kazan.",
+         "a": {
+          "f": null,
+          "k": {
+           "k": "belge",
+           "x": 240,
+           "y": 150,
+           "w": 80,
+           "h": 100,
+           "t": "İPTAL",
+           "muhur": 1
+          },
+          "y": {
+           "t": "bir kez\nuğraş",
+           "c": "#2f7d43"
+          }
+         }
         }
        ]
       },
       {
        "t": "mncut",
        "h": "Yılda 50.000 ₺ bul",
-       "b": "Bir yıl içinde 50.000 ₺ biriktirmen gerekiyor ve hayatın çekilmez olmasın: **keyif kaybı en fazla 3**. Kesintileri seç. Rakamlar aylık; yıllığı 12 ile çarp.",
+       "b": "Hayat çekilmez olmasın: **keyif kaybı en fazla 3**. Kesintileri seç. Rakamlar aylık; yıllığı 12 ile çarp.",
        "goal": 50000,
        "pain": 3,
        "items": [
@@ -216,69 +398,70 @@
     },
     {
      "id": "sizinti",
-     "title": "Sızıntıları bul",
+     "title": "Ekstreyi okumak",
      "tag": "Yap",
-     "mins": 4,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Küçükler akılda kalmaz",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🧠",
-         "t": "Akılda kalan",
-         "items": [
-          "Kira",
-          "Market",
-          "Bir mont"
-         ],
-         "tone": "plain"
-        },
-        "r": {
-         "e": "🫥",
-         "t": "Unutulan",
-         "items": [
-          "Kahve",
-          "Yemek siparişi",
-          "Unutulmuş üyelik"
-         ],
-         "tone": "bad"
-        }
-       },
-       "b": "Ay sonu eksiye düşen çoğu kişi paranın nereye gittiğini bilmez. Tek tek önemsiz görünen harcamalar toplanınca bir kalem olur."
-      },
-      {
-       "t": "info",
-       "h": "Önce topla",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "95 ₺",
-          "s": "bir kahve"
-         },
-         {
-          "t": "22",
-          "s": "iş günü"
+       "t": "anlat",
+       "h": "Beyin küçükleri unutur",
+       "beats": [
+        {
+         "b": "Geçen ay neye para harcadın? Aklına gelenler büyükler: kira, mont, büyük market. **Küçükler** gelmez.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "aklında",
+           "d": "büyükler",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 300,
+           "y": 220,
+           "h": 20,
+           "w": 70,
+           "t": "",
+           "d": "küçükler: ?",
+           "c": "#e0a030"
+          }
          }
-        ],
-        "ops": [
-         "×"
-        ],
-        "res": {
-         "t": "2.090 ₺",
-         "s": "ayda"
+        },
+        {
+         "b": "Oysa 95 liralık bir kahve, ayda 22 iş günü: **2.090 ₺**. Küçük olan tek bir kahve; toplamı değil.",
+         "a": {
+          "b": {
+           "h": 95,
+           "d": "2.090 ₺"
+          }
+         }
+        },
+        {
+         "b": "Tahmin etme, **bak**. Kart ekstresi ve hesap hareketleri her şeyi yazar. Ayda bir kez, on beş dakika.",
+         "a": {
+          "a": null,
+          "b": null,
+          "k": {
+           "k": "belge",
+           "x": 240,
+           "y": 145,
+           "w": 150,
+           "h": 200,
+           "t": "EKSTRE",
+           "z1": 16
+          }
+         }
         }
-       },
-       "b": "İlk adım hep aynı: son ayın dökümünü kategorilere ayırıp **toplamak**. Şimdi bir ayınkini sen ayır."
+       ]
       },
       {
        "t": "mnstmt",
-       "h": "Kasım ekstresi",
-       "b": "Her satırı bir kategoriye koy. Toplamlar sen ayırdıkça yukarıda birikiyor.",
+       "h": "Elif’in kasım ekstresi",
+       "b": "Her satırı bir kutuya koy. Toplamlar yukarıda birikecek: en çok nereye gidiyor?",
        "cats": [
         {
          "k": "market",
@@ -467,200 +650,17 @@
        "ex": "Yemek siparişi neredeyse market kadar tutuyor. 10 küçük kahve ve atıştırmalık 825 ₺ ediyor: tek tek hiçbiri dikkat çekmez. Üyeliklerin 900 ₺’si, hiç gidilmeyen spor salonu. Bir ayın dökümü, bütçenin nereden düzeleceğini gösterir."
       },
       {
-       "t": "budget",
-       "h": "Zam geldi",
-       "b": "Maaşın 30.000 ₺’den 36.000 ₺’ye çıktı. Bu sefer hedef: birikim en az %25, eğlence 4.000 ₺’yi geçmesin. Gerisi önceki ayın gibi.",
-       "income": 36000,
-       "step": 500,
-       "save": 25,
-       "cats": [
-        {
-         "k": "kira",
-         "n": "Kira",
-         "min": 11000,
-         "why": "kira sözleşmede yazıyor"
-        },
-        {
-         "k": "mutfak",
-         "n": "Mutfak",
-         "min": 6000,
-         "why": "geçen ayki gerçekçi seviye"
-        },
-        {
-         "k": "ulasim",
-         "n": "Ulaşım",
-         "min": 2000,
-         "why": "geçen ayki gerçekçi seviye"
-        },
-        {
-         "k": "fatura",
-         "n": "Fatura ve telefon",
-         "min": 2000,
-         "why": "faturalar sabit"
-        },
-        {
-         "k": "keyif",
-         "n": "Dışarıda yemek, eğlence",
-         "max": 4000
-        },
-        {
-         "k": "birikim",
-         "n": "Birikim",
-         "save": 1
-        }
-       ],
-       "start": {
-        "kira": 11000,
-        "mutfak": 7000,
-        "ulasim": 2000,
-        "fatura": 2000,
-        "keyif": 8000,
-        "birikim": 6000
-       },
-       "sol": {
-        "kira": 11000,
-        "mutfak": 6500,
-        "ulasim": 2000,
-        "fatura": 2000,
-        "keyif": 4000,
-        "birikim": 10500
-       },
-       "hint": "%25’i 9.000 ₺ eder. Eğlenceyi 4.000’e çek, artan parayı birikime ve biraz da mutfağa ver.",
-       "ex": "6.000 ₺’lik zammın 4.500 ₺’si birikime gitti ve yaşam standardın yine de biraz yükseldi. Zammın yarısından fazlasını birikime bağlarsan hem bugünkü sen hem gelecekteki sen kazanır."
-      }
-     ]
-    },
-    {
-     "id": "yil",
-     "title": "Bir yıl yaşa",
-     "tag": "Yap",
-     "mins": 6,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Bir yıl, on iki karar",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Her ay seç",
-          "s": "Sıkı, Dengeli ya da Keyifli"
-         },
-         {
-          "t": "Beklenmedik olaylar gelir",
-          "s": "kırılan telefon, diş dolgusu…"
-         },
-         {
-          "t": "Para yetmezse",
-          "s": "fark kredi kartına yazılır, faiz işler"
-         },
-         {
-          "t": "Para artarsa",
-          "s": "önce kart borcu kapanır, sonra acil fona gider"
-         }
-        ]
-       },
-       "b": "Keyif puanı da sayılıyor: hiç nefes aldırmayan bir plan gerçek hayatta iki ay sürer."
-      },
-      {
-       "t": "life",
-       "h": "Yıl 1",
-       "b": "Maaş 40.000 ₺, kira ve faturalar 26.000 ₺. Yıl sonunda borçsuz ol, fonda en az 30.000 ₺ olsun, keyif en az 4 olsun.",
-       "income": 40000,
-       "fixed": 26000,
-       "cardRate": 4,
-       "fund": 30000,
-       "joy": 4,
-       "opts": [
-        {
-         "n": "Sıkı",
-         "v": 7000,
-         "j": -1
-        },
-        {
-         "n": "Dengeli",
-         "v": 10000,
-         "j": 1
-        },
-        {
-         "n": "Keyifli",
-         "v": 15000,
-         "j": 2
-        }
-       ],
-       "events": {
-        "3": {
-         "n": "Telefonun ekranı kırıldı",
-         "v": -8000
-        },
-        "5": {
-         "n": "Diş dolgusu",
-         "v": -6000
-        },
-        "7": {
-         "n": "Yarıyıl ikramiyesi",
-         "v": 10000
-        },
-        "9": {
-         "n": "Kombi arızalandı",
-         "v": -12000
-        },
-        "11": {
-         "n": "Yakın arkadaşının düğünü",
-         "v": -5000
-        }
-       },
-       "sol": [
-        0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-       ],
-       "hint": "Her ay Dengeli yaşamak 27.000 ₺ biriktiriyor: 3.000 ₺ eksik. Bir ay Sıkı geç.",
-       "ex": "Yılda beş ‘beklenmedik’ masraf çıktı ve toplamı 31.000 ₺ etti. Aslında beklenmedik değiller: hangi ay geleceği belli değil ama **geleceği kesin**. Acil durum fonu tam da bunun için var."
-      },
-      {
-       "t": "info",
-       "h": "Her ay Keyifli yaşasaydın",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "Yıl sonu kart borcu",
-          "v": 41000,
-          "tone": "bad"
-         },
-         {
-          "t": "bunun faizi",
-          "v": 7800,
-          "tone": "warn"
-         }
-        ],
-        "unit": "₺"
-       },
-       "b": "Keyifli ay her seferinde 1.000 ₺ açık veriyor, beklenmedik masraflar da üstüne biniyor. Aylık %4 faizle borç kendini besliyor."
-      },
-      {
        "t": "mcq",
-       "q": "Kart borcun 10.000 ₺, faiz ayda %4. Bir yıl hiç ödemezsen borç yaklaşık ne olur?",
+       "q": "Elif ekstreyi ayırdı. Yemek siparişi neredeyse market kadar tutmuş; o ise “ayda bir iki kez” sanıyordu. En işe yarayan ilk adım?",
        "o": [
-        "Yaklaşık 14.800 ₺",
-        "Yaklaşık 16.000 ₺",
-        "Yaklaşık 10.500 ₺"
+        "Haftalık bir sınır koyup onu ayrı bir karta yüklemek",
+        "Bir daha hiç sipariş vermemeye söz vermek",
+        "Kahveyi de tamamen bırakmak",
+        "Gelecek ay daha dikkatli olmaya çalışmak"
        ],
-       "a": 1,
+       "a": 0,
        "sh": 1,
-       "ex": "10.000 × 1,04¹² ≈ 16.000 ₺. Ödenmeyen faiz borca eklenir, ertesi ay ona da faiz işler. 12 × 400 = 4.800 diye düz hesap eksik kalır."
+       "ex": "“Dikkat edeceğim” ve “hiç” genelde ikinci hafta biter. Ayrı kartta para bitince karar **senin yerine** verilmiş olur."
       }
      ]
     }
@@ -669,373 +669,730 @@
   {
    "id": "u2",
    "title": "Bölüm 2: Borç",
-   "desc": "Faiz senin için de çalışabilir, sana karşı da.",
+   "desc": "Kart, taksit, kötü gün",
    "lessons": [
     {
      "id": "kart",
-     "title": "Kredi kartı tuzağı",
+     "title": "Kredi kartı nasıl çalışır?",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Asgari ödemenin bedeli",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "1.250 ₺",
-          "s": "aylık ödeme"
-         },
-         {
-          "t": "1.200 ₺",
-          "s": "ilk ayın faizi"
-         }
-        ],
-        "ops": [
-         "−"
-        ],
-        "res": {
-         "t": "50 ₺",
-         "s": "borçtan düşen"
-        }
-       },
-       "b": "30.000 ₺ kart borcunu her ay sabit 1.250 ₺’yle kapatmaya çalışıyorsun. Faiz ayda %4 ise (vergilerle gerçekte biraz daha fazla) 1.250 ₺’lik ödemenin yalnız 50 ₺’si borcu azaltır. Borç neredeyse **7 yılda** biter."
-      },
-      {
-       "t": "card",
-       "h": "Borçtan çık",
-       "b": "Sürgüyle aylık ödemeni seç. Grafik borcun nasıl eridiğini, altındaki rakam toplam ödeyeceğin faizi gösteriyor. Hedef: borç **en fazla 24 ayda** bitsin.",
-       "balance": 30000,
-       "rate": 4,
-       "start": 1250,
-       "pmin": 1000,
-       "pmax": 6000,
-       "step": 250,
-       "months": 24,
-       "sol": {
-        "cp": 2000
-       },
-       "ex": "Ödemeyi 1.250’den 2.000 ₺’ye çıkarmak süreyi 83 aydan 24 aya indiriyor, ödenen faizi de 72.600 ₺’den 16.700 ₺’ye, dörtte birinden azına düşürüyor. Faizin üstündeki her lira doğrudan borcu eritir; bu yüzden küçük bir artışın etkisi orantısız büyüktür."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Bedava olduğu gün, pahalı olduğu gün",
+       "beats": [
         {
-         "s": "Aylık ödeme, aylık faizden azsa borç hiç bitmez.",
-         "v": true,
-         "ex": "Sürgüyü en sola çekip dene: 1.000 ₺, 1.200 ₺’lik faizi bile karşılamıyor. Borç her ay büyüyor."
+         "b": "Kart, bankanın sana verdiği kısa bir borçtur. Ay sonunda **ekstre** kesilir, on gün kadar sonra **son ödeme** günü gelir.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 50,
+           "y": 150,
+           "x2": 430,
+           "y2": 150,
+           "w": 6
+          },
+          "b": {
+           "k": "daire",
+           "x": 90,
+           "y": 150,
+           "w": 11,
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "daire",
+           "x": 300,
+           "y": 150,
+           "w": 11,
+           "c": "#e0a030"
+          },
+          "d": {
+           "k": "daire",
+           "x": 390,
+           "y": 150,
+           "w": 11,
+           "c": "#c0392b"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 90,
+           "y": 195,
+           "t": "alışveriş",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 300,
+           "y": 195,
+           "t": "ekstre",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 390,
+           "y": 195,
+           "t": "son ödeme",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
         },
         {
-         "s": "Birden fazla borcun varsa, önce faizi en yüksek olanı kapatmak en az toplam faizi ödetir.",
-         "v": true,
-         "ex": "Buna ‘çığ yöntemi’ denir. Diğer borçlarda asgariyi öde, kalan her lirayı en pahalı borca yığ."
+         "b": "O gün **tamamını** ödersen faiz sıfır. Bankanın parasını bir ay bedava kullanmış olursun.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 70,
+           "t": "tamamı ödendi: 0 ₺ faiz",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Tamamını ödemezsen iş değişir. Kalana **faiz** işler; faizin üstüne de vergi eklenir. Ayda yüzde 3–4 faiz, vergilerle **%4–5** eder.",
+         "a": {
+          "y": {
+           "t": "kalan borca her ay %4–5",
+           "c": "#b5483a"
+          }
+         }
         }
        ]
       },
       {
-       "t": "info",
-       "h": "Asgari ödeme ne işe yarar?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "✅",
-         "t": "Önler",
-         "items": [
-          "Gecikme cezası",
-          "Sicil kaydı"
-         ],
-         "tone": "good"
+       "t": "anlat",
+       "h": "Asgari ödeme tuzağı",
+       "beats": [
+        {
+         "b": "Ekstrede bir de **asgari ödeme** yazar. Türkiye’de borcun %20 ile %40’ı arasıdır, oran kart limitine göre değişir. Ödersen gecikmiş sayılmazsın.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "dönem borcu",
+           "d": "30.000 ₺",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 30,
+           "w": 70,
+           "t": "asgari (%20)",
+           "d": "6.000 ₺",
+           "c": "#e0a030"
+          }
+         }
         },
-        "r": {
-         "e": "❌",
-         "t": "Önlemez",
-         "items": [
-          "Kalan borca faiz"
-         ],
-         "tone": "bad"
+        {
+         "b": "Elif 6.000 ödedi, rahatladı. Kalan 24.000’e **1.000 ₺** kadar faiz işledi. O ay yine 6.000’lik harcadı.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "kalan",
+           "d": "24.000",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 220,
+           "y": 220,
+           "h": 10,
+           "w": 70,
+           "t": "faiz",
+           "d": "+1.000",
+           "c": "#c0392b"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 30,
+           "w": 70,
+           "t": "yeni harcama",
+           "d": "+6.000",
+           "c": "#e0a030"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yeni ekstre: **31.000**. Bir yıl böyle sürerse 12.000 liradan fazla faiz öder ve borç **yerinde durur**. Asgari, borcu bitirmez; yalnız cezayı erteler.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "geçen ay",
+           "d": "30.000",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 155,
+           "w": 70,
+           "t": "bu ay",
+           "d": "31.000",
+           "c": "#c0392b"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "12 ay sonra: aynı yer",
+           "z1": 18,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
         }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Elif’in kartı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Son ödeme günü",
+         "b": "Borç 20.000 ₺. Elif’in kenarda 22.000 ₺ birikimi var, mevduatta ayda %2,5 kazanıyor. Birikimine dokunmak istemiyor. Ne yapsın?",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Elif"
+          },
+          "k": {
+           "k": "belge",
+           "x": 270,
+           "y": 150,
+           "w": 80,
+           "h": 100,
+           "t": "20.000 ₺",
+           "muhur": 1
+          },
+          "p": {
+           "k": "para",
+           "x": 400,
+           "y": 230,
+           "n": 8,
+           "t": "22.000"
+          }
+         },
+         "o": [
+          [
+           "Asgariyi öder, birikimi durur",
+           "Birikim 550 ₺ kazandı, kart 700 ₺ yazdı. Bir ayda 150 ₺ geriye gitti."
+          ],
+          [
+           "Birikimin çoğuyla kartı kapatır, 2.000’i saklar",
+           "İçi burkuldu. Ama ertesi ay faiz satırı boştu."
+          ]
+         ]
+        },
+        {
+         "z": "Üç ay sonra",
+         "b": "Kart kapandı. Şimdi maaş gününde aynı şeyin tekrarlanmasını önlemek istiyor.",
+         "a": {
+          "k": null,
+          "p": {
+           "n": 2,
+           "t": "2.000"
+          }
+         },
+         "o": [
+          [
+           "Kart limitini yükseltir, rahat eder",
+           "Rahat etti, daha çok harcadı.",
+           "son",
+           "Kapı açık kaldı"
+          ],
+          [
+           "Otomatik ödemeyi “tamamı” yapar, limiti düşürür",
+           "Bir daha asgari kelimesini görmedi.",
+           "son",
+           "Unutamaz"
+          ]
+         ]
+        }
+       ],
+       "ex": "Kart borcunu kapatmak, **risksiz** ayda %4–5 kazanmak gibidir. Sana bunu garanti veren başka bir yer yok."
+      },
+      {
+       "t": "card",
+       "h": "Eksi hesaptan çık",
+       "b": "**KMH**, yani eksi bakiye de karta benzer: bitiş tarihi yoktur, sessizce sürer. Borç 30.000 ₺, vergilerle ayda %5. Aylık ödemeni seç; **en fazla 24 ayda** bitsin.",
+       "balance": 30000,
+       "rate": 5,
+       "start": 1750,
+       "pmin": 1500,
+       "pmax": 6000,
+       "step": 250,
+       "months": 24,
+       "sol": {
+        "cp": 2250
        },
-       "b": "Asgari ödeme yalnız gecikmeyi önler. Kalan borç her ay faiz işletmeye devam eder."
+       "ex": "Ayda 1.750 ödeseydin 40 ay sürecek, faiz 39.000 ₺’yi geçecekti. 500 ₺ fazlası süreyi 23 aya, faizi yaklaşık yarıya indirdi."
       },
       {
        "t": "mcq",
-       "q": "Elinde 20.000 ₺ birikim, kartta 20.000 ₺ borç var (aylık %4). Birikim mevduatta aylık %3 kazanıyor. Ne yapmak mantıklı?",
+       "q": "Üç borcun var: kart 10.000 ₺ (ayda %4,5), taksitli kredi 40.000 ₺ (ayda %3,2), arkadaşa 5.000 ₺ (faizsiz, acelesi yok). Bu ay elinde fazladan 6.000 ₺ var. Nereye?",
        "o": [
-        "Birikime dokunma, kartı yavaş yavaş öde",
-        "Birikimin çoğuyla kartı kapat, küçük bir acil fon bırak",
-        "Birikimi daha yüksek getirili bir yere taşı"
+        "Karta: en pahalı borç o",
+        "Krediye: en büyük borç o",
+        "Arkadaşa: en küçük borç o, tamamen biter",
+        "Üçüne 2.000’er lira"
        ],
-       "a": 1,
+       "a": 0,
        "sh": 1,
-       "ex": "Kart borcunu kapatmak, risksiz %4 aylık getiri gibidir: mevduatın kazandırdığından fazla. Yine de birkaç bin lira acil fon bırak; yoksa ilk masrafta karta geri dönersin."
+       "ex": "Fazladan her lira en yüksek faize gidince toplamda en az ödersin. Ama önce hepsinin **o ayki taksitini** yatır; gecikme hepsinden pahalıdır."
       }
      ]
     },
     {
      "id": "taksit",
-     "title": "Taksit mi, peşin mi?",
+     "title": "Peşin mi, taksit mi?",
      "tag": "Yap",
-     "mins": 4,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Taksitin gerçek fiyatı",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "12",
-          "s": "taksit"
-         },
-         {
-          "t": "2.900 ₺"
-         }
-        ],
-        "ops": [
-         "×"
-        ],
-        "res": {
-         "t": "34.800 ₺",
-         "s": "peşini 30.000 ₺"
-        }
-       },
-       "b": "Aylık 2.900 ₺ küçük görünür ama fark 4.800 ₺, yani **%16**. Taksiti her zaman **toplam** olarak hesapla; enflasyonun bu farkı ne kadar erittiğine az sonra bakacağız."
-      },
-      {
-       "t": "info",
-       "h": "Sonraki lira daha ucuz",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "Bugün ödenen",
-          "v": 5000,
-          "tone": "key"
-         },
-         {
-          "t": "5 ay sonra ödenen",
-          "v": 4400,
-          "tone": "good"
-         }
-        ],
-        "unit": "₺"
-       },
-       "b": "Enflasyon ayda %2,6 ise 5 ay sonra ödeyeceğin 5.000 ₺, bugünün parasıyla yaklaşık 4.400 ₺ eder. Geç ödemek, ucuz ödemektir."
-      },
-      {
-       "t": "estimate",
-       "q": "Aynı buzdolabı peşin 30.000, ‘vade farksız’ 6 × 5.000 ₺, ilk taksit bugün. Yıllık enflasyon %36 (ayda ~%2,6). Taksitle alırsan, bugünün parasıyla ne kadar tasarruf edersin?",
-       "min": 0,
-       "max": 5000,
-       "step": 100,
-       "answer": 2000,
-       "tol": 500,
-       "unit": "₺",
-       "ex": "Sonraki ayların 5.000’leri enflasyonla eridiği için, bugünün parasıyla toplam ödemen ~28.000 ₺ eder. Vade farksız taksit, yüksek enflasyonda alıcının lehinedir; ama sadece o parayı zaten harcayacaksan."
-      },
-      {
-       "t": "scene",
-       "h": "Telefon mağazasında",
-       "nodes": {
-        "a": {
-         "time": "",
-         "img": "📱",
-         "t": "Telefonun bozuldu, yenisine ihtiyacın var. Satıcı en yeni modeli gösteriyor: ‘Ayda sadece 3.300 ₺, 24 taksit!’ Bütçende telefon için ayda 1.500 ₺ yer var.",
-         "o": [
-          {
-           "l": "Ayda 3.300 ₺ kaldırabilirim, alırım",
-           "bad": "24 × 3.300 = 79.200 ₺. Bütçende olmayan 1.800 ₺’yi her ay başka bir kalemden kesmek zorunda kalacaksın, iki yıl boyunca."
-          },
-          {
-           "l": "Peşin fiyatını ve toplam taksit tutarını sorarım",
-           "go": "b",
-           "ok": "Aylık tutar dikkatini dağıtmak içindir. Karar toplam fiyatla verilir."
-          },
-          {
-           "l": "Hemen kredi çekerim",
-           "bad": "İhtiyaç kredisi de faizli bir taksittir; sadece tutarı karşılaştırmak zorlaşır."
-          }
-         ]
-        },
-        "b": {
-         "time": "",
-         "img": "🧾",
-         "t": "Peşin 60.000 ₺, taksitli toplam 79.200 ₺. Bir alt model peşin 28.000 ₺, 12 taksitte toplam 30.000 ₺.",
-         "o": [
-          {
-           "l": "Üst modeli alırım, iki yıl kullanırım",
-           "bad": "19.200 ₺ fark sadece vade farkı. İhtiyacın olan şey çalışan bir telefon."
-          },
-          {
-           "l": "Alt modeli 12 taksitle alırım: ayda 2.500 ₺",
-           "bad": "Hâlâ bütçende yer olan 1.500 ₺’nin üstünde. Biraz daha düşün."
-          },
-          {
-           "l": "Alt modeli alırım; birikimden 12.000 ₺ öder, kalanı 12 × 1.430 ₺ taksitle kapatırım",
-           "go": "end",
-           "ok": "Bütçeye sığan, vade farkı düşük, işini gören bir karar. Birikimden kullandığını sonraki aylarda yeniden doldurursun."
-          }
-         ]
-        }
-       }
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Etiketin söylemediği",
+       "beats": [
         {
-         "s": "‘Şimdi al, sonra öde’ hizmetleri her zaman faizsizdir.",
-         "v": false,
-         "ex": "Bir kısmı faizsiz başlar ama gecikmede yüksek ücret keser. Ayrıca harcamayı görünmez yaptıkları için toplam harcamayı artırırlar."
+         "b": "Aynı buzdolabı, üç etiket. **Peşin 30.000**. **Vade farksız 6 × 5.000**. **12 × 2.900**. Hangisi ucuz?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 140,
+           "w": 130,
+           "h": 90,
+           "t": "peşin\n30.000",
+           "c": "#fff",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 130,
+           "h": 90,
+           "t": "6 × 5.000\n= 30.000",
+           "c": "#fff",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 140,
+           "w": 130,
+           "h": 90,
+           "t": "12 × 2.900\n= 34.800",
+           "c": "#fff",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Toplamlara bakmak yetmez. Beş ay sonra vereceğin 5.000 lira, bugünkü 5.000 kadar **değerli değil**: o arada parayı bankada tutup faiz alırsın.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "bugün",
+           "d": "5.000 ₺",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 106,
+           "w": 70,
+           "t": "5 ay sonra",
+           "d": "≈ 4.400 ₺",
+           "c": "#c9b89a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Hepsini bugünün parasına çevirelim (bankada net ayda %2,5 kazandığını say): 6 taksit **28.200**, 12 taksit **30.500**, peşin **30.000**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 100,
+           "y": 220,
+           "h": 141,
+           "w": 70,
+           "t": "6 taksit",
+           "d": "28.200",
+           "c": "#5f9f68"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "peşin",
+           "d": "30.000",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 220,
+           "h": 152,
+           "w": 70,
+           "t": "12 taksit",
+           "d": "30.500",
+           "c": "#8a9aba"
+          }
+         },
+         "yeni": 1
         }
        ]
+      },
+      {
+       "t": "mcq",
+       "q": "Satıcı eğildi: “Peşin verirsen %10 indirim yaparım.” Aynı buzdolabı, aynı banka faizi. Şimdi hangisi en ucuz?",
+       "o": [
+        "Peşin: 27.000 ₺",
+        "6 × 5.000, vade farksız: bugünün parasıyla 28.200 ₺",
+        "12 × 2.900: aylık ödemesi en düşük",
+        "Hepsi aynı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "27.000 hepsinden az. Vade farksız kampanya gördüğünde sor: “Peşine ne yaparsın?” İndirim varsa vade farkı oradaymış."
+      },
+      {
+       "t": "anlat",
+       "h": "Taksitin asıl tehlikesi",
+       "beats": [
+        {
+         "b": "Matematik bazen taksitten yana. Ama taksit fiyatı **görünmez** yapar: “ayda sadece 3.300”.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Elif"
+          },
+          "b": {
+           "k": "balon",
+           "x": 160,
+           "y": 84,
+           "t": "Ayda 3.300 olur ya"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 360,
+           "y": 150,
+           "w": 60,
+           "h": 100,
+           "t": "telefon",
+           "c": "#2b2e34",
+           "tc": "#fff",
+           "z1": 13
+          }
+         }
+        },
+        {
+         "b": "24 × 3.300 = **79.200 ₺**. Ve dört ayrı “sadece”, ayda 9.000 eder; gelecek ayın maaşı daha gelmeden harcanmıştır.",
+         "a": {
+          "b": {
+           "t": "79.200 ₺ mü?!"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 360,
+           "y": 60,
+           "t": "× 24",
+           "z1": 24,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Elif’in kuralı: taksite, parası **hesapta varken** girer. Taksit nakit yetmediği için değil, faizden kazanmak için.",
+         "a": {
+          "b": {
+           "t": "Param var, yine de\ntaksit yaparım"
+          },
+          "y": {
+           "t": "para\nbankada",
+           "y": 50,
+           "x": 400,
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Vade farksız 6 taksitle 24.000 ₺’lik bir laptop alacaksın. Paranın tamamı hesabında. En akıllıcası?",
+       "o": [
+        "Taksitle alır, parayı kısa vadeli hesapta tutar, her ay oradan öderim",
+        "Peşin öderim, borçla uğraşmam",
+        "Taksitle alır, kalan parayla bir de tablet alırım",
+        "Beklerim, seneye ucuzlar"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Aynı fiyatı geç ödüyorsun; arada faizi sen alıyorsun. Şartı, o paraya **dokunmaman**. Peşin indirimi varsa hesabı yeniden yap."
       }
      ]
     },
     {
      "id": "fonsuz",
-     "title": "Fonsuz bir yıl",
+     "title": "Kötü gün parası",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Acil durum fonu",
-       "w": "vis",
-       "v": {
-        "type": "scale",
-        "min": 0,
-        "max": 8,
-        "unit": "ay",
-        "zones": [
-         {
-          "a": 0,
-          "b": 3,
-          "t": "az",
-          "tone": "bad"
-         },
-         {
-          "a": 3,
-          "b": 6,
-          "t": "hedef",
-          "tone": "good"
-         },
-         {
-          "a": 6,
-          "b": 8,
-          "t": "fazlası",
-          "tone": "plain"
-         }
-        ]
-       },
-       "b": "Kenarda **3–6 aylık zorunlu gider** dursun. Ölçü maaş değil: kira, fatura, mutfak, ulaşım."
-      },
-      {
-       "t": "info",
-       "h": "Fon ne işe yarar?",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "💼",
-          "t": "İş kaybı"
-         },
-         {
-          "e": "🚗",
-          "t": "Araba bozulur"
-         },
-         {
-          "e": "🦷",
-          "t": "Sağlık masrafı"
-         }
-        ]
-       },
-       "b": "Bu süreyi borçsuz geçirebilmelisin. Fon yoksa her sürpriz karta yazılır ve faiz işler."
-      },
-      {
-       "t": "life",
-       "h": "Yıl 2: sıfırdan",
-       "b": "Bu sefer kenarda hiç para yok ve maaş daha düşük: 32.000 ₺, sabit gider 21.000 ₺. Araba ikinci ay bozulacak. Yıl sonunda borçsuz ol, fon en az 12.000 ₺, keyif en az 3.",
-       "income": 32000,
-       "fixed": 21000,
-       "cardRate": 4.5,
-       "fund": 12000,
-       "joy": 3,
-       "opts": [
+       "t": "anlat",
+       "h": "Beklenmedik ama kesin",
+       "beats": [
         {
-         "n": "Sıkı",
-         "v": 5000,
-         "j": -1
+         "b": "Diş, araba, telefon, bilet… Hangisinin **ne zaman** geleceği bilinmez. Ama her yıl birkaçı gelir. O zaman sürpriz sayılmaz.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 90,
+           "w": 120,
+           "t": "diş"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 90,
+           "w": 120,
+           "t": "araba"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 90,
+           "w": 120,
+           "t": "telefon"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 190,
+           "t": "yılda birkaçı mutlaka",
+           "z1": 20,
+           "c": "#b85a00"
+          }
+         }
         },
         {
-         "n": "Dengeli",
-         "v": 8000,
-         "j": 1
+         "b": "**Acil fon** bunun için kenarda durur. Hedef: **3–6 aylık** mecburi gider. Gözünü korkutmasın, ilk durak yalnız **bir ay**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 30,
+           "w": 70,
+           "t": "ilk durak",
+           "d": "1 ay",
+           "c": "#e0a030"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 90,
+           "w": 70,
+           "t": "sağlam",
+           "d": "3 ay",
+           "c": "#a8b85a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "rahat",
+           "d": "6 ay",
+           "c": "#5f9f68"
+          }
+         },
+         "yeni": 1
         },
         {
-         "n": "Keyifli",
-         "v": 12000,
-         "j": 2
+         "b": "Yatırım değildir: **hemen çekilebilsin** ve değeri oynamasın. Günlük faizli hesap ya da para piyasası fonu olur; hisse, altın, uzun vade olmaz.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 190,
+           "h": 70,
+           "t": "günlük hesap\npara piyasası fonu",
+           "c": "#dcefdf"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 190,
+           "h": 70,
+           "t": "hisse, altın\nuzun vadeli hesap",
+           "c": "#f6d9cf"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Elif’in kötü ayı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Şubat",
+         "b": "Arabanın debriyajı bitti: **18.000 ₺**. Araba işe gitmek için şart. Fonunda 12.000 ₺ var.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "yuz": "uzgun",
+           "t": "Elif"
+          },
+          "p": {
+           "k": "para",
+           "x": 240,
+           "y": 230,
+           "n": 5,
+           "t": "fon: 12.000"
+          },
+          "o": {
+           "k": "kutu",
+           "x": 390,
+           "y": 170,
+           "w": 120,
+           "h": 70,
+           "t": "araba\n18.000 ₺",
+           "c": "#f6d9cf"
+          }
+         },
+         "o": [
+          [
+           "Hepsini karta yazar, fona dokunmaz",
+           "Fon durdu, kartta 18.000 döndü. Üç ayda 2.500 ₺ faiz yazıldı."
+          ],
+          [
+           "Fonun tamamını kullanır, kalan 6.000’i 3 taksit yapar",
+           "Fon sıfırlandı ama borç üç ayda bitti."
+          ],
+          [
+           "Fondan 10.000 verir, 8.000’i 4 taksit yapar",
+           "Kenarda 2.000 kaldı, taksit bütçeye sığdı."
+          ]
+         ]
+        },
+        {
+         "z": "Mart",
+         "b": "Diş ağrısı başladı: dolgu **3.000 ₺**. Hekim “beklerse kanal tedavisi olur, üç katı” dedi.",
+         "a": {
+          "p": {
+           "n": 1,
+           "t": "az kaldı"
+          },
+          "o": {
+           "t": "diş\n3.000 ₺"
+          }
+         },
+         "o": [
+          [
+           "Bekler, maaştan sonra bakar",
+           "Beklemedi. Dolgu, kanal tedavisine döndü.",
+           "son",
+           "Ucuz olan geçti"
+          ],
+          [
+           "Bu ayki birikimi dişe verir",
+           "Birikim bir ay durdu. Dolgu on beş dakika sürdü.",
+           "son",
+           "Fon bunun için"
+          ]
+         ]
         }
        ],
-       "events": {
-        "2": {
-         "n": "Araban yolda kaldı, tamir",
-         "v": -14000
-        },
-        "4": {
-         "n": "Kira artış farkı",
-         "v": -3000
-        },
-        "6": {
-         "n": "Bayram ikramiyesi",
-         "v": 6000
-        },
-        "8": {
-         "n": "Dizüstü bilgisayar bozuldu",
-         "v": -10000
-        },
-        "10": {
-         "n": "Kedinin veteriner masrafı",
-         "v": -7000
-        },
-        "12": {
-         "n": "Yılbaşı alışverişi",
-         "v": -4000
-        }
-       },
-       "sol": [
-        0,
-        0,
-        0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-       ],
-       "hint": "Faiz, borç ne kadar uzun yaşarsa o kadar büyür. Kartı olabildiğince erken kapat: ilk ayları Sıkı geç, sonra Dengeli’ye dön.",
-       "ex": "Önce kemer sıkıp borcu hızla kapatmak, sonra nefes almak: faiz sadece ~90 ₺ tuttu. Aynı Sıkı ayları yılın sonuna bıraksaydın kart aylarca faiz işletecekti. **Ne kadar** sıkı yaşadığın kadar **ne zaman** sıkı yaşadığın da önemli."
+       "ex": "Fonu kullanmak başarısızlık değil; **işini yapmış**. Sonraki ay yeniden doldurmaya başlarsın."
       },
       {
-       "t": "order",
-       "q": "Sıfırdan başlayan biri için doğru sırayı kur.",
-       "items": [
-        "1 aylık giderlik küçük bir tampon biriktir",
-        "Yüksek faizli borçları (kart, KMH) kapat",
-        "Fonu 3–6 aylık gidere tamamla",
-        "Uzun vadeli yatırıma başla"
+       "t": "mcq",
+       "q": "Elif’in kartında 15.000 ₺ borç var (ayda %4,5), fonu ise hiç yok. Ayda 5.000 ayırabiliyor. Hangi sıra?",
+       "o": [
+        "Önce küçük bir tampon, sonra kart, sonra fonu tamamlamak",
+        "Önce kart bitsin, tampona gerek yok",
+        "Önce altı aylık fon, sonra kart",
+        "Önce yatırım: uzun vade en çok o kazandırır"
        ],
-       "ex": "Küçük tampon olmadan borç kapatmaya girişirsen ilk masrafta karta geri dönersin. Borç kapanmadan yatırım yapmak da, %4 aylık borç varken daha düşük getiri kovalamak olur."
+       "a": 0,
+       "sh": 1,
+       "ex": "Tampon olmadan karta yüklenirsen ilk masraf yine karta yazılır. Altı aylık fonu beklerken ise kart her ay %4,5 yazar."
       }
      ]
     }
@@ -1043,77 +1400,122 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Bileşik getiri",
-   "desc": "Getirinin getirisi ve zamanın gücü.",
+   "title": "Bölüm 3: Büyütmek",
+   "desc": "Zaman, enflasyon, risk",
    "lessons": [
     {
      "id": "zaman",
-     "title": "Zaman en büyük kaldıraç",
+     "title": "Zaman nasıl çalışır?",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
+       "t": "anlat",
        "h": "Getirinin getirisi",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "t": "100.000 ₺"
-         },
-         {
-          "t": "107.000 ₺",
-          "s": "1. yıl +7.000"
-         },
-         {
-          "t": "114.490 ₺",
-          "s": "2. yıl +7.490"
-         },
-         {
-          "t": "…",
-          "s": "her yıl daha çok"
+       "beats": [
+        {
+         "b": "100.000 liran yılda %7 büyüsün. İlk yıl 7.000 kazanır. İkinci yıl **107.000’in** %7’si: 7.490. O fazladan 490, kazancın kazancıdır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 100,
+           "w": 70,
+           "t": "başta",
+           "d": "100.000",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 107,
+           "w": 70,
+           "t": "1. yıl",
+           "d": "107.000",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 114,
+           "w": 70,
+           "t": "2. yıl",
+           "d": "114.490",
+           "c": "#8a9aba"
+          }
          }
-        ]
-       },
-       "b": "Kazandığın getiri de ertesi yıl getiri kazanır. Buna **bileşik getiri** denir: süre uzadıkça hızlanır."
-      },
-      {
-       "t": "info",
-       "h": "Ayşe ve Mehmet",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "Ayşe yatırdı",
-          "v": 240000,
-          "tone": "plain"
+        },
+        {
+         "b": "Buna **bileşik getiri** denir. İlk yıllar sıkıcıdır. Sonra çizgi kıvrılır: 10 yılda iki kat, 20 yılda dört, 30 yılda sekiz.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 220,
+           "h": 20,
+           "w": 70,
+           "t": "başta",
+           "d": "1",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 190,
+           "y": 220,
+           "h": 40,
+           "w": 70,
+           "t": "10 yıl",
+           "d": "2 kat",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 290,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "20 yıl",
+           "d": "4 kat",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 390,
+           "y": 220,
+           "h": 160,
+           "w": 70,
+           "t": "30 yıl",
+           "d": "8 kat",
+           "c": "#5f9f68"
+          }
          },
-         {
-          "t": "Ayşe, 65 yaşında",
-          "v": 2800000,
-          "tone": "good"
+         "yeni": 1
+        },
+        {
+         "b": "Kafadan hesabı: **72’yi orana böl**, kaç yılda ikiye katlandığını bul. %8 ile 72 ÷ 8 = 9 yıl. Aynı şey enflasyon için de geçerli: %36 enflasyonda paran 2 yılda **yarıya** iner.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 280,
+           "h": 80,
+           "t": "72 ÷ oran = yıl",
+           "c": "#f2d9a8",
+           "z1": 26
+          }
          },
-         {
-          "t": "Mehmet yatırdı",
-          "v": 720000,
-          "tone": "plain"
-         },
-         {
-          "t": "Mehmet, 65 yaşında",
-          "v": 2400000,
-          "tone": "key"
-         }
-        ],
-        "unit": "₺"
-       },
-       "b": "Ayşe 25’inde başladı, 10 yıl ayda 2.000 ₺ yatırıp durdu. Mehmet 35’inde başladı, 30 yıl yatırdı. Getiri yıllık %7. Ayşe’nin erken parası 30 yıl dokunulmadan büyüdü."
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "grow",
-       "h": "Grafikle oyna",
-       "b": "Gri alan senin yatırdığın para, yeşil çizgi toplam. Aradaki boşluk, getirinin kazandırdığı. Ayda 2.000 ₺, yıllık %5 reel getiriyle **1 milyon ₺**’ye kaç yılda ulaşırsın? Sadece süreyi değiştirebilirsin.",
+       "h": "Ne kadar sürer?",
+       "b": "Gri alan senin yatırdığın, yeşil çizgi toplam. Rakamlar enflasyon düşülmüş, yani **bugünün parasıyla**. Ayda 2.000 ₺, yılda %5 ile **1 milyon ₺** kaç yılda olur?",
        "start": {
         "monthly": 2000,
         "rate": 5,
@@ -1131,8 +1533,8 @@
       },
       {
        "t": "grow",
-       "h": "Geç başlayan",
-       "b": "Hedef yine 1 milyon ₺ ve %5, ama artık sadece **15 yılın** var. Ayda en az ne kadar ayırman gerekiyor?",
+       "h": "Sekiz yıl geç başladın",
+       "b": "Hedef yine 1 milyon ₺ ve %5; ama artık **15 yılın** var. Ayda en az ne kadar?",
        "start": {
         "monthly": 2000,
         "rate": 5,
@@ -1147,304 +1549,520 @@
         "gmonthly": 3750
        },
        "ex": "Süre 23 yıldan 15 yıla inince aylık tutar 2.000’den 3.750 ₺’ye çıkıyor: yaklaşık iki katı. Kaybedilen 8 yıl, aylık tutarla ancak pahalıya telafi edilir."
+      },
+      {
+       "t": "mcq",
+       "q": "Tanıdığın biri “ayda %10 garanti” diyor. 72 kuralıyla bak: paran kaç ayda ikiye katlanır, bu ne anlatır?",
+       "o": [
+        "7 ayda; bu kadar hızlısını kimse garanti edemez, kaçarım",
+        "72 ayda; makul, biraz koyarım",
+        "7 yılda; normal bir yatırım",
+        "10 ayda; riskli ama denenir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "72 ÷ 10 ≈ 7 ay, yılda üç kattan fazla. Dünyanın en iyi yatırımcıları uzun vadede yılda %20’yi zor geçer. “Garanti” ile “yüksek” yan yana geliyorsa dolandırıcılıktır."
       }
      ]
     },
     {
-     "id": "kural72",
-     "title": "Kafadan hesap: 72 kuralı",
+     "id": "eriyen",
+     "title": "Faiz mi, enflasyon mu?",
      "tag": "Yap",
-     "mins": 4,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "72 kuralı",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "72"
-         },
-         {
-          "t": "yıllık getiri (%)"
+       "t": "anlat",
+       "h": "Kazanırken kaybetmek",
+       "beats": [
+        {
+         "b": "Enflasyon: aynı para, daha **küçük** alışveriş sepeti. Geçen yıl 1.000 liraya dolan sepet bu yıl 1.300 istiyorsa enflasyon %30’dur.",
+         "a": {
+          "a": {
+           "k": "cuval",
+           "x": 130,
+           "y": 220,
+           "s": 2,
+           "t": ""
+          },
+          "at": {
+           "k": "yazi",
+           "x": 130,
+           "y": 250,
+           "t": "geçen yıl 1.000 ₺",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "cuval",
+           "x": 350,
+           "y": 220,
+           "s": 1.5
+          },
+          "bt": {
+           "k": "yazi",
+           "x": 350,
+           "y": 250,
+           "t": "bu yıl 1.000 ₺",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
          }
-        ],
-        "ops": [
-         "÷"
-        ],
-        "res": {
-         "t": "ikiye katlanma",
-         "s": "yıl"
+        },
+        {
+         "b": "Bankaya koydun, %25 faiz aldın. 1.000 lira 1.250 oldu. Sepet ise 1.300. Rakam büyüdü, sepet **küçüldü**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 125,
+           "w": 70,
+           "t": "paran",
+           "d": "1.250",
+           "c": "#5f9f68"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 130,
+           "w": 70,
+           "t": "sepet",
+           "d": "1.300",
+           "c": "#c0392b"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Enflasyon düşülünce kalan gerçek kazanca **reel getiri** denir. Kabaca faizden enflasyonu çıkar. Eksiyse paran eriyor demektir.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "reel ≈ 25 − 30 = −5",
+           "z1": 22,
+           "c": "#b5483a"
+          }
+         }
         }
-       },
-       "b": "%6 getiriyle 72 ÷ 6 = 12 yılda paran iki katına çıkar. Tersi de çalışır: enflasyon %24 ise alım gücü 3 yılda yarıya iner."
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İlandaki rakam eline geçmez",
+       "beats": [
+        {
+         "b": "Banka vitrini: “**%38** faiz!” Bu **yıllık** ve **brüt**. Bir ay için kabaca on ikide birini alırsın, ondan da **stopaj** kesilir.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 260,
+           "h": 110,
+           "t": "%38\nyıllık, brüt",
+           "c": "#f2d9a8",
+           "z1": 28
+          }
+         }
+        },
+        {
+         "b": "**Stopaj**, bankanın faizinden senin adına kestiği vergi. 2026’da kısa vadeli TL mevduatta %17,5. Oran değişir; hesap açarken sor.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 152,
+           "w": 70,
+           "t": "brüt",
+           "d": "%38",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 125,
+           "w": 70,
+           "t": "net",
+           "d": "%31",
+           "c": "#5f9f68"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "stopaj %17,5 gitti",
+           "z1": 18,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "estimate",
-       "q": "Yıllık %8 getiriyle 100.000 ₺ kaç yılda 400.000 ₺ olur?",
-       "min": 5,
-       "max": 40,
+       "q": "Başka bir banka yıllık brüt %40 veriyor, stopaj %17,5. Net faiz yüzde kaç?",
+       "min": 20,
+       "max": 45,
        "step": 1,
-       "answer": 18,
+       "answer": 33,
        "tol": 1,
-       "unit": "yıl",
-       "ex": "72 ÷ 8 = 9 yılda iki kat (200.000), 9 yıl daha iki kat (400.000): 18 yıl. Gerçek hesap 18,0 yıl çıkıyor."
+       "unit": "%",
+       "ex": "40 × 0,825 = 33. Enflasyon %30 ise gerçekten kazandığın 2–3 puan. Vitrindeki 40 ile 33 arasındaki fark, bankaları karşılaştırırken de geçerli: **neti** sor."
       },
       {
-       "t": "info",
-       "h": "Yarıya, sonra çeyreğe",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "t": "1.000 ₺"
-         },
-         {
-          "t": "500 ₺",
-          "s": "bir yarılanma"
-         },
-         {
-          "t": "250 ₺",
-          "s": "iki yarılanma"
+       "t": "anlat",
+       "h": "Devletin koyduğu pay",
+       "beats": [
+        {
+         "b": "**BES** (bireysel emeklilik) ile yatırdığın TL’nin üstüne devlet 2026’da **%20** ekliyor. 2025’te bu oran %30’du. 1.000 yatırırsan 200 eklenir.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 170,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "sen",
+           "d": "1.000",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 300,
+           "y": 220,
+           "h": 24,
+           "w": 70,
+           "t": "devlet",
+           "d": "+200",
+           "c": "#5f9f68"
+          }
          }
-        ]
-       },
-       "b": "Enflasyon alım gücünü bir süre sonra yarıya, aynı sürede bir kez daha yarıya indirir."
-      },
-      {
-       "t": "estimate",
-       "q": "Yıllık enflasyon %36 ise, bugünkü 1.000 ₺’nin alım gücü kaç yılda 250 ₺’ye düşer?",
-       "min": 1,
-       "max": 15,
-       "step": 1,
-       "answer": 4,
-       "tol": 1,
-       "unit": "yıl",
-       "ex": "72 ÷ 36 = 2 yılda yarıya (500), 2 yıl daha yarıya (250): ~4 yıl. Kesin hesap 4,5 yıl; kural kabaca doğru sonucu kafadan verir. Bu yüzden yüksek enflasyonda nakit tutmak, kesin bir kayıptır."
-      },
-      {
-       "t": "info",
-       "h": "Kural ne kadar doğru?",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "%6: kural",
-          "v": 12,
-          "tone": "key"
+        },
+        {
+         "b": "Karşılığı: para **uzun** kalır. Devlet payının tamamı ancak emeklilikte senin olur; 3 yıldan önce çıkarsan hiçbirini alamazsın. Yakında lazım olacak para oraya girmez.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 80,
+           "y": 220,
+           "h": 2,
+           "w": 70,
+           "t": "3 yıldan az",
+           "d": "0",
+           "c": "#c0392b"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 180,
+           "y": 220,
+           "h": 25,
+           "w": 70,
+           "t": "3 yıl",
+           "d": "%15",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 280,
+           "y": 220,
+           "h": 58,
+           "w": 70,
+           "t": "6 yıl",
+           "d": "%35",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 220,
+           "h": 100,
+           "w": 70,
+           "t": "10 yıl",
+           "d": "%60",
+           "c": "#5f9f68"
+          }
          },
-         {
-          "t": "%6: gerçek",
-          "v": 11.9,
-          "tone": "plain"
-         },
-         {
-          "t": "%36: kural",
-          "v": 2,
-          "tone": "key"
-         },
-         {
-          "t": "%36: gerçek",
-          "v": 2.25,
-          "tone": "plain"
-         }
-        ],
-        "unit": "yıl"
-       },
-       "b": "Düşük oranlarda neredeyse tam tutar, yüksek oranlarda biraz sapar. Kafadan hesap için yeter."
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "mcq",
-       "q": "Bir uygulama ‘ayda %10 kazanç’ vaat ediyor. 72 kuralıyla bakınca paran ne kadar sürede ikiye katlanırdı?",
+       "q": "Enflasyon %30. Elif’in 50.000 lirası vadesiz hesapta, faiz %0 duruyor: “en azından riski yok” diyor. Ne demeli?",
        "o": [
-        "Yaklaşık 7 ayda, yani yılda 3 kattan fazla",
-        "Yaklaşık 7 yılda",
-        "Yaklaşık 2 yılda"
+        "Risksiz değil: bir yılda alım gücünün dörtte birine yakını kesin gider",
+        "Doğru, faiz almayan para erimez",
+        "Doğru, banka batmadıkça güvende",
+        "Zarar ancak parayı çekerse olur"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "72 ÷ 10 ≈ 7 ay. Bu, yılda %200’ü aşan bir getiri demek. Dünyanın en iyi yatırımcıları uzun vadede yılda %20’yi zor görür. Böyle vaatler neredeyse her zaman saadet zinciridir."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "title": "Bölüm 4: Enflasyon",
-   "desc": "Rakam aynı kalırken eriyen para.",
-   "lessons": [
-    {
-     "id": "eriyen",
-     "title": "Paran eriyor",
-     "tag": "Yap",
-     "mins": 5,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Enflasyon parayı eritir",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "10.000 ₺"
-         },
-         {
-          "t": "1,4"
-         },
-         {
-          "t": "1,4"
-         }
-        ],
-        "ops": [
-         "÷",
-         "÷"
-        ],
-        "res": {
-         "t": "≈ 5.100 ₺",
-         "s": "2 yıl sonra, bugünün parasıyla"
-        }
-       },
-       "b": "Enflasyon %40 ise kayıp her yıl **kalan** parayı vurur. Yastık altındaki para iki yılda neredeyse yarıya iner."
-      },
-      {
-       "t": "info",
-       "h": "Sepet küçülüyor",
-       "b": "Sürgülerle oyna: enflasyonu ve geçen yılı değiştir. Bugün 1.000 ₺’ye aldığın sepet nasıl küçülüyor?",
-       "w": "infl",
-       "rate": 40
-      },
-      {
-       "t": "info",
-       "h": "Reel getiri",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "1 + faiz"
-         },
-         {
-          "t": "1 + enflasyon"
-         }
-        ],
-        "ops": [
-         "÷"
-        ],
-        "res": {
-         "t": "1 + reel getiri"
-        }
-       },
-       "b": "Faiz paranı büyütür, enflasyon alım gücünü küçültür. **Reel getiri**, ikisi birlikte sana kalan gerçek kazançtır."
-      },
-      {
-       "t": "estimate",
-       "q": "Mevduat yıllık %42 faiz veriyor, enflasyon %50. Gerçek (reel) getirin yüzde kaç?",
-       "min": -20,
-       "max": 20,
-       "step": 1,
-       "answer": -5,
-       "tol": 1.5,
-       "unit": "%",
-       "ex": "1,42 ÷ 1,50 = 0,947: yaklaşık **%−5,3**. Kabaca ‘42 − 50 = −8’ de denir ama yüksek oranlarda bölerek hesaplamak daha doğrudur. Faiz kazanıyorsun ama alım gücün azalıyor."
-      },
-      {
-       "t": "grow",
-       "h": "Reel düşün",
-       "b": "Bu bölümdeki grafikler **reel getiriyle** çiziliyor: yani enflasyon zaten düşülmüş. Getiriyi 0’a çek ve 30 yıl için ayda 2.000 ₺’ye bak. Sonra %4’e çıkar. Fark, bugünün parasıyla senin.",
-       "start": {
-        "monthly": 2000,
-        "rate": 0,
-        "years": 30
-       },
-       "lock": [
-        "monthly",
-        "years"
-       ],
-       "ex": "%0 reel getiri: 720.000 ₺, yani sadece kendi yatırdığın. %4: ~1,39 milyon ₺. Aradaki fark, birikimini enflasyonu yenen bir yerde tutmanın değeri."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Enflasyon borçlunun lehine, alacaklının aleyhine işler.",
-         "v": true,
-         "ex": "Sabit tutarlı bir borcu ödemek her ay daha kolaylaşır. Enflasyon beklenenden yüksek çıkarsa sabit faizli, uzun vadeli borçta borçlunun yükü hafifler; değişken faizde bu avantaj yoktur."
-        },
-        {
-         "s": "%3 enflasyon önemsizdir.",
-         "v": false,
-         "ex": "72 ÷ 3 = 24 yılda paranın alım gücü yarıya iner. Emeklilik gibi uzun hedeflerde düşük enflasyon bile büyük fark yaratır."
-        }
-       ]
+       "ex": "50.000 ÷ 1,30 ≈ 38.500 liralık alışveriş gücü kalır. Belirsiz olan risk değil, **kesin** kayıp."
       }
      ]
     },
     {
      "id": "nerede",
-     "title": "Birikimi nerede tutmalı?",
-     "tag": "Öğren",
-     "mins": 5,
+     "title": "Birikim nerede dursun?",
+     "tag": "Yap",
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Risk: sonucun dağılması",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🎢",
-         "t": "Riskli",
-         "items": [
-          "Bir yıl +%40",
-          "Ertesi yıl −%30"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Risk ne demek?",
+       "beats": [
+        {
+         "b": "İki yatırım, ikisi de ortalama aynı büyüsün. Biri düz gidiyor, öteki bir yıl **+%40**, ertesi yıl **−%30**. **Risk**, sonucun ne kadar savrulduğudur.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 50,
+           "y": 200,
+           "x2": 430,
+           "y2": 130,
+           "c": "#5f9f68",
+           "w": 6
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 50,
+           "y": 200,
+           "x2": 140,
+           "y2": 90,
+           "c": "#c0392b",
+           "w": 5
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 140,
+           "y": 90,
+           "x2": 230,
+           "y2": 210,
+           "c": "#c0392b",
+           "w": 5
+          },
+          "d": {
+           "k": "cizgi",
+           "x": 230,
+           "y": 210,
+           "x2": 330,
+           "y2": 70,
+           "c": "#c0392b",
+           "w": 5
+          },
+          "e": {
+           "k": "cizgi",
+           "x": 330,
+           "y": 70,
+           "x2": 430,
+           "y2": 130,
+           "c": "#c0392b",
+           "w": 5
+          }
+         }
         },
-        "r": {
-         "e": "🚶",
-         "t": "Az riskli",
-         "items": [
-          "Her yıl +%5 civarı"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Risk yalnız “kaybeder miyim” sorusu değildir: sonucun beklenenden ne kadar **farklı çıkabileceğidir**."
-      },
-      {
-       "t": "info",
-       "h": "Çeşitlendirme",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🥚",
-         "t": "Tek şirket",
-         "items": [
-          "Bir kötü haber birikimi siler"
-         ],
-         "tone": "bad"
+        {
+         "b": "Savrulma, **ne zaman** lazım olduğuna göre iyi ya da kötüdür. 20 yılın varsa bekler, toparlanır. Üç ay sonra lazımsa tam çukurda satmak zorunda kalabilirsin.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 90,
+           "w": 170,
+           "h": 54,
+           "t": "yakında lazım"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 220,
+           "y": 90,
+           "x2": 285,
+           "y2": 90
+          },
+          "r1": {
+           "k": "kutu",
+           "x": 375,
+           "y": 90,
+           "w": 160,
+           "h": 54,
+           "t": "az savrulan",
+           "c": "#dcefdf"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 130,
+           "y": 190,
+           "w": 170,
+           "h": 54,
+           "t": "20 yıl sonra"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 220,
+           "y": 190,
+           "x2": 285,
+           "y2": 190
+          },
+          "r2": {
+           "k": "kutu",
+           "x": 375,
+           "y": 190,
+           "w": 160,
+           "h": 54,
+           "t": "savrulsa da olur",
+           "c": "#f2d9a8"
+          }
+         },
+         "yeni": 1
         },
-        "r": {
-         "e": "🧺",
-         "t": "Yüzlerce şirket",
-         "items": [
-          "Biri batsa da sen batmazsın"
-         ],
-         "tone": "good"
+        {
+         "b": "Tek bir şirketin hissesi batabilir. Yüzlerce şirkete bölünen bir **fonda** biri batınca fark etmezsin. Riski azaltmanın en ucuz yolu **bölmek**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 90,
+           "h": 90,
+           "t": "tek\nşirket",
+           "c": "#f6d9cf"
+          },
+          "f0": {
+           "k": "kutu",
+           "x": 290,
+           "y": 100,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f1": {
+           "k": "kutu",
+           "x": 324,
+           "y": 100,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f2": {
+           "k": "kutu",
+           "x": 358,
+           "y": 100,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f3": {
+           "k": "kutu",
+           "x": 392,
+           "y": 100,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f4": {
+           "k": "kutu",
+           "x": 426,
+           "y": 100,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f5": {
+           "k": "kutu",
+           "x": 290,
+           "y": 134,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f6": {
+           "k": "kutu",
+           "x": 324,
+           "y": 134,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f7": {
+           "k": "kutu",
+           "x": 358,
+           "y": 134,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f8": {
+           "k": "kutu",
+           "x": 392,
+           "y": 134,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f9": {
+           "k": "kutu",
+           "x": 426,
+           "y": 134,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f10": {
+           "k": "kutu",
+           "x": 290,
+           "y": 168,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f11": {
+           "k": "kutu",
+           "x": 324,
+           "y": 168,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f12": {
+           "k": "kutu",
+           "x": 358,
+           "y": 168,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f13": {
+           "k": "kutu",
+           "x": 392,
+           "y": 168,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          },
+          "f14": {
+           "k": "kutu",
+           "x": 426,
+           "y": 168,
+           "w": 28,
+           "h": 28,
+           "c": "#dcefdf"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Birikimi birçok yere yaymaya **çeşitlendirme** denir. Şimdi 100.000 ₺’yi sen dağıt, 500 olası on yılı gör."
+       ]
       },
       {
        "t": "mnspread",
-       "h": "Önce gör",
-       "b": "Başlangıçta paranın hepsi tek bir şirketin hissesinde. Kırmızı çubuklar, 10 yıl sonra başlangıçtan az paranın kaldığı gidişatlar. Kaydırıcılarla dağılımı değiştir, grafiğin nasıl toplandığına bak.",
+       "h": "Hepsi tek hissede",
+       "b": "Kırmızı çubuklar: 10 yıl sonra başlangıçtan **az** paranın kaldığı gidişatlar. Dağılımı değiştir, kırmızılara bak.",
        "start": {
         "one": 100
        },
@@ -1453,8 +2071,8 @@
       },
       {
        "t": "mnspread",
-       "h": "Emeklilik için 10 yıl",
-       "b": "Hedef: en kötü %10’luk durumda bile en az **90.000 ₺** kalsın, ortanca en az **140.000 ₺** olsun.",
+       "h": "10 yıllık para",
+       "b": "En kötü %10’luk durumda bile **90.000 ₺** kalsın, ortada **140.000 ₺** olsun.",
        "start": {
         "one": 100
        },
@@ -1470,8 +2088,8 @@
       },
       {
        "t": "mnspread",
-       "h": "Ev peşinatı için 3 yıl",
-       "b": "Bu para 3 yıl sonra peşinat olacak. Hedef: en kötü %10’luk durumda en az **94.000 ₺**, ortanca en az **105.000 ₺**.",
+       "h": "3 yıl sonra ev peşinatı",
+       "b": "Süre kısa. En kötü %10’luk durumda en az **94.000 ₺**, ortada **105.000 ₺** olsun.",
        "start": {
         "idx": 100
        },
@@ -1487,280 +2105,324 @@
        "ex": "Üç yılda piyasanın kötü bir dönemi toparlanmaya vakit bulamayabilir. Yakın tarihte lazım olan para çoğunlukla değeri az oynayan yerde durur; uzak tarihteki para dalgalanmayı göze alabilir."
       },
       {
-       "t": "match",
-       "q": "Amacı, uygun yerle eşleştir.",
-       "pairs": [
-        [
-         "3 ay sonra ödenecek kira depozitosu",
-         "3 aylık vadeli mevduat: o güne kadar dokunmazsın"
-        ],
-        [
-         "Acil durum fonu",
-         "Her gün çekilebilen, değeri az oynayan bir hesap"
-        ],
-        [
-         "20 yıl sonraki emeklilik",
-         "Çeşitlendirilmiş, uzun vadeli yatırım"
-        ],
-        [
-         "Arkadaşın ‘kesin kazandıran’ coin tüyosu",
-         "Kaybetmeyi göze alabileceğin tutar kadar, hiç ya da çok az"
-        ]
+       "t": "mcq",
+       "q": "Elif’in dört parası var. Hangisi hisse fonuna en uygun?",
+       "o": [
+        "20 yıl dokunmayacağı 1.000 ₺’lik aylık birikim",
+        "Üç ay sonra vereceği kira depozitosu",
+        "Kötü gün fonu",
+        "Gelecek yazın tatil parası"
        ],
-       "ex": "Yatırım yerini getiri değil, **paraya ne zaman ihtiyacın olacağı** belirler. Kısa vadeli para oynak bir yerde durmamalı."
+       "a": 0,
+       "sh": 1,
+       "ex": "Ötekilerin tarihi yakın: piyasa o hafta düşükse zararla satar. Yirmi yıl, birkaç kötü yılı atlatmaya yeter."
       }
      ]
     }
    ]
   },
   {
-   "id": "u5",
-   "title": "Bölüm 5: Tuzaklar",
-   "desc": "Paranı en hızlı kaybettiren şeyler hesap hatası değil, ikna teknikleridir.",
+   "id": "u4",
+   "title": "Bölüm 4: Korumak",
+   "desc": "Telefondaki ses ve kolay para",
    "lessons": [
     {
      "id": "dolandirici",
      "title": "Telefondaki ses",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Acele: dolandırıcının ana aracı",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "⏰",
-          "t": "“Hemen yapmazsanız…”"
-         },
-         {
-          "e": "😰",
-          "t": "Panik"
-         },
-         {
-          "e": "🙈",
-          "t": "Düşünmeden işlem"
+       "t": "anlat",
+       "h": "Acele, korku, gizlilik",
+       "beats": [
+        {
+         "b": "Dolandırıcının aracı bilgisayar değil, **duygun**. Önce korkutur: “Hesabınızdan para çekiliyor!”",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 110,
+           "y": 235,
+           "s": 1.25,
+           "c": "#4a4a52",
+           "t": "ses"
+          },
+          "b": {
+           "k": "balon",
+           "x": 160,
+           "y": 74,
+           "t": "Hesabınız\nboşaltılıyor!"
+          },
+          "e": {
+           "k": "kisi",
+           "x": 370,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "yuz": "saskin",
+           "t": "Elif"
+          }
          }
-        ]
-       },
-       "b": "Gerçek bir banka ya da kurum seni dakikalar içinde para göndermeye ya da şifre vermeye zorlamaz."
-      },
-      {
-       "t": "scene",
-       "h": "Bankadan aranıyorsun",
-       "nodes": {
-        "a": {
-         "time": "14:02",
-         "img": "📞",
-         "t": "‘Merhaba, X Bankası güvenlik biriminden arıyorum. Kartınızdan şüpheli bir işlem yapılıyor. Durdurmak için telefonunuza gelen kodu okur musunuz?’ Numara, bankanın gerçek numarası gibi görünüyor.",
-         "o": [
-          {
-           "l": "Kodu okurum, numara bankanın numarası",
-           "bad": "Arayan numara taklit edilebilir. O kod, büyük ihtimalle senin adına yapılan bir işlemin onay kodu."
-          },
-          {
-           "l": "Teşekkür eder, kapatırım; kartın arkasındaki numarayı kendim ararım",
-           "go": "b",
-           "ok": "Altın kural: gelen aramaya bilgi verme. Kapat ve kurumu bildiğin numaradan sen ara."
-          },
-          {
-           "l": "Önce kimlik bilgilerimi doğrulamasını isterim",
-           "bad": "Dolandırıcının elinde zaten adın, TC numaran, hatta kartının son dört hanesi olabilir. Doğru bildiği bilgiler onu gerçek yapmaz."
-          }
-         ]
         },
-        "b": {
-         "time": "14:05",
-         "img": "🏦",
-         "t": "Bankanın kendisi kartında şüpheli bir işlem olmadığını söylüyor. On dakika sonra telefon yine çalıyor: ‘Hesabınız terör soruşturmasına karıştı. Ben savcıyım. Paranızı korumak için güvenli hesaba aktarmanız gerek.’",
-         "o": [
-          {
-           "l": "Korkarım, hemen aktarırım",
-           "bad": "Hiçbir savcı, polis ya da asker telefonla para istemez. ‘Güvenli hesap’ diye bir şey yoktur."
-          },
-          {
-           "l": "Kapatır, aileme ve 155’e haber veririm",
-           "go": "c",
-           "ok": "Devlet kurumları telefonla para ya da şifre istemez. Paniğe kapılınca biriyle konuşmak, büyüyü bozar."
+        {
+         "b": "Sonra **acele** ettirir, ardından yalnız bırakır: “Kapatmayın. Kimseye söylemeyin, soruşturma gizli.”",
+         "a": {
+          "b": {
+           "t": "Kapatmayın!\nKimseye söylemeyin"
           }
-         ]
-        },
-        "c": {
-         "time": "18:30",
-         "img": "💬",
-         "t": "Akşam kuzeninin numarasından mesaj geliyor: ‘Telefonum bozuldu, bu yeni numaram. Acil 8.000 ₺ lazım, yarın veririm, şu IBAN’a atar mısın?’",
-         "o": [
-          {
-           "l": "Kuzenimse yardım ederim, atarım",
-           "bad": "Hesabı ele geçirilmiş ya da taklit edilmiş biri olabilir. IBAN da kuzeninin adına olmayabilir."
-          },
-          {
-           "l": "Kuzenimi bildiğim eski numarasından ararım ya da sesli konuşmak isterim",
-           "go": "end",
-           "ok": "Para isteyen her mesajı ikinci bir kanaldan doğrula: arama, yüz yüze ya da ortak bir tanıdık."
-          }
-         ]
-        }
-       }
-      },
-      {
-       "t": "mcq",
-       "q": "SMS geldi: ‘Kargonuz adres eksikliği nedeniyle bekliyor. 4,90 TL ödeyip adresinizi güncelleyin: [link]’. Gerçekten bir sipariş bekliyorsun. Ne yaparsın?",
-       "o": [
-        "Linke dokunmam; kargo firmasının kendi uygulamasından ya da sitesinden takip numaramla bakarım",
-        "Tutar küçük, ödeyip geçerim",
-        "Linke girip sadece adresimi yazarım, kart bilgisi vermem"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Asıl hedef 4,90 TL değil, o sayfaya gireceğin kart bilgisi ve sonra gelecek ‘3D onay kodu’. Sipariş beklemen tesadüf: bu mesajlar milyonlarca kişiye aynı anda atılır. Kural: mesajdaki linke değil, kendi bildiğin kapıya git."
-      },
-      {
-       "t": "info",
-       "h": "Link yerine kendi yolun",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔗",
-         "t": "Mesajdaki link",
-         "items": [
-          "Sahte sayfa olabilir"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "📲",
-         "t": "Kendi açtığın uygulama",
-         "items": [
-          "Gerçek durumu gösterir"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Mesajla gelen linke değil, kendin açtığın uygulamaya ya da siteye güven."
-      },
-      {
-       "t": "match",
-       "q": "Sinyali, ne anlama geldiğiyle eşleştir.",
-       "pairs": [
-        [
-         "‘Kimseye söylemeyin, soruşturma gizli’",
-         "Seni yardım alabileceğin kişilerden ayırmak"
-        ],
-        [
-         "‘10 dakika içinde yapmazsanız hesabınız kapanır’",
-         "Düşünmene fırsat vermemek"
-        ],
-        [
-         "‘Kodu okuyun, işlemi iptal edelim’",
-         "Senin adına yapılan işlemin onayını almak"
-        ],
-        [
-         "‘Kargonuz gümrükte, 49 ₺ ödeyin’ linki",
-         "Kart bilgilerini çalan sahte sayfa"
-        ]
-       ],
-       "ex": "Gizlilik, acele, kod ve küçük ödeme isteği: dördü de dolandırıcılığın ana malzemeleri."
-      }
-     ]
-    },
-    {
-     "id": "zengin",
-     "title": "Çabuk zengin ol",
-     "tag": "Yap",
-     "mins": 5,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Saadet zinciri",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "👥",
-          "t": "Yeni yatırımcı gelir"
-         },
-         {
-          "e": "💸",
-          "t": "Parası eskilere “kazanç” olur"
-         },
-         {
-          "e": "📣",
-          "t": "Eskiler reklam yapar"
-         },
-         {
-          "e": "💥",
-          "t": "Yeni para durur: çöküş"
          }
-        ]
-       },
-       "b": "Saadet zinciri (Ponzi) ilk girenlere söz verdiği getiriyi **sonradan gelenlerin parasıyla** öder. Son girenler her şeyini kaybeder."
-      },
-      {
-       "t": "scene",
-       "h": "Arkadaşının teklifi",
-       "nodes": {
-        "a": {
-         "time": "",
-         "img": "☕",
-         "t": "Eski bir arkadaşın kahveye çağırıyor. ‘Bir platform var, ayda %15 kazandırıyor. Ben 3 aydır içindeyim, al bak ekran görüntüleri. Sen de 20.000 ile gir, birini getirirsen ekstra prim.’",
-         "o": [
-          {
-           "l": "Arkadaşım kazanıyor, güveniyorum, girerim",
-           "bad": "Arkadaşın büyük ihtimalle samimi; o da kandırılmış olabilir. Ayda %15, yılda %435 eder: böyle bir getiri gerçek bir işten çıkmaz."
+        },
+        {
+         "b": "Gerçek banka, polis ya da savcı telefonda **şifre, kod, para** istemez. Numara gerçek görünebilir; taklit edilir. Kapat, kartın arkasındaki numarayı **sen** ara.",
+         "a": {
+          "b": null,
+          "a": {
+           "o": 0.35
           },
-          {
-           "l": "Paranın neyle kazanıldığını ve şirketin lisansı olup olmadığını sorarım",
-           "go": "b",
-           "ok": "Gerçek bir yatırım, getirinin nereden geldiğini açıklayabilir ve denetlenen bir kurumun kaydında görünür."
-          },
-          {
-           "l": "Az bir parayla deneyip bakarım",
-           "bad": "Zincirler küçük yatırımlara ilk aylarda bilerek kazandırır. Güveni kazanınca daha büyük para istenir."
+          "y": {
+           "k": "yazi",
+           "x": 230,
+           "y": 90,
+           "t": "kapat, sen ara",
+           "z1": 22,
+           "c": "#2f7d43"
           }
-         ]
-        },
-        "b": {
-         "time": "",
-         "img": "🤔",
-         "t": "‘Yapay zekâ ile arbitraj yapıyorlar, detayları gizli. Lisans meselesine takılma, yurt dışı şirketi. Ama acele et, kontenjan doluyor.’",
-         "o": [
-          {
-           "l": "Yurt dışındaysa daha güvenilirdir, girerim",
-           "bad": "Yurt dışı ve lisanssız, sorun çıkınca paranı arayabileceğin hiçbir merci olmadığı anlamına gelir."
-          },
-          {
-           "l": "Teşekkür eder, girmem; arkadaşıma da işaretleri anlatırım",
-           "go": "end",
-           "ok": "Gizli yöntem, lisans yok, aciliyet, yeni üye getirme primi: dört sinyal birden. Arkadaşını da kaybetmeden uyarmak, onun parasını da kurtarabilir."
-          }
-         ]
-        }
-       }
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Bir yatırımın lisanslı olup olmadığını denetleyici kurumun sitesinden kontrol edebilirsin.",
-         "v": true,
-         "ex": "Türkiye’de sermaye piyasası kuruluşlarının listesini SPK yayımlar. Listede yoksa ‘yatırım kuruluşu’ değildir."
-        },
-        {
-         "s": "Gerçek getiri ekran görüntüleri, sistemin güvenilir olduğunu kanıtlar.",
-         "v": false,
-         "ex": "Ekran görüntüsü çok kolay taklit edilir. Üstelik zincirlerin erken üyeleri gerçekten kazanır; bu sistemi sağlam yapmaz."
-        },
-        {
-         "s": "Yeni üye getirdikçe kazandıran yatırımlar genelde yatırım değil, piramittir.",
-         "v": true,
-         "ex": "Gelir ürünün kendisinden değil yeni katılımdan geliyorsa, sistem büyümeyi durdurduğu gün çöker."
+         }
         }
        ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Telefonuna düşenler",
+       "b": "Hepsi aynı gün geldi. Hangisi gerçek, hangisi tuzak?",
+       "bins": [
+        {
+         "k": "ok",
+         "n": "Gerçek olabilir"
+        },
+        {
+         "k": "bad",
+         "n": "Tuzak"
+        }
+       ],
+       "items": [
+        {
+         "i": "💬",
+         "t": "“Kargonuz adres eksikliğinden bekliyor. 4,90 ₺ ödeyin: kargo-tr-odeme.co”",
+         "a": "bad",
+         "ex": "Amaç 4,90 değil, girdiğin kart bilgisi. Kargoyu firmanın kendi uygulamasından, takip numaranla sor."
+        },
+        {
+         "i": "💬",
+         "t": "“1.250 ₺ harcama yapıldı. İşlem size ait değilse kartınızın arkasındaki numarayı arayın.”",
+         "a": "ok",
+         "ex": "Link yok, kod istemiyor, seni kendi bildiğin numaraya yönlendiriyor. Yine de mesajdan değil, kartın arkasından ara."
+        },
+        {
+         "i": "📞",
+         "t": "“Savcılıktan arıyorum, adınıza hesap açılmış. Paranızı güvenli hesaba aktarın.”",
+         "a": "bad",
+         "ex": "“Güvenli hesap” diye bir şey yoktur. Devlet kimseden para aktarmasını istemez."
+        },
+        {
+         "i": "💬",
+         "t": "“Onay kodunuz 481 902. Bu kodu kimseyle paylaşmayın.” (Az önce alışveriş yaptın.)",
+         "a": "ok",
+         "ex": "Kendi başlattığın işlemin kodu. Hiçbir şey yapmadan gelirse biri şifreni bulmuş demektir: şifreni değiştir."
+        },
+        {
+         "i": "🟢",
+         "t": "Kuzeninin yeni numarasından: “Telefonum bozuldu, acil 8.000 ₺ lazım, akşam veririm.”",
+         "a": "bad",
+         "ex": "Eski numarasından ara ya da yalnız onun bileceği bir şey sor. Sesli mesaj da kanıt değil: ses taklit edilebiliyor."
+        },
+        {
+         "i": "🛒",
+         "t": "İlandaki satıcı: “Kapora gönderin, başkası bakıyor, size ayırayım.” Fiyat piyasanın yarısı.",
+         "a": "bad",
+         "ex": "Ucuz, acele ve kapora: üçü bir arada. Görmediğin mala para gönderme; güvenli ödeme sistemi dışına çıkma."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Çabuk zengin ol",
+       "beats": [
+        {
+         "b": "“Ayda %15 kazandırıyor, bak ben üç aydır alıyorum.” Arkadaşın yalan söylemiyor: ona **gerçekten** ödüyorlar.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "arkadaşın"
+          },
+          "b": {
+           "k": "balon",
+           "x": 170,
+           "y": 74,
+           "t": "Üç aydır\nalıyorum!"
+          },
+          "p": {
+           "k": "para",
+           "x": 250,
+           "y": 230,
+           "n": 4
+          }
+         }
+        },
+        {
+         "b": "Ama ödenen para kazanç değil, **sonradan girenlerin parası**. Yeni giren oldukça döner. Giriş yavaşladığı gün biter; son girenler her şeyini kaybeder. Adı **saadet zinciri**.",
+         "a": {
+          "k": {
+           "k": "kalabalik",
+           "x": 110,
+           "y": 232,
+           "n": 9,
+           "t": "yeni girenler"
+          },
+          "o": {
+           "k": "ok",
+           "x": 190,
+           "y": 190,
+           "x2": 280,
+           "y2": 190,
+           "t": "parası"
+          },
+          "e": {
+           "k": "kalabalik",
+           "x": 360,
+           "y": 232,
+           "n": 4,
+           "t": "eskiler: “kazanç”"
+          },
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Üç işaret: **garanti** yüksek getiri, “birini getir, prim al”, neye yatırıldığının belirsizliği. Şirketin izni var mı, **SPK**’nın listesinden bakılır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 70,
+           "w": 300,
+           "t": "garanti getiri",
+           "c": "#f6d9cf"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 300,
+           "t": "adam getirene prim",
+           "c": "#f6d9cf"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 190,
+           "w": 300,
+           "t": "nasıl kazandığı belirsiz",
+           "c": "#f6d9cf"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Annenin telefonu",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Salı, 14.10",
+         "b": "Annen arıyor, sesi titriyor: “Bankadan arıyorlar, öteki telefonda bekliyor. Kod geldi, okuyayım mı?”",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#7a5a7a",
+           "kad": 1,
+           "sac": "#8a8f96",
+           "yuz": "saskin",
+           "t": "annen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 360,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "sen"
+          }
+         },
+         "o": [
+          [
+           "“Okuma, hemen kapat, ben bankayı arıyorum”",
+           "Kapattı. Karşıdaki iki kez daha aradı, açmadı.",
+           1
+          ],
+          [
+           "“Hangi banka, ne istiyorlar?” diye sorarım",
+           "Anlatırken öteki telefondaki ses bağırdı: “Süreniz doluyor!” Kodun ilk üç hanesini okudu.",
+           1
+          ]
+         ]
+        },
+        {
+         "z": "14.25",
+         "b": "Annen kodu tam okumadığını söylüyor, ama emin değil. Kart bilgilerini de vermiş olabilir.",
+         "o": [
+          [
+           "Yarın bankaya uğrarız",
+           "Akşam 9.400 ₺ çekilmişti.",
+           "son",
+           "Geç kaldı"
+          ],
+          [
+           "Kartın arkasındaki numarayı arayıp kartı kapattırır, şifreyi değiştiririz",
+           "Kart dört dakikada kapandı. Bir deneme reddedilmiş.",
+           "son",
+           "Yetişti"
+          ]
+         ]
+        }
+       ],
+       "ex": "Olduysa utanma, **hemen** davran: kartı kapat, bankaya itiraz et, savcılığa ya da polise başvur. Bugün annenle bir kural koyun: kod soran olursa önce seni arasın."
       }
      ]
     }
