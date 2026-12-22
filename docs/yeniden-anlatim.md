@@ -24,7 +24,8 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | direksiyon | baştan yazıldı (22 Ara): sürücü koltuğundan görünüm, src/mods/surus.js |
 | muzik-grubu | baştan yazıldı (22 Ara): tek grup hikâyesi, düzenleme görevi |
 | para | baştan yazıldı (22 Ara): Türkiye kuralları internetten doğrulandı (oranlar her yılbaşı gözden geçirilmeli) |
-| ilk-yardim, ekmek, sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes, iskambil | sonra: emoji kartı en çok olanlar |
+| ilk-yardim | baştan yazıldı (22 Ara): ERC 2025 kılavuzuna göre; genel `dokun` adımı eklendi |
+| ekmek, sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes, iskambil | sonra: emoji kartı en çok olanlar |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
 
 Bütün kurslarda yapılan: ödevler kaldırıldı.

@@ -1,7 +1,7 @@
 {
  "id": "ilk-yardim",
  "title": "İlk yardım: ilk beş dakika",
- "sub": "Ritimle kalp masajı yap, boğulmada doğru yere bastır, olay yerinde doğru kararları ver.",
+ "sub": "2025 Avrupa kılavuzuna göre: ilk otuz saniye, kalp masajı ritmi, şok cihazını adım adım kullanmak, boğulan bebeğe yardım. Karar senin, saat işliyor.",
  "cat": "saglik",
  "icon": "⛑️",
  "theme": "kirmizi",
@@ -9,285 +9,495 @@
  "flag": true,
  "review": [
   {
-   "k": "Olay yerinde ilk iş",
-   "v": "Önce kendi güvenliğin: trafik, ateş, elektrik. Sonra yaralı."
+   "k": "Cevap vermiyor",
+   "v": "Hemen 112, telefon hoparlörde; bağlanırken nefesine bak."
   },
   {
-   "k": "Kalp masajı ne zaman?",
-   "v": "Bilinç yok ve normal nefes yok: 112’yi ara, hemen bas."
+   "k": "Arada bir hırıltı",
+   "v": "Nefes değildir: masaja başla."
   },
   {
    "k": "Kalp masajı",
-   "v": "Göğsün ortası, dakikada 100–120, 5–6 cm derinlik, her basıdan sonra göğüs tam geri gelsin."
+   "v": "Göğsün ortası, 5–6 cm, dakikada 100–120, her seferinde tam bırak."
   },
   {
-   "k": "Boğulan yetişkin",
-   "v": "Öksürebiliyorsa öksürt. Öksüremiyorsa 5 sırt vuruşu + 5 karın basısı, sırayla."
+   "k": "Bebekte masaj",
+   "v": "5 nefesle başla; göğsü kavra, iki başparmakla bas, üçte bir derinlik."
+  },
+  {
+   "k": "Şok cihazı",
+   "v": "Aç, konuşur. Pedler çapraz, çıplak ve kuru göğse. Şoktan sonra hemen masaj."
+  },
+  {
+   "k": "Boğuluyor, sesi yok",
+   "v": "112 arat; 5 sırt vuruşu, 5 karın basısı. Bebekte karın yerine göğüs."
+  },
+  {
+   "k": "Ağır kanama",
+   "v": "En az 10 dakika kaldırmadan bastır. Durmazsa turnike: yaranın 5–7 cm yukarısı."
   },
   {
    "k": "Yanık",
-   "v": "En az 10, tercihen 20 dakika ılık-serin akan su. Yoğurt, diş macunu, buz yok."
+   "v": "20 dakika serin akan su. Buz, yoğurt, diş macunu yok."
   },
   {
-   "k": "İnme belirtisi",
-   "v": "Yüz kayması, kol düşmesi, konuşma bozukluğu: hemen 112, saati not et."
+   "k": "Nöbet",
+   "v": "Başını koru, tutma, ağzına bir şey koyma, süreyi say. 5 dakikayı geçerse 112."
+  },
+  {
+   "k": "İnme",
+   "v": "Yüz, kol, konuşma. Biri varsa 112 ve başladığı saat. Geçse bile."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Olay yeri",
-   "desc": "İlk saniyelerdeki kararlar, sonraki her şeyi belirler.",
+   "title": "Bölüm 1: Nefes almıyorsa",
+   "desc": "İlk otuz saniye, masaj, yeşil kutu, çocuk",
    "lessons": [
     {
      "id": "guvenlik",
-     "title": "Önce güvenlik, sonra 112",
+     "title": "İlk otuz saniye",
      "tag": "Yap",
-     "mins": 4,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Önce çevreye bak",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🚗",
-          "t": "Trafik"
-         },
-         {
-          "e": "⚡",
-          "t": "Elektrik"
-         },
-         {
-          "e": "🔥",
-          "t": "Yangın"
-         },
-         {
-          "e": "💨",
-          "t": "Gaz"
-         }
-        ]
-       },
-       "b": "Yola koşan, elektriğe dokunan ya da dumanlı odaya giren yardımcı kolayca **ikinci yaralı** olur. İlk bakış yaralıya değil çevreyedir."
-      },
-      {
-       "t": "scene",
-       "h": "Kavşakta kaza",
-       "nodes": {
-        "a": {
-         "time": "0:00",
-         "img": "🏍️",
-         "t": "Kavşakta bir motosikletli devrildi, asfaltta kıpırdamadan yatıyor. Arabalar yanından geçmeye devam ediyor.",
-         "o": [
-          {
-           "l": "Hemen koşup yanına giderim",
-           "bad": "Trafik akarken yola koşan ikinci yaralı olur. Önce ortamı güvenli hâle getir."
-          },
-          {
-           "l": "Arabamı uygun yere çeker, dörtlüleri yakar, trafiğe dikkat ederek yaklaşırım",
-           "go": "b",
-           "ok": "Görünür ol ve trafiği yavaşlat. Yakıt sızıntısı ya da yangın var mı diye de bak."
-          },
-          {
-           "l": "Telefonla uzaktan video çekerim",
-           "bad": "Video, kimsenin hayatını kurtarmaz. 112’yi aramak ve güvenli şekilde yardım etmek kurtarır."
-          }
-         ]
-        },
-        "b": {
-         "time": "0:30",
-         "img": "🧍",
-         "t": "Alan güvenli. Yaralının yanındasın, kaskı başında.",
-         "o": [
-          {
-           "l": "Omzuna hafifçe dokunup yüksek sesle ‘İyi misiniz?’ diye sorarım",
-           "go": "c",
-           "ok": "Bilinç kontrolü: sesle ve hafif dokunuşla."
-          },
-          {
-           "l": "Ayılsın diye omuzlarından sarsarım",
-           "bad": "Sarsmak, boyun omurgası yaralıysa felç bırakabilir."
-          },
-          {
-           "l": "Ağzına biraz su veririm",
-           "bad": "Bilinci bulanık birine ağızdan hiçbir şey verilmez; soluk borusuna kaçar."
-          }
-         ]
-        },
-        "c": {
-         "time": "0:45",
-         "img": "📞",
-         "t": "Cevap vermiyor. Göğsünün inip kalktığını göremiyorsun.",
-         "o": [
-          {
-           "l": "112’yi arar, hoparlöre alırım; yanımdaki birine en yakın OED’yi (şok cihazı) getirmesini söylerim",
-           "go": "d",
-           "ok": "Telefon hoparlörde olsun: elin serbest kalır, görevli seni adım adım yönlendirir."
-          },
-          {
-           "l": "Önce bileğinden nabız ararım",
-           "bad": "Eğitimsiz biri için nabız aramak zaman kaybıdır ve sık yanılır. Ölçüt: bilinç yok ve normal nefes yok."
-          },
-          {
-           "l": "Kimliğine bakıp ailesine haber veririm",
-           "bad": "Şimdi değil. Her dakika önemli."
-          }
-         ]
-        },
-        "d": {
-         "time": "1:10",
-         "img": "🪖",
-         "t": "Kask yüzünü kapatıyor; nefes alıp almadığını göremiyorsun ve kalp masajı gerekebilir.",
-         "o": [
-          {
-           "l": "Biri başını ve boynunu düz tutarken kaskı dikkatle çıkarırız, 10 saniye nefese bakarım",
-           "go": "end",
-           "ok": "Kask, nefes yolunu açmak ya da kalp masajı yapmak gerekiyorsa çıkarılır; yoksa dokunulmaz."
-          },
-          {
-           "l": "Kaskı hiç çıkarmadan ambulansı beklerim",
-           "bad": "Nefes yoksa beklemek ölümcül. Nefes yolu ve kalp masajı her şeyden önce gelir."
-          }
-         ]
-        }
-       },
-       "ex": "Sıra hep aynı: **güvenlik → bilinç → 112 → nefes → masaj.**"
-      },
-      {
-       "t": "order",
-       "q": "112 görevlisine neyi hangi sırayla söylersin?",
-       "items": [
-        "Nerede olduğunu: il, ilçe, sokak, yakındaki bir tabela",
-        "Ne olduğunu: ‘Biri yere yığıldı, nefes almıyor’",
-        "Kaç kişi, durumları nasıl"
-       ],
-       "ex": "Adres en önemli bilgidir: hat kesilse bile ambulans yola çıkabilir. Sonra görevlinin talimatlarını uygula; o söylemeden kapatma."
-      },
-      {
-       "t": "info",
-       "h": "Konumu tarif et",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🏥",
-          "t": "Eczane"
-         },
-         {
-          "e": "🚏",
-          "t": "Durak"
-         },
-         {
-          "e": "🏫",
-          "t": "Okul"
-         },
-         {
-          "e": "📍",
-          "t": "Konum paylaş"
-         }
-        ]
-       },
-       "b": "Ambulans ekipleri tabelalarla yol bulur. Bilmediğin bir yerdeysen göze çarpan bir yerin adını ver."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Neden sen?",
+       "beats": [
         {
-         "s": "112’yi arayınca her şeyi anlattıktan sonra telefonu hemen kapatmalısın.",
-         "v": false,
-         "ex": "Görevli seni kalp masajında, boğulmada adım adım yönlendirebilir. O söyleyene kadar kapatma."
+         "b": "Birinin kalbi durduğunda beyin **3–5 dakika** içinde zarar görmeye başlar. Ambulansın gelmesi çoğu yerde bundan uzun sürer. Aradaki boşluğu ancak **yanındaki** doldurur.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 60,
+           "w": 80,
+           "t": "beyin dayanır",
+           "d": "3–5 dk",
+           "c": "#c0392b"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 140,
+           "w": 80,
+           "t": "ambulans",
+           "d": "8–12 dk",
+           "c": "#8a9aba"
+          }
+         }
         },
         {
-         "s": "Çevrede birden çok kişi varsa birini doğrudan göstererek ‘Sen, 112’yi ara’ demek gerekir.",
-         "v": true,
-         "ex": "Kalabalıkta herkes başkasının aradığını sanır. Birini adıyla ya da işaretle görevlendir."
+         "b": "Doktor olman gerekmez. Bu kursta öğreneceklerin birkaç basit hareket. Yanlış yapmaktan korkup **hiçbir şey yapmamak**, en kötü seçenek.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 240,
+           "y": 226,
+           "s": 1.35
+          },
+          "a": {
+           "k": "kisi",
+           "x": 380,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bu ders bilgi verir; el alışkanlığını ancak **mankenle** kazanırsın. Kızılay ve sertifikalı merkezlerde bir günlük kurslar var.",
+         "a": {
+          "b": {
+           "k": "balon",
+           "x": 380,
+           "y": 70,
+           "t": "Bir gün ayırsam\nyeter"
+          }
+         }
         }
        ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç adım",
+       "beats": [
+        {
+         "b": "**1. Güvenli mi?** Trafik, elektrik, gaz, alev. İkinci yaralı sen olursan ortada yardım eden kalmaz.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 180,
+           "y": 226,
+           "s": 1.35
+          },
+          "a": {
+           "k": "kisi",
+           "x": 400,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 140,
+           "y": 70,
+           "w": 240,
+           "h": 44,
+           "t": "1. etraf güvenli mi?",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**2. Cevap veriyor mu?** Omuzlarına dokun, yüksek sesle seslen: “İyi misin, beni duyuyor musun?”",
+         "a": {
+          "a": {
+           "x": 350
+          },
+          "b": {
+           "k": "balon",
+           "x": 370,
+           "y": 74,
+           "t": "Beni duyuyor\nmusun?"
+          },
+          "k": {
+           "t": "2. cevap veriyor mu?"
+          }
+         }
+        },
+        {
+         "b": "**3. Vermiyorsa hemen 112.** Telefonu **hoparlöre** al, yere koy: iki elin boş kalsın. Hat bağlanırken nefesine bak.",
+         "a": {
+          "b": {
+           "t": "112, hoparlörde"
+          },
+          "k": {
+           "t": "3. hemen 112",
+           "c": "#f6d9cf"
+          }
+         }
+        },
+        {
+         "b": "Eskiden önce nefes, sonra telefon denirdi. 2025’te değişti: cevap vermeyen **herkes** için önce ararsın. Emin değilsen karşıdaki sana yardım eder.",
+         "a": {
+          "b": {
+           "t": "Söyleyin,\nne yapayım?"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Nefese bakmak",
+       "beats": [
+        {
+         "b": "Bir elini alnına koy, öteki elin iki parmağıyla **çenesini kaldır**. Dil arkadan kalkar, hava yolu açılır.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 180,
+           "y": 226,
+           "s": 1.9
+          },
+          "o": {
+           "k": "ok",
+           "x": 100,
+           "y": 120,
+           "x2": 70,
+           "y2": 150,
+           "c": "#b85a00"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 320,
+           "y": 110,
+           "t": "çeneyi kaldır",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Kulağını ağzına yaklaştır, göğsüne bak. **En çok 10 saniye**: göğüs kalkıyor mu, nefes sesi var mı?",
+         "a": {
+          "o": null,
+          "y": {
+           "nefes": 1
+          },
+          "t": {
+           "t": "bak, dinle, hisset\n10 saniye"
+          }
+         }
+        },
+        {
+         "b": "En çok yanılınan yer: kalbi duran kişi ilk dakikalarda **arada bir** hırıltıyla iç çekebilir. Bu nefes **değildir**. Normal değilse kalbi durmuş say.",
+         "a": {
+          "y": {
+           "nefes": 0,
+           "agiz": 1
+          },
+          "t": {
+           "t": "hırıltı ≠ nefes",
+           "c": "#b5483a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Kavşak",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "0:00",
+         "b": "Bir motosikletli devrildi, asfaltta kıpırdamadan yatıyor. Arabalar yanından geçiyor. Kaldırımda on kişi var, herkes bakıyor.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5,
+           "c": "#6b7078"
+          },
+          "y": {
+           "k": "yatan",
+           "x": 150,
+           "y": 226,
+           "s": 1.35,
+           "c": "#c0562c"
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 415,
+           "y": 222,
+           "n": 7,
+           "w": 15
+          }
+         },
+         "o": [
+          [
+           "Hemen koşup yanına giderim",
+           "Bir araba korna çalarak iki karış yanından geçti. Şimdi iki yaralı olabilirdi."
+          ],
+          [
+           "Arabamı geriye çekip dörtlüleri yakar, trafiği yavaşlatırım",
+           "Arabalar yavaşladı. Yanına varman on saniye sürdü."
+          ],
+          [
+           "Biri aramıştır, beklerim",
+           "Herkes öyle düşündü. İki dakika kimse aramadı."
+          ]
+         ]
+        },
+        {
+         "z": "0:20",
+         "b": "Seslendin, cevap yok. Kalabalığa döndün. “Biri 112’yi arasın!” dedin. Kimse kıpırdamadı.",
+         "a": {
+          "a": {
+           "k": "kisi",
+           "x": 315,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen",
+           "tc": "#fff"
+          }
+         },
+         "o": [
+          [
+           "Bir daha, daha yüksek sesle bağırırım",
+           "Birkaç kişi birbirine baktı."
+          ],
+          [
+           "Birini gösteririm: “Mavi ceketli, sen! 112’yi ara, hoparlöre al.”",
+           "Mavi ceketli telefonu çıkardı. Kalabalık çözüldü."
+          ]
+         ]
+        },
+        {
+         "z": "0:35",
+         "b": "Kaskı takılı. Bir adam “kaskı çıkaralım, nefes alsın” diyor. Vizörü kaldırdın: düzenli nefes alıyor.",
+         "a": {
+          "y": {
+           "nefes": 1
+          }
+         },
+         "o": [
+          [
+           "Kaskı çıkarırız",
+           "Boynunda kırık olabilirdi. Neyse ki 112’deki ses durdurdu: “Dokunmayın!”",
+           "son",
+           "Son anda"
+          ],
+          [
+           "Çıkarmayız, başını olduğu gibi tutar, nefesini izleriz",
+           "Ambulans 7 dakikada geldi. Kaskı iki kişi, boynu sabitleyerek çıkardı.",
+           "son",
+           "Doğru karar"
+          ]
+         ]
+        }
+       ],
+       "ex": "Kaskı yalnız nefes **almıyorsa** ve masaj gerekiyorsa çıkarırsın. Kalabalıkta herkes başkasını bekler; tek bir kişiyi **göstererek** görevlendir."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Kalp masajı",
-   "desc": "Kalbi duran birinin hayatta kalma şansı, her dakika masajsız geçtikçe azalır. Ellerin yerini ve ritmi parmağında öğren.",
-   "lessons": [
+    },
     {
      "id": "el",
-     "title": "Kalp masajı: yer ve ritim",
+     "title": "Kalp masajı",
      "tag": "Yap",
-     "mins": 3,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Eller nereye?",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Avuç kökü göğsün ortasına",
-          "s": "göğüs kemiğinin alt yarısı"
-         },
-         {
-          "t": "Öteki el üstüne",
-          "s": "parmaklar kenetli"
-         },
-         {
-          "t": "Kollar dümdüz",
-          "s": "omuzlar ellerin tam üstünde"
+       "t": "anlat",
+       "h": "Elinle pompa ol",
+       "beats": [
+        {
+         "b": "Kalp durunca kan akmaz. Göğse bastığında kalbi kaburgayla omurga arasında **sıkıştırırsın**: kan beyne gider. Bıraktığında kalp yeniden dolar.",
+         "a": {
+          "g": {
+           "k": "govde",
+           "x": 240,
+           "y": 165,
+           "s": 1.1,
+           "el": 1,
+           "bas": 1
+          }
          }
-        ]
-       },
-       "b": "Gücü kollarından değil gövdenden ver."
+        },
+        {
+         "b": "Yer: **göğsün ortası**, göğüs kemiğinin alt yarısı. Bir avucun **kökü**, öteki el üstünde, parmaklar kenetli. Kaburgalara basma.",
+         "a": {
+          "g": {
+           "bas": 0
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 166,
+           "w": 34,
+           "c": "#e07b00"
+          }
+         }
+        },
+        {
+         "b": "Kollar **dümdüz**, omuzların elinin tam üstünde. Kolunla değil, **ağırlığınla** basarsın. Yumuşak yatakta olmaz; yere al.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 240,
+           "y": 226,
+           "s": 1.35
+          },
+          "a": {
+           "k": "kisi",
+           "x": 262,
+           "y": 206,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "r": -16
+          },
+          "o": {
+           "k": "ok",
+           "x": 330,
+           "y": 110,
+           "x2": 330,
+           "y2": 190,
+           "c": "#b85a00",
+           "tx": 60,
+           "t": "ağırlığınla"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Derinlik **5–6 cm**: telefonunun eni kadar. Hız dakikada **100–120**. Her basıştan sonra göğsün **tamamen kalkmasına** izin ver.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 280,
+           "h": 48,
+           "t": "5–6 cm derin",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 145,
+           "w": 280,
+           "h": 48,
+           "t": "dakikada 100–120",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 210,
+           "w": 280,
+           "h": 48,
+           "t": "her seferinde tam bırak",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "spot",
-       "h": "Nereye basarsın?",
-       "b": "Yetişkin göğsünde ellerini koyacağın yere dokun.",
+       "h": "Elin nereye?",
+       "b": "Yetişkin göğsünde avucunun kökünü koyacağın yere dokun.",
        "fig": "torso",
        "target": [
         100,
         115,
         18
        ],
-       "miss": "Göğsün ortasını hedefle: göğüs kemiğinin alt yarısı, iki meme ucunun ortasına yakın.",
+       "miss": "Göğsün ortası: iki meme ucunun tam arası, göğüs kemiğinin alt yarısı.",
        "ex": "Çok aşağı basarsan (kaburga ucu ve mide) hem etkisiz olur hem iç organlar zarar görür."
-      },
-      {
-       "t": "info",
-       "h": "Hız ve derinlik",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "⏱️",
-          "t": "100–120",
-          "s": "bası / dakika"
-         },
-         {
-          "e": "📏",
-          "t": "5–6 cm",
-          "s": "yetişkinde derinlik"
-         },
-         {
-          "e": "↩️",
-          "t": "Tam geri gelsin",
-          "s": "kalp ancak öyle dolar"
-         }
-        ]
-       },
-       "b": "Tempo için “Stayin’ Alive” şarkısını düşünen çoktur; asıl iş ritmi vücuduna ezberletmek."
       },
       {
        "t": "cpr",
        "h": "Tıkla birlikte bas",
-       "b": "Göğse 30 kez bas. Şimdilik yumuşak bir tık sana eşlik ediyor (110/dk). Göstergedeki iğne yeşilde kalsın. Klavyede boşluk tuşu da olur.",
+       "b": "Göğse 30 kez bas; yumuşak bir tık sana eşlik ediyor. İğne yeşilde kalsın.",
        "n": 30,
        "guide": true,
        "ex": "Gerçekte masaja kollarını kilitleyip tüm vücut ağırlığınla basarak devam edersin."
@@ -295,103 +505,431 @@
       {
        "t": "cpr",
        "h": "Şimdi tıksız",
-       "b": "Aynı ritmi bu sefer kendin tut. 30 bası.",
+       "b": "Aynı ritmi kendin tut. 30 bası.",
        "n": 30,
-       "ex": "Ritim vücuduna yerleşti. Gerçek bir durumda adrenalin seni hızlandırır; 120’yi geçmemeye dikkat et."
+       "ex": "Heyecanlanınca insan hızlanır. Dakikada 120’yi geçince kalp **dolmaya** vakit bulamaz."
+      },
+      {
+       "t": "anlat",
+       "h": "Korkulan şeyler",
+       "beats": [
+        {
+         "b": "Kaburga **kırılabilir**, çatırtı duyabilirsin. Durma. Kaburga iyileşir; duran kalp iyileşmez.",
+         "a": {
+          "g": {
+           "k": "govde",
+           "x": 240,
+           "y": 165,
+           "s": 1.1,
+           "el": 1,
+           "bas": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 400,
+           "y": 80,
+           "t": "çat!",
+           "z1": 26,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "“Ya kalbi çalışıyorsa?” Birkaç bası ciddi zarar vermez, kişi elini iter ya da inler. Kalbi duran birini **beklemek** ise dakikada yüzde 7–10 şans götürür.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 220,
+           "h": 160,
+           "w": 56,
+           "t": "hemen",
+           "c": "#5f9f68"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 185,
+           "y": 220,
+           "h": 112,
+           "w": 56,
+           "t": "4. dakika",
+           "c": "#a8b85a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 280,
+           "y": 220,
+           "h": 66,
+           "w": 56,
+           "t": "7. dakika",
+           "c": "#e0a030"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 375,
+           "y": 220,
+           "h": 22,
+           "w": 56,
+           "t": "10. dakika",
+           "c": "#c0392b"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 34,
+           "t": "müdahalesiz kurtulma şansı",
+           "z1": 17,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yorulursun: iki dakikada ritim bozulur. Yanında biri varsa **iki dakikada bir** değişin. Değişirken en çok birkaç saniye durun.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 240,
+           "y": 226,
+           "s": 1.35
+          },
+          "a": {
+           "k": "kisi",
+           "x": 262,
+           "y": 206,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "r": -16
+          },
+          "b": {
+           "k": "kisi",
+           "x": 400,
+           "y": 226,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "t": "sıradaki"
+          },
+          "s": {
+           "k": "saat",
+           "x": 90,
+           "y": 70,
+           "w": 30,
+           "n": 2,
+           "t": "2 dk"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Masaj yapıyorsun, üçüncü dakikadasın. Yanındaki “dur, bir nefesine bakalım” diyor. Kişi hareketsiz. Ne yaparsın?",
+       "o": [
+        "Durmam; kıpırdarsa ya da cihaz söylerse dururum",
+        "30 saniye durup kontrol ederiz",
+        "Nabzını ararım",
+        "Masajı bırakıp yan yatırırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Her duruşta beyne giden kan sıfırlanır, yeniden yükselmesi 10–15 bası sürer. Uyanan kişi bunu **kendisi** belli eder."
       }
      ]
     },
     {
      "id": "oed",
-     "title": "30’a 2 ve şok cihazı",
-     "tag": "Öğren",
-     "mins": 4,
+     "title": "Yeşil kutu",
+     "tag": "Yap",
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Masaj ve nefes",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🫁",
-         "t": "Eğitimliysen",
-         "items": [
-          "30 bası, 2 nefes"
-         ],
-         "tone": "blue"
+       "t": "anlat",
+       "h": "Kalbi yeniden başlatan şey",
+       "beats": [
+        {
+         "b": "Kalp çoğu zaman durmaz, **titrer**: elektriği karışmıştır, kan pompalayamaz. Masaj zaman kazandırır ama titremeyi düzeltmez.",
+         "a": {
+          "a": {
+           "k": "halka",
+           "x": 150,
+           "y": 130,
+           "w": 46,
+           "h": 10,
+           "c": "#c0392b",
+           "an": "titre"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 330,
+           "y": 130,
+           "t": "titreyen kalp\npompalayamaz",
+           "z1": 19,
+           "c": "#1d1d22"
+          }
+         }
         },
-        "r": {
-         "e": "✊",
-         "t": "Değilsen",
-         "items": [
-          "Sadece masaj",
-          "Durmadan bas"
-         ],
-         "tone": "good"
+        {
+         "b": "Bunu **şok** düzeltir. Kalbi bir an susturur, doğru ritim yeniden başlar. İlk 3–5 dakikada şok alanların yarısından fazlası kurtulabiliyor.",
+         "a": {
+          "a": {
+           "c": "#2f9a3a",
+           "an": "nabiz"
+          },
+          "y": {
+           "t": "şok: sus, baştan",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Havaalanı, AVM, metro ve spor salonlarında duvarda böyle bir kutu olur: **OED** ya da AED. Kutunun rengi değişir, işareti değişmez: **kalp ve şimşek**. Geçtiğin yerlerde gözün arasın.",
+         "g": "ay-oed"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yanlış yapamazsın",
+       "beats": [
+        {
+         "b": "Cihazı açınca **konuşur**, ne yapacağını sırayla söyler. Kalbin ritmini kendi ölçer; gerekmiyorsa düğmeye bassan da şok **vermez**.",
+         "a": {
+          "o": {
+           "k": "oed",
+           "x": 240,
+           "y": 140,
+           "s": 1.7,
+           "ekran": "Pedleri\nyapıştırın"
+          }
+         }
+        },
+        {
+         "b": "İçinde iki yapışkan **ped** var; üstlerinde yeri çizili. Göğüs çıplak ve **kuru** olmalı.",
+         "a": {
+          "g": {
+           "k": "govde",
+           "x": 240,
+           "y": 165,
+           "s": 1.1,
+           "ped1": 1,
+           "ped2": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Cihaz “şok önerilmiyor” derse kötü haber değil, iyi haber de değil: **masaja devam** demektir.",
+         "a": {
+          "o": {
+           "k": "oed",
+           "x": 240,
+           "y": 140,
+           "s": 1.7,
+           "ekran": "Şok önerilmiyor\nmasaja devam"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Metro istasyonu",
+       "a": {
+        "g": {
+         "k": "govde",
+         "x": 170,
+         "y": 160,
+         "s": 1.05,
+         "el": 1,
+         "bas": 1
+        },
+        "o": {
+         "k": "oed",
+         "x": 390,
+         "y": 150,
+         "s": 1.05,
+         "ekran": "kapalı"
         }
        },
-       "b": "Yardım gelene ya da kişi normal nefes alana kadar durma. Nefeste: baş geriye, çene yukarı, burnu kapat, göğüs kalkana kadar üfle."
-      },
-      {
-       "t": "info",
-       "h": "OED’yi herkes kullanabilir",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "💚",
-        "t": "Duvarda “OED” yazan yeşil dolap, üstünde kalp ve şimşek",
-        "s": "cihaz sesle yönlendirir, yalnız gerekiyorsa şok verir"
-       },
-       "b": "Otomatik eksternal defibrilatör, eğitimsiz kişiler için tasarlandı. Kalp ritmini kendisi analiz eder; şok gerekmiyorsa düğme işe yaramaz. Pedler kuru ve çıplak göğse yapışır: ıslaksa kurula, çok kıllıysa setteki tıraş bıçağıyla ped yerlerini tıraş et."
-      },
-      {
-       "t": "order",
-       "q": "OED geldi. Adımları sırala.",
-       "items": [
-        "Cihazı aç ve sesli komutları dinle",
-        "Göğsü açıp kurula, pedleri resimdeki yerlere yapıştır",
-        "Analiz sırasında ‘Kimse dokunmasın’ de",
-        "Şok önerilirse herkesin çekildiğinden emin ol ve düğmeye bas",
-        "Hemen masaja geri dön"
-       ],
-       "ex": "Şoktan sonra cihaz 2 dakika masaj yapmanı ister, sonra yeniden analiz eder."
-      },
-      {
-       "t": "info",
-       "h": "Şok anında",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🙌",
-          "t": "“Kimse dokunmasın!”"
-         },
-         {
-          "e": "⚡",
-          "t": "Şok"
-         },
-         {
-          "e": "✊",
-          "t": "Hemen masaja dön"
-         }
+       "yer": {
+        "ac": [
+         365,
+         171,
+         "Açma düğmesi",
+         24
+        ],
+        "sok": [
+         415,
+         171,
+         "Şok düğmesi",
+         24
+        ],
+        "sag": [
+         137,
+         129,
+         "Sağ köprücük altı",
+         28
+        ],
+        "sol": [
+         211,
+         199,
+         "Sol koltuk altı",
+         28
+        ],
+        "orta": [
+         170,
+         158,
+         "Göğsün ortası",
+         22
+        ],
+        "mide": [
+         170,
+         236,
+         "Karın",
+         22
         ]
        },
-       "b": "Cihaz iki dakikada bir yeniden analiz eder; arada masajı bırakma."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "d": [
         {
-         "s": "Islak ya da kıllı bir göğse ped olduğu gibi yapıştırılabilir.",
-         "v": false,
-         "ex": "Göğsü kurula; çok kıllıysa setteki tıraş bıçağıyla ped yerlerini hızla tıraş et."
+         "b": "Arkadaşın masaj yapıyor. Bir görevli yeşil kutuyu getirdi, yanına koydu. Ekran karanlık.",
+         "hedef": "ac",
+         "son": {
+          "o": {
+           "ekran": "Pedleri\nyapıştırın"
+          }
+         },
+         "ok": "Cihaz konuştu: “Pedleri çıplak göğse yapıştırın.” Masaj bu sırada **sürüyor**.",
+         "yan": {
+          "sok": "Kapalı cihazda bu düğme çalışmaz."
+         }
         },
         {
-         "s": "Masaj sırasında kaburga kırılırsa durmak gerekir.",
-         "v": false,
-         "ex": "Kaburga kırılabilir ve iyileşir. Kalp durmuşken masajı kesmek ise ölümcüldür. Devam et."
+         "b": "Göğsü açtın, teri sildin. Elinde ilk ped: üstündeki resimde **boynun sağ altı** işaretli.",
+         "hedef": "sag",
+         "son": {
+          "g": {
+           "ped1": 1
+          }
+         },
+         "ok": "Kişinin kendi sağı, köprücük kemiğinin altı.",
+         "yan": {
+          "sol": "Bu ikinci pedin yeri.",
+          "orta": "Orada eller var; akım kalbin içinden çapraz geçmeli."
+         }
+        },
+        {
+         "b": "İkinci ped. Akımın **kalbin içinden** geçmesi için birincinin çaprazına gelmeli.",
+         "hedef": "sol",
+         "son": {
+          "g": {
+           "ped2": 1,
+           "el": 0,
+           "bas": 0
+          },
+          "o": {
+           "ekran": "Dokunmayın\nölçüyorum"
+          }
+         },
+         "ok": "Sol koltuk altının altı. Cihaz: “Hastaya dokunmayın, ritim ölçülüyor.” Herkes elini çekti.",
+         "yan": {
+          "orta": "İki ped yan yana kalırsa akım kalbi atlar.",
+          "mide": "Fazla aşağıda: kalp yukarıda kalır."
+         }
+        },
+        {
+         "b": "Cihaz: “**Şok öneriliyor.** Uzak durun.” Sarı düğme yanıp sönüyor. Etrafa baktın: kimse dokunmuyor. Yüksek sesle “çekilin!” dedin.",
+         "hedef": "sok",
+         "a": {
+          "o": {
+           "yanan": 1,
+           "ekran": "ŞOK\nöneriliyor"
+          }
+         },
+         "son": {
+          "o": {
+           "yanan": 0,
+           "ekran": "Masaja\ndevam"
+          }
+         },
+         "ok": "Vücut bir kez sıçradı.",
+         "yan": {
+          "orta": "Şu an dokunan da çarpılır."
+         }
+        },
+        {
+         "b": "Şok verildi. Kişi hâlâ hareketsiz. Cihaz: “Masaja devam edin.”",
+         "hedef": "orta",
+         "son": {
+          "g": {
+           "el": 1,
+           "bas": 1
+          }
+         },
+         "ok": "Hemen, nabız aramadan. Kalp ritmi dönse bile ilk dakikada **zayıftır**; masajla desteklersin. Cihaz iki dakika sonra yeniden ölçer.",
+         "yan": {
+          "sok": "Cihaz söylemeden olmaz; iki dakika sonra yeniden ölçecek."
+         }
+        }
+       ],
+       "ex": "Pedleri sökme, cihazı kapatma: ambulans gelene kadar açık kalır."
+      },
+      {
+       "t": "anlat",
+       "h": "Nefes vermek şart mı?",
+       "beats": [
+        {
+         "b": "Eğitim aldıysan: **30 bası, 2 nefes**. Başı geriye al, burnu kapat, bir saniyelik nefes ver; göğüs kalkmalı.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 130,
+           "w": 170,
+           "h": 80,
+           "t": "30 bası",
+           "c": "#f2d9a8",
+           "z1": 22
+          },
+          "o": {
+           "k": "ok",
+           "x": 245,
+           "y": 130,
+           "x2": 285,
+           "y2": 130
+          },
+          "b": {
+           "k": "kutu",
+           "x": 365,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "2 nefes",
+           "c": "#d5e6f2",
+           "z1": 22
+          }
+         }
+        },
+        {
+         "b": "Bilmiyorsan ya da istemiyorsan: **yalnız masaj**, hiç durmadan. Yetişkinde ilk dakikalarda kanda yeterince oksijen vardır.",
+         "a": {
+          "o": null,
+          "b": null,
+          "a": {
+           "x": 240,
+           "w": 300,
+           "t": "yalnız masaj da olur",
+           "c": "#dcefdf"
+          }
+         }
         }
        ]
       }
@@ -401,173 +939,365 @@
      "id": "bebek",
      "title": "Çocuk ve bebek",
      "tag": "Yap",
-     "mins": 3,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Küçük göğüs, küçük güç",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "👶",
-         "t": "Bebek (1 yaş altı)",
-         "items": [
-          "İki parmak",
-          "Meme çizgisinin hemen altı",
-          "~4 cm"
-         ],
-         "tone": "blue"
+       "t": "anlat",
+       "h": "Onlarda sorun çoğu zaman nefes",
+       "beats": [
+        {
+         "b": "Yetişkinde önce kalp durur. Çocukta ise çoğunlukla önce **nefes** kesilir: boğulma, tıkanma, hastalık. Kalp oksijensiz kaldığı için sonra durur.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 90,
+           "w": 170,
+           "h": 52,
+           "t": "yetişkin"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 220,
+           "y": 90,
+           "x2": 285,
+           "y2": 90
+          },
+          "b": {
+           "k": "kutu",
+           "x": 375,
+           "y": 90,
+           "w": 160,
+           "h": 52,
+           "t": "önce kalp",
+           "c": "#f6d9cf"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 130,
+           "y": 190,
+           "w": 170,
+           "h": 52,
+           "t": "çocuk, bebek"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 220,
+           "y": 190,
+           "x2": 285,
+           "y2": 190
+          },
+          "d": {
+           "k": "kutu",
+           "x": 375,
+           "y": 190,
+           "w": 160,
+           "h": 52,
+           "t": "önce nefes",
+           "c": "#d5e6f2"
+          }
+         }
         },
-        "r": {
-         "e": "🧒",
-         "t": "Çocuk",
-         "items": [
-          "Tek el yetebilir",
-          "~5 cm"
-         ],
-         "tone": "key"
+        {
+         "b": "Bu yüzden masaja **5 nefesle** başlanır. Bebekte ağzını, onun **ağzıyla burnunu birden** kapatacak kadar yay; yalnız yanaklarındaki hava kadar üfle.",
+         "a": {
+          "b": {
+           "k": "bebek",
+           "x": 240,
+           "y": 150,
+           "s": 1.05
+          },
+          "y": {
+           "k": "yazi",
+           "x": 400,
+           "y": 90,
+           "t": "5 nefes",
+           "z1": 24,
+           "c": "#3f6fa8"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Nefes veremiyorsan yine **masaj yap**. 112 hoparlörde sana yol gösterir. Hiçbir şey yapmamaktan her zaman iyidir.",
+         "a": {
+          "y": {
+           "t": "olmuyorsa\nyalnız masaj",
+           "c": "#b85a00"
+          }
+         }
         }
-       },
-       "b": "İkisinde de tempo 100–120. Çocuk ve bebekte masaja 5 kurtarıcı nefesle başlamak önerilir; nefes veremiyorsan yalnız masaj yap."
+       ]
       },
       {
-       "t": "info",
-       "h": "Yalnızsan: hoparlör",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "📱",
-          "t": "Hoparlörde 112"
-         },
-         {
-          "e": "✌️",
-          "t": "Beklemeden masaj"
-         },
-         {
-          "e": "🗣️",
-          "t": "Görevli yönlendirir"
+       "t": "anlat",
+       "h": "Bebekte iki başparmak",
+       "beats": [
+        {
+         "b": "**1 yaş altı:** göğsü iki elinle **kavra**, iki **başparmağın** göğüs kemiğinin alt yarısında. Eski kurslarda “iki parmak” öğretilirdi; başparmaklar daha iyi basar.",
+         "a": {
+          "b": {
+           "k": "bebek",
+           "x": 240,
+           "y": 150,
+           "s": 1.05,
+           "el": 1,
+           "bas": 1
+          }
          }
-        ]
-       },
-       "b": "Hoparlör iki işi aynı anda yaptırır. Telefonun yoksa önce yaklaşık bir dakika masaj yap, sonra yardım çağır."
+        },
+        {
+         "b": "Derinlik göğsün **üçte biri**: bebekte yaklaşık 4 cm. Hız yetişkinle aynı: dakikada 100–120.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 410,
+           "y": 90,
+           "t": "göğsün\nüçte biri",
+           "z1": 20,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**1 yaş üstü:** tek avuç yeter, iri çocukta iki el. Derinlik yine üçte bir, 5 cm kadar. 30 bası, 2 nefes.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 190,
+           "h": 80,
+           "t": "bebek\niki başparmak",
+           "c": "#d5e6f2",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 190,
+           "h": 80,
+           "t": "çocuk\ntek avuç",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "spot",
-       "h": "Bebekte parmak yeri",
-       "b": "İki parmağını koyacağın yere dokun.",
+       "h": "Başparmakların nereye?",
+       "b": "Ellerin göğsü kavradı. İki başparmağının uçları nereye gelecek?",
        "fig": "baby",
        "target": [
         100,
         116,
         14
        ],
-       "miss": "Meme uçlarını birleştiren çizginin tam ortası, hemen altı.",
+       "miss": "Meme uçlarını birleştiren çizginin ortası, hemen altı.",
        "ex": "Kaburga uçlarına ya da karına basma."
       },
       {
        "t": "cpr",
        "h": "Bebek temposu",
-       "b": "Nefes veremediğini varsay: yalnız masaj. Tempo aynı: dakikada 100–120. 30 bası. Bebekte iki parmakla, göğsün üçte biri kadar.",
+       "b": "İki başparmakla 30 bası. Tempo aynı: 100–120.",
        "n": 30,
-       "ex": "Bebekte de ritim değişmez; değişen kuvvet ve el."
+       "ex": "Değişen yalnız kuvvet ve el. Her basıdan sonra göğüs tamamen kalksın.",
+       "fig": "baby"
+      },
+      {
+       "t": "mcq",
+       "q": "Parkta 3 yaşında bir çocuk cansız yatıyor, normal nefes almıyor. Yalnızsın, telefonun var. İlk dakikan nasıl geçer?",
+       "o": [
+        "112’yi hoparlöre alır, 5 nefes verir, masaja başlarım",
+        "Kucaklayıp hastaneye koşarım",
+        "Önce ailesini bulurum",
+        "OED aramaya giderim, sonra masaja başlarım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Koşarken masaj yapılamaz; beyin o dakikalarda oksijensiz kalır. Yalnızken 112 ve masaj, cihaz aramaktan önce gelir."
       }
      ]
     }
    ]
   },
   {
-   "id": "u3",
-   "title": "Bölüm 3: Boğulma",
-   "desc": "Bir lokma, bir şeker, bir oyuncak parçası. Dakikalar içinde ne yapacağını bil.",
+   "id": "u2",
+   "title": "Bölüm 2: Evde en çok olanlar",
+   "desc": "Boğulma, kanama, yanık",
    "lessons": [
     {
      "id": "bogulma",
-     "title": "Boğulma: yetişkin ve bebek",
+     "title": "Boğazına kaçtı",
      "tag": "Yap",
-     "mins": 4,
+     "mins": 8,
      "steps": [
       {
-       "t": "scene",
-       "h": "Yan masa",
-       "nodes": {
-        "a": {
-         "img": "🍽️",
-         "t": "Yan masadaki adam aniden boğazını tutuyor, yüzü kızarmış, sert sert öksürüyor.",
-         "o": [
-          {
-           "l": "Hemen sırtına vurmaya başlarım",
-           "bad": "Güçlü öksürebiliyorsa en etkili yöntem kendi öksürüğüdür. Vurmak cismi daha derine itebilir."
+       "t": "anlat",
+       "h": "Öksürüyorsa bırak öksürsün",
+       "beats": [
+        {
+         "b": "Yan masadaki adam boğazını tuttu, kıpkırmızı, **gürültüyle** öksürüyor. Hava giriyor demektir. Öksürük, senin vurabileceğinden daha güçlüdür.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
           },
-          {
-           "l": "Yanında kalır, öksürmeye devam etmesini söylerim",
-           "go": "b",
-           "ok": "Öksürük, tıkanıklığı açmanın en güçlü yoludur."
+          "a": {
+           "k": "kisi",
+           "x": 200,
+           "y": 226,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "yuz": "saskin"
           },
-          {
-           "l": "Su içirmeye çalışırım",
-           "bad": "Tıkalı boğaza su vermek durumu kötüleştirir."
+          "b": {
+           "k": "balon",
+           "x": 230,
+           "y": 70,
+           "t": "öhö! öhö!"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 340,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen"
           }
-         ]
+         }
         },
-        "b": {
-         "img": "😶",
-         "t": "Öksürüğü zayıfladı. Artık konuşamıyor, ses çıkaramıyor, dudakları morarıyor.",
-         "o": [
-          {
-           "l": "Birine 112’yi aratır, onu öne eğip kürek kemiklerinin arasına avuç içiyle 5 sert vuruş yaparım",
-           "go": "c",
-           "ok": "112 yolda olsun; sen 5 sırt vuruşuna başla. Her biri cismi çıkarabilecek güçte olmalı."
-          },
-          {
-           "l": "Ağzına parmağımı sokup cismi ararım",
-           "bad": "Körlemesine parmak sokmak cismi daha derine iter. Sadece görünen bir cisim alınır."
-          },
-          {
-           "l": "Sırtüstü yatırırım",
-           "bad": "Bilinci yerindeyken ayakta ya da otururken müdahale edilir."
+        {
+         "b": "Vurma, su verme. Yanında kal: “Öksürmeye devam et!”",
+         "a": {
+          "d": {
+           "k": "balon",
+           "x": 350,
+           "y": 70,
+           "t": "Devam et,\nöksür!"
           }
-         ]
+         }
         },
-        "c": {
-         "img": "🫸",
-         "t": "5 sırt vuruşu işe yaramadı.",
-         "o": [
-          {
-           "l": "Arkasına geçip yumruğumu göbeğinin biraz üstüne koyar, içe ve yukarı doğru 5 sert karın basısı yaparım",
-           "go": "d",
-           "ok": "Heimlich manevrası: karın basısı akciğerdeki havayı bir anda iterek cismi fırlatır."
+        {
+         "b": "Tehlikeli olan **sessizliktir**. Ses çıkmıyor, konuşamıyor, dudakları morarıyor: hava yolu tamamen kapandı. Şimdi saniyeler sayılıyor.",
+         "a": {
+          "b": {
+           "t": "…"
           },
-          {
-           "l": "Beklerim, kendiliğinden geçer",
-           "bad": "Tam tıkanmada dakikalar içinde bilinç kaybolur."
+          "d": null,
+          "y": {
+           "k": "yazi",
+           "x": 110,
+           "y": 120,
+           "t": "sessiz!",
+           "z1": 24,
+           "c": "#b5483a"
           }
-         ]
-        },
-        "d": {
-         "img": "🫁",
-         "t": "Lokma hâlâ çıkmadı ve kişi bilincini kaybedip yere kayıyor.",
-         "o": [
-          {
-           "l": "Onu yere yatırır, 112’nin yolda olduğundan emin olur, kalp masajına başlarım",
-           "go": "end",
-           "ok": "Bilinçsiz kişide masaj, göğüs içi basıncıyla cismi yerinden oynatabilir. Her nefes vermeden önce ağza bak."
-          },
-          {
-           "l": "Ayakta tutup karın basısına devam ederim",
-           "bad": "Bilinç kaybolunca kişi düşer ve yaralanır; artık yerde masaj zamanı."
-          }
-         ]
+         }
         }
-       },
-       "ex": "Sıra: **öksürt → 5 sırt vuruşu → 5 karın basısı → sırayla tekrar → bilinç kaybolursa masaj.** Karın basısı yapılan herkes sonra doktora görünmeli. Sırt vuruşuyla başlamak Avrupa ve Türkiye yönergesidir; ABD’deki yönerge yalnız karın basısı öğretir."
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "5 vuruş, 5 bası",
+       "beats": [
+        {
+         "b": "Birine **112’yi arattır**. Yanına geç, bir elinle göğsünden destekle, **öne eğ**. Avucunun köküyle iki kürek kemiğinin arasına **5 sert vuruş**.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 220,
+           "y": 226,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "r": 28,
+           "yuz": "saskin"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 160,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "el": 1
+          },
+          "o": {
+           "k": "ok",
+           "x": 200,
+           "y": 86,
+           "x2": 236,
+           "y2": 120,
+           "c": "#b85a00",
+           "tx": 50,
+           "ty": -16,
+           "t": "5 vuruş"
+          }
+         }
+        },
+        {
+         "b": "Çıkmadıysa arkasına geç, kollarını karnına dola. Yumruğun **göbekle kaburga arasında**. Hızla **içeri ve yukarı** 5 kez çek.",
+         "a": {
+          "a": {
+           "r": 8
+          },
+          "c": {
+           "x": 196,
+           "el": 0
+          },
+          "o": {
+           "k": "ok",
+           "x": 262,
+           "y": 190,
+           "x2": 238,
+           "y2": 150,
+           "c": "#b85a00",
+           "tx": 80,
+           "ty": 24,
+           "t": "içeri ve yukarı"
+          }
+         }
+        },
+        {
+         "b": "Çıkana kadar 5 vuruş, 5 bası… Bilincini kaybederse yere yatır, **kalp masajına** başla. Hamile ve çok iri kişide karın yerine **göğse** bas.",
+         "a": {
+          "o": null,
+          "y": {
+           "k": "yazi",
+           "x": 380,
+           "y": 110,
+           "t": "5 + 5 + 5 …",
+           "z1": 26,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Karın basısı yapılan herkes sonradan **doktora** görünmeli; iç organ zedelenebilir.",
+         "a": {
+          "y": {
+           "t": "sonra doktor",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "spot",
-       "h": "Yumruğun nereye?",
-       "b": "Karın basısında yumruğunun başparmak tarafını koyacağın yere dokun.",
+       "h": "Yumruğun yeri",
+       "b": "Karın basısında yumruğunu koyacağın yere dokun.",
        "fig": "torso",
        "target": [
         100,
@@ -578,434 +1308,1152 @@
        "ex": "Göğüs kemiğinin ucuna basarsan kemik kırılıp iç organa batabilir; göbeğin altına basmak ise etkisizdir."
       },
       {
-       "t": "info",
-       "h": "Özel durumlar",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🤰",
-          "t": "Hamile ya da çok iri",
-          "s": "karın yerine göğüs basısı: ellerini göğüs kemiğinin alt yarısına koy, arkaya bastır"
-         },
-         {
-          "e": "🪑",
-          "t": "Yalnızsan",
-          "s": "yumruğunu karnına koy, sandalye sırtına ya da masa kenarına kendini bastır"
-         }
-        ]
-       },
-       "b": "Karın basısı her bedende yapılamaz; kendine de yapabilirsin."
-      },
-      {
-       "t": "info",
-       "h": "Öksüremeyen bebek",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Kolunun üstüne yüzüstü yatır",
-          "s": "başı gövdeden aşağıda, çenesinden destekle"
-         },
-         {
-          "t": "Kürek kemikleri arasına 5 vuruş",
-          "s": "avuç köküyle"
-         },
-         {
-          "t": "Çevir, göğse 5 bası",
-          "s": "iki parmakla; karın basısı yok"
-         },
-         {
-          "t": "Ağzına bak",
-          "s": "yalnız görünen cismi al, tekrarla"
-         }
-        ]
-       },
-       "b": "Biri bu sırada 112’yi arasın. Bebek bilincini kaybederse kalp masajına geç."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "karar",
+       "h": "Yan masa",
+       "k": "Karar senin",
+       "d": [
         {
-         "s": "Bebeği ayaklarından tutup baş aşağı sallamak boğulmada doğru yöntemdir.",
-         "v": false,
-         "ex": "Sallamak boyuna ve beyne zarar verir. Doğrusu kolunun üstünde, başı aşağıda, sırt vuruşu."
+         "z": "20.10",
+         "b": "Köfte yiyen kadın öksürüyordu. Birden **sesi kesildi**, elleri boğazında, gözleri kocaman.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 200,
+           "y": 226,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "yuz": "saskin"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 350,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen"
+          }
+         },
+         "o": [
+          [
+           "“Öksür!” derim",
+           "Öksüremiyordu. Beş saniye gitti."
+          ],
+          [
+           "Su uzatırım",
+           "Su ağzından geri geldi. Tıkanan yola su girmez."
+          ],
+          [
+           "“112’yi ara!” diye birini gösterir, öne eğip vururum",
+           "Üçüncü vuruşta bir hırıltı geldi, sonra yine sessizlik."
+          ]
+         ]
+        },
+        {
+         "z": "20.11",
+         "b": "Beş vuruş bitti, çıkmadı. Dudakları mor.",
+         "a": {
+          "c": {
+           "x": 172
+          },
+          "a": {
+           "r": 18
+          }
+         },
+         "o": [
+          [
+           "Parmağımı ağzına sokup çıkarmaya çalışırım",
+           "Göremediğin parçayı daha derine ittin."
+          ],
+          [
+           "Arkasına geçer, içeri ve yukarı çekerim",
+           "Dördüncü çekişte bir lokma fırladı. Derin bir nefes, sonra ağlama.",
+           "son",
+           "Kurtuldu"
+          ]
+         ]
+        },
+        {
+         "z": "20.11",
+         "b": "Hâlâ nefes yok, bacakları çözülüyor.",
+         "o": [
+          [
+           "Hemen arkasına geçer, karın basısına başlarım",
+           "İkinci çekişte lokma çıktı.",
+           "son",
+           "Kurtuldu"
+          ],
+          [
+           "Yere yatırır, masaja başlarım",
+           "Masajın basıncı lokmayı yerinden oynattı. Ağzında gördün, aldın; nefes geldi.",
+           "son",
+           "Kurtuldu"
+          ]
+         ]
         }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "title": "Bölüm 4: Kanama, yanık, nöbet, inme",
-   "desc": "Evde ve sokakta en sık karşılaşılan acil durumlar ve en yaygın yanlışlar.",
-   "lessons": [
-    {
-     "id": "kanama",
-     "title": "Kanama ve yanık",
-     "tag": "Yap",
-     "mins": 3,
-     "steps": [
-      {
-       "t": "spot",
-       "h": "Önkolda derin kesik",
-       "b": "Kan akıyor. Elindeki temiz bezle nereye bastırırsın?",
-       "fig": "arm",
-       "target": [
-        100,
-        160,
-        18
        ],
-       "miss": "Bezle doğrudan yaranın üstüne bastır.",
-       "ex": "Doğrudan bası, kanamaların neredeyse hepsini durdurur. Bez kanla dolarsa kaldırma, üstüne yenisini koy ve bastırmaya devam et."
+       "ex": "Göremediğin şeyi **parmakla arama**. Yalnız gördüğünü, tek bir hareketle al."
       },
       {
-       "t": "scene",
-       "h": "Bahçede kaza",
-       "nodes": {
-        "a": {
-         "img": "🩸",
-         "t": "Komşunun bacağına kırık bir tahta parçası saplanmış, etrafından kan sızıyor.",
-         "o": [
-          {
-           "l": "Tahtayı hemen çekip çıkarırım",
-           "bad": "Saplanan cisim tıpa gibi kanamayı tutuyor olabilir. Çıkarmak ani ve ağır kanamaya yol açar."
-          },
-          {
-           "l": "Cismi yerinde bırakır, etrafına bezler koyup sabitler, 112’yi ararım",
-           "go": "end",
-           "ok": "Cismin iki yanından bastırarak ve sararak sabitle, cismin kendisine bastırma."
-          },
-          {
-           "l": "Yarayı alkolle yıkarım",
-           "bad": "Önce kanama ve sabitleme. Temizlik hastanenin işi."
-          }
-         ]
-        }
-       },
-       "ex": "Saplanmış cisim asla çıkarılmaz. Turnike sadece durdurulamayan, hayatı tehdit eden uzuv kanamalarında ve bilen biri tarafından kullanılır."
-      },
-      {
-       "t": "scene",
-       "h": "Mutfakta kaynar su",
-       "nodes": {
-        "a": {
-         "time": "0:00",
-         "img": "♨️",
-         "t": "Çocuk masadaki çay bardağını devirdi; kaynar çay koluna döküldü, ağlıyor, kol kızardı.",
-         "o": [
-          {
-           "l": "Hemen yoğurt ya da diş macunu sürerim",
-           "bad": "En yaygın yanlış. Isıyı içeride hapseder, yarayı kirletir ve doktorun değerlendirmesini zorlaştırır."
-          },
-          {
-           "l": "Kolu ılık-serin akan suyun altına tutarım",
-           "go": "b",
-           "ok": "Akan su yanığın derinleşmesini durdurur."
-          },
-          {
-           "l": "Üstüne buz koyarım",
-           "bad": "Buz damarları büzer, dokuyu dondurur ve yanığı derinleştirir."
-          }
-         ]
-        },
-        "b": {
-         "time": "0:30",
-         "img": "🚰",
-         "t": "Kol suyun altında. Çocuk biraz rahatladı.",
-         "o": [
-          {
-           "l": "Acısı geçince 1–2 dakikada çekerim",
-           "bad": "Acı hemen geçer ama doku ısınmaya devam eder. En az 10, tercihen 20 dakika."
-          },
-          {
-           "l": "En az 10, tercihen 20 dakika suyun altında tutarım; bu sırada bilezik ve saati çıkarırım",
-           "go": "c",
-           "ok": "Şişme başlamadan takılar çıkarılmalı."
-          }
-         ]
-        },
-        "c": {
-         "time": "20:00",
-         "img": "🩹",
-         "t": "20 dakika doldu. Kolda birkaç su kabarcığı oluştu.",
-         "o": [
-          {
-           "l": "Kabarcıkları iğneyle patlatırım",
-           "bad": "Kabarcık, altındaki dokuyu enfeksiyondan koruyan doğal bir örtüdür."
-          },
-          {
-           "l": "Gevşekçe streç film ya da temiz, tüy bırakmayan bir bezle örter, doktora götürürüm",
-           "go": "end",
-           "ok": "Çocuklarda avuç içinden büyük yanıklar, yüz, el, eklem ve genital bölge yanıkları mutlaka doktora."
-          }
-         ]
-        }
-       },
-       "ex": "Yanıkta tek ilaç: **akan su, 20 dakika.** Sonra temiz örtü. Yanan yere yapışmış giysiyi çekme, etrafından kes; yüzük ve saati şişme başlamadan çıkar."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Bebek boğulursa",
+       "beats": [
         {
-         "s": "Yanıkta su toplamış kabarcıkları patlatmak iyileşmeyi hızlandırır.",
-         "v": false,
-         "ex": "Kabarcık, altındaki yarayı mikroptan koruyan doğal bir örtüdür. Patlatma; kendi patlarsa temiz bir pansumanla kapat."
+         "b": "Bebek öksüremez, ağlayamaz, morarır. Kolunun üstüne **yüzüstü** yatır; başı gövdesinden **aşağıda**, çenesinden destekle. Sırtına 5 vuruş.",
+         "a": {
+          "b": {
+           "k": "bebek",
+           "x": 240,
+           "y": 130,
+           "s": 1.2,
+           "arka": 1,
+           "vur": 1
+          }
+         }
         },
         {
-         "s": "Yanığı buzla soğutmak, akan suyla soğutmaktan daha iyidir.",
-         "v": false,
-         "ex": "Buz zaten hasarlı dokuyu dondurup yanığı derinleştirebilir. Doğrusu 20 dakika serin, akan çeşme suyu."
+         "b": "Çıkmazsa sırtüstü dizine al. Göğsünü kavra, iki **başparmağınla** masajdaki yerden 5 **keskin** bası.",
+         "a": {
+          "b": {
+           "k": "bebek",
+           "x": 240,
+           "y": 150,
+           "s": 1.05,
+           "el": 1,
+           "bas": 1,
+           "mor": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bebekte **karna basılmaz**, organları korumasızdır. Ayaklarından tutup sallanmaz. 5 vuruş, 5 bası, çıkana kadar.",
+         "a": {
+          "x": {
+           "k": "carpi",
+           "x": 410,
+           "y": 110,
+           "w": 18
+          },
+          "y": {
+           "k": "yazi",
+           "x": 410,
+           "y": 160,
+           "t": "karna\nbasma",
+           "z1": 18,
+           "c": "#b5483a"
+          }
+         }
         }
        ]
       }
      ]
     },
     {
-     "id": "bayilma",
-     "title": "Bayılma, nöbet, inme",
-     "tag": "Öğren",
-     "mins": 3,
+     "id": "kanama",
+     "title": "Durmayan kan",
+     "tag": "Yap",
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Bayılan birine",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🛌",
-          "t": "Sırtüstü yatır"
-         },
-         {
-          "e": "🦵",
-          "t": "Bacakları kaldır"
-         },
-         {
-          "e": "⏱️",
-          "t": "Çoğu 1–2 dakikada geçer"
+       "t": "anlat",
+       "h": "Ne kadarı tehlikeli?",
+       "beats": [
+        {
+         "b": "Vücutta 5 litre kadar kan var. Bir bardak dökülünce korkutucu görünür ama tehlikeli değildir. **Bir litreyi** geçince işler değişir.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 30,
+           "w": 70,
+           "t": "1 bardak",
+           "d": "korkutur",
+           "c": "#e0a030"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "1 litre +",
+           "d": "öldürebilir",
+           "c": "#c0392b"
+          }
          }
-        ]
-       },
-       "b": "Bacakları kaldırmak kanı beyne geri gönderir. Geçmezse ya da nefes düzensizse 112."
-      },
-      {
-       "t": "info",
-       "h": "Derlenme pozisyonu neden?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🛌",
-         "t": "Sırtüstü",
-         "items": [
-          "Dil ve kusmuk soluk yolunu tıkayabilir"
-         ],
-         "tone": "bad"
         },
-        "r": {
-         "e": "↪️",
-         "t": "Yan",
-         "items": [
-          "Ağız aşağı bakar",
-          "Sıvı dışarı akar"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Bilinci kapalı ama nefes alan biri yan yatırılır. Amaç: ağzı aşağıda, başı geride, kendi kendine dönmeyen sağlam bir duruş."
-      },
-      {
-       "t": "order",
-       "q": "Bilinci kapalı ama nefes alan birini derlenme (yan) pozisyonuna getir.",
-       "items": [
-        "Yanına diz çök, yakın kolunu dirsekten bükerek yukarı doğru yere koy",
-        "Uzak kolunu göğsünün üstünden getirip elinin tersini yakın yanağına daya",
-        "Uzak bacağının dizini bük, ayağı yerde kalsın",
-        "Bükülü dizden çekerek kişiyi kendine doğru yan çevir",
-        "Başını hafif geriye eğerek nefes yolunu aç, nefesini kontrol etmeye devam et"
-       ],
-       "ex": "Bu pozisyon kusmuğun soluk borusuna kaçmasını önler. Yardım gelene kadar her dakika nefesine bak."
-      },
-      {
-       "t": "scene",
-       "h": "Parkta nöbet",
-       "nodes": {
-        "a": {
-         "time": "0:00",
-         "img": "🌳",
-         "t": "Bankta oturan genç yere düştü, kolları ve bacakları kasılıp gevşiyor.",
-         "o": [
-          {
-           "l": "Dilini yutmasın diye ağzına kaşık ya da cüzdan sokarım",
-           "bad": "Dil yutulmaz. Ağza sokulan cisim dişleri kırar, soluk yolunu tıkar ve parmaklarını ısırtır."
+        {
+         "b": "Gözün ölçüsü: kan **fışkırıyorsa**, giysiyi sırılsıklam ettiyse ya da yerde **gölcük** olduysa beklemeden davran.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 280,
+           "t": "fışkırıyor",
+           "c": "#f6d9cf"
           },
-          {
-           "l": "Kasılmaları durdurmak için kollarını sıkıca tutarım",
-           "bad": "Tutmak nöbeti durdurmaz; kemik ya da kas yaralanmasına yol açar."
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 280,
+           "t": "giysi sırılsıklam",
+           "c": "#f6d9cf"
           },
-          {
-           "l": "Başının altına yumuşak bir şey koyar, çevresindeki sert eşyaları uzaklaştırır, saati not ederim",
-           "go": "b",
-           "ok": "Koru, kısıtlama, zamanı tut."
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 280,
+           "t": "yerde gölcük",
+           "c": "#f6d9cf"
           }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İlaç tek: **doğrudan bası**. Temiz bir bez, yoksa tişörtün, yoksa elin. Yaranın tam üstüne, var gücünle.",
+         "a": {
+          "k": {
+           "k": "kolu",
+           "x": 240,
+           "y": 140,
+           "bez": 1,
+           "bas": 1,
+           "kan": 0
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "basi",
+       "h": "Bırakma",
+       "b": "Bir cam kesiği, kan akıyor. Bastır ve **hiç kaldırmadan** tut.",
+       "sn": 14,
+       "ex": "Ekranda 14 saniyeydi; gerçekte **en az 10 dakika**. “Durdu mu?” diye bakmak pıhtıyı koparır. Bez dolarsa kaldırma, **üstüne** yenisini koy."
+      },
+      {
+       "t": "anlat",
+       "h": "Bası yetmezse: turnike",
+       "beats": [
+        {
+         "b": "Kolda ya da bacakta kan **basıya rağmen** durmuyorsa turnike. Yaranın 5–7 cm **yukarısına**, eklemin üstüne değil.",
+         "a": {
+          "k": {
+           "k": "kolu",
+           "x": 240,
+           "y": 130,
+           "turnike": 1,
+           "kan": 0.3
+          }
+         }
+        },
+        {
+         "b": "Kan durana kadar sık. **Çok acır**; bu doğru yapıldığını gösterir. Saati yaz ve bir daha **gevşetme**; onu hekim çözer.",
+         "a": {
+          "k": {
+           "kan": 0
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "saat: 14.20",
+           "z1": 22,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Hazır turnike yoksa bastırmaya devam et. İp, kablo gibi **ince** şeyler dokuyu keser, kanı da durdurmaz.",
+         "a": {
+          "k": {
+           "turnike": 0,
+           "bez": 1,
+           "bas": 1
+          },
+          "y": {
+           "t": "yoksa bası",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Komşunun bacağına kırık bir dal saplanmış, etrafından kan sızıyor. Ne yaparsın?",
+       "o": [
+        "Dalı yerinde bırakır, iki yanından bezle bastırırım",
+        "Dalı hızla çıkarıp üstüne bastırırım",
+        "Dalın üstünden bastırırım",
+        "Hareket etmesin diye dalı kısaltırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Saplanan cisim **tıpa** gibidir; çıkınca kan boşalır. İki yanını destekleyip kıpırdamasını önle, onu hastanede çıkarırlar."
+      },
+      {
+       "t": "anlat",
+       "h": "Burun kanaması",
+       "beats": [
+        {
+         "b": "Herkes başını **geriye** atar. Yanlış: kan boğaza akar, mideyi bulandırır.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "r": -14
+          },
+          "x": {
+           "k": "carpi",
+           "x": 170,
+           "y": 60,
+           "w": 14
+          },
+          "b": {
+           "k": "kisi",
+           "x": 340,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "r": 14
+          },
+          "y": {
+           "k": "tik",
+           "x": 350,
+           "y": 60,
+           "w": 14
+          }
+         }
+        },
+        {
+         "b": "**Öne** eğil, burnun **yumuşak** kısmını iki parmakla sık. 10 dakika, bakmadan. 20 dakikada durmazsa ya da kafaya darbe sonrasıysa hastane.",
+         "a": {
+          "yy": {
+           "k": "yazi",
+           "x": 250,
+           "y": 30,
+           "t": "öne eğil, sık, 10 dakika",
+           "z1": 18,
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yanik",
+     "title": "Yanık",
+     "tag": "Yap",
+     "mins": 6,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Isı içeride ilerler",
+       "beats": [
+        {
+         "b": "Kaynar çay döküldü, bardağı çektin. Ama deri hâlâ **sıcak** ve yanık derine doğru ilerliyor. Ocaktan aldığın yumurtanın pişmeyi sürdürmesi gibi.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 40,
+           "w": 90,
+           "t": "ilk an",
+           "c": "#f0a890"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 120,
+           "w": 90,
+           "t": "soğutulmazsa",
+           "c": "#b3261e"
+          }
+         }
+        },
+        {
+         "b": "Tek yapman gereken **soğutmak**: serin, akan musluk suyu, **20 dakika**. Uzun gelir; tam da bu yüzden çoğu kişi iki dakikada bırakır.",
+         "a": {
+          "b": {
+           "h": 48,
+           "t": "20 dk su",
+           "c": "#7db4d6"
+          },
+          "s": {
+           "k": "saat",
+           "x": 430,
+           "y": 80,
+           "w": 30,
+           "n": 4
+          }
+         }
+        },
+        {
+         "b": "**Buz değil:** zarar görmüş dokuyu bir de dondurur. Yoğurt, diş macunu, salça, yağ **hiç değil**: ısıyı içeride tutar, mikrop taşır, hastanede kazınarak temizlenir.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 120,
+           "y": 100,
+           "w": 170,
+           "t": "buz",
+           "c": "#f6d9cf"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 100,
+           "w": 170,
+           "t": "yoğurt",
+           "c": "#f6d9cf"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 120,
+           "y": 180,
+           "w": 170,
+           "t": "diş macunu",
+           "c": "#f6d9cf"
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 350,
+           "y": 180,
+           "w": 170,
+           "t": "yağ, salça",
+           "c": "#f6d9cf"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Çay bardağı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "0:00",
+         "b": "İki yaşındaki yeğenin masadaki çayı üstüne devirdi. Kolu kıpkırmızı, avaz avaz ağlıyor. Kayınvaliden yoğurtla koştu.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 226,
+           "s": 0.75,
+           "c": "#e0a030",
+           "yuz": "uzgun"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 260,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 380,
+           "y": 226,
+           "s": 1.25,
+           "c": "#7a5a7a",
+           "kad": 1,
+           "sac": "#8a8f96",
+           "t": "yoğurtla"
+          }
+         },
+         "o": [
+          [
+           "Yoğurdu sürmesine izin veririm",
+           "Ağlama kesilmedi. Hastanede yoğurdu kazıyarak temizlediler."
+          ],
+          [
+           "Kolunu akan suyun altına götürürüm",
+           "Önce daha çok ağladı, iki dakika sonra sakinleşti."
+          ]
          ]
         },
-        "b": {
-         "time": "2:00",
-         "img": "⏱️",
-         "t": "İki dakika sonra kasılmalar durdu. Bilinci bulanık ama nefes alıyor.",
+        {
+         "z": "0:30",
+         "b": "Üstünde ıslak, sıcak kazak var. Kolun üst kısmında kumaş deriye **yapışmış** gibi.",
+         "a": {
+          "c": null
+         },
          "o": [
-          {
-           "l": "Derlenme pozisyonuna çevirir, yanında kalır, sakinleşene kadar konuşurum",
-           "go": "end",
-           "ok": "Nöbet 5 dakikayı geçerse, art arda gelirse, kişi yaralandıysa ya da ilk nöbetiyse 112’yi ara."
-          },
-          {
-           "l": "Hemen ayağa kaldırıp yürütürüm",
-           "bad": "Nöbet sonrası kafa karışıklığı dakikalar sürer; düşebilir."
-          }
+          [
+           "Kazağı çekip çıkarırım",
+           "Yapışan yerde deri de kalktı. Çığlık attı."
+          ],
+          [
+           "Yapışan yeri bırakır, gerisini keserek çıkarırım",
+           "Sıcak kumaş gitti, yapışan parça yerinde kaldı. Bileziğini de çıkardın; kol şişecek."
+          ]
+         ]
+        },
+        {
+         "z": "5:00",
+         "b": "Beş dakika oldu, ağlama azaldı. Annesi “yeter, üşütecek” diyor.",
+         "o": [
+          [
+           "Suyu kapatırım",
+           "On dakika sonra kabarcıklar iki katına çıkmıştı.",
+           "son",
+           "Erken bırakıldı"
+          ],
+          [
+           "20 dakikayı tamamlar, gövdesini sıcak tutarım",
+           "Kolu suda, gövdesi battaniyede. Sonra **streç filmle** gevşekçe örtüp hastaneye gittiniz.",
+           "son",
+           "Doğru soğutma"
+          ]
          ]
         }
-       },
-       "ex": "Nöbette ağza hiçbir şey konmaz. Bu, en yaygın ve en tehlikeli yanlış."
+       ],
+       "ex": "Hastane şart: bebek ve küçük çocuk, yüz, el, ayak, eklem, genital bölge, avuçtan büyük ya da su toplamış yanık. Kabarcıkları **patlatma**."
       },
       {
-       "t": "match",
-       "q": "İnmeyi 4 adımda kontrol et: her adımı ne yapacağınla eşleştir.",
-       "pairs": [
-        [
-         "Yüz",
-         "Gülümsemesini iste: bir tarafı düşüyor mu?"
-        ],
-        [
-         "Kol",
-         "İki elini öne uzatsın: biri aşağı kayıyor mu?"
-        ],
-        [
-         "Konuşma",
-         "Basit bir cümle tekrarlasın: peltek ya da anlamsız mı?"
-        ],
-        [
-         "Zaman",
-         "Biri bile varsa hemen 112, belirtilerin başladığı saati not et"
-        ]
+       "t": "mcq",
+       "q": "Arkadaşının eli yağla yandı. Bir saat geçmiş, hiç su tutmamış. Şimdi soğutmak işe yarar mı?",
+       "o": [
+        "Evet, ilk üç saatte hâlâ yarar: 20 dakika su",
+        "Hayır, bir saat sonra krem sürmek gerekir",
+        "Yalnız buz yarar artık",
+        "Hayır, sarıp beklemek gerekir"
        ],
-       "ex": "İnmede tedavi ne kadar erken başlarsa beyin o kadar kurtulur. Belirtiler geçse bile hastaneye gidilir."
+       "a": 0,
+       "sh": 1,
+       "ex": "En iyisi hemen; ama ilk **3 saatte** soğutmanın ağrıyı ve derinliği azalttığı gösterilmiş."
       }
      ]
     }
    ]
   },
   {
-   "id": "u5",
-   "title": "Bölüm 5: Gerçek hayat",
-   "desc": "Baştan sona bir müdahale, sonra gerçek bir kursa yazılma zamanı.",
+   "id": "u3",
+   "title": "Bölüm 3: Bilinç",
+   "desc": "Bayılma, nöbet, inme ve baştan sona",
    "lessons": [
     {
-     "id": "sinav",
-     "title": "Baştan sona",
+     "id": "bayilma",
+     "title": "Bayılma, nöbet, inme",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 11,
      "steps": [
       {
-       "t": "scene",
-       "h": "Pazar sabahı",
-       "kicker": "Sınav",
-       "nodes": {
-        "a": {
-         "time": "0:00",
-         "img": "🏠",
-         "t": "Babaannen mutfakta yere yığıldı. Seslendiğinde cevap vermiyor.",
-         "o": [
-          {
-           "l": "Ocağı kapatırım, omzuna dokunup yüksek sesle seslenirim",
-           "go": "b",
-           "ok": "Ortam güvenliği evde de geçerli: ocak, elektrik, kayan zemin."
-          },
-          {
-           "l": "Hemen kolonya getiririm",
-           "bad": "Kolonya ve tokat bilinç getirmez; zaman kaybettirir."
-          }
-         ]
-        },
-        "b": {
-         "time": "0:20",
-         "img": "👂",
-         "t": "Cevap yok. Başını geriye, çenesini yukarı alıp 10 saniye nefesine bakıyorsun: arada bir hırıltılı, düzensiz bir soluk alıyor.",
-         "o": [
-          {
-           "l": "Nefes alıyor, derlenme pozisyonuna çeviririm",
-           "bad": "Arada bir gelen hırıltılı soluk (agonal solunum) normal nefes değildir; kalp durmuş olabilir."
-          },
-          {
-           "l": "Bu normal nefes değil: 112’yi hoparlörde arar, hemen masaja başlarım",
-           "go": "c",
-           "ok": "Agonal solunum, kalp durmasının ilk dakikalarında sık görülür ve çok kişiyi yanıltır."
-          }
-         ]
-        },
-        "c": {
-         "time": "4:00",
-         "img": "💪",
-         "t": "Dört dakikadır masaj yapıyorsun, kolların yanıyor. Kardeşin yanında.",
-         "o": [
-          {
-           "l": "Kardeşime yeri gösterip 2 dakikada bir yer değiştiririz, arada durmayız",
-           "go": "d",
-           "ok": "Yorgunluk masajı yüzeyselleştirir. 2 dakikada bir değişin, değişim birkaç saniyede olsun."
-          },
-          {
-           "l": "Birkaç dakika dinlenirim",
-           "bad": "Masajsız geçen her dakika beyin için kayıptır."
-          }
-         ]
-        },
-        "d": {
-         "time": "9:00",
-         "img": "🚑",
-         "t": "Ambulans ekibi geldi.",
-         "o": [
-          {
-           "l": "Ekip ‘dur’ diyene kadar masaja devam eder, ne olduğunu ve saatini kısaca anlatırım",
-           "go": "end",
-           "ok": "Devir teslim: ne zaman yığıldı, ne zamandır masaj yapılıyor, bilinen hastalıkları ve ilaçları."
-          },
-          {
-           "l": "Kapıyı açmaya koşarım",
-           "bad": "Kapıyı başka biri açsın; masaj kesilmesin."
-          }
-         ]
-        }
-       },
-       "ex": "Bunu yapabilen biri, bir gün bir hayatı gerçekten kurtarabilir."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Gözü kararan",
+       "beats": [
         {
-         "s": "Yere yığılan biri seyrek, hırıltılı ‘iç çekişler’ yapıyorsa nefes alıyor sayılır, masaj gerekmez.",
-         "v": false,
-         "ex": "Bu ‘can çekişme solunumu’ kalp durmasının ilk dakikalarında çok sık görülür ve insanları yanıltır. Normal nefes değilse hemen bas."
+         "b": "Kan bir an beyne az gider: göz kararır, ter basar. Çoğu bayılma **1–2 dakikada** kendiliğinden geçer. Asıl zarar **düşerken** olur.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 226,
+           "s": 1.25,
+           "c": "#8a5a7a",
+           "yuz": "uzgun",
+           "an": "salla"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 300,
+           "y": 120,
+           "t": "göz kararması",
+           "z1": 20,
+           "c": "#1d1d22"
+          }
+         }
         },
         {
-         "s": "Kalbi durmuş mu emin değilsen, masaja başlamak beklemekten daha az risklidir.",
-         "v": true,
-         "ex": "Kalbi çalışan birine birkaç bası nadiren ciddi zarar verir; kalbi durmuş birinde her bekleyen dakika hayatta kalma şansını yaklaşık %7–10 düşürür."
+         "b": "Karardığını hissediyorsan: **otur ya da yat**. Yatamıyorsan bacaklarını çaprazlayıp **sık**, yumruklarını sık. Kaslar kanı yukarı iter, bayılmadan kurtarabilir.",
+         "a": {
+          "y": {
+           "t": "bacak çaprazla\nve sık",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Bayılanı sırtüstü yatır, **bacaklarını kaldır**. Ayağa dikme, yüzüne su çarpma, kolonya koklatma. İki dakikada açılmıyorsa 112.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 230,
+           "y": 226,
+           "s": 1.35,
+           "bacak": 1
+          }
+         },
+         "yeni": 1
         }
        ]
       },
       {
+       "t": "anlat",
+       "h": "Nefes alıyor ama uyanmıyor",
+       "beats": [
+        {
+         "b": "Sırtüstü kalırsa dili geriye düşer ya da kusmuğu nefes borusuna kaçar. Onu **yan** çevirirsin: **derlenme** pozisyonu.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 240,
+           "y": 226,
+           "s": 1.6
+          },
+          "x": {
+           "k": "carpi",
+           "x": 240,
+           "y": 60,
+           "w": 16
+          }
+         }
+        },
+        {
+         "b": "Ağız aşağı bakar, sıvı dışarı akar. Üstteki diz bükülü, gövdeyi destekler; el yanağın altında, başı geride tutar.",
+         "a": {
+          "y": {
+           "yan": 1
+          },
+          "x": null,
+          "t": {
+           "k": "tik",
+           "x": 240,
+           "y": 60,
+           "w": 16
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Yan çevir",
+       "a": {
+        "z2": {
+         "k": "zemin",
+         "x": 240,
+         "y": 226,
+         "z": -5
+        },
+        "y": {
+         "k": "yatan",
+         "x": 240,
+         "y": 226,
+         "s": 1.8
+        },
+        "a": {
+         "k": "kisi",
+         "x": 262,
+         "y": 150,
+         "s": 0.01,
+         "c": "#3f6fa8",
+         "o": 0
+        }
+       },
+       "yer": {
+        "yakin": [
+         168,
+         212,
+         "Sana yakın kol",
+         30
+        ],
+        "el": [
+         254,
+         215,
+         "Uzak el",
+         28
+        ],
+        "diz": [
+         352,
+         204,
+         "Uzak diz",
+         32
+        ],
+        "bas": [
+         114,
+         196,
+         "Baş",
+         30
+        ],
+        "ayak": [
+         424,
+         204,
+         "Ayak",
+         26
+        ]
+       },
+       "d": [
+        {
+         "b": "Komşun koltukta sızmış, uyandıramıyorsun ama **düzenli nefes alıyor**. 112 yolda. Yanına diz çöktün. Döndürünce altında kalacak ne var?",
+         "hedef": "yakin",
+         "ok": "Sana yakın kolunu yana açtın; döndürürken altında kalmaz.",
+         "yan": {
+          "diz": "Önce kollar: yoksa kolu altında ezilir.",
+          "bas": "Başı en son ayarlarsın."
+         }
+        },
+        {
+         "b": "Dönünce yüzü yere çarpmasın. Yanağının altına bir **yastık** lazım.",
+         "hedef": "el",
+         "ok": "Uzak elini getirip yanağına dayadın, tersini. Orada tut.",
+         "yan": {
+          "yakin": "O kol yana açık kalmalı."
+         }
+        },
+        {
+         "b": "Seksen kiloluk adam. Kolunla çevirmek zor; bir **kaldıraç** gerek.",
+         "hedef": "diz",
+         "son": {
+          "y": {
+           "yan": 1
+          }
+         },
+         "ok": "Uzak dizini büküp kendine doğru çektin; gövde kendiliğinden döndü.",
+         "yan": {
+          "ayak": "Ayaktan çekince yalnız kayar.",
+          "yakin": "O koldan çekersen omzu çıkabilir."
+         }
+        },
+        {
+         "b": "Yan yatıyor. Hırıltılı nefes alıyor; hava yolu tam açık değil.",
+         "hedef": "bas",
+         "ok": "Başını hafif geriye aldın, hırıltı kesildi. **Her dakika** nefesine bak; durursa sırtüstü çevir, masaj.",
+         "yan": {
+          "diz": "Diz iyi, gövdeyi tutuyor."
+         }
+        }
+       ],
+       "ex": "Düşme, trafik kazası gibi durumlarda boyun kırığı olabilir: nefesi rahatsa **çevirme**, olduğu gibi tut."
+      },
+      {
+       "t": "karar",
+       "h": "Parkta nöbet",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "0:00",
+         "b": "Bankta oturan genç yere düştü, kolları bacakları kasılıp gevşiyor. Biri “dilini yutacak!” diye kaşık arıyor.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5,
+           "c": "#8fae7a"
+          },
+          "y": {
+           "k": "yatan",
+           "x": 230,
+           "y": 226,
+           "s": 1.35,
+           "an": "titre"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 400,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen"
+          }
+         },
+         "o": [
+          [
+           "Kaşığı ağzına sokmasına izin veririm",
+           "Ön dişi kırıldı. Dil yutulmaz."
+          ],
+          [
+           "Kollarını tutup durdurmaya çalışırım",
+           "Durmadı; omzu incindi."
+          ],
+          [
+           "Başının altına ceketimi koyar, çevresini açar, saate bakarım",
+           "Başı artık taşa çarpmıyordu. 40. saniye."
+          ]
+         ]
+        },
+        {
+         "z": "3:10",
+         "b": "Kasılma durdu. Derin derin nefes alıyor, uyanmıyor.",
+         "a": {
+          "y": {
+           "an": "",
+           "nefes": 1
+          }
+         },
+         "o": [
+          [
+           "Uyandırmak için sarsarım, su içiririm",
+           "Yutamadı, öksürüğe boğuldu.",
+           "son",
+           "Erken davrandın"
+          ],
+          [
+           "Yan çevirir, yanında kalırım",
+           "On dakika sonra gözünü açtı, nerede olduğunu bilmiyordu. Sakin sakin anlattın.",
+           "son",
+           "İyi ki kaldın"
+          ]
+         ]
+        }
+       ],
+       "ex": "112: nöbet **5 dakikayı** geçerse, arka arkaya gelirse, ilk nöbetiyse, hamileyse, suda olduysa ya da yaralandıysa."
+      },
+      {
+       "t": "anlat",
+       "h": "Yüz, kol, konuşma",
+       "beats": [
+        {
+         "b": "**İnme**: beyne giden damar tıkanır ya da yırtılır. Her dakika beyin hücresi ölür. Üç şeye bak. **Yüz**: “Gülümse.” Bir yanı düşüyor mu?",
+         "a": {
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 226,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "yuz": "uzgun"
+          },
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 350,
+           "y": 70,
+           "w": 190,
+           "t": "yüz: gülümse",
+           "c": "#f2d9a8"
+          }
+         }
+        },
+        {
+         "b": "**Kol**: “İki kolunu kaldır.” Biri aşağı kayıyor mu? **Konuşma**: “Bugün hava güzel” desin. Peltek mi, saçma mı?",
+         "a": {
+          "a": {
+           "el": 1
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 190,
+           "t": "kol: ikisini kaldır",
+           "c": "#f2d9a8"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 350,
+           "y": 190,
+           "w": 190,
+           "t": "konuşma: tekrarla",
+           "c": "#f2d9a8"
+          }
+         }
+        },
+        {
+         "b": "Biri bile varsa 112. En son **ne zaman iyi göründüğünü** söyle: damarı açan ilaç ilk 4,5 saatte veriliyor. Geçse bile git; büyük inmenin habercisi olabilir.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 120,
+           "y": 60,
+           "t": "saat kaçta\nbaşladı?",
+           "z1": 19,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Karıştırma: şeker hastası **birden** saçmalıyor, terliyor, titriyorsa şekeri düşmüş olabilir. Uyanık ve yutabiliyorsa şekerli su ya da meyve suyu ver, 10 dakika bekle.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 300,
+           "h": 80,
+           "t": "şekeri düşmüş olabilir\nşekerli içecek",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Baban kahvaltıda çatalını düşürdü, sağ eli tutmuyor, “şey… hani…” deyip duruyor. Beş dakika sonra düzeldi: “İyiyim, geçti.” Ne yaparsın?",
+       "o": [
+        "Geçse de 112’yi arar, başladığı saati söylerim",
+        "Bir saat izlerim, tekrarlarsa giderim",
+        "Aspirin verip yatırırım",
+        "Şekerli su verir, beklerim"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Geçen belirti **geçici inme** olabilir; büyük inme çoğu zaman ilk günlerde gelir. Kanama da olabileceği için aspirin verilmez."
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Pazar sabahı",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "karar",
+       "h": "Babaannen mutfakta",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "09.12",
+         "b": "Bir gürültü duydun. Babaannen mutfakta yerde, ocakta çaydanlık kaynıyor. “Babaanne!” Cevap yok.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 190,
+           "y": 226,
+           "s": 1.35,
+           "c": "#7a5a7a",
+           "sac": "#c9ccd2"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 390,
+           "y": 226,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "sen"
+          }
+         },
+         "o": [
+          [
+           "Kolonya getiririm",
+           "Dolabı ararken bir dakika geçti. Kolonya bilinç getirmez."
+          ],
+          [
+           "Ocağı kapatır, omzuna dokunup seslenirim",
+           "Cevap yok. Telefonu hoparlöre aldın: 1-1-2."
+          ]
+         ]
+        },
+        {
+         "z": "09.13",
+         "b": "Hat çalıyor. Çenesini kaldırdın, göğsüne bakıyorsun. Arada bir **hırıltıyla** iç çekiyor, sonra uzun bir sessizlik.",
+         "a": {
+          "a": {
+           "x": 330
+          },
+          "y": {
+           "agiz": 1
+          }
+         },
+         "o": [
+          [
+           "Nefes alıyor, yan çeviririm",
+           "112’deki ses: “Dakikada kaç kez?” Saydın: iki. “O nefes değil, hemen masaj.”"
+          ],
+          [
+           "Normal nefes değil: masaja başlarım",
+           "112’deki ses: “Doğru. Ben sayıyorum, siz basın.”"
+          ]
+         ]
+        },
+        {
+         "z": "09.15",
+         "b": "İkinci dakika. Kolların titriyor. Kapı açıldı, komşun Selim geldi: “Ne yapayım?”",
+         "a": {
+          "a": {
+           "x": 212,
+           "y": 206,
+           "r": -16,
+           "t": ""
+          },
+          "b": {
+           "k": "kisi",
+           "x": 400,
+           "y": 226,
+           "s": 1.25,
+           "c": "#5a6a42",
+           "t": "Selim"
+          }
+         },
+         "o": [
+          [
+           "“Dur, bir nabzına bakalım”",
+           "On saniye kimse basmadı. 112: “Durmayın!”"
+          ],
+          [
+           "“Kapıyı aç, ambulansı karşıla”",
+           "Kapı açıldı, ama sen yoruldun; basıların yüzeyselleşti."
+          ],
+          [
+           "“Kapıyı açık bırak, sonra yanıma gel, sırayla basalım”",
+           "İki dakikada bir değiştiniz. Ritim hiç bozulmadı."
+          ]
+         ]
+        },
+        {
+         "z": "09.21",
+         "b": "Ambulans ekibi içeri girdi, cihazı bağlıyor.",
+         "a": {
+          "b": {
+           "x": 420
+          }
+         },
+         "o": [
+          [
+           "Hemen çekilirim",
+           "Bir boşluk oldu; görevli “devam!” dedi.",
+           "son",
+           "Devraldılar"
+          ],
+          [
+           "“Bırakın” diyene kadar basarım",
+           "Görevli elini omzuna koydu: “Tamam, bende.” Monitörde bir ritim göründü.",
+           "son",
+           "Devraldılar"
+          ]
+         ]
+        }
+       ],
+       "ex": "Her zaman böyle bitmez. Ama masaj yapılmayan birine göre şansı **iki üç kat** artırdın; bu senin elindeydi."
+      },
+      {
        "t": "cpr",
-       "h": "Son tur",
-       "b": "Ambulans gelene kadar son 30 bası. Ritmini koru.",
+       "h": "Son 30 bası",
+       "b": "Selim’den sıra sana geldi. Ritmi düşürme.",
        "n": 30,
-       "ex": "Bu kursta öğrendiğin ritim, gerçek bir mankende öğreneceklerinin yarısı."
+       "ex": "Bu ritmi mankende de dene. Kızılay’da ya da sertifikalı bir merkezde bir gün, ömür boyu işine yarar."
+      },
+      {
+       "t": "anlat",
+       "h": "Bugün yapabileceklerin",
+       "beats": [
+        {
+         "b": "Annenin, babanın kullandığı **ilaçların** listesini telefonuna yaz. 112 ilk bunu sorar.",
+         "a": {
+          "a": {
+           "k": "belge",
+           "x": 240,
+           "y": 140,
+           "w": 150,
+           "h": 170,
+           "t": "İLAÇLAR",
+           "z1": 16
+          }
+         }
+        },
+        {
+         "b": "Evde ve arabada üç şey olsun: temiz sargı bezi, **turnike**, eldiven. Boş bir ilk yardım çantasından iyidir.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 260,
+           "t": "sargı bezi",
+           "c": "#dcefdf"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 260,
+           "t": "turnike",
+           "c": "#dcefdf"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 260,
+           "t": "eldiven",
+           "c": "#dcefdf"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İşyerinde ve spor salonunda **yeşil kutunun** yerini öğren. Aradığın gün sormaya vaktin olmayacak.",
+         "a": {
+          "o": {
+           "k": "oed",
+           "x": 240,
+           "y": 140,
+           "s": 1.7,
+           "ekran": "buradayım"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       }
      ]
     }

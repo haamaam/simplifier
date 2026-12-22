@@ -130,3 +130,16 @@ R.karar=s=>{let i=0;const L=sahneList(s.d);s.d.forEach(d=>d.g&&imgGet(d.g));
       if(end){cur.xp+=20;cur.done++;upd();ding(1);}
       bar({fb:{ok:true,n:1,t:o[3]||(end?'Böyle bitti':'Bunun üzerine…'),x:fmt(o[1])+(end&&s.ex?'<br><br>'+fmt(s.ex):'')},main:{l:end?'Devam':'Sonra ne oldu?',on:end?next:()=>{i=nx;show();}}});});};
   s._auto=()=>{cur.xp+=20;cur.done++;bar({fb:{ok:true,t:'Tamam'},main:{l:'Devam',on:next}});};show();};
+/* dokun: do a job on a drawing. s.a = actors on the stage (as in anlat), s.yer = {key:[x,y,'name',radius?]} the places that can be touched,
+   s.d = [{b, a?: changes while waiting, hedef: key, son?: changes after the right touch, ok, yan?:{key:text}}]. The text tells the situation,
+   not the action; after two wrong touches the right place is named.                                                                  */
+R.dokun=s=>{let i=0,yan=0,wait=false,hl='',L=[],t0=0;cancelAnimationFrame(raf);const D=[];let c=[{a:s.a,b:''}];s.d.forEach(d=>{c.push({a:d.a||{}});D.push(c.length-1);c.push({a:d.son||{}});});L=sahneList(c);let k=0;
+  stage.innerHTML=`<p class="kicker" id="dkz"></p><h2>${esc(s.h)}</h2><div class="dofw anw"><canvas id="anc" width="480" height="290" role="img" aria-label="${esc(s.h)}: doğru yere dokun" style="cursor:pointer;touch-action:manipulation"></canvas></div><p class="ant" id="dkt" style="min-height:0"></p><p class="note" id="dkm" aria-live="polite"></p>`;
+  const lp=n=>{if(!$('dkt'))return;raf=requestAnimationFrame(lp);const e=Math.max(0,(n-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,L,k,c,Math.min(1,e/0.8),e);
+    const pt=(q,col)=>{const [X,Y,,r]=s.yer[q];x.strokeStyle=col;x.lineWidth=4;x.beginPath();x.arc(X,Y,(r||26)*0.8+Math.sin(e*4)*1.5,0,7);x.stroke();};if(hl)pt(hl,wait?'#2f9a3a':'#c8372d');else if(!wait)for(const q in s.yer){const [X,Y]=s.yer[q];x.globalAlpha=0.55;aE(x,'#fff',X,Y,7);aE(x,'#1d1d22',X,Y,4);x.globalAlpha=1;}};
+  const show=()=>{const d=s.d[i];k=D[i];t0=performance.now();hl='';wait=false;$('dkz').textContent=`Adım ${i+1} / ${s.d.length}`;$('dkt').innerHTML=fmt(d.b);$('dkm').textContent='Noktalardan birine dokun.';bar({main:{l:'Çizime dokun',dis:true,on:()=>{}}});};
+  const tap=q=>{if(wait)return;const d=s.d[i];if(q!==d.hedef){yan++;hl=q;$('dkm').innerHTML=`<b>${esc(s.yer[q][2])}.</b> `+fmt((d.yan||{})[q]||'Şu an gereken bu değil.')+(yan>1?` Aradığın: <b>${esc(s.yer[d.hedef][2])}</b>.`:'');buzz();return;}
+    wait=true;yan=0;hl=q;k=D[i]+1;t0=performance.now();$('dkm').innerHTML='';const son=i===s.d.length-1;ding(1);if(son){cur.tot++;cur.ok++;cur.done++;cur.xp+=20;upd();}
+    bar({fb:{ok:true,t:s.yer[q][2],x:fmt(d.ok)+(son&&s.ex?'<br><br>'+fmt(s.ex):'')},main:{l:son?'Devam':'Sonra?',on:son?next:()=>{i++;show();}}});};
+  $('anc').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*480,Y=(e.clientY-r.top)/r.height*290;let b=null,m=1e9;for(const q in s.yer){const [a,d,,w]=s.yer[q],h=Math.hypot(a-X,d-Y);if(h<(w||34)+8&&h<m){m=h;b=q;}}if(b)tap(b);};
+  s._auto=()=>{while(i<s.d.length-1){tap(s.d[i].hedef);i++;show();}tap(s.d[i].hedef);};show();raf=requestAnimationFrame(lp);};

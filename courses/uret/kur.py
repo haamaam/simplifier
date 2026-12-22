@@ -29,6 +29,13 @@ def karar(h,*d,ex='',k='Karar senin'):
     for v in (q.get('a') or {}).values():
       if v and v.get('k')=='kisi': v['s']=round(v.get('s',1)*1.25,2)
   return dict(t='karar',h=h,k=k,d=list(d),ex=ex)
+def _boy(a):
+  for v in (a or {}).values():
+    if v and v.get('k')=='kisi': v['s']=round(v.get('s',1)*1.25,2)
+  return a
+def dokun(h,a,yer,*d,ex=''):
+  for q in d: _boy(q.get('a'));_boy(q.get('son'))
+  return dict(t='dokun',h=h,a=_boy(a),yer=yer,d=list(d),ex=ex)
 def adimlar(c): return {l['id']:l['steps'] for u in c['units'] for l in u['lessons']}
 def yaz(id,units,**ust):
   c=oku(id);c.update(ust);old=c['units'];out=[]
