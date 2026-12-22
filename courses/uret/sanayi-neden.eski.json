@@ -1,0 +1,392 @@
+{
+ "darbogaz3": {
+  "t": "syflow",
+  "h": "12 kişilik köy",
+  "b": "Köyde 12 kişi var. Bir kısmı eğirsin, bir kısmı dokusun. **Günde en çok kumaşı** çıkaran bölüşümü bul.",
+  "tech": {
+   "spin": 1,
+   "weave": 1
+  },
+  "n": 12,
+  "start": 6,
+  "ex": "9 eğirici, 3 dokumacı: dokumacılar yine de günün bir kısmında iplik bekliyor. 4 eğirici ve 1 dokumacı 5 kişilik bir takım; 12 kişi 5’e tam bölünmüyor."
+ },
+ "darbogaz6": {
+  "t": "syflow",
+  "h": "Uçan mekik geldi",
+  "b": "Aynı 12 kişi. Dokumacılar artık iki kat hızlı. Bölüşümü yeniden ayarla.",
+  "tech": {
+   "spin": 1,
+   "weave": 2
+  },
+  "n": 12,
+  "start": 9,
+  "ex": "Dokuma iki kat hızlandı ama kumaş yalnız 2,25’ten 2,5 topa çıktı. Dokumacılar hâlâ iplik bekliyor. 1760’larda iplik o kadar kıttı ki bir dernek, aynı anda altı iplik eğiren bir makineye ödül koydu."
+ },
+ "jenny3": {
+  "t": "syflow",
+  "h": "Jenny’li atölye",
+  "b": "Eğiriciler jenny kullanıyor, dokumacılar uçan mekikle. 12 kişiyi yeniden böl.",
+  "tech": {
+   "spin": 8,
+   "weave": 2
+  },
+  "n": 12,
+  "start": 10,
+  "ex": "6 eğirici, 6 dokumacı: günde 12 top. Aynı köy, aynı insanlar, beş kat kumaş."
+ },
+ "jenny4": {
+  "t": "syflow",
+  "h": "Fabrikada eğirme",
+  "b": "Artık iplik su gücüyle dönen makinelerde eğiriliyor: bir işçi günde 30 çile. Dokuma hâlâ elde.",
+  "tech": {
+   "spin": 30,
+   "weave": 2
+  },
+  "n": 12,
+  "start": 6,
+  "ex": "Darboğaz yer değiştirdi: 12 kişinin 9’u dokumacı olmalı. İplik fazlası artık dokumacı arıyor."
+ },
+ "jenny6": {
+  "t": "syflow",
+  "h": "Mekanik tezgâh",
+  "b": "Eğirme de dokuma da makinede: mekanik tezgâhlı bir işçi günde 8 top dokur. 12 kişiyi böl.",
+  "tech": {
+   "spin": 30,
+   "weave": 8
+  },
+  "n": 12,
+  "start": 3,
+  "ex": "Günde 45 top: el atölyesinin yaklaşık 20 katı. Her icat bir öncekinin yarattığı darboğaza cevaptı."
+ },
+ "hesap3": {
+  "t": "sycost",
+  "h": "Jenny üç ülkede",
+  "b": "İngiltere’nin hesabı yapılmış. Fransa ve Hindistan için **kazancı ve maliyeti hesapla**, her ülkeyi işaretle.",
+  "mode": "mark",
+  "machine": {
+   "n": "Jenny (24 iğ)",
+   "price": 3000,
+   "life": 10,
+   "save": 70
+  },
+  "lands": [
+   {
+    "n": "İngiltere",
+    "w": 10,
+    "i": 0.05
+   },
+   {
+    "n": "Fransa",
+    "w": 6,
+    "i": 0.06
+   },
+   {
+    "n": "Hindistan",
+    "w": 2.5,
+    "i": 0.1
+   }
+  ],
+  "show": [
+   0
+  ],
+  "ex": "Aynı makine İngiltere’de yılda 250 kâr, Fransa’da 60 zarar, Hindistan’da 425 zarar."
+ },
+ "hesap6": {
+  "t": "estimate",
+  "q": "Fransa’da ücret günde 6, faiz %6. Jenny yılda 70 iş günü kurtarıyor, ömrü 10 yıl. Jenny’nin fiyatı en çok kaç olursa Fransa’da kâr eder?",
+  "min": 1000,
+  "max": 5000,
+  "step": 25,
+  "answer": 2625,
+  "tol": 75,
+  "unit": "birim",
+  "ex": "Kazanç 6 × 70 = 420. Maliyet fiyat × (0,06 + 0,1) = fiyat × 0,16. 420 ÷ 0,16 = 2.625."
+ },
+ "ucuzlama1": {
+  "t": "sycost",
+  "h": "Fransa için ucuzlat",
+  "b": "Kaydırıcıyla jenny’nin fiyatını indir. Fransa’da **kâr ettiği en yüksek fiyatı** bul.",
+  "mode": "price",
+  "land": 1,
+  "machine": {
+   "n": "Jenny (24 iğ)",
+   "price": 3000,
+   "life": 10,
+   "save": 70
+  },
+  "lands": [
+   {
+    "n": "İngiltere",
+    "w": 10,
+    "i": 0.05
+   },
+   {
+    "n": "Fransa",
+    "w": 6,
+    "i": 0.06
+   },
+   {
+    "n": "Hindistan",
+    "w": 2.5,
+    "i": 0.1
+   }
+  ],
+  "min": 1000,
+  "max": 4000,
+  "step": 50,
+  "start": 3500,
+  "ex": "Eşik yaklaşık 2.600. Bu fiyatta İngiltere’de makine çok kârlıydı, Hindistan’da hâlâ zarardı."
+ },
+ "ucuzlama2": {
+  "t": "sycost",
+  "h": "Hindistan için ucuzlat",
+  "b": "Aynı jenny Hindistan’da kaça inerse kâr eder?",
+  "mode": "price",
+  "land": 2,
+  "machine": {
+   "n": "Jenny (24 iğ)",
+   "price": 3000,
+   "life": 10,
+   "save": 70
+  },
+  "lands": [
+   {
+    "n": "İngiltere",
+    "w": 10,
+    "i": 0.05
+   },
+   {
+    "n": "Fransa",
+    "w": 6,
+    "i": 0.06
+   },
+   {
+    "n": "Hindistan",
+    "w": 2.5,
+    "i": 0.1
+   }
+  ],
+  "min": 200,
+  "max": 3000,
+  "step": 25,
+  "start": 2500,
+  "ex": "Eşik 875: o fiyatta kazanç ve maliyet eşit, kâr sıfır. 850’ye inince kâr başlar: bugünkü fiyatın üçte birinden az. Ucuz emek, makineyi uzun süre geri tuttu."
+ },
+ "buhar4": {
+  "t": "systeam",
+  "h": "Beş yere güç",
+  "b": "Her yer için **en ucuz güç kaynağını** seç. Tablodaki rakamlar bir beygirgücünün bir yıllık maliyeti.",
+  "sites": [
+   {
+    "n": "Kuzeydoğu kömür ocağı",
+    "cp": 0.5,
+    "d": "Ocaktan su çekilmeli. Ufak kömür satılamıyor."
+   },
+   {
+    "n": "Cornwall kalay madeni",
+    "cp": 5,
+    "d": "Derin, sulu maden. Kömür gemiyle Galler’den geliyor."
+   },
+   {
+    "n": "Derbyshire vadisinde iplikhane",
+    "cp": 4,
+    "river": 1,
+    "d": "Hızlı akan bir derenin kıyısında."
+   },
+   {
+    "n": "Manchester’da iplikhane",
+    "cp": 3,
+    "d": "Kent içinde, güçlü akarsu yok."
+   },
+   {
+    "n": "Paris’te atölye",
+    "cp": 9,
+    "d": "Kömür uzaktan ve pahalı geliyor."
+   }
+  ],
+  "ex": "Watt’ın ödediği pay dahil: Cornwall’da 19’a karşı Newcomen 25. Kömür ocağında Newcomen 7, Watt 10."
+ },
+ "buhar6": {
+  "t": "estimate",
+  "q": "Cornwall’da bir maden yılda 100 beygirgücü kullanıyor; kömür tonu 5. Newcomen yerine Watt makinesi kurunca Boulton ve Watt’a yılda kaç birim pay ödenir?",
+  "min": 0,
+  "max": 2000,
+  "step": 50,
+  "answer": 500,
+  "tol": 0,
+  "unit": "birim",
+  "ex": "Newcomen beygirgücü başına 4 ton, Watt 1 ton yakar: 3 ton × 5 = 15 birim tasarruf. 100 beygirgücü: 1.500. Üçte biri: 500. Maden yine yılda 1.000 kazanıyor."
+ },
+ "kanal2": {
+  "t": "estimate",
+  "q": "Ocakta kömür tonu 3. Yolla taşıma ton başına 4, kanalla 0,5. Kanal açılınca Manchester’da kömür yüzde kaç ucuzladı?",
+  "min": 0,
+  "max": 100,
+  "step": 5,
+  "answer": 50,
+  "tol": 0,
+  "unit": "%",
+  "ex": "Önce 3 + 4 = 7, sonra 3 + 0,5 = 3,5: yarı fiyat. Gerçekte de Manchester’da kömür fiyatı yaklaşık yarıya indi."
+ },
+ "kanal3": {
+  "t": "systeam",
+  "h": "Kanaldan önce ve sonra",
+  "b": "Aynı iplikhane, aynı kent. Kanal açılmadan önce ve açıldıktan sonra **en ucuz güç** hangisi?",
+  "sites": [
+   {
+    "n": "Manchester, kanaldan önce",
+    "cp": 7,
+    "d": "Kömür yoldan geliyor."
+   },
+   {
+    "n": "Manchester, kanaldan sonra",
+    "cp": 3.5,
+    "d": "Kömür kanaldan geliyor."
+   }
+  ],
+  "ex": "Kömür pahalıyken beygir daha ucuzdu (22’ye karşı Watt 23). Kanal kömürü yarıya indirince Watt 16’ya düştü. Ucuz ulaşım, buharı kentlere getirdi."
+ },
+ "fabrika3": {
+  "t": "fmsort",
+  "q": "Müfettiş olarak, 1836",
+  "b": "Bir pamuk fabrikasının kayıtlarını inceliyorsun. Her kaydı yasaya göre değerlendir.",
+  "bins": [
+   {
+    "k": "ok",
+    "n": "Yasaya uygun"
+   },
+   {
+    "k": "bad",
+    "n": "Yasaya aykırı"
+   }
+  ],
+  "items": [
+   {
+    "i": "🧹",
+    "t": "Mary, 8 yaşında. Günde 6 saat makinelerin altını süpürüyor.",
+    "a": "bad",
+    "ex": "Saat kısa olsa da 9 yaşından küçük çalıştırılamaz."
+   },
+   {
+    "i": "📚",
+    "t": "Tom, 11 yaşında. Günde 9 saat çalışıyor, 2 saat fabrika okuluna gidiyor.",
+    "a": "ok",
+    "ex": "9–13 yaş için günde 9 saat ve okul: tam yasanın istediği."
+   },
+   {
+    "i": "⏰",
+    "t": "Ann, 12 yaşında. Günde 10 saat çalışıyor.",
+    "a": "bad",
+    "ex": "13 yaşından küçükler için sınır günde 9 saat."
+   },
+   {
+    "i": "🧵",
+    "t": "John, 15 yaşında. Gündüz vardiyasında günde 12 saat, haftada 5,5 gün.",
+    "a": "ok",
+    "ex": "13–18 yaş için günde 12, haftada 69 saate kadar izin var: 66 saat yasaya uygun."
+   },
+   {
+    "i": "🌙",
+    "t": "Sarah, 16 yaşında. Gece vardiyasında 8 saat.",
+    "a": "bad",
+    "ex": "Saat kısa ama 18 yaş altına gece çalışması yasak."
+   },
+   {
+    "i": "🪢",
+    "t": "Bir dokumacı, 30 yaşında. Günde 14 saat.",
+    "a": "ok",
+    "ex": "1833 yasası yetişkinleri kapsamıyordu. Kadınlar ve gençler için 10 saat sınırı 1847’de geldi; yetişkin erkekler için daha da sonra."
+   },
+   {
+    "i": "📋",
+    "t": "Peter, 14 yaşında. Günde 11 saat, gündüz.",
+    "a": "ok",
+    "ex": "13–18 yaş: 12 saatin altında, gündüz."
+   },
+   {
+    "i": "🔁",
+    "t": "Jane, 10 yaşında. Hafta içi her gün 9 saat, cumartesi 5 saat.",
+    "a": "bad",
+    "ex": "Günlük sınır tutuyor ama hafta toplamı 45 + 5 = 50 saat: haftalık 48 saati aşıyor."
+   }
+  ],
+  "ex": ""
+ },
+ "fabrika4": {
+  "t": "estimate",
+  "q": "11 yaşında bir çocuk 1836’da haftada 6 gün çalışıyor. Hafta içi 5 gün 9’ar saat çalıştıysa cumartesi en çok kaç saat çalışabilir?",
+  "min": 0,
+  "max": 12,
+  "step": 1,
+  "answer": 3,
+  "tol": 0,
+  "unit": "saat",
+  "ex": "Haftalık sınır 48 saat. 5 × 9 = 45; kalan 3 saat."
+ },
+ "ucret2": {
+  "t": "estimate",
+  "q": "Basit bir örnek: 1780’de bir işçi 100 birim üretiyor, 60’ını ücret olarak alıyor. 1840’ta üretim %46, ücret %12 arttı. Ücretin üretimdeki payı yüzde kaç oldu?",
+  "min": 30,
+  "max": 70,
+  "step": 1,
+  "answer": 46,
+  "tol": 1,
+  "unit": "%",
+  "ex": "Üretim 146, ücret 60 × 1,12 ≈ 67. 67 ÷ 146 ≈ %46. Kalan pay (kâr ve kira) %40’tan %54’e çıktı."
+ },
+ "ucret4": {
+  "t": "fmsort",
+  "q": "1780–1840: kim kazandı?",
+  "b": "Her biri için o dönemde durumu iyileşti mi, kötüleşti mi?",
+  "bins": [
+   {
+    "k": "win",
+    "n": "Kazandı"
+   },
+   {
+    "k": "lose",
+    "n": "Kaybetti"
+   }
+  ],
+  "items": [
+   {
+    "i": "🏭",
+    "t": "Manchester’da iplikhane sahibi",
+    "a": "win",
+    "ex": "Kâr payı büyüdü, kâr yeniden yatırıldı."
+   },
+   {
+    "i": "🪢",
+    "t": "1830’larda Lancashire’da el dokumacısı",
+    "a": "lose",
+    "ex": "Mekanik tezgâh yayılınca ücretleri çöktü."
+   },
+   {
+    "i": "🇮🇳",
+    "t": "Bengal’de el dokumacısı",
+    "a": "lose",
+    "ex": "İngiliz fabrika kumaşı kendi pazarına bile girdi."
+   },
+   {
+    "i": "👕",
+    "t": "Pamuklu kumaş alan sıradan bir aile",
+    "a": "win",
+    "ex": "Pamuklu kumaşın fiyatı katbekat düştü: bir zamanlar lüks olan, sıradan oldu."
+   },
+   {
+    "i": "⛏️",
+    "t": "Kömür ocağı sahibi",
+    "a": "win",
+    "ex": "Buhar makineleri ve kanallar kömüre talebi patlattı."
+   },
+   {
+    "i": "⚙️",
+    "t": "Boulton ve Watt",
+    "a": "win",
+    "ex": "Makine satışı ve kömür tasarrufundan aldıkları pay onları zengin etti."
+   }
+  ],
+  "ex": ""
+ }
+}

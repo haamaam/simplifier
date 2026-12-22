@@ -12,10 +12,13 @@ ok=0
 for n,f,k,a,*c in L:
   if n in K: ok+=1;continue
   got=False
-  for t in info(f,1000):
+  try:R=list(info(f,960))
+  except SystemExit as e: print('BEKLE',n,str(e)[:60]);time.sleep(25);continue
+  for t in R:
     lic=t[2] or '?'
     if not any(q in lic.lower() for q in ('public','cc','no restrictions','pdm')): print('LISANS?',n,lic);break
-    I=Image.open(io.BytesIO(fetch(t[1].get('thumburl') or t[1]['url']))).convert('RGB')
+    try:I=Image.open(io.BytesIO(fetch(t[1].get('thumburl') or t[1]['url']))).convert('RGB')
+    except SystemExit as e: print('BEKLE',n,str(e)[:60]);time.sleep(25);break
     if c and c[0]: w,h=I.size;q=c[0];I=I.crop((int(q[0]*w),int(q[1]*h),int(q[2]*w),int(q[3]*h)))
     if I.width>820: I=I.resize((820,round(820*I.height/I.width)),Image.LANCZOS)
     if I.height>900: I=I.resize((round(900*I.width/I.height),900),Image.LANCZOS)
@@ -23,5 +26,5 @@ for n,f,k,a,*c in L:
     L2='kamu malı' if 'public' in lic.lower() or 'pdm' in lic.lower() or 'restrictions' in lic.lower() else lic.replace('CC BY','CC BY')
     K[n]=dict(k=f'{k} · {L2}',a=a,s=f);got=True;ok+=1;print(n,I.size,L2)
   if not got: print('OLMADI',n,f)
-  json.dump(K,open(G+'kaynak.json','w',encoding='utf-8'),ensure_ascii=False,indent=1);time.sleep(0.8)
+  json.dump(K,open(G+'kaynak.json','w',encoding='utf-8'),ensure_ascii=False,indent=1);time.sleep(3)
 print(ok,'/',len(L))

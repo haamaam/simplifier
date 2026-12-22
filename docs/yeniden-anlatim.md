@@ -18,9 +18,9 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 |---|---|
 | fotograf | bitti (22 Ara), kullanıcı 1–6. dersleri gördü |
 | almanya-1945, kara-veba, buyuk-buhran, drift | baştan yazıldı (22 Ara), kullanıcı henüz görmedi |
-| kahve | baştan yazıldı (22 Ara), kullanıcı henüz görmedi |
+| kahve, sanayi-neden | baştan yazıldı (22 Ara), kullanıcı henüz görmedi |
 | direksiyon, muzik-grubu | sırada: kullanıcının notlarında (#3, #6) kötü dediği kurslar |
-| sanayi-neden, para, ilk-yardim, ekmek, sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes, iskambil | sonra: emoji kartı en çok olanlar |
+| para, ilk-yardim, ekmek, sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes, iskambil | sonra: emoji kartı en çok olanlar |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
 
 Bütün kurslarda yapılan: ödevler kaldırıldı.

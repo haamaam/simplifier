@@ -3,7 +3,7 @@ import sys,json,subprocess,urllib.parse,re,io,time
 sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='utf8')
 def fetch(u):
   # curl verifies certificates with the Windows store (Python's own list is out of date here)
-  r=subprocess.run(['curl','-sSfL','--retry','2','-A','edu-course-images/1.0 (generic client)',u],capture_output=True)
+  r=subprocess.run(['curl','-sSfL','--retry','1','--retry-max-time','20','-m','60','-A','edu-course-images/1.0 (generic client)',u],capture_output=True)
   if r.returncode: raise SystemExit(r.stderr.decode()[:200])
   return r.stdout
 def api(**k):
