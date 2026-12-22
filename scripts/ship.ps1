@@ -18,6 +18,7 @@ $sha = git rev-parse HEAD; $run = $null
 for ($i = 0; $i -lt 12 -and -not $run; $i++) { Start-Sleep 5; $run = gh run list --commit $sha --limit 1 --json databaseId --jq '.[0].databaseId' }
 if (-not $run) { 'YAYIN: calisma bulunamadi'; exit 1 }
 gh run watch $run --exit-status | Out-Null
-if ($LASTEXITCODE -ne 0) { gh run rerun $run; Start-Sleep 8; gh run watch $run --exit-status | Out-Null }
+# A failed deploy is retried as a fresh run: a plain rerun can miss the uploaded artifact (seen 22 Dec 2026).
+if ($LASTEXITCODE -ne 0) { gh workflow run pages.yml; Start-Sleep 12; $run = gh run list --workflow pages.yml --limit 1 --json databaseId --jq '.[0].databaseId'; gh run watch $run --exit-status | Out-Null }
 if ($LASTEXITCODE -ne 0) { 'YAYIN BASARISIZ'; exit 1 }
 'YAYINDA'

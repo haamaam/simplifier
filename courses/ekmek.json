@@ -1,7 +1,7 @@
 {
  "id": "ekmek",
  "title": "Ekmek ve ekşi maya",
- "sub": "Fırıncı yüzdesiyle hamur kur, ekşi mayanı zamanla, mayalanmayı sıcaklıkla yönet, fırından çıkan somunu kesip ne olduğunu oku.",
+ "sub": "Un, su, tuz ve zaman. Kavanozda kendi mayanı uyandır, hamurun ne zaman hazır olduğunu parmağınla anla, ekmeği kesince neyin yanlış gittiğini oku.",
  "cat": "mutfak",
  "icon": "🍞",
  "theme": "kahve",
@@ -10,74 +10,199 @@
  "review": [
   {
    "k": "Fırıncı yüzdesi",
-   "v": "Her malzeme una oranla yazılır. Un hep %100. 500 g una 350 g su: %70 hidrasyon."
+   "v": "Un hep %100. 500 g una %70 su: 350 g; %2 tuz: 10 g."
   },
   {
-   "k": "Tuz",
-   "v": "Unun %1,8–2,2’si. 500 g una 10 g."
+   "k": "Ekşi maya 4.–5. gün ölü gibi",
+   "v": "Atma, beslemeye devam et; 7–10 günde uyanır."
   },
   {
-   "k": "Sıcaklık ve maya",
-   "v": "Hamur her ~7 °C serinlemede yaklaşık iki kat yavaş mayalanır."
+   "k": "Tepe",
+   "v": "Mayanın en yüksek anı; hamura o zaman katılır. Çok besleme geç tepe yapar."
   },
   {
-   "k": "Ekşi mayayı zamanlama",
-   "v": "Az besleme (1:1:1) çabuk tepe yapar; çok besleme (1:5:5) ve serinlik tepeyi geciktirir."
+   "k": "Parmak testi",
+   "v": "Hemen dolarsa erken, yavaş dolarsa hazır, dolmazsa geç."
   },
   {
-   "k": "Ekmek pişti mi?",
-   "v": "Merkez 96–99 °C. Altına vurunca boş ses."
+   "k": "Yapışan hamur",
+   "v": "Un ekleme, elini ıslat ve katla."
+  },
+  {
+   "k": "Yüzey gerginliği",
+   "v": "Ekmeği dik tutan deri; ön şekil ve son şekilde kurulur."
+  },
+  {
+   "k": "Buzdolabında gece",
+   "v": "8–16 saat: saat sana uyar, tat derinleşir, çizmek kolaylaşır."
   },
   {
    "k": "Buhar",
-   "v": "İlk 20 dakika buhar, kabuğun geç sertleşmesini ve ekmeğin fırında açılmasını sağlar."
+   "v": "İlk 20 dakika kapaklı döküm tencere; sonra kapaksız kızart."
+  },
+  {
+   "k": "Pişti mi?",
+   "v": "Ortası 96 °C ve üstü. Kesmeden önce bir saat bekle."
+  },
+  {
+   "k": "Dev tüneller, gerisi sıkı",
+   "v": "Az mayalanmış."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Un, su, tuz",
-   "desc": "Dört malzeme, sonsuz ekmek.",
+   "title": "Bölüm 1: Hamur",
+   "desc": "Un, su, tuz ve kavanozdaki maya",
    "lessons": [
     {
      "id": "yuzde",
-     "title": "Fırıncı yüzdesi ve pide hamuru",
+     "title": "Dört malzeme",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Fırıncı yüzdesi",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "Un",
-          "v": 100,
-          "l": "%100 · 500 g",
-          "tone": "plain"
-         },
-         {
-          "t": "Su",
-          "v": 70,
-          "l": "%70 · 350 g",
-          "tone": "blue"
-         },
-         {
-          "t": "Tuz",
-          "v": 2,
-          "l": "%2 · 10 g",
-          "tone": "warn"
+       "t": "anlat",
+       "h": "Paketli ekmek ve bu ekmek",
+       "beats": [
+        {
+         "b": "Bu ekmeğin içinde üç şey var: **un, su, tuz**. Kabartan maya bile un ve sudan yapılma. Dördüncü malzeme paketin arkasında yazmaz: **zaman**.",
+         "g": "ek-kabuk3"
+        },
+        {
+         "b": "**Un** iskelet kurar. Suyla buluşunca içindeki protein esnek bir ağa dönüşür: **gluten**. Gazı bu ağ tutar, balon gibi.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 240,
+           "y": 210,
+           "s": 1.3,
+           "kab": 1.6,
+           "delik": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "gluten: gazı tutan ağ",
+           "z1": 19,
+           "c": "#b85a00"
+          }
          }
-        ]
-       },
-       "b": "Fırıncılar tarifi gramla değil **unun yüzdesiyle** yazar; un hep %100. Tarif her miktara uyar, hangi hamurun daha sulu olduğu bir bakışta görülür."
+        },
+        {
+         "b": "**Su** ağı kurar ve gevşetir. **Tuz** yalnız tat için değil: ağı sıkılaştırır, mayayı yavaşlatır. Tuzsuz hamur yapışır ve kaçar gider.",
+         "a": {
+          "a": {
+           "kab": 1
+          },
+          "y": {
+           "t": "su gevşetir, tuz sıkılaştırır"
+          }
+         }
+        },
+        {
+         "b": "**Maya** unun şekerini yer, gaz çıkarır. Gaz ağın içinde kabarcık olur; ekmek kabarır.",
+         "a": {
+          "a": {
+           "kab": 2
+          },
+          "y": {
+           "t": "maya gaz çıkarır"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Fırıncının dili: yüzde",
+       "beats": [
+        {
+         "b": "Fırıncı “iki bardak un, bir bardak su” demez. Her şeyi **una göre** söyler. Un her zaman **%100**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "un",
+           "d": "%100",
+           "c": "#c9a06a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 220,
+           "y": 220,
+           "h": 105,
+           "w": 70,
+           "t": "su",
+           "d": "%70",
+           "c": "#7db4d6"
+          }
+         }
+        },
+        {
+         "b": "500 gram una %70 su: 500 × 0,70 = **350 gram**. Tuz %2: **10 gram**. Tek çarpma, istediğin kadar ekmek.",
+         "a": {
+          "c": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 8,
+           "w": 70,
+           "t": "tuz",
+           "d": "%2",
+           "c": "#aab1b8"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 400,
+           "y": 110,
+           "t": "500 g\n350 g\n10 g",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Suyun yüzdesine **hidrasyon** denir. Az su: sıkı, düzgün hamur, küçük gözenek; pide, simit. Çok su: gevşek, ele yapışan hamur, **iri** gözenek.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 130,
+           "y": 210,
+           "yay": 0,
+           "ger": 1,
+           "t": "%60"
+          },
+          "b": {
+           "k": "hamur",
+           "x": 345,
+           "y": 210,
+           "yay": 0.8,
+           "t": "%80"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Pide",
+       "beats": [
+        {
+         "b": "Ramazan pidesi: az ve orta sulu bir hamur, parmak uçlarıyla bastırılmış desen, üstünde yumurta ve çörek otu. Fazla sulu olsa desen **tutmaz**, yayılırdı.",
+         "g": "ek-pide"
+        }
+       ]
       },
       {
        "t": "dough",
-       "h": "Pide hamuru",
-       "b": "500 g un var, kuru maya çok az olduğu için hesaba katmıyoruz. Su ve tuzu ayarla: **hidrasyon %60–66**, tuz **%1,8–2,2**.",
+       "h": "Pide hamuru kur",
+       "b": "500 g unun var. Pide için hidrasyon **%60–66**, tuz unun **%2’si** kadar. Suyu ve tuzu tart.",
        "flour": 500,
        "noStarter": true,
        "hmin": 60,
@@ -94,102 +219,702 @@
        "ex": "315 g su, 10 g tuz: %63 hidrasyon, %2 tuz. Yoğurması kolay, ele yapışmayan, pide ve tost ekmeği kıvamında bir hamur."
       },
       {
-       "t": "estimate",
-       "q": "Tarif: 1 kg un, %72 hidrasyon, %2 tuz. Kaç gram su gerekir?",
-       "min": 500,
-       "max": 900,
-       "step": 5,
-       "answer": 720,
-       "tol": 5,
-       "unit": "g",
-       "ex": "1.000 × 0,72 = 720 g. Fırıncı yüzdesinin güzelliği: hesap tek çarpma."
-      },
-      {
-       "t": "info",
-       "h": "Hamura göre su",
-       "w": "vis",
-       "v": {
-        "type": "scale",
-        "min": 55,
-        "max": 85,
-        "unit": "%",
-        "zones": [
-         {
-          "a": 55,
-          "b": 65,
-          "t": "pide, simit",
-          "tone": "blue"
-         },
-         {
-          "a": 65,
-          "b": 75,
-          "t": "ev ekmeği",
-          "tone": "plain"
-         },
-         {
-          "a": 75,
-          "b": 85,
-          "t": "açık gözenekli somun",
-          "tone": "good"
-         }
-        ]
-       },
-       "b": "Pide ve simit ince açılmalı, üstüne basılan desen kaybolmamalı: %60–65 hidrasyonda kolay çalışılır. Sulu hamur açılınca akar."
-      },
-      {
-       "t": "dough",
-       "h": "1 kg unla pide",
-       "b": "Bu sefer 1 kg un. Hidrasyon **%62–66**, tuz %1,8–2,2.",
-       "flour": 1000,
-       "noStarter": true,
-       "hmin": 62,
-       "hmax": 66,
-       "start": {
-        "w": 700,
-        "salt": 30
-       },
-       "sol": {
-        "dw": 640,
-        "dsa": 20
-       },
-       "hint": "1.000 g’ın %64’ü 640 g su; tuz 20 g.",
-       "ex": "640 g su ve 20 g tuz. Fırıncı yüzdesiyle aynı hamur her miktarda tek hesapla kurulur."
+       "t": "mcq",
+       "q": "Arkadaşının tarifi: 800 g un, 480 g su, 16 g tuz. “Köy ekmeği gibi iri gözenekli olacak” diyor. Ne dersin?",
+       "o": [
+        "Olmaz: su %60, bu sıkı bir pide hamuru",
+        "Olur: su %80, tam köy ekmeği",
+        "Olur ama tuzu az",
+        "Olmaz: un fazla, su yeterli"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "480 ÷ 800 = 0,60. İri gözenek için %75 dolayı gerekir: 800 g una 600 g su."
       }
      ]
     },
     {
-     "id": "hidrasyon",
-     "title": "Hidrasyon ve gözenek",
+     "id": "canli",
+     "title": "Kavanozdaki hayvancağız",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Büyük gözeneklerin sırrı",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "💧",
-          "t": "Çok su: hamur gevşek"
-         },
-         {
-          "e": "🫧",
-          "t": "Gaz kabarcıkları birleşir"
-         },
-         {
-          "e": "🔥",
-          "t": "Fırında buhar boşlukları şişirir"
+       "t": "anlat",
+       "h": "Hiç maya almadan",
+       "beats": [
+        {
+         "b": "Unun üstünde zaten **yabani maya** ve bakteriler var. Un ve suyu karıştırıp beklersen uyanırlar. Mısır’da 3.500 yıl önce de ekmek böyle kabarıyordu.",
+         "a": {
+          "k": {
+           "k": "kavanoz",
+           "x": 240,
+           "y": 230,
+           "s": 1.3,
+           "kab": 0.9
+          }
          }
-        ]
+        },
+        {
+         "b": "**1. gün:** 50 g tam buğday unu, 50 g su. Karıştır, kapağı gevşek kapat. **2.–3. gün** kabarır; sevinme, bunlar daha **istenmeyen** bakteriler.",
+         "a": {
+          "k": {
+           "kab": 1.7,
+           "kabar": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 90,
+           "y": 80,
+           "t": "2.–3. gün",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**4.–5. gün** ölü gibi durur, tuhaf kokar. Çoğu kişi burada **çöpe atar**. Atma: ortam ekşiyor, kötüler ölüyor, asıl maya sıraya giriyor.",
+         "a": {
+          "k": {
+           "kab": 0.9,
+           "kabar": 0
+          },
+          "y": {
+           "t": "4.–5. gün: ölü mü?",
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Her gün: içinden 50 g bırak, 50 g un ve 50 g su ekle. **7.–10. gün** beslemeden 4–6 saat sonra **iki katına** çıkıyorsa hazırdır.",
+         "a": {
+          "k": {
+           "kab": 2.2,
+           "kabar": 1
+          },
+          "y": {
+           "t": "7.–10. gün: hazır",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Hazır bir maya böyle görünür: kabarcık dolu, kenarında yükselme izi, kokusu yoğurt ve elma gibi.",
+         "g": "ek-maya2"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Tepe noktası",
+       "beats": [
+        {
+         "b": "Maya beslenince yükselir, bir yerde **durur**, sonra çöker. En güçlü anı en yüksek anıdır: **tepe**. Hamura o an katılır.",
+         "a": {
+          "a": {
+           "k": "kavanoz",
+           "x": 100,
+           "y": 220,
+           "kab": 1,
+           "t": "besledin"
+          },
+          "b": {
+           "k": "kavanoz",
+           "x": 240,
+           "y": 220,
+           "kab": 2.4,
+           "kabar": 1,
+           "t": "tepe"
+          },
+          "c": {
+           "k": "kavanoz",
+           "x": 380,
+           "y": 220,
+           "kab": 1.3,
+           "sivi": 1,
+           "t": "aç kaldı"
+          }
+         }
+        },
+        {
+         "b": "Kavanoza bir **lastik** tak, beslediğin seviyede. Ne kadar yükseldiğini gözünle görürsün.",
+         "a": {
+          "a": null,
+          "c": null,
+          "b": {
+           "s": 1.3,
+           "y": 232
+          }
+         }
+        },
+        {
+         "b": "Tepe saatini iki şeyle ayarlarsın. **Çok yemek** (1 maya : 5 un : 5 su) geç tepe, **az yemek** (1:1:1) erken tepe. **Sıcak** hızlandırır, soğuk yavaşlatır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 100,
+           "w": 180,
+           "h": 56,
+           "t": "1 : 1 : 1"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 225,
+           "y": 100,
+           "x2": 285,
+           "y2": 100
+          },
+          "r1": {
+           "k": "kutu",
+           "x": 375,
+           "y": 100,
+           "w": 150,
+           "h": 56,
+           "t": "erken tepe",
+           "c": "#f2d9a8"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 130,
+           "y": 190,
+           "w": 180,
+           "h": 56,
+           "t": "1 : 5 : 5"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 225,
+           "y": 190,
+           "x2": 285,
+           "y2": 190
+          },
+          "r2": {
+           "k": "kutu",
+           "x": 375,
+           "y": 190,
+           "w": 150,
+           "h": 56,
+           "t": "geç tepe",
+           "c": "#d5e6f2"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "starter",
+       "h": "Sabaha yetişsin",
+       "b": "Akşam **22.00**’de besliyorsun, sabah **08.00**’de hamur yoğuracaksın. Maya sabaha tam tepede olsun: 9,5–11 saat.",
+       "feedAt": 22,
+       "lo": 9.5,
+       "hi": 11,
+       "start": {
+        "ri": 0,
+        "T": 24
        },
-       "b": "Köy ekmeğinin kocaman, düzensiz gözenekleri yüksek hidrasyondan ve uzun mayalanmadan gelir."
+       "sol": {
+        "ri": 2,
+        "T": 26
+       },
+       "hint": "1:1:1’de mayanın yiyeceği çabuk biter. Daha çok un ver ya da odayı serin tut.",
+       "ex": "Daha çok yiyecek, mayaların tepeye ulaşmasını geciktirir. Gece beslemesinde 1:5:5 klasik bir tercihtir."
+      },
+      {
+       "t": "starter",
+       "h": "Öğlene yetişsin",
+       "b": "Sabah **07.00**’de besledin, **13.00**’te yoğuracaksın. Tepe 5,5–6,5 saat sonra olsun.",
+       "feedAt": 7,
+       "lo": 5.5,
+       "hi": 6.5,
+       "start": {
+        "ri": 3,
+        "T": 20
+       },
+       "sol": {
+        "ri": 0,
+        "T": 26
+       },
+       "hint": "Kısa süre için az besle ve sıcak tut.",
+       "ex": "1:1:1 ve ılık bir mutfak, maya için ‘hızlı vites’tir. Aynı maya, oran ve sıcaklıkla istediğin saate ayarlanabilir."
+      },
+      {
+       "t": "karar",
+       "h": "Maya bakıcılığı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "5. gün",
+         "b": "Kavanozda hiçbir hareket yok. Üç gündür kabarmıyor, ekşi ve biraz peynir gibi kokuyor. Renk normal.",
+         "a": {
+          "k": {
+           "k": "kavanoz",
+           "x": 240,
+           "y": 230,
+           "s": 1.3,
+           "kab": 0.9
+          }
+         },
+         "o": [
+          [
+           "Öldü, atarım",
+           "İki gün sonra uyanacaktı. Baştan başladın."
+          ],
+          [
+           "Beslemeye devam ederim",
+           "7. gün ilk kabarcıklar geldi, 9. gün iki katına çıktı."
+          ],
+          [
+           "Hazır maya katarım",
+           "Kabardı ama artık ekşi maya değil, paket mayası."
+          ]
+         ]
+        },
+        {
+         "z": "Bir ay sonra",
+         "b": "Bir hafta tatile gidiyorsun.",
+         "a": {
+          "k": {
+           "kab": 1.8,
+           "kabar": 1
+          }
+         },
+         "o": [
+          [
+           "Besleyip bir saat bekler, buzdolabına koyarım",
+           "Döndüğünde üstünde gri bir su vardı. Döktün, iki kez besledin, canlandı."
+          ],
+          [
+           "Tezgâhta bırakırım",
+           "Döndüğünde üstü turuncu lekeliydi."
+          ]
+         ]
+        },
+        {
+         "z": "Dönüş",
+         "b": "Kapağı açtın. Hangisini görürsen **atarsın**?",
+         "a": {
+          "k": {
+           "kab": 1,
+           "kabar": 0,
+           "sivi": 1
+          }
+         },
+         "o": [
+          [
+           "Üstünde gri sıvı ve keskin sirke kokusu",
+           "Boşuna attın: o yalnız açlık belirtisi.",
+           "son",
+           "Kurtarılırdı"
+          ],
+          [
+           "Pembe ya da turuncu leke, tüylü küf",
+           "Doğru. Bunlar zehir yapabilir, kazıyıp kullanılmaz.",
+           "son",
+           "Doğru karar"
+          ]
+         ]
+        }
+       ],
+       "ex": "Ekşi maya zor ölür: buzdolabında haftalarca aç kalabilir. Renk **pembe, turuncu, yeşil** değilse umut vardır."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Bekleyen iş",
+   "desc": "Mayalanma, katlama, şekil",
+   "lessons": [
+    {
+     "id": "sicaklik",
+     "title": "Mayalanma: saate değil hamura bak",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Aynı hamur, iki mutfak",
+       "beats": [
+        {
+         "b": "Tarif “4 saat mayalandır” der. Senin mutfağın 18 derece, tarifi yazanınki 26. Aynı 4 saatte biri **çiğ**, öteki **çökmüş** olur.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 130,
+           "y": 215,
+           "kab": 1.25,
+           "t": "18 °C, 4 saat"
+          },
+          "b": {
+           "k": "hamur",
+           "x": 345,
+           "y": 215,
+           "kab": 2.5,
+           "yay": 0.5,
+           "delik": 1,
+           "t": "26 °C, 4 saat"
+          }
+         }
+        },
+        {
+         "b": "Kural: sıcaklık **7–8 derece** artarsa mayalanma kabaca **iki kat** hızlanır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "17 °C",
+           "d": "8 saat",
+           "c": "#7db4d6"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 75,
+           "w": 70,
+           "t": "24 °C",
+           "d": "4 saat",
+           "c": "#e0b060"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 38,
+           "w": 70,
+           "t": "31 °C",
+           "d": "2 saat",
+           "c": "#d9604a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Mutfağını değiştiremezsin ama **suyun** sıcaklığını değiştirirsin. Kışın 32–35 derece su, yazın soğuk su. Hamur 24–26 derece olsun.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 100,
+           "w": 170,
+           "h": 56,
+           "t": "kış"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 220,
+           "y": 100,
+           "x2": 285,
+           "y2": 100
+          },
+          "r1": {
+           "k": "kutu",
+           "x": 375,
+           "y": 100,
+           "w": 150,
+           "h": 56,
+           "t": "ılık su",
+           "c": "#f2d9a8"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 130,
+           "y": 190,
+           "w": 170,
+           "h": 56,
+           "t": "yaz"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 220,
+           "y": 190,
+           "x2": 285,
+           "y2": 190
+          },
+          "r2": {
+           "k": "kutu",
+           "x": 375,
+           "y": 190,
+           "w": 150,
+           "h": 56,
+           "t": "soğuk su",
+           "c": "#d5e6f2"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Hazır olduğunu nasıl anlarsın?",
+       "beats": [
+        {
+         "b": "Üç işaret: hamur **yarıdan fazla ya da iki kat** büyümüş, yüzeyi **kubbeli**, kabı sallayınca **titriyor**.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 240,
+           "y": 215,
+           "s": 1.2,
+           "kab": 1.9,
+           "delik": 1,
+           "an": "salla"
+          }
+         }
+        },
+        {
+         "b": "**Parmak testi.** Unlu parmağınla bir santim bastır. Çukur **hemen** dolarsa erken, daha bekle.",
+         "a": {
+          "a": {
+           "an": "",
+           "kab": 1.3,
+           "iz": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 420,
+           "y": 90,
+           "t": "hemen\ndoldu",
+           "z1": 18,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "**Yavaşça**, yarısına kadar dolarsa: tam zamanı.",
+         "a": {
+          "a": {
+           "kab": 1.9,
+           "iz": 0.6
+          },
+          "y": {
+           "t": "yavaş\ndoldu",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Hiç dolmuyor, hamur sönüyorsa geç kaldın: ağ yoruldu, gazı tutamıyor.",
+         "a": {
+          "a": {
+           "kab": 2.5,
+           "yay": 0.6,
+           "iz": 1
+          },
+          "y": {
+           "t": "hiç\ndolmadı",
+           "c": "#b5483a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "ferment",
+       "h": "Dört saatin var",
+       "b": "Misafir akşam gelecek. Hamur %20 ekşi mayalı. **En çok 4 saatte** 1,6–2 katına çıksın. Nereye koyar, ne kadar beklersin?",
+       "starter": 20,
+       "lo": 1.6,
+       "hi": 2,
+       "maxH": 4,
+       "start": {
+        "T": 20,
+        "h": 4
+       },
+       "sol": {
+        "ft": 24,
+        "fh": 3.5
+       },
+       "hint": "20 °C’de ikiye katlanma ~6 saat. Hamuru biraz ılık bir yere (fırının içi, ışığı açık) koy.",
+       "ex": "24 °C civarı ekşi maya için rahat bir aralık. Hamur %75–100 kabardığında, kenarları kubbe yapıp yüzeyinde kabarcıklar belirdiğinde hazırdır."
+      },
+      {
+       "t": "ferment",
+       "h": "Gece çalışan hamur",
+       "b": "Bu kez mayayı az koydun (%5). Sen uyurken **10 saat** bekleyecek. Hamur kaç derecede dursun?",
+       "starter": 5,
+       "lo": 1.6,
+       "hi": 2,
+       "fixH": 10,
+       "start": {
+        "T": 26,
+        "h": 10
+       },
+       "sol": {
+        "ft": 20
+       },
+       "hint": "Az maya yavaş başlar. 22 °C’nin üstü fazla olur.",
+       "ex": "Az maya ve serin bir ortam, mayalanmayı geceye yayar: ekmek saatine sen değil, saat sana uyar. Uzun mayalanma daha derin tat verir."
+      },
+      {
+       "t": "mcq",
+       "q": "Hamurun 5 saattir tezgâhta, tarif 4 demişti. Parmağını bastırdın: çukur anında doldu. Mutfak 19 derece. Ne yaparsın?",
+       "o": [
+        "Beklerim, ılık bir yere alırım: daha hazır değil",
+        "Hemen pişiririm: süre geçti bile",
+        "Yeniden yoğurup biraz daha maya katarım",
+        "Atarım: fazla mayalanmış"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Süre tarifin mutfağına ait. Parmak “erken” diyor. Işığı yanan **kapalı fırın** 25 derece kadar olur, iyi bir yerdir."
+      }
+     ]
+    },
+    {
+     "id": "katla",
+     "title": "Yoğurmadan güçlü hamur",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kol gücü ya da zaman",
+       "beats": [
+        {
+         "b": "Yoğurmak gluten ağını düzene sokar. Ama ağ, su değdiği anda **kendi kendine** de kurulmaya başlar. Un ve suyu karıştır, 30–60 dakika **bırak**.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 130,
+           "y": 215,
+           "yay": 0.5,
+           "t": "karıştırınca"
+          },
+          "o": {
+           "k": "ok",
+           "x": 210,
+           "y": 160,
+           "x2": 270,
+           "y2": 160
+          },
+          "b": {
+           "k": "hamur",
+           "x": 350,
+           "y": 215,
+           "ger": 1,
+           "t": "1 saat sonra"
+          }
+         }
+        },
+        {
+         "b": "Sonra maya ve tuzu kat. Yarım saatte bir **katla**: ıslak elinle bir kenarını tut, yukarı ger, ortaya kapat. Dört yandan.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 240,
+           "y": 215,
+           "s": 1.2,
+           "kat": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 400,
+           "y": 80,
+           "t": "ger ve\nkapat",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "3–4 tur yeter; her tur otuz saniye. İlk turda yayılan hamur, son turda **yerinde duran** bir top olur.",
+         "a": {
+          "a": {
+           "kat": 0,
+           "ger": 1,
+           "yay": 0
+          },
+          "y": {
+           "t": "dik duruyor",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Zar denemesi",
+       "beats": [
+        {
+         "b": "Bir parça hamuru parmaklarınla yavaşça **ger**. Yırtılmadan ışık geçirecek kadar inceliyorsa ağ hazır demektir.",
+         "g": "ek-zar"
+        },
+        {
+         "b": "Hemen yırtılıyorsa bir tur daha katla ya da 20 dakika dinlendir. Dinlenen gluten **gevşer** ve daha çok uzar.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 240,
+           "y": 215,
+           "s": 1.2,
+           "ger": 1,
+           "an": "nabiz"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "yırtıldıysa: dinlendir",
+           "z1": 19,
+           "c": "#1d1d22"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yapışıyor!",
+       "beats": [
+        {
+         "b": "Sulu hamur ele yapışır. İlk içgüdü **un eklemek**. Ama eklediğin her avuç un hidrasyonu düşürür: iri gözenekler gider.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 240,
+           "y": 215,
+           "s": 1.1,
+           "yay": 0.7
+          },
+          "y": {
+           "k": "yazi",
+           "x": 400,
+           "y": 90,
+           "t": "+ un?",
+           "z1": 24,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Elini **ıslat**, hamura ıslak bıçak ve spatulayla dokun. Yapışkanlık iki üç katlamadan sonra kendiliğinden azalır.",
+         "a": {
+          "a": {
+           "yay": 0.2,
+           "ger": 1
+          },
+          "y": {
+           "t": "ıslak el",
+           "c": "#3f86b5"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "dough",
-       "h": "Ekşi mayalı köy ekmeği",
-       "b": "500 g un ve ekşi maya (yarısı un, yarısı su sayılır). Hedef: **hidrasyon %72–76**, ekşi maya unun **%15–25**’i, tuz %1,8–2,2.",
+       "h": "Köy ekmeğinin hamuru",
+       "b": "500 g un. Ekşi mayanın yarısı un, yarısı **su**; hesaba o da girer. Hedef: hidrasyon **%72–76**, maya unun **%15–25’i**, tuz **%2** dolayı.",
        "flour": 500,
        "hmin": 72,
        "hmax": 76,
@@ -209,225 +934,200 @@
        "ex": "Ekşi mayanın içindeki un ve su da hesaba girer. Çoğu başlangıç tarifindeki hata budur: maya eklenince hamur sandığından sulu olur."
       },
       {
-       "t": "breadq",
-       "q": "Bu ekmeğin gözeneği neden bu kadar sıkı?",
-       "look": {
-        "H": 58,
-        "rise": 1.9
-       },
-       "seed": 6,
+       "t": "mcq",
+       "q": "Dört tur katladın. Hamur topu tezgâhta yavaşça yayılıp pide gibi oluyor, zarı da hemen yırtılıyor. Ne eksik?",
        "o": [
-        "Hamur çok sıkıydı: su az",
-        "Fazla pişti",
-        "Tuz fazlaydı"
+        "Bir iki tur daha katlamak ve dinlendirmek",
+        "Biraz daha un",
+        "Biraz daha su",
+        "Daha çok maya"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "%58 civarı hidrasyon sıkı, eşit, küçük gözenek verir: tost ekmeği gibi. Mayalanma iyi olsa bile kabarcıklar büyüyemez."
-      },
-      {
-       "t": "tf",
-       "items": [
-        {
-         "s": "Tam buğday unu, beyaz undan daha fazla su çeker.",
-         "v": true,
-         "ex": "Kepek suyu emer. Tam buğday ekmeğinde hidrasyon genelde 5–10 puan daha yüksek tutulur."
-        },
-        {
-         "s": "Tuz sadece tat içindir; hamurda başka işi yoktur.",
-         "v": false,
-         "ex": "Tuz gluten ağını sıkılaştırır ve mayalanmayı yavaşlatır. Tuzsuz hamur yapışkan olur ve çok hızlı mayalanır."
-        }
-       ]
+       "ex": "Yayılma ve yırtılma aynı şeyi söylüyor: ağ zayıf. Un eklemek yayılmayı azaltır ama gözeneği kapatır; su ve maya ise daha da gevşetir."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Ekşi maya",
-   "desc": "Kavanozdaki canlı.",
-   "lessons": [
+    },
     {
-     "id": "canli",
-     "title": "Ekşi maya: canlı bir kavanoz",
-     "tag": "Yap",
-     "mins": 7,
+     "id": "sekil",
+     "title": "Şekil ve çizik",
+     "tag": "Öğren",
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Kavanozdaki canlılar",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🫧",
-         "t": "Yabani mayalar",
-         "items": [
-          "Karbondioksit üretir",
-          "Hamuru kabartır"
-         ],
-         "tone": "blue"
-        },
-        "r": {
-         "e": "🍋",
-         "t": "Laktik asit bakterileri",
-         "items": [
-          "Asit üretir",
-          "Ekşi tat, uzun dayanıklılık"
-         ],
-         "tone": "warn"
-        }
-       },
-       "b": "Ekşi maya kavanozunda bu ikisi birlikte yaşar: biri kabartır, öteki ekşitir."
-      },
-      {
-       "t": "info",
-       "h": "Besleme ve tepe",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🥄",
-          "t": "Un ve suyla besle"
-         },
-         {
-          "e": "📈",
-          "t": "Kabarır"
-         },
-         {
-          "e": "⛰️",
-          "t": "Tepe: en güçlü an"
-         },
-         {
-          "e": "📉",
-          "t": "Yiyecek biter, söner"
-         }
-        ]
-       },
-       "b": "Hamuru, maya tepedeyken karıştır."
-      },
-      {
-       "t": "info",
-       "h": "Besleme oranı",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "20 g",
-          "s": "maya"
-         },
-         {
-          "t": "100 g",
-          "s": "un"
-         },
-         {
-          "t": "100 g",
-          "s": "su"
-         }
-        ],
-        "ops": [
-         ":",
-         ":"
-        ]
-       },
-       "b": "**maya : un : su** diye yazılır. 1:5:5, 20 g mayaya 100 g un ve 100 g su demek."
-      },
-      {
-       "t": "starter",
-       "h": "Sabah ekmeği",
-       "b": "Akşam 22:00’de mayanı besliyorsun ve sabah 08:00’de hamuru karıştırmak istiyorsun. Mayanın tepesi **9,5–11 saat** sonra olsun.",
-       "feedAt": 22,
-       "lo": 9.5,
-       "hi": 11,
-       "start": {
-        "ri": 0,
-        "T": 24
-       },
-       "sol": {
-        "ri": 2,
-        "T": 26
-       },
-       "hint": "1:1:1’de mayanın yiyeceği çabuk biter. Daha çok un ver ya da odayı serin tut.",
-       "ex": "Daha çok yiyecek, mayaların tepeye ulaşmasını geciktirir. Gece beslemesinde 1:5:5 klasik bir tercihtir."
-      },
-      {
-       "t": "starter",
-       "h": "Öğlen ekmeği",
-       "b": "Sabah 07:00’de besledin, öğlen 13:00’te karıştıracaksın: tepe **5,5–6,5 saat** sonra olsun.",
-       "feedAt": 7,
-       "lo": 5.5,
-       "hi": 6.5,
-       "start": {
-        "ri": 3,
-        "T": 20
-       },
-       "sol": {
-        "ri": 0,
-        "T": 26
-       },
-       "hint": "Kısa süre için az besle ve sıcak tut.",
-       "ex": "1:1:1 ve ılık bir mutfak, maya için ‘hızlı vites’tir. Aynı maya, oran ve sıcaklıkla istediğin saate ayarlanabilir."
-      },
-      {
-       "t": "scene",
-       "h": "Bir hafta tatil",
-       "nodes": {
-        "a": {
-         "time": "",
-         "img": "🫙",
-         "t": "Bir hafta tatile gidiyorsun. Ekşi mayan her gün besleniyordu.",
-         "o": [
-          {
-           "l": "Bol besleyip tezgâhta bırakırım",
-           "bad": "Oda sıcaklığında bir hafta beslenmeyen maya aç kalır ve çok ekşir. Zayıf düşer."
-          },
-          {
-           "l": "Besleyip bir saat bekler, sonra buzdolabına koyarım",
-           "go": "b",
-           "ok": "Buzdolabında mayalar çok yavaşlar. Bir hafta, hatta birkaç hafta beslemeden bekleyebilir."
-          },
-          {
-           "l": "Çöpe atarım, dönünce yenisini yaparım",
-           "bad": "Gerek yok: iyi kurulmuş bir ekşi maya yıllarca yaşar."
-          }
-         ]
-        },
-        "b": {
-         "time": "7 gün sonra",
-         "img": "💧",
-         "t": "Döndün. Mayanın üstünde gri bir sıvı birikmiş, keskin bir aseton kokusu var.",
-         "o": [
-          {
-           "l": "Bozulmuş, atarım",
-           "bad": "Mayanın üstünde biriken bu gri sıvı (İngilizcede hooch) açlık işaretidir, küf değil. Pembe, turuncu ya da tüylü küf varsa atılır."
-          },
-          {
-           "l": "Sıvıyı döker, 2–3 gün ılıkta düzenli beslerim",
-           "go": "end",
-           "ok": "Birkaç beslemeden sonra koku düzelir ve maya yeniden 4–8 saatte iki katına çıkar."
-          }
-         ]
-        }
-       }
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Hamura bir deri gerek",
+       "beats": [
         {
-         "s": "Ekşi mayanın üstünde pembe ya da turuncu lekeler varsa atılmalıdır.",
-         "v": true,
-         "ex": "Bu renkler istenmeyen bakteri ya da küf işaretidir. Gri sıvı ve ekşi koku ise sadece açlıktır."
+         "b": "Mayalanan hamuru olduğu gibi fırına atarsan **yayılır**. Onu dik tutan şey, dışındaki **gergin yüzey**: şişmiş bir balonun derisi gibi.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 130,
+           "y": 215,
+           "yay": 0.9,
+           "kab": 1.7,
+           "t": "gerginlik yok"
+          },
+          "b": {
+           "k": "hamur",
+           "x": 350,
+           "y": 215,
+           "kab": 1.7,
+           "ger": 1,
+           "t": "gergin"
+          }
+         }
         },
         {
-         "s": "Ekşi mayayı metal kaşıkla karıştırmak onu öldürür.",
-         "v": false,
-         "ex": "Paslanmaz çelik kaşık zarar vermez; kısa temasta asit metalle tepkimeye girecek kadar güçlü değildir. Bu yaygın bir efsanedir."
+         "b": "**Ön şekil:** hamuru unsuz tezgâhta bıçakla kendine doğru çek. Altı tezgâha tutunur, üstü gerilir. 20 dakika dinlendir.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 300,
+           "y": 215,
+           "s": 1.1,
+           "kab": 1.7,
+           "ger": 1
+          },
+          "o": {
+           "k": "ok",
+           "x": 420,
+           "y": 190,
+           "x2": 360,
+           "y2": 190,
+           "c": "#b85a00",
+           "tx": 10,
+           "ty": -8,
+           "t": "kendine çek"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Son şekil:** ters çevir, kenarları ortaya topla, rulo yap, dikişini sıkıştır. Yüzeyde küçük kabarcıklar çıkıyor ve elin yapışmıyorsa yeterince gergin.",
+         "a": {
+          "o": null,
+          "a": {
+           "x": 240
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "çok çekersen yırtılır: dur",
+           "z1": 17,
+           "c": "#b5483a"
+          }
+         }
         }
        ]
+      },
+      {
+       "t": "anlat",
+       "h": "Gece buzdolabında",
+       "beats": [
+        {
+         "b": "Şekil verilen hamur, unlanmış böyle bir **sepete** ters konur. Sepet yayılmasını önler, çizgileri de hamura geçer. Süzgece serilmiş unlu bez de olur.",
+         "g": "ek-sepet"
+        },
+        {
+         "b": "Sonra büyük numara: sepeti **buzdolabına** koy, 8–16 saat. Maya neredeyse durur, tat gelişmeye devam eder.",
+         "a": {
+          "s": {
+           "k": "saat",
+           "x": 110,
+           "y": 120,
+           "w": 46,
+           "n": 10,
+           "t": "8–16 saat"
+          },
+          "a": {
+           "k": "hamur",
+           "x": 320,
+           "y": 215,
+           "s": 1.1,
+           "kab": 1.8,
+           "ger": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 320,
+           "y": 60,
+           "t": "4 °C",
+           "z1": 26,
+           "c": "#3f86b5"
+          }
+         }
+        },
+        {
+         "b": "İki kazancın var: ekmek **senin saatine** uyar, soğuk hamur da sertleşir; çizmesi ve taşıması kolaylaşır. Fırına doğrudan dolaptan girer.",
+         "a": {
+          "y": {
+           "t": "sabah pişir",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Neden çizilir?",
+       "beats": [
+        {
+         "b": "Hamur fırında hızla büyür. Kabuk sertleşince gaz **en zayıf yerden** patlar; ekmek yandan yırtılır.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 240,
+           "y": 215,
+           "s": 1.2,
+           "kab": 2
+          },
+          "x": {
+           "k": "carpi",
+           "x": 355,
+           "y": 170,
+           "w": 14
+          }
+         }
+        },
+        {
+         "b": "Çizik ona kapı açar. Jilet ya da çok keskin bıçak, **yatık** tut, yarım-bir santim derinlik, tek ve kararlı hareket.",
+         "a": {
+          "x": null,
+          "a": {
+           "cizik": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "nereden açılacağını sen seç",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Bu ekmek beş yerinden çizilmiş. Koyu, pürüzlü yerler fırında **açılan** çizikler; unlu kabuk ise hiç yırtılmamış.",
+         "g": "ek-kabuk3"
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Ekmeğin çizdiğin yerden değil yan tarafından patladı, içi de sıkı. En olası neden?",
+       "o": [
+        "Az mayalanmıştı; fırında fazla güçlü kabardı",
+        "Fazla mayalanmıştı; fırında hiç kabarmadı",
+        "Fırın fazla soğuktu",
+        "Hamurda tuz fazlaydı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Az mayalanan hamurun gücü fırında birden boşalır ve çizik yetmez. Fazla mayalanmış olsaydı patlayacak gücü kalmaz, yassı çıkardı."
       }
      ]
     }
@@ -435,328 +1135,156 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Mayalanma",
-   "desc": "Saat değil, hamura bak.",
-   "lessons": [
-    {
-     "id": "sicaklik",
-     "title": "Sıcaklık her şeydir",
-     "tag": "Yap",
-     "mins": 5,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Sıcaklık mayalanmayı hızlandırır",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "13 °C",
-          "v": 12,
-          "l": "~12 saat",
-          "tone": "blue"
-         },
-         {
-          "t": "20 °C",
-          "v": 6,
-          "l": "6 saat",
-          "tone": "plain"
-         },
-         {
-          "t": "27 °C",
-          "v": 3,
-          "l": "~3 saat",
-          "tone": "warn"
-         }
-        ]
-       },
-       "b": "Mayalar ve bakteriler kabaca her 7–8 °C’de iki kat hızlanır. Yazın tarif “4 saat” dese bile hamur 2 saatte hazır olabilir."
-      },
-      {
-       "t": "ferment",
-       "h": "Dört saatin var",
-       "b": "Hamur %20 ekşi mayalı. **En fazla 4 saatte** 1,6–2 katına çıkmalı. Hamurun sıcaklığını ve süreyi ayarla.",
-       "starter": 20,
-       "lo": 1.6,
-       "hi": 2,
-       "maxH": 4,
-       "start": {
-        "T": 20,
-        "h": 4
-       },
-       "sol": {
-        "ft": 24,
-        "fh": 3.5
-       },
-       "hint": "20 °C’de ikiye katlanma ~6 saat. Hamuru biraz ılık bir yere (fırının içi, ışığı açık) koy.",
-       "ex": "24 °C civarı ekşi maya için rahat bir aralık. Hamur %75–100 kabardığında, kenarları kubbe yapıp yüzeyinde kabarcıklar belirdiğinde hazırdır."
-      },
-      {
-       "t": "ferment",
-       "h": "Gece boyunca",
-       "b": "Bu sefer çok az maya (%5) koydun ve hamur gece **10 saat** bekleyecek. Sabah 1,6–2 katında olsun: hamur kaç derecede beklemeli?",
-       "starter": 5,
-       "lo": 1.6,
-       "hi": 2,
-       "fixH": 10,
-       "start": {
-        "T": 26,
-        "h": 10
-       },
-       "sol": {
-        "ft": 20
-       },
-       "hint": "Az maya yavaş başlar. 22 °C’nin üstü fazla olur.",
-       "ex": "Az maya ve serin bir ortam, mayalanmayı geceye yayar: ekmek saatine sen değil, saat sana uyar. Uzun mayalanma daha derin tat verir."
-      },
-      {
-       "t": "info",
-       "h": "Hamur gevşer",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🏀",
-          "t": "Taze hamur: gergin, yaylanır"
-         },
-         {
-          "e": "🫧",
-          "t": "Gaz doldukça gevşer"
-         },
-         {
-          "e": "🫠",
-          "t": "Fazlası çöker"
-         }
-        ]
-       },
-       "b": "Mayalanma ilerledikçe hamurun yaylanması azalır. Parmakla bastırınca bunu görürsün."
-      },
-      {
-       "t": "mcq",
-       "q": "Mayalanmış hamura unlu parmağınla 1 cm bastırdın. Çukur bir saniyede tamamen doldu, iz kalmadı. Bu ne demek?",
-       "o": [
-        "Daha erken: hamur hâlâ çok gergin, biraz daha beklesin",
-        "Tam kıvamında: hemen fırına",
-        "Fazla mayalanmış: çukur hiç geri gelmezdi"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Parmak testi: hemen dolarsa erken; yavaşça, birkaç saniyede yarısına kadar dolarsa hazır; hiç geri gelmeyip hamur sönerse fazla mayalanmış. Saate değil hamura bak."
-      }
-     ]
-    },
-    {
-     "id": "katla",
-     "title": "Yoğurmadan güç",
-     "tag": "Öğren",
-     "mins": 4,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Yoğurmak yerine katlamak",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "💪",
-         "t": "Yoğurma",
-         "items": [
-          "10 dakika kol gücü"
-         ],
-         "tone": "plain"
-        },
-        "r": {
-         "e": "⏳",
-         "t": "Zaman + katlama",
-         "items": [
-          "Un ve su buluşunca gluten kendiliğinden oluşur (otoliz)",
-          "30–45 dakikada bir ger, üstüne katla"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Sulu ekşi maya hamurları çoğu zaman yoğrulmaz, katlanır: zaman ve hafif çekiştirme gluten ağını yoğurma kadar güçlendirir."
-      },
-      {
-       "t": "order",
-       "q": "Klasik ‘çek-katla’ mayalanma planını sıraya koy.",
-       "items": [
-        "Un ve suyu karıştır, 30–60 dakika dinlendir (otoliz)",
-        "Ekşi maya ve tuzu ekle, iyice karıştır",
-        "30 dakika sonra ilk çek-katla: dört kenarı gerip ortaya katla",
-        "Bunu 30 dakika arayla 3–4 kez tekrarla",
-        "Hamuru dokunmadan bırak, hedef kabarmaya kadar beklet"
-       ],
-       "ex": "Toplam aktif iş birkaç dakika. Hamur her katlamada daha pürüzsüz, daha esnek ve şekil tutar hâle gelir."
-      },
-      {
-       "t": "info",
-       "h": "Gluten ağı",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🕸️",
-        "t": "Gazı tutan esnek ağ",
-        "s": "un ve sudaki proteinlerden oluşur"
-       },
-       "b": "Ağ güçlendikçe hamur yırtılmadan gerilebilir ve kabarcıkları içinde tutar."
-      },
-      {
-       "t": "mcq",
-       "q": "Hamuru ince bir zar gibi gerdiğinde yırtılmadan ışık geçiriyor (‘pencere testi’). Bu neyi gösterir?",
-       "o": [
-        "Hamur fazla mayalanmış",
-        "Gluten ağı iyi gelişmiş",
-        "Hamurda tuz unutulmuş"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "İyi gelişmiş gluten, gazı tutacak kadar esnek bir zar oluşturur. Yırtılıyorsa bir katlama daha yap ya da biraz daha dinlendir."
-      },
-      {
-       "t": "info",
-       "h": "Yapışan hamur",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🌾",
-         "t": "Un ekle",
-         "items": [
-          "Hidrasyon düşer",
-          "Gözenek sıkılaşır"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "💧",
-         "t": "Elini ıslat",
-         "items": [
-          "Birkaç katlamada gluten güçlenir, yapışma azalır"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Sulu hamur başta hep yapışır; bu bir hata değil."
-      }
-     ]
-    },
-    {
-     "id": "okuma",
-     "title": "Kesitten oku",
-     "tag": "Öğren",
-     "mins": 4,
-     "steps": [
-      {
-       "t": "breadq",
-       "q": "Bu ekmekte ne ters gitti?",
-       "look": {
-        "rise": 1.2
-       },
-       "seed": 12,
-       "o": [
-        "Az mayalanmış: sıkı, yer yer büyük tüneller",
-        "Fazla mayalanmış",
-        "Fazla pişmiş"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Az mayalanan hamurda gaz az ve dağınıktır; fırında birkaç büyük kabarcık şişer, gerisi sıkı ve nemli kalır. ‘Büyük delik = iyi’ yanılgısı en sık bu ekmekte olur."
-      },
-      {
-       "t": "breadq",
-       "q": "Peki bu?",
-       "look": {
-        "rise": 2.8,
-        "spring": 0.6
-       },
-       "seed": 13,
-       "o": [
-        "Az mayalanmış",
-        "Fazla mayalanmış: gluten yoruldu, ekmek yassı ve ekşi",
-        "Fırın soğuktu"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Fazla mayalanan hamurun ağı zayıflar, şeklini tutamaz ve fırında açılmaz. Gözenek küçük ve eşit ama ekmek basık."
-      },
-      {
-       "t": "breadq",
-       "q": "Bu ekmeğin kabuğu ve içi neden böyle?",
-       "look": {
-        "brown": 1.2,
-        "core": 88
-       },
-       "seed": 14,
-       "o": [
-        "Fırından erken çıktı: kabuk soluk, içi pişmemiş",
-        "Fazla su",
-        "Fazla tuz"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Merkez 96 °C’ye ulaşmadan çıkan ekmeğin içi yapışkan ve hamurumsu kalır. Kabuk rengi de genelde pişme konusunda iyi bir ipucudur."
-      },
-      {
-       "t": "mcq",
-       "q": "Fırında ekmeğin bıçakla çizdiğin yeri açılmadı; ekmek yan tarafından yırtılarak patladı. En olası sebep?",
-       "o": [
-        "Az mayalanmıştı: fırında hâlâ çok güçlü kabardı ve en zayıf yerden yırtıldı",
-        "Fazla mayalanmıştı",
-        "Çizik fazla derindi"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Az mayalanan hamur fırında patlarcasına kabarır. Sığ çizik ve buharsız fırın da kabuğu erken sertleştirip aynı yırtılmayı yapar: bir dahaki sefere biraz daha bekle, 1 cm derin ve kararlı çiz."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "title": "Bölüm 4: Fırın",
-   "desc": "Son 40 dakika.",
+   "title": "Bölüm 3: Fırın",
+   "desc": "Pişir, kes, oku",
    "lessons": [
     {
      "id": "buhar",
-     "title": "Fırın ve buhar",
+     "title": "Fırın",
      "tag": "Yap",
-     "mins": 5,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Fırında buhar",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔥",
-         "t": "Kuru fırın",
-         "items": [
-          "Kabuk erken sertleşir",
-          "Ekmek az açılır"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "İlk yirmi dakika",
+       "beats": [
+        {
+         "b": "Hamur sıcağa girince son kez **zıplar**: gaz genleşir, maya ölmeden önce hızlanır. Bunun için kabuğun **yumuşak** kalması gerekir.",
+         "a": {
+          "a": {
+           "k": "somunk",
+           "x": 240,
+           "y": 230,
+           "s": 1.3,
+           "brown": 0.4,
+           "spring": 0.5
+          },
+          "o": {
+           "k": "ok",
+           "x": 400,
+           "y": 200,
+           "x2": 400,
+           "y2": 110,
+           "c": "#b85a00"
+          }
+         }
         },
-        "r": {
-         "e": "♨️",
-         "t": "Buharlı fırın",
-         "items": [
-          "Kabuk ilk dakikalarda yumuşak",
-          "Ekmek sonuna kadar açılır"
-         ],
-         "tone": "good"
+        {
+         "b": "Kuru fırında kabuk beş dakikada sertleşir, ekmek içeride sıkışır. **Buhar** kabuğu ıslak tutar; sonra da parlak ve çıtır yapar.",
+         "a": {
+          "a": {
+           "k": "somunk",
+           "x": 125,
+           "y": 220,
+           "s": 0.95,
+           "spring": 0.55,
+           "brown": 2.6,
+           "t": "kuru"
+          },
+          "b": {
+           "k": "somunk",
+           "x": 355,
+           "y": 220,
+           "s": 0.95,
+           "spring": 1,
+           "brown": 3.6,
+           "t": "buharlı"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Evde buharın en kolay yolu **kapaklı döküm tencere**. Tencereyi boşken 45 dakika ısıt, hamuru içine koy. Kendi suyu kapağın altında buhar olur.",
+         "g": "ek-tencere"
+        },
+        {
+         "b": "20 dakika **kapalı**: zıplasın. Sonra kapağı aç, 20–25 dakika: **kızarsın**.",
+         "a": {
+          "a": null,
+          "b": null,
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 180,
+           "h": 70,
+           "t": "20 dk\nkapaklı",
+           "c": "#d5e6f2",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 225,
+           "y": 130,
+           "x2": 275,
+           "y2": 130
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 365,
+           "y": 130,
+           "w": 180,
+           "h": 70,
+           "t": "20–25 dk\nkapaksız",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         }
         }
-       },
-       "b": "Profesyonel fırınlar ilk 10–15 dakika buhar verir. Evde kapaklı döküm tencere aynı işi görür: kapak ilk 20 dakika kapalı kalır."
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Pişti mi?",
+       "beats": [
+        {
+         "b": "Kabuk içeriden önce pişer. Renk güzel diye çıkarırsan içi **hamur** kalabilir. En kesin yol termometre: ortası **96 derece ve üstü**.",
+         "a": {
+          "a": {
+           "k": "somunk",
+           "x": 240,
+           "y": 230,
+           "s": 1.3,
+           "core": 88,
+           "brown": 3
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "dışı tamam, içi çiğ",
+           "z1": 18,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Termometre yoksa altına **vur**: tok, boş bir ses gelmeli.",
+         "a": {
+          "a": {
+           "core": 98
+          },
+          "y": {
+           "t": "tok tok",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Çıkınca **en az bir saat** bekle. İçinde pişme sürüyor; buhar çıkmadan kesersen ekmek yapış yapış olur. En zor adım bu.",
+         "a": {
+          "y": {
+           "t": "1 saat bekle!",
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "oven",
-       "h": "Köy ekmeği",
-       "b": "Hamur hazır. Fırın sıcaklığı, süre ve buharı ayarla: merkez **en az 96 °C**, kabuk **altın ile koyu** arası, ekmek fırında açılsın.",
+       "h": "Köy ekmeğini pişir",
+       "b": "Hamur hazır. Isıyı, süreyi ve buharı seç: ortası pişsin, kabuk **altın ile koyu** arası olsun, ekmek zıplasın.",
        "crust": [
         2,
         4.5
@@ -776,8 +1304,8 @@
       },
       {
        "t": "oven",
-       "h": "Açık renkli kabuk",
-       "b": "Bir müşteri yumuşak, açık renkli kabuk istiyor. Kabuk **en fazla altın sarısı** olsun ama içi yine pişsin.",
+       "h": "Yumuşak kabuk",
+       "b": "Dişi hassas bir büyük için: kabuk **en çok altın sarısı**, ama içi yine pişsin.",
        "crust": [
         2,
         3.3
@@ -792,41 +1320,252 @@
        },
        "hint": "Daha düşük ısı, daha uzun süre.",
        "ex": "Düşük ısıda kabuk yavaş renklenir, merkez yine 96 °C’ye ulaşır. Sandviç ekmekleri bu yüzden 180–200 °C’de daha uzun pişer."
-      },
+      }
+     ]
+    },
+    {
+     "id": "okuma",
+     "title": "Ekmeğin kesitini oku",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
       {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Kestiğin yerde her şey yazar",
+       "beats": [
         {
-         "s": "Ekmek fırından çıkınca hemen kesilmelidir, en lezzetli hâli odur.",
-         "v": false,
-         "ex": "Ekmek soğurken pişmeye devam eder: buhar içeriden çıkar, gözenek yerleşir. Sıcak kesilen ekmeğin içi yapışkan olur. En az bir saat bekle."
+         "b": "Bir ekmeği kesince üç şeye bak: **gözenekler** eşit mi, **yüksekliği** ne kadar, **kabuk** ne renk.",
+         "a": {
+          "a": {
+           "k": "somunk",
+           "x": 240,
+           "y": 235,
+           "s": 1.6
+          }
+         }
         },
         {
-         "s": "Pişen ekmeğin altına vurunca boş, tok bir ses çıkar.",
-         "v": true,
-         "ex": "Su buharlaştığı için iç kısım hafifler. Emin olmak için termometre: merkez 96–99 °C."
+         "b": "İyi mayalanmış: irili ufaklı ama **her yere dağılmış** gözenek, kubbeli tepe.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "tam kıvamında",
+           "z1": 19,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Şimdi dört ekmek göreceksin. Hiçbiri tam değil; her biri **bir** şeyi söylüyor.",
+         "a": {
+          "y": {
+           "t": "?",
+           "c": "#b5483a"
+          }
+         }
         }
        ]
+      },
+      {
+       "t": "breadq",
+       "q": "Birkaç dev tünel, geri kalanı sıkı. Ne olmuş?",
+       "look": {
+        "rise": 1.2
+       },
+       "seed": 12,
+       "o": [
+        "Az mayalanmış",
+        "Fazla mayalanmış",
+        "Fazla pişmiş",
+        "Suyu fazla"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Gaz az ve dağınıktı; fırında birkaç kabarcık şişti, gerisi sıkı kaldı. “Büyük delik iyidir” sanılan ekmek çoğu zaman budur."
+      },
+      {
+       "t": "breadq",
+       "q": "Gözenek küçük ve eşit, ama ekmek yassı ve ekşi.",
+       "look": {
+        "rise": 2.8,
+        "spring": 0.6
+       },
+       "seed": 13,
+       "o": [
+        "Az mayalanmış",
+        "Fazla mayalanmış",
+        "Fırın soğukmuş",
+        "Tuzu eksik"
+       ],
+       "a": 1,
+       "sh": 1,
+       "ex": "Ağ yoruldu, gazı ve şekli tutamadı. Fırında zıplayacak gücü de kalmadı."
+      },
+      {
+       "t": "breadq",
+       "q": "Kabuk soluk, içi yapışkan.",
+       "look": {
+        "brown": 1.2,
+        "core": 88
+       },
+       "seed": 14,
+       "o": [
+        "Fırından erken çıkmış",
+        "Suyu fazla",
+        "Mayası az",
+        "Çok beklemiş"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ortası 96 dereceyi görmeden çıkmış. Soluk kabuk da aynı şeyi söylüyor."
+      },
+      {
+       "t": "breadq",
+       "q": "Eşit ama çok küçük, sıkı gözenek. Mayalanması iyi.",
+       "look": {
+        "H": 58,
+        "rise": 1.9
+       },
+       "seed": 6,
+       "o": [
+        "Suyu az",
+        "Fazla pişmiş",
+        "Tuzu fazla",
+        "Az mayalanmış"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "%58 su: tost ekmeği gibi. Kabarcıklar sıkı hamurda büyüyemez. Kötü ekmek değil; köy ekmeği istiyorsan suyu artır."
+      },
+      {
+       "t": "mcq",
+       "q": "Kestiğin ekmek yassı. Gözenek var, tadı ekşi değil, hamur şekil verirken elinde yayılıyordu. Sonraki denemede tek şeyi değiştir:",
+       "o": [
+        "Suyu birkaç puan azaltır, yüzeyi daha çok gererim",
+        "Mayayı artırırım",
+        "Daha uzun mayalandırırım",
+        "Fırını soğuturum"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ekşi değil: fazla mayalanmamış. Elde yayılması suyun eline göre fazla, yüzeyin gevşek olduğunu gösteriyor. İlk ekmeklerde %68–70 su daha affedicidir."
       }
      ]
     }
    ]
   },
   {
-   "id": "u5",
-   "title": "Bölüm 5: Baştan sona",
-   "desc": "Tek somun, bütün kararlar.",
+   "id": "u4",
+   "title": "Bölüm 4: Senin ekmeğin",
+   "desc": "Cumartesi sabahına",
    "lessons": [
     {
      "id": "somun",
-     "title": "İlk somunun",
+     "title": "Cumartesi sabahına ekmek",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 9,
      "steps": [
+      {
+       "t": "karar",
+       "h": "Geriye doğru plan",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Hedef",
+         "b": "Cumartesi **10.00**’da kahvaltıda taze ekmek istiyorsun. Fırın, pişme ve soğuma 2,5 saat. Fırını kaçta açarsın?",
+         "a": {
+          "a": {
+           "k": "somunk",
+           "x": 150,
+           "y": 220,
+           "s": 1.1
+          },
+          "s": {
+           "k": "saat",
+           "x": 370,
+           "y": 130,
+           "w": 52,
+           "n": 10,
+           "t": "kahvaltı 10.00"
+          }
+         },
+         "o": [
+          [
+           "7.30",
+           "45 dakika ısınma, 45 dakika pişme, 1 saat soğuma. 10.00’da bıçak hazır."
+          ],
+          [
+           "9.00",
+           "10.30’da sıcak ekmeği kestin; içi yapış yapıştı."
+          ]
+         ]
+        },
+        {
+         "z": "Bir gece önce",
+         "b": "Hamur geceyi şekil verilmiş olarak **buzdolabında** geçirecek. Mayalanma 24 derecede 4 saat. Cuma işten 18.00’de geliyorsun.",
+         "a": {
+          "a": {
+           "k": "hamur",
+           "x": 150,
+           "y": 215,
+           "kab": 1.8,
+           "ger": 1
+          },
+          "s": {
+           "n": 6,
+           "t": "cuma 18.00"
+          }
+         },
+         "o": [
+          [
+           "Eve gelince yoğururum: 22.30’da şekil, dolap",
+           "Katlama aralarında yemek yedin, dizi izledin. 23.00’te dolaptaydı."
+          ],
+          [
+           "Cumartesi 05.00’te kalkıp yoğururum",
+           "Ekmek 13.00’te çıktı. Kahvaltı çoktan bitmişti."
+          ]
+         ]
+        },
+        {
+         "z": "Cuma sabahı",
+         "b": "18.00’de mayanın **tepede** olması gerek. Mutfak 20 derece. Sabah 8.00’de çıkıyorsun.",
+         "a": {
+          "a": {
+           "k": "kavanoz",
+           "x": 150,
+           "y": 230,
+           "kab": 1
+          },
+          "s": {
+           "n": 8,
+           "t": "cuma 08.00"
+          }
+         },
+         "o": [
+          [
+           "1:1:1 beslerim",
+           "Öğlen tepeye çıktı, 18.00’de çökmüştü. Hamur zor kabardı.",
+           "son",
+           "Erken tepe"
+          ],
+          [
+           "1:5:5 beslerim",
+           "18.00’de kubbeli ve kabarcıklıydı.",
+           "son",
+           "Tam zamanında"
+          ]
+         ]
+        }
+       ],
+       "ex": "Ekmek bir gün sürer ama senin işin toplam **yarım saat**. Geri kalanını maya ve buzdolabı yapar."
+      },
       {
        "t": "loaf",
        "h": "Bütün kararlar senin",
-       "b": "500 g un, 100 g ekşi maya, 10 g tuz. Suyu, mayalanmayı ve fırını ayarla, buharı unutma. Hedef: %68–78 hidrasyon, tam kıvamında mayalanma, pişmiş iç, güzel kabuk. Mayalanma için **en fazla 6 saatin** var.",
+       "b": "500 g un, 100 g ekşi maya, 10 g tuz hazır. Su, mayalanma, fırın, buhar: sen seç. Mayalanma için **en çok 6 saatin** var. Kesince göreceksin.",
        "maxH": 6,
        "start": {
         "lw": 300,
@@ -847,41 +1586,55 @@
        "ex": "Kesitte eşit dağılmış açık gözenek, karamelize kabuk ve fırında açılmış bir kulak: ekmeğin ‘kulak’ dediğimiz kalkık kabuğu iyi mayalanma ve buharın imzasıdır."
       },
       {
-       "t": "order",
-       "q": "Ekşi mayalı ekmeğin bir gününü sıraya koy.",
-       "items": [
-        "Mayayı besle ve tepeye çıkmasını bekle",
-        "Un, su, maya ve tuzu karıştır",
-        "Mayalanma: arada katlayarak hamuru güçlendir",
-        "Şekil ver ve sepette dinlendir",
-        "Üstünü jiletle çiz, buharla pişir",
-        "En az bir saat soğut, sonra kes"
-       ],
-       "ex": "Toplamda bir günü bulur ama aktif çalışma 30 dakikayı geçmez. Ekmek çoğunlukla kendi kendine yapılır."
-      },
-      {
-       "t": "info",
-       "h": "Her denemede tek değişiklik",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🔬",
-        "t": "Bir seferde tek şeyi değiştir",
-        "s": "yoksa neyin işe yaradığını bilemezsin"
-       },
-       "b": "Ekmek bir deneydir: not al, bir değişkeni değiştir, karşılaştır."
-      },
-      {
-       "t": "mcq",
-       "q": "İlk somunun fırında yassı bir pide gibi yayıldı, yukarı kalkmadı. Bir sonraki denemede ilk neyi değiştirirsin?",
-       "o": [
-        "Suyu birkaç puan azaltır, şekil verirken yüzeyi iyice gererim",
-        "Mayayı iki katına çıkarırım",
-        "Fırını 50 °C düşürürüm"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Yayılmanın en sık iki sebebi: hamur henüz elinin alışık olmadığı kadar sulu ve yüzeyi gerilmemiş. İlk ekmeklerde %68–70’le başla; el alıştıkça artır. Fazla mayalanma da yaydırır, o yüzden maya artırmak işi kötüleştirir."
+       "t": "anlat",
+       "h": "Bir denemede bir değişiklik",
+       "beats": [
+        {
+         "b": "İlk ekmeğin yassı olabilir. Benim diyenin de öyleydi. Her denemede **tek** şeyi değiştir; yoksa neyin işe yaradığını bilemezsin.",
+         "a": {
+          "a": {
+           "k": "somunk",
+           "x": 100,
+           "y": 220,
+           "s": 0.75,
+           "rise": 1.3,
+           "spring": 0.6,
+           "t": "1. deneme"
+          },
+          "b": {
+           "k": "somunk",
+           "x": 240,
+           "y": 220,
+           "s": 0.75,
+           "rise": 2,
+           "spring": 0.8,
+           "t": "2."
+          },
+          "c": {
+           "k": "somunk",
+           "x": 380,
+           "y": 220,
+           "s": 0.75,
+           "t": "3."
+          }
+         }
+        },
+        {
+         "b": "Bir deftere üç şey yaz: **hamurun sıcaklığı, kaç saat, ne kadar kabardı**. Beşinci ekmekte tarif kitabına ihtiyacın kalmaz.",
+         "a": {
+          "k": {
+           "k": "belge",
+           "x": 240,
+           "y": 145,
+           "w": 170,
+           "h": 190,
+           "t": "EKMEK DEFTERİ",
+           "z1": 15
+          }
+         },
+         "yeni": 1
+        }
+       ]
       }
      ]
     }

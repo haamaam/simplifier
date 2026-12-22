@@ -1,0 +1,265 @@
+{
+ "yuzde1": {
+  "t": "dough",
+  "h": "Pide hamuru",
+  "b": "500 g un var, kuru maya çok az olduğu için hesaba katmıyoruz. Su ve tuzu ayarla: **hidrasyon %60–66**, tuz **%1,8–2,2**.",
+  "flour": 500,
+  "noStarter": true,
+  "hmin": 60,
+  "hmax": 66,
+  "start": {
+   "w": 250,
+   "salt": 3
+  },
+  "sol": {
+   "dw": 315,
+   "dsa": 10
+  },
+  "hint": "Hidrasyon = su ÷ un. 500 g’ın %63’ü ~315 g. Tuz: 500 g’ın %2’si 10 g.",
+  "ex": "315 g su, 10 g tuz: %63 hidrasyon, %2 tuz. Yoğurması kolay, ele yapışmayan, pide ve tost ekmeği kıvamında bir hamur."
+ },
+ "yuzde4": {
+  "t": "dough",
+  "h": "1 kg unla pide",
+  "b": "Bu sefer 1 kg un. Hidrasyon **%62–66**, tuz %1,8–2,2.",
+  "flour": 1000,
+  "noStarter": true,
+  "hmin": 62,
+  "hmax": 66,
+  "start": {
+   "w": 700,
+   "salt": 30
+  },
+  "sol": {
+   "dw": 640,
+   "dsa": 20
+  },
+  "hint": "1.000 g’ın %64’ü 640 g su; tuz 20 g.",
+  "ex": "640 g su ve 20 g tuz. Fırıncı yüzdesiyle aynı hamur her miktarda tek hesapla kurulur."
+ },
+ "hidrasyon1": {
+  "t": "dough",
+  "h": "Ekşi mayalı köy ekmeği",
+  "b": "500 g un ve ekşi maya (yarısı un, yarısı su sayılır). Hedef: **hidrasyon %72–76**, ekşi maya unun **%15–25**’i, tuz %1,8–2,2.",
+  "flour": 500,
+  "hmin": 72,
+  "hmax": 76,
+  "smin": 15,
+  "smax": 25,
+  "start": {
+   "w": 300,
+   "salt": 10,
+   "starter": 50
+  },
+  "sol": {
+   "dw": 355,
+   "dsa": 11,
+   "dst": 100
+  },
+  "hint": "100 g ekşi maya, unu 550 g’a, suyu +50 g’a çıkarır. %74 için toplam su ~407 g, yani ~355 g su ekle.",
+  "ex": "Ekşi mayanın içindeki un ve su da hesaba girer. Çoğu başlangıç tarifindeki hata budur: maya eklenince hamur sandığından sulu olur."
+ },
+ "hidrasyon2": {
+  "t": "breadq",
+  "q": "Bu ekmeğin gözeneği neden bu kadar sıkı?",
+  "look": {
+   "H": 58,
+   "rise": 1.9
+  },
+  "seed": 6,
+  "o": [
+   "Hamur çok sıkıydı: su az",
+   "Fazla pişti",
+   "Tuz fazlaydı"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "%58 civarı hidrasyon sıkı, eşit, küçük gözenek verir: tost ekmeği gibi. Mayalanma iyi olsa bile kabarcıklar büyüyemez."
+ },
+ "canli3": {
+  "t": "starter",
+  "h": "Sabah ekmeği",
+  "b": "Akşam 22:00’de mayanı besliyorsun ve sabah 08:00’de hamuru karıştırmak istiyorsun. Mayanın tepesi **9,5–11 saat** sonra olsun.",
+  "feedAt": 22,
+  "lo": 9.5,
+  "hi": 11,
+  "start": {
+   "ri": 0,
+   "T": 24
+  },
+  "sol": {
+   "ri": 2,
+   "T": 26
+  },
+  "hint": "1:1:1’de mayanın yiyeceği çabuk biter. Daha çok un ver ya da odayı serin tut.",
+  "ex": "Daha çok yiyecek, mayaların tepeye ulaşmasını geciktirir. Gece beslemesinde 1:5:5 klasik bir tercihtir."
+ },
+ "canli4": {
+  "t": "starter",
+  "h": "Öğlen ekmeği",
+  "b": "Sabah 07:00’de besledin, öğlen 13:00’te karıştıracaksın: tepe **5,5–6,5 saat** sonra olsun.",
+  "feedAt": 7,
+  "lo": 5.5,
+  "hi": 6.5,
+  "start": {
+   "ri": 3,
+   "T": 20
+  },
+  "sol": {
+   "ri": 0,
+   "T": 26
+  },
+  "hint": "Kısa süre için az besle ve sıcak tut.",
+  "ex": "1:1:1 ve ılık bir mutfak, maya için ‘hızlı vites’tir. Aynı maya, oran ve sıcaklıkla istediğin saate ayarlanabilir."
+ },
+ "sicaklik1": {
+  "t": "ferment",
+  "h": "Dört saatin var",
+  "b": "Hamur %20 ekşi mayalı. **En fazla 4 saatte** 1,6–2 katına çıkmalı. Hamurun sıcaklığını ve süreyi ayarla.",
+  "starter": 20,
+  "lo": 1.6,
+  "hi": 2,
+  "maxH": 4,
+  "start": {
+   "T": 20,
+   "h": 4
+  },
+  "sol": {
+   "ft": 24,
+   "fh": 3.5
+  },
+  "hint": "20 °C’de ikiye katlanma ~6 saat. Hamuru biraz ılık bir yere (fırının içi, ışığı açık) koy.",
+  "ex": "24 °C civarı ekşi maya için rahat bir aralık. Hamur %75–100 kabardığında, kenarları kubbe yapıp yüzeyinde kabarcıklar belirdiğinde hazırdır."
+ },
+ "sicaklik2": {
+  "t": "ferment",
+  "h": "Gece boyunca",
+  "b": "Bu sefer çok az maya (%5) koydun ve hamur gece **10 saat** bekleyecek. Sabah 1,6–2 katında olsun: hamur kaç derecede beklemeli?",
+  "starter": 5,
+  "lo": 1.6,
+  "hi": 2,
+  "fixH": 10,
+  "start": {
+   "T": 26,
+   "h": 10
+  },
+  "sol": {
+   "ft": 20
+  },
+  "hint": "Az maya yavaş başlar. 22 °C’nin üstü fazla olur.",
+  "ex": "Az maya ve serin bir ortam, mayalanmayı geceye yayar: ekmek saatine sen değil, saat sana uyar. Uzun mayalanma daha derin tat verir."
+ },
+ "okuma0": {
+  "t": "breadq",
+  "q": "Bu ekmekte ne ters gitti?",
+  "look": {
+   "rise": 1.2
+  },
+  "seed": 12,
+  "o": [
+   "Az mayalanmış: sıkı, yer yer büyük tüneller",
+   "Fazla mayalanmış",
+   "Fazla pişmiş"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Az mayalanan hamurda gaz az ve dağınıktır; fırında birkaç büyük kabarcık şişer, gerisi sıkı ve nemli kalır. ‘Büyük delik = iyi’ yanılgısı en sık bu ekmekte olur."
+ },
+ "okuma1": {
+  "t": "breadq",
+  "q": "Peki bu?",
+  "look": {
+   "rise": 2.8,
+   "spring": 0.6
+  },
+  "seed": 13,
+  "o": [
+   "Az mayalanmış",
+   "Fazla mayalanmış: gluten yoruldu, ekmek yassı ve ekşi",
+   "Fırın soğuktu"
+  ],
+  "a": 1,
+  "sh": 1,
+  "ex": "Fazla mayalanan hamurun ağı zayıflar, şeklini tutamaz ve fırında açılmaz. Gözenek küçük ve eşit ama ekmek basık."
+ },
+ "okuma2": {
+  "t": "breadq",
+  "q": "Bu ekmeğin kabuğu ve içi neden böyle?",
+  "look": {
+   "brown": 1.2,
+   "core": 88
+  },
+  "seed": 14,
+  "o": [
+   "Fırından erken çıktı: kabuk soluk, içi pişmemiş",
+   "Fazla su",
+   "Fazla tuz"
+  ],
+  "a": 0,
+  "sh": 1,
+  "ex": "Merkez 96 °C’ye ulaşmadan çıkan ekmeğin içi yapışkan ve hamurumsu kalır. Kabuk rengi de genelde pişme konusunda iyi bir ipucudur."
+ },
+ "buhar1": {
+  "t": "oven",
+  "h": "Köy ekmeği",
+  "b": "Hamur hazır. Fırın sıcaklığı, süre ve buharı ayarla: merkez **en az 96 °C**, kabuk **altın ile koyu** arası, ekmek fırında açılsın.",
+  "crust": [
+   2,
+   4.5
+  ],
+  "needSteam": true,
+  "start": {
+   "T": 200,
+   "m": 25
+  },
+  "sol": {
+   "ot": 230,
+   "om": 35,
+   "steam": true
+  },
+  "hint": "Yüksek ısı (230 °C civarı), 35–40 dakika ve buhar.",
+  "ex": "230 °C ve buhar: ekmek fırında açılır, kabuk karamelize olur, merkez ~97 °C. Evde: döküm tencerenin kapağı ilk 20 dakika kapalı, sonra açık."
+ },
+ "buhar2": {
+  "t": "oven",
+  "h": "Açık renkli kabuk",
+  "b": "Bir müşteri yumuşak, açık renkli kabuk istiyor. Kabuk **en fazla altın sarısı** olsun ama içi yine pişsin.",
+  "crust": [
+   2,
+   3.3
+  ],
+  "start": {
+   "T": 240,
+   "m": 30
+  },
+  "sol": {
+   "ot": 200,
+   "om": 45
+  },
+  "hint": "Daha düşük ısı, daha uzun süre.",
+  "ex": "Düşük ısıda kabuk yavaş renklenir, merkez yine 96 °C’ye ulaşır. Sandviç ekmekleri bu yüzden 180–200 °C’de daha uzun pişer."
+ },
+ "somun0": {
+  "t": "loaf",
+  "h": "Bütün kararlar senin",
+  "b": "500 g un, 100 g ekşi maya, 10 g tuz. Suyu, mayalanmayı ve fırını ayarla, buharı unutma. Hedef: %68–78 hidrasyon, tam kıvamında mayalanma, pişmiş iç, güzel kabuk. Mayalanma için **en fazla 6 saatin** var.",
+  "maxH": 6,
+  "start": {
+   "lw": 300,
+   "lt": 20,
+   "lh": 3,
+   "lo": 200,
+   "lm": 25
+  },
+  "sol": {
+   "lw": 350,
+   "lt": 24,
+   "lh": 3.5,
+   "lo": 230,
+   "lm": 35,
+   "steam": true
+  },
+  "hint": "Hamur ~%73 (350 g su), 24 °C’de 3,5 saat, 230 °C’de buharla 35 dakika.",
+  "ex": "Kesitte eşit dağılmış açık gözenek, karamelize kabuk ve fırında açılmış bir kulak: ekmeğin ‘kulak’ dediğimiz kalkık kabuğu iyi mayalanma ve buharın imzasıdır."
+ }
+}

@@ -57,7 +57,7 @@ Object.assign(R,{
    const draw=()=>{T=+$('stt').value;$('sttv').textContent=T+' °C';const p=peakH(RATIOS[ri][0],T),fh=s.feedAt||22,at=(fh+p)%24;
      $('sj').innerHTML=jarSvg(2.4,1,'tepe');$('si').innerHTML=`<span>Besleme <b>${String(fh).padStart(2,'0')}:00</b></span><span>Tepeye çıkış <b>~${hhmm(p)}</b> sonra</span><span>Saat <b>${String(Math.floor(at)).padStart(2,'0')}:${String(Math.round(at%1*6)*10%60).padStart(2,'0')}</b></span>`;
      stage.querySelectorAll('.sgb').forEach((b,i)=>b.setAttribute('aria-pressed',i===ri));return p;};
-   stage.querySelectorAll('.sgb').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;draw();});$('stt').addEventListener('input',draw);draw();
+   stage.querySelectorAll('.sgb').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;gizle();});const gizle=()=>{draw();$('sj').innerHTML=jarSvg(1,1);$('si').innerHTML=`<span>Besleme <b>${String(s.feedAt||22).padStart(2,'0')}:00</b></span><span>Tepe ne zaman? <b>?</b></span>`;};$('stt').addEventListener('input',gizle);gizle();
    const check=()=>{tries++;const p=draw(),ok=p>=s.lo&&p<=s.hi;if(grade3(ok,s,tries))return;
      bar({fb:{ok:false,t:p<s.lo?'Çok erken tepe yapıyor':'Çok geç tepe yapıyor',x:`Tepe ${hhmm(p)} sonra; hedef ${s.lo}–${s.hi} saat.`+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on:check}});};
    bar({main:{l:'Besle',on:check}});},
@@ -66,7 +66,7 @@ Object.assign(R,{
    const draw=(hh)=>{T=+$('ft').value;h=+$('fh').value;$('ftv').textContent=T+' °C';$('fhv').textContent=fmtN(h)+' saat';const x=hh??h,r=riseOf(T,x,stp);
      $('fj').innerHTML=jarSvg(r,0);$('fi').innerHTML=`<span>Hamur <b>${fmtN(Math.round(r*10)/10)} katına</b> çıktı</span><span>Bu sıcaklıkta ikiye katlanma <b>~${hhmm(dblH(T,stp))}</b></span>${r>2.6?'<span class="mno">Çöktü: gaz kaçtı, gluten yoruldu</span>':''}`;return r;};
    const play=()=>{cancelAnimationFrame(anim);let t0=0;const fr=ts=>{if(id!==BSID||!$('fj'))return;if(!t0)t0=ts;const k=Math.min(1,(ts-t0)/1400);draw(h*k);if(k<1)anim=requestAnimationFrame(fr);};anim=requestAnimationFrame(fr);};
-   if(s.fixH){$('fh').value=s.fixH;$('fh').disabled=true;}['ft','fh'].forEach(k=>$(k).addEventListener('input',()=>draw()));draw();
+   if(s.fixH){$('fh').value=s.fixH;$('fh').disabled=true;}const bekle=()=>{cancelAnimationFrame(anim);draw(0);$('fi').innerHTML='<span>Hamur yeni karıştı. Kararını ver, sonra bekle.</span>';};['ft','fh'].forEach(k=>$(k).addEventListener('input',bekle));bekle();
    const check=()=>{tries++;const r=Math.round(draw()*10)/10,ok=r>=s.lo&&r<=s.hi&&(!s.maxH||h<=s.maxH);play();if(grade3(ok,s,tries))return;
      bar({fb:{ok:false,t:r<s.lo?'Az mayalandı':r>s.hi?'Fazla mayalandı':'Çok uzun sürdü',x:(r<s.lo||r>s.hi?`Hamur ${fmtN(r)} katına çıktı${r>2.6?', sonra çöktü':''}; hedef ${fmtN(s.lo)}–${fmtN(s.hi)} katı.`:`En fazla ${s.maxH} saatin var.`)+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on:check}});};
    bar({main:{l:'Mayalandır',on:check}});},
@@ -76,7 +76,7 @@ Object.assign(R,{
    const q0=()=>({rise:s.rise||1.9,H:s.H||72});
    const draw=()=>{T=+$('ot').value;m=+$('om').value;$('otv').textContent=T+' °C';$('omv').textContent=m+' dk';const o=ovenRes(T,m,steam),q=Object.assign(q0(),o);
      $('ol').innerHTML=loafSvg(q,5);$('os').innerHTML=`<span>Merkez <b class="${o.core>=96?'mok':'mno'}">${Math.round(o.core)} °C</b></span><span>Kabuk <b>${o.brown<2?'soluk':o.brown<3.5?'altın sarısı':o.brown<5?'koyu, karamelize':'yanık'}</b></span>${s.needSteam?`<span>Fırında açılma <b>${steam?'iyi':'zayıf'}</b></span>`:''}`;return o;};
-   ['ot','om'].forEach(k=>$(k).addEventListener('input',draw));$('osm').onclick=()=>{steam=!steam;$('osm').setAttribute('aria-pressed',steam);draw();};draw();
+   ['ot','om'].forEach(k=>$(k).addEventListener('input',draw));const cig=()=>{draw();$('ol').innerHTML=loafSvg(Object.assign(q0(),{brown:0,core:98,spring:0.6}),5);$('os').innerHTML='<span>Hamur fırına girmeyi bekliyor.</span>';};['ot','om'].forEach(k=>$(k).addEventListener('input',cig));$('osm').onclick=()=>{steam=!steam;$('osm').setAttribute('aria-pressed',steam);cig();};cig();
    const check=()=>{tries++;const o=draw(),bad=[];if(o.core<96)bad.push('İçi pişmedi: merkez en az 96 °C olmalı.');const want=s.crust||[2,5];if(o.brown<want[0])bad.push('Kabuk fazla soluk.');if(o.brown>want[1])bad.push('Kabuk fazla koyu.');if(s.needSteam&&!steam)bad.push('Buhar olmadan ekmek açılamadı.');
      if(grade3(!bad.length,s,tries))return;bar({fb:{ok:false,t:'Fırından çıkanlar',x:esc(bad.join(' '))+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar pişir',on:check}});};
    bar({main:{l:'Pişir',on:check}});},
@@ -85,13 +85,23 @@ Object.assign(R,{
      <div class="msl">${slider('lw','Su (500 g un, 100 g ekşi maya)',250,450,10,st.lw)}${slider('lt','Mayalanma sıcaklığı',18,30,1,st.lt)}${slider('lh','Mayalanma süresi',1,14,0.5,st.lh)}${slider('lo','Fırın',180,260,10,st.lo)}${slider('lm','Pişirme süresi',15,70,5,st.lm)}</div><button class="toggle tri" id="lsm" aria-pressed="false">Buhar</button>`;
    const get=()=>{const v={};['lw','lt','lh','lo','lm'].forEach(k=>v[k]=+$(k).value);const H=hyd(500,v.lw,100),rise=riseOf(v.lt,v.lh,20),o=ovenRes(v.lo,v.lm,steam);return Object.assign({H,rise},o,v);};
    const draw=()=>{const q=get();$('lwv').textContent=q.lw+' g · %'+Math.round(q.H);$('ltv').textContent=q.lt+' °C';$('lhv').textContent=fmtN(q.lh)+' sa · '+fmtN(Math.round(q.rise*10)/10)+'×';$('lov').textContent=q.lo+' °C';$('lmv').textContent=q.lm+' dk';
-     $('lf').innerHTML=loafSvg(q,9);return q;};
-   ['lw','lt','lh','lo','lm'].forEach(k=>$(k).addEventListener('input',()=>{draw();$('lv').textContent='';}));$('lsm').onclick=()=>{steam=!steam;$('lsm').setAttribute('aria-pressed',steam);draw();};draw();
+     $('lf').innerHTML=loafSvg(ac?q:{rise:1.9,H:72,brown:0,core:98,spring:0.6},9);if(!ac)$('lhv').textContent=fmtN(q.lh)+' saat';return q;};let ac=false;
+   ['lw','lt','lh','lo','lm'].forEach(k=>$(k).addEventListener('input',()=>{ac=false;draw();$('lv').textContent='';}));$('lsm').onclick=()=>{steam=!steam;$('lsm').setAttribute('aria-pressed',steam);draw();};draw();
    s._steam=v=>{steam=v;$('lsm').setAttribute('aria-pressed',v);draw();};
-   const check=()=>{tries++;const q=draw(),ok=q.H>=68&&q.H<=78&&q.rise>=1.5&&q.rise<=2.3&&q.core>=96&&q.brown>=2&&q.brown<=5&&steam&&q.lh<=(s.maxH||99);
+   const check=()=>{tries++;ac=true;const q=draw(),ok=q.H>=68&&q.H<=78&&q.rise>=1.5&&q.rise<=2.3&&q.core>=96&&q.brown>=2&&q.brown<=5&&steam&&q.lh<=(s.maxH||99);
      $('lv').textContent=breadVerdict(q)+(q.H<68?' Hamur sıkı (%'+Math.round(q.H)+'): gözenek kapalı.':q.H>78?' Hamur çok sulu: şekil tutmadı.':'');
      if(grade3(ok,s,tries))return;bar({fb:{ok:false,t:'Somun hedefi tutmadı',x:'Notlara bak ve bir şeyi değiştir.'+(tries>=2&&s.hint?' '+fmt(s.hint):'')},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar pişir',on:check}});};
    bar({main:{l:'Ekmeği pişir ve kes',on:check}});},
  breadq(s){const {o,a}=shuf(s);choice(o,a,s.ex,`<h2>${esc(s.q)}</h2><div class="bq">${loafSvg(Object.assign({rise:1.9,H:72,core:98,brown:3,spring:1},s.look),s.seed||4)}</div>`);}
 });
 HERO.bread={html:()=>`<div class="hbread">${loafSvg({rise:1.9,H:74,core:98,brown:3.6,spring:1},2)}</div>`,bind:()=>{}};
+/* hamur: a dough. kab 1..2.6 rise, yay 0..1 how much it spreads, iz 0..1 depth of a finger mark, ger 1 tight skin lines, kat 1 being folded, delik 1 bubbles */
+ACT.hamur=(x,a)=>{const k=Math.cbrt(a.kab||1),w=74*k*(1+(a.yay||0)*0.55),h=86*k*(1-(a.yay||0)*0.5)*(a.kab>2.45?0.72:1);x.fillStyle='#efe1c4';x.strokeStyle='#cdb68b';x.lineWidth=3;x.beginPath();x.moveTo(-w,0);x.bezierCurveTo(-w*1.1,-h*0.9,-w*0.5,-h*1.12,0,-h*1.1);x.bezierCurveTo(w*0.5,-h*1.12,w*1.1,-h*0.9,w,0);x.closePath();x.fill();x.stroke();
+  if(a.delik)for(let i=0;i<14;i++)aE(x,'rgba(190,160,110,.45)',-w*0.75+(i*41)%Math.max(1,w*1.5),-8-((i*29)%Math.max(1,h*0.85)),1.5+(i%4)*k);if(a.ger)for(const s of [-1,0,1]){x.strokeStyle='#d9c598';x.lineWidth=2;x.beginPath();x.moveTo(s*w*0.55,-6);x.quadraticCurveTo(s*w*0.5,-h*0.7,0,-h*1.02);x.stroke();}
+  if(a.iz){aE(x,'#cdb68b',0,-h*1.06+4,15,5+a.iz*13);aR(x,-9,-h*1.1-56+a.iz*14,18,60,9,'#e2ad88');}if(a.kat){aP(x,'#e3cfa2',[[w*0.95,-h*0.2],[w*0.7,-h*0.95],[-w*0.2,-h*1.18],[w*0.1,-h*0.6]]);aL(x,'#cdb68b',3,[[w*0.7,-h*0.95],[-w*0.2,-h*1.18]]);}if(a.cizik)aL(x,'#a8824a',5,[[-w*0.5,-h*0.96],[w*0.45,-h*0.9]]);if(a.t)aT(x,a.t,0,22,a.z1||15);};
+/* kavanoz: sourdough jar, kab 0.6..2.6 level, kabar 1 bubbles, sivi 1 grey liquid on top */
+ACT.kavanoz=(x,a)=>{const h=36*(a.kab||1),K=(a.T||0);aR(x,-42,-128,84,128,12,'rgba(200,220,232,.35)');aR(x,-37,-4-h,74,h,6,a.c||'#e8d6ad');aE(x,a.c||'#e8d6ad',0,-4-h,37,a.kab>1.6?7:3);if(a.kabar)for(let i=0;i<16;i++){const u=(K*0.18+i/16)%1;aE(x,'rgba(255,255,255,.75)',-30+(i*17)%60,-8-u*h*0.92,1.5+(i%3)*1.4);}if(a.sivi)aR(x,-37,-11-h,74,8,2,'#8a8578');
+  x.strokeStyle='#9fb0ba';x.lineWidth=4;x.beginPath();x.roundRect(-42,-128,84,128,12);x.stroke();aR(x,-46,-138,92,13,4,'#c9a24a');if(a.serit!==0)aL(x,'#c0392b',3,[[-46,-40],[46,-40]]);if(a.t)aT(x,a.t,0,22,a.z1||15);};
+/* somunk: a baked loaf cut in half; the look of loafSvg on the stage: rise, H, brown, core, spring */
+ACT.somunk=(x,a)=>{const q={rise:a.rise??1.9,H:a.H??74,brown:a.brown??3.4,core:a.core??98,spring:a.spring??1},u=JSON.stringify(q);let I=BIMG[u];if(!I){I=BIMG[u]=new Image();I.src='data:image/svg+xml;utf8,'+encodeURIComponent(loafSvg(q,4).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="440" height="260" '));}if(I.complete&&I.width)x.drawImage(I,-110,-124,220,130);if(a.t)aT(x,a.t,0,24,a.z1||15);};
+const BIMG={};
