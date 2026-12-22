@@ -377,7 +377,7 @@ W.stops={html:()=>`<div class="dofw"><div class="lcd"><canvas id="sto" width="${
 W.irisrow={html:()=>`<canvas class="irow" id="irw" width="480" height="120" aria-label="Diyafram dizisi: delikler gerçek oranlarında"></canvas>`,
  bind:()=>{const x=hi2('irw'),lt=['1','½','¼','⅛','1/16','1/32','1/64','1/128','1/256'];x.textAlign='center';
   [1.4,2,2.8,4,5.6,8,11,16,22].forEach((N,i)=>{const cx=28+i*53,cy=50,R=23,r=Math.max(1,R*1.4/N);x.fillStyle='#2b2b31';x.beginPath();x.arc(cx,cy,R+2,0,7);x.fill();x.fillStyle='#ffe9a8';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
-   x.fillStyle='#1d1d22';x.font='800 12px system-ui';x.fillText(fLab(N),cx,cy+R+18);x.fillStyle='#6b645c';x.font='600 11px system-ui';x.fillText(lt[i],cx,cy+R+34);x.fillText(i?'':'ışık',cx,12);});}};
+   x.fillStyle='#1d1d22';x.font='800 13px system-ui';x.fillText(fLab(N),cx,cy+R+18);x.fillStyle='#6b645c';x.font='700 12.6px system-ui';x.fillText(lt[i],cx,cy+R+34);x.fillText(i?'':'ışık',cx,12);});}};
 W.shot={html:s=>`<div class="shots${s.big?' one':''}">${s.shots.map((x,i)=>`<figure><div class="lcd"><canvas id="wsh${i}" width="${CW}" height="${CH}"></canvas></div><figcaption>${fmt(x.cap||'')}</figcaption></figure>`).join('')}</div>`,
   bind:s=>s.shots.forEach((x,i)=>camRender($('wsh'+i),x.scene||s.scene,camState(Object.assign({scene:x.scene||s.scene},x))))};
 W.cam={html:s=>camUI(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w'),bind:s=>camBind(Object.assign({scene:'portre',ctl:['s','f','iso','focus']},s),'w')};
@@ -552,7 +552,7 @@ Object.assign(DUR,{titre:[1,1,1,1.6,1],gece:[1,1.8,1.4],nd:[1,1.4,1.4],sarsinti:
 const shotsH=(p,pre)=>`<div class="shots${p.length===1?' one':''}">${p.map((q,j)=>`<figure><div class="lcd"><canvas id="${pre}${j}" width="${CW}" height="${CH}"></canvas></div>${q.cap?`<figcaption>${esc(q.cap)}</figcaption>`:''}</figure>`).join('')}</div>`;
 const shotsR=(p,pre)=>p.forEach((q,j)=>camRender($(pre+j),q.scene,camState(q)));
 /* ── stories for lessons 4–6 ── */
-const anT=(x,s,a,b,o)=>{o=o||{};x.font=`${o.w||800} ${o.z||16}px system-ui`;x.textAlign=o.al||'center';x.fillStyle=o.c||'#1d1d22';x.fillText(s,a,b);};
+const anT=(x,s,a,b,o)=>{o=o||{};x.font=`${o.w||800} ${azP(x,o.z||16)}px system-ui`;x.textAlign=o.al||'center';x.fillStyle=o.c||'#1d1d22';x.fillText(s,a,b);};
 const anMix=(a,b,u)=>a+(b-a)*u,HOT='#b85a00',OKC='#2f7d43',DIM='#6b645c';
 function anMini(x,cx,cy,len){anRR(x,cx,cy-19,44,38,6,'#2b2d35');anRR(x,cx+10,cy-27,20,10,3,'#23242a');anRR(x,cx-len,cy-13,len+2,26,3,'#1f2026');x.fillStyle='#9cc7ee';x.beginPath();x.ellipse(cx-len,cy,4,12,0,0,7);x.fill();}
 function anTower(x,cx,base,h){x.fillStyle='#b9a68c';x.fillRect(cx-h*0.11,base-h*0.78,h*0.22,h*0.78);x.fillStyle='#8a6248';x.beginPath();x.moveTo(cx-h*0.15,base-h*0.76);x.lineTo(cx,base-h);x.lineTo(cx+h*0.15,base-h*0.76);x.fill();}

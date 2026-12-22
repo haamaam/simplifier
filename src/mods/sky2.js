@@ -41,6 +41,14 @@ const gkMs=t=>t==='gece'?(()=>{const d=new Date(),i=new Date(d.getTime()+3*3600e
 const GKY=[[0,'KUZEY'],[45,'kuzeydoğu'],[90,'DOĞU'],[135,'güneydoğu'],[180,'GÜNEY'],[225,'güneybatı'],[270,'BATI'],[315,'kuzeybatı']];
 const gkSaat=ms=>new Date(ms+3*3600e3).toISOString().slice(11,16),gkGun=ms=>{const d=new Date(ms+3*3600e3);return d.getUTCDate()+' '+AYLAR[d.getUTCMonth()];};
 /* one frame of sky on a canvas context of W×H; v = view {ms,az,alt,fov,lat,lon,isik,ciz,ad,sec,son,goster}; returns screen places */
+/* labels next to their own star: tries above, below, right, left; avoids other labels (K) and other named stars (N) */
+function gkYan(x,n,p,z,c,W,H,K,N){x.font=`800 ${z}px Nunito,system-ui`;const w=x.measureText(n).width/2+3,e=n==='Ay'?6:0;let en=null;
+  [[0,-13-e],[0,z+12+e],[w+11+e,z*0.35],[-w-11-e,z*0.35],[w,-13-e],[-w,-13-e],[w,z+12+e],[-w,z+12+e]].forEach(([a,b],i)=>{const X=Math.max(w,Math.min(W-w,p[0]+a)),Y=Math.max(z+2,Math.min(H-5,p[1]+b)),my=Y-z*0.35;let u=i*0.5+Math.abs(X-p[0]-a)+Math.abs(Y-p[1]-b);
+    for(const q of K)if(Math.abs(q[0]-X)<q[2]+w&&Math.abs(q[1]-Y)<z+1)u+=100;
+    const uz=q=>Math.hypot(Math.max(0,Math.abs(q[0]-X)-w),Math.max(0,Math.abs(q[1]-my)-z*0.5)),ben=uz(p);for(const q of N)if(q!==p){const d=uz(q);if(d<9)u+=60;else if(d<=ben)u+=30;}
+    if(!en||u<en[0])en=[u,X,Y];});K.push([en[1],en[2],w]);aT(x,n,en[1],en[2],z,c);}
+/* a label kept inside the picture */
+function gkY(x,n,X,Y,z,c,W,H){x.font=`800 ${z}px Nunito,system-ui`;const w=x.measureText(n).width/2+3;X=Math.max(w,Math.min(W-w,X));Y=Math.max(z+2,Math.min(H-5,Y));aT(x,n,X,Y,z,c);}
 function gkCiz(x,W,H,v,t){const k=W/(4*Math.tan(v.fov/4*DR)),lat=v.lat??41,lon=v.lon??29,lst=gkLST(v.ms,lon),G=gkGezen(v.ms),P={},cx=W/2,cy=H*0.5,yer=(ra,dec)=>{const [a,h]=gkAA(ra,dec,lst,lat),p=gkPr(a,h,v.az,v.alt,k);return p&&[cx+p[0],cy+p[1],h,a];};
   const [,sh]=gkAA(G.gunes[0],G.gunes[1],lst,lat),gun=Math.max(0,Math.min(1,(sh+14)/16)),is=v.isik||0,g=x.createLinearGradient(0,0,0,H),mix=(a,b,u)=>`rgb(${a.map((q,i)=>Math.round(q+(b[i]-q)*u)).join(',')})`;
   g.addColorStop(0,mix(mix2([6,10,26],[34,38,58],is),[92,150,214],gun));g.addColorStop(1,mix(mix2([18,26,52],[92,78,74],is),[236,190,140],gun));x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -50,13 +58,13 @@ function gkCiz(x,W,H,v,t){const k=W/(4*Math.tan(v.fov/4*DR)),lat=v.lat??41,lon=v
   const yaz=[];for(const q in P){const p=P[q],s=GKS[q]||G[q];if(!p||p[2]<-1)continue;if(q==='gunes'){aE(x,'rgba(255,235,150,.35)',p[0],p[1],26);aE(x,'#fff6c8',p[0],p[1],13);continue;}
     if(q==='ay'){const R1=11;x.save();x.translate(p[0],p[1]);aE(x,'rgba(255,250,220,.14)',0,0,24);aE(x,gun>0.15?'rgba(60,70,92,.25)':'#39404f',0,0,R1);const f=G._faz/29.53*2*Math.PI,wx=f<Math.PI,c=Math.min(0.72,Math.cos(f)),gp=P.gunes?Math.atan2(P.gunes[1]-p[1],P.gunes[0]-p[0]):(wx?0:Math.PI);x.rotate(gp);x.fillStyle='#fffbe8';x.beginPath();x.arc(0,0,R1,-Math.PI/2,Math.PI/2);x.ellipse(0,0,Math.abs(c)*R1,R1,0,Math.PI/2,-Math.PI/2,c>0);x.fill();x.restore();}
     else{if(s[2]>esik&&!(v.zor||[]).includes(q))continue;const r=Math.max(1,3.6-s[2]*0.75)*(W/400),tw=G[q]?1:0.86+0.14*Math.sin(t*5+s[0]*9);x.globalAlpha=(1-gun*0.8)*tw;if(s[2]<1.2)aE(x,(s[4]||'#ffffff')+'33',p[0],p[1],r*2.6);aE(x,s[4]||'#ffffff',p[0],p[1],q==='m31'?r*1.8:r,q==='m31'?r*0.8:r);x.globalAlpha=1;}
-    if(s[3]&&(v.ad||q===v.son))yaz.push([s[3],p[0],p[1]+(q==='merak'?22:-13)]);}
+    if(s[3]&&(v.ad||q===v.son))yaz.push([s[3],p[0],p[1],0,p]);}
   if(v.ad)for(const c of v.ciz||[]){const ks=[...new Set(GKC[c][1].split(/[ -]/))].map(q=>P[q]).filter(Boolean);if(ks.length&&!ks.some(p=>p[2]<0))yaz.push([GKC[c][0].toLocaleUpperCase('tr'),ks.reduce((a,p)=>a+p[0],0)/ks.length,ks.reduce((a,p)=>a+p[1],0)/ks.length+4,1]);}
   for(const [a,b,e] of v.goster||[]){const p=P[a],q=P[b];if(p&&q){const m=e||1;x.setLineDash([7,6]);aL(x,'#ffd257',2.4,[[p[0],p[1]],[p[0]+(q[0]-p[0])*m,p[1]+(q[1]-p[1])*m]]);x.setLineDash([]);}}
   /* the ground, with houses and the compass */
   const U=[];for(let a=-100;a<=100;a+=4){const p=gkPr(v.az+a,0,v.az,v.alt,k);if(p)U.push([cx+p[0],cy+p[1]]);}if(U.length){aP(x,'#0c0f16',[...U,[W*1.6,H*3],[-W*0.6,H*3]]);const RR=rng(5);for(let a=0;a<360;a+=5){const h=1.2+RR()*4,p=gkPr(a,0,v.az,v.alt,k),q=gkPr(a+4,0,v.az,v.alt,k),u=gkPr(a,h,v.az,v.alt,k),w=gkPr(a+4,h,v.az,v.alt,k);if(p&&q&&u&&w&&Math.abs(p[0])<W)aP(x,'#11151f',[[cx+p[0],cy+p[1]+3],[cx+u[0],cy+u[1]],[cx+w[0],cy+w[1]],[cx+q[0],cy+q[1]+3]]);}}
-  for(const [a,n] of GKY){const p=gkPr(a,-3.5,v.az,v.alt,k);if(p&&Math.abs(p[0])<W/2+30)aT(x,n,cx+p[0],cy+p[1]+6,n[0]===n[0].toUpperCase()&&n.length<7&&n===n.toUpperCase()?16:12,'#ffd98a');}
-  for(const [n,X,Y,b] of yaz)aT(x,n,X,Y,b?13:13,b?'rgba(160,190,255,.95)':'#ffffff');
+  for(const [a,n] of GKY){const p=gkPr(a,-3.5,v.az,v.alt,k);if(p&&Math.abs(p[0])<W/2+6&&cy+p[1]<H+34)gkY(x,n,cx+p[0],Math.min(H-7,cy+p[1]+6),n===n.toUpperCase()?16:12.6,'#ffd98a',W,H);}
+  {const K=[];yaz.sort((p,q)=>(p[3]||0)-(q[3]||0));const N=yaz.map(q=>q[4]).filter(Boolean);for(const [n,X,Y,b,p] of yaz)if(X>-4&&X<W+4&&Y>-4&&Y<H)gkYan(x,n,p||[X,Y+13],13,b?'rgba(160,190,255,.95)':'#ffffff',W,H,K,N);}
   if(v.sec&&P[v.sec]){x.strokeStyle=v.iyi?'#6fd475':'#ff6b80';x.lineWidth=3;x.beginPath();x.arc(P[v.sec][0],P[v.sec][1],17+Math.sin(t*5)*1.5,0,7);x.stroke();}
   P._gun=gun;P._sh=sh;return P;}
 const mix2=(a,b,u)=>a.map((q,i)=>q+(b[i]-q)*u);

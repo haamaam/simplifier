@@ -165,7 +165,7 @@ ACT.ninja=(x,a)=>{const st='#c9ced3',dk='#2b2e34',T=a.T||0;
   aR(x,-118,-262,66,50,8,'#d9e4ea');for(let i=0;i<22;i++)aE(x,i%2?'#5a3319':'#6e4322',-110+(i%8)*7.4,-222-((i/8)|0)*9,4.4,3.2);aR(x,-122,-266,74,7,3,dk);
   aR(x,-38,-258,60,26,5,'#bcdcec');aR(x,-42,-262,68,7,3,dk);aR(x,32,-240,92,9,3,st);for(let i=0;i<8;i++)aR(x,38+i*11,-242,4,9,1,dk);
   aR(x,-104,-204,236,78,8,dk);aR(x,-100,-200,228,40,5,'#15171b');
-  aT(x,String(a.cur??9),-78,-176,17,'#ffe9b0');aT(x,String(a.rec??9),-42,-176,17,'#9fe0a8');aT(x,'şimdi',-78,-165,8,'#9aa0a6');aT(x,'önerilen',-42,-165,8,'#9aa0a6');if(a.msg&&(Math.sin(T*6)>-0.5))aT(x,a.msg,48,-176,14,'#ffb35c');
+  aT(x,String(a.cur??9),-78,-176,17,'#ffe9b0');aT(x,String(a.rec??9),-42,-176,17,'#9fe0a8');if(a.msg&&(Math.sin(T*6)>-0.5))aT(x,a.msg,48,-176,14,'#ffb35c');
   for(const k of ['grind','guc','sicaksu','boy','suttip','froth']){const [X,Y]=NJP[k];aE(x,'#e8ebee',X,Y,8);aE(x,'#aab1b8',X,Y,5.5);}aE(x,'#e8ebee',22,-150,17);aE(x,'#aab1b8',22,-150,13);
   aE(x,'#6b737a',-128,-158,10,15);for(let i=0;i<5;i++)aL(x,'#3a3f45',1.4,[[-135,-168+i*5],[-121,-168+i*5]]);
   const L=(a.lev||0)*26;aL(x,'#3a3f45',9,[[-112,-104],[-146,-110+L]]);aR(x,-160,-118+L,24,12,6,dk);aR(x,-90,-126,28,14+L*0.5,2,'#a8afb6');
@@ -180,7 +180,7 @@ ACT.ninja=(x,a)=>{const st='#c9ced3',dk='#2b2e34',T=a.T||0;
     if(n){x.font='800 15px Nunito,system-ui';const w=x.measureText(n).width+16,bx=Math.max(-230,Math.min(238-w,P[0]-w/2)),by=P[1]+big+5;aR(x,bx,by,w,24,6,'#1d1d22');aT(x,n,bx+w/2,by+17,15,'#fff');}});};
 /* npanel: the control panel up close, English labels as printed on the machine. sec = lit style, hl = ringed button, cur, rec, str 1..3, msg */
 ACT.npanel=(x,a)=>{const O=['ristretto','espresso','lungo','americano','cold-pressed'],K=['classic','rich','over ice','cold brew'],G='#8b9198',on='#ffe9b0';aR(x,-226,-96,452,192,16,'#2b2e34');aR(x,-216,-88,432,104,8,'#15171b');
-  aT(x,String(a.cur??9),-184,-32,34,on);aT(x,String(a.rec??9),-126,-32,34,'#9fe0a8');aT(x,'grind size',-155,-68,12,G);aT(x,'current',-184,-14,11,G);aT(x,'recommended',-124,-14,11,G);
+  aT(x,String(a.cur??9),-184,-32,34,on);aT(x,String(a.rec??9),-126,-32,34,'#9fe0a8');aT(x,'grind size',-155,-68,12,G);aT(x,'current',-190,-14,11,G);aT(x,'recommended',-121,-14,11,G);
   O.forEach((o,i)=>aT(x,o,-26,-68+i*16,13,a.sec===o?on:G));K.forEach((o,i)=>aT(x,o,78,-68+i*16,13,a.sec===o?on:G));[0,1,2].forEach(i=>aE(x,i<(a.str||2)?on:'#4a4f56',-116+i*12,8,3.5));if(a.msg&&Math.sin((a.T||0)*6)>-0.5)aT(x,a.msg,78,4,17,'#ffb35c');
   const B={grind:[-184,46,'start\ngrind'],guc:[-116,46,'temp\nstrength'],sicaksu:[-54,46,'hot\nwater'],orta:[16,50,'start brew'],boy:[80,46,'size'],suttip:[136,46,'milk\ntype'],froth:[192,46,'start\nfroth']};
   aT(x,'froth',178,-68,12,G);['süt','ince','kalın','çok kalın','soğuk'].forEach((o,i)=>aT(x,o,178,-52+i*14,11,a.kop===i?on:G));

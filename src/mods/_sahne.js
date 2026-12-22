@@ -14,7 +14,9 @@
 const IMGS=/*@IMGS*/{};
 const imgSrc=n=>(IMGS[n]||{}).u||'';
 const SKIN={a:'#e2ad88',b:'#c98a5e',c:'#8a5a3a',d:'#f0c8a8'};
-const aT=(x,s,X,Y,z,c,al,w)=>{x.font=`${w||800} ${z||16}px Nunito,system-ui`;x.textAlign=al||'center';x.fillStyle=c||'#1d1d22';String(s).split('\n').forEach((l,i)=>x.fillText(l,X,Y+i*(z||16)*1.2));};
+/* no drawn text may come out smaller than about 9 px on a 360 px phone, however far its actor is scaled down */
+const azP=(x,z)=>{const t=x.getTransform?x.getTransform():{a:1,b:0},W=x.canvas.width,k=Math.hypot(t.a,t.b)*344/W;return k>0.05?Math.max(z,9/k):z;};
+const aT=(x,s,X,Y,z,c,al,w)=>{z=azP(x,z||16);x.font=`${w||800} ${z||16}px Nunito,system-ui`;x.textAlign=al||'center';x.fillStyle=c||'#1d1d22';String(s).split('\n').forEach((l,i)=>x.fillText(l,X,Y+i*(z||16)*1.2));};
 const aR=(x,a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();};
 const aP=(x,c,p)=>{x.fillStyle=c;x.beginPath();p.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));x.closePath();x.fill();};
 const aL=(x,c,w,p)=>{x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();p.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));x.stroke();};
@@ -23,7 +25,7 @@ const aHead=(x,X,Y,c)=>{x.fillStyle=c;};
 /* every kind draws around (0,0); people and buildings stand on y=0 */
 const ACT={
  yazi:(x,a)=>aT(x,a.t,0,0,a.z1||18,a.c,a.al,a.w1),
- kutu:(x,a)=>{const w=a.w||120,h=a.h||44;aR(x,-w/2,-h/2,w,h,10,a.c||'#fff');x.strokeStyle=a.cc||'#cbbfae';x.lineWidth=2;x.stroke();const L=String(a.t||'').split('\n'),z=a.z1||16;L.forEach((l,i)=>aT(x,l,0,(i-(L.length-1)/2)*z*1.2+z*0.35,z,a.tc));},
+ kutu:(x,a)=>{const w=a.w||120,h=a.h||44;aR(x,-w/2,-h/2,w,h,10,a.c||'#fff');x.strokeStyle=a.cc||'#cbbfae';x.lineWidth=2;x.stroke();const L=String(a.t||'').split('\n');let z=a.z1||16;x.font=`800 ${z}px Nunito,system-ui`;const en=Math.max(...L.map(l=>x.measureText(l).width));if(en>w-10)z*=(w-10)/en;L.forEach((l,i)=>aT(x,l,0,(i-(L.length-1)/2)*z*1.2+z*0.35,z,a.tc));},
  ok:(x,a)=>{const X=a.x2-a.x,Y=a.y2-a.y,k=a.k1??1,d=Math.hypot(X,Y)*k,c=a.c||'#b85a00',w=a.w||4;if(d<6)return;const g=Math.atan2(Y,X);x.save();x.rotate(g);if(a.dash)x.setLineDash([9,7]);aL(x,c,w,[[0,0],[d-w*2,0]]);x.setLineDash([]);aP(x,c,[[d,0],[d-w*3.4,-w*2],[d-w*3.4,w*2]]);if(a.iki)aP(x,c,[[0,0],[w*3.4,-w*2],[w*3.4,w*2]]);x.restore();if(a.t)aT(x,a.t,X/2+(a.tx||0),Y/2-9+(a.ty||0),a.z1||15,c);},
  cizgi:(x,a)=>{if(a.dash)x.setLineDash([7,6]);aL(x,a.c||'#a89a86',a.w||3,[[0,0],[a.x2-a.x,a.y2-a.y]]);x.setLineDash([]);if(a.t)aT(x,a.t,(a.x2-a.x)/2,(a.y2-a.y)/2-8,a.z1||14,a.c||'#6b645c');},
  daire:(x,a)=>{aE(x,a.c||'#e07b00',0,0,a.w||20);if(a.t)aT(x,a.t,0,(a.z1||16)*0.35,a.z1||16,a.tc||'#fff');},
@@ -113,7 +115,7 @@ ACT.dukkan=(x,a)=>{aR(x,-105,-104,210,104,4,'#efe4cf');aP(x,a.c||'#8a3a2a',[[-11
 ACT.sigara=(x,a)=>{const n=Math.round(a.n||1);for(let i=0;i<n;i++){const X=(i-(n-1)/2)*11;aR(x,X-4,-34,8,24,1,'#fdfaf2');aR(x,X-4,-12,8,12,1,'#d9963a');}if(a.t)aT(x,a.t,0,20,15);};
 ACT.duvar=(x,a)=>{const w=(a.w||200)*(a.k1??1),h=a.h||70;for(let r=0;r<h/14;r++)for(let i=-1;i<w/28;i++){const X=Math.max(0,i*28+(r%2)*14),X2=Math.min(w,i*28+(r%2)*14+26);if(X2>X)aR(x,X-(a.w||200)/2,-14*(r+1),X2-X,12,1,r%2?'#a8a49a':'#b8b4aa');}if(a.t)aT(x,a.t,0,20,15);};
 /* takas: barter until the goal is met. s.var {good:n}, s.ist {good:n}, s.mal {good:[emoji,name]}, s.tez [{k:who,al:{},ver:{},not}] */
-R.takas=s=>{let H,log,won=false,ad=0;const N=(k,n)=>`${s.mal[k][0]} ${n} ${s.mal[k][1]}`,L=o=>Object.entries(o).map(([k,n])=>N(k,n)).join(' + ');
+R.takas=s=>{let H,log,won=false,ad=0;const N=(k,n)=>`<span style="white-space:nowrap">${s.mal[k][0]} ${n} ${s.mal[k][1]}</span>`,L=o=>Object.entries(o).map(([k,n])=>N(k,n)).join(' + ');
   const reset=()=>{H=Object.assign({},s.var);ad=0;log='';};reset();
   const draw=()=>{const met=Object.entries(s.ist).every(([k,n])=>(H[k]||0)>=n);
     stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="tkb"><div><small>Elindekiler</small><b>${L(Object.fromEntries(Object.entries(H).filter(([,n])=>n>0)))||'hiçbir şey'}</b></div><div class="${met?'ok':''}"><small>Eve götürmen gereken</small><b>${L(s.ist)}</b></div></div>

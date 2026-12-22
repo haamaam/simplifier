@@ -36,7 +36,7 @@ function kpPapat(S){let en=null;
     for(let d=1;d<=(en?en.n-1:6);d++){const r=ara(E,d,'',[]);if(r){en={n:d,h:kpBir(y,r.join(' ')),r};break;}}}
   if(!en)return null;
   const Q=kpUyg(S,en.h),M=kpMer(Q),M0=kpMer(S),hz=kpPar(S).filter(a=>a.length===2&&kpBey(a)&&!kpIyi(a,M0)).map(kpAd),yeni=kpPar(Q).find(a=>hz.includes(kpAd(a))&&kpIyi(a,M));
-  return {no:0,ad:'Papatya',hl:[kpAd(yeni)],hamle:en.h,neden:en.r.length===1?'Bu beyaz kenar tek hamle uzakta: o yüzü çevir, beyaz yukarı bakarak sarının yanına çıksın.':en.r[0][0]==='U'?'Önce **U** ile üstte boş yer aç ki çıkmış beyazlar bozulmasın. Sonra kenarı yukarı çıkar.':'Bu kenarın beyazı ters yöne bakıyor. Önce orta katmana al, oradan beyazı yukarı bakacak biçimde çıkar.'};}
+  return {no:0,ad:'Papatya',hl:[kpAd(yeni)],hamle:en.h,neden:en.r.length===1?en.r[0][1]==='2'?'Bu kenarın beyazı aşağı bakıyor: bulunduğu yüzü **iki kez** çevir, beyaz yukarı bakarak çıkar.':'Bu beyaz kenar tek hamle uzakta: beyazın **olmadığı** yüzü çevir, beyaz yukarı bakarak sarının yanına çıkar.':en.r[0][0]==='U'?'Önce **U** ile üstte boş yer aç ki çıkmış beyazlar bozulmasın. Sonra kenarı yukarı çıkar.':'Bu kenarın beyazı ters yöne bakıyor. Önce orta katmana al, oradan beyazı yukarı bakacak biçimde çıkar.'};}
 const KPA={kose:"R U R' U'",sag:"U R U' R' U' F' U F",sol:"U' L' U L U F U' F'",arti:"F R U R' U' F'",kenar:"R U R' U R U2 R' U",yer:"U R U' L' U R' U' L",yon:"R' D' R D"};
 /* sum of the centre directions of a piece's colours = the place where it belongs */
 const kpEvi=(a,M)=>[0,1,2].map(i=>a.reduce((s,t)=>s+M[t.c][i],0));

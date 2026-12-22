@@ -73,7 +73,7 @@ kultur=D('gercek','Dağ yolundan pistlere',8,
   T('**ESP kapalı.** ESP kaymayı sezer, tek tek tekerleklere fren yapıp gücü keser. Pistte kapatılır. **Yolda asla kapatma**: seni senden hızlı kurtarır.',a=dict(fw=0),y=dict(t='yolda ESP hep açık',c='#9fe0a8'),t=ob('tik',330,130,w=16))),
  A('Yasal ve gerçek hayat',
   T('Türkiye’de trafikte drift yasak: yüksek para cezası, ehliyete ve araca el koyma. Yeri kapalı pist. Birçok kentte **drift okulu** ve **ileri sürüş** eğitimi var.',zem=ZEMIN,p=ob('kutu',120,130,w=170,h=90,t='trafik\nyasak, tehlikeli',c='#f6d9cf'),q=ob('kutu',350,130,w=190,h=90,t='kapalı pist\neğitmen, kask',c='#dcefdf')),
-  T('Yolda arkan kayarsa: **1)** direksiyonu kaydığı yana çevir, **2)** gazı yumuşak bırak, **3)** doğrulurken direksiyonu topla. Gözün gitmek istediğin yerde olsun; araba baktığın yere gider.',yeni=1,f=dict(AS,c='#dfe7ec'),y=ob('duzyol',0,150),a=oto(170,150,-18,fw=20),k=ok(225,150,430,150,'buraya bak',c='#2f7d43',w=6))))
+  T('Yolda arkan kayarsa: **1)** direksiyonu kaydığı yana çevir, **2)** gazı yumuşak bırak, **3)** doğrulurken direksiyonu topla. Gözün gitmek istediğin yerde olsun; araba baktığın yere gider.',yeni=1,f=dict(AS,c='#dfe7ec'),y=ob('duzyol',0,150),a=oto(170,150,-18,fw=20),k=ok(225,150,430,150,'buraya bak',c='#ffe45c',w=6))))
 
 yaz('drift',[('Bölüm 1: Kaymak ve kurtarmak','Lastiğin sınırı, buzlu yolda yakalamak',[neden,yakala]),('Bölüm 2: Kaymayı tutmak','Başlatmak, dengelemek, kültürü',[basla,tut,kultur])],
  sub='Araba neden kayar, buzlu yolda nasıl kurtarılır, bir sürücü yan yan nasıl gider? Önce kaymayı yakala, sonra pistte bilerek kaydır.',

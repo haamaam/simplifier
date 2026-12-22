@@ -46,4 +46,34 @@ Bütün kurslarda yapılan: ödevler kaldırıldı.
 2. Görseller: Wikimedia kategorilerinden (arama servisi yavaş), curl ile; lisans ve kaynak `kaynak.json` içinde. Görselin ne olduğu gözle doğrulanır (22 Ara'da iki görsel sanılandan başka çıktı).
 3. `courses/uret/<id>.py` (kur.py yardımcılarıyla) → `courses/<id>.json`.
 4. `tests/observer.py` ile her adım görüntülenir ve tek tek bakılır; yön, ölçü ve sıra hataları burada çıkar.
-5. `scripts/ship.ps1 <id> "mesaj"` test eder, yayınlar ve yayının tamamlandığını doğrular.
+5. `python tests/gorunurluk.py <dist kopyası> out.json <id> light` ve aynısı `dark` ile: görünmeyen, taşan, üst üste binen yazıları bulur. Sonra aşağıdaki kontrol listesi tek tek geçilir.
+6. `scripts/ship.ps1 <id> "mesaj"` test eder, yayınlar ve yayının tamamlandığını doğrular.
+
+## Kontrol listesi: daha önce yapılmış hatalar
+22 Aralık'ta 32 kursun hepsi baştan denetlendi. Aşağıdakilerin her biri gerçekten bulunmuş bir hatadır; yeni kursta yayından önce bakılır.
+
+**Görünmeyen yazı**
+- Gece teması ayrıca açılıp bakılır. Açık renkli kutunun yazı rengi de elle koyu verilmeli; yoksa gece beyaz üstüne beyaz kalır (karaborsa, Kara Veba, marul tankı, sudoku). Ortak liste `src/styles.css` sonunda.
+- Renkli ya da beyaz yazı, arkasındaki gerçek renge göre seçilir: sarının ve açık mavinin üstüne koyu, gri yolun üstüne parlak sarı.
+- Tuvale çizilen yazı telefonda 9 pikselden küçük olmaz. `aT` bunu kendisi büyütür, ama büyüyen yazının sığdığına gözle bakılır.
+
+**Yerleşim**
+- Etiket resmin dışına taşmaz, başka etiketin üstüne binmez.
+- Etiket kendi nesnesine, başka bir nesneden daha yakın durur. (Jüpiter yazısı Mars'ın yanına düşmüştü.)
+- Simge ile adı satır sonunda birbirinden kopmaz (`white-space:nowrap`).
+
+**Mantık ve bilgi**
+- "Şunu oynasaydın" ya da "bu da olur" denen her hamle motorla denenir. (Satrançta mat denen hamle mat değildi.)
+- Sayı, yaş aralığı ve oran; kartta, soruda ve açıklamada aynıdır. Aralıklar çakışmaz, arada boşluk kalmaz (9–12 ve 13–17).
+- Eşik veren cümlede her durum açıktır: hangisi kolay, hangisi dikkat ister (park boşluğu 1,5 ve 2 araba boyu).
+- Hangi yüz, hangi parça, hangi yön olduğu tek anlama gelir. Tarif gerçek nesneyle ya da modelle baştan sona denenir (küpte beyaz kenar).
+- Kişi, yıl ve sayı kaynaktan doğrulanır; kesin değilse "dolaylarında" denir.
+- Sorunun tek doğru cevabı vardır ve doğru şık en uzun şık değildir.
+
+**Kod**
+- Adımdan çıkınca sayaç, ses ve çizim döngüsü durur; geç kalan geri çağrı eleman arayıp hata vermez.
+- Çizim döngüsü tuvalin kimlik adına değil, kendisine bakar; sonraki adım aynı adı kullanabilir.
+- CSS sınıf adı başka bir modülde var mı diye aranır; kısa ad çakışması başka kursu bozar.
+- Ortak bir dosya (`_sahne.js`, `styles.css`) değişince onu kullanan bütün kurslar yeniden taranır.
+
+Taramanın bilinen yanlış alarmları: hareketli karelerde aynı yazının kendisiyle çakışması, değişen göstergeler (70 km/sa ile 0 km/sa), renk kursundaki bilerek soluk örnekler, iskambildeki üstü çizili harfler.

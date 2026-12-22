@@ -44,7 +44,7 @@ bolge=D('bolge','Dört bölge, bir ada',7,
 
 hesap=D('hesap','Hesap sormak',11,
  A('Nürnberg, Kasım 1945',
-  G('Nazi devletinin en üstündeki 22 kişi mahkemede. Tarihte ilk kez bir ülkenin yöneticileri, yaptıkları için uluslararası bir mahkemede yargılanıyor.','alm-nurnberg'),
+  G('Nazi devletinin en üstündeki 22 kişi yargılanıyor; biri kayıp, yokluğunda. Tarihte ilk kez bir ülkenin yöneticileri, yaptıkları için uluslararası bir mahkemede yargılanıyor.','alm-nurnberg'),
   G('Ön sırada: hava kuvvetlerinin başı ve Hitler’in yardımcısı **Göring**, parti yöneticisi **Hess**, dışişleri bakanı **Ribbentrop**, ordunun başındaki **Keitel**.','alm-nurnberg',[0.35,0.45,1.5],[0.23,0.29,'Göring'],[0.345,0.39,'Hess'],[0.405,0.5,'Ribbentrop'],[0.47,0.64,'Keitel']),
   G('Hitler yok. O, Goebbels ve Himmler savaşın sonunda intihar ettiler. Bu mahkemeye çıkan en üst düzey kişi Göring’di.','alm-nurnberg',[0.22,0.33,2.4])),
  A('Ne ile suçlandılar?',
@@ -59,7 +59,7 @@ hesap=D('hesap','Hesap sormak',11,
   T('Kentlerde kurulan heyetler formları okuyup herkesi beş gruptan birine koydu. Şimdi o heyettesin. Dosyalar gerçek ölçütlerle yazıldı, kişiler uydurma.',kl=None,fr=dict(x=90,y=130,s=0.8),g1=ob('kutu',320,40,w=230,h=38,t='1 · baş suçlu',c='#f0b8ac'),g2=ob('kutu',320,86,w=230,h=38,t='2 · suçlu',c='#f6d0c4'),g3=ob('kutu',320,132,w=230,h=38,t='3 · az suçlu',c='#f8e3c4'),g4=ob('kutu',320,178,w=230,h=38,t='4 · takipçi',c='#f4efdc'),g5=ob('kutu',320,224,w=230,h=38,t='5 · aklanmış',c='#dcefdf'))),
  E['form'],
  A('Sonunda ne oldu?',
-  T('İnsanlar komşudan, papazdan “iyi insandır” yazan mektuplar topladı. Halk bunlara bir çamaşır deterjanının adını taktı: **Persil belgesi**. Lekeyi çıkarıyordu.',zem=ZEMIN,a=kisi(100,c='#6a7a4a',sapka='fotr'),m1=ob('belge',200,120,t='İyi insandır',s=0.9,r=-8,f=dict(x=420)),m2=ob('belge',262,130,t='İyi insandır',s=0.9,r=6,f=dict(x=470)),m3=ob('belge',326,118,t='İyi insandır',s=0.9,r=-3,f=dict(x=520))),
+  T('İnsanlar komşudan, papazdan “iyi insandır” yazan mektuplar topladı. Halk bunlara bir çamaşır deterjanının adını taktı: **Persil belgesi**. Lekeyi çıkarıyordu.',zem=ZEMIN,a=kisi(100,c='#6a7a4a',sapka='fotr'),m1=ob('belge',186,118,w=92,h=104,t='İyi insandır',z1=13,r=-8,f=dict(x=420)),m2=ob('belge',276,128,w=92,h=104,t='İyi insandır',z1=13,r=6,f=dict(x=470)),m3=ob('belge',366,118,w=92,h=104,t='İyi insandır',z1=13,r=-3,f=dict(x=520))),
   T('Heyetler dosya yığınına yetişemedi. Çoğu kişi “takipçi” sayılıp küçük bir para cezasıyla işine döndü. 1950’lerde yargıçların, memurların önemli bir kısmı eski kadroydu.',m1=None,m2=None,m3=None,k=ob('kutu',240,70,w=220,h=46,t='takipçi',c='#f4efdc',an='nabiz'),kl=ob('kalabalik',300,230,n=12)),
   T('Asıl yüzleşmeyi savaşı yaşamamış çocuklar başlattı. 1960’ların sonunda gençler anne babalarına o soruyu sordu.',yeni=1,zem=ZEMIN,b=kisi(330,c='#6b6f7a',sac='#8a8f96',yuz='uzgun',ceket=1),g=kisi(150,c='#b5483a',uzun=1,s=0.95),bl=ob('balon',160,112,t='Savaşta sen\nne yaptın?',uc=-0.1)))
  ,tag='Yap')
