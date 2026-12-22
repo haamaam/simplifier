@@ -1,7 +1,7 @@
 {
  "id": "yunan-oku",
  "title": "Yunan alfabesi",
- "sub": "Atina’da, adalarda, feribot iskelesinde tabelaları oku; menüden sipariş ver. Sonra aynı harfleri formüllerde, ilaç kutusunda, devre şemasında tanı.",
+ "sub": "Bir ada gezisi: havaalanı, metro, taverna, iskele. Sahte dostlara kanmadan tabelaları, sonra küçük harfli menüyü oku; otobüs kalkmadan nereye gittiğini bil.",
  "cat": "dil",
  "icon": "🏛️",
  "theme": "mavi",
@@ -9,144 +9,261 @@
  "flag": true,
  "review": [
   {
-   "k": "Tanıdık",
-   "v": "Α Ε Ι Κ Μ Ν Ο Τ Ζ bildiğin gibi."
-  },
-  {
    "k": "Sahte dostlar",
-   "v": "Η = i, Ρ = r, Χ = h, Υ = i, Β = v."
+   "v": "Ρ = r, Η = i, Β = v, Χ = h, Υ = i."
   },
   {
-   "k": "Yeniler",
-   "v": "Γ g, Δ d, Θ th, Λ l, Ξ ks, Π p, Σ s, Φ f, Ψ ps, Ω o."
+   "k": "Küçük harf tuzakları",
+   "v": "ν = n, ρ = r, η = i, υ = i. Kelime sonundaki s: ς."
   },
   {
-   "k": "İki harf tek ses",
-   "v": "ΟΥ = u, ΑΙ = e, ΕΙ = i, ΟΙ = i, ΜΠ = b."
+   "k": "Çiftler",
+   "v": "ΟΥ u, ΑΙ e, ΕΙ ve ΟΙ i, ΜΠ b, ΝΤ d, ΓΚ g, ΑΥ av/af, ΕΥ ev/ef."
   },
   {
-   "k": "Bilimde",
-   "v": "π, Δ değişim, Σ toplam, μ milyonda bir, Ω ohm."
+   "k": "Γ",
+   "v": "Kalın ünlüden önce ğ, ince ünlüden önce y."
+  },
+  {
+   "k": "Vurgu",
+   "v": "Küçük harfte çizgili hece vurgulanır: πότε ne zaman, ποτέ asla."
+  },
+  {
+   "k": "Tabelalar",
+   "v": "ΕΞΟΔΟΣ çıkış, ΕΙΣΟΔΟΣ giriş, ΦΑΡΜΑΚΕΙΟ eczane, ΞΕΝΟΔΟΧΕΙΟ otel, ΣΤΑΣΗ durak."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Harfler",
-   "desc": "Tanıdıklar, sahte dostlar, yeniler, ikililer",
+   "title": "Varış",
+   "desc": "Tanıdık harfler ve sahte dostlar",
    "lessons": [
     {
      "id": "tanidik",
-     "title": "Tanıdık harfler",
+     "title": "Havaalanı",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Bildiğin harfler",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "Α",
-          "t": "a"
-         },
-         {
-          "e": "Ε",
-          "t": "e"
-         },
-         {
-          "e": "Ι",
-          "t": "i"
-         },
-         {
-          "e": "Κ",
-          "t": "k"
-         },
-         {
-          "e": "Μ",
-          "t": "m"
-         },
-         {
-          "e": "Ν",
-          "t": "n"
-         },
-         {
-          "e": "Ο",
-          "t": "o"
-         },
-         {
-          "e": "Τ",
-          "t": "t"
-         },
-         {
-          "e": "Ζ",
-          "t": "z"
+       "t": "anlat",
+       "h": "Yarısını zaten okuyorsun",
+       "beats": [
+        {
+         "b": "Çeşme’den Sakız’a feribot yarım saat kadar sürer. İniyorsun, bütün tabelalar **başka bir alfabeyle**. Telefon çeker, çeviri var ama duraktaki otobüs **seni beklemez**.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 130,
+           "t": "ΣΤΑΣΗ",
+           "stil": "mavi",
+           "z1": 54
+          }
          }
-        ]
-       },
-       "b": "Latin alfabesi Yunan alfabesinden, Etrüskler üzerinden doğdu; bu yüzden bu harfler bizdeki gibi okunur. Tabelalar çoğunlukla büyük harfle yazılır. Her harfin altındaki sesi seç."
+        },
+        {
+         "b": "İyi haber: Yunan harflerinin **dokuzu** bizimkiyle aynı görünür ve aynı okunur: Α, Ε, Ζ, Ι, Κ, Μ, Ν, Ο, Τ.",
+         "a": {
+          "k": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "Α Ε Ζ Ι Κ Μ Ν Ο Τ",
+           "z1": 44,
+           "c": "#1c4f9c"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΑΤΟΜΟ",
-       "m": "atom",
-       "q": "İlk kelime",
-       "ex": "Beş harf, beşi de tanıdık."
+       "t": "anlat",
+       "h": "Öküzün başı",
+       "beats": [
+        {
+         "b": "Üç bin yıl önce Lübnan kıyısında **Fenikeli** tüccarlar “öküz” yazmak için bir öküz başı çizerdi. Öküzün adı **alef**ti; işaret de “a” sesini aldı.",
+         "a": {
+          "k": {
+           "k": "okuz",
+           "x": 240,
+           "y": 130,
+           "u": 0,
+           "t": "alef: öküz"
+          }
+         }
+        },
+        {
+         "b": "Yunanlar harfi aldı, zamanla **ters çevirdi**, adına **alfa** dedi. İkinci harf **beta** idi, “ev” demekti. Alfa, beta: **alfabe**.",
+         "a": {
+          "k": {
+           "u": 1,
+           "t": "alfa",
+           "ty": 98
+          }
+         }
+        },
+        {
+         "b": "Oradan Etrüskler, Romalılar ve sonunda **biz**. Klavyendeki A, baş aşağı duran o öküz. Harfler tanıdık, çünkü **akraba**.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "aynı ailenin uzak kuzenleri",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΚΟΜΜΑ",
-       "m": "virgül; siyasi parti",
-       "q": "Gazete başlığında",
-       "ex": "Çift Μ yazılır, tek m gibi okunur: koma."
+       "t": "yuoku",
+       "h": "İlk tabelalar",
+       "b": "Hepsi tanıdık harflerden. Anlamı bilmene gerek yok, **sesini** bul; söyleyince çoğunu tanıyacaksın.",
+       "tur": [
+        {
+         "w": "ΑΤΟΜΟ",
+         "y": "atomo",
+         "x": [
+          "otomo",
+          "atono",
+          "atoma"
+         ],
+         "m": "atom; kişi",
+         "ex": "“Bölünemez” demek: a-tomo. Bir insan da bir **atomo**dur.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ΚΙΝΟ",
+         "y": "kino",
+         "x": [
+          "hino",
+          "kano",
+          "kimo"
+         ],
+         "m": "bir şans oyunu",
+         "ex": "",
+         "stil": "kirmizi"
+        },
+        {
+         "w": "ΚΟΜΜΑ",
+         "y": "koma",
+         "x": [
+          "kom",
+          "romma",
+          "kommea"
+         ],
+         "m": "virgül; siyasi parti",
+         "ex": "Çift harf **tek** okunur.",
+         "stil": "beyaz"
+        }
+       ]
       }
      ]
     },
     {
      "id": "sahte",
-     "title": "Sahte dostlar",
+     "title": "Metro: sahte dostlar",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Benziyor ama değil",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "Η",
-          "t": "i",
-          "s": "H değil"
-         },
-         {
-          "e": "Ρ",
-          "t": "r",
-          "s": "P değil"
-         },
-         {
-          "e": "Χ",
-          "t": "h",
-          "s": "X değil"
-         },
-         {
-          "e": "Υ",
-          "t": "i",
-          "s": "Y değil"
-         },
-         {
-          "e": "Β",
-          "t": "v",
-          "s": "B değil"
+       "t": "anlat",
+       "h": "Göründüğü gibi değil",
+       "beats": [
+        {
+         "b": "Beş harf seni kandıracak. Biçimleri tanıdık, sesleri **başka**. Bunları bilmeyen, “ΝΕΡΟ” yazan şişeye “nepo” der. Oysa su istemişti: **nero**.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 120,
+           "t": "ΝΕΡΟ",
+           "stil": "mavi",
+           "z1": 60
+          }
          }
-        ]
-       },
-       "b": "Gözün bunları Latin harfi gibi okumak ister. Yunanca tabelada en çok bunlar yanıltır."
+        },
+        {
+         "b": "**Ρ** p değil, **r**. **Η** h değil, **i**.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 140.0,
+           "y": 130,
+           "t": "Ρ",
+           "z1": 74,
+           "z2": 26,
+           "a": "r",
+           "b": "p değil"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 340.0,
+           "y": 130,
+           "t": "Η",
+           "z1": 74,
+           "z2": 26,
+           "a": "i",
+           "b": "h değil"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Β** b değil, **v**. **Χ** x değil, **h**. **Υ** y değil, **i**.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 106.66666666666666,
+           "y": 130,
+           "t": "Β",
+           "z1": 74,
+           "z2": 26,
+           "a": "v",
+           "b": "b değil"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 240.0,
+           "y": 130,
+           "t": "Χ",
+           "z1": 74,
+           "z2": 26,
+           "a": "h",
+           "b": "x değil"
+          },
+          "h2": {
+           "k": "harf",
+           "x": 373.33333333333337,
+           "y": 130,
+           "t": "Υ",
+           "z1": 74,
+           "z2": 26,
+           "a": "i",
+           "b": "y değil"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Β eskiden gerçekten **b** idi. Yüzyıllar içinde yumuşadı, v oldu. Bu yüzden Yunanlar bugün Bizans’a **Vizantio** der; alfabeye de “alfavito”.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 120,
+           "t": "ΒΥΖΑΝΤΙΟ",
+           "stil": "mermer",
+           "z1": 40
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "cyr",
@@ -154,151 +271,406 @@
        "w": "ΜΕΤΡΟ",
        "m": "metro",
        "q": "Yer altı",
-       "ex": "Ρ = r."
+       "ex": "Ρ = r. Bu kelimeyi Fransızca “métro” da Yunanca “meter” (ana) kökünden almış."
+      },
+      {
+       "t": "yuoku",
+       "h": "Metro haritası",
+       "b": "İstasyonlar geçiyor. Gözün **Latince** okumak isteyecek; bırakma.",
+       "tur": [
+        {
+         "w": "ΤΑΒΕΡΝΑ",
+         "y": "taverna",
+         "x": [
+          "tabepna",
+          "tavepna",
+          "taberna"
+         ],
+         "m": "meyhane",
+         "ex": "Β = v, Ρ = r.",
+         "stil": "kahve"
+        },
+        {
+         "w": "ΚΡΗΤΗ",
+         "y": "kriti",
+         "x": [
+          "kpnth",
+          "krhth",
+          "kirit"
+         ],
+         "m": "Girit",
+         "ex": "İki Η, iki **i**.",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΧΑΝΙΑ",
+         "y": "hania",
+         "x": [
+          "ksania",
+          "çania",
+          "xaniya"
+         ],
+         "m": "Hanya",
+         "ex": "Türküdeki **Hanya** ile Konya’nın Hanya’sı.",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΝΗΜΑ",
+         "y": "nima",
+         "x": [
+          "nhma",
+          "nema",
+          "numa"
+         ],
+         "m": "iplik",
+         "ex": "",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ΧΑΡΤΗΣ",
+         "y": "hartis",
+         "x": [
+          "xaptns",
+          "çapti",
+          "harths"
+         ],
+         "m": "harita",
+         "ex": "Türkçe “**harita**” da bu kelimeden geliyor.",
+         "stil": "beyaz"
+        }
+       ]
       },
       {
        "t": "cyr",
        "sc": "gr",
-       "w": "ΤΑΒΕΡΝΑ",
-       "m": "taverna, Yunan meyhanesi",
-       "q": "Akşam yemeği",
-       "ex": "Β = v: “taverna”."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΚΡΗΤΗ",
-       "m": "Girit",
-       "q": "Ada",
-       "ex": "Ρ = r, Η = i: “kriti”. Yunanlılar Girit’e Kriti der."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΧΑΝΙΑ",
-       "m": "Hanya",
-       "q": "Şehir",
-       "ex": "Χ = h: Girit’in liman kenti Hanya."
+       "mode": "drill",
+       "L": "ΗΡΧΥΒΑΕΟΚΤΝ",
+       "n": 14,
+       "need": 0.8,
+       "q": "Reflekse çevir",
+       "b": "On dört harf. Karar verme, **tepki ver**.",
+       "ex": "Bu beşi oturunca tabelaların yarısı çözülür."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Şehir",
+   "desc": "Yeni harfler, iki harfli sesler",
+   "lessons": [
     {
      "id": "yeni",
-     "title": "Yeni harfler",
+     "title": "Atina: yeni harfler",
      "tag": "Yap",
      "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "On yeni harf",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "Γ",
-          "t": "ğ",
-          "s": "e/i önünde y"
-         },
-         {
-          "e": "Δ",
-          "t": "dh",
-          "s": "İngilizce this’teki ses"
-         },
-         {
-          "e": "Θ",
-          "t": "th",
-          "s": "peltek s"
-         },
-         {
-          "e": "Λ",
-          "t": "l"
-         },
-         {
-          "e": "Ξ",
-          "t": "ks"
-         },
-         {
-          "e": "Π",
-          "t": "p",
-          "s": "iki direkli kapı"
-         },
-         {
-          "e": "Σ",
-          "t": "s",
-          "s": "yatmış M"
-         },
-         {
-          "e": "Φ",
-          "t": "f"
-         },
-         {
-          "e": "Ψ",
-          "t": "ps"
-         },
-         {
-          "e": "Ω",
-          "t": "o"
+       "t": "anlat",
+       "h": "Matematikten tanıdıkların",
+       "beats": [
+        {
+         "b": "Bu harfler Latin’de yok ama okulda gördün. **Π** pi: p. **Σ** toplam işareti: s. **Δ** fark: d. **Λ** l. **Φ** f.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 80.0,
+           "y": 130,
+           "t": "Π",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "p"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 160.0,
+           "y": 130,
+           "t": "Σ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "s"
+          },
+          "h2": {
+           "k": "harf",
+           "x": 240.0,
+           "y": 130,
+           "t": "Δ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "d"
+          },
+          "h3": {
+           "k": "harf",
+           "x": 320.0,
+           "y": 130,
+           "t": "Λ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "l"
+          },
+          "h4": {
+           "k": "harf",
+           "x": 400.0,
+           "y": 130,
+           "t": "Φ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "f"
+          }
          }
-        ]
-       },
-       "b": "Δ’yi dil dişlerin arasındayken söylersin: İngilizce “this” kelimesinin başındaki ses. Γ ise ğ gibi; e ve i önünde y gibi okunur."
+        },
+        {
+         "b": "**Ω** ohm: o. **Θ** th. **Ξ** ks. **Ψ** ps. Son ikisi tek harfte **iki ses** taşır.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 90.0,
+           "y": 130,
+           "t": "Ω",
+           "z1": 74,
+           "z2": 26,
+           "a": "o"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 190.0,
+           "y": 130,
+           "t": "Θ",
+           "z1": 74,
+           "z2": 26,
+           "a": "th"
+          },
+          "h2": {
+           "k": "harf",
+           "x": 290.0,
+           "y": 130,
+           "t": "Ξ",
+           "z1": 74,
+           "z2": 26,
+           "a": "ks"
+          },
+          "h3": {
+           "k": "harf",
+           "x": 390.0,
+           "y": 130,
+           "t": "Ψ",
+           "z1": 74,
+           "z2": 26,
+           "a": "ps"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yunancada iki **o** var. Adları bunu söyler: **o-mikron** küçük o, **o-mega** büyük o. Bugün ikisi de aynı okunur.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 140.0,
+           "y": 130,
+           "t": "Ο",
+           "z1": 74,
+           "z2": 26,
+           "a": "o",
+           "b": "mikron: küçük"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 340.0,
+           "y": 130,
+           "t": "Ω",
+           "z1": 74,
+           "z2": 26,
+           "a": "o",
+           "b": "mega: büyük"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Türkçen işe yarıyor",
+       "beats": [
+        {
+         "b": "**Γ** için yabancılar çok uğraşır. Sen uğraşma: o, bizim **yumuşak ğ**’nin boğazdan geleni. ΓΑΛΑ, “ğala”: süt. İnce ünlüden önce ise düpedüz **y**.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 140.0,
+           "y": 130,
+           "t": "Γ",
+           "z1": 74,
+           "z2": 26,
+           "a": "ğ",
+           "b": "kalın ünlüden önce"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 340.0,
+           "y": 130,
+           "t": "Γ",
+           "z1": 74,
+           "z2": 26,
+           "a": "y",
+           "b": "ince ünlüden önce"
+          }
+         }
+        },
+        {
+         "b": "**Θ**: dilini dişlerinin arasına al, s de. **Δ** aynı yerde ama **sesli**: d ile z arası. “d” dersen de anlarlar.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 140.0,
+           "y": 130,
+           "t": "Θ",
+           "z1": 74,
+           "z2": 26,
+           "a": "th",
+           "b": "peltek s"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 340.0,
+           "y": 130,
+           "t": "Δ",
+           "z1": 74,
+           "z2": 26,
+           "a": "d",
+           "b": "peltek z"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "yuoku",
+       "h": "Şehirde",
+       "b": "Tanıdık yerler çıkacak. Önce **sesi** bul, anlam arkasından gelir.",
+       "tur": [
+        {
+         "w": "ΤΑΞΙ",
+         "y": "taksi",
+         "x": [
+          "tasi",
+          "tazi",
+          "taei"
+         ],
+         "m": "taksi",
+         "ex": "Ξ üç çizgi, iki ses.",
+         "stil": "otobus"
+        },
+        {
+         "w": "ΑΘΗΝΑ",
+         "y": "athina",
+         "x": [
+          "aohna",
+          "athna",
+          "adina"
+         ],
+         "m": "Atina",
+         "ex": "Şehrin tanrıçası **Athena**.",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΡΟΔΟΣ",
+         "y": "rodos",
+         "x": [
+          "poaoe",
+          "podos",
+          "rolos"
+         ],
+         "m": "Rodos",
+         "ex": "",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΓΑΛΑ",
+         "y": "ğala",
+         "x": [
+          "tala",
+          "gala",
+          "rala"
+         ],
+         "m": "süt",
+         "ex": "Süt yolu: **galaksi** bu kelimeden.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ΛΙΜΑΝΙ",
+         "y": "limani",
+         "x": [
+          "aimani",
+          "dimani",
+          "limaui"
+         ],
+         "m": "liman",
+         "ex": "Liman bize **buradan** geldi.",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΠΑΡΑΛΙΑ",
+         "y": "paralia",
+         "x": [
+          "napaala",
+          "paralla",
+          "taralia"
+         ],
+         "m": "plaj",
+         "ex": "",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΨΑΡΙ",
+         "y": "psari",
+         "x": [
+          "yari",
+          "fari",
+          "psapi"
+         ],
+         "m": "balık",
+         "ex": "",
+         "stil": "kahve"
+        }
+       ]
       },
       {
        "t": "cyr",
        "sc": "gr",
-       "w": "ΤΑΞΙ",
-       "m": "taksi",
-       "q": "Ulaşım",
-       "ex": "Ξ tek harfte iki ses: ks."
+       "mode": "drill",
+       "L": "ΓΔΘΛΞΠΣΦΨΩΗΡΧΥΒ",
+       "n": 16,
+       "need": 0.8,
+       "q": "Bütün tuzaklar",
+       "b": "Yeniler ve sahte dostlar **karışık**."
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΡΟΔΟΣ",
-       "m": "Rodos",
-       "q": "Ada",
-       "ex": "Δ = d, Σ = s."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΑΘΗΝΑ",
-       "m": "Atina",
-       "q": "Başkent",
-       "ex": "Θ = th (peltek s), Η = i: “athina”."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΠΑΡΑΛΙΑ",
-       "m": "plaj, sahil",
-       "q": "Tatil",
-       "ex": "Π = p, Λ = l."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΛΙΜΑΝΙ",
-       "m": "liman",
-       "q": "İskele",
-       "ex": "Türkçedeki liman kelimesi buradan gelir."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΦΑΡΟΣ",
-       "m": "deniz feneri",
-       "q": "Kıyıda",
-       "ex": "Φ = f. Adı İskenderiye’deki Faros adasının ünlü fenerinden gelir. Türkçe “fener” ise başka bir kelimeden, φανάρι’den (ışık) gelir."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΖΩΝΗ",
-       "m": "bölge, kemer",
-       "q": "Sürpriz",
-       "ex": "Ζ tanıdık; Ω o, Η i diye okunur: zoni."
+       "t": "yusec",
+       "h": "Hangi kapı?",
+       "b": "Yangın alarmı çaldı. Dışarı çıkman gerek.",
+       "a": 0,
+       "lev": [
+        {
+         "w": "ΕΞΟΔΟΣ",
+         "stil": "yesil",
+         "m": "çıkış"
+        },
+        {
+         "w": "ΕΙΣΟΔΟΣ",
+         "stil": "yesil",
+         "m": "giriş"
+        },
+        {
+         "w": "ΤΑΜΕΙΟ",
+         "stil": "mavi",
+         "m": "kasa, gişe"
+        }
+       ],
+       "ex": "Yol **odos**, dışarı **eks**: eksodos. Araba yolunu ölçen “odometre” de aynı yoldan."
       }
      ]
     },
@@ -309,188 +681,590 @@
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Birlikte okunanlar",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "ΟΥ",
-          "t": "u"
-         },
-         {
-          "e": "ΑΙ",
-          "t": "e"
-         },
-         {
-          "e": "ΕΙ",
-          "t": "i"
-         },
-         {
-          "e": "ΟΙ",
-          "t": "i"
-         },
-         {
-          "e": "ΜΠ",
-          "t": "b",
-          "s": "kelime başında"
+       "t": "anlat",
+       "h": "Neden beş tane i var?",
+       "beats": [
+        {
+         "b": "Eski Yunancada η, ι, υ, ει, οι **ayrı ayrı** seslerdi. İki bin yılda hepsi aynı yere kaydı: bugün **beşi de “i”**. Yazı ise eski hâlinde kaldı.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 80.0,
+           "y": 130,
+           "t": "Η",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "i"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 160.0,
+           "y": 130,
+           "t": "Ι",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "i"
+          },
+          "h2": {
+           "k": "harf",
+           "x": 240.0,
+           "y": 130,
+           "t": "Υ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "i"
+          },
+          "h3": {
+           "k": "harf",
+           "x": 320.0,
+           "y": 130,
+           "t": "ΕΙ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "i"
+          },
+          "h4": {
+           "k": "harf",
+           "x": 400.0,
+           "y": 130,
+           "t": "ΟΙ",
+           "z1": 66.0,
+           "z2": 26,
+           "a": "i"
+          }
          }
-        ]
-       },
-       "b": "Bu çiftler tek bir ses verir ve tek kutuda gösterilir. Harf harf okursan yanlış çıkar."
+        },
+        {
+         "b": "Türkçedeki “ğ” gibi: sesi eridi, harfi duruyor. Okurken sorun yok, **yazarken** Yunan çocuklar da zorlanır."
+        },
+        {
+         "b": "İki tane daha: **ΟΥ** u, **ΑΙ** e.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 140.0,
+           "y": 130,
+           "t": "ΟΥ",
+           "z1": 74,
+           "z2": 26,
+           "a": "u"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 340.0,
+           "y": 130,
+           "t": "ΑΙ",
+           "z1": 74,
+           "z2": 26,
+           "a": "e"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΣΟΥΒΛΑΚΙ",
-       "m": "şiş kebap (suvlaki)",
-       "q": "Sokak yemeği",
-       "ex": "ΟΥ = u: “suvlaki”."
+       "t": "anlat",
+       "h": "Kaybolan b ve d",
+       "beats": [
+        {
+         "b": "Β “v” olunca, Δ peltekleşince dilde **b ve d harfi kalmadı**. Yabancı kelimeler gelince ne yaptılar? İki harfi **çarpıştırdılar**.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 140.0,
+           "y": 130,
+           "t": "Β",
+           "z1": 74,
+           "z2": 26,
+           "a": "v",
+           "b": "artık b değil"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 340.0,
+           "y": 130,
+           "t": "Δ",
+           "z1": 74,
+           "z2": 26,
+           "a": "peltek",
+           "b": "artık d değil"
+          }
+         }
+        },
+        {
+         "b": "**ΜΠ** b, **ΝΤ** d, **ΓΚ** g. “mp, mp, mp” diye hızla söyle; dudakların kendiliğinden **b**’ye varır.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 106.66666666666666,
+           "y": 130,
+           "t": "ΜΠ",
+           "z1": 74,
+           "z2": 26,
+           "a": "b"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 240.0,
+           "y": 130,
+           "t": "ΝΤ",
+           "z1": 74,
+           "z2": 26,
+           "a": "d"
+          },
+          "h2": {
+           "k": "harf",
+           "x": 373.33333333333337,
+           "y": 130,
+           "t": "ΓΚ",
+           "z1": 74,
+           "z2": 26,
+           "a": "g"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Son çift **oyuncudur**: **ΑΥ** ve **ΕΥ**’nin ikinci harfi v ya da f olur. ΕΥΡΩ: **evro**. ΑΥΤΟ: **afto**.",
+         "a": {
+          "a": {
+           "k": "tabela",
+           "x": 130,
+           "y": 120,
+           "t": "ΕΥΡΩ",
+           "stil": "mavi",
+           "okn": "evro"
+          },
+          "b": {
+           "k": "tabela",
+           "x": 350,
+           "y": 120,
+           "t": "ΑΥΤΟ",
+           "stil": "mavi",
+           "okn": "afto"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΜΠΥΡΑ",
-       "m": "bira",
-       "q": "İçecek",
-       "ex": "ΜΠ = b, Υ = i: “bira”."
+       "t": "yuoku",
+       "h": "Çifti sen yakala",
+       "b": "Harfler ayrı ayrı duruyor. **Hangileri birlikte** okunuyor, sen bul.",
+       "tur": [
+        {
+         "w": "ΣΟΥΒΛΑΚΙ",
+         "y": "suvlaki",
+         "x": [
+          "soiblaki",
+          "soyvlaki",
+          "souvlaki"
+         ],
+         "m": "şiş",
+         "ex": "ΟΥ = u.",
+         "stil": "kahve"
+        },
+        {
+         "w": "ΜΠΥΡΑ",
+         "y": "bira",
+         "x": [
+          "mpira",
+          "mpyra",
+          "birpa"
+         ],
+         "m": "bira",
+         "ex": "ΜΠ = b, Υ = i.",
+         "stil": "kahve"
+        },
+        {
+         "w": "ΝΤΟΜΑΤΑ",
+         "y": "domata",
+         "x": [
+          "ntomata",
+          "tomata",
+          "dimata"
+         ],
+         "m": "domates",
+         "ex": "",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ΦΑΡΜΑΚΕΙΟ",
+         "y": "farmakio",
+         "x": [
+          "farmakeio",
+          "oapmakeio",
+          "farmakeo"
+         ],
+         "m": "eczane",
+         "ex": "ΕΙ = i. Yeşil haçın altında hep bu yazar.",
+         "stil": "yesil"
+        },
+        {
+         "w": "ΓΚΑΡΑΖ",
+         "y": "garaz",
+         "x": [
+          "gkaraz",
+          "ğkaraz",
+          "tkapaz"
+         ],
+         "m": "garaj",
+         "ex": "Yunancada **j** yok, en yakını z.",
+         "stil": "mavi"
+        },
+        {
+         "w": "ΜΠΑΚΛΑΒΑΣ",
+         "y": "baklavas",
+         "x": [
+          "mpaklabas",
+          "baklabas",
+          "mbaklavas"
+         ],
+         "m": "baklava",
+         "ex": "Sonundaki **s** Yunancanın erkek eki.",
+         "stil": "kahve"
+        },
+        {
+         "w": "ΑΥΤΟΚΙΝΗΤΟ",
+         "y": "aftokinito",
+         "x": [
+          "autokinhto",
+          "avtokinito",
+          "aytokinito"
+         ],
+         "m": "otomobil",
+         "ex": "Kendi kendine **hareket eden**: aynı kök “sinema”da da var, hareketli resim.",
+         "stil": "mavi"
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΤΟΥΑΛΕΤΑ",
-       "m": "tuvalet",
-       "q": "Kapıda",
-       "ex": "ΟΥ = u."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΦΑΡΜΑΚΕΙΟ",
-       "m": "eczane",
-       "q": "Sağlık",
-       "ex": "ΕΙ = i: “farmakio”. İngilizce pharmacy ile aynı kök."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΜΠΑΚΛΑΒΑΣ",
-       "m": "baklava",
-       "q": "Tatlı",
-       "ex": "ΜΠ = b. Yunanlılar da baklavayı çok sever."
-      }
-     ]
-    },
-    {
-     "id": "hiz",
-     "title": "Harf hızı",
-     "tag": "Yap",
-     "mins": 6,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Hız ölçümü",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "⏱️",
-        "t": "Harf çıkınca sesine dokun",
-        "s": "düşünmeden tanıyınca okuma hızlanır"
-       },
-       "b": "Önce sahte dostlar ve yeniler, sonra tanıdıklar, en son bütün alfabe."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "drill",
-       "L": "ΗΡΧΥΒΓΔΘΛΞΠΣΦΨΩ",
-       "n": 15,
-       "need": 0.8,
-       "q": "Sahte dostlar ve yeniler",
-       "b": "15 harf.",
-       "ex": "Η ve Υ ikisi de i: Yunancada i sesinin beş farklı yazılışı var."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "drill",
-       "L": "ΑΕΙΚΜΝΟΤΖΗΡΧΥΒ",
-       "n": 12,
-       "need": 0.8,
-       "q": "Tanıdıklar ve sahte dostlar",
-       "b": "12 harf. Gözün Latin harfini görecek; sesi düşün.",
-       "ex": "Η, Ρ, Χ, Υ, Β ayrımını oturttuysan tabelanın yarısı çözüldü."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "drill",
-       "L": "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ",
-       "n": 20,
-       "need": 0.8,
-       "q": "Bütün alfabe",
-       "b": "20 harf, hepsi karışık.",
-       "ex": "Bu hızla tabelaları sokakta okursun."
+       "t": "yusec",
+       "h": "Başın çatlıyor",
+       "b": "Bir ağrı kesici alacaksın.",
+       "a": 1,
+       "lev": [
+        {
+         "w": "ΤΑΒΕΡΝΑ",
+         "stil": "kahve",
+         "m": "meyhane"
+        },
+        {
+         "w": "ΦΑΡΜΑΚΕΙΟ",
+         "stil": "yesil",
+         "m": "eczane"
+        },
+        {
+         "w": "ΤΑΧΥΔΡΟΜΕΙΟ",
+         "stil": "mavi",
+         "m": "postane"
+        },
+        {
+         "w": "ΜΟΥΣΕΙΟ",
+         "stil": "mermer",
+         "m": "müze"
+        }
+       ],
+       "ex": "**Muse**io: ilham perileri Musaların evi."
       }
      ]
     }
    ]
   },
   {
-   "id": "u2",
-   "title": "Bölüm 2: Sokakta ve bilimde",
-   "desc": "Tabela, menü, iskele, formüller",
+   "id": "u3",
+   "title": "Masa",
+   "desc": "Küçük harf, vurgu, menü ve iskele",
    "lessons": [
     {
-     "id": "sokak",
-     "title": "Tabela ve menü",
+     "id": "kucuk",
+     "title": "Küçük harfler",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İkinci tuzak takımı",
+       "beats": [
+        {
+         "b": "Tabelalar büyük harfledir. Menü, bilet ve ilaç kutusu **küçük**. Çoğu büyüğün kısılmışı; sorun olan **dört** tanesi.",
+         "a": {
+          "a": {
+           "k": "tabela",
+           "x": 130,
+           "y": 120,
+           "t": "ΚΑΦΕΣ",
+           "stil": "kahve"
+          },
+          "b": {
+           "k": "tabela",
+           "x": 350,
+           "y": 120,
+           "t": "καφές",
+           "stil": "beyaz"
+          }
+         }
+        },
+        {
+         "b": "**ν** v değil, **n**. **ρ** p değil, **r**. **η** n değil, **i**. **υ** u değil, **i**.",
+         "a": {
+          "h0": {
+           "k": "harf",
+           "x": 90.0,
+           "y": 130,
+           "t": "ν",
+           "z1": 74,
+           "z2": 26,
+           "a": "n",
+           "b": "v değil"
+          },
+          "h1": {
+           "k": "harf",
+           "x": 190.0,
+           "y": 130,
+           "t": "ρ",
+           "z1": 74,
+           "z2": 26,
+           "a": "r",
+           "b": "p değil"
+          },
+          "h2": {
+           "k": "harf",
+           "x": 290.0,
+           "y": 130,
+           "t": "η",
+           "z1": 74,
+           "z2": 26,
+           "a": "i",
+           "b": "n değil"
+          },
+          "h3": {
+           "k": "harf",
+           "x": 390.0,
+           "y": 130,
+           "t": "υ",
+           "z1": 74,
+           "z2": 26,
+           "a": "i",
+           "b": "u değil"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "s’nin iki küçüğü var: kelime **içinde** σ, kelime **sonunda** ς. Kuyruklu olanı görünce kelime bitti demektir.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 120,
+           "t": "σεισμός",
+           "stil": "beyaz",
+           "okn": "sizmos: deprem",
+           "z1": 44
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "match",
+       "q": "Büyüğü küçüğüyle eşle.",
+       "pairs": [
+        [
+         "Ν",
+         "ν"
+        ],
+        [
+         "Ρ",
+         "ρ"
+        ],
+        [
+         "Η",
+         "η"
+        ],
+        [
+         "Γ",
+         "γ"
+        ],
+        [
+         "Λ",
+         "λ"
+        ],
+        [
+         "Ω",
+         "ω"
+        ]
+       ],
+       "ex": "γ’nin kuyruğu, λ’nın sırtı, ω’nın iki kamburu: bunları **şeklinden** tanı."
+      },
+      {
+       "t": "anlat",
+       "h": "Küçük çizgi, büyük fark",
+       "beats": [
+        {
+         "b": "Küçük harfli her kelimede bir **vurgu çizgisi** var. O heceye **bas**. Yunanca bu konuda yabancıya acır; vurguyu hep yazar.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 120,
+           "t": "καφές",
+           "stil": "beyaz",
+           "okn": "kaFES",
+           "z1": 54
+          }
+         }
+        },
+        {
+         "b": "Atlarsan anlam değişir. **πότε**: ne zaman? **ποτέ**: asla. “Ne zaman buluşuruz?” diye sorup “asla” demiş olursun.",
+         "a": {
+          "a": {
+           "k": "tabela",
+           "x": 130,
+           "y": 120,
+           "t": "πότε",
+           "stil": "beyaz",
+           "okn": "POte: ne zaman?"
+          },
+          "b": {
+           "k": "tabela",
+           "x": 350,
+           "y": 120,
+           "t": "ποτέ",
+           "stil": "beyaz",
+           "okn": "poTE: asla"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "yuoku",
+       "h": "Menünün küçük yazıları",
+       "b": "Garson bekliyor. Satır satır oku.",
+       "tur": [
+        {
+         "w": "νερό",
+         "y": "nero",
+         "x": [
+          "vepo",
+          "vero",
+          "nepo"
+         ],
+         "m": "su",
+         "ex": "Baştaki ν seni yine denedi.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ψωμί",
+         "y": "psomi",
+         "x": [
+          "ywmi",
+          "fomi",
+          "psoni"
+         ],
+         "m": "ekmek",
+         "ex": "",
+         "stil": "beyaz"
+        },
+        {
+         "w": "τυρί",
+         "y": "tiri",
+         "x": [
+          "tupi",
+          "turi",
+          "tipi"
+         ],
+         "m": "peynir",
+         "ex": "υ = i, ρ = r.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "χυμός",
+         "y": "himos",
+         "x": [
+          "xumos",
+          "çumos",
+          "hımoz"
+         ],
+         "m": "meyve suyu",
+         "ex": "",
+         "stil": "beyaz"
+        },
+        {
+         "w": "τσάι",
+         "y": "tsai",
+         "x": [
+          "toai",
+          "çari",
+          "tsan"
+         ],
+         "m": "çay",
+         "ex": "Çin’den karadan yürüyen kelime çay, **tsai**, chai oldu; gemiyle giden ise tea, tee.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "παγωτό",
+         "y": "pağoto",
+         "x": [
+          "naywto",
+          "payoto",
+          "pagouto"
+         ],
+         "m": "dondurma",
+         "ex": "γ burada kalın: **ğ**.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "γιαούρτι",
+         "y": "yaurti",
+         "x": [
+          "giaourti",
+          "ğiaurti",
+          "yiaoupti"
+         ],
+         "m": "yoğurt",
+         "ex": "Kelime Türkçe. γι, ünlüden önce tek başına **y**.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "πορτοκάλι",
+         "y": "portokali",
+         "x": [
+          "noptokani",
+          "portokadi",
+          "porkotali"
+         ],
+         "m": "portakal",
+         "ex": "İki dil de meyveyi onu getiren **Portekizlilerin** adıyla anıyor.",
+         "stil": "beyaz"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sokak",
+     "title": "Taverna ve iskele",
+     "tag": "Yap",
+     "mins": 10,
      "steps": [
       {
        "t": "cyr",
        "sc": "gr",
-       "mode": "sign",
-       "w": "ΕΞΟΔΟΣ",
-       "style": "green",
-       "q": "Yangın alarmı çaldı",
-       "o": [
-        "Bu tabelayı izlersin: çıkış",
-        "Bu kapı giriş, çıkış değil",
-        "Bu tabela tuvaleti gösterir"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Eksodos: çıkış. Giriş ΕΙΣΟΔΟΣ (isodos). İncil’deki Exodus (Çıkış) aynı kelime.",
-       "b": "Koridorda yeşil bir tabela."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "sign",
-       "w": "ΦΑΡΜΑΚΕΙΟ",
-       "style": "green",
-       "q": "Başın ağrıyor",
-       "o": [
-        "Buraya girersin: eczane",
-        "Burası bir market",
-        "Burası bir postane"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Farmakio: eczane. Yunanistan’da eczaneler yeşil haçla da işaretlenir."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
        "mode": "menu",
-       "q": "Kahve istiyorsun",
+       "q": "Sıcak bir şey",
+       "b": "Hava serin. Süt sevmiyorsun, alkol almıyorsun.",
        "items": [
         [
-         "ΚΑΦΕΣ",
-         "kahve",
-         "3 €"
+         "ΓΑΛΑ",
+         "süt",
+         "2 €"
         ],
         [
          "ΝΕΡΟ",
@@ -498,9 +1272,9 @@
          "1 €"
         ],
         [
-         "ΧΥΜΟΣ",
-         "meyve suyu",
-         "4 €"
+         "ΚΑΦΕΣ",
+         "kahve",
+         "3 €"
         ],
         [
          "ΜΠΥΡΑ",
@@ -508,303 +1282,496 @@
          "5 €"
         ]
        ],
-       "a": 0,
-       "ex": "Kafes: kahve."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "menu",
-       "q": "Sakız Adası feribotu",
-       "items": [
-        [
-         "ΠΕΙΡΑΙΑΣ",
-         "Pire",
-         "08:00"
-        ],
-        [
-         "ΡΟΔΟΣ",
-         "Rodos",
-         "09:30"
-        ],
-        [
-         "ΧΙΟΣ",
-         "Sakız Adası",
-         "10:15"
-        ],
-        [
-         "ΣΑΜΟΣ",
-         "Sisam",
-         "11:00"
-        ]
-       ],
        "a": 2,
-       "ex": "Χ-Ι-Ο-Σ: hios. Sakız Adası’nın Yunanca adı.",
-       "b": "İskelede kalkış panosu. Sakız Adası’na gideceksin.",
-       "title": "ΑΝΑΧΩΡΗΣΕΙΣ"
+       "ex": "**Kafes**: kahve. Tanıdık bir şey istersen “eliniko” de: cezvede, köpüklü, telveli."
+      },
+      {
+       "t": "karar",
+       "h": "Hesap 20 avro",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Taverna",
+         "b": "Cebinde **20 €** var, iki kişisiniz, **et yemiyorsunuz**. Garson elinde kalemle bekliyor.",
+         "a": {
+          "m": {
+           "k": "tabela",
+           "x": 240,
+           "y": 140,
+           "t": "ψάρι   14 €\nκρέας   12 €\nσαλάτα   6 €\nτυρί   5 €",
+           "stil": "beyaz",
+           "z1": 26,
+           "w": 300
+          }
+         },
+         "o": [
+          [
+           "psari ve salata",
+           "Balık ve salata: tam **20 €**. Ekmek ve su çoğu yerde masaya ayrıca yazılır; sormak ayıp değil."
+          ],
+          [
+           "kreas ve salata",
+           "Garson **et** getirdi. κρέας et demek; pankreastaki “kreas” ile aynı kelime."
+          ],
+          [
+           "psari ve kreas",
+           "26 € tuttu, üstelik biri **et**. Hesabı ödeyemediniz."
+          ]
+         ]
+        },
+        {
+         "z": "Hesap",
+         "b": "Masaya bir kâğıt geldi. Üstünde kocaman bir kelime. Ne yazıyor?",
+         "a": {
+          "m": {
+           "k": "tabela",
+           "x": 240,
+           "y": 130,
+           "t": "ΣΥΝΟΛΟ   20 €",
+           "stil": "beyaz",
+           "z1": 34
+          }
+         },
+         "o": [
+          [
+           "Sinolo: toplam",
+           "Evet. “sin” **birlikte** demek; senkron, sentez, sempati hep aynı ekle başlar."
+          ],
+          [
+           "Sunolo: servis ücreti",
+           "Υ bu dilde hiç “u” olmaz. **Sinolo**, yani **toplam**."
+          ]
+         ]
+        }
+       ],
+       "ex": "Menü okumak kelime bilmek değil, **sesi çıkarabilmektir**: çıkan sesin yarısını zaten tanıyorsun."
+      },
+      {
+       "t": "yusec",
+       "h": "Sakız feribotu",
+       "b": "Saat 10:15’te kalkıyor. Hangi peron?",
+       "a": 2,
+       "lev": [
+        {
+         "w": "ΣΑΜΟΣ",
+         "stil": "otobus",
+         "m": "Sisam"
+        },
+        {
+         "w": "ΠΕΙΡΑΙΑΣ",
+         "stil": "otobus",
+         "m": "Pire"
+        },
+        {
+         "w": "ΧΙΟΣ",
+         "stil": "otobus",
+         "m": "Sakız"
+        },
+        {
+         "w": "ΡΟΔΟΣ",
+         "stil": "otobus",
+         "m": "Rodos"
+        }
+       ],
+       "ex": "**Hios**. Bizim “Sakız” adası; Yunanca adı başka, sakız ağacı aynı."
+      },
+      {
+       "t": "yuoku",
+       "h": "Kaçan otobüs",
+       "b": "Otobüs durakta **birkaç saniye** duruyor. Oku, sonra gidecek.",
+       "tur": [
+        {
+         "w": "ΛΙΜΑΝΙ",
+         "y": "limani",
+         "x": [
+          "limari",
+          "dimani",
+          "limati"
+         ],
+         "m": "liman",
+         "ex": "",
+         "stil": "otobus",
+         "sn": 5
+        },
+        {
+         "w": "ΚΕΝΤΡΟ",
+         "y": "kedro",
+         "x": [
+          "kentpo",
+          "kedra",
+          "kentio"
+         ],
+         "m": "merkez",
+         "ex": "ΝΤ = d. “Merkez” diye bindiğin yer.",
+         "stil": "otobus",
+         "sn": 4
+        },
+        {
+         "w": "ΠΑΡΑΛΙΑ",
+         "y": "paralia",
+         "x": [
+          "parania",
+          "taralia",
+          "paradia"
+         ],
+         "m": "plaj",
+         "ex": "",
+         "stil": "otobus",
+         "sn": 3.5
+        },
+        {
+         "w": "ΝΟΣΟΚΟΜΕΙΟ",
+         "y": "nosokomio",
+         "x": [
+          "nosokomeno",
+          "nozokimio",
+          "nosokomia"
+         ],
+         "m": "hastane",
+         "ex": "",
+         "stil": "otobus",
+         "sn": 3.5
+        },
+        {
+         "w": "ΘΕΣΣΑΛΟΝΙΚΗ",
+         "y": "thesaloniki",
+         "x": [
+          "thesalonika",
+          "desaloniki",
+          "ohesalonikh"
+         ],
+         "m": "Selanik",
+         "ex": "Uzundu ama başını yakalayınca gerisi **kendiliğinden** geldi. Usta okuyucular da harf harf değil, böyle okur.",
+         "stil": "otobus",
+         "sn": 3.5
+        }
+       ]
+      },
+      {
+       "t": "yusec",
+       "h": "Gece, küçük bir ada",
+       "b": "Yatacak yer arıyorsun.",
+       "a": 3,
+       "lev": [
+        {
+         "w": "ΑΡΤΟΠΟΙΕΙΟ",
+         "stil": "kahve",
+         "m": "fırın"
+        },
+        {
+         "w": "ΤΡΑΠΕΖΑ",
+         "stil": "mavi",
+         "m": "banka"
+        },
+        {
+         "w": "ΕΚΚΛΗΣΙΑ",
+         "stil": "mermer",
+         "m": "kilise"
+        },
+        {
+         "w": "ΞΕΝΟΔΟΧΕΙΟ",
+         "stil": "mavi",
+         "m": "otel"
+        }
+       ],
+       "ex": "**Ksenos** yabancı, **dohio** kap: “yabancıları alan yer”. Yunancada yabancı ile misafir aynı kelimedir. ΤΡΑΠΕΖΑ ise hem masa hem banka; ilk bankacılar bir **masa** kurardı."
       }
      ]
-    },
-    {
-     "id": "bilim",
-     "title": "Bilimdeki harfler",
-     "tag": "Yap",
-     "mins": 9,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Formüllerde Yunanca",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "π",
-          "t": "pi",
-          "s": "3,14…"
-         },
-         {
-          "e": "Δ",
-          "t": "delta",
-          "s": "değişim"
-         },
-         {
-          "e": "Σ",
-          "t": "sigma",
-          "s": "toplam"
-         },
-         {
-          "e": "μ",
-          "t": "mü",
-          "s": "milyonda bir"
-         },
-         {
-          "e": "Ω",
-          "t": "omega",
-          "s": "ohm, direnç"
-         },
-         {
-          "e": "λ",
-          "t": "lambda",
-          "s": "dalga boyu"
-         },
-         {
-          "e": "θ",
-          "t": "teta",
-          "s": "açı"
-         },
-         {
-          "e": "α β γ",
-          "t": "alfa beta gama",
-          "s": "ışınlar, açılar"
-         }
-        ]
-       },
-       "b": "Bilimde Yunan harfleri her yerde, çoğu küçük harfle."
-      },
-      {
-       "t": "info",
-       "h": "Önekler",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "k (kilo)",
-          "s": "bin"
-         },
-         {
-          "t": "tek birim",
-          "s": "1"
-         },
-         {
-          "t": "m (mili)",
-          "s": "binde bir"
-         },
-         {
-          "t": "μ (mikro)",
-          "s": "milyonda bir"
-         },
-         {
-          "t": "n (nano)",
-          "s": "milyarda bir"
-         }
-        ]
-       },
-       "b": "Her basamak bir öncekinin binde biri: 1 g = 1.000 mg, 1 mg = 1.000 μg."
-      },
-      {
-       "t": "mcq",
-       "q": "Bir vitamin kutusunda “500 μg” yazıyor. Bu kaç miligram?",
-       "o": [
-        "0,5 mg",
-        "500 mg",
-        "5 mg"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "μ milyonda bir demek: 1 mg = 1.000 μg. 500 μg yarım miligram. μg ile mg’yi karıştırmak bin kat hata demek."
-      },
-      {
-       "t": "mcq",
-       "q": "Bir elektronik devre şemasında bir parçanın yanında “220 Ω” yazıyor. Bu parça ne?",
-       "o": [
-        "220 ohm’luk bir direnç",
-        "220 voltluk bir pil",
-        "220 watt’lık bir ampul"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Ω, direnç birimi ohm’un simgesi."
-      },
-      {
-       "t": "info",
-       "h": "Ω büyüdükçe",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "Ω",
-          "t": "220 Ω",
-          "s": "220 ohm"
-         },
-         {
-          "e": "kΩ",
-          "t": "4,7 kΩ",
-          "s": "4.700 ohm"
-         },
-         {
-          "e": "MΩ",
-          "t": "1 MΩ",
-          "s": "1 milyon ohm"
-         }
-        ]
-       },
-       "b": "Direnç değerlerinde kilo ve mega öneki çok sık."
-      },
-      {
-       "t": "mcq",
-       "q": "Bir fizik formülünde “v = Δx / Δt” görüyorsun. Δx neyi anlatır?",
-       "o": [
-        "Konumdaki değişimi: alınan yolu",
-        "x’in karesini, yani x çarpı x",
-        "Formüldeki sabit bir sayıyı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Δ “değişim” demek: Δx yer değişimi, Δt geçen süre. Hız = alınan yol ÷ geçen süre."
-      },
-      {
-       "t": "info",
-       "h": "Δ her yerde",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🌡️",
-          "t": "ΔT",
-          "s": "sıcaklık farkı"
-         },
-         {
-          "e": "⏱️",
-          "t": "Δt",
-          "s": "geçen süre"
-         },
-         {
-          "e": "💰",
-          "t": "Δ fiyat",
-          "s": "fiyat değişimi"
-         }
-        ]
-       },
-       "b": "Δ “sonraki eksi önceki” demek."
-      },
-      {
-       "t": "mcq",
-       "q": "Bir tabloda “Σ = 1.250” yazıyor. Bu ne olabilir?",
-       "o": [
-        "Sütundaki sayıların toplamı",
-        "Sütundaki sayıların ortalaması",
-        "Sütundaki en büyük sayı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Σ (sigma) toplam işaretidir. Excel’deki Otomatik Toplam düğmesinde de Σ vardır."
-      }
-     ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Köprü",
+   "desc": "Ortak kelimeler ve cebindeki Yunanca",
+   "lessons": [
     {
      "id": "sinav",
-     "title": "Sınav",
+     "title": "Komşudan ödünç",
      "tag": "Yap",
      "mins": 8,
      "steps": [
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΘΕΣΣΑΛΟΝΙΚΗ",
-       "m": "Selanik",
-       "q": "Şehir",
-       "ex": "Θ = th, Η = i: “thessaloniki”."
+       "t": "anlat",
+       "h": "Kim kimden aldı?",
+       "beats": [
+        {
+         "b": "Dört yüz yıl aynı sokakta yaşayan iki dil birbirinin mutfağına, limanına, evine girdi. Bazı kelimeler **gitti**, bazıları **geldi**, bazıları gidip **geri döndü**.",
+         "a": {
+          "a": {
+           "k": "tabela",
+           "x": 110,
+           "y": 125,
+           "t": "τζατζίκι",
+           "stil": "beyaz",
+           "z1": 24
+          },
+          "o": {
+           "k": "ok",
+           "x": 200,
+           "y": 125,
+           "x2": 280,
+           "y2": 125,
+           "iki": 1
+          },
+          "b": {
+           "k": "tabela",
+           "x": 370,
+           "y": 125,
+           "t": "cacık",
+           "stil": "kirmizi",
+           "z1": 28
+          }
+         }
+        },
+        {
+         "b": "Bizden onlara: **κεφτές** köfte, **ντουλάπι** dolap, **τζάκι** ocak. Yemek, eşya, ev.",
+         "a": {
+          "a": {
+           "k": "tabela",
+           "x": 130,
+           "y": 90,
+           "t": "κεφτές",
+           "stil": "beyaz",
+           "okn": "keftes",
+           "z1": 28
+          },
+          "b": {
+           "k": "tabela",
+           "x": 350,
+           "y": 90,
+           "t": "ντουλάπι",
+           "stil": "beyaz",
+           "okn": "dulapi",
+           "z1": 28
+          },
+          "c": {
+           "k": "tabela",
+           "x": 240,
+           "y": 205,
+           "t": "τζάκι",
+           "stil": "beyaz",
+           "okn": "dzaki",
+           "z1": 28
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Onlardan bize: **liman**, **fener**, **kiraz**, **anahtar**, **efendi**. Deniz, bahçe, ev.",
+         "a": {
+          "a": {
+           "k": "tabela",
+           "x": 130,
+           "y": 90,
+           "t": "φανάρι",
+           "stil": "beyaz",
+           "okn": "fanari",
+           "z1": 28
+          },
+          "b": {
+           "k": "tabela",
+           "x": 350,
+           "y": 90,
+           "t": "κεράσι",
+           "stil": "beyaz",
+           "okn": "kerasi",
+           "z1": 28
+          },
+          "c": {
+           "k": "tabela",
+           "x": 240,
+           "y": 205,
+           "t": "αφέντης",
+           "stil": "beyaz",
+           "okn": "afendis",
+           "z1": 28
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΕΙΣΟΔΟΣ",
-       "m": "giriş",
-       "q": "Kapı",
-       "ex": "ΕΙ = i: “isodos”."
+       "t": "yuoku",
+       "h": "Tanıyacak mısın?",
+       "b": "Bu kelimeleri **biliyorsun**, yalnız kılık değiştirmişler. Oku ve duy.",
+       "tur": [
+        {
+         "w": "φασόλια",
+         "y": "fasolia",
+         "x": [
+          "pasolia",
+          "fasodia",
+          "qasolia"
+         ],
+         "m": "fasulye",
+         "ex": "Yunancadan bize.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "τζατζίκι",
+         "y": "dzadziki",
+         "x": [
+          "tzatziki",
+          "tsatsiki",
+          "dzadzini"
+         ],
+         "m": "cacık",
+         "ex": "Türkçeden onlara.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "καρπούζι",
+         "y": "karpuzi",
+         "x": [
+          "kaprousi",
+          "karpouzi",
+          "kapnuzi"
+         ],
+         "m": "karpuz",
+         "ex": "Farsçadan bize, bizden onlara.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "μουσακάς",
+         "y": "musakas",
+         "x": [
+          "mousakas",
+          "mouoakas",
+          "nusakas"
+         ],
+         "m": "musakka",
+         "ex": "Arapçadan bize, bizden onlara.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "κάστανο",
+         "y": "kastano",
+         "x": [
+          "kaotavo",
+          "kastavo",
+          "kaslano"
+         ],
+         "m": "kestane",
+         "ex": "Yunancadan bize.",
+         "stil": "beyaz"
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "w": "ΚΑΡΠΟΥΖΙ",
-       "m": "karpuz",
-       "q": "Pazarda",
-       "ex": "ΟΥ = u: “karpuzi”. Türkçe ile ortak bir kelime."
+       "t": "anlat",
+       "h": "Cebindeki Yunanca",
+       "beats": [
+        {
+         "b": "Bu harfleri zaten her gün kullanıyorsun. Vitamin kutusundaki **μ**: “mikro”, milyonda bir. 1 mg, 1.000 μg eder; karıştırmak dozu **bin kat** değiştirir.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 125,
+           "t": "500 μg = 0,5 mg",
+           "stil": "ilac",
+           "z1": 32
+          }
+         }
+        },
+        {
+         "b": "Direncin birimi neden **Ω**? Birimin adı ohm, O ile başlıyor. Ama O, **sıfıra** benziyor: 100O kaç olurdu? Yunancanın öteki o’sunu seçtiler.",
+         "a": {
+          "k": {
+           "k": "tabela",
+           "x": 240,
+           "y": 125,
+           "t": "100 Ω",
+           "stil": "ilac",
+           "z1": 54
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Fırtınalara, virüs türlerine sıra vermek için de Yunan harfleri kullanıldı: alfa, beta, delta, **omikron**. Artık listenin hepsini okuyabilirsin.",
+         "a": {
+          "k": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "α β γ δ … ω",
+           "z1": 50,
+           "c": "#1c4f9c"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "menu",
-       "q": "Su istiyorsun",
-       "items": [
-        [
-         "ΚΑΦΕΣ",
-         "kahve",
-         "3 €"
-        ],
-        [
-         "ΧΥΜΟΣ",
-         "meyve suyu",
-         "4 €"
-        ],
-        [
-         "ΝΕΡΟ",
-         "su",
-         "1 €"
-        ],
-        [
-         "ΓΑΛΑ",
-         "süt",
-         "2 €"
-        ]
-       ],
-       "a": 2,
-       "ex": "Ν-Ε-Ρ-Ο: nero, su."
-      },
-      {
-       "t": "cyr",
-       "sc": "gr",
-       "mode": "drill",
-       "L": "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ",
-       "n": 20,
-       "need": 0.85,
-       "q": "Son tur",
-       "b": "Bütün alfabe.",
-       "ex": "Tebrikler: artık Yunan alfabesini okuyabiliyorsun."
+       "t": "yuoku",
+       "h": "Son durak",
+       "b": "Büyük küçük, çiftli tekli, hepsi karışık.",
+       "tur": [
+        {
+         "w": "Καλημέρα",
+         "y": "kalimera",
+         "x": [
+          "kanhmepa",
+          "kalimepa",
+          "kalhmera"
+         ],
+         "m": "günaydın",
+         "ex": "**Kali** iyi, **mera** gün.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ΑΝΑΧΩΡΗΣΕΙΣ",
+         "y": "anahorisis",
+         "x": [
+          "anaxophseis",
+          "anahorizis",
+          "anasorisis"
+         ],
+         "m": "kalkışlar",
+         "ex": "",
+         "stil": "otobus"
+        },
+        {
+         "w": "ευχαριστώ",
+         "y": "efharisto",
+         "x": [
+          "euxapisto",
+          "evharisto",
+          "efharipso"
+         ],
+         "m": "teşekkür ederim",
+         "ex": "ευ, χ’den önce **ef**. İçinde “haris” var: lütuf, zarafet. “Karizma” da oradan.",
+         "stil": "beyaz"
+        },
+        {
+         "w": "ΦΙΛΟΣΟΦΙΑ",
+         "y": "filosofia",
+         "x": [
+          "oilosofia",
+          "filozofia",
+          "philosopia"
+         ],
+         "m": "felsefe",
+         "ex": "**Filo** sevgi, **sofia** bilgelik.",
+         "stil": "mermer"
+        },
+        {
+         "w": "Κωνσταντινούπολη",
+         "y": "konstadinupoli",
+         "x": [
+          "konstantinoupolh",
+          "konstadinopoli",
+          "kovotadinupoli"
+         ],
+         "m": "İstanbul",
+         "ex": "On altı harf, iki çift. Bunu okuduysan önüne ne gelirse okursun.",
+         "stil": "mermer"
+        }
+       ]
       }
      ]
     }

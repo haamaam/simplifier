@@ -30,7 +30,7 @@ R.darb=function(s){DRG=s.grp||null;const id=++DRSID,mode=s.mode||'play',sub=s.su
   if(mode==='listen'){stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}${drRow(p,sub)}${listenBtn}<p class="hfcue" id="drm"></p>`;let heard=false;
     $('drl').onclick=()=>{hear(p,'drrow',2);if(!heard){heard=true;$('main').disabled=false;}};s._skip=()=>{heard=true;$('main').disabled=false;$('main').click();};
     bar({main:{l:'Devam',dis:true,on:()=>{cur.done++;next();}}});return;}
-  if(mode==='build'){let q=[...'.'.repeat(p.length)],tries=0,won=false;const cyc={'.':'D',D:'T',T:'k',k:'.'};const allowK=p.includes('k');
+  if(mode==='build'){let q=[...(s.ilk||'.'.repeat(p.length))],tries=0,won=false;const cyc={'.':'D',D:'T',T:'k',k:'.'};const allowK=p.includes('k');
     stage.innerHTML=`<h2>${esc(s.q)}</h2>${s.b?`<p class="lead">${fmt(s.b)}</p>`:''}<div id="drb"></div>${listenBtn}<button class="drl alt" id="drme">▶ Benimkini çal</button><p class="hfcue" id="drm">Kutulara dokun: boş → Düm → Tek${allowK?' → ka':''} → boş.</p>`;
     const draw=()=>{$('drb').innerHTML=drRow(q.join(''),sub,'drbr');$('drbr').querySelectorAll('.drs').forEach(e=>{e.classList.add('tap');e.onclick=()=>{if(won)return;const i=+e.dataset.i;let n=cyc[q[i]];if(n==='k'&&!allowK)n='.';q[i]=n;draw();};});};
     $('drl').onclick=()=>{if(!A())return;const d=newBus();schedule(p,2,ac.currentTime+0.15,d,1);};$('drme').onclick=()=>hear(q.join(''),'drbr',2);

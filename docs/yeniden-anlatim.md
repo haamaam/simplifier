@@ -32,7 +32,12 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | topraksiz-tarim, yelkenli | baştan yazıldı (22 Ara) |
 | araba-dili, hafiza, nefes | baştan yazıldı (22 Ara) |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik | baştan yazıldı (22 Ara): tam oyunlar ve hatayı nedeniyle söyleyen koç (chess2, dama2, tavla2, sudoku2) |
-| kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | sırada |
+| kup | baştan yazıldı (22 Ara): cube2.js, parmakla çevrilen küp, çözücü koç, kendi küpünü girme |
+| piyano, ritim, darbuka-ritim | baştan yazıldı (22 Ara): muzik2.js (ortak ses ve zamanlama), piano2.js (düşen notalar, kulaktan çalma) |
+| renk | baştan yazıldı (22 Ara): color2.js (değer, yanılsama, ışık ve gölge) |
+| yunan-oku | baştan yazıldı (22 Ara): yunan2.js, okunuşlar kurala göre denetleniyor |
+
+**32 kursun hepsi baştan yazıldı.** Sıradaki iş: kullanıcının notlarına göre düzeltme.
 
 Bütün kurslarda yapılan: ödevler kaldırıldı.
 

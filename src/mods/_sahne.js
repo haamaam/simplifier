@@ -5,6 +5,7 @@
               (numbers glide), {id:null} removes. beat.yeni:1 clears the stage first.
      beat.g   a real picture (name in courses/gorsel) instead of the stage; z:[x,y,scale] glides to a detail
               (x,y 0–1), m:[[x,y,'label'],…] points at things. Credits come from courses/gorsel/kaynak.json.
+     beat.f   'gri' fades the picture to grey
      beat.p   rendered camera photos (Fotoğraf course only)
      s.story  a hand-written drawing from STORY instead of actors
    Actor fields: k kind, x y position, s scale, r rotation (degrees), o opacity, c colour, t text, z layer order,
@@ -87,6 +88,7 @@ R.anlat=s=>{let i=0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&
     if(s.story)STORY[s.story](x,i,u,still?0.9:el);else sahneDraw(x,L,i,s.beats,u,still?0:el);};
   const show=()=>{cancelAnimationFrame(raf);const b=s.beats[i],W0=$('anw');t0=performance.now();$('ant').innerHTML=fmt(b.b);stage.querySelectorAll('.and i').forEach((e,k)=>e.className=k<=i?'on':'');
    if(b.g){if(vis!==b.g){W0.innerHTML=`<figure class="gfig"><div class="gin" id="gin"><img src="${imgSrc(b.g)}" alt="${esc((IMGS[b.g]||{}).a||s.h)}"><div id="gmk"></div></div>${credit(b.g)}</figure>`;vis=b.g;}
+     {const im=$('gin').querySelector('img');im.style.transition='filter 1.2s';im.style.filter=b.f==='gri'?'grayscale(1)':'none';}
      const z=b.z||[0.5,0.5,1],g=$('gin'),lim=(z[2]-1)/2,sh=p=>Math.max(-lim,Math.min(lim,-z[2]*(p-0.5)))*100;requestAnimationFrame(()=>{g.style.transform=`translate(${sh(z[0])}%,${sh(z[1])}%) scale(${z[2]})`;});
      $('gmk').innerHTML=(b.m||[]).map(([x,y,t])=>`<span class="gm${0.5+z[2]*(x-0.5)+sh(z[0])/100>0.52?' sol':''}" style="left:${x*100}%;top:${y*100}%;transform:scale(${1/z[2]})"><i></i>${t?`<b>${esc(t)}</b>`:''}</span>`).join('');}
    else{if(vis!=='c'){W0.innerHTML=`<canvas id="anc" width="480" height="290" role="img" aria-label="${esc(s.h)}"></canvas>`;vis='c';}raf=requestAnimationFrame(loop);}

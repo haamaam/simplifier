@@ -1,7 +1,7 @@
 {
  "id": "renk",
  "title": "Renk",
- "sub": "Boyayı karıştırıp hedef rengi tuttur, ışıkla renk yap, renk çarkında tamamlayıcıyı bul, okunur tabela ayarla ve odana doğru ampulü seç. Renklerin nasıl çalıştığını elinle dene.",
+ "sub": "Gözünü kısıp değeri gör, gözünün seni nasıl kandırdığını dene, boyayı karıştır, ışıkla renkli gölgeler yap. Sonra odana, yazına ve ampulüne uygula.",
  "cat": "hobi",
  "icon": "🎨",
  "theme": "pembe",
@@ -9,196 +9,312 @@
  "flag": true,
  "review": [
   {
-   "k": "Boya çıkarır",
-   "v": "Her boya ışığın bir kısmını yutar. Karıştırdıkça daha çok yutulur: renk koyulaşır ve bulanıklaşır."
+   "k": "Değer",
+   "v": "Rengin koyuluğu ya da açıklığı. Gözünü kısınca ya da siyah beyaz fotoğrafta görünür."
   },
   {
-   "k": "Işık ekler",
-   "v": "Kırmızı + yeşil ışık = sarı. Üçü birden = beyaz. Ekranlar böyle çalışır."
+   "k": "Boya ve ışık",
+   "v": "Boya ışık çalar, karıştıkça kararır. Işık eklenir, karıştıkça beyaza gider."
   },
   {
-   "k": "Tamamlayıcı",
-   "v": "Çarkta tam karşıdaki renk. Yan yana en çok öne çıkar, karışınca birbirini söndürür."
+   "k": "Karşıt renk",
+   "v": "Yan yana parlatır, karışınca söndürür. Vurgu olarak azı yeter."
+  },
+  {
+   "k": "Kahverengi",
+   "v": "Koyu turuncu. Turuncuyu azıcık maviyle söndür."
   },
   {
    "k": "Kontrast",
-   "v": "Küçük yazı için en az 4,5 : 1. Turuncu ve kırmızı üstünde beyaz sanıldığından zayıf."
+   "v": "Okunurluk değer farkıdır: düz yazıda en az 4,5’e 1."
   },
   {
-   "k": "Kelvin",
-   "v": "2700 K sıcak sarı (akşam, yatak odası), 4000 K nötr (mutfak, masa), 6500 K gün ışığı."
+   "k": "Ampul",
+   "v": "Lümen miktar, Kelvin renk, Ra doğruluk. Ayna ve mutfakta Ra 90 üstü."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Boya",
-   "desc": "Karıştır, aç, koyult",
+   "title": "Göz",
+   "desc": "Değer ve yanılsama",
    "lessons": [
     {
-     "id": "karistir",
-     "title": "Boyayı karıştır",
+     "id": "deger",
+     "title": "Gözünü kıs",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Boya ışığı yutar",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔴🟢",
-         "t": "Kırmızı + yeşil boya",
-         "items": [
-          "Biri öbürünün ışığını yutar",
-          "Bulanık kahverengi"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Titreyen güneş",
+       "beats": [
+        {
+         "b": "1872, Le Havre limanı. **Monet** sisli bir sabahı bir oturuşta boyar. Bu resmin adı koca bir akıma ad olacak: “İzlenim”.",
+         "g": "monet-dogus"
         },
-        "r": {
-         "e": "🟡🔵",
-         "t": "Sarı + mavi boya",
-         "items": [
-          "İkisi de yeşili geri yansıtır",
-          "Yeşil çıkar"
+        {
+         "b": "Güneşe bak. Turuncu, gri-mavinin içinde neredeyse **titriyor**. Boyası gökyüzünden daha parlak gibi, değil mi?",
+         "g": "monet-dogus",
+         "z": [
+          0.6,
+          0.33,
+          2.4
+         ]
+        },
+        {
+         "b": "Renkleri çıkardım. Güneş **kayboldu**. Demek ki gökyüzünden parlak değilmiş; onunla **aynı koyuluktaymış**.",
+         "g": "monet-dogus",
+         "z": [
+          0.6,
+          0.33,
+          2.4
          ],
-         "tone": "good"
+         "f": "gri"
+        },
+        {
+         "b": "Beynin rengi ve aydınlığı **ayrı yollardan** işler. Biri “orada güneş var” der, öteki “orada bir şey yok”. Titreme bu anlaşmazlıktır.",
+         "g": "monet-dogus",
+         "f": "gri"
         }
-       },
-       "b": "Her boya ışığın bir kısmını yutar. Karıştırınca geriye az ışık kalır. Temiz renk için birbirinin ışığını yutmayan boyaları seçersin."
+       ]
       },
       {
-       "t": "mix",
-       "q": "Yeşil yap",
-       "rec": {
-        "Y": 1,
-        "B": 1
-       },
-       "b": "Kaplardan boya ekle. Her dokunuş bir ölçü.",
-       "ex": "Klasik sarı ve mavi soluk bir yeşil verir. Neden canlı değil, birazdan göreceğiz."
+       "t": "anlat",
+       "h": "Üç düğme",
+       "beats": [
+        {
+         "b": "Her rengin üç özelliği var. **Ton**: kırmızı mı, mavi mi? Herkesin “renk” dediği bu.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 130,
+           "w": 44,
+           "c": "#d8342a"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 130,
+           "w": 44,
+           "c": "#e0b020"
+          },
+          "c": {
+           "k": "daire",
+           "x": 350,
+           "y": 130,
+           "w": 44,
+           "c": "#2f6fc0"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "ton",
+           "z1": 24,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**Doygunluk**: ne kadar canlı? Çamaşır suyunda solan tişört doygunluğunu kaybeder.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 130,
+           "w": 44,
+           "c": "#d8342a"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 130,
+           "w": 44,
+           "c": "#b86a62"
+          },
+          "c": {
+           "k": "daire",
+           "x": 350,
+           "y": 130,
+           "w": 44,
+           "c": "#94807d"
+          },
+          "y": {
+           "t": "doygunluk"
+          }
+         }
+        },
+        {
+         "b": "**Değer**: ne kadar koyu ya da açık? Ressamların ilk öğrendiği budur. Gözünü **kısarsan** renk silinir, değer kalır.",
+         "a": {
+          "a": {
+           "c": "#5a1410"
+          },
+          "b": {
+           "c": "#d8342a"
+          },
+          "c": {
+           "c": "#f4b5ae"
+          },
+          "y": {
+           "t": "değer"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "mix",
-       "q": "Turuncu yap",
-       "rec": {
-        "Y": 4,
-        "R": 1
-       },
-       "b": "Kırmızı çok güçlü bir boya: az kullan.",
-       "ex": "Kırmızı çok baskın: turuncu için sarının yanına çok az kırmızı yeter. Boyacılıkta koyu rengi açığın içine damla damla eklersin."
-      },
-      {
-       "t": "mix",
-       "q": "Mor yap",
-       "rec": {
-        "R": 1,
-        "B": 1
-       },
-       "b": "Kırmızı ve maviden bir mor.",
-       "ex": "Çıkan mor bulanık. Kırmızı boya biraz sarıyı da yansıtır, mavi boya biraz yeşili. Karışınca bunlar birbirini söndürür."
-      },
-      {
-       "t": "mix",
-       "q": "Canlı yeşil",
-       "rec": {
-        "C": 1,
-        "Y": 1
-       },
-       "pal": [
-        "Y",
-        "M",
-        "C",
-        "W",
-        "K"
+       "t": "rndeger",
+       "h": "Koyudan açığa",
+       "b": "Ton seni kandıracak. **Gözünü kıs**, en karanlık olandan başlayarak dokun.",
+       "tur": [
+        [
+         "#2b2f6b",
+         "#2f8f4a",
+         "#e88a2a",
+         "#f7e36a"
+        ],
+        [
+         "#b01e28",
+         "#1f7fd0",
+         "#8a4fb0",
+         "#e8b53a",
+         "#3a2418"
+        ],
+        [
+         "#e8322a",
+         "#0f5a3a",
+         "#f2a0b8",
+         "#7a5fc0",
+         "#c9d64a"
+        ]
        ],
-       "b": "Bu sefer kaplarda yazıcı mürekkebinin renkleri var: camgöbeği, macenta, sarı.",
-       "ex": "Camgöbeği ile sarı çok daha canlı bir yeşil verir. Yazıcılar bu yüzden kırmızı-sarı-mavi değil, camgöbeği-macenta-sarı (CMY) kullanır."
+       "ex": "Bir fotoğrafı siyah beyaza çevirince güzel duruyorsa **değerleri** sağlamdır. “Değer işi yapar, övgüyü renk alır” derler."
+      },
+      {
+       "t": "mcq",
+       "q": "Salonuna yeni bir halı aldın. Koltukla rengi bambaşka ama oda yine dümdüz ve sıkıcı duruyor. En olası neden?",
+       "o": [
+        "Halı, koltuk ve zemin aynı koyulukta",
+        "Halının tonu koltuğa uymuyor",
+        "Odada yeterince farklı renk yok",
+        "Halının deseni fazla küçük"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Telefonla fotoğrafını çekip **siyah beyaz** yap: her şey tek bir griye döndüyse sorun renkte değil, değerdedir. Bir koyu ya da bir açık parça odayı uyandırır."
       }
      ]
     },
     {
-     "id": "ton",
-     "title": "Açmak ve koyultmak",
+     "id": "goz",
+     "title": "Gözün yalan söyler",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Açmak ve koyultmak",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "⬜",
-         "t": "Açmak",
-         "items": [
-          "Beyaz ekle"
-         ],
-         "tone": "plain"
-        },
-        "r": {
-         "e": "⬛",
-         "t": "Koyultmak",
-         "items": [
-          "Siyah rengi kirletir",
-          "Tamamlayıcı renkten azıcık: maviye biraz turuncu"
-         ],
-         "tone": "key"
-        }
-       },
-       "b": "Koyu boyalar çok güçlüdür: hep açık olanın içine azar azar eklenir."
-      },
-      {
-       "t": "mix",
-       "q": "Pastel pembe",
-       "rec": {
-        "R": 1,
-        "W": 8
-       },
-       "b": "Bebek odası için açık bir pembe.",
-       "ex": "Beyaz bir kabın içine kırmızıyı damla damla ekle. Tersini yaparsan çok fazla beyaz harcarsın."
-      },
-      {
-       "t": "mcq",
-       "q": "Boyacıda beyaz boyayı biraz renklendirmek istiyorsun. Hangisi doğru yöntem?",
-       "o": [
-        "Beyazın içine koyu rengi azar azar eklemek",
-        "Koyu rengin içine beyazı azar azar eklemek",
-        "İkisi de aynı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Koyu boya çok güçlüdür. Bir damla kırmızı bir kova beyazı pembeleştirir, ama bir damla beyaz bir kova kırmızıyı pek değiştirmez."
-      },
-      {
-       "t": "mix",
-       "q": "Kahverengi",
-       "rec": {
-        "R": 2,
-        "Y": 2,
-        "B": 1
-       },
-       "b": "Paletinde kahverengi yok. Elindekilerle yap.",
-       "ex": "Kahverengi, turuncunun biraz mavi ile söndürülmüş hâlidir. Üç ana rengin karışımı hep kahve ya da gri tarafına gider."
-      },
-      {
-       "t": "mix",
-       "q": "Taş grisi",
-       "rec": {
-        "K": 1,
-        "W": 6
-       },
-       "b": "Bir duvar için orta ton gri.",
-       "ex": "Siyah çok güçlü: bir ölçü siyaha altı ölçü beyaz."
-      },
-      {
-       "t": "tf",
-       "items": [
+       "t": "anlat",
+       "h": "Aynı gri, iki ayrı gri",
+       "beats": [
         {
-         "s": "Bir rengi koyulaştırmak için siyah yerine tamamlayıcı rengini azıcık eklemek daha canlı bir koyu ton verir.",
-         "v": true,
-         "ex": "Ressamlar kırmızıyı koyultmak için biraz yeşil, maviyi koyultmak için biraz turuncu kullanır: siyah rengi kirli gösterir."
+         "b": "Soldaki kare **açık** gri, sağdaki **koyu** gri. Bundan eminsin.",
+         "a": {
+          "k": {
+           "k": "sis",
+           "x": 240,
+           "y": 145,
+           "u": 0
+          }
+         }
+        },
+        {
+         "b": "Aralarına aynı boyadan bir köprü koyuyorum. İkisi **aynı**ymış.",
+         "a": {
+          "k": {
+           "kop": 1
+          }
+         }
+        },
+        {
+         "b": "Göz ışığı ölçmez, **karşılaştırır**. Koyu zemindeki kare komşusuna göre açık, açık zemindeki koyu görünür. Bildiğin hâlde yine göreceksin.",
+         "a": {
+          "k": {
+           "kop": 0
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "rnikiz",
+       "h": "Kendin dene",
+       "b": "Sağdaki kareyi, soldakiyle **aynı görünene** kadar ayarla. Hesap yapma, gözüne güven.",
+       "a": "#17171c",
+       "b2": "#efeee9",
+       "r": 128,
+       "v0": 96,
+       "ex": "Boyacı kartelasında açık görünen gri, beyaz tavanın yanında **koyu** durur. Numuneyi hep duracağı yerin yanında dene."
+      },
+      {
+       "t": "rnart",
+       "h": "Olmayan bayrak",
+       "b": "Bu bayrakta bir terslik var. **Yirmi saniye** ortadaki noktaya bak; sonra ekran beyaz olacak.",
+       "sn": 20,
+       "ex": "Gözündeki hücreler camgöbeğine baka baka **yoruldu**. Beyaza dönünce yorulmayanlar öne geçti: camgöbeğinin karşıtı **kırmızı**, siyahın karşıtı **beyaz**. Cerrahların önlüğü bu yüzden yeşil: kana bakan gözde aynı iz oluşmasın diye."
+      },
+      {
+       "t": "anlat",
+       "h": "Mavi mi, beyaz mı?",
+       "beats": [
+        {
+         "b": "2015’te bir **elbise** fotoğrafı dünyayı ikiye böldü. Yarısı “mavi siyah” dedi, yarısı “beyaz altın”. İkisi de aynı ekrana bakıyordu.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 130,
+           "h": 100,
+           "t": "mavi\nsiyah",
+           "c": "#5b6fae",
+           "z1": 24,
+           "tc": "#14141a"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 130,
+           "h": 100,
+           "t": "beyaz\naltın",
+           "c": "#eceef6",
+           "z1": 24,
+           "tc": "#a8873a"
+          }
+         }
+        },
+        {
+         "b": "Beyin her renkten **ışığın payını** düşer. Gölgede sananlar maviliği gölgeye yazdı, beyaz gördü. Lamba altında sananlar mavi gördü. Gerçeği mavi-siyahtı.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 240,
+           "y": 235,
+           "s": 1.75
+          },
+          "b": {
+           "k": "balon",
+           "x": 240,
+           "y": 46,
+           "t": "ışık ne renk?"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Beyaz tişörtün mum ışığında da **beyaz** görünmesi aynı hesap sayesinde. Kamera bu hesabı yapamaz; o yüzden akşam fotoğrafları sararır."
         }
        ]
       }
@@ -208,163 +324,412 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Çark ve ışık",
-   "desc": "Tamamlayıcılar ve ekranlar",
+   "title": "Boya",
+   "desc": "Karıştırmak ve söndürmek",
    "lessons": [
     {
-     "id": "cark",
-     "title": "Renk çarkı",
+     "id": "karistir",
+     "title": "Boya neden kararır?",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Çarkın üç kuralı",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "↔️",
-          "t": "Tamamlayıcı",
-          "s": "tam karşıdaki; yan yana en çok öne çıkar, karışınca söner"
-         },
-         {
-          "e": "🤝",
-          "t": "Komşular",
-          "s": "yanındakiler; sakin ve uyumlu"
-         },
-         {
-          "e": "🔺",
-          "t": "Üçlü",
-          "s": "çarkı üçe böler; canlı ama dengeli"
+       "t": "anlat",
+       "h": "Boya ışığı yutar",
+       "beats": [
+        {
+         "b": "Sarı boyaya beyaz ışık düşer. Boya **mavi** kısmı yutar, gerisini geri yollar. Gözüne gelen artan ışıktır: sarı.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 330,
+           "y": 170,
+           "w": 56,
+           "c": "#f2cf1a"
+          },
+          "i1": {
+           "k": "ok",
+           "x": 90,
+           "y": 60,
+           "x2": 285,
+           "y2": 140,
+           "c": "#c23b2e",
+           "w": 5
+          },
+          "i2": {
+           "k": "ok",
+           "x": 110,
+           "y": 40,
+           "x2": 305,
+           "y2": 120,
+           "c": "#3a9a4a",
+           "w": 5
+          },
+          "i3": {
+           "k": "ok",
+           "x": 130,
+           "y": 20,
+           "x2": 318,
+           "y2": 108,
+           "c": "#2f6fc0",
+           "w": 5
+          }
          }
-        ]
+        },
+        {
+         "b": "Yani her boya bir **hırsız**. İki boyayı karıştırınca iki hırsız birden çalışır; geriye **daha az** ışık kalır. Bu yüzden karışım hep koyulaşır.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 130,
+           "w": 48,
+           "c": "#f2cf1a"
+          },
+          "p": {
+           "k": "yazi",
+           "x": 210,
+           "y": 142,
+           "t": "+",
+           "z1": 36,
+           "c": "#333"
+          },
+          "b": {
+           "k": "daire",
+           "x": 290,
+           "y": 130,
+           "w": 48,
+           "c": "#2a4fc0"
+          },
+          "o": {
+           "k": "ok",
+           "x": 345,
+           "y": 130,
+           "x2": 385,
+           "y2": 130
+          },
+          "c": {
+           "k": "daire",
+           "x": 430,
+           "y": 130,
+           "w": 36,
+           "c": "#3f7a45"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Sarı maviyi yutar, mavi kırmızıyı yutar. İkisinin de **dokunmadığı** ışık? Yeşil. Karışımdan o çıkar.",
+         "a": {
+          "c": {
+           "c": "#3f7a45",
+           "w": 44
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mix",
+       "q": "Yeşil yap",
+       "rec": {
+        "Y": 1,
+        "B": 1
        },
-       "b": "Çarkta kırmızının karşısında yeşil, mavinin karşısında turuncu, sarının karşısında mor var."
+       "b": "Kaplardan boya ekle. Her dokunuş bir **ölçü**.",
+       "ex": "Klasik sarı ve mavi soluk bir yeşil verir. Neden canlı değil, birazdan göreceğiz."
       },
       {
-       "t": "wheel",
-       "base": 8,
-       "ask": "comp",
-       "ex": "Mavi ile turuncu. Film afişlerinde çok kullanılır: ten rengi turuncuya, gölgeler maviye çekilir."
+       "t": "mix",
+       "q": "Turuncu yap",
+       "rec": {
+        "Y": 4,
+        "R": 1
+       },
+       "b": "Dikkat: bazı boyalar ötekilerden **çok daha güçlü**.",
+       "ex": "Kırmızı çok baskın: turuncu için sarının yanına çok az kırmızı yeter. Boyacılıkta koyu rengi açığın içine damla damla eklersin."
       },
       {
-       "t": "wheel",
-       "base": 4,
-       "ask": "comp",
-       "ex": "Kırmızı ile yeşil."
+       "t": "mix",
+       "q": "Mor yap",
+       "rec": {
+        "R": 1,
+        "B": 1
+       },
+       "b": "Kırmızı ve mavi. Beklediğin kadar canlı çıkacak mı?",
+       "ex": "Çıkan mor bulanık. Kırmızı boya biraz sarıyı da yansıtır, mavi boya biraz yeşili. Karışınca bunlar birbirini söndürür."
       },
       {
-       "t": "mcq",
-       "q": "Makyajda kızarıklığı kapatmak için neden yeşil tonlu kapatıcı kullanılır?",
-       "o": [
-        "Yeşil, kırmızının tamamlayıcısı: karışınca birbirini nötr bir tona söndürür",
-        "Yeşil cildi serinletir",
-        "Yeşil kapatıcı cildin rengini açar"
+       "t": "anlat",
+       "h": "Neden bulanık çıktı?",
+       "beats": [
+        {
+         "b": "Kırmızı boya mavi ışığı, mavi boya kırmızı ışığı yutuyor. Geriye mora yetecek kadar ışık **kalmıyor**. Suç sende değil, boyalarda.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 150,
+           "y": 130,
+           "w": 46,
+           "c": "#c4202a"
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 130,
+           "w": 46,
+           "c": "#2340b0"
+          },
+          "c": {
+           "k": "daire",
+           "x": 240,
+           "y": 175,
+           "w": 42,
+           "c": "#4a2438"
+          }
+         }
+        },
+        {
+         "b": "Matbaacılar daha **az çalan** hırsızlar seçti: her biri ışığın yalnız üçte birini yutan camgöbeği, macenta ve sarı. Yazıcındaki kartuşlar bunlar.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 130,
+           "w": 46,
+           "c": "#1fb0dc",
+           "tc": "#fff",
+           "z1": 26,
+           "t": "C"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 130,
+           "w": 46,
+           "c": "#dc2a90",
+           "tc": "#fff",
+           "z1": 26,
+           "t": "M"
+          },
+          "c": {
+           "k": "daire",
+           "x": 350,
+           "y": 130,
+           "w": 46,
+           "c": "#f5d416",
+           "tc": "#333",
+           "z1": 26,
+           "t": "Y"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mix",
+       "q": "Canlı mor",
+       "rec": {
+        "C": 1,
+        "M": 3
+       },
+       "pal": [
+        "Y",
+        "M",
+        "C",
+        "W",
+        "K"
        ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Aynı fikir: sarılaşan sarı saç mor şampuanla, turuncu kalan saç mavi tonlayıcıyla nötrlenir."
-      },
-      {
-       "t": "wheel",
-       "base": 10,
-       "ask": "analog",
-       "ex": "Komşu renkler doğada sık görülür: yaprakların sarı-yeşilden mavi-yeşile tonları gibi."
-      },
-      {
-       "t": "wheel",
-       "base": 4,
-       "ask": "triad",
-       "ex": "Kırmızı, sarı, mavi: çocuk oyuncaklarının ve süper kahraman kostümlerinin üçlüsü."
+       "b": "Aynı renk, bu kez matbaa mürekkebiyle.",
+       "ex": "Çocuk sulu boyasında mor çıkmıyorsa iki kap eksiktir: camgöbeği ve macenta."
       }
      ]
     },
     {
-     "id": "isik",
-     "title": "Işıkta renk",
+     "id": "ton",
+     "title": "Boyacı ustası",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Işık toplanır",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🎨",
-         "t": "Boya",
-         "items": [
-          "Karışınca ışık eksilir",
-          "Koyulaşır"
-         ],
-         "tone": "plain"
+       "t": "anlat",
+       "h": "Damla damla",
+       "beats": [
+        {
+         "b": "Koyu boyalar ezicidir. Bir kova beyaza **bir damla** kırmızı pembe yapar. Bir kova kırmızıya bir damla beyaz? Hiçbir şey olmaz.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 130,
+           "w": 54,
+           "c": "#f3b8b8"
+          },
+          "b": {
+           "k": "daire",
+           "x": 350,
+           "y": 130,
+           "w": 54,
+           "c": "#c4202a"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 130,
+           "y": 220,
+           "t": "beyaza 1 kırmızı",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "t2": {
+           "k": "yazi",
+           "x": 350,
+           "y": 220,
+           "t": "kırmızıya 1 beyaz",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         }
         },
-        "r": {
-         "e": "💡",
-         "t": "Işık",
-         "items": [
-          "Karışınca toplanır",
-          "Açılır: kırmızı + yeşil = sarı"
-         ],
-         "tone": "warn"
+        {
+         "b": "Kural: hep **açığın içine koyuyu**, azar azar. Tersini yaparsan pembeyi tutturana kadar elinde on kova pembe olur.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 150,
+           "y": 235,
+           "s": 1.62,
+           "c": "#e8e0d0"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 130,
+           "w": 200,
+           "h": 64,
+           "t": "açık + damla koyu",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1
         }
+       ]
+      },
+      {
+       "t": "mix",
+       "q": "Bebek odası pembesi",
+       "rec": {
+        "R": 1,
+        "W": 8
        },
-       "b": "Kırmızı ve yeşil ışık gözdeki iki tür hücreyi birlikte uyarır; beyin bunu sarı görür. Üçü birden beyaz olur."
+       "b": "Az önceki kuralı uygula; sırayı ve ölçüyü sen bul.",
+       "ex": "Beyaz bir kabın içine kırmızıyı damla damla ekle. Tersini yaparsan çok fazla beyaz harcarsın."
       },
       {
-       "t": "rgb",
-       "q": "Sarı yap",
-       "c": [
-        255,
-        255,
-        0
-       ],
-       "ex": "Ekrandaki her sarı, aslında yan yana yanan kırmızı ve yeşil noktacıklardır."
+       "t": "anlat",
+       "h": "Siyah kirletir",
+       "beats": [
+        {
+         "b": "Bir rengi koyultmak istedin, siyah kattın: renk **öldü**. Sarıya siyah katarsan yeşilimsi bir çamur çıkar.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 130,
+           "w": 48,
+           "c": "#f2cf1a"
+          },
+          "p": {
+           "k": "yazi",
+           "x": 200,
+           "y": 142,
+           "t": "+",
+           "z1": 34,
+           "c": "#333"
+          },
+          "b": {
+           "k": "daire",
+           "x": 260,
+           "y": 130,
+           "w": 36,
+           "c": "#1d1d22"
+          },
+          "o": {
+           "k": "ok",
+           "x": 305,
+           "y": 130,
+           "x2": 345,
+           "y2": 130
+          },
+          "c": {
+           "k": "daire",
+           "x": 405,
+           "y": 130,
+           "w": 48,
+           "c": "#6d6a1c"
+          }
+         }
+        },
+        {
+         "b": "Ressamlar rengi **karşıtıyla** söndürür: maviyi azıcık turuncuyla, kırmızıyı azıcık yeşille. Koyulaşır ama **yaşar**. Gölgeler böyle boyanır.",
+         "a": {
+          "k": {
+           "k": "cark",
+           "x": 240,
+           "y": 135,
+           "n": "boya",
+           "hl": "1 7"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "rgb",
-       "q": "Beyaz yap",
-       "c": [
-        255,
-        255,
-        255
-       ],
-       "ex": "Üç ışık birden tam açık: beyaz. Boyada ise her şeyi karıştırmak kahverengi-siyaha gider."
+       "t": "mix",
+       "q": "Kahverengi",
+       "rec": {
+        "R": 2,
+        "Y": 2,
+        "B": 1
+       },
+       "b": "Paletinde kahverengi **yok**; hiçbir çarkta da yok. Nereden çıkar?",
+       "ex": "Kahverengi diye ayrı bir ışık yoktur: o, **koyu turuncudur**. Turuncuyu azıcık maviyle söndürdün."
       },
       {
-       "t": "rgb",
-       "q": "Turuncu yap",
-       "c": [
-        255,
-        130,
-        0
-       ],
-       "ex": "Turuncu: tam kırmızı, yarım yeşil."
+       "t": "mix",
+       "q": "Asker haki’si",
+       "rec": {
+        "Y": 4,
+        "B": 3,
+        "R": 1
+       },
+       "b": "Doğal yeşiller hiç saf değildir. Yeşilini **kır**.",
+       "ex": "İçine giren azıcık kırmızı yeşili bastırdı. Doğada tek bir yaprak bile tüpten çıkmış yeşil değildir; acemi manzaraları bundan sahte durur."
       },
       {
-       "t": "rgb",
-       "q": "Macenta yap",
-       "c": [
-        255,
-        0,
-        255
-       ],
-       "ex": "Gökkuşağında macenta yok: tek bir dalga boyu değil. Beyin kırmızı ve mavinin birlikte gelişine bu rengi uydurur."
+       "t": "mix",
+       "q": "Duvar grisi",
+       "rec": {
+        "K": 1,
+        "W": 6
+       },
+       "b": "Orta açıklıkta, temiz bir gri.",
+       "ex": "Siyah çok güçlü: bir ölçü siyaha altı ölçü beyaz."
       },
       {
        "t": "mcq",
-       "q": "Telefon ekranında beyaz bir yere büyüteçle bakarsan ne görürsün?",
+       "q": "Duvarı boyadın, kova bitti, bir karış kaldı. Yeni kovayı aynı koda göre yaptırdın ama birleşim belli oluyor. Usta bunu nasıl önlerdi?",
        "o": [
-        "Yan yana kırmızı, yeşil ve mavi noktacıklar",
-        "Beyaz noktacıklar",
-        "Sarı ve mavi çizgiler"
+        "Bütün kovaları baştan tek kapta karıştırırdı",
+        "Yeni kovaya biraz su katardı",
+        "Birleşim yerini iki kat boyardı",
+        "Aynı markanın daha pahalı serisini alırdı"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Telefon ekranlarında beyaz alt piksel yoktur: üç renk yeterince küçük ve yakın olunca göz onları karıştırır."
+       "ex": "Aynı kodda bile kovalar arasında küçük farklar olur; duvarda **yan yana** gelince göz yakalar. Ustalar kovaları önce büyük bir kapta birleştirir."
       }
      ]
     }
@@ -372,100 +737,544 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Günlük hayatta",
-   "desc": "Okunur yazı ve ampul rengi",
+   "title": "Işık",
+   "desc": "Üç lamba, renkli gölgeler, çark",
    "lessons": [
     {
-     "id": "okunur",
-     "title": "Okunur yazı",
+     "id": "isik",
+     "title": "Işıkla boyamak",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "contrast",
-       "q": "Gece tabelası",
-       "bg": "#1f3a5f",
-       "hue": 50,
-       "sat": 90,
-       "L0": 36,
-       "b": "Koyu mavi zeminde sarı yazı. Okunur hâle getir.",
-       "ex": "Koyu zeminde açık yazı: duraklar ve otoyol tabelaları böyle."
+       "t": "anlat",
+       "h": "Kural tersine döner",
+       "beats": [
+        {
+         "b": "Boya ışık **çalar**. Lamba ise ışık **ekler**. Karanlık bir duvara kırmızı ışık tut.",
+         "a": {
+          "k": {
+           "k": "isik",
+           "x": 240,
+           "y": 135,
+           "n": "R"
+          }
+         }
+        },
+        {
+         "b": "Yeşili de aç. Kırmızı artı yeşil… **sarı**. Boyada çamur çıkardı; ışıkta aydınlandı.",
+         "a": {
+          "k": {
+           "n": "RG"
+          }
+         }
+        },
+        {
+         "b": "Üçü birden: **beyaz**. Telefonun ekranında beyaz boya yok; bu üç küçük lambadan milyonlarcası var.",
+         "a": {
+          "k": {
+           "n": "RGB"
+          }
+         }
+        },
+        {
+         "b": "Şimdi direğin arkasına bak: gölgeler **renkli**. Direk kırmızı lambayı kestiği yerde yalnız yeşil ve mavi kalır: camgöbeği. Gölge karanlık değil, **eksik ışıktır**."
+        }
+       ]
+      },
+      {
+       "t": "rnspot",
+       "h": "Işık masası",
+       "b": "Lambaları açıp kapat, duvarı ve gölgeleri izle.",
+       "tur": [
+        {
+         "q": "Duvar **sarı** olsun.",
+         "on": "RG",
+         "ex": "Ekrandaki her sarı böyle yapılır."
+        },
+        {
+         "q": "Duvar **pembemsi mor** (macenta) olsun.",
+         "on": "RB",
+         "ex": "Gökkuşağında bu renk **yoktur**. Kırmızı ile mavi gökkuşağının iki ucudur; beyin aradaki boşluğu kendisi uydurur."
+        },
+        {
+         "q": "Üçü de açık. Üç gölgeden biri **sarı**. Onu hangi lamba yapıyor?",
+         "lamba": "B",
+         "ex": "Sarı gölgede kırmızı ve yeşil var, **mavi eksik**. Mavi lambayı kapatınca gölgesi de kayboldu."
+        },
+        {
+         "q": "Peki **macenta** gölge hangi lambanın?",
+         "lamba": "G",
+         "ex": "Matbaanın üç mürekkebi tam da bu üç gölgenin rengi: her biri **bir** ışığı eksiltir."
+        }
+       ]
+      },
+      {
+       "t": "rgb",
+       "q": "Gün batımı",
+       "c": [
+        250,
+        130,
+        70
+       ],
+       "b": "Şimdi ara tonlar. Üç lambayı **kıs ve aç**, hedefi tuttur.",
+       "ex": "Turuncu: kırmızı tam, yeşil yarım, mavi azıcık.",
+       "tol": 12
+      },
+      {
+       "t": "rgb",
+       "q": "Zeytin",
+       "c": [
+        110,
+        120,
+        45
+       ],
+       "b": "Koyu bir renk: demek ki lambalar **kısık**.",
+       "ex": "Karanlık renkler az ışıktır. Ekranda siyah, **hiç yanmayan** lambalardır.",
+       "tol": 12
+      },
+      {
+       "t": "rgb",
+       "q": "Bir ten rengi",
+       "c": [
+        225,
+        170,
+        140
+       ],
+       "b": "Üç lamba da yanıyor ama eşit değil. Hangisi önde?",
+       "ex": "Açık ya da koyu, bütün insan tenlerinde sıralama aynıdır: **kırmızı, yeşil, mavi**. Değişen yalnız ne kadar kısıldıkları.",
+       "tol": 12
+      }
+     ]
+    },
+    {
+     "id": "cark",
+     "title": "Karşı kıyıdaki renk",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Çarkı kim çevirdi?",
+       "beats": [
+        {
+         "b": "**Newton** prizmadan çıkan ışığı bir şerit olarak gördü, sonra iki ucunu birleştirip **daire** yaptı. Yan yana duranlar akraba, karşı karşıya duranlar **zıt**.",
+         "a": {
+          "k": {
+           "k": "cark",
+           "x": 240,
+           "y": 135,
+           "n": "boya",
+           "w": 100
+          }
+         }
+        },
+        {
+         "b": "Zıtlar yan yana gelince birbirini **parlatır**: mavi denizde turuncu şamandıra. **Karışınca** ise birbirini söndürür. İki ayrı iş, aynı çift.",
+         "a": {
+          "k": {
+           "hl": "1 7"
+          }
+         }
+        },
+        {
+         "b": "Komşular ise kavga etmez: sarı, turuncu, kiremit. **Sakin** bir oda istiyorsan çarkın bir dilimini seç.",
+         "a": {
+          "k": {
+           "hl": "0 1 2"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İki çark, iki cevap",
+       "beats": [
+        {
+         "b": "Ressama sor: mavinin karşıtı **turuncu**. Ekrancıya sor: mavinin karşıtı **sarı**. İkisi de haklı.",
+         "a": {
+          "a": {
+           "k": "cark",
+           "x": 130,
+           "y": 130,
+           "n": "boya",
+           "w": 82,
+           "hl": "1 7",
+           "t": "ressamın çarkı"
+          },
+          "b": {
+           "k": "cark",
+           "x": 350,
+           "y": 130,
+           "n": "isik",
+           "w": 82,
+           "hl": "0 6",
+           "t": "ışığın çarkı"
+          }
+         }
+        },
+        {
+         "b": "Soldaki **boya geleneğinden**, sağdaki **ışığın ve gözün** ölçüsünden doğdu. Oda ve resim için soldaki yeter; ekran, ışık ve gözde kalan iz için sağdaki doğrudur.",
+         "a": {
+          "a": {
+           "hl": ""
+          },
+          "b": {
+           "hl": ""
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Mavi koltuk",
+       "k": "Karar senin",
+       "d": [
+        {
+         "b": "Lacivert bir koltuğun var. Oda **uykulu** duruyor; iki yastıkla uyandıracaksın.",
+         "a": {
+          "k": {
+           "k": "oda",
+           "x": 240,
+           "y": 140,
+           "koltuk": "#2b4a80"
+          }
+         },
+         "o": [
+          [
+           "Hardal turuncusu yastık",
+           "Karşıt renk **az miktarda**: göz doğrudan oraya gider. Film afişleri de böyle çalışır: mavi gölge, turuncu ten."
+          ],
+          [
+           "Koyu yeşil yastık",
+           "Hem komşu ton hem **aynı koyuluk**. Yastıklar koltuğun içinde kayboldu. Sakin ama uyandırmıyor."
+          ],
+          [
+           "Bir ton açık mavi yastık",
+           "Aynı aile, farklı **değer**. Uyum var, enerji yok. Yatak odası için iyi seçim."
+          ]
+         ]
+        },
+        {
+         "b": "Turuncuyu sevdin. Arkadaşın “duvarı da turuncu yap” diyor.",
+         "a": {
+          "k": {
+           "yastik": "#dd8a26"
+          }
+         },
+         "o": [
+          [
+           "Duvarı bej bırakırım, turuncu yalnız yastıkta kalır",
+           "Karşıt renkler **eşit** olunca bağrışır. Biri ev sahibi, öteki **misafir** olmalı. Yaygın ölçü: 60 zemin, 30 ikinci renk, 10 vurgu."
+          ],
+          [
+           "Duvarı da turuncu yaparım",
+           "İki güçlü renk yarı yarıya: göz nereye bakacağını bilemez, bir süre sonra **yorulur**."
+          ]
+         ]
+        },
+        {
+         "b": "Son hâli.",
+         "a": {
+          "k": {
+           "yastik": "#dd8a26",
+           "tablo": "#dd8a26",
+           "hal": "#e8dcc8"
+          }
+         },
+         "o": [
+          [
+           "Turuncuyu bir kez de tabloda tekrarladım",
+           "Vurgu rengi **iki üç yerde** tekrar edince rastgele değil, bilinçli görünür."
+          ],
+          [
+           "Turuncuyu yalnız yastıkta bırakırım",
+           "O da olur. Tek vurgu daha cesurdur; tekrar daha **toparlayıcı**."
+          ]
+         ]
+        }
+       ],
+       "ex": "Yastık, tablo, çiçek: vurgu rengini hep **kolay değişen** eşyaya ver."
+      },
+      {
+       "t": "mcq",
+       "q": "Düğün sabahı burnunun yanı kıpkırmızı. Ten rengi kapatıcı sürdün, kızarıklık hâlâ belli. Makyözün çantasından hangisi çıkar?",
+       "o": [
+        "Azıcık yeşil kapatıcı, sonra ten rengi",
+        "Bir ton daha açık ten rengi",
+        "Azıcık pembe kapatıcı, sonra ten rengi",
+        "Azıcık mor kapatıcı, sonra ten rengi"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Karışınca **söndürme** işi: yeşil, kırmızının karşıtı. Aynı yöntemle sararan beyaz saçı **mor** şampuan nötrler."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Evde ve işte",
+   "desc": "Okunur yazı, doğru ampul",
+   "lessons": [
+    {
+     "id": "okunur",
+     "title": "Okunan yazı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Güneşte menü",
+       "beats": [
+        {
+         "b": "Açık gri zemin, biraz daha açık yazı. Tasarımcının ekranında **şıktı**. Güneş altındaki masada kimse okuyamıyor.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 330,
+           "h": 90,
+           "t": "Günün çorbası   85",
+           "c": "#dcdcdc",
+           "z1": 26,
+           "tc": "#b9b9b9"
+          }
+         }
+        },
+        {
+         "b": "Okunurluğu renk farkı değil **değer farkı** belirler. Kırmızı yazı, yeşil zemin: ton olarak zıt ama koyulukları aynı. Göz titrer, harf kaybolur.",
+         "a": {
+          "k": {
+           "c": "#3f8a3a",
+           "tc": "#d23a2e",
+           "t": "Günün çorbası   85"
+          }
+         }
+        },
+        {
+         "b": "Bunun ölçüsü var: **kontrast oranı**. Beyaz üstüne beyaz 1’e 1, beyaz üstüne siyah **21’e 1**. Düz yazı için en az **4,5’e 1** gerekir; büyük başlıklara 3 yeter.",
+         "a": {
+          "k": {
+           "c": "#ffffff",
+           "tc": "#111111",
+           "t": "21 : 1"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "contrast",
-       "q": "Açık gri zemin",
+       "q": "Toplantı salonu",
        "bg": "#d9d9d9",
        "hue": 0,
        "sat": 0,
        "L0": 72,
        "txt": "Toplantı salonu 2. katta",
        "sub": "Asansörden çıkınca sağa",
-       "b": "Açık gri zeminde açık gri yazı “şık” ama okunmuyor.",
+       "b": "Zemini değiştiremezsin. Yazının **koyuluğunu** ayarla; oran altta.",
        "ex": "Gri üstüne gri ince yazı özellikle güneşte ve yaşlılar için okunmaz."
       },
       {
        "t": "contrast",
-       "q": "Turuncu zemin",
+       "q": "İndirim afişi",
        "bg": "#f47d20",
        "hue": 0,
        "sat": 0,
        "L0": 96,
        "txt": "İNDİRİM %40",
        "sub": "Kampanya cuma akşamına kadar",
-       "b": "Turuncu zeminde beyaz yazı çok yaygın. Ölç ve gerekirse değiştir.",
-       "ex": "Turuncu üstünde beyaz sadece 2,7 : 1. Siyah yazı yaklaşık 8 : 1: neredeyse üç kat daha okunur."
+       "b": "Turuncuya beyaz yazı her vitrinde var. **Ölç** bakalım yetiyor mu.",
+       "ex": "Turuncu sandığımızdan **açık** bir renktir. Beyaz 3’ü bile zor bulur, siyah 7’yi geçer."
       },
       {
-       "t": "mcq",
-       "q": "Bir grafikte iki çizgiyi sadece kırmızı ve yeşil renkle ayırdın. Sorun ne?",
-       "o": [
-        "Erkeklerin yaklaşık %8’inde kırmızı-yeşil renk görme eksikliği var: onlar için iki çizgi aynı görünebilir",
-        "Kırmızı ve yeşil yan yana ekranda titreşir, çizgiler okunmaz",
-        "Yeşil ekranda kırmızıdan biraz soluk görünür, o kadar"
+       "t": "anlat",
+       "h": "Herkes aynı grafiği görmez",
+       "beats": [
+        {
+         "b": "Satış toplantısı. Bir çizgi **yükseliyor**, öteki **düşüyor**. Kırmızı ile yeşil: net, değil mi?",
+         "a": {
+          "k": {
+           "k": "grafik",
+           "x": 240,
+           "y": 140,
+           "n": "kg"
+          }
+         }
+        },
+        {
+         "b": "Yaklaşık her **12 erkekten biri** kırmızı ile yeşili karıştırır. O, aynı grafiği **böyle** görüyor. Hangi çizgi gelir, hangisi gider?",
+         "a": {
+          "k": {
+           "kor": 1
+          }
+         }
+        },
+        {
+         "b": "Dört kişilik bir masada fark etmezsin; yüz kişilik salonda **dört beş kişi** ne konuştuğunuzu anlamıyordur ve çoğu bunu söylemez."
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Grafiği kurtar",
+       "k": "Karar senin",
+       "d": [
+        {
+         "b": "Aynı grafiği herkesin okuyacağı hâle getireceksin. **Tek** değişiklik hakkın var.",
+         "a": {
+          "k": {
+           "k": "grafik",
+           "x": 240,
+           "y": 140,
+           "n": "kg",
+           "kor": 1
+          }
+         },
+         "o": [
+          [
+           "Çizgilerin ucuna adlarını yazar, birini kesikli yaparım",
+           "En sağlamı: bilgi artık **yalnız renkte** değil. Siyah beyaz çıktıda bile okunur."
+          ],
+          [
+           "Kırmızıyı ve yeşili daha canlı yaparım",
+           "İkisi de aynı yöne kayar; karıştıran göz için hâlâ **aynı renk**."
+          ],
+          [
+           "Kırmızı-yeşil yerine mavi-turuncu kullanırım",
+           "İyi bir düzeltme: bu çift neredeyse **herkeste** ayrışır. Ama siyah beyaz yazıcıda yine karışabilir."
+          ]
+         ]
+        },
+        {
+         "b": "İki çözüm **birlikte**, üstelik karıştıran gözle bakıyorsun.",
+         "a": {
+          "k": {
+           "n": "mt",
+           "etiket": 1
+          }
+         },
+         "o": [
+          [
+           "Bunu gönderirim",
+           "Trafik ışıkları da bunu yapar: kırmızı hep **üstte**dir. Renk görmeyen yeri okur."
+          ],
+          [
+           "Açıklama kutusunu da geri koyarım",
+           "Gerek yok: ad çizginin **ucunda** olunca göz kutuyla çizgi arasında gidip gelmez."
+          ]
+         ]
+        }
        ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Renge ek olarak çizgi türü (düz, kesikli) ya da doğrudan etiket kullan. Mavi-turuncu çifti renk körlerinin çoğu için de ayırt edilir."
+       "ex": "Kural: renk bir bilgiyi **güçlendirir**, tek başına **taşımaz**."
       }
      ]
     },
     {
      "id": "ampul",
-     "title": "Ampulün rengi",
+     "title": "Ampul reyonu",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Kelvin",
-       "w": "vis",
-       "v": {
-        "type": "scale",
-        "min": 2000,
-        "max": 7000,
-        "unit": "K",
-        "zones": [
-         {
-          "a": 2000,
-          "b": 3200,
-          "t": "sıcak 2700",
-          "tone": "warn"
-         },
-         {
-          "a": 3200,
-          "b": 5000,
-          "t": "nötr 4000",
-          "tone": "plain"
-         },
-         {
-          "a": 5000,
-          "b": 7000,
-          "t": "gün ışığı 6500",
-          "tone": "blue"
+       "t": "anlat",
+       "h": "Kutudaki üç sayı",
+       "beats": [
+        {
+         "b": "Lambayı “kaç watt” diye alırdık. Watt yalnız **faturayı** söyler. Kutudaki asıl üç sayı başka.",
+         "a": {
+          "k": {
+           "k": "paket",
+           "x": 240,
+           "y": 130,
+           "lm": "806",
+           "kel": "2700",
+           "ra": "80",
+           "s": 1.15
+          }
          }
-        ]
-       },
-       "b": "Ampul paketinde **K** ile biten sayı ışığın rengidir: 2700 K sarımsı, 4000 K nötr beyaz, 6500 K mavimsi beyaz. Parlaklığı **lümen**, harcadığı enerjiyi **watt** söyler."
+        },
+        {
+         "b": "**lm (lümen)**: ne kadar ışık. Eski 60 watt’lık ampul yaklaşık **800 lümendi**. Oturma odası için metrekareye kabaca 150, mutfak tezgâhına 300 hesapla."
+        },
+        {
+         "b": "**K (Kelvin)**: ışığın rengi. **2700** eski ampulün sıcak sarısı, **4000** nötr beyaz, **6500** kapalı günün mavimsi ışığı. Sayı büyüdükçe ışık **soğur**.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 110,
+           "y": 130,
+           "w": 46,
+           "c": "#ffc06a",
+           "tc": "#333",
+           "z1": 20,
+           "t": "2700"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 130,
+           "w": 46,
+           "c": "#fff1dc",
+           "tc": "#333",
+           "z1": 20,
+           "t": "4000"
+          },
+          "c": {
+           "k": "daire",
+           "x": 370,
+           "y": 130,
+           "w": 46,
+           "c": "#dfe9ff",
+           "tc": "#333",
+           "z1": 20,
+           "t": "6500"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Ra**: renkleri ne kadar **doğru** gösterdiği. Güneş 100. Ra 80 altında domates kiremit, yüzün yorgun görünür. Ayna ve mutfak için **90 üstü** ara.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 150,
+           "y": 125,
+           "w": 54,
+           "c": "#d3301f"
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 125,
+           "w": 54,
+           "c": "#b4553c"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 150,
+           "y": 215,
+           "t": "Ra 95",
+           "z1": 20,
+           "c": "#2f7d43"
+          },
+          "t2": {
+           "k": "yazi",
+           "x": 330,
+           "y": 215,
+           "t": "Ra 70",
+           "z1": 20,
+           "c": "#6b645c"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "kelvin",
@@ -473,7 +1282,7 @@
        "scene": "bed",
        "lo": 2200,
        "hi": 3000,
-       "b": "Akşam kitap okuyup uyuyacağın oda için bir ampul seç.",
+       "b": "Akşam kitap okuyup uyuyacağın oda. Odanın **rengini** izleyerek ayarla.",
        "why": "Akşam saatlerinde mavimsi beyaz ışık uyku hormonunu bastırır. Yatak odası için sıcak ışık (2700 K civarı) seç.",
        "ex": "Sıcak ışık akşamları gözü yormaz, ortamı rahatlatır."
       },
@@ -489,66 +1298,262 @@
        "ex": "Nötr beyaz renkleri doğru gösterir: mutfak tezgâhı ve ayna önü için de iyi."
       },
       {
-       "t": "tf",
-       "items": [
+       "t": "karar",
+       "h": "Reyonun önündesin",
+       "k": "Karar senin",
+       "d": [
         {
-         "s": "Paketinde 6500 K yazan ampul, 2700 K yazandan daha parlaktır.",
-         "v": false,
-         "ex": "Kelvin rengi söyler, parlaklığı değil. Parlaklık için lümene bak."
+         "z": "1. raf",
+         "b": "**Banyo aynası** için bir ampul. Sabah tıraş ve makyaj burada.",
+         "a": {
+          "p1": {
+           "k": "paket",
+           "x": 110,
+           "y": 120,
+           "lm": "806",
+           "kel": "4000",
+           "ra": "80",
+           "r": "#fff4e0"
+          },
+          "p2": {
+           "k": "paket",
+           "x": 240,
+           "y": 120,
+           "lm": "810",
+           "kel": "4000",
+           "ra": "95",
+           "r": "#fff4e0"
+          },
+          "p3": {
+           "k": "paket",
+           "x": 370,
+           "y": 120,
+           "lm": "1500",
+           "kel": "6500",
+           "ra": "80",
+           "r": "#dfe9ff"
+          }
+         },
+         "o": [
+          [
+           "Ortadaki: 810 lümen, Ra 95",
+           "Aynada önemli olan **rengin doğruluğu**. Evden çıkınca yüzünün rengi değişmez."
+          ],
+          [
+           "Sağdaki: 1500 lümen, Ra 80",
+           "Çok ışık, **yanlış** renk. Aynada kusursuz görünen fondöten dışarıda maske gibi durur."
+          ],
+          [
+           "Soldaki: 806 lümen, Ra 80, en ucuzu",
+           "Koridorda işini görür. Aynada ise tenin olduğundan **solgun** çıkar, fazladan makyaj yaparsın."
+          ]
+         ]
         },
         {
-         "s": "Aynı tavandaki spotlarda farklı Kelvin değerinde ampuller kullanmak tavanı lekeli gösterir.",
-         "v": true,
-         "ex": "Bir spot sarı, yanındaki mavimsi görünür. Aynı ışık grubunda aynı Kelvin’i seç; farklı tonları ancak bilerek, ayrı katmanlarda kullan."
+         "z": "2. raf",
+         "b": "Salonda **dört spot** var, biri patladı. Ötekiler sıcak sarı ışık veriyor ama kutusunu atmışsın.",
+         "a": {
+          "p1": null,
+          "p2": null,
+          "p3": null,
+          "a": {
+           "k": "daire",
+           "x": 90,
+           "y": 120,
+           "w": 34,
+           "c": "#ffc06a"
+          },
+          "b": {
+           "k": "daire",
+           "x": 190,
+           "y": 120,
+           "w": 34,
+           "c": "#ffc06a"
+          },
+          "c": {
+           "k": "daire",
+           "x": 290,
+           "y": 120,
+           "w": 34,
+           "c": "#4a4640"
+          },
+          "d": {
+           "k": "daire",
+           "x": 390,
+           "y": 120,
+           "w": 34,
+           "c": "#ffc06a"
+          }
+         },
+         "o": [
+          [
+           "2700 K alırım, en iyisi patlamayanlardan birinin üstünü okurum",
+           "Kelvin ampulün **üstünde** de yazar. Yan yana spotlarda 300 K fark bile tavanda **leke** gibi görünür."
+          ],
+          [
+           "4000 K alırım, ikisinin ortası olsun",
+           "Tek beyaz spot, üç sarının arasında **morumsu** parlar. Göz karşılaştırdığı için fark büyür."
+          ]
+         ]
         }
-       ]
+       ],
+       "ex": "Işık, odanın **bütün renklerinin** üstüne sürülen son kattır. Boyayı seçmeden önce ampulü seç."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Hikâye",
+   "desc": "Pigmentlerin tarihi",
+   "lessons": [
     {
-     "id": "sinav",
-     "title": "Sınav",
+     "id": "pigment",
+     "title": "Uğruna ölünen renkler",
      "tag": "Yap",
      "mins": 8,
      "steps": [
       {
-       "t": "mix",
-       "q": "Hedef: haki",
-       "rec": {
-        "Y": 4,
-        "B": 3,
-        "R": 1
-       },
-       "b": "İpucu yok.",
-       "ex": "Yeşile biraz kırmızı (tamamlayıcısı) girince doğal, toprak tonlu bir yeşil oldu."
+       "t": "anlat",
+       "h": "Salyangozun moru",
+       "beats": [
+        {
+         "b": "Ravenna, 6. yüzyıl. İmparator **Iustinianus**. Pelerinindeki mor bir süs değil, bir **yasadır**: halktan birinin o rengi giymesi yasaktı.",
+         "g": "justinianus",
+         "m": [
+          [
+           0.3,
+           0.9,
+           "mor pelerin"
+          ]
+         ]
+        },
+        {
+         "b": "Boya, Lübnan kıyısındaki bir **deniz salyangozunun** bezinden çıkardı. Bir gram boya için yaklaşık **on bin** salyangoz. Atölyeler şehrin dışındaydı; koku dayanılmazdı.",
+         "a": {
+          "k": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "10.000 → 1 gram",
+           "z1": 40,
+           "c": "#b85a00"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 190,
+           "t": "Tyros moru",
+           "z1": 24,
+           "c": "#6a2a5a"
+          }
+         }
+        },
+        {
+         "b": "1856’da 18 yaşındaki **William Perkin** evde sıtma ilacı yapmaya çalışırken kabın dibinde mor bir leke buldu. Krallara ait renk birkaç yılda **sokağa** indi.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 150,
+           "y": 235,
+           "s": 1.62,
+           "c": "#4a4a5a"
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 140,
+           "w": 52,
+           "c": "#8a4a9a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "wheel",
-       "base": 6,
-       "ask": "comp",
-       "ex": "Mor ile sarı: mor şampuan sarı saçtaki sarılığı bu yüzden söndürür."
+       "t": "anlat",
+       "h": "Altından pahalı mavi",
+       "beats": [
+        {
+         "b": "**Vermeer**, 1665. Başörtüsünün mavisi Afganistan’da tek bir dağdan çıkan **lacivert taşından** dövüldü. Zaman zaman altından pahalıydı; ressam borçla öldü.",
+         "g": "inci-kupe",
+         "z": [
+          0.42,
+          0.2,
+          1.8
+         ]
+        },
+        {
+         "b": "1706, Berlin. Bir boyacı **kırmızı** yapmaya çalışır, malzemesi kirlidir, kaptan koyu bir **mavi** çıkar: **Prusya mavisi**. Ucuz, sağlam ve kazara.",
+         "g": "buyuk-dalga"
+        },
+        {
+         "b": "Gemiyle Japonya’ya vardı. **Hokusai**’nin dalgasını dalga yapan, Avrupa’dan gelen o yeni boyadır. En “Japon” resmin mavisi **Alman**.",
+         "g": "buyuk-dalga",
+         "z": [
+          0.3,
+          0.45,
+          1.9
+         ]
+        }
+       ]
       },
       {
-       "t": "rgb",
-       "q": "Camgöbeği yap",
-       "c": [
-        0,
-        255,
-        255
-       ],
-       "ex": "Yeşil + mavi ışık. Yazıcının camgöbeği mürekkebi tam da kırmızıyı yutan renktir."
+       "t": "anlat",
+       "h": "Öldüren yeşil, saklanan kırmızı",
+       "beats": [
+        {
+         "b": "1800’lerde evler parlak bir **yeşille** kaplandı: duvar kâğıdı, elbise, oyuncak. Rengin sırrı **arsenikti**. Nemli odalarda zehir havaya karışıyordu.",
+         "a": {
+          "a": {
+           "k": "oda",
+           "x": 240,
+           "y": 140,
+           "duvar": "#3fa66a",
+           "koltuk": "#7a4a3a"
+          }
+         }
+        },
+        {
+         "b": "**Edirne kırmızısı** ise Osmanlı’nın sırrıydı: kökboya, yağ, haftalar süren onlarca adım. Yıkandıkça solmazdı. Avrupa formülü öğrenmek için ustaları **kaçırdı**.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 125,
+           "w": 260,
+           "h": 130,
+           "t": "",
+           "c": "#b01e28",
+           "z1": 18
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "Avrupa’daki adı: Türk kırmızısı",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "mcq",
-       "q": "Bir kafe menüsünü koyu kahverengi zemin üstüne yazdıracaksın. Hangi yazı rengi en okunur?",
+       "q": "Bir müzede 1650’den kalma bir tablo satışa çıkıyor. Laboratuvar, gökyüzünde Prusya mavisi buluyor. Uzman ne der?",
        "o": [
-        "Krem ya da açık bej",
-        "Koyu kırmızı",
-        "Lacivert"
+        "Ya sahte ya da sonradan boyanmış",
+        "Ressam çok zengin biriymiş",
+        "Tablo Berlin’de yapılmış olmalı",
+        "Mavi zamanla bu boyaya dönüşmüş"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Koyu zeminde açık yazı. Koyu kırmızı ve lacivert kahverengiyle hemen hemen aynı koyulukta: renk farklı olsa da okunmaz."
+       "ex": "Prusya mavisi **1706’da** bulundu; 1650’de hiçbir palette yoktu. Pigmentlerin doğum tarihi sahteciliği ele veren en sessiz tanıktır."
       }
      ]
     }

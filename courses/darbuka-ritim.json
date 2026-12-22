@@ -1,7 +1,7 @@
 {
  "id": "darbuka-ritim",
  "title": "Darbuka",
- "sub": "Düm ve tek ile başla, Maksum, Baladi, Said, Malfuf ve 9/8’i kulağınla tanı, kutulara diz, tıka karşı çal. Her çalışta hangi vuruşun yerinde olduğunu görürsün.",
+ "sub": "Çizimdeki deriye vur: orta düm, kenar tek. Maksum, Baladi, Said, Malfuf ve dokuz sekizliği kulağından tanı, sonunda bir ezgiye baştan sona eşlik et.",
  "cat": "muzik",
  "icon": "🪘",
  "theme": "kahve",
@@ -9,105 +9,139 @@
  "flag": true,
  "review": [
   {
-   "k": "Düm",
-   "v": "Derinin ortasına, el gevşek, vurup hemen kaldır: pes ve dolgun."
-  },
-  {
-   "k": "Tek",
-   "v": "Yüzük parmağıyla kenara: kısa ve tiz."
-  },
-  {
-   "k": "Ka",
-   "v": "Öbür elin parmağıyla kenara, hafif: araları doldurur."
+   "k": "Düm ve tek",
+   "v": "Orta, düz parmak, elini hemen çek: düm. Kenar, parmak ucu: tek. Öbür elin hafif teki: ka."
   },
   {
    "k": "Maksum",
-   "v": "Düm tek · tek düm · tek ·"
+   "v": "Düm tek · tek düm · tek · (Osmanlı müziğinde adı Düyek.)"
   },
   {
-   "k": "Baladi",
-   "v": "Düm düm · tek düm · tek ·: başı çift düm."
+   "k": "Baladi ve Said",
+   "v": "Baladi’de çift düm başta, Said’de ortada."
   },
   {
-   "k": "Said",
-   "v": "Düm tek · düm düm · tek ·: ortada çift düm."
+   "k": "Malfuf",
+   "v": "3 + 3 + 2: bir düm, iki tek. Küba’da tresillo."
   },
   {
-   "k": "9/8",
-   "v": "2+2+2+3 diye sayılır; sondaki üç tek ritmi yuvarlar."
+   "k": "Dokuz sekizlik",
+   "v": "2 + 2 + 2 + 3: kısa kısa kısa uzun."
+  },
+  {
+   "k": "Eşlik",
+   "v": "Önce ezginin kaça sayıldığını dinle. Ezgi konuşurken az çal, susunca sen konuş."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Temel",
+   "title": "İlk vuruş",
    "desc": "Düm, tek ve Maksum",
    "lessons": [
     {
      "id": "ses",
-     "title": "İlk vuruşlar",
+     "title": "İki ses, iki yer",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "İki ses",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "✋",
-         "t": "Düm",
-         "items": [
-          "Derinin ortası, düz parmaklar",
-          "Vur ve hemen kaldır",
-          "Pes, dolgun"
-         ],
-         "tone": "key"
+       "t": "anlat",
+       "h": "Bir çanak ve bir deri",
+       "beats": [
+        {
+         "b": "Darbuka tek parça bir **kadeh**: üstünde gergin deri, altı açık boru. Sadece iki yerine vurulur ama bir düğünü tek başına ayağa kaldırır.",
+         "a": {
+          "k": {
+           "k": "darbuka",
+           "x": 240,
+           "y": 130,
+           "yan": 1,
+           "s": 1.25
+          }
+         }
         },
-        "r": {
-         "e": "☝️",
-         "t": "Tek",
-         "items": [
-          "Derinin kenarı, yüzük parmağı",
-          "Kısa, tiz"
-         ],
-         "tone": "blue"
+        {
+         "b": "Derinin **ortasına** düz parmaklarla vur ve elini **hemen çek**: pes, dolgun, uzayan ses. Adı **düm**.",
+         "ses": {
+          "d": "D.D.D.D.",
+          "bpm": 70,
+          "sub": 2,
+          "n": 1
+         },
+         "a": {
+          "k": {
+           "k": "darbuka",
+           "x": 240,
+           "y": 130,
+           "el": "D"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Kenara**, derinin kasnağa değdiği yere parmak uçlarınla vur: tiz, kuru, çıtlayan ses. Adı **tek**.",
+         "ses": {
+          "d": "T.T.T.T.",
+          "bpm": 70,
+          "sub": 2,
+          "n": 1
+         },
+         "a": {
+          "k": {
+           "el": "T"
+          }
+         }
+        },
+        {
+         "b": "Neden iki ses? Ortaya vurunca derinin **tamamı** sallanır, kenara vurunca yalnız **ince titreşimler** kalır. Aynı deri, iki ayrı çalgı.",
+         "ses": {
+          "d": "D.T.D.T.",
+          "bpm": 70,
+          "sub": 2,
+          "n": 2
+         },
+         "a": {
+          "k": {
+           "el": ""
+          }
+         }
         }
-       },
-       "b": "İkisini de kuvvetli elinle çalarsın. Darbukan yoksa dizine ya da masaya çal: ortası düm, kenarı tek."
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Dinle",
-       "p": "D.T.D.T.",
-       "b": "Düm, tek, düm, tek. Her kutu bir sekizlik; koyu çizgili kutular vuruş başları.",
-       "bpm": 70
-      },
-      {
-       "t": "darb",
-       "mode": "play",
-       "q": "Birlikte çal",
-       "p": "D.T.D.T.",
-       "bpm": 70,
-       "b": "Sayımdan sonra düm ve tek pedlerine sırayla dokun. Ritim de hafifçe çalacak; ona eşlik et.",
-       "ex": "Yavaş ve düzenli çalmak hızlı ve dağınık çalmaktan iyidir.",
-       "n": 3,
-       "need": 0.7,
-       "guide": 1
+       ]
       },
       {
        "t": "mcq",
-       "q": "Düm sesi neden “boğuk” çıkıyor olabilir?",
+       "q": "Düm’ün “puf” diye sönük çıkıyor, uzamıyor. En olası neden?",
        "o": [
-        "Elini deride bırakıyorsun; vurup hemen kaldırmalısın",
-        "Fazla hızlı vuruyorsun",
-        "Kenara vuruyorsun"
+        "Elini deride bırakıyorsun, titreşim boğuluyor",
+        "Derinin tam ortasına vuruyorsun, kenara yaklaş",
+        "Çok hafif vuruyorsun, daha sert vur",
+        "Darbukan fazla gergin, deriyi gevşetmelisin"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Deride kalan el titreşimi keser. Top sektirir gibi vur ve kaldır."
+       "ex": "Deride duran el, zile dokunan parmak gibidir: sesi **susturur**. Vurmak değil, elinin deriden **sekmesi** gerekir."
+      },
+      {
+       "t": "mzvur",
+       "h": "Düm, tek",
+       "b": "Çizimdeki deriye dokun: **orta** düm, **kenar** tek. Üçüncü ölçüde yardım susacak.",
+       "d": "D.T.D.T.",
+       "bpm": 76,
+       "n": 4,
+       "sus": [
+        2,
+        3
+       ],
+       "ex": "Yeşil bant tam zaman demek. Hızlı olmak kolay, **düzenli** olmak zor."
+      },
+      {
+       "t": "mzvur",
+       "h": "İki tek",
+       "b": "Düm tek, tek, düm… Dört vuruş ama biri kaymış. Önce dinle.",
+       "d": "D.TTD.T.",
+       "bpm": 80,
+       "n": 4
       }
      ]
     },
@@ -118,138 +152,114 @@
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Maksum",
-       "w": "drfig",
-       "p": "DT.TD.T.",
-       "bpm": 80,
-       "b": "**Maksum** 4/4’lük bir ritim: oryantal parçalarda ve Arap popunda en sık duyacağın ritim bu. Önce dinle, sonra kutulara diz, sonra çal."
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Maksum",
-       "p": "DT.TD.T.",
-       "b": "Kutuları izleyerek dinle.",
-       "bpm": 80
+       "t": "anlat",
+       "h": "Kahire’den İstanbul’a",
+       "beats": [
+        {
+         "b": "Bir oryantal parçanın ya da Arap popunun davuluna kulak ver: büyük ihtimalle duyduğun şey **Maksum**. **Düm tek · tek düm · tek ·**",
+         "ses": {
+          "d": "DT.TD.T.",
+          "bpm": 96,
+          "sub": 2,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "DT.TD.T.",
+           "sub": 2
+          }
+         }
+        },
+        {
+         "b": "Dördüncü kutuya bak: ortadaki **tek** vuruşun üstünde değil, **arasında**. Ritmi yürütmeyip **dans ettiren** o küçük kayma.",
+         "ses": [
+          {
+           "d": "DT..D.T.",
+           "bpm": 96,
+           "sub": 2,
+           "n": 3,
+           "ad": "onsuz"
+          },
+          {
+           "d": "DT.TD.T.",
+           "bpm": 96,
+           "sub": 2,
+           "n": 3,
+           "ad": "onunla"
+          }
+         ],
+         "a": {
+          "k": {
+           "hl": "3"
+          }
+         }
+        },
+        {
+         "b": "Osmanlı saray müziğinde de aynı kalıp var; orada adı **Düyek**. Aynı ritim bir yerde sema törenine, bir yerde düğüne gitmiş. Ruhunu **hız** değiştiriyor.",
+         "ses": [
+          {
+           "d": "DT.TD.T.",
+           "bpm": 60,
+           "sub": 2,
+           "n": 2,
+           "ad": "Düyek, ağır"
+          },
+          {
+           "d": "DT.TD.T.",
+           "bpm": 120,
+           "sub": 2,
+           "n": 4,
+           "ad": "Maksum, hızlı"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "DT.TD.T.",
+           "sub": 2
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "darb",
        "mode": "build",
-       "q": "Kutulara diz",
-       "p": "DT.TD.T.",
-       "b": "Dinle, sonra kutulara dokunarak Maksum’u kur. Kendi dizdiğini de çalıp karşılaştırabilirsin.",
-       "ex": "Dört vuruş başından üçünde ses var: 1’de düm, 2’nin arkasında tek, 3’te düm.",
-       "bpm": 80
-      },
-      {
-       "t": "darb",
-       "mode": "play",
-       "q": "Maksum, yavaş",
+       "q": "Kulaktan diz",
+       "b": "Kapalı kutulara duyduğunu yerleştir. Kendi dizdiğini de çalıp karşılaştır.",
        "p": "DT.TD.T.",
        "bpm": 80,
-       "b": "Ritim seninle hafifçe çalıyor.",
-       "ex": "Güzel. Şimdi eşliksiz ve biraz daha hızlı.",
-       "n": 3,
-       "need": 0.7,
+       "ex": "Düm tek · tek düm · tek ·"
+      },
+      {
+       "t": "mzvur",
+       "h": "Maksum, yavaş",
+       "b": "Birinci ölçüde ritim seninle hafifçe çalacak.",
+       "d": "DT.TD.T.",
+       "bpm": 78,
+       "n": 4,
        "guide": 1
       },
       {
-       "t": "darb",
-       "mode": "play",
-       "q": "Maksum, eşliksiz",
-       "p": "DT.TD.T.",
-       "bpm": 95,
-       "b": "Bu sefer sadece tık var.",
-       "ex": "Maksum’u eşliksiz çalabiliyorsan birçok şarkıya eşlik edebilirsin.",
-       "n": 3,
-       "need": 0.7
-      }
-     ]
-    },
-    {
-     "id": "kulak",
-     "title": "Kulakla ayır",
-     "tag": "Yap",
-     "mins": 9,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Üç kardeş",
-       "w": "drfig",
-       "rows": [
-        {
-         "n": "Maksum",
-         "p": "DT.TD.T."
-        },
-        {
-         "n": "Baladi: başta çift düm",
-         "p": "DD.TD.T."
-        },
-        {
-         "n": "Said: ortada çift düm",
-         "p": "DT.DD.T."
-        }
+       "t": "mzvur",
+       "h": "Maksum, düğün hızı",
+       "b": "Kutular kapalı. Ritim artık **elinde**, ekranda değil.",
+       "d": "DT.TD.T.",
+       "bpm": 104,
+       "n": 6,
+       "gizli": 1,
+       "sus": [
+        3,
+        4
        ],
-       "bpm": 80,
-       "b": "Üç ritim çok benzer; fark düm’lerin yerinde."
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Baladi",
-       "p": "DD.TD.T.",
-       "b": "Başta iki düm.",
-       "bpm": 80
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Said",
-       "p": "DT.DD.T.",
-       "b": "Ortada iki düm.",
-       "bpm": 80
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Hangisi?",
-       "p": "DD.TD.T.",
-       "o": [
-        "Maksum",
-        "Baladi",
-        "Said"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Başta iki düm: Baladi.",
-       "bpm": 90,
-       "b": "Dinle, düm’leri say."
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Ya bu?",
-       "p": "DT.DD.T.",
-       "o": [
-        "Maksum",
-        "Baladi",
-        "Said"
-       ],
-       "a": 2,
-       "sh": 1,
-       "ex": "Ortada çift düm: Said.",
-       "bpm": 90,
-       "b": "Dinle."
-      },
-      {
-       "t": "darb",
-       "mode": "build",
-       "q": "Baladi’yi kur",
-       "p": "DD.TD.T.",
-       "b": "Kutulara Baladi’yi diz.",
-       "ex": "Maksum’dan tek farkı ikinci kutu: tek yerine düm.",
-       "bpm": 80
+       "need": 0.7,
+       "ex": "Bir sazcı bu ritmin üstüne istediğini çalabilir."
       }
      ]
     }
@@ -257,234 +267,952 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Daha fazlası",
-   "desc": "Malfuf, 9/8, ka",
+   "title": "Kulak ve el",
+   "desc": "Üç kardeş, öbür el",
    "lessons": [
     {
-     "id": "malfuf",
-     "title": "Malfuf",
-     "tag": "Yap",
-     "mins": 7,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Malfuf",
-       "w": "drfig",
-       "p": "D..T..T.",
-       "sub": 4,
-       "bpm": 75,
-       "b": "**Malfuf** iki vuruşluk kısa bir ritim. Hızlı parçalarda, girişlerde ve geçişlerde kullanılır. Burada her kutu bir onaltılık, yani vuruşun dörtte biri."
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Malfuf",
-       "p": "D..T..T.",
-       "b": "3 + 3 + 2 diye gruplanır.",
-       "bpm": 75,
-       "sub": 4
-      },
-      {
-       "t": "darb",
-       "mode": "play",
-       "q": "Malfuf çal",
-       "p": "D..T..T.",
-       "bpm": 75,
-       "b": "Kısa ve döngülü. 4 ölçü.",
-       "ex": "3+3+2 gruplamasını hissettin mi?",
-       "n": 4,
-       "need": 0.7,
-       "sub": 4,
-       "guide": 1
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Hangisi?",
-       "b": "Dinle ve hangi ritim olduğunu bul.",
-       "p": "D..T..T.",
-       "sub": 4,
-       "bpm": 90,
-       "o": [
-        "Malfuf",
-        "Maksum",
-        "Said"
-       ],
-       "a": 0,
-       "ex": "Bir düm, arkasından iki tek: Malfuf. Hızlı döner.",
-       "sh": 1
-      }
-     ]
-    },
-    {
-     "id": "roman",
-     "title": "9/8",
+     "id": "kulak",
+     "title": "Üç kardeş",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Dokuz sekizlik",
-       "w": "drfig",
-       "p": "D.T.D.TTT",
-       "sub": 1,
-       "bpm": 200,
-       "b": "Roman havası ve karşılama 9/8’liktir: **2+2+2+3**. Say: “bir-iki, bir-iki, bir-iki, bir-iki-üç”. Sondaki üç tek ölçüyü başa döndürür.",
-       "grp": "2223"
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "9/8",
-       "p": "D.T.D.TTT",
-       "b": "Her kutu bir sekizlik.",
-       "bpm": 200,
-       "sub": 1,
-       "grp": "2223"
+       "t": "anlat",
+       "h": "Bir kutu, başka memleket",
+       "beats": [
+        {
+         "b": "Maksum’un **ikinci** kutusundaki tek’i düm yap. Başta **çift düm**: ritim ağırlaşır, yere basar. Adı **Baladi**, “memleketten” demek.",
+         "ses": [
+          {
+           "d": "DT.TD.T.",
+           "bpm": 92,
+           "sub": 2,
+           "n": 3,
+           "ad": "Maksum"
+          },
+          {
+           "d": "DD.TD.T.",
+           "bpm": 92,
+           "sub": 2,
+           "n": 3,
+           "ad": "Baladi"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "DD.TD.T.",
+           "sub": 2,
+           "hl": "1"
+          }
+         }
+        },
+        {
+         "b": "Bu kez **ortadaki** tek’i düm yap: **Said**. Yukarı Mısır’ın adı. Orada erkekler bu ritimle, uzun sopalarla dövüşür gibi dans eder: **tahtib**.",
+         "ses": [
+          {
+           "d": "DT.TD.T.",
+           "bpm": 92,
+           "sub": 2,
+           "n": 3,
+           "ad": "Maksum"
+          },
+          {
+           "d": "DT.DD.T.",
+           "bpm": 92,
+           "sub": 2,
+           "n": 3,
+           "ad": "Said"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "DT.DD.T.",
+           "sub": 2,
+           "hl": "3"
+          }
+         }
+        },
+        {
+         "b": "Üçünün tek’leri neredeyse aynı. Ayırmak için **düm’leri dinle**: ortada tek düm Maksum, **başta** çift Baladi, **ortada** çift Said.",
+         "a": {
+          "a": {
+           "k": "kutular",
+           "x": 280,
+           "y": 70,
+           "d": "DT.TD.T.",
+           "sub": 2,
+           "w": 44
+          },
+          "b": {
+           "k": "kutular",
+           "x": 280,
+           "y": 155,
+           "d": "DD.TD.T.",
+           "sub": 2,
+           "w": 44
+          },
+          "c": {
+           "k": "kutular",
+           "x": 280,
+           "y": 240,
+           "d": "DT.DD.T.",
+           "sub": 2,
+           "w": 44
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 52,
+           "y": 76,
+           "t": "Maksum",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 52,
+           "y": 161,
+           "t": "Baladi",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 52,
+           "y": 246,
+           "t": "Said",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "darb",
        "mode": "build",
-       "q": "9/8’i kur",
-       "p": "D.T.D.TTT",
-       "b": "Kutulara 9/8’in basit halini diz.",
-       "ex": "2+2+2+3: üç ikili grubun başında düm, tek; sonda üç tek.",
-       "bpm": 200,
-       "sub": 1,
-       "grp": "2223"
+       "q": "Maksum’u Baladi’ye çevir",
+       "b": "Kutularda Maksum duruyor. **Tek dokunuşla** Baladi yap; dinleyip karar ver.",
+       "p": "DD.TD.T.",
+       "ilk": "DT.TD.T.",
+       "bpm": 84,
+       "ex": "Tek kutu değişti, ritmin **ağırlığı** başa geçti."
       },
       {
-       "t": "darb",
-       "mode": "play",
-       "q": "9/8 çal",
-       "p": "D.T.D.TTT",
-       "bpm": 180,
-       "b": "Ritim seninle çalıyor.",
-       "ex": "Düğünlerde duyduğun 9/8 bunun süslenmiş halleri.",
-       "n": 3,
-       "need": 0.7,
-       "sub": 1,
-       "guide": 1,
-       "grp": "2223"
+       "t": "mzsec",
+       "h": "Hangi kardeş?",
+       "tur": [
+        {
+         "q": "Düm’leri dinle.",
+         "ses": {
+          "d": "DD.TD.T.",
+          "bpm": 92,
+          "sub": 2,
+          "n": 3
+         },
+         "o": [
+          "Baladi",
+          "Maksum",
+          "Said"
+         ],
+         "ex": "Çift düm **başta**."
+        },
+        {
+         "q": "Bu?",
+         "ses": {
+          "d": "DT.DD.T.",
+          "bpm": 92,
+          "sub": 2,
+          "n": 3
+         },
+         "o": [
+          "Said",
+          "Baladi",
+          "Maksum"
+         ],
+         "ex": "Çift düm **ortada**."
+        },
+        {
+         "q": "Hızlandı.",
+         "ses": {
+          "d": "DT.TD.T.",
+          "bpm": 116,
+          "sub": 2,
+          "n": 4
+         },
+         "o": [
+          "Maksum",
+          "Said",
+          "Baladi"
+         ],
+         "ex": "Hiç çift düm yoktu."
+        },
+        {
+         "q": "Sürekli döndüğü için baş ile orta karışabilir. Önce **sayımı** dinle, sonra karar ver.",
+         "ses": {
+          "d": "DT.DD.T.",
+          "bpm": 112,
+          "sub": 2,
+          "n": 4
+         },
+         "o": [
+          "Said",
+          "Baladi",
+          "Maksum"
+         ],
+         "ex": "Çift düm’den sonra **bir** tek gelip ölçü kapanıyorsa Said. Baladi’de çift düm’den sonra üç vuruş daha var."
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Baladi çal",
+       "b": "Başta iki düm. Ağır, yere basarak.",
+       "d": "DD.TD.T.",
+       "bpm": 84,
+       "n": 4
+      },
+      {
+       "t": "mzvur",
+       "h": "Said çal",
+       "b": "Ortada iki düm. İlk ölçüde yardım var.",
+       "d": "DT.DD.T.",
+       "bpm": 88,
+       "n": 4,
+       "guide": 1
       }
      ]
     },
     {
      "id": "ka",
-     "title": "Ka ile süsle",
-     "tag": "Yap",
-     "mins": 7,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Öbür el: Ka",
-       "w": "drfig",
-       "rows": [
-        {
-         "n": "Maksum",
-         "p": "DT.TD.T."
-        },
-        {
-         "n": "Ka’lı maksum",
-         "p": "DTkTDkTk"
-        }
-       ],
-       "bpm": 80,
-       "b": "**Ka**, zayıf elin parmaklarıyla kenara hafif bir vuruş. Boşlukları doldurur, ritme akış verir. Burada Ka’yı Tek pedine çalarsın."
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Süslü Maksum",
-       "p": "DTkTDkTk",
-       "b": "Boşluklar Ka ile doldu.",
-       "bpm": 80
-      },
-      {
-       "t": "darb",
-       "mode": "play",
-       "q": "Süslü Maksum çal",
-       "p": "DTkTDkTk",
-       "bpm": 75,
-       "b": "Her kutuda bir vuruş: düm ya da tek pedi.",
-       "ex": "Ana vuruşlar aynı, aralar dolu.",
-       "n": 3,
-       "need": 0.7,
-       "guide": 1
-      },
-      {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Altta hangi ritim var?",
-       "b": "Ka’lar süs; düm’lerin yerine kulak ver.",
-       "p": "DDkTDkTk",
-       "bpm": 80,
-       "o": [
-        "Baladi",
-        "Maksum",
-        "Said"
-       ],
-       "a": 0,
-       "ex": "Başta çift düm: baladi. Ka’lar ritmin adını değiştirmez.",
-       "sh": 1
-      }
-     ]
-    },
-    {
-     "id": "sinav",
-     "title": "Sınav",
+     "title": "Öbür el",
      "tag": "Yap",
      "mins": 9,
      "steps": [
       {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Bu hangi ritim?",
-       "p": "DT.TD.T.",
-       "o": [
-        "Maksum",
-        "Baladi",
-        "Said"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Düm tek · tek düm: Maksum.",
-       "bpm": 90
+       "t": "anlat",
+       "h": "Boşlukları dolduran fısıltı",
+       "beats": [
+        {
+         "b": "Şimdiye kadar **tek elle** çaldın. Öbür el darbukanın **karşı kenarında** bekler ve hafif bir tek vurur: **ka**.",
+         "ses": {
+          "d": "k.k.k.k.",
+          "bpm": 76,
+          "sub": 2,
+          "n": 1
+         },
+         "a": {
+          "k": {
+           "k": "darbuka",
+           "x": 240,
+           "y": 130,
+           "el": "k"
+          }
+         }
+        },
+        {
+         "b": "İki el **nöbetleşe** vurur: sağ, sol, sağ, sol. Tek elle koşamazsın; iki elle **yürür gibi** hızlanırsın.",
+         "ses": [
+          {
+           "d": "T.T.T.T.",
+           "bpm": 90,
+           "sub": 2,
+           "n": 2,
+           "ad": "tek el"
+          },
+          {
+           "d": "TkTkTkTk",
+           "bpm": 90,
+           "sub": 2,
+           "n": 2,
+           "ad": "iki el"
+          }
+         ],
+         "a": {
+          "k": {
+           "el": ""
+          }
+         }
+        },
+        {
+         "b": "Maksum’un boş kutularına ka koy. İskelet değişmez, ritim **dolar**. Usta ile acemi arasında duyduğun fark çoğunlukla budur.",
+         "ses": [
+          {
+           "d": "DT.TD.T.",
+           "bpm": 92,
+           "sub": 2,
+           "n": 3,
+           "ad": "iskelet"
+          },
+          {
+           "d": "DTkTDkTk",
+           "bpm": 92,
+           "sub": 2,
+           "n": 3,
+           "ad": "dolu"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "DTkTDkTk",
+           "sub": 2
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "darb",
-       "mode": "listen",
-       "q": "Bu?",
-       "p": "DT.DD.T.",
-       "o": [
-        "Maksum",
-        "Baladi",
-        "Said"
+       "t": "mzvur",
+       "h": "Sağ, sol",
+       "b": "Derinin **sağ** kenarı tek, **sol** kenarı ka. İki başparmağın nöbetleşsin.",
+       "d": "TkTkTkTk",
+       "bpm": 80,
+       "ben": [
+        "T",
+        "k"
        ],
-       "a": 2,
-       "sh": 1,
-       "ex": "Ortada çift düm: Said.",
-       "bpm": 100
+       "n": 4,
+       "need": 0.7
+      },
+      {
+       "t": "mzvur",
+       "h": "Dolu Maksum",
+       "b": "Üç yer, sekiz vuruş, hiç boşluk yok. **Yavaşlat** düğmesi utanılacak bir şey değil.",
+       "d": "DTkTDkTk",
+       "bpm": 72,
+       "ben": [
+        "D",
+        "T",
+        "k"
+       ],
+       "n": 4,
+       "need": 0.65,
+       "ex": "Ka’lar hafif olmalı; ekranda da öyle çalıyor. Gerçek darbukada bunu **sen** ayarlarsın."
+      },
+      {
+       "t": "mzsec",
+       "h": "Süsün altında ne var?",
+       "tur": [
+        {
+         "q": "Kulağını ka’lara kapat. İskelet hangisi?",
+         "ses": {
+          "d": "DDkTDkTk",
+          "bpm": 92,
+          "sub": 2,
+          "n": 3
+         },
+         "o": [
+          "Baladi",
+          "Maksum",
+          "Said"
+         ],
+         "ex": "Çift düm **başta**."
+        },
+        {
+         "q": "Bu daha kalabalık ve hızlı.",
+         "ses": {
+          "d": "DTkDDkTk",
+          "bpm": 108,
+          "sub": 2,
+          "n": 4
+         },
+         "o": [
+          "Said",
+          "Maksum",
+          "Baladi"
+         ],
+         "ex": "Süs ne kadar çok olursa olsun ritmin adını **düm’ler** koyar."
+        },
+        {
+         "q": "Son.",
+         "ses": {
+          "d": "DTkTDkTk",
+          "bpm": 116,
+          "sub": 2,
+          "n": 4
+         },
+         "o": [
+          "Maksum",
+          "Said",
+          "Baladi"
+         ],
+         "ex": "Hiç çift düm yok."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Tuhaf sayılar",
+   "desc": "3 + 3 + 2 ve dokuz sekizlik",
+   "lessons": [
+    {
+     "id": "malfuf",
+     "title": "3 + 3 + 2",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dünyayı dolaşan sayı",
+       "beats": [
+        {
+         "b": "Sekiz küçük kutu var. Eşit bölmek yerine **3 + 3 + 2** böl. Bir düm, iki tek: **Malfuf**, “sarılı” demek. Lahana sarması gibi döner durur.",
+         "ses": {
+          "d": "D..T..T.",
+          "bpm": 72,
+          "sub": 4,
+          "n": 6
+         },
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "D..T..T.",
+           "sub": 4,
+           "grp": "332"
+          }
+         }
+        },
+        {
+         "b": "Aynı 3 + 3 + 2, Küba’da **tresillo** adıyla yaşar. Reggaeton’un, pek çok pop şarkısının altında da o var. Akraba değiller; insan bu **aksamayı** seviyor.",
+         "ses": [
+          {
+           "d": "D..T..T.",
+           "bpm": 84,
+           "sub": 4,
+           "n": 6,
+           "ad": "Malfuf"
+          },
+          {
+           "v": {
+            "kk": "x...x...x...x...",
+            "sn": "...x..x....x..x.",
+            "hh": "x.x.x.x.x.x.x.x."
+           },
+           "sub": 4,
+           "bpm": 92,
+           "n": 3,
+           "ad": "reggaeton"
+          }
+         ]
+        },
+        {
+         "b": "Malfuf hızlı ve hafiftir: sahneye **girişte**, çıkışta, iki bölüm arasında çalınır. Dansçı salonu onunla dolaşır.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "say: BİR iki üç  BİR iki üç  BİR iki",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "darb",
        "mode": "build",
-       "q": "Said’i kur",
-       "p": "DT.DD.T.",
-       "b": "Kutulara Said’i diz.",
-       "ex": "Düm tek · düm düm · tek ·",
-       "bpm": 80
+       "q": "Malfuf’u diz",
+       "b": "Üç ses, sekiz kutu. Aralarındaki **boşlukları** say: iki boş, iki boş, bir boş.",
+       "p": "D..T..T.",
+       "bpm": 70,
+       "sub": 4,
+       "grp": "332",
+       "ex": "D · · T · · T ·"
+      },
+      {
+       "t": "mzvur",
+       "h": "Döndür",
+       "b": "Sekiz ölçü, hiç durmadan. Boşluklar eşit **değil**; son ikisi yakın.",
+       "d": "D..T..T.",
+       "bpm": 72,
+       "sub": 4,
+       "grp": "332",
+       "n": 8,
+       "sus": [
+        5,
+        6
+       ],
+       "need": 0.7
+      },
+      {
+       "t": "mzsec",
+       "h": "3 + 3 + 2 var mı?",
+       "tur": [
+        {
+         "q": "Bu ritimde o aksama var mı?",
+         "ses": {
+          "d": "D..T..T.",
+          "bpm": 96,
+          "sub": 4,
+          "n": 6
+         },
+         "o": [
+          "Var: Malfuf",
+          "Yok: eşit bölünmüş"
+         ],
+         "ex": "Hızlansa da son iki ses hep **yakın** gelir."
+        },
+        {
+         "q": "Peki bu?",
+         "ses": {
+          "d": "D.T.T.T.",
+          "bpm": 84,
+          "sub": 4,
+          "n": 6
+         },
+         "o": [
+          "Yok: eşit bölünmüş",
+          "Var: Malfuf"
+         ],
+         "ex": "Dört ses, araları eşit."
+        },
+        {
+         "q": "Bu davul setiyle.",
+         "ses": {
+          "v": {
+           "kk": "x...x...x...x...",
+           "sn": "...x..x....x..x."
+          },
+          "sub": 4,
+          "bpm": 94,
+          "n": 3
+         },
+         "o": [
+          "Var: 3 + 3 + 2",
+          "Yok: eşit bölünmüş"
+         ],
+         "ex": "Güm’ler düz yürüyor, trampet **3 + 3 + 2**. Reggaeton’un sırrı bu çarpışma."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "roman",
+     "title": "Dokuz sekizlik",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Neden aksak?",
+       "beats": [
+        {
+         "b": "Batı dans müziği çoğunlukla ikişer ikişer yürür. Trakya’da ise dokuz sayılır: **2 + 2 + 2 + 3**. Üç kısa adım, bir **uzun** adım.",
+         "ses": {
+          "d": "D.T.D.TTT",
+          "bpm": 190,
+          "sub": 1,
+          "n": 4,
+          "grp": "2223"
+         },
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "D.T.D.TTT",
+           "sub": 1,
+           "grp": "2223",
+           "w": 46
+          }
+         }
+        },
+        {
+         "b": "Son adım yarım adım **fazla**. Beden tam düzene girecekken bir an havada kalır, sonra başa düşer. Adı bu yüzden **aksak**.",
+         "a": {
+          "k": {
+           "hl": "6 7 8"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "kısa   kısa   kısa   uuuzun",
+           "z1": 20,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Roman havası, karşılama, zeybek: hepsi dokuzlu. Hızlısı **oynatır**, ağırı (zeybek) diz **çöktürür**.",
+         "ses": [
+          {
+           "d": "D.T.D.TTT",
+           "bpm": 240,
+           "sub": 1,
+           "n": 4,
+           "grp": "2223",
+           "ad": "Roman, hızlı"
+          },
+          {
+           "d": "D.T.D.TTT",
+           "bpm": 84,
+           "sub": 1,
+           "n": 2,
+           "grp": "2223",
+           "ad": "zeybek, ağır"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "D.T.D.TTT",
+           "sub": 1,
+           "grp": "2223",
+           "w": 46
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Kaça sayılıyor?",
+       "tur": [
+        {
+         "q": "Ayağınla eşit yürümeyi dene. Oluyor mu?",
+         "ses": {
+          "d": "D.T.D.TTT",
+          "bpm": 200,
+          "sub": 1,
+          "n": 4,
+          "grp": "2223"
+         },
+         "o": [
+          "Dokuz: sonda bir uzun adım var",
+          "Sekiz: adımlar eşit"
+         ],
+         "ex": "Yürüyüşün her turda **tökezledi**; dokuzun imzası."
+        },
+        {
+         "q": "Bu?",
+         "ses": {
+          "d": "DT.TD.T.",
+          "bpm": 104,
+          "sub": 2,
+          "n": 4
+         },
+         "o": [
+          "Sekiz: adımlar eşit",
+          "Dokuz: sonda bir uzun adım var"
+         ],
+         "ex": "Maksum; ayağın hiç şaşırmadı."
+        },
+        {
+         "q": "Bir başkası, daha kısa: iki kısa, bir uzun.",
+         "ses": {
+          "d": "D.T.T..",
+          "bpm": 190,
+          "sub": 1,
+          "n": 5,
+          "grp": "223"
+         },
+         "o": [
+          "Yedi: 2 + 2 + 3",
+          "Sekiz: adımlar eşit",
+          "Dokuz: 2 + 2 + 2 + 3"
+         ],
+         "ex": "**Yedi sekizlik**. Trakya’nın mandıra havaları böyle gider."
+        }
+       ]
       },
       {
        "t": "darb",
-       "mode": "play",
-       "q": "Baladi, eşliksiz",
-       "p": "DD.TD.T.",
-       "bpm": 95,
-       "b": "Sadece tık var.",
-       "ex": "Bu tempoda eşliksiz çalabiliyorsan bir şarkıya eşlik etmeye hazırsın.",
-       "n": 3,
+       "mode": "build",
+       "q": "Dokuzu diz",
+       "b": "Grup başları yazılı: 1, 2, 3, 4. Sondaki grup **üç** kutu.",
+       "p": "D.T.D.TTT",
+       "bpm": 180,
+       "sub": 1,
+       "grp": "2223",
+       "ex": "Düm tek düm **tek tek tek**: son üçü ölçüyü başa fırlatır."
+      },
+      {
+       "t": "mzvur",
+       "h": "Dokuz, yavaş",
+       "b": "Sayım da dokuzlu gelecek: kısa kısa kısa uzun.",
+       "d": "D.T.D.TTT",
+       "bpm": 150,
+       "sub": 1,
+       "grp": "2223",
+       "n": 4,
+       "guide": 1,
        "need": 0.7
+      },
+      {
+       "t": "mzvur",
+       "h": "Oyun havası",
+       "b": "Hızlandı. Saymayı bırak, **uzun adımı** hisset.",
+       "d": "D.T.D.TTT",
+       "bpm": 200,
+       "sub": 1,
+       "grp": "2223",
+       "n": 6,
+       "need": 0.65,
+       "ex": "Sahnede kimse dokuza kadar saymaz. Kısa kısa kısa uzun; beden bilir."
+      },
+      {
+       "t": "anlat",
+       "h": "Bir de böylesi",
+       "beats": [
+        {
+         "b": "Klasik müzikteki **Aksak** usulü de dokuz ama içi başka dizilmiş: düm, te-ke, düm, tek, tek. Grup aynı, **süs** farklı.",
+         "ses": [
+          {
+           "d": "D.T.D.TTT",
+           "bpm": 150,
+           "sub": 1,
+           "n": 3,
+           "grp": "2223",
+           "ad": "Roman"
+          },
+          {
+           "d": "D.TkD.T.T",
+           "bpm": 150,
+           "sub": 1,
+           "n": 3,
+           "grp": "2223",
+           "ad": "Aksak"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "D.TkD.T.T",
+           "sub": 1,
+           "grp": "2223",
+           "w": 46
+          }
+         }
+        },
+        {
+         "b": "Dokuzun başka bölünüşleri de var. İster kısa kısa uzun kısa, ister uzun başta. Yeni bir aksak duyunca tek soru: **uzun adım nerede?**",
+         "ses": {
+          "d": "D.T.D..T.",
+          "bpm": 170,
+          "sub": 1,
+          "n": 4,
+          "grp": "2232"
+         },
+         "a": {
+          "k": {
+           "k": "kutular",
+           "x": 240,
+           "y": 130,
+           "d": "D.T.D..T.",
+           "sub": 1,
+           "grp": "2232",
+           "w": 46
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Sahne",
+   "desc": "Bir ezgiye eşlik",
+   "lessons": [
+    {
+     "id": "sahne",
+     "title": "Bir şarkıya eşlik et",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Darbukacının dört işi",
+       "beats": [
+        {
+         "b": "Eşlik etmek kalıp ezberlemek değildir. Önce **dinle**: ezgi kaça sayılıyor? İkişer mi yürüyor, aksıyor mu?",
+         "ses": {
+          "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+          "bpm": 92,
+          "d": "........",
+          "sub": 2,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "darbuka",
+           "x": 240,
+           "y": 130
+          }
+         }
+        },
+        {
+         "b": "Sonra **uyanı seç**. Yerinde bir Maksum her şeye uyar; ağır ve köylü istiyorsan Baladi, sert istiyorsan Said.",
+         "ses": [
+          {
+           "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+           "bpm": 92,
+           "d": "DT.TD.T.",
+           "sub": 2,
+           "n": 4,
+           "ad": "Maksum ile"
+          },
+          {
+           "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+           "bpm": 92,
+           "d": "DD.TD.T.",
+           "sub": 2,
+           "n": 4,
+           "ad": "Baladi ile"
+          }
+         ]
+        },
+        {
+         "b": "Bölüm sonunu **haber ver**: son ölçüde boşlukları doldur. Ve hep aynı kural: ezgi konuşurken **az** çal, ezgi susunca **sen** konuş.",
+         "ses": {
+          "d": "DT.TD.T.DT.TD.T.DT.TD.T.DTkTTkTk",
+          "bpm": 100,
+          "sub": 2,
+          "n": 1
+         },
+         "a": {
+          "a": {
+           "k": "kutular",
+           "x": 240,
+           "y": 90,
+           "d": "DT.TD.T.",
+           "sub": 2,
+           "w": 48
+          },
+          "b": {
+           "k": "kutular",
+           "x": 240,
+           "y": 190,
+           "d": "DTkTTkTk",
+           "sub": 2,
+           "w": 48,
+           "t": "bölüm sonu"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Hangi ritim bu ezgiye uyar?",
+       "tur": [
+        {
+         "q": "Aynı ezgi, iki ayrı darbukacı. Hangisi **oturuyor**?",
+         "iki": [
+          {
+           "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+           "bpm": 96,
+           "d": "DT.TD.T.",
+           "sub": 2,
+           "n": 4,
+           "ad": "birinci"
+          },
+          {
+           "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+           "bpm": 96,
+           "d": "D.T.D.TTTD.T.D.TTTD.T.D.TTTD.TT.",
+           "sub": 2,
+           "n": 1,
+           "ad": "ikinci"
+          }
+         ],
+         "o": [
+          "Birinci",
+          "İkinci"
+         ],
+         "ex": "Ezgi dörder yürüyordu, ikinci darbukacı **dokuz** saydı. Birkaç ölçüde birbirlerinden koptular."
+        },
+        {
+         "q": "Bu ezgi hangi ritmi istiyor?",
+         "ses": {
+          "mel": "A4:2 C5:2 B4:2 A4:3 G4:2 B4:2 A4:2 E4:3 A4:2 C5:2 B4:2 A4:3",
+          "bpm": 200,
+          "d": ".........",
+          "sub": 1,
+          "grp": "2223",
+          "n": 3
+         },
+         "o": [
+          "Dokuz sekizlik",
+          "Maksum",
+          "Malfuf"
+         ],
+         "ex": "Notalar kısa, kısa, kısa, **uzun** gidiyordu."
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Eşlik: Maksum",
+       "b": "Ezgi başlıyor, zemin **sensin**. Ezgi seni acele ettirmesin.",
+       "d": "DT.TD.T.",
+       "bpm": 92,
+       "n": 8,
+       "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+       "tik": 0,
+       "need": 0.7
+      },
+      {
+       "t": "mzvur",
+       "h": "Eşlik: Said",
+       "b": "Aynı ezgi, başka bir hava. Ortadaki çift düm’ü **göstere göstere** vur.",
+       "d": "DT.DD.T.",
+       "bpm": 96,
+       "n": 8,
+       "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+       "tik": 0,
+       "sus": [
+        5,
+        6
+       ],
+       "need": 0.7
+      },
+      {
+       "t": "mzvur",
+       "h": "Final: dolu Maksum",
+       "b": "İki el, üç yer, sekiz ölçü. Kutular kapalı.",
+       "d": "DTkTDkTk",
+       "bpm": 84,
+       "ben": [
+        "D",
+        "T",
+        "k"
+       ],
+       "n": 8,
+       "mel": "A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2",
+       "tik": 0,
+       "gizli": 1,
+       "need": 0.6,
+       "ex": "Artık bir masada, bir tencerede, bir darbukada: bildiğin her ezgiye **zemin** olabilirsin."
       }
      ]
     }

@@ -1,7 +1,7 @@
 {
  "id": "ritim",
  "title": "Ritim tutmak",
- "sub": "Hiç bilmeden başla, rock ve disko ritimlerini çal.",
+ "sub": "Müziğin 1’ini bul, ritmi kulağınla ızgaraya yaz, çal ve kaç milisaniye saptığını gör. Rock’tan diskoya, Amen break’ten half-time’a.",
  "cat": "muzik",
  "icon": "🥁",
  "theme": "kirmizi",
@@ -9,268 +9,395 @@
  "flag": true,
  "review": [
   {
-   "k": "60 ÷ BPM",
-   "v": "İki vuruş arasındaki saniye."
+   "k": "1 nerede?",
+   "v": "Pes sesin girdiği, bir şeyin değiştiği vuruş. Ölçünün kapısı."
   },
   {
-   "k": "4/4",
-   "v": "Her ölçüde 4 vuruş, en güçlüsü 1."
+   "k": "Backbeat",
+   "v": "Trampet 2 ve 4’te. Bas iter, trampet geri çeker."
   },
   {
-   "k": "Rock ritmi",
-   "v": "Hi-hat her adımda, bas 1 ve 3’te, trampet 2 ve 4’te."
+   "k": "Ve",
+   "v": "İki vuruşun tam ortası: hava. Disko zili ve reggae gitarı orada çalar."
   },
   {
-   "k": "Sekizlik",
-   "v": "“1 ve 2 ve” diye sayılır; aralığı vuruşun yarısıdır."
+   "k": "Four on the floor",
+   "v": "Bas davul her vuruşta: disko, house."
+  },
+  {
+   "k": "Shuffle",
+   "v": "Vuruş üçe bölünür, ortadaki susar: daa-da."
+  },
+  {
+   "k": "Half-time",
+   "v": "Tempo aynı, trampet yalnız 3’te: her şey ağırlaşır."
+  },
+  {
+   "k": "Fill",
+   "v": "Bölüm sonunda ritmi kıran yuvarlanma; 1’de crash ile biter."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Nabızdan ilk ritme",
-   "desc": "Vuruşu duy, say, ızgaraya kur ve kendin çal. Davula dokunursan ses çıkar.",
+   "title": "Nabız",
+   "desc": "İç saat ve ölçünün kapısı",
    "lessons": [
     {
-     "id": "vurus",
-     "title": "Vuruş nedir?",
-     "tag": "Öğren",
-     "mins": 4,
+     "id": "nabiz",
+     "title": "İçindeki saat",
+     "tag": "Yap",
+     "mins": 7,
      "steps": [
       {
-       "t": "info",
-       "h": "Müziğin kalp atışı",
-       "b": "Her şarkının altında sabit bir nabız vardır. Buna **vuruş** denir. Şarkı dinlerken farkında olmadan ayağını yere vurduğun her an bir vuruştur.",
-       "w": "pulse",
-       "bpm": [
-        90
-       ],
-       "note": "Sesini aç. iPhone’da sessiz mod açıksa ses gelmeyebilir."
-      },
-      {
-       "t": "info",
-       "h": "Hızın adı: BPM",
-       "b": "**BPM**, dakikadaki vuruş sayısıdır. 60 BPM’de her saniye bir vuruş gelir, yani iki vuruş arası 1 saniyedir. Tempo arttıkça bu aralık kısalır. İkisini dinle, farkı hisset.",
-       "w": "pulse",
-       "bpm": [
-        60,
-        120
+       "t": "anlat",
+       "h": "Ayağın zaten biliyor",
+       "beats": [
+        {
+         "b": "Sevdiğin bir şarkı çalınca ayağın kendiliğinden yere vurur. Kimse öğretmedi. O vurduğun şeyin adı **vuruş**; müziğin kalp atışı.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 100,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "davulset",
+           "x": 240,
+           "y": 150,
+           "yak": ""
+          }
+         }
+        },
+        {
+         "b": "Hızı **BPM** ile söylenir: dakikada kaç vuruş. 60 saniyenin temposu, 100 yürüyüş, 120–130 dans pisti.",
+         "ses": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 60,
+           "n": 2,
+           "ad": "60"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 100,
+           "n": 2,
+           "ad": "100"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 126,
+           "n": 2,
+           "ad": "126"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "saat",
+           "x": 240,
+           "y": 120,
+           "w": 54,
+           "n": 3
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İnsanın içinde bir saat vardır ama biraz **bozuktur**: heyecanlanınca hızlanır, zorlanınca yavaşlar. Davulcunun ilk işi bu saati ayarlamak.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 240,
+           "y": 235,
+           "s": 1.62
+          },
+          "y": {
+           "k": "yazi",
+           "x": 90,
+           "y": 120,
+           "t": "heyecan:\nhızlanır",
+           "z1": 19,
+           "c": "#b85a00"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 390,
+           "y": 120,
+           "t": "zorluk:\nyavaşlar",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
        ]
       },
       {
-       "t": "compare",
-       "q": "İki örneği dinle. Hangisi daha hızlı?",
-       "ex": "Vuruşlar ne kadar sık gelirse BPM o kadar yüksektir."
+       "t": "mztempo",
+       "h": "Şarkının hızı kaç?",
+       "b": "Müziğin **nabzına** dokun; ölçüyorum. Sayıyı tutturman değil, nabzı bulman önemli.",
+       "tur": [
+        {
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 96,
+          "n": 16
+         },
+         "bpm": 96
+        },
+        {
+         "ses": {
+          "v": {
+           "oh": ".x.x.x.x",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 118,
+          "n": 16
+         },
+         "bpm": 118,
+         "ex": "Disko ve dans müziği çoğunlukla **110–130** arasında yaşar."
+        },
+        {
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 72,
+          "n": 12
+         },
+         "bpm": 72,
+         "ex": "Yavaş tempoda iki vuruş arası uzundur ve **acele etmek** kolaylaşır. Yavaş çalmak hızlıdan zordur."
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Alkış tut",
+       "b": "Dört sayılık hazırlıktan sonra **her vuruşta** alkışla. Sonra ne kadar erken, ne kadar geç kaldığını göreceksin.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "al": "x.x.x.x."
+       },
+       "bpm": 92,
+       "ben": [
+        "al"
+       ],
+       "n": 4,
+       "ex": "Yeşil bandın içi, kulağın “tam zamanında” dediği yer. İyi davulcular ortalama **10–20 ms** sapar."
+      },
+      {
+       "t": "mzvur",
+       "h": "Müzik susarsa?",
+       "b": "Üçüncü ölçüde ses **kesilecek**. Sen alkışa devam et. Geri geldiğinde hâlâ yerinde misin?",
+       "v": {
+        "hh": "xxxxxxxx",
+        "al": "x.x.x.x."
+       },
+       "bpm": 92,
+       "ben": [
+        "al"
+       ],
+       "n": 5,
+       "sus": [
+        2,
+        4
+       ],
+       "need": 0.7,
+       "ex": "Sessizlikte seni tutan şey kulağın değil, **içindeki saat**. Bu alıştırma onu ayarlar; davulcular ömür boyu yapar."
+      }
+     ]
+    },
+    {
+     "id": "bir",
+     "title": "“Bir” nerede?",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dörtlü kutular",
+       "beats": [
+        {
+         "b": "Vuruşlar tek tek değil, **dörder** gelir: 1, 2, 3, 4… 1, 2, 3, 4… Her dörtlüye **ölçü** denir. Pop ve rock şarkılarının neredeyse hepsi böyledir.",
+         "ses": {
+          "v": {
+           "kk": "x...",
+           "sn": "..x."
+          },
+          "sub": 1,
+          "bpm": 96,
+          "n": 3
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "kk": "x...",
+            "sn": "..x."
+           },
+           "sub": 1,
+           "w": 70,
+           "h": 44
+          }
+         }
+        },
+        {
+         "b": "**1** ölçünün kapısıdır. Akor orada değişir, şarkıcı oraya göre girer, dans adımı orada başlar. 1’i bilen **kaybolmaz**.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 96,
+          "n": 4,
+          "bas": [
+           36,
+           41,
+           43,
+           36
+          ]
+         },
+         "a": {
+          "k": {
+           "k": "davulset",
+           "x": 240,
+           "y": 150,
+           "yak": "kk"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "1’i nasıl bulursun? **En pes sesi** dinle: bas gitar ve bas davul oraya oturur. Bir de değişimi dinle: yeni bir şey **hep 1’de** başlar.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "pes ses + değişim = 1",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mzbir",
+       "h": "1’i yakala",
+       "b": "Müzik ortasından başlayacak, tıpkı radyoyu açmak gibi.",
+       "tur": [
+        {
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 92,
+          "n": 14,
+          "bas": [
+           36,
+           41,
+           43,
+           36
+          ]
+         },
+         "kay": 2,
+         "ip": "Pes notanın **değiştiği** an 1’dir.",
+         "ex": "Bas ses her ölçünün başında değişiyordu."
+        },
+        {
+         "ses": {
+          "v": {
+           "oh": ".x.x.x.x",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 112,
+          "n": 16,
+          "bas": [
+           36,
+           36,
+           41,
+           43
+          ]
+         },
+         "kay": 3,
+         "ip": "Bas davul her vuruşta var, ona güvenme. **Pes notaya** bak.",
+         "ex": "Bas davul burada her vuruştaydı; işareti **pes nota** verdi."
+        },
+        {
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x..xx..."
+          },
+          "sub": 2,
+          "bpm": 100,
+          "n": 14,
+          "bas": [
+           33,
+           36,
+           41,
+           43
+          ]
+         },
+         "kay": 1,
+         "ip": "Trampet 2 ve 4’te. Ondan **bir önceki** vuruş 1 ya da 3; hangisinde pes ses giriyor?",
+         "ex": "Artık bir şarkının ortasında kapıdan girip hangi vuruşta olduğunu bulabiliyorsun."
+        }
+       ]
       },
       {
        "t": "mcq",
-       "q": "120 BPM’de iki vuruş arasında kaç saniye var?",
+       "q": "Bir dans dersinde hoca “beş, altı, yedi, sekiz” deyip başlatıyor. Neden sekize kadar sayıyor?",
        "o": [
-        "0,5 saniye",
-        "1 saniye",
-        "2 saniye"
+        "Dans adımları iki ölçüde bir tamamlanır, 9. vuruş yine 1’dir",
+        "Şarkıların bir ölçüsü sekiz vuruştur",
+        "Sekiz, dansçının adım sayısıdır, müzikle ilgisi yok",
+        "Hızlı şarkılarda ölçü ikiye katlanır"
        ],
        "a": 0,
-       "ex": "120 BPM, 60 BPM’in iki katı hız: aralık yarıya iner. Formül: 60 ÷ BPM = 60 ÷ 120 = 0,5 saniye."
-      },
-      {
-       "t": "info",
-       "h": "Şimdi sıra sende",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "Metronom 4 kez tıklar",
-          "s": "hazırlık"
-         },
-         {
-          "t": "Sonraki 12 tıkta büyük pede dokun",
-          "s": "bilgisayarda boşluk tuşu"
-         },
-         {
-          "t": "İçinden “1-2-3-4” say"
-         }
-        ]
-       },
-       "b": "Saymak bir sonraki vuruşu önceden beklemeni sağlar; davulcular da hep sayar."
-      },
-      {
-       "t": "tap",
-       "bpm": 80,
-       "n": 12,
-       "need": 8
-      }
-     ]
-    },
-    {
-     "id": "olcu",
-     "title": "Ölçü ve güçlü 1",
-     "tag": "Öğren",
-     "mins": 2,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Vuruşlar 4’erli gruplanır",
-       "b": "Vuruşları 4’erli kutulara koyarız; her kutuya **ölçü** denir. Pop ve rock şarkılarının çoğu böyledir, buna **4/4** denir. Sayarken “1” en güçlü vuruştur ve yeni ölçünün başladığını söyler.",
-       "w": "measure"
-      },
-      {
-       "t": "accent",
-       "q": "Dinle: 4 vuruştan hangisi vurgulu?",
-       "ex": "Burada metronom vurguyu tiz ve güçlü çalıyor. Gerçek müzikte vurgu çoğu zaman davulun, basın ya da akorun değiştiği yerdedir."
-      },
-      {
-       "t": "accent",
-       "q": "Bir tane daha. Hangisi vurgulu?",
-       "ex": "Kulağın alıştıkça vurguyu ilk dinleyişte yakalarsın."
-      },
-      {
-       "t": "mcq",
-       "q": "4/4’lük bir şarkıda 3 ölçü kaç vuruş eder?",
-       "o": [
-        "4",
-        "7",
-        "12",
-        "16"
-       ],
-       "a": 2,
-       "ex": "Her ölçüde 4 vuruş var: 3 × 4 = 12."
-      }
-     ]
-    },
-    {
-     "id": "set",
-     "title": "Davul seti",
-     "tag": "İzle",
-     "mins": 3,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Rock üç sesle çalınır",
-       "b": "[[kk|Bas davul]] ayakla çalınır, derin bir “güm” verir. [[sn|Trampet]] elle çalınır, sert bir “tak”. [[hh|Hi-hat]] üst üste duran iki zildir, ince ve kısa bir “ts”. Davullara dokunup dinle.",
-       "w": "kit"
-      },
-      {
-       "t": "sound",
-       "q": "Bu ses hangisi?"
-      },
-      {
-       "t": "sound",
-       "q": "Peki bu hangisi?"
-      },
-      {
-       "t": "watch",
-       "h": "Klasik rock ritmini izle",
-       "b": "Her ölçüyü 8 küçük adıma böleriz ve “1 ve 2 ve 3 ve 4 ve” diye sayarız. Hi-hat her adımda, bas davul 1 ve 3’te, trampet 2 ve 4’te çalar. Oynat ve sesli sayarak izle.",
-       "bpm": 90,
-       "pattern": {
-        "hh": "xxxxxxxx",
-        "sn": "..x...x.",
-        "kk": "x...x..."
-       }
-      },
-      {
-       "t": "mcq",
-       "q": "Rock ritminde bas ile trampet aynı anda çalar mı?",
-       "o": [
-        "Evet, her vuruşta",
-        "Evet, yalnızca 1’de",
-        "Hayır, sırayla gelirler",
-        "Yalnızca son vuruşta"
-       ],
-       "a": 2,
-       "ex": "Bas 1 ve 3’te, trampet 2 ve 4’te: biri susarken öteki çalar. Hi-hat ise ikisinin altında hep çalar."
-      }
-     ]
-    },
-    {
-     "id": "kur",
-     "title": "Ritmi kur ve çal",
-     "tag": "Yap",
-     "mins": 5,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Izgarayı oku",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🥁",
-          "t": "Satır",
-          "s": "bir davul"
-         },
-         {
-          "e": "⏱️",
-          "t": "Sütun",
-          "s": "bir adım"
-         },
-         {
-          "e": "1️⃣",
-          "t": "Sayılar",
-          "s": "vuruşlar"
-         },
-         {
-          "e": "➕",
-          "t": "“ve”",
-          "s": "aradaki yarım adım"
-         }
-        ]
-       },
-       "b": "Koyu sütunlar vuruşların kendisi."
-      },
-      {
-       "t": "build",
-       "h": "Rock ritmini kendin kur",
-       "b": "Az önce izlediğin klasik rock ritmini ızgaraya yerleştir. Hücreye dokununca nota eklenir, tekrar dokununca silinir.",
-       "bpm": 90,
-       "accept": [
-        {
-         "hh": "xxxxxxxx",
-         "sn": "..x...x.",
-         "kk": "x...x..."
-        },
-        {
-         "hh": "x.x.x.x.",
-         "sn": "..x...x.",
-         "kk": "x...x..."
-        }
-       ],
-       "hints": [
-        {
-         "t": "Hi-hat her adımda çalar; satırını senin için doldurduk.",
-         "fill": "hh"
-        },
-        {
-         "t": "Bas: 1 ve 3 (1. ve 5. hücre). Trampet: 2 ve 4 (3. ve 7. hücre)."
-        }
-       ]
-      },
-      {
-       "t": "info",
-       "h": "Sıra sende",
-       "b": "Hi-hat’i biz çalacağız. Sen 1 ve 3’te [[kk|Bas]], 2 ve 4’te [[sn|Trampet]] pedine dokun. Önce 4 tık sayım gelir, sonra 2 ölçü çalarsın. Bilgisayarda F bas, J trampet. Önce nasıl duyulduğunu dinle:",
-       "w": "groove",
-       "bpm": 76,
-       "pattern": {
-        "hh": "xxxxxxxx",
-        "sn": "..x...x.",
-        "kk": "x...x..."
-       }
-      },
-      {
-       "t": "play",
-       "h": "İlk ritmini çal",
-       "b": "Hi-hat bizden. 1 ve 3’te Bas, 2 ve 4’te Trampet.",
-       "bpm": 76,
-       "bars": 2,
-       "need": 6,
-       "part": {
-        "kk": "x...x...",
-        "sn": "..x...x."
-       }
+       "sh": 1,
+       "ex": "Sekiz vuruş = **iki ölçü**. Şarkı cümleleri de çoğu zaman 4 ya da 8 ölçüde biter; bir şeyin değişeceğini böyle önceden **bilirsin**."
       }
      ]
     }
@@ -278,329 +405,1527 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Ritmi çeşitlendir",
-   "desc": "Sekizlikleri say, bas davulu kaydır ve disko ritmini öğren.",
+   "title": "Üç ses",
+   "desc": "Davul seti ve backbeat",
    "lessons": [
     {
-     "id": "sekizlik",
-     "title": "Sekizlikleri say",
-     "tag": "Öğren",
-     "mins": 4,
+     "id": "set",
+     "title": "Bum, bum, çak",
+     "tag": "Yap",
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Hi-hat her sekizlikte çalar",
-       "b": "Bu örnekte bas her vuruşta bir kez çalıyor. Hi-hat ise bunların arasını da dolduruyor: her vuruşu iki tık olarak duyuyorsun. Dinle ve bu ikinci tıkları fark et.",
-       "w": "groove",
-       "bpm": 70,
-       "pattern": {
-        "hh": "xxxxxxxx",
-        "sn": "........",
-        "kk": "x.x.x.x."
-       }
-      },
-      {
-       "t": "info",
-       "h": "Vuruşun ikinci yarısı “ve”dir",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "1 vuruş"
-         },
-         {
-          "t": "2"
-         }
-        ],
-        "ops": [
-         "÷"
-        ],
-        "res": {
-         "t": "1 sekizlik",
-         "s": "bir vuruşta 2 tane: “1 ve”"
-        }
-       },
-       "b": "Dört vuruşu “1 ve 2 ve 3 ve 4 ve” diye sayarız. Her “ve” vuruşun tam ortasına gelir."
-      },
-      {
-       "t": "mcq",
-       "q": "Sayarak bul: 4/4’lük bir ölçüde kaç sekizlik var?",
-       "o": [
-        "4",
-        "6",
-        "8",
-        "16"
-       ],
-       "a": 2,
-       "ex": "Her vuruşta iki sekizlik var: “1 ve”, “2 ve”, “3 ve”, “4 ve”. 4 vuruş × 2 = 8 sekizlik."
-      },
-      {
-       "t": "info",
-       "h": "Sekizliğin süresi",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "vuruş",
-          "s": "120 BPM’de 0,5 sn"
-         },
-         {
-          "t": "2"
-         }
-        ],
-        "ops": [
-         "÷"
-        ],
-        "res": {
-         "t": "0,25 sn",
-         "s": "bir sekizlik"
-        }
-       },
-       "b": "Vuruşun süresi 60 ÷ BPM; sekizlik onun yarısı."
-      },
-      {
-       "t": "mcq",
-       "q": "Tempo 60 BPM. Bir sekizlik kaç saniye sürer?",
-       "o": [
-        "1 saniye",
-        "2 saniye",
-        "0,25 saniye",
-        "0,5 saniye"
-       ],
-       "a": 3,
-       "ex": "Önceki bölümde öğrendiğin gibi 60 BPM’de bir vuruş 1 saniye sürer. Sekizlik vuruşun yarısı: 1 ÷ 2 = 0,5 saniye."
-      },
-      {
-       "t": "info",
-       "h": "Vuruşun ortasına da dokun",
-       "w": "vis",
-       "v": {
-        "type": "steps",
-        "items": [
-         {
-          "t": "4 hazırlık tıkı"
-         },
-         {
-          "t": "Her büyük tıkta dokun"
-         },
-         {
-          "t": "Ortadaki yumuşak tıkta bir kez daha"
-         }
-        ]
-       },
-       "b": "İçinden “1 ve 2 ve” diye say: ortadaki dokunuş zamanında gelir."
-      },
-      {
-       "t": "tap",
-       "bpm": 70,
-       "n": 16,
-       "sub": 2,
-       "need": 11
-      }
-     ]
-    },
-    {
-     "id": "bas-kaydir",
-     "title": "Bas davulu kaydır",
-     "tag": "İzle",
-     "mins": 7,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Çeşitleme nedir?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🥁",
-         "t": "Rock’ta bas",
-         "items": [
-          "1 ve 3"
-         ],
-         "tone": "plain"
-        },
-        "r": {
-         "e": "✨",
-         "t": "Çeşitleme",
-         "items": [
-          "1 ve 3",
-          "+ 3’ten sonraki “ve”"
-         ],
-         "tone": "key"
-        }
-       },
-       "b": "Bir ritmi biraz değiştirmeye **çeşitleme** denir. Fazladan vuruşu ızgarada bulacaksın."
-      },
-      {
-       "t": "watch",
-       "h": "Çeşitlemeli ritmi izle",
-       "b": "Hi-hat her sekizlikte, trampet 2 ve 4’te çalar. Bas davul bu desende fazladan bir kez daha çalıyor. Oynat ve sesli sayarak izle; ızgarada fazla olan bası bul.",
-       "bpm": 84,
-       "pattern": {
-        "hh": "xxxxxxxx",
-        "sn": "..x...x.",
-        "kk": "x...xx.."
-       }
-      },
-      {
-       "t": "mcq",
-       "q": "Izgarada fazladan bas hangi adımda? Adımları 1’den 8’e say.",
-       "o": [
-        "4. adım",
-        "6. adım",
-        "5. adım",
-        "8. adım"
-       ],
-       "a": 1,
-       "ex": "Adımlar: 1, ve, 2, ve, 3, ve, 4, ve. Bas normalde 1 ve 3’te çalar; fazladan olan ise 3’ten sonraki “ve”de: 6. adım."
-      },
-      {
-       "t": "build",
-       "h": "Çeşitlemeli ritmi kur",
-       "b": "Az önce izlediğin çeşitlemeli ritmi ızgaraya yerleştir. Hücreye dokununca nota eklenir, tekrar dokununca silinir.",
-       "bpm": 84,
-       "accept": [
+       "t": "anlat",
+       "h": "Üç ses, bir takım",
+       "beats": [
         {
-         "hh": "xxxxxxxx",
-         "sn": "..x...x.",
-         "kk": "x...xx.."
+         "b": "Davul seti kalabalık görünür ama bir ritmi **üç ses** taşır. **Bas davul**: ayakla, pes, “güm”. Mideyi titreten bu.",
+         "ses": {
+          "v": {
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 80,
+          "n": 2
+         },
+         "a": {
+          "k": {
+           "k": "davulset",
+           "x": 240,
+           "y": 150,
+           "yak": "kk",
+           "ad": 1
+          }
+         }
         },
         {
-         "hh": "x.x.x.x.",
-         "sn": "..x...x.",
-         "kk": "x...xx.."
-        }
-       ],
-       "hints": [
-        {
-         "t": "Hi-hat her sekizlikte çalar; satırını senin için doldurduk.",
-         "fill": "hh"
+         "b": "**Trampet**: sert, tiz, “tak”. Altındaki teller onu tıslatır. Ritmin **omurgası** odur.",
+         "ses": {
+          "v": {
+           "sn": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 80,
+          "n": 2
+         },
+         "a": {
+          "k": {
+           "yak": "sn"
+          }
+         }
         },
         {
-         "t": "Bas: 1., 5. ve 6. hücre. Trampet: 3. ve 7. hücre."
+         "b": "**Hi-hat**: üst üste iki zil, “ts ts ts”. Zamanı ince ince **ölçer**, ötekiler onun üstüne oturur.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx"
+          },
+          "sub": 2,
+          "bpm": 80,
+          "n": 2
+         },
+         "a": {
+          "k": {
+           "yak": "hh"
+          }
+         }
+        },
+        {
+         "b": "Üçü birlikte: ayak, el, zil. Resimde hangisi yanarsa o çalıyor.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 84,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "yak": ""
+          }
+         }
         }
        ]
       },
       {
-       "t": "info",
-       "h": "Önce çeşitlemeyi duy",
-       "b": "Hi-hat her sekizlikte çalar. Bas davul 1 ve 3’te, bir de 3’ten sonraki “ve”de çalar; trampet 2 ve 4’te. Önce dinle, sonra sıra sende.",
-       "w": "groove",
-       "bpm": 72,
-       "pattern": {
+       "t": "mzsec",
+       "h": "Hangisi kayboldu?",
+       "tur": [
+        {
+         "q": "Önce tam takım, sonra biri **eksik**. Hangisi?",
+         "iki": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 88,
+           "n": 2,
+           "ad": "tam"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 88,
+           "n": 2,
+           "ad": "eksik"
+          }
+         ],
+         "o": [
+          "Trampet",
+          "Bas davul",
+          "Hi-hat"
+         ],
+         "ex": "Tak sesi gidince ritmin **omurgası** çöker."
+        },
+        {
+         "q": "Şimdi?",
+         "iki": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 88,
+           "n": 2,
+           "ad": "tam"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x."
+           },
+           "sub": 2,
+           "bpm": 88,
+           "n": 2,
+           "ad": "eksik"
+          }
+         ],
+         "o": [
+          "Bas davul",
+          "Trampet",
+          "Hi-hat"
+         ],
+         "ex": "Ağırlık gitti: ritim **havada** kaldı."
+        },
+        {
+         "q": "Son.",
+         "iki": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 88,
+           "n": 2,
+           "ad": "tam"
+          },
+          {
+           "v": {
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 88,
+           "n": 2,
+           "ad": "eksik"
+          }
+         ],
+         "o": [
+          "Hi-hat",
+          "Trampet",
+          "Bas davul"
+         ],
+         "ex": "Vuruşların **arası** boşaldı; ritim yavaşlamış gibi gelir ama aynı hızda."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Davulsuz davul",
+       "beats": [
+        {
+         "b": "1977. Queen bir şarkı ister ki **bütün stadyum** çalabilsin, çalgısız. Çözüm: ayak, ayak, alkış. “We Will Rock You” boyunca davul yoktur.",
+         "ses": {
+          "v": {
+           "al": "..x...x.",
+           "kk": "xx..xx.."
+          },
+          "sub": 2,
+          "bpm": 81,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "al": "..x...x.",
+            "kk": "xx..xx.."
+           },
+           "sub": 2,
+           "h": 44
+          }
+         }
+        },
+        {
+         "b": "Oku: **1**’de ayak, hemen ardındaki **ve**’de bir ayak daha, **2**’de alkış, sonra **sus**. Sessizlik de ritmin parçası.",
+         "a": {
+          "o": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "ayak ayak ALKIŞ (sus)",
+           "z1": 22,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Stadyum",
+       "b": "Sol başparmak ayak, sağ başparmak alkış. Sustuğun yerde gerçekten **sus**.",
+       "v": {
+        "al": "..x...x.",
+        "kk": "xx..xx.."
+       },
+       "bpm": 81,
+       "ben": [
+        "kk",
+        "al"
+       ],
+       "n": 4,
+       "need": 0.75,
+       "ex": "İki ses ve bir boşluk; yetmiş bin kişi aynı anda çalabiliyor."
+      }
+     ]
+    },
+    {
+     "id": "arka",
+     "title": "Neden 2 ve 4?",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Alkış nereye gider?",
+       "beats": [
+        {
+         "b": "Konserde alkış tutan iki tür seyirci vardır. Biri **1 ve 3**’te vurur: marş gibi, sert, yere bakan.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "kk": "x...x...",
+           "al": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 100,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "al": "x...x...",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "h": 44
+          }
+         }
+        },
+        {
+         "b": "Öteki **2 ve 4**’te vurur: müzik bir anda **sallanır**. Rock, soul, funk, pop: hepsi bu ikinci alkışın üstüne kuruludur.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "kk": "x...x...",
+           "al": "..x...x."
+          },
+          "sub": 2,
+          "bpm": 100,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "v": {
+            "al": "..x...x.",
+            "kk": "x...x..."
+           }
+          }
+         }
+        },
+        {
+         "b": "Güçlü vuruş 1’dir ama trampet **2 ve 4**’e vurur. Bas iter, trampet geri çeker. Bu çekişmeye **backbeat** denir; ayağını oynatan odur.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 92,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Tanıdık geldi mi? “Billie Jean”den “Back in Black”e kadar **binlerce** şarkının davulu bu üç satırdan ibaret."
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Alkış nerede?",
+       "tur": [
+        {
+         "q": "Alkış 1 ve 3’te mi, 2 ve 4’te mi? Önce **pes sesten** 1’i bul.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "kk": "x...x...",
+           "al": "..x...x."
+          },
+          "sub": 2,
+          "bpm": 104,
+          "n": 4,
+          "bas": [
+           36,
+           41,
+           43,
+           36
+          ]
+         },
+         "o": [
+          "2 ve 4’te",
+          "1 ve 3’te"
+         ],
+         "ex": "Güm **sonra** alkış."
+        },
+        {
+         "q": "Bunda?",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "kk": "x...x...",
+           "al": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 96,
+          "n": 4,
+          "bas": [
+           36,
+           41,
+           43,
+           36
+          ]
+         },
+         "o": [
+          "1 ve 3’te",
+          "2 ve 4’te"
+         ],
+         "ex": "Alkış güm’le **aynı anda** iniyordu."
+        }
+       ]
+      },
+      {
+       "t": "mzyaz",
+       "h": "Kulağınla yaz",
+       "b": "Izgarada hi-hat hazır. Bas ve trampetin yerini **duyarak** bul.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "..x...x.",
+        "kk": "x...x..."
+       },
+       "ac": [
+        "hh"
+       ],
+       "sub": 2,
+       "bpm": 84,
+       "ex": "Bu ızgara davulcunun notası. Artık duyduğun ritmi kâğıda dökebiliyorsun."
+      },
+      {
+       "t": "mzvur",
+       "h": "İlk rock ritmin",
+       "b": "Zil benden. Sen güm ve tak.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "..x...x.",
+        "kk": "x...x..."
+       },
+       "bpm": 84,
+       "n": 4
+      },
+      {
+       "t": "mzvur",
+       "h": "Ezberden",
+       "b": "Izgara kapalı, tempo gerçek şarkı hızında.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "..x...x.",
+        "kk": "x...x..."
+       },
+       "bpm": 100,
+       "n": 6,
+       "gizli": 1,
+       "sus": [
+        3,
+        4
+       ],
+       "ex": "Bu ritimle bir grupta çalmaya başlayabilirsin. Gerçekten: pek çok grup öyle başladı."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Aralar",
+   "desc": "“Ve”ler, kayan güm, disko",
+   "lessons": [
+    {
+     "id": "ve",
+     "title": "Vuruşların arası",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir ve iki ve",
+       "beats": [
+        {
+         "b": "İki vuruşun **tam ortasında** bir yer daha var. Ona “**ve**” denir: bir **ve** iki **ve** üç **ve** dört **ve**. Hi-hat hepsini çalar.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 80,
+          "n": 3
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "xxxxxxxx",
+            "kk": "x.x.x.x."
+           },
+           "sub": 2,
+           "h": 44
+          }
+         }
+        },
+        {
+         "b": "Vuruşun üstü **yer**, “ve” ise **hava**. Zıplarken yere değdiğin an vuruş, en tepedeki an “ve”dir.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 120,
+           "w": 20,
+           "c": "#d8433b",
+           "an": "zipla"
+          },
+          "z": {
+           "k": "cizgi",
+           "x": 120,
+           "y": 190,
+           "x2": 360,
+           "y2": 190
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "yer: vuruş        hava: ve",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Reggae gitarı yalnız **havada** çalar. O tembel, yaylanan his bundan.",
+         "ses": {
+          "v": {
+           "hh": ".x.x.x.x",
+           "kk": "....x...",
+           "sn": "....x..."
+          },
+          "sub": 2,
+          "bpm": 76,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "al": ".x.x.x.x",
+            "kk": "....x..."
+           },
+           "sub": 2,
+           "h": 44
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Yalnız havada",
+       "b": "Bas davul vuruşlarda. Sen **ve**’lerde alkışla. Yere çekilmemek zor; bas davulun **arasına** gir.",
+       "v": {
+        "al": ".x.x.x.x",
+        "kk": "x.x.x.x."
+       },
+       "bpm": 84,
+       "ben": [
+        "al"
+       ],
+       "n": 4,
+       "need": 0.7
+      },
+      {
+       "t": "anlat",
+       "h": "Bir güm kaydır",
+       "beats": [
+        {
+         "b": "Rock ritmini al, ikinci **güm**’ü biraz öne koy ya da bir tane ekle. Bütün karakter değişir. Davulcuların asıl oyunu **bas davulda**dır.",
+         "ses": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 92,
+           "n": 4,
+           "ad": "düz"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x..xx..."
+           },
+           "sub": 2,
+           "bpm": 92,
+           "n": 4,
+           "ad": "kaydırılmış"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x..xx..."
+           },
+           "sub": 2
+          }
+         }
+        },
+        {
+         "b": "2’den sonraki “ve” ile 3 arka arkaya: **gü-güm**. Trampet hiç oynamadı; o çiviyle çakılı.",
+         "a": {
+          "o": {
+           "k": "halka",
+           "x": 274,
+           "y": 196,
+           "w": 36,
+           "c": "#e0301e"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mzyaz",
+       "h": "Fazla güm nerede?",
+       "b": "Zil ve trampet yazılı. **Üç** bas davul var; hangi kutularda?",
+       "v": {
         "hh": "xxxxxxxx",
         "sn": "..x...x.",
         "kk": "x...xx.."
-       }
+       },
+       "ac": [
+        "hh",
+        "sn"
+       ],
+       "sub": 2,
+       "bpm": 84,
+       "ex": "3’ün **hemen ardındaki** “ve”."
       },
       {
-       "t": "play",
-       "h": "Çeşitlemeni çal",
-       "b": "Hi-hat bizden. Sen 1, 3 ve “3 ve”de [[kk|Bas]], 2 ve 4’te [[sn|Trampet]] pedine dokun. Bas, 3 ile “3 ve” arasında iki kez arka arkaya gelir; acele etme.",
-       "bpm": 72,
-       "bars": 2,
-       "need": 7,
-       "part": {
-        "kk": "x...xx..",
-        "sn": "..x...x."
-       }
+       "t": "mzyaz",
+       "h": "Bir tane daha",
+       "b": "Yine üç güm var ama başka yerde.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "..x...x.",
+        "kk": "x..x..x."
+       },
+       "ac": [
+        "hh",
+        "sn"
+       ],
+       "sub": 2,
+       "bpm": 84,
+       "ex": "Son güm trampetle **aynı anda** indi; onu duymak en zoruydu."
+      },
+      {
+       "t": "mzvur",
+       "h": "Kendi çeşitlemen",
+       "b": "Gü-güm geliyor. Acele etme: iki güm arası, zilin **bir** tıkı kadar.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "..x...x.",
+        "kk": "x..xx..."
+       },
+       "bpm": 80,
+       "n": 4,
+       "need": 0.7
       }
      ]
     },
     {
      "id": "disko",
-     "title": "Disko ritmi",
-     "tag": "İzle",
-     "mins": 5,
+     "title": "Disko: yere dört",
+     "tag": "Yap",
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Disko: “four on the floor”",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🦶",
-          "t": "Bas",
-          "s": "her vuruşta: 1, 2, 3, 4"
+       "t": "anlat",
+       "h": "Pist neden durmaz?",
+       "beats": [
+        {
+         "b": "1970’ler, New York. Kulüpte kimse adımını şaşırmasın diye bas davul **her vuruşa** konur: güm güm güm güm. Adı “**four on the floor**”.",
+         "ses": {
+          "v": {
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 116,
+          "n": 4
          },
-         {
-          "e": "🥁",
-          "t": "Trampet",
-          "s": "2 ve 4"
-         },
-         {
-          "e": "🎩",
-          "t": "Hi-hat",
-          "s": "sadece “ve”lerde"
-         },
-         {
-          "e": "⏱️",
-          "t": "110–130 BPM"
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "kk": "x.x.x.x."
+           },
+           "sub": 2,
+           "h": 48
+          }
          }
-        ]
-       },
-       "b": "Disko ve dans müziğinin ritmi. Adı “four on the floor”: bas davulun pedalı her vuruşta yere basar, hiç susmaz."
-      },
-      {
-       "t": "watch",
-       "h": "Disko ritmini izle",
-       "b": "Hi-hat yalnızca “ve”lerde, bas davul her vuruşta çalar. Oynat ve sesli sayarak izle.",
-       "bpm": 112,
-       "pattern": {
-        "hh": ".x.x.x.x",
-        "sn": "..x...x.",
-        "kk": "x.x.x.x."
-       }
-      },
-      {
-       "t": "mcq",
-       "q": "Bas ile trampet hangi vuruşlarda birlikte çalar?",
-       "o": [
-        "Yalnızca 1’de",
-        "2 ve 4’te",
-        "1 ve 3’te",
-        "Yalnızca “ve”lerde"
-       ],
-       "a": 1,
-       "ex": "Bas her vuruşta çalar; trampet 2 ve 4’te. İkisi üst üste yalnızca 2 ve 4’te gelir. Hi-hat ise bunların arasında, “ve”lerde çalar."
-      },
-      {
-       "t": "build",
-       "h": "Disko ritmini kur",
-       "b": "İzlediğin disko ritmini ızgaraya yerleştir. Hücreye dokununca nota eklenir, tekrar dokununca silinir.",
-       "bpm": 112,
-       "accept": [
-        {
-         "hh": ".x.x.x.x",
-         "sn": "..x...x.",
-         "kk": "x.x.x.x."
-        }
-       ],
-       "hints": [
-        {
-         "t": "Hi-hat yalnızca “ve”lerde: 2., 4., 6. ve 8. hücre."
         },
         {
-         "t": "Bas her vuruşta: 1., 3., 5. ve 7. hücre. Trampet: 3. ve 7. hücre."
+         "b": "Trampet yerinde: 2 ve 4. Asıl sihir zilde: hi-hat yalnız **ve**’lerde ve **açık** çalınır. “Güm-**tss**, güm-**tss**.”",
+         "ses": {
+          "v": {
+           "oh": ".x.x.x.x",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 116,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "v": {
+            "oh": ".x.x.x.x",
+            "sn": "..x...x.",
+            "kk": "x.x.x.x."
+           }
+          }
+         }
+        },
+        {
+         "b": "Yer ve hava sürekli yer değiştirir; beden aşağı inerken müzik yukarı çeker. **House** ve bugünkü dans müziği hâlâ aynı iskeletle yürür.",
+         "ses": {
+          "v": {
+           "oh": ".x.x.x.x",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 124,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "davulset",
+           "x": 240,
+           "y": 150,
+           "acik": 1
+          }
+         },
+         "yeni": 1
         }
        ]
       },
       {
-       "t": "play",
-       "h": "Disko ritmini çal",
-       "b": "Önce yavaşta çalıyoruz (96 BPM). Hi-hat bizden. Sen her vuruşta [[kk|Bas]] pedine dokun; 2 ve 4’te [[sn|Trampet]] de aynı anda gelir: iki başparmağınla birlikte bas.",
-       "bpm": 96,
-       "bars": 2,
-       "need": 9,
-       "hh": ".x.x.x.x",
-       "part": {
-        "kk": "x.x.x.x.",
-        "sn": "..x...x."
-       }
+       "t": "mzsec",
+       "h": "Rock mı, disko mu?",
+       "tur": [
+        {
+         "q": "Bas davulu say.",
+         "ses": {
+          "v": {
+           "oh": ".x.x.x.x",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 112,
+          "n": 4
+         },
+         "o": [
+          "Disko: güm her vuruşta",
+          "Rock: güm 1 ve 3’te"
+         ],
+         "ex": "Dört güm, aralarında tss."
+        },
+        {
+         "q": "Bu biraz daha hızlı. Hız seni yanıltmasın.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x...x..."
+          },
+          "sub": 2,
+          "bpm": 126,
+          "n": 4
+         },
+         "o": [
+          "Rock: güm 1 ve 3’te",
+          "Disko: güm her vuruşta"
+         ],
+         "ex": "Türü **hız** değil, güm’ün yeri belirler."
+        },
+        {
+         "q": "Zil kapalı, tss yok. Yine de?",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 104,
+          "n": 4
+         },
+         "o": [
+          "Disko: güm her vuruşta",
+          "Rock: güm 1 ve 3’te"
+         ],
+         "ex": "“Stayin’ Alive” da böyledir ve dakikada yaklaşık **103** vuruştur: kalp masajında öğretilen hız."
+        }
+       ]
+      },
+      {
+       "t": "mzyaz",
+       "h": "Pisti yaz",
+       "b": "Üç satırın üçü de boş. Önce **bas**, sonra trampet, en son zil.",
+       "v": {
+        "oh": ".x.x.x.x",
+        "sn": "..x...x.",
+        "kk": "x.x.x.x."
+       },
+       "ac": [],
+       "sub": 2,
+       "bpm": 104
+      },
+      {
+       "t": "mzvur",
+       "h": "Güm-tss",
+       "b": "Bu kez ayak ve **zil** sende. İki başparmak sırayla: yer, hava, yer, hava.",
+       "v": {
+        "oh": ".x.x.x.x",
+        "sn": "..x...x.",
+        "kk": "x.x.x.x."
+       },
+       "bpm": 100,
+       "ben": [
+        "kk",
+        "oh"
+       ],
+       "n": 4,
+       "need": 0.7,
+       "ex": "Gerçek davulda bu, sağ ayak ile sağ elin konuşmasıdır."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Derinlik",
+   "desc": "Onaltılık, shuffle, half-time",
+   "lessons": [
+    {
+     "id": "onalti",
+     "title": "Dörde bölünce",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Vuruşun içi",
+       "beats": [
+        {
+         "b": "Bir vuruşu ikiye böldük. Dörde de bölünür: **onaltılık**. “Ta-ka-di-mi” diye say; dört hece, bir vuruş.",
+         "ses": {
+          "v": {
+           "hh": "xxxx",
+           "kk": "x..."
+          },
+          "sub": 4,
+          "bpm": 76,
+          "n": 6
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "xxxx",
+            "kk": "x..."
+           },
+           "sub": 4,
+           "w": 70,
+           "h": 48
+          }
+         }
+        },
+        {
+         "b": "Bölünme **hız değildir**. Nabız aynı yerde durur, yalnız araya daha çok ses girer. Ayağın hâlâ yavaş vurur.",
+         "ses": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "kk": "x.x.x.x."
+           },
+           "sub": 2,
+           "bpm": 80,
+           "n": 2,
+           "ad": "ikiye"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxxxxxxxxxx",
+            "kk": "x...x...x...x..."
+           },
+           "sub": 4,
+           "bpm": 80,
+           "n": 2,
+           "ad": "dörde"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Kaça bölünmüş?",
+       "tur": [
+        {
+         "q": "Güm’ler vuruş. Zil **bir güm’de** kaç kez çalıyor?",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxxxxxxxxxx",
+           "kk": "x...x...x...x..."
+          },
+          "sub": 4,
+          "bpm": 72,
+          "n": 2
+         },
+         "o": [
+          "Dört",
+          "İki",
+          "Üç"
+         ],
+         "ex": "Ta-ka-di-mi."
+        },
+        {
+         "q": "Dikkat, tempo hızlı.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 120,
+          "n": 4
+         },
+         "o": [
+          "İki",
+          "Dört",
+          "Üç"
+         ],
+         "ex": "Zil hızlı geldi ama güm’ler de hızlıydı. Bölünme **orandır**."
+        },
+        {
+         "q": "Bu biraz değişik.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxxxxxx",
+           "kk": "x..x..x..x.."
+          },
+          "sub": 3,
+          "bpm": 84,
+          "n": 2
+         },
+         "o": [
+          "Üç",
+          "İki",
+          "Dört"
+         ],
+         "ex": "**Üçe** bölünmüş: yuvarlanan bir his. Sıradaki dersin konusu."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Altı saniyelik hazine",
+       "beats": [
+        {
+         "b": "1969. The Winstons bir plağın **arka yüzüne** aceleyle bir parça doldurur. Ortasında davulcu **Gregory Coleman** dört ölçü tek başına kalır.",
+         "ses": {
+          "v": {
+           "hh": "x.x.x.x.x.x.x.x.",
+           "sn": "....x..x.x..x..x",
+           "kk": "x.x.......xx...."
+          },
+          "sub": 4,
+          "bpm": 136,
+          "n": 4
+         },
+         "a": {
+          "k": {
+           "k": "davulset",
+           "x": 240,
+           "y": 150
+          }
+         }
+        },
+        {
+         "b": "Yaklaşık altı saniye. Yıllar sonra biri onu örnekleyiciye alır, ardından herkes. **Amen break** binlerce kayıtta kullanılır; hip hop’tan jungle’a türler ondan doğar.",
+         "ses": [
+          {
+           "v": {
+            "hh": "x.x.x.x.x.x.x.x.",
+            "sn": "....x..x.x..x..x",
+            "kk": "x.x.......xx...."
+           },
+           "sub": 4,
+           "bpm": 136,
+           "n": 4,
+           "ad": "gerçek hız"
+          },
+          {
+           "v": {
+            "hh": "x.x.x.x.x.x.x.x.",
+            "sn": "....x..x.x..x..x",
+            "kk": "x.x.......xx...."
+           },
+           "sub": 4,
+           "bpm": 84,
+           "n": 2,
+           "ad": "yavaş"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "x.x.x.x.x.x.x.x.",
+            "sn": "....x..x.x..x..x",
+            "kk": "x.x.......xx...."
+           },
+           "sub": 4,
+           "w": 24
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Dinle: trampet yalnız 2 ve 4’te değil, **aralara da** dokunuyor. Hafif vurulan bu seslere **hayalet nota** denir. Coleman bundan tek kuruş telif almadı."
+        }
+       ]
+      },
+      {
+       "t": "mzyaz",
+       "h": "Hayaletleri yakala",
+       "b": "Yarım ölçü, sekiz kutu, yavaş. Ana tak yazılı; **hafif** vuruşlar nerede?",
+       "v": {
+        "hh": "x.x.x.x.",
+        "sn": "....x...",
+        "gh": ".......x",
+        "kk": "x.x....."
+       },
+       "ac": [
+        "hh",
+        "sn",
+        "kk"
+       ],
+       "sub": 4,
+       "bpm": 60,
+       "ex": "Hafif ses, ritmin **yağı**: fark edilmez ama çıkarınca makine gıcırdar."
+      },
+      {
+       "t": "mzvur",
+       "h": "Funk’a giriş",
+       "b": "Bas davul onaltılıkta kayıyor. Yavaş ve **gevşek** çal.",
+       "v": {
+        "hh": "x.x.x.x.x.x.x.x.",
+        "sn": "....x.......x...",
+        "kk": "x..x....x.x....."
+       },
+       "bpm": 66,
+       "sub": 4,
+       "n": 4,
+       "need": 0.7
+      }
+     ]
+    },
+    {
+     "id": "salla",
+     "title": "Yuvarlanan ritim",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Düz mü, sallanan mı?",
+       "beats": [
+        {
+         "b": "Aynı notalar, iki his. **Düz** ritimde vuruş ikiye **eşit** bölünür. **Shuffle**’da üçe bölünür ve ortadaki **susar**: “daa-da, daa-da”. At koşusu gibi.",
+         "ses": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 100,
+           "n": 4,
+           "ad": "düz"
+          },
+          {
+           "v": {
+            "hh": "x.xx.xx.xx.x",
+            "sn": "...x.....x..",
+            "kk": "x.....x....."
+           },
+           "sub": 3,
+           "bpm": 100,
+           "n": 4,
+           "ad": "shuffle"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "x.xx.xx.xx.x"
+           },
+           "sub": 3,
+           "w": 32,
+           "h": 48
+          }
+         }
+        },
+        {
+         "b": "Blues, caz ve rock’n’roll bu yalpalama ile yürür. Nota kâğıdında **tam yazılamaz**; kulaktan kulağa geçer.",
+         "ses": {
+          "v": {
+           "hh": "x.xx.xx.xx.x",
+           "sn": "...x.....x..",
+           "kk": "x.....x....."
+          },
+          "sub": 3,
+          "bpm": 120,
+          "n": 4,
+          "bas": [
+           36,
+           36,
+           41,
+           36
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Düz mü, shuffle mı?",
+       "tur": [
+        {
+         "q": "Zile kulak ver.",
+         "ses": {
+          "v": {
+           "hh": "x.xx.xx.xx.x",
+           "sn": "...x.....x..",
+           "kk": "x.....x....."
+          },
+          "sub": 3,
+          "bpm": 108,
+          "n": 4
+         },
+         "o": [
+          "Shuffle",
+          "Düz"
+         ],
+         "ex": "Daa-da, daa-da."
+        },
+        {
+         "q": "Peki bu?",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "..x...x.",
+           "kk": "x..xx..."
+          },
+          "sub": 2,
+          "bpm": 108,
+          "n": 4
+         },
+         "o": [
+          "Düz",
+          "Shuffle"
+         ],
+         "ex": "Tıkların arası **eşitti**; kayan yalnız bas davuldu."
+        },
+        {
+         "q": "Bir de yavaş olanı.",
+         "ses": {
+          "v": {
+           "hh": "x.xx.xx.xx.x",
+           "sn": "...x.....x..",
+           "kk": "x.....x....."
+          },
+          "sub": 3,
+          "bpm": 72,
+          "n": 3
+         },
+         "o": [
+          "Shuffle",
+          "Düz"
+         ],
+         "ex": "Yavaşlayınca yalpalama daha da belirginleşir."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yarı hız yanılsaması",
+       "beats": [
+        {
+         "b": "Şarkı coşmuşken bir an her şey **ağırlaşır**. Tempo değişmedi. Davulcu trampeti 2 ve 4’ten alıp yalnız **3**’e koydu. Buna **half-time** denir.",
+         "ses": [
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "..x...x.",
+            "kk": "x...x..."
+           },
+           "sub": 2,
+           "bpm": 140,
+           "n": 4,
+           "ad": "normal"
+          },
+          {
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "....x...",
+            "kk": "x..x...."
+           },
+           "sub": 2,
+           "bpm": 140,
+           "n": 4,
+           "ad": "half-time"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 110,
+           "v": {
+            "hh": "xxxxxxxx",
+            "sn": "....x...",
+            "kk": "x..x...."
+           },
+           "sub": 2
+          }
+         }
+        },
+        {
+         "b": "Trap ve dubstep’in o kocaman, ağır hissi budur: gerçekte **140 BPM**, ama başın yarısında sallanır.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "tak seyrekleşince dünya yavaşlar",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Shuffle çal",
+       "b": "Üçlü sayılıyor ama sen yalnız güm ve tak’sın. Zilin **yalpasına** yaslan.",
+       "v": {
+        "hh": "x.xx.xx.xx.x",
+        "sn": "...x.....x..",
+        "kk": "x.....x....."
+       },
+       "bpm": 92,
+       "sub": 3,
+       "n": 4
+      },
+      {
+       "t": "mzvur",
+       "h": "Ağır çekim",
+       "b": "Tempo hızlı, hareketin az. **Beklemek** burada çalmaktan zor.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "....x...",
+        "kk": "x..x...."
+       },
+       "bpm": 132,
+       "n": 6,
+       "need": 0.75,
+       "ex": "Az vuruş, çok ağırlık. İyi davulcu neyi **çalmayacağını** bilir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Sahne",
+   "desc": "Atak ve taşımak",
+   "lessons": [
+    {
+     "id": "final",
+     "title": "Şarkıyı taşı",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Geçiş ve dönüş",
+       "beats": [
+        {
+         "b": "Aynı ritim sekiz ölçü dönerse uyutur. Davulcu bölüm sonunda onu **kırar**: trampetten tomlara yuvarlanır. Buna **fill** ya da atak denir.",
+         "ses": {
+          "v": {
+           "hh": "x.x.x.x.........",
+           "sn": "....x...xxxx....",
+           "to": "............xxxx",
+           "kk": "x..............."
+          },
+          "sub": 4,
+          "bpm": 92,
+          "n": 1
+         },
+         "a": {
+          "k": {
+           "k": "izgara",
+           "x": 240,
+           "y": 80,
+           "v": {
+            "hh": "x.x.x.x.........",
+            "sn": "....x...xxxx....",
+            "to": "............xxxx",
+            "kk": "x..............."
+           },
+           "sub": 4,
+           "w": 24
+          }
+         }
+        },
+        {
+         "b": "Fill’in tek kuralı var: yeni ölçünün **1**’ine tam zamanında in ve orada **crash** ziline vur. Bütün gerilim o an boşalır.",
+         "ses": {
+          "v": {
+           "hh": "x.x.x.x.........x.x.x.x.x.x.x.x.",
+           "sn": "....x...xxxx........x.......x...",
+           "to": "............xxxx................",
+           "kk": "x...............x.......x.......",
+           "cr": "................x..............."
+          },
+          "sub": 4,
+          "bpm": 92,
+          "n": 2
+         },
+         "a": {
+          "k": {
+           "k": "davulset",
+           "x": 240,
+           "y": 150,
+           "yak": "cr",
+           "ad": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Acemiler fill’de heyecanlanıp **hızlanır** ve 1’e erken düşer. Ellerin koşarken ayağın yavaşça saymaya **devam etsin**.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 240,
+           "y": 240,
+           "s": 1.38
+          },
+          "b": {
+           "k": "balon",
+           "x": 240,
+           "y": 46,
+           "t": "1 … 2 … 3 … 4 …"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mzvur",
+       "h": "Yuvarlan ve in",
+       "b": "İki vuruş ritim, iki vuruş **yuvarlanma**, sonra yeniden 1. Trampet sende.",
+       "v": {
+        "hh": "x.x.x.x.........",
+        "sn": "....x...x.x.x.x.",
+        "kk": "x..............."
+       },
+       "bpm": 76,
+       "sub": 4,
+       "ben": [
+        "kk",
+        "sn"
+       ],
+       "n": 4,
+       "need": 0.7
+      },
+      {
+       "t": "mzvur",
+       "h": "İçindeki saat, yeniden",
+       "b": "İlk derste yaptığın sınav ama daha zoru: sekiz ölçü, ortada **üç ölçü** sessizlik.",
+       "v": {
+        "hh": "xxxxxxxx",
+        "sn": "..x...x.",
+        "kk": "x...x..."
+       },
+       "bpm": 92,
+       "n": 8,
+       "sus": [
+        3,
+        6
+       ],
+       "gizli": 1,
+       "need": 0.65,
+       "ex": "Müzik susunca da taşıyabiliyorsan, müziği taşıyan artık **sensin**."
+      },
+      {
+       "t": "mzsec",
+       "h": "Sokakta duyduğun",
+       "tur": [
+        {
+         "q": "Kapıdan geçerken duydun. Ne çalıyor?",
+         "ses": {
+          "v": {
+           "oh": ".x.x.x.x",
+           "sn": "..x...x.",
+           "kk": "x.x.x.x."
+          },
+          "sub": 2,
+          "bpm": 122,
+          "n": 4,
+          "bas": [
+           33,
+           33,
+           41,
+           43
+          ]
+         },
+         "o": [
+          "Disko ya da house",
+          "Shuffle",
+          "Half-time"
+         ],
+         "ex": "Yere dört, havada tss."
+        },
+        {
+         "q": "Bir barın önündesin.",
+         "ses": {
+          "v": {
+           "hh": "x.xx.xx.xx.x",
+           "sn": "...x.....x..",
+           "kk": "x.....x....."
+          },
+          "sub": 3,
+          "bpm": 112,
+          "n": 4,
+          "bas": [
+           36,
+           41,
+           36,
+           43
+          ]
+         },
+         "o": [
+          "Blues shuffle’ı",
+          "Düz rock",
+          "Disko"
+         ],
+         "ex": "Yalpalayan zil."
+        },
+        {
+         "q": "Yandaki arabadan.",
+         "ses": {
+          "v": {
+           "hh": "xxxxxxxx",
+           "sn": "....x...",
+           "kk": "x..x...."
+          },
+          "sub": 2,
+          "bpm": 140,
+          "n": 4,
+          "bas": [
+           29,
+           29,
+           32,
+           27
+          ]
+         },
+         "o": [
+          "Half-time: ağır ama tempo hızlı",
+          "Düz rock",
+          "Disko"
+         ],
+         "ex": "Tak ölçüde **bir** kez, 3’te."
+        },
+        {
+         "q": "Sonuncusu.",
+         "ses": {
+          "v": {
+           "hh": "x.x.x.x.x.x.x.x.",
+           "sn": "....x..x.x..x..x",
+           "kk": "x.x.......xx...."
+          },
+          "sub": 4,
+          "bpm": 98,
+          "n": 2,
+          "bas": [
+           33,
+           33
+          ]
+         },
+         "o": [
+          "Funk: hayalet notalar",
+          "Half-time",
+          "Blues shuffle’ı"
+         ],
+         "ex": "Onaltılık bölünme ve aralara dokunan trampet."
+        }
+       ]
       }
      ]
     }
