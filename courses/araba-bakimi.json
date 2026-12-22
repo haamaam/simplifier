@@ -1,0 +1,2384 @@
+{
+ "id": "araba-bakimi",
+ "title": "Arabanı tanı, bakımını yap",
+ "sub": "Kaputu aç, yağı ölç, yanan ışığın ne dediğini anla. Boş aküyü canlandır, lastik değiştir, sesten arızayı bul ve ustayla ne konuşacağını bil.",
+ "cat": "kultur",
+ "icon": "🔧",
+ "theme": "turuncu",
+ "hero": "bakim",
+ "flag": true,
+ "review": [
+  {
+   "k": "Yağ düzeyi nasıl ölçülür?",
+   "v": "Düz yerde, motor durduktan birkaç dakika sonra. Çubuğu çek, sil, geri sok, yeniden çek; MIN ile MAX arasında olmalı."
+  },
+  {
+   "k": "Kırmızı yağdanlık yandı",
+   "v": "Yağ basıncı yok. Güvenli yerde dur, motoru hemen kapat."
+  },
+  {
+   "k": "Akü ışığı yolda yandı",
+   "v": "Araba şarj olmuyor. Elektrik yiyenleri kapat, motoru durdurmadan servise git."
+  },
+  {
+   "k": "Takviyede son siyah maşa nereye?",
+   "v": "Boş akünün eksisine değil, uzaktaki boyasız metale."
+  },
+  {
+   "k": "Bijonlar ne zaman gevşetilir?",
+   "v": "Araba krikoya kalkmadan önce, teker yerdeyken."
+  },
+  {
+   "k": "Motor hararet yaptı",
+   "v": "Dur, motoru kapat, en az yarım saat bekle. Sıcakken kapağı açma."
+  },
+  {
+   "k": "Dönerken tak tak sesi",
+   "v": "Aks kafası. Frende ciyaklama balata, hızla artan uğultu bilya, dururken ciyaklama kayıştır."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Tanış",
+   "desc": "Kaputun altı, yağ ve gösterge ışıkları.",
+   "lessons": [
+    {
+     "id": "kaput",
+     "title": "Kaputun altında ne var?",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Beş dakikalık bakış",
+       "beats": [
+        {
+         "b": "Motorların çoğu bir anda ölmez. Önce yağı ya da suyu azalır, kimse bakmaz, sonra motor kendini yakar.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 236,
+           "s": 1.0
+          },
+          "d": {
+           "k": "daire",
+           "x": 142,
+           "y": 138,
+           "w": 18,
+           "c": "#9aa0a8",
+           "o": 0.7
+          },
+          "d2": {
+           "k": "daire",
+           "x": 122,
+           "y": 108,
+           "w": 26,
+           "c": "#9aa0a8",
+           "o": 0.5
+          }
+         }
+        },
+        {
+         "b": "Bakmak için usta olmak gerekmez. Ayda bir, beş dakika. Bu kurs kaputu açmaktan yolda lastik değiştirmeye kadar **senin** yapabileceklerini anlatıyor.",
+         "a": {
+          "d": null,
+          "d2": null,
+          "a": {
+           "x": 160
+          },
+          "k": {
+           "k": "kisi",
+           "x": 360,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "t": "sen"
+          },
+          "t": {
+           "k": "tik",
+           "x": 360,
+           "y": 70,
+           "w": 16
+          }
+         }
+        },
+        {
+         "b": "Bir uyarı: tam elektrikli arabada motor yağı yoktur, turuncu kablolar **yüksek gerilim** taşır. Onlara dokunma. Lastik, fren ve cam suyu bölümleri ise herkes için.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 200,
+           "y": 236,
+           "c": "#5f9f68"
+          },
+          "o": {
+           "k": "cizgi",
+           "x": 300,
+           "y": 90,
+           "x2": 440,
+           "y2": 90,
+           "c": "#ff7a00",
+           "w": 12
+          },
+          "y": {
+           "k": "yazi",
+           "x": 370,
+           "y": 70,
+           "t": "turuncu kablo: dokunma",
+           "z1": 16,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kapağı kaldır, tanışalım",
+       "beats": [
+        {
+         "b": "Yukarıdan bakıyorsun; ön cam üst tarafta. Ortadaki büyük parça **motor**. Yerler arabadan arabaya değişir ama parçalar aynıdır.",
+         "a": {
+          "k": {
+           "k": "kaput",
+           "x": 240,
+           "y": 150,
+           "sec": "motor"
+          }
+         }
+        },
+        {
+         "b": "**Sarı yağ kapağı.** Motor yağı buradan konur. Üstünde yağdanlık resmi vardır.",
+         "a": {
+          "k": {
+           "sec": "kapak"
+          }
+         }
+        },
+        {
+         "b": "**Sarı halka**, yağ çubuğunun sapıdır. Yağın yeterli mi diye bununla bakılır. Bir araba için en değerli iki dakika.",
+         "a": {
+          "k": {
+           "sec": "cubuk"
+          }
+         }
+        },
+        {
+         "b": "**Soğutma suyu kabı.** İçindeki pembe, yeşil ya da mavi sıvı motoru soğutur. Kabın yanında MIN ve MAX çizgisi vardır. Sıcakken **asla açılmaz**.",
+         "a": {
+          "k": {
+           "sec": "su"
+          }
+         }
+        },
+        {
+         "b": "**Mavi kapak: cam suyu.** Sileceklerin fışkırttığı su. Yanlış sıvıyı yanlış kaba koymak pahalıya patlar; kapaktaki resme bak.",
+         "a": {
+          "k": {
+           "sec": "cam"
+          }
+         }
+        },
+        {
+         "b": "**Fren hidroliği.** Pedala bastığında gücü tekerleklere taşıyan sıvı. Düzeyi durup dururken düşüyorsa ya balata incelmiş ya da **kaçak** vardır.",
+         "a": {
+          "k": {
+           "sec": "fren"
+          }
+         }
+        },
+        {
+         "b": "**Akü** marş basarken elektriği verir. Kırmızı uç artı, siyah uç eksi. **Hava filtresi** ise motorun soluduğu havayı süzer.",
+         "a": {
+          "k": {
+           "sec": "aku"
+          }
+         }
+        },
+        {
+         "b": "Gerçeği de böyle: 1992 model bir Mini. Yerler farklı, kapak burada turuncu; ama aynı parçaları bulabiliyorsun.",
+         "g": "aba-motor",
+         "z": [
+          0.45,
+          0.4,
+          1.25
+         ],
+         "m": [
+          [
+           0.53,
+           0.38,
+           "yağ kapağı"
+          ],
+          [
+           0.235,
+           0.45,
+           "fren hidroliği"
+          ],
+          [
+           0.51,
+           0.2,
+           "hava filtresi"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Hangisine bakarsın?",
+       "a": {
+        "k": {
+         "k": "kaput",
+         "x": 240,
+         "y": 150
+        }
+       },
+       "yer": {
+        "kapak": [
+         202,
+         78,
+         "yağ kapağı",
+         26
+        ],
+        "cubuk": [
+         136,
+         134,
+         "yağ çubuğu",
+         26
+        ],
+        "aku": [
+         384,
+         85,
+         "akü",
+         38
+        ],
+        "su": [
+         389,
+         194,
+         "soğutma suyu kabı",
+         36
+        ],
+        "cam": [
+         75,
+         213,
+         "cam suyu",
+         34
+        ],
+        "fren": [
+         72,
+         72,
+         "fren hidroliği",
+         28
+        ],
+        "filtre": [
+         276,
+         239,
+         "hava filtresi",
+         30
+        ]
+       },
+       "d": [
+        {
+         "b": "Uzun yola çıkmadan önce motorda **yeterince yağ var mı** diye bakacaksın.",
+         "hedef": "cubuk",
+         "son": {
+          "k": {
+           "sec": "cubuk"
+          }
+         },
+         "ok": "Çubuk düzeyi gösterir. Kapak yalnız yağ koymak içindir.",
+         "yan": {
+          "kapak": "Kapağı açınca içeride düzey görünmez."
+         }
+        },
+        {
+         "b": "Çamurlu yolda önünü göremez oldun, silecek kuru kuru gidip geliyor.",
+         "a": {
+          "k": {
+           "sec": ""
+          }
+         },
+         "hedef": "cam",
+         "son": {
+          "k": {
+           "sec": "cam"
+          }
+         },
+         "ok": "Mavi kapak. Kışın içine **antifrizli** cam suyu konur, yoksa donar.",
+         "yan": {
+          "su": "Orası motorun soğutma suyu; cama gitmez."
+         }
+        },
+        {
+         "b": "Sıcaklık ibresi son günlerde hep biraz yüksek. Araba sabahtan beri duruyor, motor buz gibi.",
+         "a": {
+          "k": {
+           "sec": ""
+          }
+         },
+         "hedef": "su",
+         "son": {
+          "k": {
+           "sec": "su",
+           "su": 0.15
+          }
+         },
+         "ok": "Düzey MIN’in altında. Motor soğuk olduğu için güvenle bakabildin. Eksilen su bir yerden kaçıyor; servis görmeli.",
+         "yan": {
+          "cubuk": "Yağ da soğutur ama ibre önce soğutma suyunu anlatır."
+         }
+        },
+        {
+         "b": "Fren pedalı her hafta biraz daha **derine** iniyor.",
+         "a": {
+          "k": {
+           "sec": "",
+           "su": 0.6
+          }
+         },
+         "hedef": "fren",
+         "son": {
+          "k": {
+           "sec": "fren"
+          }
+         },
+         "ok": "Hidrolik azalmışsa ekleyip geçme; kaçak olabilir. Bu araba **servise çekiciyle** gider.",
+         "yan": {
+          "aku": "Fren pedalı elektrikle değil, sıvıyla çalışır."
+         }
+        }
+       ],
+       "ex": "Ayda bir dört şey: yağ, soğutma suyu, cam suyu, fren hidroliği."
+      },
+      {
+       "t": "mcq",
+       "q": "Benzinlikte dalgınlıkla cam suyunu fren hidroliği kabına döktün. Arabayı henüz çalıştırmadın. Ne yaparsın?",
+       "o": [
+        "Çalıştırmadan çekici çağırırım",
+        "Üstüne fren hidroliği ekleyip seyreltirim",
+        "Yavaş sürüp en yakın servise giderim"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Fren sıvısına su karışırsa ısınınca kaynar ve pedal boşa düşer. Pedala basılmadan sistem boşaltılırsa iş ucuza kapanır."
+      }
+     ]
+    },
+    {
+     "id": "yag",
+     "title": "Yağ: motorun kanı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yağ ne işe yarar?",
+       "beats": [
+        {
+         "b": "Motorun içinde metal, metalin yanından saniyede onlarca kez geçer. Araya giren incecik yağ tabakası olmasa parçalar birbirini **yer**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 300,
+           "h": 50,
+           "t": "metal",
+           "c": "#b9bfc7"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 190,
+           "w": 300,
+           "h": 50,
+           "t": "metal",
+           "c": "#b9bfc7"
+          },
+          "y": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 300,
+           "h": 26,
+           "c": "#d99a2b",
+           "cc": "#b5751c",
+           "t": "yağ"
+          },
+          "o": {
+           "k": "ok",
+           "x": 410,
+           "y": 190,
+           "x2": 450,
+           "y2": 190,
+           "c": "#c0392b",
+           "iki": 1
+          }
+         }
+        },
+        {
+         "b": "Yağ aynı zamanda ısıyı ve kiri taşır. Zamanla kararır ve görevini yapamaz olur. O yüzden belli aralıkla **değiştirilir**: genelde 10–15 bin kilometrede ya da yılda bir.",
+         "a": {
+          "y": {
+           "c": "#4a3215",
+           "tc": "#ffffff"
+          },
+          "o": null,
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 250,
+           "t": "siyahlaşması normal, eksilmesi değil",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Doğru yağ, kullanma kitapçığında yazar. **5W-30** gibi bir kod görürsün: soldaki sayı soğukta, sağdaki sıcakta ne kadar akıcı olduğunu anlatır. Küçük sayı daha akıcı.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 200,
+           "h": 130,
+           "t": "5W-30",
+           "z1": 36,
+           "c": "#e8b92c"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 120,
+           "y": 250,
+           "x2": 186,
+           "y2": 166,
+           "c": "#2f6fa3"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 104,
+           "y": 270,
+           "t": "soğukta",
+           "z1": 17,
+           "c": "#2f6fa3"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 370,
+           "y": 250,
+           "x2": 296,
+           "y2": 166,
+           "c": "#c0392b"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 384,
+           "y": 270,
+           "t": "sıcakta",
+           "z1": 17,
+           "c": "#c0392b"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Çubuk nasıl okunur?",
+       "beats": [
+        {
+         "b": "Arabayı **düz yere** çek, motoru durdur, birkaç dakika bekle. Yağ aşağı süzülsün.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 200,
+           "y": 236
+          },
+          "s": {
+           "k": "saat",
+           "x": 400,
+           "y": 110,
+           "s": 1.1
+          }
+         }
+        },
+        {
+         "b": "Çubuğu ilk çektiğinde bulaşıktır; yağ, motor çalışırken her yere sıçramıştır. Bezle **sil**.",
+         "a": {
+          "c": {
+           "k": "yagcubugu",
+           "x": 240,
+           "y": 140,
+           "kir": 1,
+           "t": "ilk çekiş: okunmaz"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Geri sok, bir daha çek. Şimdi yağın bittiği yere bak: **MIN ile MAX arasında** olmalı.",
+         "a": {
+          "c": {
+           "kir": 0,
+           "v": 0.6,
+           "t": "ikinci çekiş"
+          }
+         }
+        },
+        {
+         "b": "İki çizginin arası çoğu arabada yaklaşık **1 litredir**. Az az eklenir, çünkü fazlası da zararlıdır.",
+         "a": {
+          "c": {
+           "v": 0.95,
+           "t": "üst sınıra yakın: yeter"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "abcubuk",
+       "h": "Yağı ölç, gerekiyorsa ekle",
+       "b": "Şehirler arası yola çıkacaksın. Düzeyi iki çizginin **üst yarısına** getir, sonra kaputu kapat.",
+       "bas": -0.12,
+       "litre": 1,
+       "ex": "Yağ eksiliyorsa not al: her bin kilometrede bir litreye yaklaşan tüketim normal değildir."
+      },
+      {
+       "t": "tani",
+       "h": "Yağ sana ne söylüyor?",
+       "tur": [
+        {
+         "z": "Kapağın altı",
+         "b": "Yağ kapağını açtın. İçi **sütlü kahve** renginde, köpüklü bir maddeyle kaplı. Çubuktaki yağ da öyle.",
+         "a": {
+          "k": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 80,
+           "c": "#1d1d22"
+          },
+          "m": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 62,
+           "c": "#d9c3a0"
+          },
+          "n": {
+           "k": "daire",
+           "x": 215,
+           "y": 125,
+           "w": 14,
+           "c": "#eadcc4"
+          },
+          "n2": {
+           "k": "daire",
+           "x": 262,
+           "y": 160,
+           "w": 18,
+           "c": "#eadcc4"
+          }
+         },
+         "o": [
+          "Yağa soğutma suyu karışıyor",
+          "Yağ yeni değişmiş, rengi bu",
+          "Yanlış marka yağ konmuş"
+         ],
+         "ex": "Yağla su çırpılınca böyle köpürür. En kötü ihtimal silindir kapak contası. Araba çalıştırılmadan servise gider.",
+         "no": [
+          "",
+          "Yeni yağ bal rengidir ve berraktır.",
+          "Markalar farklı da olsa yağ sütlenmez."
+         ]
+        },
+        {
+         "z": "Park yeri",
+         "b": "Sabah arabanın altında avuç içi kadar **berrak, kokusuz** bir ıslaklık. Dün hava çok sıcaktı, klima açıktı.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 232
+          },
+          "d": {
+           "k": "kutu",
+           "x": 170,
+           "y": 254,
+           "w": 76,
+           "h": 14,
+           "c": "#8cc3ea",
+           "cc": "#5f9fd0"
+          }
+         },
+         "o": [
+          "Klimanın suyu, sorun değil",
+          "Soğutma suyu kaçırıyor",
+          "Fren hidroliği akıtıyor"
+         ],
+         "ex": "Klima havanın nemini suya çevirir ve yere damlatır. Soğutma suyu renkli ve tatlı kokuludur, hidrolik ise yağlı hissedilir.",
+         "no": [
+          "",
+          "O sıvı renkli olur ve tatlı kokar.",
+          "Hidrolik kaygan ve yağlıdır."
+         ]
+        },
+        {
+         "z": "Çubuk",
+         "b": "Yağ koyu kahverengi, neredeyse siyah. Düzey tam ortada. Son değişimden bu yana **3 bin** kilometre geçmiş.",
+         "a": {
+          "c": {
+           "k": "yagcubugu",
+           "x": 240,
+           "y": 140,
+           "v": 0.55,
+           "renk": "#33220f"
+          }
+         },
+         "o": [
+          "Normal, yola devam",
+          "Yağ hemen değişmeli",
+          "Motor yanmaya başlamış"
+         ],
+         "ex": "Yağ kiri üstünde topladığı için kararır; dizellerde ilk bin kilometrede bile siyahtır. Karar renge değil, **kilometreye ve düzeye** göre verilir.",
+         "no": [
+          "",
+          "Renk tek başına değişim nedeni değildir.",
+          "Kararma yağın işini yaptığını gösterir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "isik",
+     "title": "Işıklar konuşuyor",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Önce renge bak",
+       "beats": [
+        {
+         "b": "Kontağı açınca bütün ikaz ışıkları yanar, motor çalışınca söner. Bu bir **lamba sınavıdır**. Sönmeyen ya da yolda yanan ışık bir şey söylüyordur.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "lam": "yag motor"
+          }
+         }
+        },
+        {
+         "b": "**Kırmızı**: dur. Sürmeye devam edersen araba ya da sen zarar görürsün.",
+         "a": {
+          "a": {
+           "k": "lamba",
+           "x": 110,
+           "y": 130,
+           "tip": "yag",
+           "t": "yağ basıncı"
+          },
+          "b": {
+           "k": "lamba",
+           "x": 240,
+           "y": 130,
+           "tip": "hararet",
+           "t": "motor çok sıcak"
+          },
+          "c": {
+           "k": "lamba",
+           "x": 370,
+           "y": 130,
+           "tip": "fren",
+           "t": "fren"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Sarı**: araba yürür ama bir şey bozuk. Birkaç gün içinde baktır.",
+         "a": {
+          "a": {
+           "k": "lamba",
+           "x": 110,
+           "y": 130,
+           "tip": "motor",
+           "t": "motor arızası"
+          },
+          "b": {
+           "k": "lamba",
+           "x": 240,
+           "y": 130,
+           "tip": "abs",
+           "t": "ABS"
+          },
+          "c": {
+           "k": "lamba",
+           "x": 370,
+           "y": 130,
+           "tip": "lastik",
+           "t": "lastik basıncı"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir istisna: sarı motor ışığı **yanıp sönüyorsa** motor ateşlemeyi kaçırıyor demektir. Gazı bırak, çok yavaş git ya da dur; yoksa pahalı egzoz parçası yanar.",
+         "a": {
+          "a": {
+           "k": "lamba",
+           "x": 240,
+           "y": 130,
+           "tip": "motor",
+           "t": "yanıp sönüyor",
+           "yan": 1,
+           "s": 1.5
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "En çok yanlış anlaşılan ikisi",
+       "beats": [
+        {
+         "b": "**Yağdanlık** “yağ azaldı” demek değildir. “Yağ **basıncı yok**” demektir. Motor o anda yağsız dönüyor olabilir; dakikalar içinde kilitlenir.",
+         "a": {
+          "a": {
+           "k": "lamba",
+           "x": 130,
+           "y": 120,
+           "tip": "yag",
+           "s": 1.4
+          },
+          "o": {
+           "k": "ok",
+           "x": 210,
+           "y": 120,
+           "x2": 290,
+           "y2": 120
+          },
+          "y": {
+           "k": "yazi",
+           "x": 380,
+           "y": 126,
+           "t": "hemen durdur",
+           "z1": 18,
+           "c": "#c0392b"
+          }
+         }
+        },
+        {
+         "b": "**Akü** işareti çoğu zaman “akü bitti” değil, “**şarj olmuyor**” demektir. Araba aküdeki elektrikle yürür, bitince durur. Klima ve radyoyu kapat, en yakın servise git.",
+         "a": {
+          "a": {
+           "k": "lamba",
+           "x": 130,
+           "y": 120,
+           "tip": "aku",
+           "s": 1.4
+          },
+          "o": {
+           "k": "ok",
+           "x": 210,
+           "y": 120,
+           "x2": 290,
+           "y2": 120
+          },
+          "y": {
+           "k": "yazi",
+           "x": 382,
+           "y": 126,
+           "t": "yolun kısa",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Işık yandı. Ne yaparsın?",
+       "sabit": 1,
+       "tur": [
+        {
+         "z": "Otoyol, 110 km/sa",
+         "b": "Kırmızı yağdanlık yandı. Motorun sesi normal.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 110,
+           "lam": "yag"
+          }
+         },
+         "o": [
+          "Hemen güvenli yerde dur",
+          "Sakin sür, servise git",
+          "Bugün kendin bak"
+         ],
+         "d": 0,
+         "ex": "Sesin normal olması aldatır. Emniyet şeridine çek, motoru **kapat**, yağa bak. Düzey normalse bile çalıştırma; pompa bozulmuş olabilir."
+        },
+        {
+         "z": "Soğuk sabah",
+         "b": "Hava bir gecede 15 derece düştü. Sarı lastik ışığı yandı, lastikler gözle normal.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 30,
+           "lam": "lastik",
+           "isi": 0.2
+          }
+         },
+         "o": [
+          "Hemen güvenli yerde dur",
+          "Sakin sür, servise git",
+          "Bugün kendin bak"
+         ],
+         "d": 2,
+         "ex": "Soğukta hava büzülür, basınç düşer. İlk benzinlikte dört lastiği de ölç ve kapıdaki etikete göre tamamla."
+        },
+        {
+         "z": "Şehir içi",
+         "b": "Sarı motor ışığı sabit yanıyor. Araba normal çekiyor, ses yok.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 50,
+           "lam": "motor"
+          }
+         },
+         "o": [
+          "Hemen güvenli yerde dur",
+          "Sakin sür, servise git",
+          "Bugün kendin bak"
+         ],
+         "d": 1,
+         "ex": "Yüzlerce nedeni olabilir, gevşek yakıt kapağı bile. Servisteki cihaz arızanın kodunu okur. Acil değil ama unutma."
+        },
+        {
+         "z": "Yokuş aşağı",
+         "b": "Kırmızı fren ışığı yanıyor. El freni inik. Pedal yumuşak.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 60,
+           "lam": "fren"
+          }
+         },
+         "o": [
+          "Hemen güvenli yerde dur",
+          "Sakin sür, servise git",
+          "Bugün kendin bak"
+         ],
+         "d": 0,
+         "ex": "El freni inikse bu ışık hidrolik kaçağı demek olabilir. Vites küçülterek yavaşla, dur ve çekici çağır."
+        },
+        {
+         "z": "Gece, eve 8 km",
+         "b": "Kırmızı akü ışığı yandı. Motor çalışıyor, farlar açık.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 70,
+           "lam": "aku"
+          }
+         },
+         "o": [
+          "Hemen güvenli yerde dur",
+          "Sakin sür, servise git",
+          "Bugün kendin bak"
+         ],
+         "d": 1,
+         "ex": "Araba artık yalnız aküdeki elektrikle gidiyor. Klimayı, radyoyu, cam ısıtmasını kapat; motoru **stop ettirme**, bir daha çalışmayabilir."
+        }
+       ],
+       "ex": "Kırmızı dur, sarı baktır. Akü ışığı kırmızı olsa da sana kısa bir süre tanır."
+      },
+      {
+       "t": "karar",
+       "h": "Hararet",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Ağustos, uzun rampa",
+         "b": "İbre kırmızıya dayandı, kaputun kenarından buhar çıkıyor. Klima açık, arkada trafik var.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 40,
+           "isi": 1,
+           "lam": "hararet",
+           "yan": 1
+          }
+         },
+         "o": [
+          [
+           "Klimayı kapat, sağa çek, motoru durdur",
+           "Doğru. Sıcak motoru zorlamak silindir kapağını eğer. Kaputu buhar kesilince aç."
+          ],
+          [
+           "Tepeye kadar dayansın, 2 kilometre kaldı",
+           "İki kilometre, eğilen bir silindir kapağına yeter. Araba tepeye varmadan kendiliğinden durdu."
+          ]
+         ]
+        },
+        {
+         "z": "Emniyet şeridi",
+         "b": "Bagajda su var. Soğutma suyu kabı bomboş görünüyor. Kapağı elinle tuttun; sıcak.",
+         "a": {
+          "p": null,
+          "k": {
+           "k": "kaput",
+           "x": 240,
+           "y": 150,
+           "sec": "su",
+           "su": 0.05,
+           "buhar": 1
+          }
+         },
+         "o": [
+          [
+           "Kapağı aç, suyu doldur",
+           "Sistem basınçlı: kapak gevşer gevşemez **100 dereceyi aşan** su fışkırır. En sık el ve yüz yanığı böyle olur."
+          ],
+          [
+           "En az yarım saat bekle",
+           "Doğru. Kap elini yakmayacak hâle gelince, bezle tutup yavaşça çeyrek tur çevirirsin. Tıslama bitince açarsın."
+          ]
+         ]
+        },
+        {
+         "z": "45 dakika sonra",
+         "b": "Motor soğudu, kapağı açtın, su koydun. İbre normale döndü.",
+         "a": {
+          "k": {
+           "buhar": 0,
+           "su": 0.6
+          }
+         },
+         "o": [
+          [
+           "Düzeldi, tatile devam",
+           "Su bir yerden kaçmıştı, yine kaçar. Kırk kilometre sonra aynı yerdeydin, bu kez köy yolunda.",
+           "son",
+           "Aynı film"
+          ],
+          [
+           "En yakın servise kadar sakin git",
+           "Doğru. Koyduğun su bir çözüm değil, servise ulaşma süresidir. İbreyi izle, yükselirse yine dur.",
+           "son",
+           "Yolculuk kurtuldu"
+          ]
+         ]
+        }
+       ],
+       "ex": "Sıcak kapağı açma. Koyduğun su onarım değildir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Yolda kaldın",
+   "desc": "Boş akü ve patlak lastik.",
+   "lessons": [
+    {
+     "id": "aku",
+     "title": "Marş basmıyor",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Tık, tık, sonra sessizlik",
+       "beats": [
+        {
+         "b": "Anahtarı çevirdin ya da düğmeye bastın. Yalnız **tık tık** sesi geliyor, gösterge ışıkları sönükleşiyor. Akü boşalmış.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "lam": "aku",
+           "yan": 1
+          },
+          "b": {
+           "k": "balon",
+           "x": 240,
+           "y": 46,
+           "t": "tık… tık… tık…",
+           "z": 3
+          }
+         }
+        },
+        {
+         "b": "Akü soğukta zayıflar, dört beş yılda yaşlanır. Açık unutulmuş bir far ya da haftalarca kıpırdamayan bir araba da onu bitirir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 100,
+           "y": 130,
+           "w": 140,
+           "h": 80,
+           "t": "soğuk"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 120,
+           "h": 80,
+           "t": "yaş:\n4–5 yıl"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 385,
+           "y": 130,
+           "w": 150,
+           "h": 80,
+           "t": "açık kalan\nfar"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Işıklar **parlak** yanıyor ama marş hiç dönmüyorsa sorun büyük ihtimalle akü değildir. O zaman takviye işe yaramaz.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "lam": "yag motor"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "ışıklar güçlü: aküye takılma",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Komşudan elektrik almak",
+       "beats": [
+        {
+         "b": "Dolu aküyü boş aküye iki kalın kabloyla bağlarız: **kırmızı artıya, siyah eksiye**. İki araba birbirine değmez, ikisi de kapalıdır.",
+         "a": {
+          "t": {
+           "k": "takviye",
+           "x": 240,
+           "y": 140
+          }
+         }
+        },
+        {
+         "b": "Son siyah maşa boş akünün eksisine değil, uzaktaki **boyasız metale** takılır. Son bağlantıda küçük bir kıvılcım çıkar; akü ise yanıcı gaz salmış olabilir.",
+         "a": {
+          "t": {
+           "kab": 4
+          },
+          "h": {
+           "k": "halka",
+           "x": 130,
+           "y": 232,
+           "w": 30,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Bazı arabalarda akü bagajdadır ve kaputun altında takviye için ayrı uçlar bulunur. Hibrit ve elektrikliler **başkasına takviye vermemelidir**. Önce kitapçığa bak.",
+         "a": {
+          "h": null,
+          "t": {
+           "kab": 0
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "arabanın kitapçığı son sözü söyler",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Kabloları bağla",
+       "a": {
+        "t": {
+         "k": "takviye",
+         "x": 240,
+         "y": 140
+        }
+       },
+       "yer": {
+        "ba": [
+         56,
+         98,
+         "boş akünün artısı",
+         26
+        ],
+        "be": [
+         168,
+         98,
+         "boş akünün eksisi",
+         26
+        ],
+        "da": [
+         312,
+         98,
+         "dolu akünün artısı",
+         26
+        ],
+        "de": [
+         424,
+         98,
+         "dolu akünün eksisi",
+         26
+        ],
+        "me": [
+         84,
+         246,
+         "motorun metali",
+         40
+        ]
+       },
+       "d": [
+        {
+         "b": "İki araba da kapalı. Elinde **kırmızı** kablonun bir ucu var. Boş arabadan başla.",
+         "hedef": "ba",
+         "son": {
+          "t": {
+           "kab": 1
+          }
+         },
+         "ok": "Kırmızı, boş akünün artısında. Öbür ucu hiçbir metale değdirme.",
+         "yan": {
+          "be": "Orası eksi. Kırmızıyı eksiye takmak ters bağlamaktır; elektronik yanar.",
+          "da": "Dolu akü elektrikli; öbür ucun elinde sallanırken kıvılcım çıkarabilir. Önce boş taraf."
+         }
+        },
+        {
+         "b": "Kırmızı kablonun öbür ucu elinde.",
+         "hedef": "da",
+         "son": {
+          "t": {
+           "kab": 2
+          }
+         },
+         "ok": "İki artı birbirine bağlandı.",
+         "yan": {
+          "de": "Artıdan eksiye bağlarsan dolu aküyü kısa devre yaparsın."
+         }
+        },
+        {
+         "b": "Şimdi **siyah** kablo. İlk ucu dolu tarafta.",
+         "hedef": "de",
+         "son": {
+          "t": {
+           "kab": 3
+          }
+         },
+         "ok": "Siyah, dolu akünün eksisinde.",
+         "yan": {
+          "da": "İki kablo aynı uçta buluşursa kısa devre olur."
+         }
+        },
+        {
+         "b": "Son uç elinde. Bu bağlantıda **kıvılcım** çıkacak.",
+         "hedef": "me",
+         "son": {
+          "t": {
+           "kab": 4
+          }
+         },
+         "ok": "Kıvılcım aküden uzakta çıktı. Şimdi dolu arabayı çalıştır, birkaç dakika bekle, sonra seninkine marş bas.",
+         "yan": {
+          "be": "Kıvılcım tam akünün üstünde çıkar. Yayılan gaz tutuşabilir."
+         }
+        }
+       ],
+       "ex": "Çalışınca kablolar **ters sırayla** sökülür: önce metaldeki siyah. Sonra motoru durdurmadan en az yarım saat sür."
+      },
+      {
+       "t": "tani",
+       "h": "Ertesi sabah",
+       "tur": [
+        {
+         "b": "Takviyeyle çalıştı, bir saat yol yaptın. Ertesi sabah yine **tık tık**. Akü 6 yaşında.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 200,
+           "h": 100,
+           "t": "akü\n6 yaşında",
+           "z1": 22
+          }
+         },
+         "o": [
+          "Akü ömrünü doldurmuş",
+          "Yeterince sürmemişim",
+          "Marş motoru bozulmuş"
+         ],
+         "ex": "Bir saat yol sağlam bir aküyü marş basacak kadar doldurur. Dolmayan akü değiştirilir. Çoğu yerde akü testi ücretsizdir.",
+         "no": [
+          "",
+          "Bir saat yeterli olmalıydı.",
+          "Tık tık ve sönük ışık elektriğin az olduğunu gösterir; takviyeyle marş da dönmüştü."
+         ]
+        },
+        {
+         "b": "Akü **yeni**. Takviyeyle çalıştı ama yolda kırmızı akü ışığı yandı, farlar yavaş yavaş sönükleşti.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 50,
+           "lam": "aku"
+          }
+         },
+         "o": [
+          "Araba aküyü şarj etmiyor",
+          "Yeni akü arızalı çıkmış",
+          "Kablolar ters bağlanmıştı"
+         ],
+         "ex": "Motor çalışırken elektriği **alternatör** üretir ve aküyü doldurur. O durunca araba aküyü yer bitirir. Yeni akü almak bunu çözmez.",
+         "no": [
+          "",
+          "Işık “şarj yok” diyor; suçlu aküyü dolduran parça.",
+          "Ters bağlansaydı sigortalar hemen atardı."
+         ]
+        },
+        {
+         "b": "Işıklar pırıl pırıl, korna güçlü. Anahtarı çeviriyorsun: tek bir **tak** ve hiçbir şey. Takviye de işe yaramadı.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "lam": "yag motor"
+          }
+         },
+         "o": [
+          "Marş motoru ya da bağlantısı",
+          "Akü tamamen boş",
+          "Yakıt bitmiş"
+         ],
+         "ex": "Elektrik var ama motoru çeviren parça dönmüyor. Bu iş çekici ve servis ister.",
+         "no": [
+          "",
+          "Boş akü kornayı güçlü çaldıramaz.",
+          "Yakıt bitse marş yine döner, yalnız motor ateşlemez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "teker",
+     "title": "Lastik: yere değen tek yer",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dört avuç içi",
+       "beats": [
+        {
+         "b": "Koca arabayı yola bağlayan şey, her lastiğin yere değen **avuç içi kadar** kısmı. Fren de direksiyon da oradan geçer.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 236,
+           "s": 1.2
+          },
+          "h1": {
+           "k": "halka",
+           "x": 148,
+           "y": 219,
+           "w": 24,
+           "c": "#b85a00"
+          },
+          "h2": {
+           "k": "halka",
+           "x": 333,
+           "y": 219,
+           "w": 24,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Basıncı ayda bir, lastik **soğukken** ölç. Doğru değer sürücü kapısının kenarındaki ya da yakıt kapağının içindeki etikette yazar. Lastiğin yanındaki en yüksek değer değil.",
+         "a": {
+          "b": {
+           "k": "belge",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 170,
+           "t": "kapıdaki etiket",
+           "z1": 17
+          },
+          "y": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 190,
+           "h": 36,
+           "t": "ön 2,3   arka 2,1",
+           "cc": "#fffdf6",
+           "z1": 18
+          },
+          "y2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 176,
+           "w": 190,
+           "h": 36,
+           "t": "yüklü: 2,4   2,8",
+           "cc": "#fffdf6",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Dişler suyu dışarı atar. Yasal alt sınır **1,6 mm**. Oyukların dibindeki küçük çıkıntılar tam bu yüksekliktedir: diş onlarla aynı hizaya indiyse lastik bitmiştir.",
+         "a": {
+          "d": {
+           "k": "disizi",
+           "x": 240,
+           "y": 120,
+           "sol": 0.9,
+           "orta": 0.9,
+           "sag": 0.9
+          },
+          "o": {
+           "k": "ok",
+           "x": 120,
+           "y": 250,
+           "x2": 148,
+           "y2": 138,
+           "c": "#b85a00",
+           "ty": 70,
+           "tx": 20,
+           "t": "aşınma göstergesi"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Pratikte 3 milimetrenin altında ıslak yolda fren mesafesi belirgin uzar. Kış lastiğinde ise 4 milimetrenin altına düşmemek önerilir.",
+         "a": {
+          "o": null,
+          "d": {
+           "sol": 0.25,
+           "orta": 0.25,
+           "sag": 0.25
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Lastik neden böyle aşınmış?",
+       "tur": [
+        {
+         "z": "Kesit 1",
+         "b": "Dişlerin **ortası** bitmiş, kenarlar dolu.",
+         "a": {
+          "d": {
+           "k": "disizi",
+           "x": 240,
+           "y": 130,
+           "sol": 0.9,
+           "orta": 0.08,
+           "sag": 0.9
+          }
+         },
+         "o": [
+          "Basınç hep fazlaymış",
+          "Basınç hep azmış",
+          "Tekerlek eğri duruyormuş"
+         ],
+         "ex": "Fazla şişen lastik balon gibi ortasından basar.",
+         "no": [
+          "",
+          "Az basınçta lastik yayılır, kenarlar biter.",
+          "Eğri tekerlek tek kenarı yer."
+         ]
+        },
+        {
+         "z": "Kesit 2",
+         "b": "**İki kenar** da bitmiş, orta dolu.",
+         "a": {
+          "d": {
+           "k": "disizi",
+           "x": 240,
+           "y": 130,
+           "sol": 0.08,
+           "orta": 0.9,
+           "sag": 0.08
+          }
+         },
+         "o": [
+          "Basınç hep azmış",
+          "Basınç hep fazlaymış",
+          "Çok sert fren yapılmış"
+         ],
+         "ex": "İnik lastik iki kenarına yüklenir, ısınır ve yakıtı da artırır.",
+         "no": [
+          "",
+          "Fazla basınçta orta biterdi.",
+          "Sert fren bir noktayı düzleştirir, iki kenarı değil."
+         ]
+        },
+        {
+         "z": "Kesit 3",
+         "b": "Yalnız **iç kenar** bitmiş. Araba düz yolda hafifçe sağa çekiyor.",
+         "a": {
+          "d": {
+           "k": "disizi",
+           "x": 240,
+           "y": 130,
+           "sol": 0.08,
+           "orta": 0.75,
+           "sag": 0.95
+          }
+         },
+         "o": [
+          "Rot ayarı bozulmuş",
+          "Basınç hep azmış",
+          "Lastik ters takılmış"
+         ],
+         "ex": "**Rot ayarı** tekerleklerin yola paralel durmasıdır. Sert bir çukur bozabilir. Ayar yapılmadan takılan yeni lastik de aynı yerden yenir.",
+         "no": [
+          "",
+          "Az basınç iki kenarı birden bitirirdi.",
+          "Ters takmak tek kenarı eritmez, arabayı da çekmez."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yolda patladı",
+       "beats": [
+        {
+         "b": "Önce kendin güvende ol: düz ve sert bir yer, dörtlüler yanık, herkes bariyerin arkasında. Otoyolda şeridin dibindeysen lastiği **değiştirme**, yol yardımını çağır.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5,
+           "c": "#8a8f96"
+          },
+          "a": {
+           "k": "araba",
+           "x": 210,
+           "y": 226,
+           "c": "#b5483a"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 30,
+           "y": 200,
+           "x2": 450,
+           "y2": 200,
+           "w": 8,
+           "c": "#c9ced6",
+           "z": -1
+          },
+          "k": {
+           "k": "kisi",
+           "x": 400,
+           "y": 196,
+           "s": 0.88,
+           "c": "#e2b93b",
+           "z": -2
+          }
+         }
+        },
+        {
+         "b": "Her arabada **iki reflektör** bulunmalı: biri önde, biri arkada, arabadan en az **30’ar metre** uzağa ve 150 metreden görülecek yere.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5,
+           "c": "#8a8f96"
+          },
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 232,
+           "s": 0.7
+          },
+          "r1": {
+           "k": "yazi",
+           "x": 50,
+           "y": 232,
+           "t": "▲",
+           "z1": 30,
+           "c": "#c0392b"
+          },
+          "r2": {
+           "k": "yazi",
+           "x": 430,
+           "y": 232,
+           "t": "▲",
+           "z1": 30,
+           "c": "#c0392b"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 150,
+           "y": 150,
+           "x2": 60,
+           "y2": 150,
+           "iki": 1,
+           "t": "en az 30 m"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 330,
+           "y": 150,
+           "x2": 420,
+           "y2": 150,
+           "iki": 1,
+           "t": "en az 30 m"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bagajda stepne, kriko ve bijon anahtarı var mı, **bugün** bak. Birçok yeni arabada stepne yoktur, yerine tamir köpüğü ve küçük pompa gelir. Köpük yalnız tabandaki küçük delikte işe yarar.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 100,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "stepne"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "kriko"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 380,
+           "y": 130,
+           "w": 130,
+           "h": 80,
+           "t": "bijon\nanahtarı"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Lastiği değiştir",
+       "b": "Boş bir cepte, düz ve sert zemindesin. İşleri **doğru sırayla** yap.",
+       "a": {
+        "w": {
+         "k": "teker",
+         "x": 240,
+         "y": 170
+        }
+       },
+       "is": [
+        {
+         "t": "Dörtlüleri yak, el frenini çek",
+         "ok": "Araba artık kendiliğinden kaymaz.",
+         "a": {
+          "w": {
+           "t": "el freni çekili"
+          }
+         }
+        },
+        {
+         "t": "Reflektörleri yerleştir",
+         "ok": "Öndeki ve arkadaki sürücüler seni görüyor.",
+         "er": "Araba henüz sabit değil; önce el freni.",
+         "a": {
+          "w": {
+           "t": "reflektörler kondu"
+          }
+         }
+        },
+        {
+         "t": "Bijonları yarım tur gevşet",
+         "ok": "Teker yerdeyken dönmediği için gevşetmek kolay. Tamamen sökme.",
+         "er": "Önce kendini görünür yap ve arabayı sabitle.",
+         "a": {
+          "w": {
+           "bij": 1,
+           "t": "bijonlar gevşek"
+          }
+         }
+        },
+        {
+         "t": "Krikoyla arabayı kaldır",
+         "ok": "Kriko, kitapçıkta gösterilen noktaya kondu. Artık arabanın altına **hiçbir yerini** sokma.",
+         "er": "Teker havadayken bijona asılırsan teker döner ya da araba krikodan düşer. Önce yerde gevşet.",
+         "a": {
+          "w": {
+           "kri": 1,
+           "yuk": 1,
+           "t": "kriko"
+          }
+         }
+        },
+        {
+         "t": "Bijonları sök, tekeri çıkar",
+         "ok": "Bijonları cebine koy; çimde kaybolan bijon geri gelmez.",
+         "er": "Teker hâlâ arabanın yükünü taşıyor. Önce kaldır.",
+         "a": {
+          "w": {
+           "bij": 2,
+           "lst": "yok",
+           "t": "teker çıktı"
+          }
+         }
+        },
+        {
+         "t": "Stepneyi tak, bijonları elle sık",
+         "ok": "Elle takmak, dişlerin çapraz girmesini önler.",
+         "er": "Eski teker hâlâ yerinde.",
+         "a": {
+          "w": {
+           "lst": "yedek",
+           "bij": 1,
+           "t": "stepne takıldı"
+          }
+         }
+        },
+        {
+         "t": "Arabayı indir",
+         "ok": "Teker yere bastı, dönemez.",
+         "er": "Teker takılmadan inersen araba göbeğinin üstüne oturur.",
+         "a": {
+          "w": {
+           "yuk": 0,
+           "kri": 0,
+           "t": "yerde"
+          }
+         }
+        },
+        {
+         "t": "Bijonları çapraz sırayla iyice sık",
+         "ok": "Karşılıklı sıkmak tekeri düzgün oturtur.",
+         "er": "Havadaki tekere kuvvet uygularsan araba krikodan kayar. Önce indir.",
+         "a": {
+          "w": {
+           "bij": 0,
+           "t": "sıkıldı"
+          }
+         }
+        }
+       ],
+       "ex": "Elli kilometre sonra bijonları yeniden kontrol et. İnce, geçici stepnede sınır çoğunlukla **80 km/sa**’dir; üstünde yazar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Sorunu bul",
+   "desc": "Sesten arıza bulma ve usta ile konuşma.",
+   "lessons": [
+    {
+     "id": "ses",
+     "title": "Kulakla arıza bulmak",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ses ne zaman çıkıyor?",
+       "beats": [
+        {
+         "b": "Ustaya “bir ses var” demek, doktora “bir yerim ağrıyor” demek gibidir. Asıl ipucu sesin kendisi değil, **ne zaman** çıktığıdır.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "k": {
+           "k": "kisi",
+           "x": 130,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "balon",
+           "x": 150,
+           "y": 58,
+           "t": "Bir ses var…"
+          },
+          "u": {
+           "k": "kisi",
+           "x": 340,
+           "y": 235,
+           "s": 1.25,
+           "t": "usta",
+           "c": "#3b5a7a",
+           "sapka": "kasket",
+           "sc": "#22384f"
+          },
+          "b2": {
+           "k": "balon",
+           "x": 340,
+           "y": 58,
+           "t": "Ne zaman?"
+          }
+         }
+        },
+        {
+         "b": "Araba **dururken** çıkıyorsa motordan ya da ona bağlı kayışlardan gelir. Yalnız **yürürken** çıkıyorsa tekerlek tarafından.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 120,
+           "w": 190,
+           "h": 90,
+           "t": "dururken\n→ motor, kayış",
+           "c": "#fdf0d5",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 120,
+           "w": 190,
+           "h": 90,
+           "t": "yürürken\n→ tekerlek, aks",
+           "c": "#e3eef7",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yürürken çıkıyorsa üç şeyi dene: **hız**la mı artıyor, **dönerken** mi çıkıyor, **frende** mi? Her biri başka bir parçayı gösterir.",
+         "a": {
+          "c": {
+           "k": "kutu",
+           "x": 90,
+           "y": 230,
+           "w": 130,
+           "h": 50,
+           "t": "hız"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 240,
+           "y": 230,
+           "w": 130,
+           "h": 50,
+           "t": "dönüş"
+          },
+          "e": {
+           "k": "kutu",
+           "x": 390,
+           "y": 230,
+           "w": 130,
+           "h": 50,
+           "t": "fren"
+          }
+         }
+        },
+        {
+         "b": "Şimdi sürücü koltuğundasın. Dört durumda sesi dinle, suçluyu bul. Sesin kapalıysa altındaki yazı da ne duyduğunu anlatır.",
+         "a": {
+          "p": {
+           "k": "panel",
+           "x": 240,
+           "y": 150,
+           "hiz": 60
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "abses",
+       "h": "1. müşteri",
+       "b": "“Bir ciyaklama var ama sürerken geçiyor gibi.” Farklı durumları dene, sonra seç.",
+       "ar": "balata",
+       "o": [
+        "Fren balataları incelmiş",
+        "Motor kayışı eskimiş",
+        "Teker bilyası dağılıyor"
+       ],
+       "no": [
+        "Kayış, araba dururken de ses çıkarır. Boşta dinledin mi?",
+        "Bilya hızlanınca uğuldar, frende değil."
+       ],
+       "ex": "Çoğu balatada incelince diske sürtüp **ciyaklayan** küçük bir metal vardır: bilerek konmuş bir alarm. Ciyaklama hırıltıya dönerse metal metale sürtüyordur, hemen dur."
+      },
+      {
+       "t": "abses",
+       "h": "2. müşteri",
+       "b": "“Otoparktan çıkarken takırdıyor, yolda bir şeyi yok.”",
+       "ar": "aks",
+       "o": [
+        "Aks kafası aşınmış",
+        "Fren balataları incelmiş",
+        "Egzoz borusu gevşemiş"
+       ],
+       "no": [
+        "Frene basınca ses değişti mi?",
+        "Gevşek egzoz araba dururken de titrer."
+       ],
+       "ex": "**Aks** motorun gücünü tekerleğe taşır, ucundaki mafsal dönüşte zorlanır. Genelde önce toz lastiği yırtılır, içine kum girer. Yırtığı erken gören ucuza kurtulur."
+      },
+      {
+       "t": "abses",
+       "h": "3. müşteri",
+       "b": "“Lastikleri değiştirdim, yine de uçak gibi ses yapıyor.”",
+       "ar": "bilya",
+       "o": [
+        "Teker bilyası bozulmuş",
+        "Motor kayışı eskimiş",
+        "Aks kafası aşınmış"
+       ],
+       "no": [
+        "Araba dururken ses var mıydı?",
+        "Aks tam kırarken takırdar. Dönüşü dinledin mi?"
+       ],
+       "ex": "**Bilya** tekerleği döndüren yataktır. Uğultu hızla artar. Uzun süre sürülürse teker boşluk yapar; ertelenecek arıza değildir."
+      },
+      {
+       "t": "abses",
+       "h": "4. müşteri",
+       "b": "“Sabahları komşular uyanıyor.”",
+       "ar": "kayis",
+       "o": [
+        "Motor kayışı eskimiş",
+        "Fren balataları incelmiş",
+        "Marş motoru bozulmuş"
+       ],
+       "no": [
+        "Ses yalnız frende mi çıkıyor?",
+        "Marş motoru yalnız çalıştırırken döner; ses gaza basınca da var."
+       ],
+       "ex": "Bu **kayış** alternatörü, klimayı ve çoğu arabada su pompasını çevirir. Islak ve soğukta kayıp öter. Koparsa akü ışığı yanar, motor ısınır."
+      }
+     ]
+    },
+    {
+     "id": "usta",
+     "title": "Ustayla konuşmak",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ne zaman, ne değişir?",
+       "beats": [
+        {
+         "b": "Son sözü kullanma kitapçığı söyler. Genel bir fikir: **yağ ve filtresi** 10–15 bin kilometrede ya da yılda bir.",
+         "a": {
+          "z": {
+           "k": "cizgi",
+           "x": 30,
+           "y": 200,
+           "x2": 450,
+           "y2": 200
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 200,
+           "h": 30,
+           "w": 60,
+           "c": "#d99a2b",
+           "d": "yağ",
+           "t": "1 yıl"
+          }
+         }
+        },
+        {
+         "b": "**Fren hidroliği** iki yılda bir; havadan nem çeker ve zayıflar. **Soğutma suyu** çoğu arabada dört beş yılda bir.",
+         "a": {
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 200,
+           "h": 60,
+           "w": 60,
+           "c": "#8a919e",
+           "d": "hidrolik",
+           "t": "2 yıl"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 200,
+           "h": 130,
+           "w": 60,
+           "c": "#e58aa4",
+           "d": "soğutma",
+           "t": "4–5 yıl"
+          }
+         }
+        },
+        {
+         "b": "En pahalı unutkanlık **triger kayışı**. Motorun içindeki parçaları aynı anda döndürür. Koparsa parçalar birbirine çarpar, motor dağılır. Süresi modele göre değişir; kiminde zincir vardır, kayış yoktur.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 170,
+           "y": 140,
+           "w": 50,
+           "c": "#8a919e",
+           "t": "üst",
+           "z1": 16
+          },
+          "b": {
+           "k": "daire",
+           "x": 310,
+           "y": 140,
+           "w": 34,
+           "c": "#8a919e",
+           "t": "alt",
+           "z1": 16
+          },
+          "l1": {
+           "k": "cizgi",
+           "x": 170,
+           "y": 88,
+           "x2": 310,
+           "y2": 104,
+           "w": 8,
+           "c": "#1d1d22"
+          },
+          "l2": {
+           "k": "cizgi",
+           "x": 170,
+           "y": 192,
+           "x2": 310,
+           "y2": 176,
+           "w": 8,
+           "c": "#1d1d22"
+          },
+          "x": {
+           "k": "carpi",
+           "x": 240,
+           "y": 96,
+           "w": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İkinci el arabada “triger ne zaman değişti?” diye sor, **faturasını** iste. Fatura yoksa değişmemiş say.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "k": {
+           "k": "kisi",
+           "x": 130,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "balon",
+           "x": 150,
+           "y": 58,
+           "t": "Faturası var mı?"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 340,
+           "y": 235,
+           "s": 1.25,
+           "c": "#5a6a4a",
+           "yuz": "saskin",
+           "t": "satıcı"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Sanayide bir sabah",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "09.15",
+         "b": "Yalnız yağ değişimi için geldin. On dakika sonra usta: “Balatalar bitmiş, diskler gitmiş, **hepsi** değişecek.”",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 120,
+           "y": 236,
+           "s": 0.8
+          },
+          "u": {
+           "k": "kisi",
+           "x": 300,
+           "y": 235,
+           "s": 1.25,
+           "t": "usta",
+           "c": "#3b5a7a",
+           "sapka": "kasket",
+           "sc": "#22384f"
+          },
+          "b": {
+           "k": "balon",
+           "x": 300,
+           "y": 84,
+           "t": "Hepsi değişecek!"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 410,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "t": "sen"
+          }
+         },
+         "o": [
+          [
+           "Gösterir misiniz, birlikte bakalım",
+           "İyi usta sevinir. Tekerleği söktü: balata gerçekten 2 milimetre kalmış, ama disk düzgün."
+          ],
+          [
+           "Usta bilir, yapın gitsin",
+           "Belki haklıdır, belki değil. Görmediğin parçanın parasını ödedin."
+          ]
+         ]
+        },
+        {
+         "z": "09.30",
+         "b": "Balata değişecek. Usta iki fiyat söylüyor: **orijinal** ve onun yarısı fiyatına **yan sanayi**.",
+         "a": {
+          "b": {
+           "t": "Hangisi olsun?"
+          }
+         },
+         "o": [
+          [
+           "Yan sanayinin markasını sorarım",
+           "Yan sanayi kötü demek değildir; arabaya parça veren markalar da kutusunu ayrıca satar. Markasız olan fren için risktir."
+          ],
+          [
+           "En ucuzu neyse o",
+           "Markasız balata toz yaptı, ötmeye başladı, altı ay sonra bitti."
+          ]
+         ]
+        },
+        {
+         "z": "09.40",
+         "b": "İşe başlamak üzere. Elini cebine atıyorsun: toplam ne tutacak?",
+         "a": {
+          "b": {
+           "t": "Hallederiz abi."
+          }
+         },
+         "o": [
+          [
+           "Parça ve işçiliği yazılı isterim",
+           "Kâğıda yazdı. Yeni bir şey çıkarsa **seni arayacak**. Bu tek cümle kavgaların çoğunu önler."
+          ],
+          [
+           "Çıkışta konuşuruz",
+           "Çıkışta hesap tahminin iki katıydı ve parçalar çoktan takılmıştı."
+          ]
+         ]
+        },
+        {
+         "z": "12.00",
+         "b": "İş bitti. Anahtarı uzatıyor.",
+         "a": {
+          "b": {
+           "t": "Hayırlı olsun."
+          }
+         },
+         "o": [
+          [
+           "Eski parçaları ve faturayı isterim",
+           "Eski balatayı eline aldı: incecik. Fatura hem **garantin** hem de arabayı satarken geçmişin.",
+           "son",
+           "Bilinçli müşteri"
+          ],
+          [
+           "Teşekkür edip çıkarım",
+           "Üç ay sonra ses geri geldi. Fatura olmadığı için garanti de yoktu.",
+           "son",
+           "Bir dahaki sefere"
+          ]
+         ]
+        }
+       ],
+       "ex": "Dört cümle yeter: Gösterir misiniz? Markası ne? Yazar mısınız? Eski parçayı alabilir miyim?"
+      },
+      {
+       "t": "anlat",
+       "h": "Muayene günü",
+       "beats": [
+        {
+         "b": "Yeni özel otomobil ilk muayeneye **üç yıl** sonra, ardından **iki yılda bir** gider. Tarih ruhsatta yazar; geciken her ay için ek ücret alınır.",
+         "a": {
+          "z": {
+           "k": "cizgi",
+           "x": 40,
+           "y": 170,
+           "x2": 440,
+           "y2": 170,
+           "w": 5
+          },
+          "a": {
+           "k": "daire",
+           "x": 70,
+           "y": 170,
+           "w": 16,
+           "c": "#2f7d43"
+          },
+          "a1": {
+           "k": "yazi",
+           "x": 70,
+           "y": 216,
+           "t": "yeni",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "daire",
+           "x": 250,
+           "y": 170,
+           "w": 16,
+           "c": "#b85a00"
+          },
+          "b1": {
+           "k": "yazi",
+           "x": 250,
+           "y": 216,
+           "t": "3. yıl",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "daire",
+           "x": 370,
+           "y": 170,
+           "w": 16,
+           "c": "#b85a00"
+          },
+          "c1": {
+           "k": "yazi",
+           "x": 370,
+           "y": 216,
+           "t": "5. yıl",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Kalanların çoğu küçük şeylerden kalır: yanmayan bir **ampul**, bitmiş lastik, geçmiş egzoz ölçümü, eksik reflektör. Hepsini evde görebilirsin.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 236,
+           "s": 1.1
+          },
+          "h": {
+           "k": "halka",
+           "x": 362,
+           "y": 214,
+           "w": 20,
+           "c": "#c0392b"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 380,
+           "y": 176,
+           "t": "ampul",
+           "z1": 17,
+           "c": "#c0392b"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Gece bir duvara yanaş: kısa far, uzun far, sinyaller, fren lambası. Duvardaki yansıma tek başına bakmana yeter.",
+         "a": {
+          "g": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#2c3346"
+          },
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5,
+           "c": "#444c60"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 430,
+           "y": 150,
+           "w": 60,
+           "h": 180,
+           "c": "#6d7486",
+           "cc": "#6d7486",
+           "t": "duvar",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "araba",
+           "x": 200,
+           "y": 236,
+           "ters": 1
+          },
+          "l1": {
+           "k": "daire",
+           "x": 392,
+           "y": 204,
+           "w": 22,
+           "c": "#fff2b0",
+           "o": 0.7
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "120 bin kilometrede bir araba. Satıcı “bakımı yapıldı, evrakı kayboldu” diyor. İlk neye para ayırırsın?",
+       "o": [
+        "Triger kayışına",
+        "Yeni ampullere",
+        "Motor temizliğine"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Belgesi olmayan bakım, yapılmamış bakımdır. Bu motorda zincir varsa bile öğrenmeden para verme."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -42,7 +42,7 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 Bütün kurslarda yapılan: ödevler kaldırıldı.
 
 ### Yeni kurslar (kullanıcı seçimi, 22 Ara 2026)
-Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) · Arabanı tanı, bakımını yap (sırada) · İstanbul 1453 · Film nasıl çekilir · Soğuk Savaş · Evde tamirat · Roma'da bir hayat · Elektronik müzik ve DJ'lik · Mimariyi oku
+Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) · Arabanı tanı, bakımını yap (bitti, 22 Ara: `araba-bakimi`, src/mods/bakim.js; ortak adımlar `tani` ve `isle` _sahne.js’de) · İstanbul 1453 (sırada) · Film nasıl çekilir · Soğuk Savaş · Evde tamirat · Roma'da bir hayat · Elektronik müzik ve DJ'lik · Mimariyi oku
 
 ## Yeni kurs yazma akışı
 1. `docs/karne/<id>.md` ve kursun JSON'u okunur; iyi alıştırmalar `courses/uret/<id>.eski.json` içine alınır.

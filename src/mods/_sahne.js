@@ -147,3 +147,30 @@ R.dokun=s=>{let i=0,yan=0,wait=false,hl='',L=[],t0=0;cancelAnimationFrame(raf);c
     bar({fb:{ok:true,t:s.yer[q][2],x:fmt(d.ok)+(son&&s.ex?'<br><br>'+fmt(s.ex):'')},main:{l:son?'Devam':'Sonra?',on:son?next:()=>{i++;show();}}});};
   $('anc').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*480,Y=(e.clientY-r.top)/r.height*290;let b=null,m=1e9;for(const q in s.yer){const [a,d,,w]=s.yer[q],h=Math.hypot(a-X,d-Y);if(h<(w||34)+8&&h<m){m=h;b=q;}}if(b)tap(b);};
   s._auto=()=>{while(i<s.d.length-1){tap(s.d[i].hedef);i++;show();}tap(s.d[i].hedef);};show();raf=requestAnimationFrame(lp);};
+/* sounds a course can name: SES.key=(bus,t0)=>seconds */
+const SES={};
+const sesCal=k=>{if(!A()||!SES[k])return;const b=newBus2();return SES[k](b,ac.currentTime+0.05);};
+/* like newBus, but leaves the page's drawing loop running */
+function newBus2(){stopLoop();if(bus){try{bus.disconnect()}catch(e){}}bus=ac.createGain();bus.connect(ac.destination);return bus;}
+/* tani: look (or listen) and decide, several rounds. s.tur = [{z?, b, a?|g?|ses?, o:[…], d (index of the right one, 0), ex, no?:[why not, per option]}];
+   options are shuffled unless s.sabit. The picture stays while the answer is explained; son: actors added after the answer */
+R.tani=s=>{let i=0,sec=null;const c=[];s.tur.forEach(q=>{c.push({a:q.a||{},yeni:1});c.push({a:q.son||{}});});const L=sahneList(c);s.tur.forEach(q=>q.g&&imgGet(q.g));
+  const show=()=>{const q=s.tur[i],n=q.o.length,D=q.d||0,P=s.sabit?q.o.map((_,k)=>k):shuffle(q.o.map((_,k)=>k));let bitti=false,k=i*2;cancelAnimationFrame(raf);
+    stage.innerHTML=`<p class="kicker">${i+1} / ${s.tur.length}${q.z?' · '+esc(q.z):''}</p><h2 class="anh">${esc(s.h)}</h2>${q.g?`<figure class="gfig"><div class="gin" style="transform:none"><img src="${imgSrc(q.g)}" alt=""></div>${credit(q.g)}</figure>`:Object.keys(L[k]).length?'<div class="dofw anw"><canvas id="anc" width="480" height="290"></canvas></div>':''}<p class="ant" style="min-height:0">${fmt(q.b)}</p>${q.ses?'<div class="dfb tnses"><button class="toggle" id="tns">▶ Dinle</button></div>':''}<div class="opts">${P.map(j=>`<button class="opt" data-k="${j}">${esc(q.o[j])}</button>`).join('')}</div>`;stage.scrollTop=0;
+    const cv=$('anc');let t0=performance.now();if(cv){const lp=now=>{if($('anc')!==cv)return;raf=requestAnimationFrame(lp);const e=Math.max(0,(now-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,L,k,c,Math.min(1,e/0.9),e);};raf=requestAnimationFrame(lp);}
+    if(q.ses)$('tns').onclick=()=>sesCal(q.ses);
+    bar({main:{l:q.ses?'Dinle ve seç':'Seç',dis:true,on:()=>{}}});
+    sec=j=>{if(bitti)return;bitti=true;const ok=j===D,son=i===s.tur.length-1;if(q.son){k=i*2+1;t0=performance.now();}stage.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===D)b.classList.add('right');else if(+b.dataset.k===j)b.classList.add('wrong');});
+      cur.tot++;if(ok)cur.ok++;if(son){cur.done++;cur.xp+=20;}hit(ok);upd();bar({fb:{ok,t:ok?(q.t||'Doğru'):'Doğrusu: '+esc(q.o[D]),x:[!ok&&q.no&&q.no[j],q.ex,son&&s.ex].filter(Boolean).map(fmt).join('<br><br>')},main:{l:son?'Devam':'Sıradaki',on:son?next:()=>{i++;show();}}});};
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>sec(+b.dataset.k));};
+  s._auto=()=>sec(s.tur[i].d||0);show();};
+/* isle: do a job in the right order. s.a = first drawing, s.is = [{t:'what to do', a: changes after it, ok: what happened, er: why it is too early, g?: group — jobs with the same g may go in any order}] */
+R.isle=s=>{let n=0,yan=0,den=0;const c=[{a:s.a||{}}];let yap=[],kal=shuffle(s.is.map((_,k)=>k)),L=sahneList(c),k=0,t0=performance.now(),not='';cancelAnimationFrame(raf);
+  stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="dofw anw"><canvas id="anc" width="480" height="290" role="img" aria-label="${esc(s.h)}"></canvas></div><p class="ant" id="isn" style="min-height:0" aria-live="polite">${fmt(s.b)}</p><div class="opts" id="iso"></div>`;
+  const cv=$('anc'),lp=now=>{if($('anc')!==cv)return;raf=requestAnimationFrame(lp);const e=Math.max(0,(now-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,L,k,c,Math.min(1,e/0.9),e);};raf=requestAnimationFrame(lp);
+  const sira=()=>{const ilk=Math.min(...kal);return kal.filter(j=>j===ilk||(s.is[j].g!=null&&s.is[j].g===s.is[ilk].g));};
+  const ciz=()=>{const S=sira(),dg=kal.filter(j=>!S.includes(j)).slice(0,Math.max(0,4-S.length));$('iso').innerHTML=kal.filter(j=>S.includes(j)||dg.includes(j)).map(j=>`<button class="opt isb" data-k="${j}">${esc(s.is[j].t)}</button>`).join('');stage.querySelectorAll('.isb').forEach(b=>b.onclick=()=>bas(+b.dataset.k,b));};
+  const bas=(j,b)=>{const q=s.is[j];if(!sira().includes(j)){yan++;buzz();if(b)b.classList.add('wrong');$('isn').innerHTML='<b>Henüz değil.</b> '+fmt(q.er||'Önce yapılması gereken bir şey var.')+(yan%3===0?` Sıradaki: <b>${esc(s.is[sira()[0]].t)}</b>.`:'');return;}
+    yap.push(j);kal=kal.filter(q=>q!==j);c.push({a:q.a||{}});L=sahneList(c);k=c.length-1;t0=performance.now();ding(1);$('isn').innerHTML=fmt(q.ok||'Tamam.');ciz();bar({main:{l:`${yap.length} / ${s.is.length}`,dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});
+    if(!kal.length){cur.tot++;if(yan<2)cur.ok++;cur.done++;cur.xp+=25;upd();bar({fb:{ok:true,t:yan?`${yan} kez erken davrandın`:'Hatasız sıra',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});}};
+  s._auto=()=>{while(kal.length)bas(sira()[0]);};ciz();bar({main:{l:'Sıradaki işi seç',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
