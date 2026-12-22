@@ -1,5 +1,5 @@
 {
-const DATA=JSON.parse(document.getElementById('courses').textContent),CATS=DATA.cats,CAT=DATA.courses,LOADED={},BUNDLE={};
+const DATA=JSON.parse(document.getElementById('courses').textContent),CATS=DATA.cats,SHQ=(new URLSearchParams(location.search).get('kurs')||'').split(',').filter(Boolean),SHC=DATA.courses.filter(c=>SHQ.includes(c.id)),SHR=new URLSearchParams(location.search).has('kurs'),CAT=SHR?SHC:DATA.courses,LOADED={},BUNDLE={}; /* SHR: opened through a share link, only those courses exist (src/mods/paylas.js) */
 CAT.forEach(c=>{if(!c.theme)c.theme=(CATS.find(k=>k.id===c.cat)||{}).theme||'kirmizi';});
 let C=null,LS=[];
 const THEME={kirmizi:'#d9322a',turuncu:'#c9581a',mavi:'#2457d6',petrol:'#0f6b6b',kahve:'#7a4a24',yesil:'#2f7d32',mor:'#6a3fb5',pembe:'#c2306b',lacivert:'#1f3a8a'};
@@ -143,11 +143,11 @@ function renderLib(){
   const go=CAT.filter(c=>{const p=progOf(c);return (p.touched&&p.d<c.n)||p.due;});
   $('cont').innerHTML=go.length&&!q?`<h2 class="sh">Devam et</h2><div class="row2">${go.map(c=>card(c,true)).join('')}</div>`:'';
   const hit=CAT.filter(c=>!q||lower(c.title+' '+c.sub+' '+((CATS.find(k=>k.id===c.cat)||{}).name||'')).includes(q));
-  $('flag').innerHTML=(q?'':`<button class="feedgo" id="feedgo"><span class="fgi">⚡</span><b>Kısa bilgiler</b><span>${DATA.feed.n} kart · yukarı kaydırarak öğren</span></button>`)+
-    `<h2 class="sh">${q?'Sonuçlar':'Kurslar'}</h2>${hit.length?`<div class="amg">${hit.map(fcard).join('')}</div>`:`<p class="empty">“${esc(LF.q)}” için kurs bulunamadı.</p>`}`;
+  $('flag').innerHTML=(q||SHR?'':`<button class="feedgo" id="feedgo"><span class="fgi">⚡</span><b>Kısa bilgiler</b><span>${DATA.feed.n} kart · yukarı kaydırarak öğren</span></button>`)+
+    `<h2 class="sh">${q?'Sonuçlar':'Kurslar'}</h2>${hit.length?`<div class="amg">${hit.map(fcard).join('')}</div>`:`<p class="empty">${SHR?'Bu linkteki kurs artık yok.':`“${esc(LF.q)}” için kurs bulunamadı.`}</p>`}`;
   on('feedgo',()=>{location.hash='akis';});
   $('chips').innerHTML='';$('clist').innerHTML='';
-  $('libabout').textContent=`${CAT.length} kurs, ${nl} ders, ${DATA.feed.n} kısa bilgi. İlerlemen yalnızca bu cihazda saklanır.`;
+  $('libabout').textContent=`${CAT.length} kurs, ${nl} ders${SHR?'':`, ${DATA.feed.n} kısa bilgi`}. İlerlemen yalnızca bu cihazda saklanır.`;
   $('snd').textContent='Sesler: '+(SOUND?'açık':'kapalı');}
 
 /* short-facts feed: full-screen cards, swiped vertically; facts, guess questions and true/false */
@@ -197,12 +197,12 @@ function openCourse(c){C=c;LS=C.units.flatMap(u=>u.lessons);KEY='simplifier-'+C.
   $('heroArt').innerHTML='';if(HERO[C.hero]){$('heroArt').innerHTML=HERO[C.hero].html();HERO[C.hero].bind($('heroArt'));}else if(C.icon)$('heroArt').innerHTML=`<div class="hemo" aria-hidden="true">${esc(C.icon)}</div>`;
   $('lib').hidden=true;home();window.scrollTo(0,0);}
 function showLib(){$('feed').hidden=true;C=null;setTheme(null);document.title='Simplifier';$('home').hidden=true;$('lib').hidden=false;renderLib();}
-function route(){stopAll();cur=null;const id=decodeURIComponent(location.hash.slice(1)),m=CAT.find(x=>x.id===id);$('lesson').hidden=true;
-  if(id==='akis'){showFeed();return;}
+function route(){stopAll();cur=null;const hs=decodeURIComponent(location.hash.slice(1)),id=SHR&&CAT.length===1?CAT[0].id:hs,m=CAT.find(x=>x.id===id);$('lesson').hidden=true;
+  if(id==='akis'&&!SHR){showFeed();return;}
   $('feed').hidden=true;
   if(!m){showLib();window.scrollTo(0,0);return;}
   if(!LOADED[id]){$('lib').hidden=false;$('home').hidden=true;$('loadmsg').textContent=`“${m.title}” açılıyor…`;$('loadmsg').hidden=false;}
-  loadCourse(m).then(c=>{$('loadmsg').hidden=true;if(decodeURIComponent(location.hash.slice(1))===id)openCourse(c);})
+  loadCourse(m).then(c=>{$('loadmsg').hidden=true;if(decodeURIComponent(location.hash.slice(1))===hs)openCourse(c);})
     .catch(()=>{$('loadmsg').textContent=`“${m.title}” yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.`;});}
 
 /* lesson flow */
@@ -455,6 +455,6 @@ window.__simp={get cur(){return cur},get S(){return S},open(i,p){openLesson(i);i
 const start=()=>route();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 /* installable app (PWA): only where the page is served from its own site; inside a claude.ai artifact this quietly does nothing */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+if(!SHR&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 }
