@@ -1,0 +1,310 @@
+{
+ "kadro1": {
+  "t": "bnloop",
+  "q": "Birini sustur, ne kaybolduğunu dinle",
+  "b": "Grubu çal, sonra üyeleri sırayla sustur."
+ },
+ "kadro2": {
+  "t": "bnloop",
+  "q": "Kim gelmemiş?",
+  "b": "Dinle ve eksik işi bul. Kulaklıkla daha kolay.",
+  "miss": "bs",
+  "o": [
+   "Davul",
+   "Bas",
+   "Gitar",
+   "Melodi"
+  ],
+  "a": 1,
+  "ex": "Nabız, akor ve melodi yerinde ama altı boş. Basçısız gruplar bu yüzden ince duyulur; klavyecinin sol eli bu işi üstlenebilir."
+ },
+ "kadro4": {
+  "t": "bnloop",
+  "q": "Hangisinde bas geç kalıyor?",
+  "b": "İki kaydı da dinle. Basın davulla aynı anda gelip gelmediğine bak.",
+  "late": "B",
+  "o": [
+   "A",
+   "B"
+  ],
+  "a": 1,
+  "ex": "Aradaki fark saniyenin onda biri kadar. Prova kaydını dinlerken ilk bakacağın yer burası."
+ },
+ "ekipman1": {
+  "t": "bnkit",
+  "q": "İlk ayın listesi",
+  "b": "4 prova yapacaksınız, davulcunun seti yok; diğerleri enstrümanını getiriyor. Bütçe **12.000 ₺**. Gerekenlerin hepsini karşıla. (Fiyatlar örnek.)",
+  "goal": {
+   "budget": 12000,
+   "need": [
+    "yer",
+    "davul",
+    "pa",
+    "gamp",
+    "bamp",
+    "mik",
+    "kablo",
+    "kulak"
+   ]
+  },
+  "needNames": {
+   "yer": "Prova yeri",
+   "davul": "Davul",
+   "pa": "Ses sistemi",
+   "gamp": "Gitar amfisi",
+   "bamp": "Bas amfisi",
+   "mik": "Vokal mikrofonu",
+   "kablo": "Kablolar",
+   "kulak": "Kulak koruması"
+  },
+  "items": [
+   {
+    "n": "Prova stüdyosu, 4 × 3 saat",
+    "p": 6000,
+    "tags": [
+     "yer",
+     "davul",
+     "pa",
+     "gamp",
+     "bamp"
+    ],
+    "d": "Davul seti, ses sistemi, gitar ve bas amfisi içinde"
+   },
+   {
+    "n": "Garaj (ücretsiz)",
+    "p": 0,
+    "tags": [
+     "yer"
+    ],
+    "d": "Elektrik var; yalıtım ve ekipman yok"
+   },
+   {
+    "n": "İkinci el davul seti",
+    "p": 18000,
+    "tags": [
+     "davul"
+    ]
+   },
+   {
+    "n": "Gitar amfisi, 40 W",
+    "p": 8000,
+    "tags": [
+     "gamp"
+    ]
+   },
+   {
+    "n": "Bas amfisi, 100 W",
+    "p": 9500,
+    "tags": [
+     "bamp"
+    ]
+   },
+   {
+    "n": "Küçük ses sistemi (mikser + 2 hoparlör)",
+    "p": 15000,
+    "tags": [
+     "pa"
+    ]
+   },
+   {
+    "n": "Dinamik vokal mikrofonu",
+    "p": 2500,
+    "tags": [
+     "mik"
+    ],
+    "d": "Sahne ve prova için"
+   },
+   {
+    "n": "Kondenser stüdyo mikrofonu",
+    "p": 7000,
+    "tags": [
+     "mik"
+    ],
+    "d": "Kayıt stüdyosu için"
+   },
+   {
+    "n": "3 enstrüman kablosu",
+    "p": 1200,
+    "tags": [
+     "kablo"
+    ]
+   },
+   {
+    "n": "Müzisyen kulak tıkacı, 4 kişi",
+    "p": 2000,
+    "tags": [
+     "kulak"
+    ],
+    "d": "Sesi kısar ama tınıyı bozmaz"
+   }
+  ],
+  "why": "Davul, ses sistemi ve amfileri tek tek almak bütçeyi kat kat aşar. Kiralanan stüdyo bunları içerir; kendinize ait olması gereken küçük şeyler kalır.",
+  "ex": "Mikrofonu kişisel tutmak hijyen için de iyi. Stüdyo mikrofonları çok kişi kullanır.",
+  "sol": [
+   0,
+   6,
+   8,
+   9
+  ]
+ },
+ "ekipman5": {
+  "t": "estimate",
+  "q": "Prova odası 97 dB. Tıkaçsız güvenli süre kaç dakika?",
+  "min": 0,
+  "max": 240,
+  "step": 5,
+  "answer": 30,
+  "tol": 5,
+  "unit": "dk",
+  "ex": "85 → 97 arası 12 dB, yani dört kez yarıya: 8 saat → 4 → 2 → 1 → 30 dakika. 15 dB kısan bir tıkaç, 97’yi 82’ye indirir."
+ },
+ "prova1": {
+  "t": "estimate",
+  "q": "Şarkı 4 dakika, sorunlu geçiş 5 saniye. 20 dakikada yalnız geçişi döndürürsen, baştan çalmaya göre kaç kat fazla tekrar olur?",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "answer": 48,
+  "tol": 6,
+  "unit": "kat",
+  "ex": "Baştan çalarak 5 tekrar, döngüyle 240. Yani 48 kat."
+ },
+ "ses2": {
+  "t": "bnmix",
+  "q": "Sözler duyulmuyor",
+  "b": "Gitarcı amfisini 10’a açmış. Salon sınırı 104 dB. Vokal anlaşılsın, gitar ve bas da duyulsun.",
+  "st": {
+   "gt": 10,
+   "bs": 5,
+   "ky": 80,
+   "vo": 92,
+   "mon": 85
+  },
+  "goal": {
+   "clar": 1,
+   "max": 104,
+   "hear": [
+    "gt",
+    "bs",
+    "dr"
+   ]
+  },
+  "allow": [
+   "gt",
+   "vo"
+  ],
+  "tips": {
+   "fb": "Vokali daha fazla açamazsın. Başka bir şeyi kıs.",
+   "clar": "Vokal mi az, gitar mı çok? Sahnedeki amfiyi kısmayı dene.",
+   "hear": "Fazla kıstın: enstrüman da duyulmalı.",
+   "loud": "Salon çok yüksek: bir şeyi kıs."
+  },
+  "ex": "Küçük mekânda kural: önce sahne sesini kıs, sonra vokali aç. Gitarcı kendini duyamıyorsa amfiyi kulağına çevirir ya da yükseltir; sesini açmaz.",
+  "sol": {
+   "gt": 4,
+   "vo": 95
+  }
+ },
+ "ses3": {
+  "t": "bnmix",
+  "q": "Solist kendini duyamıyor",
+  "b": "Solist “monitörü aç” diyor. Monitör mikrofonun yanında duruyor.",
+  "st": {
+   "gt": 5,
+   "bs": 5,
+   "ky": 80,
+   "vo": 98,
+   "mon": 92
+  },
+  "goal": {
+   "clar": 1,
+   "mon": 0,
+   "max": 104
+  },
+  "allow": [
+   "mon",
+   "wedge"
+  ],
+  "tips": {
+   "fb": "Monitör mikrofonun önünde ses veriyor. Mikrofonun duymadığı bir yer var mı?",
+   "mon": "Solist hâlâ kendini duymuyor."
+  },
+  "ex": "Sahne mikrofonları kalp şeklinde (kardioid) duyar: önü hassas, arkası sağır. Monitörü tam arkaya koyunca çok daha fazla açabilirsin. Süperkardioid mikrofonlarda en sağır nokta tam arka değil, yaklaşık 120–130°; monitör iki yana açılı konur.",
+  "sol": {
+   "mon": 100,
+   "wedge": "back"
+  }
+ },
+ "ses4": {
+  "t": "bnmix",
+  "q": "Tam sound check",
+  "b": "Mekânın ses sınırı 100 dB, komşular var. Davulcu çok sert çalıyor. Her şey duyulsun, vokal net olsun, solist kendini duysun.",
+  "st": {
+   "gt": 9,
+   "bs": 8,
+   "ky": 78,
+   "vo": 90,
+   "mon": 88,
+   "drum": 100
+  },
+  "goal": {
+   "clar": 1,
+   "mon": 0,
+   "max": 100,
+   "hear": [
+    "gt",
+    "bs",
+    "ky",
+    "dr"
+   ]
+  },
+  "allow": [
+   "rods",
+   "gt",
+   "bs",
+   "ky",
+   "vo",
+   "mon",
+   "wedge"
+  ],
+  "tips": {
+   "loud": "Davul tek başına 100 dB. Davulcunun elinde ne var?",
+   "fb": "Ötüyor: vokal ya da monitör sınırı aştı.",
+   "clar": "Vokal enstrümanların altında kaldı.",
+   "mon": "Solist kendini duymuyor.",
+   "hear": "Bir enstrüman kayboldu."
+  },
+  "ex": "Rods baget (çubuk demeti) davulu birkaç dB kısar, ne kadar kıstığı çalışa göre değişir: küçük mekânın en ucuz ses çözümü.",
+  "sol": {
+   "rods": true,
+   "gt": 4,
+   "bs": 5,
+   "ky": 88.5,
+   "vo": 95,
+   "mon": 100,
+   "wedge": "back"
+  }
+ },
+ "para2": {
+  "t": "estimate",
+  "q": "Kapı anlaşması: bilet 300 ₺. Mekân ilk 50 bileti alıyor, sonrasının %70’i grubun. 120 kişi geldi. Grup kaç ₺ alır?",
+  "min": 0,
+  "max": 40000,
+  "step": 100,
+  "answer": 14700,
+  "tol": 300,
+  "unit": "₺",
+  "ex": "(120 − 50) × 300 × 0,7 = 14.700 ₺. İlk 50 kişi mekânın masrafını karşılıyor."
+ },
+ "para5": {
+  "t": "estimate",
+  "q": "Kapı anlaşması, 10.000 ₺ sabit ücreti kaç kişiden sonra geçer?",
+  "min": 50,
+  "max": 200,
+  "step": 1,
+  "answer": 98,
+  "tol": 4,
+  "unit": "kişi",
+  "ex": "Fazladan her kişi 300 × 0,7 = 210 ₺ getirir. 10.000 ÷ 210 ≈ 48; ilk 50 kişiyle birlikte 98. Teklif gelince ilk hesaplanacak sayı bu."
+ }
+}

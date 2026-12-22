@@ -101,3 +101,38 @@ R.bnloop=function(s){const id=++BNSID;let pl=null;const K=['dr','bs','gt','vo'];
   s._skip=()=>{stage.querySelectorAll('.bnpp button').forEach(b=>b.click());};
   bar({main:{l:'Dördünü de sustur',dis:true,on:()=>{}},alt:{l:'Şimdilik geç',on:pass}});};
 HERO.band={html:()=>`<div class="hbn">${bnStage(bnState({rods:false}))}</div>`,bind:()=>{}};
+/* bnduzen: arrange a song. Rows = players, columns = sections; the learner switches players on and off, listens to the whole
+   arrangement, then the rules answer (bnDuz): someone sings, the chorus is fuller than the verse, the second verse brings something new,
+   the last chorus is the fullest. g = {dr:[0|1,…],…}                                                                         */
+/*BDCORE*/
+const BDE={dr:3,bs:2,gt:2,vo:1};
+function bnDuz(g){const E=[0,1,2,3].map(i=>Object.keys(BDE).reduce((a,k)=>a+(g[k][i]?BDE[k]:0),0));
+  if([0,1,2,3].some(i=>!g.vo[i]))return 'Bir bölümde kimse söylemiyor: dinleyen şarkıyı kaybediyor.';
+  if(E[1]<=E[0])return 'Nakarat, dizeden daha dolu değil. Patlaması gereken yer aynı kaldı.';
+  if(E[1]-E[0]<3)return 'Nakarat biraz büyüdü ama fark zor duyuluyor. Dizeden bir kişiyi daha çek.';
+  if(Object.keys(BDE).every(k=>!!g[k][0]===!!g[k][2]))return 'İkinci dize birincinin aynısı. Dinleyen “bunu duymuştum” der; yeni biri girsin ya da çıksın.';
+  if(E[2]>=E[1])return 'İkinci dize nakarat kadar dolu: ondan sonraki nakarat artık patlamıyor.';
+  if(E[3]<8)return 'Son nakarat en dolu yer olmalı: herkes çalsın.';return null;}
+/*BDCORE-END*/
+R.bnduzen=s=>{const id=++BNSID,K=['dr','bs','gt','vo'],B=['1. dize','Nakarat','2. dize','Son nakarat'],g={};K.forEach(k=>g[k]=(s.bas&&s.bas[k]||[1,1,1,1]).slice());let pl=null,tm=[],tries=0,won=false,dinledi=false;
+  stage.innerHTML=`<h2>${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p><div class="bdg" id="bdg"></div><button class="drl" id="bdp">▶ Baştan sona dinle</button><p class="note" id="bdn">Kutulara dokun: dolu olan çalar.</p>`;
+  const draw=a=>{$('bdg').innerHTML=`<i></i>${B.map((b,i)=>`<b class="${a===i?'on':''}">${b}</b>`).join('')}`+K.map(k=>`<span>${BNW[k][0]} ${BNW[k][1]}</span>${B.map((b,i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${!!g[k][i]}" aria-label="${BNW[k][1]}, ${b}" class="${a===i?'on':''}"></button>`).join('')}`).join('');
+    $('bdg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(won)return;const k=b.dataset.k,i=+b.dataset.i;g[k][i]=g[k][i]?0:1;dur();dinledi=false;draw();norm();});};
+  const dur=()=>{tm.forEach(clearTimeout);tm=[];if(pl){pl.stop();pl=null;}if($('bdp'))$('bdp').textContent='▶ Baştan sona dinle';};
+  const cal=()=>{if(pl){dur();draw();return;}const m={};K.forEach(k=>m[k]=!g[k][0]);pl=bnPlay($('bdp'),m);dinledi=true;$('bdp').textContent='■ Durdur';draw(0);norm();for(let i=1;i<=4;i++)tm.push(setTimeout(()=>{if(BNSID!==id||!$('bdg'))return;if(i===4){dur();draw();return;}K.forEach(k=>pl&&pl.set(k,!g[k][i]));draw(i);},i*4615));};
+  $('bdp').onclick=cal;
+  const chk=()=>{dur();draw();tries++;const f=bnDuz(g);if(!f){won=true;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(true);upd();bar({fb:{ok:true,t:'Şarkı nefes alıyor',x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}
+    if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:'Kaydı dinlediniz',x:esc(f)},alt:tries>=4?{l:'Şimdilik geç',on:pass}:null,main:{l:'Yeniden dene',on:chk}});};
+  const norm=()=>bar({main:{l:dinledi?'Düzen bu':'Önce dinle',dis:!dinledi,on:chk}});draw();norm();
+  s._auto=()=>{K.forEach(k=>g[k]=s.sol[k].slice());chk();};};
+/* calgi: a player with the instrument n: davul|bas|gitar|vokal|klavye; sus 1 = silent (grey), c shirt */
+ACT.calgi=(x,a)=>{const n=a.n,T=a.T||0,q=a.sus?0:Math.sin(T*7+(a.x||0)),c=a.sus?'#b8bcc2':a.c||'#3f6fa8';x.save();if(a.sus)x.globalAlpha*=0.45;
+  if(n==='davul'){ACT.kisi(x,{c,ten:a.ten,uzun:a.uzun,sac:a.sac});aE(x,'#d9a033',-38,-70+q*2,17,4);aL(x,'#8a8f96',2,[[-38,-68],[-38,0]]);aE(x,'#a3241c',0,-22,25,23);aE(x,'#f6eee7',0,-22,19,17);aR(x,20,-46,26,18,3,'#a3241c');aR(x,20,-48,26,4,2,'#f6eee7');aL(x,'#c9a06a',3,[[14,-48],[32,-56+q*7]]);aL(x,'#c9a06a',3,[[-14,-48],[-32,-66-q*6]]);}
+  else{ACT.kisi(x,{c,ten:a.ten,uzun:a.uzun,sac:a.sac,kad:a.kad,yuz:n==='vokal'&&q>0?'saskin':a.yuz});
+    if(n==='vokal'){aL(x,'#33353d',3,[[12,0],[12,-82]]);aE(x,'#33353d',10,-85,5,6);}
+    else if(n==='klavye'){aR(x,-34,-48,68,9,2,'#23262c');for(let i=0;i<11;i++)aR(x,-31+i*5.8,-47,5,6,0,'#fff');aL(x,'#5a6069',3,[[-24,-39],[20,0]]);aL(x,'#5a6069',3,[[24,-39],[-20,0]]);}
+    else{x.save();x.rotate(-0.32);const L=n==='bas'?72:58;aR(x,0,-46,L,5,2,'#5a3a1e');aE(x,n==='bas'?'#2f5d8a':'#c0562c',-4,-42,17,12);aE(x,'#1d1d22',-4,-42,4);aR(x,L-3,-49,11,9,2,'#3a2416');x.restore();aE(x,SKIN[a.ten]||SKIN.a,12+q*3,-48,4);}}
+  if(!a.sus&&a.nota!==0)for(let i=0;i<2;i++){const u=(T*0.6+i*0.5)%1;x.globalAlpha=(a.O??1)*(1-u);aT(x,'♪',22+i*12+u*8,-104-u*24,17,'#b85a00');}x.restore();if(a.t)aT(x,a.t,0,19,a.z1||15);};
+/* amfi: a speaker cabinet, dalga 0..1 sound waves · kalp: a cardioid microphone, w = reach in front */
+ACT.amfi=(x,a)=>{aR(x,-24,-52,48,52,4,'#2b2e34');aR(x,-20,-40,40,36,3,'#4a4f56');aE(x,'#23262c',0,-22,14);aE(x,'#5a6069',0,-22,5);aR(x,-20,-49,40,6,1,'#c9a24a');const d=a.dalga||0;for(let i=0;i<4;i++){const u=((a.T||0)*0.9+i/4)%1;x.save();x.globalAlpha=(a.O??1)*(1-u)*d;x.strokeStyle='#e07b00';x.lineWidth=4;x.beginPath();x.arc(20,-22,12+u*70,-0.7,0.7);x.stroke();x.restore();}if(a.t)aT(x,a.t,0,19,14);};
+ACT.kalp=(x,a)=>{x.beginPath();for(let i=0;i<=60;i++){const g=i/60*Math.PI*2,r=(a.w||90)*(0.5+0.5*Math.cos(g));x[i?'lineTo':'moveTo'](r*Math.cos(g-Math.PI/2),r*Math.sin(g-Math.PI/2));}x.fillStyle='rgba(224,123,0,.25)';x.fill();x.strokeStyle='#e07b00';x.lineWidth=3;x.stroke();aR(x,-5,0,10,34,4,'#33353d');aE(x,'#8a8f96',0,-3,9);};

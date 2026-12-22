@@ -1,7 +1,7 @@
 {
  "id": "muzik-grubu",
  "title": "Müzik grubu kurmak",
- "sub": "Kadroyu topla, bütçeyle ekipmanı çıkar, provayı verimli geçir. Küçük bir mekânda sesi kendin dengele: vokal duyulsun, mikrofon ötmesin. Konser parasını ve şarkı haklarını baştan konuş.",
+ "sub": "Dört arkadaş, bir garaj, ilk konser. Kimin eksik olduğunu kulağınla bul, şarkıyı düzenle, küçük barda sesi kur, sahnede kablo kopunca karar ver.",
  "cat": "muzik",
  "icon": "🎸",
  "theme": "mor",
@@ -9,121 +9,334 @@
  "flag": true,
  "review": [
   {
-   "k": "Kadro",
-   "v": "Yetenek kadar düzen: provaya gelen, aynı müziği seven insanlar. Davul + bas = grubun omurgası."
+   "k": "Dört iş",
+   "v": "Davul zaman, bas zemin, gitar ya da klavye renk, vokal melodi."
   },
   {
-   "k": "Ekipman",
-   "v": "Başta prova stüdyosu kirala. Kendi mikrofonun, kabloların ve kulak tıkacın olsun."
+   "k": "Sıkı duyulan grup",
+   "v": "Davulcunun ayağı ile bas aynı anda iner."
   },
   {
-   "k": "Prova",
-   "v": "Dağılan yeri ayrı ve yavaş çalış; provayı telefonla kaydet."
+   "k": "Nakarat patlamıyor",
+   "v": "Öncesinde boşluk yok: dizede birilerini sustur."
   },
   {
-   "k": "Sahne sesi",
-   "v": "Vokali açmak yerine sahnedeki amfileri kıs. Monitörü mikrofonun arkasına koy."
+   "k": "Dağılan geçiş",
+   "v": "Baştan çalma; yalnız o beş saniyeyi yavaş döndür."
   },
   {
-   "k": "Para",
-   "v": "Kapı anlaşmasını hesapla; masraf çıktıktan sonra eşit bölün. Anlaşmayı yazıya dökün."
+   "k": "97 dB’lik prova odası",
+   "v": "Tıkaçsız güvenli süre yarım saat. Her 3 dB süreyi yarıya indirir."
   },
   {
-   "k": "Haklar",
-   "v": "Şarkıyı kim yazdıysa onun; paylaşımı en başta konuşun."
+   "k": "Sözler duyulmuyor",
+   "v": "Önce sahnedeki amfiyi kıs, sonra vokali aç."
+  },
+  {
+   "k": "Monitör nereye?",
+   "v": "Mikrofonun arkasına: orası sağır."
+  },
+  {
+   "k": "Sabit mi, kapı mı?",
+   "v": "Seyirciyi bilmiyorsan sabit. “Geliriz” diyenlerin yarısını say."
+  },
+  {
+   "k": "Setlist",
+   "v": "Sağlam ve hızlı başla, yeniyi ortaya, en iyiyi sona koy."
+  },
+  {
+   "k": "Eser ve kayıt",
+   "v": "Eser yazanın, kayıt çalanın ve yaptıranın. Payı para gelmeden yazın."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Kurulum",
-   "desc": "Kadro, ekipman, prova",
+   "title": "Bölüm 1: Birlikte çalmak",
+   "desc": "Kim ne yapar, kim nerede susar",
    "lessons": [
     {
      "id": "kadro",
-     "title": "Kim ne iş yapar?",
+     "title": "Grup ne zaman grup olur?",
      "tag": "Yap",
-     "mins": 7,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Dört iş",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🥁",
-          "t": "Davul",
-          "s": "zamanı tutar"
-         },
-         {
-          "e": "🎸",
-          "t": "Bas",
-          "s": "davulla akorlar arasında zemin"
-         },
-         {
-          "e": "🎶",
-          "t": "Gitar",
-          "s": "akorlar: şarkının rengi (klavye de olabilir)"
-         },
-         {
-          "e": "🎤",
-          "t": "Vokal",
-          "s": "melodiyi taşır"
+       "t": "anlat",
+       "h": "Kırık Saat",
+       "beats": [
+        {
+         "b": "Dört arkadaş, bir garaj. Davulda **Deniz**, basta **Kerem**, gitarda **Can**, vokalde **Ece**. Grubun adı Kırık Saat. Onlarla ilk provadan ilk konsere gideceğiz.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "t": "Deniz"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#7a5a7a",
+           "t": "Kerem"
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "t": "Can"
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "t": "Ece"
+          }
          }
-        ]
-       },
-       "b": "Bir grupta enstrümandan önce **iş** vardır. Bir iş boş kalırsa kaç enstrüman olursa olsun eksik duyulur."
+        },
+        {
+         "b": "Hepsi evde iyi çalıyor. İlk şarkıyı birlikte çaldılar: karmakarışık. İyi çalmak ile **birlikte** çalmak ayrı şeyler.",
+         "a": {
+          "d": {
+           "an": "titre"
+          },
+          "b": {
+           "an": "titre"
+          },
+          "g": {
+           "an": "titre"
+          },
+          "v": {
+           "an": "titre"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "?!",
+           "z1": 44,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Çünkü bir grupta herkesin çaldığı şeyden önce bir **işi** vardır. İşini bilen susmayı da bilir.",
+         "a": {
+          "d": {
+           "an": ""
+          },
+          "b": {
+           "an": ""
+          },
+          "g": {
+           "an": ""
+          },
+          "v": {
+           "an": ""
+          },
+          "y": null
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dört iş",
+       "beats": [
+        {
+         "b": "**Davul** zamanı tutar. Herkes onun vuruşuna yaslanır.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "t": "zaman"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#7a5a7a",
+           "sus": 1
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "sus": 1
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "sus": 1
+          }
+         }
+        },
+        {
+         "b": "**Bas**, davulla şarkının arasındaki zemindir. Çoğu kişi duyduğunu fark etmez, **yokluğunu** hemen fark eder.",
+         "a": {
+          "b": {
+           "sus": 0,
+           "t": "zemin"
+          }
+         }
+        },
+        {
+         "b": "**Gitar** akorları çalar: şarkının rengi, üzgün mü neşeli mi olduğu. Bu işi klavye de yapabilir.",
+         "a": {
+          "g": {
+           "sus": 0,
+           "t": "renk"
+          }
+         }
+        },
+        {
+         "b": "**Vokal** melodiyi taşır. İnsanların eve giderken mırıldandığı odur.",
+         "a": {
+          "v": {
+           "sus": 0,
+           "t": "melodi"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "bnloop",
-       "q": "Birini sustur, ne kaybolduğunu dinle",
-       "b": "Grubu çal, sonra üyeleri sırayla sustur."
+       "q": "Birini sustur",
+       "b": "Sesi aç, grubu çal. Sonra her birini sustur ve **neyin kaybolduğunu** dinle."
       },
       {
        "t": "bnloop",
-       "q": "Kim gelmemiş?",
-       "b": "Dinle ve eksik işi bul. Kulaklıkla daha kolay.",
+       "q": "Bugün kim gelmemiş?",
+       "b": "Prova başladı ama biri yok. Dinle, bul. Kulaklıkla daha kolay.",
        "miss": "bs",
        "o": [
         "Davul",
         "Bas",
         "Gitar",
-        "Melodi"
+        "Vokal"
        ],
        "a": 1,
        "ex": "Nabız, akor ve melodi yerinde ama altı boş. Basçısız gruplar bu yüzden ince duyulur; klavyecinin sol eli bu işi üstlenebilir."
       },
       {
-       "t": "info",
-       "h": "Davul ve bas kilitlenir",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔒",
-         "t": "Aynı anda",
-         "items": [
-          "Sıkı, tek bir ses"
-         ],
-         "tone": "good"
+       "t": "anlat",
+       "h": "Davulla bas kilitlenir",
+       "beats": [
+        {
+         "b": "Bir grubun “sıkı” duyulmasının sırrı çoğu zaman davulla bastadır. Davulcunun **ayağı** ile basçının **parmağı** aynı anda inerse iki ses tek bir yumruk olur.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 210,
+           "h": 110,
+           "w": 26,
+           "c": "#5a6a42"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 180,
+           "y": 210,
+           "h": 110,
+           "w": 26,
+           "c": "#7a5a7a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 320,
+           "y": 210,
+           "h": 110,
+           "w": 26,
+           "c": "#5a6a42"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 350,
+           "y": 210,
+           "h": 110,
+           "w": 26,
+           "c": "#7a5a7a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 250,
+           "y": 250,
+           "t": "aynı anda: tek ses",
+           "z1": 19,
+           "c": "#2f7d43"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 250,
+           "y": 50,
+           "t": "yeşil: davul · mor: bas",
+           "z1": 16,
+           "c": "#6b645c"
+          }
+         }
         },
-        "r": {
-         "e": "⏱️",
-         "t": "Biraz gecikmeli",
-         "items": [
-          "Dağınık duyulur",
-          "Kimse nedenini bulamaz"
-         ],
-         "tone": "bad"
+        {
+         "b": "Bas saniyenin onda biri kadar geç kalsın: kimse “bas geç kaldı” demez. “Bir şey **oturmuyor**” der.",
+         "a": {
+          "b": {
+           "x": 206
+          },
+          "d": {
+           "x": 376
+          },
+          "y": {
+           "t": "biraz geç: dağınık",
+           "c": "#b5483a"
+          }
+         }
         }
-       },
-       "b": "Çözüm: ikisi o bölümü yalnız, yavaş ve metronomla çalar. Üye denerken de uzun solo yerine birlikte 2–3 şarkı çalmak bunu gösterir."
+       ]
       },
       {
        "t": "bnloop",
-       "q": "Hangisinde bas geç kalıyor?",
+       "q": "Hangi kayıtta bas geç kalıyor?",
        "b": "İki kaydı da dinle. Basın davulla aynı anda gelip gelmediğine bak.",
        "late": "B",
        "o": [
@@ -132,47 +345,873 @@
        ],
        "a": 1,
        "ex": "Aradaki fark saniyenin onda biri kadar. Prova kaydını dinlerken ilk bakacağın yer burası."
+      },
+      {
+       "t": "karar",
+       "h": "Yeni basçı seçiyorsunuz",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Kerem şehir değiştirdi",
+         "b": "İki aday var. **Barış** inanılmaz hızlı, seçmede üç dakika solo attı. **Sude** iki basit şarkı istedi, davulcunun yanına geçip onunla çaldı. Kimi tekrar çağırırsınız?",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "calgi",
+           "x": 140,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#c0562c",
+           "t": "Barış"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 340,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Sude"
+          }
+         },
+         "o": [
+          [
+           "Barış’ı: çok iyi çalıyor",
+           "Provada herkes onu dinledi. Kimse birbirini duymadı."
+          ],
+          [
+           "Sude’yi: Deniz’le oturdu",
+           "Provada Deniz ilk kez rahatladı: “Artık tek başıma taşımıyorum.”"
+          ],
+          [
+           "İkisini de, şarkı çalarak deneriz",
+           "Aynı üç şarkıyı ikisiyle de çaldınız. Fark ikinci şarkıda belli oldu."
+          ]
+         ]
+        },
+        {
+         "z": "Son karar",
+         "b": "Sude haftada iki prova gelebiliyor. Barış “müsait olursam haber veririm” dedi. İkisi de istiyor.",
+         "a": {
+          "a": {
+           "sus": 1
+          },
+          "b": {
+           "sus": 0
+          }
+         },
+         "o": [
+          [
+           "Sude",
+           "Altı ay sonra repertuvarınız on iki şarkı oldu.",
+           "son",
+           "Grup büyüdü"
+          ],
+          [
+           "Barış",
+           "Dördüncü provaya üç kişi çıktınız. Sonunda Sude’yi aradınız.",
+           "son",
+           "Boş kalan yer"
+          ]
+         ]
+        }
+       ],
+       "ex": "Grupları yetenek eksikliğinden çok **gelmeyen** insanlar dağıtır. The Beatles 1962’de davulcusu Pete Best’i Ringo Starr’la değiştirdi; Ringo gösterişli değildi, saat gibi çalıyordu."
       }
      ]
     },
     {
+     "id": "duzen",
+     "title": "Az çalmak",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Herkes hep çalınca",
+       "beats": [
+        {
+         "b": "Kırık Saat’in kaydını dinlediniz: baştan sona **duvar gibi**. Dört kişi dört dakika boyunca hiç susmamış.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 80,
+           "y": 220,
+           "h": 130,
+           "w": 80,
+           "t": "dize",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 185,
+           "y": 220,
+           "h": 130,
+           "w": 80,
+           "t": "nakarat",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 290,
+           "y": 220,
+           "h": 130,
+           "w": 80,
+           "t": "dize",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 395,
+           "y": 220,
+           "h": 130,
+           "w": 80,
+           "t": "nakarat",
+           "c": "#8a9aba"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "ne kadar dolu?",
+           "z1": 18,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Nakarat patlamıyor, çünkü ondan önce **boşluk** yok. Yüksek ses, ancak sessizliğin yanında yüksektir.",
+         "a": {
+          "a": {
+           "h": 40
+          },
+          "c": {
+           "h": 70
+          },
+          "y": {
+           "t": "boşluk bırakınca nakarat büyür",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Kimin nerede çalıp nerede susacağını kurmaya **düzenleme** (aranjman) denir. Yeni enstrüman almadan grubun sesini en çok değiştiren iş budur.",
+         "a": {
+          "y": {
+           "t": "düzenleme",
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç kolay numara",
+       "beats": [
+        {
+         "b": "**1. Biri sonra girsin.** İlk dizeyi gitar ve ses taşısın, davulla bas nakaratta gelsin. Dinleyen “işte!” der.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "sus": 1
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "sus": 1
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8"
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1
+          }
+         }
+        },
+        {
+         "b": "**2. İkinci dize birincinin aynısı olmasın.** Bir şey eklensin ya da çıksın; kulak yeniyi arar.",
+         "a": {
+          "d": {
+           "sus": 0
+          },
+          "b": {
+           "sus": 0
+          },
+          "g": {
+           "sus": 1
+          }
+         }
+        },
+        {
+         "b": "**3. Aynı yerde dolaşmayın.** Gitar ile klavye aynı ses bölgesinde çalarsa ikisi de bulanıklaşır. Biri yukarı çıksın ya da **sussun**.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "g": {
+           "k": "calgi",
+           "x": 150,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "t": "gitar"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 330,
+           "y": 232,
+           "s": 1,
+           "n": "klavye",
+           "c": "#7a5a7a",
+           "t": "klavye"
+          },
+          "h": {
+           "k": "kutu",
+           "x": 240,
+           "y": 50,
+           "w": 260,
+           "h": 36,
+           "t": "aynı bölge: bulanık",
+           "c": "#f6d9cf"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "bnduzen",
+       "h": "Şarkıyı düzenle",
+       "b": "Şu an herkes her yerde çalıyor. Kimin nerede susacağına karar ver, **dinle**, sonra gruba sun.",
+       "bas": {
+        "dr": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "bs": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "gt": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "vo": [
+         1,
+         1,
+         1,
+         1
+        ]
+       },
+       "sol": {
+        "dr": [
+         0,
+         1,
+         1,
+         1
+        ],
+        "bs": [
+         0,
+         1,
+         1,
+         1
+        ],
+        "gt": [
+         1,
+         1,
+         0,
+         1
+        ],
+        "vo": [
+         1,
+         1,
+         1,
+         1
+        ]
+       },
+       "ex": "Hiç yeni nota yazmadın, yalnız **sildin**. Sevdiğin bir şarkıyı bu kulakla dinle: ilk dizede kaç kişi çalıyor?"
+      },
+      {
+       "t": "mcq",
+       "q": "Can’ın gitarı ile yeni gelen klavyecinin partisi birbirine karışıyor, ikisi de duyulmuyor. En iyi ilk adım?",
+       "o": [
+        "Klavye dizelerde sussun, nakaratta bir oktav yukarıdan girsin",
+        "İkisinin de sesi biraz açılsın, vokal kısılsın",
+        "Davulcu daha yumuşak çalsın, altları boşaltsın",
+        "İkisi de partisine birkaç nota daha eklesin"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Sorun ses yüksekliği değil, yer: ikisi aynı bölgede. İkisini açmak bulanıklığı da büyütür. Birini başka yere ya da başka zamana koyarsın."
+      }
+     ]
+    },
+    {
+     "id": "prova",
+     "title": "Prova nasıl boşa gitmez?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Hamburg’daki okul",
+       "beats": [
+        {
+         "b": "Hamburg, 1960. **The Beatles** burada, Kaiserkeller’de ve komşu kulüplerde iş buldu. Tanınmıyorlardı; gecede altı, bazen sekiz saat çalmaları gerekiyordu.",
+         "g": "mg-kaiser"
+        },
+        {
+         "b": "İki yılda yüzlerce gece sahnede kaldılar. Repertuvar büyüdü, birbirlerine bakmadan geçişleri tutturur oldular. Bu plaktaki kayıtlar 1961’den, Hamburg’dan.",
+         "g": "mg-beatles"
+        },
+        {
+         "b": "Senin gecede sekiz saatin yok, haftada iki saatin var. O yüzden asıl soru: o iki saat **neye** gidecek?",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "t": "Deniz"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Sude"
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "t": "Can"
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "t": "Ece"
+          },
+          "s": {
+           "k": "saat",
+           "x": 240,
+           "y": 60,
+           "w": 32,
+           "n": 2
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Baştan çalma tuzağı",
+       "beats": [
+        {
+         "b": "Şarkı hep aynı yerde dağılıyor: nakarata geçişte. “Bir daha baştan!” Dört dakikalık şarkıda o yer **beş saniye**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 420,
+           "h": 44,
+           "t": "",
+           "c": "#dfe7ec"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 280,
+           "y": 130,
+           "w": 16,
+           "h": 44,
+           "c": "#d9604a",
+           "cc": "#b5483a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 280,
+           "y": 90,
+           "t": "dağılan yer: 5 sn",
+           "z1": 17,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Yirmi dakikada şarkıyı 5 kez çalarsın: o geçişi de **5 kez**. Yalnız geçişi döndürseydin: **240 kez**.",
+         "a": {
+          "a": null,
+          "b": null,
+          "y": null,
+          "c": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 6,
+           "w": 80,
+           "d": "5",
+           "t": "baştan çalarak",
+           "c": "#d9806a"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 160,
+           "w": 80,
+           "d": "240",
+           "t": "geçişi döndürerek",
+           "c": "#5f9f68"
+          }
+         }
+        },
+        {
+         "b": "Önce **yavaş**, sonra gerçek hızında. Oturunca bir bölüm önceden başlayın ki içine girmeyi de çalışmış olun.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 140,
+           "w": 130,
+           "h": 60,
+           "t": "geçiş\nyavaş"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 158,
+           "y": 140,
+           "x2": 192,
+           "y2": 140,
+           "w": 4
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 255,
+           "y": 140,
+           "w": 120,
+           "h": 60,
+           "t": "geçiş\nhızlı"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 318,
+           "y": 140,
+           "x2": 352,
+           "y2": 140,
+           "w": 4
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 412,
+           "y": 140,
+           "w": 112,
+           "h": 60,
+           "t": "bir bölüm\nöncesinden",
+           "c": "#dcefdf"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dışarıdaki kulak",
+       "beats": [
+        {
+         "b": "Prova odasında herkes kendi amfisinin dibindedir. Can en çok kendini duyar, Ece kendini hiç duymaz. Kimse **bütünü** duymaz.",
+         "g": "mg-oda"
+        },
+        {
+         "b": "Çözüm bedava: telefonu odanın karşı köşesine koy, son parçayı **kaydet**. Kimin fazla bastırdığı ilk dinleyişte belli olur.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "t": "Deniz"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Sude"
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "t": "Can"
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "t": "Ece"
+          },
+          "t": {
+           "k": "kutu",
+           "x": 240,
+           "y": 56,
+           "w": 40,
+           "h": 62,
+           "t": "REC",
+           "c": "#2b2e34",
+           "tc": "#ff6a5a",
+           "z1": 13
+          }
+         }
+        },
+        {
+         "b": "Bir de tempo. Şarkı dakikada 100 vuruşla başlamış, 112 ile bitmiş; herkes “ben sabit çaldım” diyor. Birlikte hızlanınca bunu içeriden **kimse** fark etmez.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 70,
+           "y": 190,
+           "x2": 400,
+           "y2": 90,
+           "c": "#b5483a",
+           "w": 7
+          },
+          "y": {
+           "k": "yazi",
+           "x": 70,
+           "y": 225,
+           "t": "100",
+           "z1": 22,
+           "c": "#1d1d22"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 410,
+           "y": 70,
+           "t": "112",
+           "z1": 22,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "İki saatlik prova",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "19.00",
+         "b": "Cumartesi konser var. Beş şarkı çalacaksınız: üçü oturmuş, birinin geçişi dağılıyor, biri yeni. Nasıl başlarsınız?",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "t": "Deniz"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Sude"
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "t": "Can"
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "t": "Ece"
+          },
+          "s": {
+           "k": "saat",
+           "x": 240,
+           "y": 60,
+           "w": 32,
+           "n": 7
+          }
+         },
+         "o": [
+          [
+           "Beşini de baştan sona çalarız",
+           "Bir saat geçti. Dağılan geçiş yine dağıldı, herkes yoruldu."
+          ],
+          [
+           "Bildiğimiz bir şarkıyla ısınır, sonra dağılan geçişe gireriz",
+           "On dakikada ısındınız. Geçişi yavaş döndürdünüz, yirmi dakikada oturdu."
+          ],
+          [
+           "Yeni şarkıyla başlarız, en zoru o",
+           "Soğuk ellerle yeni şarkı: otuz dakika tartışma."
+          ]
+         ]
+        },
+        {
+         "z": "20.20",
+         "b": "Kırk dakika kaldı. Can yeni bir riff (tekrar eden kısa melodi) buldu, “bunu da ekleyelim mi?” diyor. Güzel de.",
+         "a": {
+          "s": {
+           "n": 8.33
+          }
+         },
+         "o": [
+          [
+           "Hemen ekleriz, heyecanlı",
+           "Konserde o bölümde iki kişi farklı yerde çıktı.",
+           "son",
+           "Kötü zaman"
+          ],
+          [
+           "Telefona kaydederiz, konserden sonra bakarız",
+           "Listeyi durmadan bir kez çaldınız ve kaydettiniz. Riff bir sonraki şarkı oldu.",
+           "son",
+           "İkisi de kazandı"
+          ]
+         ]
+        }
+       ],
+       "ex": "Bir prova düzeni: akort, bildiğin şarkıyla ısınma, en zor yer, sonra durmadan baştan sona, en son kayıt."
+      },
+      {
+       "t": "mcq",
+       "q": "Kaydı dinlediniz: şarkı hep son nakaratta hızlanıyor. Sonraki provada ne yaparsınız?",
+       "o": [
+        "Davulcuya kulaklıkla metronom verip o bölümü yeniden kaydederiz",
+        "Şarkının tamamını baştan daha hızlı çalarız",
+        "Herkes ayağıyla tempo tutsun deriz",
+        "Son nakaratta amfileri kısarız"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Hep birlikte hızlanan grup kendi içinden düzelemez; ayaklar da birlikte hızlanır. **Dışarıdan** değişmeyen bir ölçü gerekir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Sahneye hazırlık",
+   "desc": "Ekipman, ses, konser bulmak",
+   "lessons": [
+    {
      "id": "ekipman",
-     "title": "Ekipman ve bütçe",
+     "title": "Ne almalı, ne almamalı?",
      "tag": "Yap",
      "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Önce kirala",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🏢",
-         "t": "Prova stüdyosunda",
-         "items": [
-          "Davul, amfiler",
-          "Ses sistemi, yalıtım"
-         ],
-         "tone": "plain"
+       "t": "anlat",
+       "h": "Dükkâna koşma",
+       "beats": [
+        {
+         "b": "Yeni grubun ilk hatası: hoparlör, ışık, duman makinesi. İkinci ay biri ayrılır, eşyalar garajda kalır.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "amfi",
+           "x": 100,
+           "y": 236,
+           "s": 1.4
+          },
+          "b": {
+           "k": "amfi",
+           "x": 175,
+           "y": 236,
+           "s": 1.4
+          },
+          "c": {
+           "k": "amfi",
+           "x": 250,
+           "y": 236,
+           "s": 1.4
+          },
+          "y": {
+           "k": "yazi",
+           "x": 380,
+           "y": 130,
+           "t": "kim\ntaşıyacak?",
+           "z1": 20,
+           "c": "#b5483a"
+          }
+         }
         },
-        "r": {
-         "e": "🎒",
-         "t": "Kendinin olsun",
-         "items": [
-          "Mikrofon",
-          "Kablo",
-          "Kulak tıkacı"
-         ],
-         "tone": "good"
+        {
+         "b": "Saatlik **prova stüdyosu** bunu çözer: davul, amfiler, ses sistemi içindedir, komşu da şikâyet etmez.",
+         "g": "mg-oda"
+        },
+        {
+         "b": "Senin olması gerekenler küçük: **kendi enstrümanın**, kablon, vokalsen mikrofonun ve **kulak tıkacın**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 110,
+           "w": 180,
+           "h": 50,
+           "t": "enstrüman",
+           "c": "#dcefdf"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 340,
+           "y": 110,
+           "w": 180,
+           "h": 50,
+           "t": "yedek kablo",
+           "c": "#dcefdf"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 120,
+           "y": 190,
+           "w": 180,
+           "h": 50,
+           "t": "mikrofon",
+           "c": "#dcefdf"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 340,
+           "y": 190,
+           "w": 180,
+           "h": 50,
+           "t": "kulak tıkacı",
+           "c": "#dcefdf"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Stüdyonun saatlik ücretine büyük ekipman dahildir. Yeni gruplar onları genelde sonra alır."
+       ]
       },
       {
        "t": "bnkit",
        "q": "İlk ayın listesi",
-       "b": "4 prova yapacaksınız, davulcunun seti yok; diğerleri enstrümanını getiriyor. Bütçe **12.000 ₺**. Gerekenlerin hepsini karşıla. (Fiyatlar örnek.)",
+       "b": "İlk ay 4 prova. Davulcunun seti yok; diğerlerinin enstrümanı var. Bütçe **12.000 ₺**. Listenin hepsini karşıla. (Fiyatlar örnek.)",
        "goal": {
         "budget": 12000,
         "need": [
@@ -287,250 +1326,268 @@
        ]
       },
       {
-       "t": "info",
-       "h": "Dinamik ve kondenser",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🎤",
-         "t": "Dinamik",
-         "items": [
-          "Çoğunlukla yakındaki sesi alır"
-         ],
-         "tone": "blue"
-        },
-        "r": {
-         "e": "🎙️",
-         "t": "Kondenser",
-         "items": [
-          "Çok hassas",
-          "Uzaktaki sesi de alır"
-         ],
-         "tone": "key"
-        }
-       },
-       "b": "Sessiz stüdyoda hassasiyet iyidir. Gürültülü odada hassas mikrofon davulu ve hoparlörü de toplar."
-      },
-      {
-       "t": "mcq",
-       "q": "Evde, sessiz odada fısıltıya yakın bir vokal kaydedeceksiniz. Elinizde ikisi de var.",
-       "o": [
-        "Dinamik: sahnede işe yaradı, burada da yarar",
-        "Kondenser: ortam sessiz, ince ayrıntıyı yakalar"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Doğru mikrofon işe göre değişir. Aynı kondenser prova odasında davulu vokalin üstüne yazardı."
-      },
-      {
-       "t": "info",
-       "h": "Kulağın süresi",
-       "w": "vis",
-       "v": {
-        "type": "bars",
-        "items": [
-         {
-          "t": "85 dB",
-          "v": 480,
-          "l": "8 saat",
-          "tone": "good"
-         },
-         {
-          "t": "88 dB",
-          "v": 240,
-          "l": "4 saat",
-          "tone": "warn"
-         },
-         {
-          "t": "91 dB",
-          "v": 120,
-          "l": "2 saat",
-          "tone": "bad"
+       "t": "anlat",
+       "h": "Kulağın geri gelmez",
+       "beats": [
+        {
+         "b": "Konserden sonra kulağın **çınladı** mı? O, iç kulaktaki ince tüylerin zarar gördüğünün işareti. Bir kısmı toparlanır, ölenin yerine yenisi gelmez.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "b": {
+           "k": "kisi",
+           "x": 200,
+           "y": 235,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "yuz": "uzgun"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 320,
+           "y": 110,
+           "t": "ziiiing",
+           "z1": 28,
+           "c": "#b5483a",
+           "an": "titre"
+          }
          }
-        ]
-       },
-       "b": "Yaygın iş güvenliği ölçüsü: ses her **3 dB** arttığında güvenli süre **yarıya** iner. Prova odaları bunun çok üstüne çıkabilir."
+        },
+        {
+         "b": "Ses **desibel** (dB) ile ölçülür. 85 dB’de sekiz saat güvenlidir. Her **3 dB** artışta bu süre **yarıya** iner: 88’de dört, 91’de iki saat.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 225,
+           "h": 150,
+           "w": 60,
+           "t": "85 dB",
+           "d": "8 saat",
+           "c": "#5f9f68"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 190,
+           "y": 225,
+           "h": 75,
+           "w": 60,
+           "t": "88",
+           "d": "4 saat",
+           "c": "#a8b85a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 290,
+           "y": 225,
+           "h": 38,
+           "w": 60,
+           "t": "91",
+           "d": "2 saat",
+           "c": "#e0a030"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 390,
+           "y": 225,
+           "h": 10,
+           "w": 60,
+           "t": "97",
+           "d": "30 dk",
+           "c": "#c0392b"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir prova odası rahatça 97 dB olur: güvenli süre **yarım saat**. 15 dB kısan bir müzisyen tıkacı seni yeniden sekiz saate çıkarır, müziği de boğmaz.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 390,
+           "y": 150,
+           "t": "prova\nodası",
+           "z1": 18,
+           "c": "#b5483a"
+          },
+          "d": {
+           "an": "nabiz"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "estimate",
-       "q": "Prova odası 97 dB. Tıkaçsız güvenli süre kaç dakika?",
-       "min": 0,
-       "max": 240,
-       "step": 5,
-       "answer": 30,
-       "tol": 5,
-       "unit": "dk",
-       "ex": "85 → 97 arası 12 dB, yani dört kez yarıya: 8 saat → 4 → 2 → 1 → 30 dakika. 15 dB kısan bir tıkaç, 97’yi 82’ye indirir."
+       "t": "anlat",
+       "h": "Hangi mikrofon?",
+       "beats": [
+        {
+         "b": "Sahnedeki klasik: **dinamik** mikrofon. Yalnız dibindeki sesi duyar, düşürsen de çalışır. Prova ve konserde bu.",
+         "g": "mg-mik"
+        },
+        {
+         "b": "**Kondenser** mikrofon fısıltıyı da duyar. Sessiz odada harikadır; prova odasında vokalden çok **davulu** kaydeder.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 180,
+           "h": 70,
+           "t": "gürültülü oda\ndinamik",
+           "c": "#f2d9a8"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 180,
+           "h": 70,
+           "t": "sessiz oda\nkondenser",
+           "c": "#d5e6f2"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       }
      ]
     },
     {
-     "id": "prova",
-     "title": "Verimli prova",
-     "tag": "Yap",
-     "mins": 7,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Baştan çalma tuzağı",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔁",
-         "t": "Baştan çal",
-         "items": [
-          "Zor geçiş turda 1 kez"
-         ],
-         "tone": "bad"
-        },
-        "r": {
-         "e": "🎯",
-         "t": "Geçişi döngüye al",
-         "items": [
-          "Aynı sürede onlarca kez"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Şarkı hep aynı yerde dağılıyorsa o iki ölçüyü ayrı çalış."
-      },
-      {
-       "t": "estimate",
-       "q": "Şarkı 4 dakika, sorunlu geçiş 5 saniye. 20 dakikada yalnız geçişi döndürürsen, baştan çalmaya göre kaç kat fazla tekrar olur?",
-       "min": 0,
-       "max": 100,
-       "step": 1,
-       "answer": 48,
-       "tol": 6,
-       "unit": "kat",
-       "ex": "Baştan çalarak 5 tekrar, döngüyle 240. Yani 48 kat."
-      },
-      {
-       "t": "info",
-       "h": "Prova sırası",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🎚️",
-          "t": "Akort"
-         },
-         {
-          "e": "🔥",
-          "t": "Bilinen parçayla ısın"
-         },
-         {
-          "e": "🐢",
-          "t": "Zor yerler, yavaş"
-         },
-         {
-          "e": "▶️",
-          "t": "Baştan sona"
-         },
-         {
-          "e": "📱",
-          "t": "Kayıt"
-         }
-        ]
-       },
-       "b": "Her provada bu sıra. En zor işi, kafalar tazeyken yap."
-      },
-      {
-       "t": "info",
-       "h": "Kayıt: dışarıdaki kulak",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "📱",
-        "t": "Telefonu odanın karşısına koy",
-        "s": "son parçayı kaydet"
-       },
-       "b": "Çalarken kendi partine odaklanırsın, bütünü duyamazsın. Kayıt, kimin fazla bastırdığını ve temponun nerede kaydığını gösterir."
-      },
-      {
-       "t": "mcq",
-       "q": "Kayıtta şarkı dakikada 100 vuruşla (100 BPM) başlayıp 112 BPM’de bitiyor. Herkes “ben tam çaldım” diyor. Sonraki provada neyi denersiniz?",
-       "o": [
-        "Amfilerin sesini açmayı",
-        "Davulcuya kulaklıktan metronom verip aynı parçayı yeniden kaydetmeyi",
-        "Şarkıyı daha hızlı bir tempoda çalmayı"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "Birlikte hızlanınca kimse fark etmez, çünkü herkes birbirine uyar. Dışarıdan sabit bir ölçü gerekir."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Sahne ve iş",
-   "desc": "Ses, para, haklar, ilk konser",
-   "lessons": [
-    {
      "id": "ses",
-     "title": "Küçük mekânda ses",
+     "title": "Küçük barda ses",
      "tag": "Yap",
      "mins": 12,
      "steps": [
       {
-       "t": "info",
-       "h": "Küçük sahnede ses nereden gelir?",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🥁",
-          "t": "Davul",
-          "s": "mikrofonsuz bile salonu doldurur"
-         },
-         {
-          "e": "🔊",
-          "t": "Amfiler",
-          "s": "sahneden salona doğrudan"
-         },
-         {
-          "e": "🎤",
-          "t": "Vokal",
-          "s": "yalnız salon hoparlöründen"
+       "t": "anlat",
+       "h": "Sözler neden duyulmuyor?",
+       "beats": [
+        {
+         "b": "Küçük bir bar. Davulun mikrofonu bile yok ama salonu **tek başına** dolduruyor. Gitar amfisi de doğrudan seyirciye bakıyor.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 90,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "nota": 0
+          },
+          "m": {
+           "k": "amfi",
+           "x": 250,
+           "y": 236,
+           "dalga": 1
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 400,
+           "y": 232,
+           "n": 8,
+           "w": 14
+          }
          }
-        ]
-       },
-       "b": "Küçük mekânda sesin çoğu doğrudan sahneden gelir."
-      },
-      {
-       "t": "info",
-       "h": "Vokalin sınırı",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🎚️",
-          "t": "Vokali aç"
-         },
-         {
-          "e": "🔊",
-          "t": "Hoparlörün sesi mikrofona girer"
-         },
-         {
-          "e": "📢",
-          "t": "Döner ve öter",
-          "s": "geri besleme"
+        },
+        {
+         "b": "Ece’nin sesi ise yalnız **salon hoparlöründen** çıkar. Kimse onu duymayınca ilk akla gelen: “vokali aç!”",
+         "a": {
+          "v": {
+           "k": "calgi",
+           "x": 175,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "nota": 0
+          }
          }
-        ]
-       },
-       "b": "Vokal belli bir yere kadar açılır. Dengeyi **sahnedeki sesi kısarak** kurarsın."
+        },
+        {
+         "b": "Ama hoparlörün sesi mikrofona geri girer, yeniden çıkar, yeniden girer… **Vuuuuuu!** Buna **geri besleme** denir. Vokali açmanın bir tavanı var.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 130,
+           "h": 54,
+           "t": "mikrofon"
+          },
+          "o": {
+           "k": "ok",
+           "x": 180,
+           "y": 115,
+           "x2": 295,
+           "y2": 115
+          },
+          "b": {
+           "k": "kutu",
+           "x": 370,
+           "y": 130,
+           "w": 140,
+           "h": 54,
+           "t": "hoparlör"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 295,
+           "y": 148,
+           "x2": 180,
+           "y2": 148,
+           "c": "#b5483a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "dön dolaş büyür: öter",
+           "z1": 20,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "O yüzden küçük mekânın altın kuralı: vokali açmak değil, **sahneyi kısmak**.",
+         "a": {
+          "m": {
+           "k": "amfi",
+           "x": 130,
+           "y": 210,
+           "s": 1.6,
+           "dalga": 0.3
+          },
+          "y": {
+           "k": "yazi",
+           "x": 340,
+           "y": 140,
+           "t": "önce amfiyi kıs,\nsonra vokali aç",
+           "z1": 21,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "bnmix",
        "q": "Sözler duyulmuyor",
-       "b": "Gitarcı amfisini 10’a açmış. Salon sınırı 104 dB. Vokal anlaşılsın, gitar ve bas da duyulsun.",
+       "b": "Can amfisini **10**’a açmış. Salonda sınır 104 dB. Sözler anlaşılsın, gitar ve bas da kaybolmasın.",
        "st": {
         "gt": 10,
         "bs": 5,
@@ -564,9 +1621,96 @@
        }
       },
       {
+       "t": "anlat",
+       "h": "Ece kendini duyamıyor",
+       "beats": [
+        {
+         "b": "Sahnedeki şarkıcı salonu duymaz. Yerde ona bakan bir hoparlör durur: **monitör**. Kendini ondan duyar.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "v": {
+           "k": "calgi",
+           "x": 170,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "nota": 0
+          },
+          "m": {
+           "k": "amfi",
+           "x": 320,
+           "y": 236,
+           "ters": 1,
+           "dalga": 1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 320,
+           "y": 120,
+           "t": "monitör",
+           "z1": 18,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Monitörü açınca yine öter. Ama mikrofonun bir **sağır** yanı var. Turuncu kalp, duyduğu alan: ön taraf keskin, tam **arka** neredeyse sağır.",
+         "a": {
+          "k": {
+           "k": "kalp",
+           "x": 240,
+           "y": 165,
+           "w": 110
+          },
+          "y": {
+           "k": "yazi",
+           "x": 390,
+           "y": 80,
+           "t": "burayı duyar",
+           "z1": 18,
+           "c": "#b85a00"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 390,
+           "y": 220,
+           "t": "burayı duymaz",
+           "z1": 18,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Monitörü mikrofonun **arkasına** koyarsan ötmeden çok daha fazla açabilirsin.",
+         "a": {
+          "m": {
+           "k": "kutu",
+           "x": 240,
+           "y": 240,
+           "w": 100,
+           "h": 30,
+           "t": "monitör",
+           "c": "#2b2e34",
+           "tc": "#fff",
+           "z1": 15
+          }
+         }
+        }
+       ]
+      },
+      {
        "t": "bnmix",
-       "q": "Solist kendini duyamıyor",
-       "b": "Solist “monitörü aç” diyor. Monitör mikrofonun yanında duruyor.",
+       "q": "Solist: “Kendimi duymuyorum!”",
+       "b": "Monitör şu an mikrofonun **yanında** duruyor.",
        "st": {
         "gt": 5,
         "bs": 5,
@@ -595,8 +1739,8 @@
       },
       {
        "t": "bnmix",
-       "q": "Tam sound check",
-       "b": "Mekânın ses sınırı 100 dB, komşular var. Davulcu çok sert çalıyor. Her şey duyulsun, vokal net olsun, solist kendini duysun.",
+       "q": "Akşam başlamadan",
+       "b": "Komşular var: sınır **100 dB**. Deniz çok sert çalıyor. Herkes duyulsun, sözler anlaşılsın, Ece kendini duysun.",
        "st": {
         "gt": 9,
         "bs": 8,
@@ -632,7 +1776,7 @@
         "mon": "Solist kendini duymuyor.",
         "hear": "Bir enstrüman kayboldu."
        },
-       "ex": "Rods baget (çubuk demeti) davulu birkaç dB kısar, ne kadar kıstığı çalışa göre değişir: küçük mekânın en ucuz ses çözümü.",
+       "ex": "**Rods** ince çubuklardan yapılmış bagettir; davulu birkaç dB kısar. Küçük mekânda en ucuz ses çözümü davulcunun elindedir.",
        "sol": {
         "rods": true,
         "gt": 4,
@@ -647,67 +1791,185 @@
     },
     {
      "id": "para",
-     "title": "Para ve anlaşmalar",
+     "title": "Konser bulmak ve anlaşmak",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "İki tür anlaşma",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "💵",
-         "t": "Sabit ücret",
-         "items": [
-          "Kaç kişi gelirse gelsin aynı"
-         ],
-         "tone": "blue"
+       "t": "anlat",
+       "h": "Mekâna ne yazılır?",
+       "beats": [
+        {
+         "b": "“Merhaba, biz bir rock grubuyuz, çalmak istiyoruz.” Mekân sahibi bundan günde beş tane alır, **hiçbirini** açmaz.",
+         "a": {
+          "a": {
+           "k": "belge",
+           "x": 150,
+           "y": 140,
+           "w": 170,
+           "h": 170,
+           "t": "Merhaba…",
+           "z1": 16
+          },
+          "b": {
+           "k": "carpi",
+           "x": 340,
+           "y": 140,
+           "w": 24
+          }
+         }
         },
-        "r": {
-         "e": "🎟️",
-         "t": "Kapı anlaşması",
-         "items": [
-          "Mekân önce kendi payını alır",
-          "Kalan bilet geliri yüzdeyle bölünür"
-         ],
-         "tone": "key"
+        {
+         "b": "Onun tek sorusu var: **kaç kişi gelir?** Cevabı ilk cümlede ver.",
+         "a": {
+          "a": {
+           "t": "40 kişi getiririz"
+          },
+          "b": {
+           "k": "tik",
+           "x": 340,
+           "y": 140,
+           "w": 24
+          }
+         }
+        },
+        {
+         "b": "Üç şey yeter: bir dakikalık **canlı** video, hangi tarihlerde uygun olduğunuz, kaç kişi getirebileceğiniz. Şişirme: ilk gece belli olur.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 300,
+           "t": "1 dakikalık canlı video",
+           "c": "#dcefdf"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 300,
+           "t": "uygun tarihler",
+           "c": "#dcefdf"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 300,
+           "t": "dürüst seyirci sayısı",
+           "c": "#dcefdf"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Tek başınıza dolduramıyorsanız başka bir grupla **geceyi paylaşın**. İki grup, iki arkadaş çevresi.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kalabalik",
+           "x": 130,
+           "y": 232,
+           "n": 8,
+           "t": "sizinkiler"
+          },
+          "b": {
+           "k": "kalabalik",
+           "x": 350,
+           "y": 232,
+           "n": 8,
+           "t": "onlarınkiler"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Hangisinin iyi olduğu, gerçekte kaç kişinin geleceğine bağlı."
+       ]
       },
       {
-       "t": "info",
-       "h": "Kapı anlaşmasının hesabı",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "gelen − mekân payı",
-          "s": "kişi"
-         },
-         {
-          "t": "bilet"
-         },
-         {
-          "t": "grubun payı"
+       "t": "anlat",
+       "h": "İki tür anlaşma",
+       "beats": [
+        {
+         "b": "**Sabit ücret:** kaç kişi gelirse gelsin aynı para. Risk mekânda.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "20 kişi",
+           "d": "10.000 ₺",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "200 kişi",
+           "d": "10.000 ₺",
+           "c": "#8a9aba"
+          }
          }
-        ],
-        "ops": [
-         "×",
-         "×"
-        ],
-        "res": {
-         "t": "grubun geliri"
+        },
+        {
+         "b": "**Kapı anlaşması:** bilet gelirini bölüşürsünüz. Çoğu zaman ilk biletler **mekânın** masrafına gider, kalanı yüzdeyle paylaşılır. Risk sizde.",
+         "a": {
+          "a": {
+           "h": 2,
+           "d": "0 ₺"
+          },
+          "b": {
+           "h": 170,
+           "d": "31.500 ₺"
+          }
+         }
+        },
+        {
+         "b": "Örnek: bilet 300 ₺, ilk 50 bilet mekânın, sonrasının **%70’i** sizin. 100 kişi gelirse yalnız **50 kişinin** parası bölüşülür: 50 × 300 × 0,7 = 10.500 ₺.",
+         "a": {
+          "a": {
+           "k": "kalabalik",
+           "x": 120,
+           "y": 150,
+           "n": 12,
+           "w": 15,
+           "t": "ilk 50: mekânın",
+           "c": "#aab1b8"
+          },
+          "b": {
+           "k": "kalabalik",
+           "x": 350,
+           "y": 150,
+           "n": 12,
+           "w": 15,
+           "t": "sonraki 50",
+           "c": "#5f9f68"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 350,
+           "y": 215,
+           "t": "%70 sizin",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Önce mekânın aldığı biletleri düş, kalanı bölüş."
+       ]
       },
       {
        "t": "estimate",
-       "q": "Kapı anlaşması: bilet 300 ₺. Mekân ilk 50 bileti alıyor, sonrasının %70’i grubun. 120 kişi geldi. Grup kaç ₺ alır?",
+       "q": "Aynı anlaşma: bilet 300 ₺, ilk 50 bilet mekânın, sonrasının %70’i sizin. 120 kişi geldi. Kaç ₺ alırsınız?",
        "min": 0,
        "max": 40000,
        "step": 100,
@@ -717,165 +1979,680 @@
        "ex": "(120 − 50) × 300 × 0,7 = 14.700 ₺. İlk 50 kişi mekânın masrafını karşılıyor."
       },
       {
-       "t": "mcq",
-       "q": "Aynı mekân seçenek de sunuyor: kapı anlaşması yerine sabit 10.000 ₺. Gerçekçi tahminin 80 kişi. Hangisi?",
-       "o": [
-        "Kapı anlaşması: 80 kişiden 16.800 ₺ gelir",
-        "Sabit ücret: kapıdan 6.300 ₺ gelir",
-        "Kapı anlaşması: 80 kişiden 11.700 ₺ gelir"
-       ],
-       "a": 1,
-       "sh": 1,
-       "ex": "(80 − 50) × 300 × 0,7 = 6.300 ₺. İlk 50 bileti unutursan 16.800 çıkar ve yanlış anlaşmayı seçersin. Kapı anlaşması, seyirci getirebildiğin kadar iyidir. Yeni bir grubun gerçekçi sayısı genelde arkadaş çevresidir."
-      },
-      {
-       "t": "info",
-       "h": "Her fazladan kişi",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "300 ₺"
+       "t": "karar",
+       "h": "İki teklif",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Barda",
+         "b": "Mekân soruyor: **sabit 10.000 ₺** mi, yoksa az önceki **kapı anlaşması** mı? Instagram’dan “geliriz” diyen 130 kişi var.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 110,
+           "y": 235,
+           "s": 1.25,
+           "c": "#c0567a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Ece"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 360,
+           "y": 235,
+           "s": 1.25,
+           "c": "#33353d",
+           "ceket": 1,
+           "t": "mekân sahibi"
+          }
          },
-         {
-          "t": "%70"
-         }
-        ],
-        "ops": [
-         "×"
-        ],
-        "res": {
-         "t": "210 ₺",
-         "s": "gruba"
-        }
-       },
-       "b": "Mekânın payından sonra gelen her kişi gruba bu kadar getirir."
-      },
-      {
-       "t": "estimate",
-       "q": "Kapı anlaşması, 10.000 ₺ sabit ücreti kaç kişiden sonra geçer?",
-       "min": 50,
-       "max": 200,
-       "step": 1,
-       "answer": 98,
-       "tol": 4,
-       "unit": "kişi",
-       "ex": "Fazladan her kişi 300 × 0,7 = 210 ₺ getirir. 10.000 ÷ 210 ≈ 48; ilk 50 kişiyle birlikte 98. Teklif gelince ilk hesaplanacak sayı bu."
-      },
-      {
-       "t": "info",
-       "h": "Şarkı kimin?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "✍️",
-         "t": "Söz ve müziği yazan",
-         "items": [
-          "Eserin sahibi"
-         ],
-         "tone": "good"
+         "o": [
+          [
+           "Kapı: 130 kişiyle 16.800 ₺ eder",
+           "İmzaladınız. Gece 70 kişi geldi, “geliriz” diyenlerin yarısı evde kaldı. Aldığınız: 4.200 ₺."
+          ],
+          [
+           "Sabit: 10.000 ₺ garanti",
+           "70 kişi geldi. Mekân burun kıvırdı ama paranız tamdı."
+          ],
+          [
+           "“Geliriz” diyenlerin yarısını sayar, sabiti seçeriz",
+           "65 dediniz, 70 geldi. Hesap tuttu, paranız garantiydi."
+          ]
+         ]
         },
-        "r": {
-         "e": "🎸",
-         "t": "Grupta çalan",
-         "items": [
-          "Pay için yazılı anlaşma gerekir"
-         ],
-         "tone": "plain"
+        {
+         "z": "Altı ay sonra",
+         "b": "Son üç konserinize 140, 150, 160 kişi geldi. Aynı iki teklif masada.",
+         "a": {
+          "k": {
+           "k": "kalabalik",
+           "x": 235,
+           "y": 130,
+           "n": 12
+          }
+         },
+         "o": [
+          [
+           "Yine sabit, garanti olsun",
+           "160 kişi geldi. Kapıdan 23.100 ₺ alacaktınız.",
+           "son",
+           "Fazla temkinli"
+          ],
+          [
+           "Kapı anlaşması",
+           "160 kişi geldi: 110 × 300 × 0,7 = 23.100 ₺.",
+           "son",
+           "Artık zamanıydı"
+          ]
+         ]
         }
-       },
-       "b": "Birçok grup “her şarkı eşit bölünür” diye yazılı bir metin yapar. Türkiye’de eser sahipleri MESAM ya da MSG’ye üye olabilir; eser çalındıkça telif toplanır."
+       ],
+       "ex": "Kural basit: seyirciyi **bilmiyorsan** sabit, **biliyorsan** kapı. “Geliriz” diyenlerin yarısını say."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: O gece ve sonrası",
+   "desc": "İlk konser ve şarkının sahibi",
+   "lessons": [
+    {
+     "id": "konser",
+     "title": "İlk konser gecesi",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kapı açılmadan iki saat önce",
+       "beats": [
+        {
+         "b": "Mekânın ses teknisyeni bu masanın başında. Onu tanımıyorsun ama bu gece grubun **beşinci üyesi** o. İlk iş: adını sor.",
+         "g": "mg-masa2"
+        },
+        {
+         "b": "Eline bir sayfa ver: kim **nerede** duruyor, neyi nereye bağlıyor. Bu kâğıt olmadan ilk yarım saat “bu kimin kablosu?” ile geçer.",
+         "a": {
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 145,
+           "w": 300,
+           "h": 240,
+           "t": "",
+           "c": "#fffdf6"
+          },
+          "h": {
+           "k": "yazi",
+           "x": 240,
+           "y": 52,
+           "t": "SAHNE PLANI",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 240,
+           "y": 95,
+           "w": 90,
+           "h": 32,
+           "t": "davul",
+           "z1": 15
+          },
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 150,
+           "w": 80,
+           "h": 32,
+           "t": "bas",
+           "z1": 15
+          },
+          "c": {
+           "k": "kutu",
+           "x": 330,
+           "y": 150,
+           "w": 80,
+           "h": 32,
+           "t": "gitar",
+           "z1": 15
+          },
+          "e": {
+           "k": "kutu",
+           "x": 240,
+           "y": 205,
+           "w": 90,
+           "h": 32,
+           "t": "vokal",
+           "z1": 15
+          },
+          "s": {
+           "k": "yazi",
+           "x": 240,
+           "y": 250,
+           "t": "seyirci",
+           "z1": 14,
+           "c": "#6b645c"
+          }
+         }
+        },
+        {
+         "b": "Sonra **sound check**: seslerin tek tek ayarlanması. Sırayla davul, bas, gitar, en son vokal. Ev gibi alttan kurulur; vokal çatıdır, her şeyin **üstünde** duyulmalı.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 240,
+           "w": 320,
+           "h": 40,
+           "t": "davul",
+           "c": "#c9b89a"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 192,
+           "w": 270,
+           "h": 40,
+           "t": "bas",
+           "c": "#d9c8aa"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 240,
+           "y": 144,
+           "w": 220,
+           "h": 40,
+           "t": "gitar, klavye",
+           "c": "#e6d8bc"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 240,
+           "y": 96,
+           "w": 160,
+           "h": 40,
+           "t": "vokal",
+           "c": "#f2d9a8"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Biri kontrol edilirken ötekiler **sussun**. En çok zaman, gitarcının o sırada riff çalmasıyla kaybolur.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "sus": 1
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "sus": 1
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "sus": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Şarkı sırası",
+       "beats": [
+        {
+         "b": "Çalacağınız şarkıların sırasına **setlist** denir. İlk şarkı kolay ve hızlı olsun: eller titrer, ses henüz oturmamıştır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 60,
+           "y": 225,
+           "h": 110,
+           "w": 50,
+           "t": "1",
+           "c": "#e0a030"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "enerji",
+           "z1": 18,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Yeni ve zor olanı **ortaya** koy. Yavaş şarkı da ortada olsun, insanlar nefes alsın.",
+         "a": {
+          "b": {
+           "k": "cubuk",
+           "x": 132,
+           "y": 225,
+           "h": 90,
+           "w": 50,
+           "t": "2",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 204,
+           "y": 225,
+           "h": 60,
+           "w": 50,
+           "t": "3 yeni",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 276,
+           "y": 225,
+           "h": 35,
+           "w": 50,
+           "t": "4 yavaş",
+           "c": "#8a9aba"
+          }
+         }
+        },
+        {
+         "b": "En iyisini **sona** sakla. Geceden akılda kalan ilk ve son şarkıdır.",
+         "a": {
+          "e": {
+           "k": "cubuk",
+           "x": 348,
+           "y": 225,
+           "h": 105,
+           "w": 50,
+           "t": "5",
+           "c": "#8a9aba"
+          },
+          "f": {
+           "k": "cubuk",
+           "x": 420,
+           "y": 225,
+           "h": 165,
+           "w": 50,
+           "t": "6 en iyi",
+           "c": "#c0392b"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Sahnedesiniz",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "21.40, ikinci şarkı",
+         "b": "Can’ın kablosu **koptu**, gitar sustu. Yedek kablo çantada. Üç kişi hâlâ çalıyor, herkes birbirine bakıyor.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42"
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "sus": 1
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1
+          }
+         },
+         "o": [
+          [
+           "Dururuz, baştan alırız",
+           "Kırk saniye sessizlik. Birkaç kişi bara gitti."
+          ],
+          [
+           "Davul ve bas devam eder, Ece seyirciyle konuşur",
+           "Ece: “Can bir kablo değiştirsin, siz alkış tutun.” Tuttular."
+          ],
+          [
+           "Ece gitarsız söylemeye devam eder",
+           "Tuhaf ama güzel oldu: sesi ilk kez bu kadar net duyuldu."
+          ]
+         ]
+        },
+        {
+         "z": "22.05, dördüncü şarkı",
+         "b": "Ece ikinci dizenin sözlerini **unuttu**. Seyirci henüz anlamadı.",
+         "a": {
+          "g": {
+           "sus": 0
+          }
+         },
+         "o": [
+          [
+           "Durur, özür diler",
+           "“Pardon, unuttum.” İnsanlar güldü, Ece kızardı. Büyü biraz bozuldu."
+          ],
+          [
+           "Birinci dizeyi yeniden söyler",
+           "Kimse fark etmedi. Biri sonradan “ikinci dize çok tanıdıktı” dedi."
+          ]
+         ]
+        },
+        {
+         "z": "22.40, son şarkı",
+         "b": "Alkış. Mekân sahibi “bir tane daha” diyor. Hazırladığınız başka şarkı yok.",
+         "a": {
+          "k": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 90,
+           "n": 16
+          }
+         },
+         "o": [
+          [
+           "Yarım bildiğimiz bir şarkıyı deneriz",
+           "Ortasında dağıldı. Gecenin son hatırası o oldu.",
+           "son",
+           "Keşke bitseydi"
+          ],
+          [
+           "En iyi şarkımızın nakaratını bir kez daha çalarız",
+           "Bu kez salon birlikte söyledi.",
+           "son",
+           "Gece burada kaldı"
+          ]
+         ]
+        }
+       ],
+       "ex": "Seyirci hatayı değil, **yüzünüzü** görür. Bir şey bozulunca çalan devam etsin, konuşan konuşsun; şarkı durmadıkça kaza sayılmaz."
       },
       {
        "t": "mcq",
-       "q": "Sözü ve müziği Ece yazdı, Can gitar solosunu çaldı. Grup yazılı bir şey yapmadı. Şarkı bir dizide kullanılıyor. Beste payı için kimin güçlü hakkı var?",
+       "q": "Setlist yapıyorsunuz: çok sağlam bildiğiniz hızlı bir şarkı, dün bitirdiğiniz yeni bir şarkı, herkesin sevdiği nakaratlı bir şarkı. Hangi sıra?",
        "o": [
-        "Ece: eseri o yazdı. Can’ın hakkı kayıttaki icrasıyla ilgili",
-        "İkisinin eşit: ikisi de kayıtta",
-        "Dizinin yapımcısının"
+        "Hızlı ve sağlam olan, yeni olan, nakaratlı olan",
+        "Yeni olan, hızlı ve sağlam olan, nakaratlı olan",
+        "Nakaratlı olan, yeni olan, hızlı ve sağlam olan",
+        "Yeni olan, nakaratlı olan, hızlı ve sağlam olan"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Eser ve icra ayrı haklardır. Can solosuyla besteye gerçekten katkı yaptığını düşünüyorsa bunu önceden yazıya dökmeleri gerekirdi."
+       "ex": "Eller soğukken sağlam olan, ortada riskli olan, en sonda en sevilen. Yeni şarkıyla açarsan ilk izlenimi en az bildiğin şarkıya bırakırsın."
       }
      ]
     },
     {
-     "id": "konser",
-     "title": "İlk konser",
+     "id": "haklar",
+     "title": "Şarkı kimin?",
      "tag": "Yap",
-     "mins": 6,
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Teknisyene bir sayfa",
-       "w": "vis",
-       "v": {
-        "type": "icons",
-        "items": [
-         {
-          "e": "🗺️",
-          "t": "Sahne planı",
-          "s": "kim nerede duruyor"
+       "t": "anlat",
+       "h": "Otuz sekiz yıl sonra",
+       "beats": [
+        {
+         "b": "1967. **Procol Harum**’un “A Whiter Shade of Pale” şarkısı bütün dünyada çalıyor. Akılda kalan ne? Girişteki **org** melodisi.",
+         "g": "mg-procol"
+        },
+        {
+         "b": "Plakta besteci olarak o melodiyi çalan orgçu **Matthew Fisher**’ın adı yoktu. Gruptan ayrıldı, uzun süre sustu. 2005’te dava açtı.",
+         "g": "mg-procol2"
+        },
+        {
+         "b": "Mahkeme ona hak verdi: şarkının müziğinin **%40’ı** onundu. Karar kesinleştiğinde yıl 2009’du. 1967’de kimse bir kâğıda iki satır yazmamıştı.",
+         "a": {
+          "a": {
+           "k": "terazi",
+           "x": 240,
+           "y": 235,
+           "s": 1.4,
+           "eg": -5,
+           "sol": "%60",
+           "sag": "%40"
+          }
          },
-         {
-          "e": "🔌",
-          "t": "Giriş listesi",
-          "s": "her enstrüman nasıl bağlanıyor"
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İki ayrı hak",
+       "beats": [
+        {
+         "b": "**Eser**: söz ve müzik. Onu **yazanın**. Şarkıyı kim çalarsa çalsın yazan pay alır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 190,
+           "h": 80,
+           "t": "ESER\nyazanın",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
          }
-        ]
-       },
-       "b": "Klavye masaya **DI kutusuyla** gider: sinyali uzun kabloya uygun hâle getirir. Bas çoğu zaman amfisinin **DI çıkışından** gider; amfinin sesi de masaya ulaşır. Vokal ve davul gibi akustik sesler mikrofon ister."
+        },
+        {
+         "b": "**Kayıt**: o günkü çalış. Çalanların ve kaydı yaptıranın hakkı. Aynı şarkıyı başka bir grup çalarsa **yeni bir kayıt** olur, eser aynıdır.",
+         "a": {
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 190,
+           "h": 80,
+           "t": "KAYIT\nçalanın, yaptıranın",
+           "c": "#d5e6f2",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Türkiye’de eser sahiplerinin payını **MESAM** ve **MSG** toplar: radyo, dizi, konser. Üye olup şarkını kaydettirmezsen toplanacak pay da olmaz.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "MESAM · MSG: eser için",
+           "z1": 19,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "match",
-       "q": "Sahne öncesi mekâna gönderilen giriş listesini eşleştir.",
-       "pairs": [
-        [
-         "Vokal",
-         "Dinamik mikrofon + monitör"
-        ],
-        [
-         "Klavye",
-         "DI kutusu, iki hat (stereo)"
-        ],
-        [
-         "Bas",
-         "Amfiden DI çıkışı"
-        ],
-        [
-         "Kick davul",
-         "Kick mikrofonu"
-        ]
+       "t": "karar",
+       "h": "Dizi aradı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Bir yıl sonra",
+         "b": "Bir dizi şarkınızı istiyor, para iyi. Sözü ve nakaratı **Ece** yazdı, unutulmaz riff **Can**’ın, Deniz ve Sude kendi partilerini kurdu. Hiçbir şey yazılı değil.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "d": {
+           "k": "calgi",
+           "x": 80,
+           "y": 232,
+           "s": 1,
+           "n": "davul",
+           "c": "#5a6a42",
+           "t": "Deniz",
+           "nota": 0
+          },
+          "b": {
+           "k": "calgi",
+           "x": 190,
+           "y": 232,
+           "s": 1,
+           "n": "bas",
+           "c": "#2f7d6a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Sude",
+           "nota": 0
+          },
+          "g": {
+           "k": "calgi",
+           "x": 300,
+           "y": 232,
+           "s": 1,
+           "n": "gitar",
+           "c": "#3f6fa8",
+           "t": "Can",
+           "nota": 0
+          },
+          "v": {
+           "k": "calgi",
+           "x": 405,
+           "y": 232,
+           "s": 1,
+           "n": "vokal",
+           "c": "#c0567a",
+           "uzun": 1,
+           "kad": 1,
+           "t": "Ece",
+           "nota": 0
+          }
+         },
+         "o": [
+          [
+           "Ece yazdı, para onun",
+           "Can sustu. İki hafta sonra provaya gelmedi."
+          ],
+          [
+           "Eşit bölelim",
+           "Ece içinden “nakarat benimdi” dedi ama grup ayakta kaldı."
+          ],
+          [
+           "Oturup kim ne yaptı diye konuşalım",
+           "Zor bir akşam oldu. Sonunda kâğıtta: Ece %40, Can %30, ötekiler %15."
+          ]
+         ]
+        },
+        {
+         "z": "Ertesi gün",
+         "b": "Bundan sonrası için bir kural koymanız lazım. Her şarkıda aynı akşamı yaşamak istemiyorsunuz.",
+         "o": [
+          [
+           "Her şarkıda ayrı konuşuruz",
+           "Beşinci şarkıda konuşma kavgaya döndü.",
+           "son",
+           "Yorucu"
+          ],
+          [
+           "Bir sayfa yazarız: her şarkı dörde bölünür",
+           "R.E.M. de şarkılarını böyle bölüşürdü. Fikir kimden gelirse gelsin herkes onu iyileştirmek istedi.",
+           "son",
+           "Eşit bölenler"
+          ],
+          [
+           "Bir sayfa yazarız: yazan %60, düzenleyenler %40",
+           "Net. Kimse şaşırmadı.",
+           "son",
+           "Payı belli olanlar"
+          ]
+         ]
+        }
        ],
-       "ex": "Giriş listesi ve sahne planı ses teknisyeninin işini yarıya indirir; sound check süreniz kısalır."
+       "ex": "Hangi kuralı seçtiğiniz değil, **para gelmeden önce** yazmış olmanız önemli. Kâğıda şunu da ekleyin: biri ayrılırsa grubun adı kimde kalır?"
       },
       {
-       "t": "info",
-       "h": "Ses alttan kurulur",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🏗️",
-        "t": "Temelden çatıya",
-        "s": "her yeni ses, altındakilere göre ayarlanır"
-       },
-       "b": "Önce zemini kuran sesler, en son hepsinin üstünde duyulması gereken ses."
-      },
-      {
-       "t": "order",
-       "q": "Masadasın. Kanalları açma sırasını kur.",
-       "items": [
-        "Kick davul",
-        "Davulun geri kalanı",
-        "Bas",
-        "Gitar ve klavye",
-        "Vokal",
-        "Bütün grup, bir parça"
+       "t": "mcq",
+       "q": "Başka bir grup şarkınızı izinle yeniden kaydetti ve o kayıt tuttu. Radyoda onların kaydı çalıyor. Söz ve müziği yazan Ece pay alır mı?",
+       "o": [
+        "Alır: çalınan kayıt başka ama eser onun",
+        "Almaz: radyoda onun sesi yok",
+        "Yalnız kendi kaydı çalınırsa alır",
+        "Yalnız onların kaydına ortak olduysa alır"
        ],
-       "ex": "Vokal en son gelir, çünkü hepsinin üstünde duyulması gerekir. Küçük mekânda vokal yer bulamazsa alttakiler kısılır."
+       "a": 0,
+       "sh": 1,
+       "ex": "Eser ile kayıt ayrı. Kaydın payı yeni grubun ve yapımcısının, eserin payı her çalınışta yazanın. Bazı besteciler en çok başkalarının söylediği şarkıdan kazanır."
       }
      ]
     }
