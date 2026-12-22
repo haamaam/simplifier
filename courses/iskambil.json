@@ -1,7 +1,7 @@
 {
  "id": "iskambil",
  "title": "İskambil: deste ve oyunlar",
- "sub": "Memlük sarayından cebine gelen 52 kart. Destenin nereden geldiğini öğren; pişti, batak, king, briç ve 21 oynarken kart saymayı, eli ucuza almayı ve kasanın neden kazandığını gör.",
+ "sub": "Masaya otur: Rıza, Nur ve Cem’e karşı pişti, batak ve king’i baştan sona oyna; yanlış karta uzandığında koç nedenini söylesin. Sonra maça kızı, pis yedili, konken, solitaire, briç, poker ve kasayı yenen matematikçi.",
  "cat": "oyun",
  "icon": "🃏",
  "theme": "yesil",
@@ -9,310 +9,946 @@
  "flag": true,
  "review": [
   {
-   "k": "Deste",
-   "v": "4 renk × 13 kart = 52. Renkler Memlük destesinden geliyor; bugünkü kupa-karo-maça-sinek şekilleri 15. yüzyıl sonunda Fransa’da yerleşti."
+   "k": "Karıştırmak",
+   "v": "Birbirine geçirerek 7 kez. Elden ele aktarmak öbekleri dağıtmaz, kesmek hiç karıştırmaz."
   },
   {
-   "k": "Karıştırma",
-   "v": "Desteyi ikiye bölüp birbirine geçirerek yaklaşık 7 kez karıştır. Kesmek karıştırmaz, yalnızca desteyi döndürür."
+   "k": "Pişti: boş masa",
+   "v": "Dışarıda eşi kalmayan sayıyı at. Yalnız elindeki dört sayıyı ve valeleri say."
   },
   {
-   "k": "Olasılık",
-   "v": "İşine yarayan kartları say, görmediğin kart sayısına böl: sıradaki kartın işine yarama şansı budur."
+   "k": "Vale",
+   "v": "Yer dolunca kullan. Boş masaya atılan vale hiçbir şey almaz."
   },
   {
-   "k": "Pişti",
-   "v": "Boş masaya, rakipte en az kopyası kalabilecek sayıyı at. Oynananları ve kendi elini say."
+   "k": "Batak kuralları",
+   "v": "Renge uy, geçebiliyorsan geç, rengin yoksa koz at. Biri çakmadan kozla çıkılmaz."
   },
   {
-   "k": "El oyunları",
-   "v": "Renge uy. Alacaksan en küçük alan kartla al; alamıyorsan en küçüğünü ver. El almak istemiyorsan kaybeden en büyük kartından kurtul."
+   "k": "İhalede saymak",
+   "v": "En uzun renk koz. Üçten sonraki her koz bir el, as bir el, korunan papaz yarım el."
   },
   {
-   "k": "Briç",
-   "v": "As 4, papaz 3, kız 2, vale 1 puan. 12 ve üstüyle açılır."
+   "k": "Renge uymayan oyuncu",
+   "v": "O rengi yok; koz da atmadıysa kozu da yok."
   },
   {
-   "k": "Kasa",
-   "v": "21’de sen önce oynarsın; sen batarsan kasa batsa da kaybedersin. Uzun vadede kasa kazanır."
+   "k": "King cezaları",
+   "v": "Rıfkı 320, kız 100, erkek 60, kupa 30, el 50, son iki 180’er."
+  },
+  {
+   "k": "Almamak",
+   "v": "Alınan elin altından en büyüğünü kaçır; küçükleri sona sakla."
+  },
+  {
+   "k": "Altı oyun ailesi",
+   "v": "El alma, yerden toplama, per kurma, elden çıkarma, el karşılaştırma, tek kişilik."
+  },
+  {
+   "k": "Maça kızı",
+   "v": "Kupalar 1, maça kızı 13. Kız çıkmadan maça ası ve papazı tehlikelidir."
+  },
+  {
+   "k": "Pis yedili",
+   "v": "Aynı renk ya da sayı. 7 üç kart çektirir, vale rengi seçtirir."
+  },
+  {
+   "k": "Konkende beklemek",
+   "v": "6-7 iki kart bekler, 6-8 bir kart. Bekleyeni az olanı at, rakibin topladığını verme."
+  },
+  {
+   "k": "Altmış altı",
+   "v": "As 11, onlu 10, papaz 4, kız 3, vale 2. Papaz-kız evliliği 20, kozda 40."
+  },
+  {
+   "k": "Solitaire",
+   "v": "Kapalı kart açan hamle önce gelir; papazın yoksa sütunu boşaltma."
+  },
+  {
+   "k": "Empas",
+   "v": "As–kıza doğru küçük çık, kızı koy: papaz öndeyse iki el. Şans yarı yarıya."
+  },
+  {
+   "k": "Pokerde fiyat",
+   "v": "Ödeyeceğin ÷ ödedikten sonra ortadaki para = gereken kazanma şansı."
+  },
+  {
+   "k": "Kasa neden kazanır?",
+   "v": "Önce sen oynarsın; sen batınca kasa batsa da kaybedersin."
+  },
+  {
+   "k": "Hi-Lo sayımı",
+   "v": "2–6 +1, 7–9 0, 10–as −1. Artı sayı: destede büyükler kaldı."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Deste",
-   "desc": "52 kartın yolculuğu, karıştırma ve kart saymanın temeli.",
+   "title": "Bölüm 1: Deste ve pişti",
+   "desc": "Kartları tanı, karıştır, Nur’a karşı oyna",
    "lessons": [
     {
      "id": "deste",
-     "title": "Saraydan cebe",
+     "title": "Elli iki kart",
      "tag": "Öğren",
-     "mins": 8,
+     "mins": 9,
      "steps": [
       {
-       "t": "info",
-       "h": "Destenin yolculuğu",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "9. yy",
-          "e": "🇨🇳",
-          "t": "Çin: bilinen en eski kâğıt oyunu kayıtları"
-         },
-         {
-          "y": "14.–15. yy",
-          "e": "🕌",
-          "t": "Memlük Mısır’ı: 52 kartlık deste"
-         },
-         {
-          "y": "1370’ler",
-          "e": "🇮🇹",
-          "t": "Avrupa’da ilk kayıtlar; birkaç şehir hemen yasaklar"
-         },
-         {
-          "y": "~1480",
-          "e": "🇫🇷",
-          "t": "Fransa: bugünkü kupa, karo, maça, sinek"
-         },
-         {
-          "y": "1860’lar",
-          "e": "🃏",
-          "t": "ABD: jokerin eklenmesi"
+       "t": "anlat",
+       "h": "Cebindeki masa",
+       "beats": [
+        {
+         "b": "Bir deste kart cebe sığar, elektrik istemez, her masada açılır. Bu kursta kart oyunlarını **oynayarak** öğreneceksin: karşında üç kişi, yanında bir koç.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 140,
+           "n": "SA HK DQ CJ",
+           "w": 88,
+           "ara": 66,
+           "yel": 1.6
+          }
          }
-        ]
-       },
-       "b": "Kartlar Avrupa’ya büyük olasılıkla Akdeniz ticaretiyle, Memlük topraklarından geldi."
-      },
-      {
-       "t": "info",
-       "h": "Topkapı’daki deste",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Memlük",
-         "c": [
-          "~🏆|kupa",
-          "~🪙|altın",
-          "~⚔️|kılıç",
-          "~🏑|polo sopası"
-         ]
         },
         {
-         "l": "İtalyan",
-         "c": [
-          "~🏆|kupa",
-          "~🪙|altın",
-          "~⚔️|kılıç",
-          "~🪵|değnek"
-         ]
-        },
-        {
-         "l": "Fransız",
-         "c": [
-          "HA",
-          "DA",
-          "SA",
-          "CA"
-         ]
-        }
-       ],
-       "b": "Topkapı Sarayı Müzesi’nde 15. yüzyıldan kalma, neredeyse tam bir Memlük destesi var. Dört rengi Avrupa’ya geçti; İtalyan ve İspanyol desteleri bugün hâlâ kupa, altın, kılıç ve değnek kullanır."
-      },
-      {
-       "t": "info",
-       "h": "Fransız şekilleri neden kazandı?",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🎨",
-         "t": "Eski desteler",
-         "items": [
-          "Her kart elle boyanan resim",
-          "Pahalı"
-         ],
-         "tone": "warn"
-        },
-        "r": {
-         "e": "🖌️",
-         "t": "Fransız destesi",
-         "items": [
-          "Tek renk, basit şekil",
-          "Şablonla hızla basılır"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "Kupa, karo, maça ve sinek şablonla kolayca boyanıyordu. Ucuz deste yayıldı; bugün dünyanın çoğu bunu kullanıyor. **Kupa** İtalyanca coppa’dan, **karo** Fransızca carreau’dan (kare çini) gelir."
-      },
-      {
-       "t": "info",
-       "h": "Resimli kartlar",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Türkçe",
-         "c": [
-          "SK",
-          "HQ",
-          "DJ",
-          "CA"
-         ]
-        }
-       ],
-       "b": "**Papaz** (K), **kız** (Q), **vale** (J) ve **as** (A). Vale Fransızca valet, yani uşak. Memlük destesinde resim yoktu: kral ve yardımcılarının adı yazılıydı. As, oyuna göre en küçük ya da en büyük kart sayılır."
-      },
-      {
-       "t": "info",
-       "h": "Sayılar",
-       "w": "vis",
-       "v": {
-        "type": "formula",
-        "parts": [
-         {
-          "t": "4 renk",
-          "s": "♠ ♥ ♦ ♣"
-         },
-         {
-          "t": "13 kart",
-          "s": "A, 2–10, J, Q, K"
+         "b": "Destede **dört renk** var. Siyahlar **maça** ve **sinek**, kırmızılar **kupa** ve **karo**.",
+         "a": {
+          "d": null,
+          "a": {
+           "k": "kart",
+           "x": 95,
+           "y": 130,
+           "n": "SA",
+           "w": 78,
+           "t": "maça"
+          },
+          "b": {
+           "k": "kart",
+           "x": 190,
+           "y": 130,
+           "n": "CA",
+           "w": 78,
+           "t": "sinek"
+          },
+          "c": {
+           "k": "kart",
+           "x": 290,
+           "y": 130,
+           "n": "HA",
+           "w": 78,
+           "t": "kupa"
+          },
+          "e": {
+           "k": "kart",
+           "x": 385,
+           "y": 130,
+           "n": "DA",
+           "w": 78,
+           "t": "karo"
+          }
          }
-        ],
-        "ops": [
-         "×"
-        ],
-        "res": {
-         "t": "52 kart",
-         "s": "jokersiz"
+        },
+        {
+         "b": "Her renkten **13 kart**: 2’den 10’a sayılar, sonra üç resimli kart ve as. 4 × 13 = **52**.",
+         "a": {
+          "a": null,
+          "b": null,
+          "c": null,
+          "e": null,
+          "d": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 140,
+           "n": "H2 H3 H4 H5 H6 H7 H8 H9 H10 HJ HQ HK HA",
+           "w": 60,
+           "ara": 31
+          }
+         }
+        },
+        {
+         "b": "Resimliler: **vale** (J), **kız** (Q), **papaz** (K). Harfler İngilizceden: jack, queen, king.",
+         "a": {
+          "d": null,
+          "a": {
+           "k": "kart",
+           "x": 120,
+           "y": 130,
+           "n": "HJ",
+           "w": 88,
+           "t": "vale"
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 130,
+           "n": "HQ",
+           "w": 88,
+           "t": "kız"
+          },
+          "c": {
+           "k": "kart",
+           "x": 360,
+           "y": 130,
+           "n": "HK",
+           "w": 88,
+           "t": "papaz"
+          }
+         }
+        },
+        {
+         "b": "Çoğu oyunda en büyük kart **as**, sonra papaz, kız, vale, 10, 9… ve en küçük **2**. Bu sırayı bilmen, bu kurstaki her oyun için yeter.",
+         "a": {
+          "a": null,
+          "b": null,
+          "c": null,
+          "d": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 140,
+           "n": "SA SK SQ SJ S10 S9 S2",
+           "w": 66,
+           "ara": 56
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 48,
+           "t": "büyük  →  küçük",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         }
         }
-       },
-       "b": "Her renkten 13, her sayıdan 4 kart var. Kart sayan her oyuncu bu iki sayıyla başlar."
+       ]
       },
       {
-       "t": "kgout",
-       "h": "Bir maça lazım",
-       "b": "Elinde ve masada şu kartlar görünüyor. Sıradaki kart maça gelirse kazanacaksın. Görmediğin kartlardan **hangileri işine yarar**? Hepsine dokun.",
-       "hand": [
-        "SA",
-        "SK",
-        "H3"
+       "t": "anlat",
+       "h": "Kartlar nereden geldi?",
+       "beats": [
+        {
+         "b": "Bu kart yaklaşık **1500** yılından, Mısır’daki Memlüklerin destesinden. Ortasında büyük bir **kupa** var. Destenin kalanı bugün Topkapı Sarayı’nda.",
+         "g": "isk-memluk"
+        },
+        {
+         "b": "Memlüklerin dört rengi kupa, altın, kılıç ve polo sopasıydı. Avrupa’da polo bilinmiyordu: İtalyanlar sopayı **odun sopaya** çevirdi. Bu Napoli destesi hâlâ öyle.",
+         "g": "isk-napoli",
+         "m": [
+          [
+           0.05,
+           0.13,
+           "altın"
+          ],
+          [
+           0.05,
+           0.38,
+           "kupa"
+          ],
+          [
+           0.05,
+           0.63,
+           "sopa"
+          ],
+          [
+           0.05,
+           0.88,
+           "kılıç"
+          ]
+         ]
+        },
+        {
+         "b": "1480’lerde Fransızlar şekilleri sadeleştirdi: ♠ ♥ ♦ ♣. Tek renk düz şekiller **şablonla** boyanabiliyordu. Kart ucuzladı, bütün dünyaya yayıldı.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 140,
+           "n": "S7 H7 D7 C7",
+           "w": 84,
+           "ara": 94
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Karıştırmak",
+       "beats": [
+        {
+         "b": "Paketten yeni çıkan destede her kart **komşusunun** yanındadır. Burada 52 kartı renk sırasıyla görüyorsun.",
+         "a": {
+          "s": {
+           "k": "serit",
+           "x": 240,
+           "y": 110,
+           "kez": 0,
+           "yol": "r",
+           "t": "52 kart, sıralı"
+          }
+         }
+        },
+        {
+         "b": "**Birbirine geçir:** desteyi ikiye böl, iki yarının kenarlarını bırak, kartlar dişli gibi araya girsin. Bir kez yaptık: iki parça iç içe.",
+         "a": {
+          "s": {
+           "kez": 1,
+           "t": "1 kez geçirildi"
+          }
+         }
+        },
+        {
+         "b": "**Elden ele aktar:** üstten bir tutam al, öteki ele koy, üstüne bir tutam daha. Çoğumuz böyle yapar. Bak: renkler hâlâ **öbek öbek**.",
+         "a": {
+          "s": {
+           "yol": "e",
+           "kez": 2,
+           "t": "2 kez aktarıldı"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "kgkaris",
+       "h": "Hangisi gerçekten karıştırıyor?",
+       "b": "Komşusu hâlâ yanında duran kart, karışmamış demektir. İki yöntemle de bu sayıyı **3 ya da altına** indir ve kaç kez gerektiğine bak.",
+       "ex": "1992’de iki matematikçi (Dave Bayer ve Persi Diaconis) hesapladı: tam karışmış sayılması için **7 kez** geçirmek gerekir."
+      },
+      {
+       "t": "mcq",
+       "q": "Pişti’de desteyi Cem aktararak iki kez karıştırdı. Az önceki oyunda valeler art arda alınmıştı. Ne beklersin?",
+       "o": [
+        "Valeler yine birbirine yakın gelebilir",
+        "Valeler artık kesin dağılmıştır",
+        "Kesmek yeter, kesince sorun kalmaz",
+        "Valeler destenin en üstünde olur"
        ],
-       "board": [
-        "S5",
-        "S9",
-        "D8"
-       ],
-       "need": [
-        "S*"
-       ],
-       "ex": "13 maçadan 4’ünü görüyorsun; geriye 9 kalır. Görmediğin 46 kartın 9’u işine yarar: kabaca beşte bir."
+       "a": 0,
+       "sh": 1,
+       "ex": "İki aktarma öbekleri dağıtmaz. **Kesmek** de karıştırmaz: alt parça üste geçer, komşular komşu kalır. Kesmenin işi hileyi önlemek."
       }
      ]
     },
     {
-     "id": "karistir",
-     "title": "İyi karıştırmak",
-     "tag": "Öğren",
-     "mins": 6,
+     "id": "pisti",
+     "title": "Pişti",
+     "tag": "Yap",
+     "mins": 11,
      "steps": [
       {
-       "t": "info",
-       "h": "52 kartın sırası",
-       "w": "vis",
-       "v": {
-        "type": "big",
-        "e": "🔀",
-        "t": "52! ≈ 8 × 10⁶⁷ farklı sıra",
-        "s": "1 × 2 × 3 × … × 52"
-       },
-       "b": "İyi karıştırılmış bir deste, büyük olasılıkla tarihte hiç kimsenin elinde aynı sırada olmamıştır. Ama bu ancak deste gerçekten karıştıysa doğrudur."
-      },
-      {
-       "t": "info",
-       "h": "Desteyi birbirine geçirmek",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "✂️",
-          "t": "İkiye böl"
-         },
-         {
-          "e": "🔀",
-          "t": "Kenarlardan birbirine geçir"
-         },
-         {
-          "e": "🔁",
-          "t": "7 kez tekrarla"
+       "t": "anlat",
+       "h": "Masa kuruluyor",
+       "beats": [
+        {
+         "b": "Pişti iki ya da dört kişiyle oynanır. Yere dört kart konur: **üçü kapalı, biri açık**. Herkese dörder kart dağıtılır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "y1": {
+           "k": "kart",
+           "x": 200,
+           "y": 128,
+           "n": "X",
+           "w": 66
+          },
+          "y2": {
+           "k": "kart",
+           "x": 214,
+           "y": 128,
+           "n": "X",
+           "w": 66
+          },
+          "y3": {
+           "k": "kart",
+           "x": 228,
+           "y": 128,
+           "n": "X",
+           "w": 66
+          },
+          "y4": {
+           "k": "kart",
+           "x": 250,
+           "y": 128,
+           "n": "H9",
+           "w": 66
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 240,
+           "n": "C9 S4 DJ HK",
+           "w": 56,
+           "ara": 60
+          }
          }
-        ]
-       },
-       "b": "1992’de iki matematikçi, Bayer ve Diaconis, bu yöntemle yaklaşık 7 karıştırmanın yettiğini gösterdi. Daha azında kartların eski sırası hâlâ izlenebiliyor."
+        },
+        {
+         "b": "Sırayla birer kart atılır. Kural tek: attığın kart **üsttekiyle aynı sayıysa** yerdeki her şeyi alırsın. Renk önemsiz.",
+         "a": {
+          "y5": {
+           "k": "kart",
+           "x": 278,
+           "y": 128,
+           "n": "C9",
+           "w": 66,
+           "f": {
+            "x": 150,
+            "y": 240
+           }
+          },
+          "e": {
+           "n": "S4 DJ HK"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "9 üstüne 9: hepsi senin",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Aynı sayı yoksa kartın yerde kalır, yığın büyür. **Vale** ise özeldir: üstte ne olursa olsun hepsini alır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "y": {
+           "k": "kartlar",
+           "x": 210,
+           "y": 128,
+           "n": "H4 SK D8 C3 S6",
+           "w": 66,
+           "ara": 22
+          },
+          "v": {
+           "k": "kart",
+           "x": 330,
+           "y": 128,
+           "n": "DJ",
+           "w": 66,
+           "f": {
+            "x": 240,
+            "y": 330
+           }
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "vale hepsini alır",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Elindeki dört kart bitince dört kart daha dağıtılır. İki kişilik oyunda bu **altı kez** olur, sonra deste biter.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 130,
+           "n": "X",
+           "w": 84,
+           "t": "deste"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "Elden ele aktarmak yetmez",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "✋",
-         "t": "Üstten alıp elden ele aktarmak",
-         "items": [
-          "Kartlar küçük gruplar hâlinde yer değiştirir",
-          "Bin kezden fazlası gerekir"
-         ],
-         "tone": "bad"
+       "t": "anlat",
+       "h": "Asıl olay: pişti",
+       "beats": [
+        {
+         "b": "Yerde **tek kart** varken onu aynı sayıyla alırsan **pişti** yaparsın: **10 puan**. Oyunun adı buradan gelir.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 215,
+           "y": 130,
+           "n": "DQ",
+           "w": 78
+          },
+          "b": {
+           "k": "kart",
+           "x": 265,
+           "y": 130,
+           "n": "SQ",
+           "w": 78,
+           "f": {
+            "x": 265,
+            "y": 340
+           },
+           "par": 1
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 42,
+           "t": "PİŞTİ! +10",
+           "z1": 26,
+           "c": "#ffd95a"
+          }
+         }
         },
-        "r": {
-         "e": "🔀",
-         "t": "Birbirine geçirmek",
-         "items": [
-          "Her kart yeni komşular edinir",
-          "7 kez yeter"
-         ],
-         "tone": "good"
+        {
+         "b": "Tek vale üstüne vale atmak ise **çifte pişti**: 20. Ama tek kartı valeyle almak pişti sayılmaz.",
+         "a": {
+          "a": {
+           "n": "HJ"
+          },
+          "b": {
+           "n": "CJ"
+          },
+          "t": {
+           "t": "+20"
+          }
+         }
+        },
+        {
+         "b": "Puanlı kartlar: her **as** ve her **vale** 1, **sinek 2’lisi** 2, **karo 10’lusu** 3.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 85,
+           "y": 130,
+           "n": "SA",
+           "w": 74,
+           "t": "as: 1"
+          },
+          "b": {
+           "k": "kart",
+           "x": 185,
+           "y": 130,
+           "n": "HJ",
+           "w": 74,
+           "t": "vale: 1"
+          },
+          "c": {
+           "k": "kart",
+           "x": 290,
+           "y": 130,
+           "n": "C2",
+           "w": 74,
+           "t": "2"
+          },
+          "e": {
+           "k": "kart",
+           "x": 390,
+           "y": 130,
+           "n": "D10",
+           "w": 74,
+           "t": "3"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "En çok kart toplayana **3 puan** daha. Hepsini topla: 4 as, 4 vale, 2, 3, 3 = **16**. Yani iki pişti, bütün bu puanlardan fazla eder.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 150,
+           "y": 140,
+           "w": 180,
+           "h": 74,
+           "t": "bütün kartlar\n16 puan",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 345,
+           "y": 140,
+           "w": 150,
+           "h": 74,
+           "t": "iki pişti\n20 puan",
+           "z1": 19,
+           "c": "#ffe9a8"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Evde çoğu kişinin yaptığı üstten aktarma, desteyi çok yavaş karıştırır. Önceki elin dizilişi bir sonraki ele taşınır."
+       ]
+      },
+      {
+       "t": "kgpisti",
+       "h": "İlk oyunun",
+       "b": "Karşında **Nur** var. Kartına dokun, sonra at. Belirgin biçimde daha iyi bir kart varsa koç seni durdurur ve nedenini söyler.",
+       "seed": 11,
+       "acik": 1
       },
       {
        "t": "mcq",
-       "q": "Bir sihirbaz desteyi senin elinle 3 kez birbirine geçirerek karıştırmana izin veriyor, sonra seçtiğin kartı buluyor. Bu nasıl mümkün olabilir?",
+       "q": "Yerde tek kart var: kupa 6. Elinde sinek 6, karo valesi, maça ası var. Hangisini atarsın?",
        "o": [
-        "3 karıştırma desteyi tam karıştırmaz; kartların eski sırası hâlâ izlenebilir",
-        "Deste ne kadar karıştırılırsa karıştırılsın kartlar aynı sırada kalır",
-        "3 karıştırma 7’den daha iyi karıştırır"
+        "Sinek 6: yerdekini alır, pişti olur",
+        "Karo valesi: yerdekini alır, pişti olur",
+        "Maça ası: 1 puan yere iner",
+        "Karo valesi: 20 puanlık çifte pişti olur"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Az karıştırılmış destede kartlar eski sırasının parçalarını korur. Bazı kart numaraları tam bunu kullanır."
+       "ex": "6 ile 10 puanlık pişti yaparsın. Vale de o tek kartı alırdı ama pişti saymaz, üstelik valeni harcardın."
+      }
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Pişti’de saymak",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Boş masa tehlikesi",
+       "beats": [
+        {
+         "b": "Yeri aldın, masa **boş**. Sıra rakipte değil sendeyse atacağın kart yerde **tek** kalır: tam pişti yemi.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 240,
+           "y": 170,
+           "n": "H5",
+           "w": 78
+          },
+          "o": {
+           "k": "oturan",
+           "x": 240,
+           "y": 40,
+           "t": "Nur"
+          },
+          "b": null
+         }
+        },
+        {
+         "b": "Nur’un pişti yapması için elinde bir **5** olmalı. Destede her sayıdan **dört** tane var. Demek ki iş saymakta.",
+         "a": {
+          "a": {
+           "x": 95
+          },
+          "b": {
+           "k": "kart",
+           "x": 215,
+           "y": 130,
+           "n": "X",
+           "w": 70,
+           "t": "?",
+           "f": {
+            "x": 95
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 300,
+           "y": 130,
+           "n": "X",
+           "w": 70,
+           "t": "?",
+           "f": {
+            "x": 95
+           }
+          },
+          "e": {
+           "k": "kart",
+           "x": 385,
+           "y": 130,
+           "n": "X",
+           "w": 70,
+           "t": "?",
+           "f": {
+            "x": 95
+           }
+          }
+         }
+        },
+        {
+         "b": "Oyunda iki 5 çıkmışsa dışarıda **bir** tane kalır. Üçü çıkmışsa **hiç**: o kartı gönül rahatlığıyla atarsın.",
+         "a": {
+          "b": {
+           "n": "S5",
+           "t": "çıktı"
+          },
+          "c": {
+           "n": "D5",
+           "t": "çıktı"
+          },
+          "e": {
+           "n": "C5",
+           "t": "çıktı"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "dışarıda 5 kalmadı: güvenli",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "Kesmek karıştırmaz",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🂠",
-          "t": "Desteyi bir yerden ayır"
-         },
-         {
-          "e": "🔄",
-          "t": "Alttaki parçayı üste koy"
-         },
-         {
-          "e": "➡️",
-          "t": "Sıra aynı, yalnızca başlangıç değişti"
+       "t": "anlat",
+       "h": "Elli iki kartı ezberlemeden",
+       "beats": [
+        {
+         "b": "Bütün kartları akılda tutmaya çalışma, kimse yapamaz. Yalnız **elindeki dört sayıyı** izle.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 205,
+           "n": "C8 H5 D8 HQ",
+           "w": 70,
+           "ara": 80
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 50,
+           "t": "takip: 8, 5, kız",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
          }
-        ]
-       },
-       "b": "Kesmek, karıştıranın en üstteki kartı bilmesini zorlaştırır; desteyi karıştırmaz."
+        },
+        {
+         "b": "Geçen kart bu sayılardan biriyse **parmağını kıvır**. Değilse bırak geçsin. 8’den iki tane elinde: dışarıda zaten en çok iki tane var.",
+         "a": {
+          "y": {
+           "k": "kart",
+           "x": 240,
+           "y": 112,
+           "n": "S8",
+           "w": 60,
+           "par": 1,
+           "f": {
+            "x": 500
+           }
+          },
+          "t": {
+           "t": "8 geçti: bir parmak"
+          }
+         }
+        },
+        {
+         "b": "Bir de **valeleri** say. Dördü de çıktıysa yerdeki büyük yığını artık kimse valeyle alamaz.",
+         "a": {
+          "y": null,
+          "e": null,
+          "j": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 140,
+           "n": "SJ HJ DJ CJ",
+           "w": 74,
+           "ara": 84
+          },
+          "t": {
+           "t": "dört vale çıktı mı?"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "kgakis",
+       "h": "Kartlar geçiyor",
+       "b": "Önce elindeki dört sayıya bak. Kartlar masadan hızla geçecek ve kaybolacak. Sonra boş masaya, rakibin **eşini bulamayacağı** kartı at.",
+       "tur": [
+        {
+         "n": 12,
+         "seed": 40,
+         "ms": 1100
+        },
+        {
+         "n": 18,
+         "seed": 103,
+         "ms": 950
+        },
+        {
+         "n": 24,
+         "seed": 313,
+         "ms": 800
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Vale ne zaman?",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Yerde bir kart",
+         "b": "Yerde yalnız **karo 3** var. Elinde vale, 7 ve 9.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "y": {
+           "k": "kart",
+           "x": 240,
+           "y": 100,
+           "n": "D3",
+           "w": 68
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 226,
+           "n": "CJ H7 S9",
+           "w": 60,
+           "ara": 70
+          }
+         },
+         "o": [
+          [
+           "Valeyle alırım",
+           "Bir kart aldın. İki tur sonra yerde dokuz kart vardı ve vale sende değildi."
+          ],
+          [
+           "7 ya da 9 atarım, valeyi saklarım",
+           "Yığın büyümeye başladı. Vale hâlâ sende."
+          ]
+         ]
+        },
+        {
+         "z": "Yerde yedi kart",
+         "b": "Şimdi yerde **yedi kart** var; içlerinde karo 10 ve bir as. Sıra sende.",
+         "a": {
+          "y": null,
+          "yy": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 100,
+           "n": "D3 H7 SK D10 CA H6 S4",
+           "w": 60,
+           "ara": 34
+          }
+         },
+         "o": [
+          [
+           "Biraz daha büyüsün, beklerim",
+           "Nur valesini çıkardı ve yedi kartı aldı: karo 10 ile as da onun oldu."
+          ],
+          [
+           "Valeyi şimdi atarım",
+           "Yedi kart, üç puan karo 10’dan, birer puan as ve valeden: 5 puan."
+          ]
+         ]
+        },
+        {
+         "z": "Masa boş",
+         "b": "Yeri sen aldın, masa boş. Elinde bir vale daha, bir de **iki tanesi çıkmış** 7 var.",
+         "a": {
+          "yy": null,
+          "e": {
+           "n": "SJ H7"
+          }
+         },
+         "o": [
+          [
+           "7’yi atarım",
+           "Dışarıda bir 7 kalmıştı ve Nur’da değildi. Vale elinde kaldı.",
+           "son",
+           "Sağlam oyun"
+          ],
+          [
+           "Valeyi atarım",
+           "Nur’da da vale vardı: 20 puanlık çifte pişti.",
+           "son",
+           "Pahalı bir vale"
+          ]
+         ]
+        }
+       ],
+       "ex": "Vale, **dolu yer** içindir. Boş masaya atılan vale hiçbir şey almaz."
+      },
+      {
+       "t": "kgpisti",
+       "h": "Tablosuz oyun",
+       "b": "Bu kez çıkanlar tablosu yok: 5’leri, 8’leri, valeleri **sen** tutacaksın. Koç yine yanında.",
+       "seed": 23
+      },
+      {
+       "t": "mcq",
+       "q": "Son dağıtım yapıldı, deste bitti. Sen dört valeyi, dört ası ve dört 9’u gördün. Elinde 9 yok, masada 9 yok. Bu ne işe yarar?",
+       "o": [
+        "Nur’un elinde bunların hiçbiri olamaz",
+        "Nur’un elinde bunlardan biri kesin vardır",
+        "Hiçbir işe yaramaz, deste bitti",
+        "Bir sonraki dağıtımda bunlar gelir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Deste bitince görmediğin kartların **hepsi** rakibin elindedir. Saymayı bilen biri son dört kartta karşısındakinin elini neredeyse açık görür."
       }
      ]
     }
@@ -320,321 +956,127 @@
   },
   {
    "id": "u2",
-   "title": "Bölüm 2: Türk masası",
-   "desc": "Pişti, batak ve king: kart saymak, renge uymak, eli doğru almak.",
+   "title": "Bölüm 2: Dört kişilik masa",
+   "desc": "Batak ve king, baştan sona",
    "lessons": [
     {
-     "id": "pisti",
-     "title": "Pişti",
-     "tag": "Öğren",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Aynı sayı yeri alır",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Yerde",
-         "c": [
-          "~🂠|kapalı",
-          "~🂠|kapalı",
-          "H7"
-         ]
-        },
-        {
-         "l": "Sen",
-         "c": [
-          "C7"
-         ],
-         "hi": [
-          0
-         ]
-        }
-       ],
-       "b": "Her oyuncuya 4 kart, masaya 4 kart dağıtılır; masadakilerin yalnızca üstteki açıktır. Sırayla birer kart atarsın. Attığın kart üstteki kartla aynı sayıdaysa yerdeki her şeyi alırsın."
-      },
-      {
-       "t": "info",
-       "h": "Vale her şeyi alır",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Yerde",
-         "c": [
-          "D4",
-          "SK",
-          "H9"
-         ]
-        },
-        {
-         "l": "Sen",
-         "c": [
-          "CJ"
-         ],
-         "hi": [
-          0
-         ]
-        }
-       ],
-       "b": "Vale, üstteki kart ne olursa olsun yerdeki bütün kartları alır. Bu yüzden vale değerlidir: yer büyüyene kadar elde tutulur."
-      },
-      {
-       "t": "info",
-       "h": "Pişti",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Yerde",
-         "c": [
-          "DQ"
-         ]
-        },
-        {
-         "l": "Sen",
-         "c": [
-          "SQ"
-         ],
-         "hi": [
-          0
-         ]
-        }
-       ],
-       "b": "Yerde **tek kart** varken onu aynı sayıyla alırsan bu bir **pişti**: 10 puan. Masaların çoğunda tek valeyi valeyle almak 20 puandır."
-      },
-      {
-       "t": "info",
-       "h": "Puanlı kartlar",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "1’er puan",
-         "c": [
-          "SA",
-          "HA",
-          "DA",
-          "CA",
-          "SJ",
-          "HJ",
-          "DJ",
-          "CJ"
-         ]
-        },
-        {
-         "l": "2 puan",
-         "c": [
-          "C2"
-         ]
-        },
-        {
-         "l": "3 puan",
-         "c": [
-          "D10"
-         ]
-        }
-       ],
-       "b": "Oyun sonunda her as ve vale 1, sinek ikili 2, karo onlu 3 puandır. En çok kartı toplayan 3 puan daha alır. Kurallar masadan masaya biraz değişebilir."
-      },
-      {
-       "t": "estimate",
-       "q": "Oyun bitti. Topladığın kartlarda 2 as, 1 vale, sinek ikili ve karo onlu var. Oyun boyunca 1 pişti yaptın ve rakibinden çok kart topladın. Toplam kaç puan aldın?",
-       "min": 0,
-       "max": 40,
-       "step": 1,
-       "answer": 21,
-       "tol": 0,
-       "unit": "puan",
-       "ex": "Aslar 2, vale 1, sinek ikili 2, karo onlu 3, pişti 10, en çok kart 3: 21 puan. Tek pişti, bütün puanlı kartlardan fazla getirebilir."
-      },
-      {
-       "t": "info",
-       "h": "Boş masa tehlikesi",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Yerde",
-         "c": [
-          "~▫️|boş"
-         ]
-        },
-        {
-         "l": "Sen",
-         "c": [
-          "H5"
-         ]
-        },
-        {
-         "l": "Rakip",
-         "c": [
-          "S5"
-         ],
-         "hi": [
-          0
-         ]
-        }
-       ],
-       "b": "Yer temizlendikten sonra ilk kartı sen atarsan, rakip aynı sayıyı atıp pişti yapabilir. Hangi kartı atacağın şansa kalmaz: kartları sayarak seçilir."
-      }
-     ]
-    },
-    {
-     "id": "say",
-     "title": "Pişti’de kart saymak",
-     "tag": "Yap",
-     "mins": 8,
-     "steps": [
-      {
-       "t": "info",
-       "h": "Her sayıdan dört tane",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Oynandı",
-         "c": [
-          "S7",
-          "D7"
-         ],
-         "dim": [
-          0,
-          1
-         ]
-        },
-        {
-         "l": "Sende",
-         "c": [
-          "H7"
-         ]
-        },
-        {
-         "l": "Kalan",
-         "c": [
-          "~❓|tek 7"
-         ]
-        }
-       ],
-       "b": "Her sayıdan 4 kart var. İki 7 oynandı, biri sende: rakibin elinde **en fazla bir** 7 olabilir. Hiç kalmamış bir sayıyı boş masaya atarsan rakip aynı sayıyla pişti yapamaz."
-      },
-      {
-       "t": "kgpis",
-       "h": "Masa boşaldı, sıra sende",
-       "b": "Rakip yeri aldı, masa boş. Oynanmış kartlar tabloda gri, kendi elin sarı. Rakibin **pişti yapma ihtimali en düşük** kartı seç.",
-       "hand": [
-        "C9",
-        "HK",
-        "D4",
-        "S6"
-       ],
-       "seen": [
-        "SK",
-        "DK",
-        "CK",
-        "H9",
-        "S4",
-        "C6",
-        "DQ",
-        "H2"
-       ],
-       "ex": "Üç papaz oynandı, dördüncüsü sende: rakipte papaz kalmadı. Yalnızca valeyle alabilir; o risk her kart için aynı."
-      },
-      {
-       "t": "info",
-       "h": "Puanlı kartı boş masaya atma",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Riskli",
-         "c": [
-          "D10",
-          "C2",
-          "HA"
-         ]
-        },
-        {
-         "l": "Daha iyi",
-         "c": [
-          "S8",
-          "H4"
-         ]
-        }
-       ],
-       "b": "Rakip yeri alırsa attığın kartı da alır. Seçim yapabiliyorsan karo onlu, sinek ikili ya da as yerine puansız bir kartı boş masaya at."
-      },
-      {
-       "t": "kgpis",
-       "h": "Valeyi tut",
-       "b": "Oyunun ortası, masa yine boş. Elinde bir vale de var. Boş masaya hangi kartı atarsın?",
-       "hand": [
-        "SJ",
-        "D7",
-        "H3",
-        "C8"
-       ],
-       "seen": [
-        "S7",
-        "H7",
-        "C3",
-        "D3",
-        "S3",
-        "H8",
-        "DQ",
-        "SQ",
-        "C10",
-        "HA",
-        "D5",
-        "S2"
-       ],
-       "ex": "Üç tane 3 oynandı, dördüncüsü sende: rakip 3 ile alamaz. Valeyi, yerde çok kart biriktiğinde kullanmak için sakla."
-      },
-      {
-       "t": "info",
-       "h": "Gerçek masada",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Önce",
-         "c": [
-          "SJ",
-          "HJ",
-          "DJ",
-          "CJ"
-         ]
-        },
-        {
-         "l": "Sonra",
-         "c": [
-          "~🔢|yerdeki sayı"
-         ]
-        }
-       ],
-       "b": "Elli iki kartın hepsini hatırlamaya çalışma. Önce kaç valenin çıktığını say; sonra yalnızca masadaki sayıların kaç kez oynandığını aklında tut."
-      }
-     ]
-    },
-    {
      "id": "batak",
-     "title": "Batak: eli almak",
+     "title": "Batak: el almak",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 12,
      "steps": [
       {
-       "t": "info",
-       "h": "El nasıl alınır?",
-       "w": "kgfig",
-       "rows": [
+       "t": "anlat",
+       "h": "El nedir?",
+       "beats": [
         {
-         "l": "Atılan",
-         "c": [
-          "H9",
-          "HJ",
-          "H4",
-          "HQ"
-         ],
-         "hi": [
-          3
-         ]
+         "b": "Batakta dört kişi 13’er kart alır. Sıra **saatin tersine**, sağdakine geçer. Sen, sağında Rıza, karşında Nur, solunda Cem.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "s": {
+           "k": "oturan",
+           "x": 240,
+           "y": 240,
+           "t": "Sen",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Biri kart çıkar, ötekiler birer kart atar. Bu dört karta **el** denir. Rıza karo 9 çıktı.",
+         "a": {
+          "s": null,
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "D9",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          }
+         }
+        },
+        {
+         "b": "Herkes **çıkan renge uymak** zorunda: elinde karo varsa karo atar. Nur vale, Cem 4 verdi.",
+         "a": {
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "DJ",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "D4",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          }
+         }
+        },
+        {
+         "b": "O renkten **en büyüğü** atan dört kartı da alır. Sen kızı attın: el senin, yeni eli de sen çıkarsın.",
+         "a": {
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "DQ",
+           "f": {
+            "x": 240,
+            "y": 340
+           },
+           "par": 1
+          }
+         }
+        },
+        {
+         "b": "Başka renkten büyük kart **işe yaramaz**. Karo bitmiş olsaydı ve maça ası atsaydın eli yine vale alırdı.",
+         "a": {
+          "b": {
+           "par": 1
+          },
+          "d": {
+           "n": "SA",
+           "par": 0
+          }
+         }
         }
-       ],
-       "b": "Dört oyuncu sırayla birer kart atar; buna **el** denir. İlk kartın rengine uymak zorunludur. O rengin en büyük kartı eli alır; as en büyüktür."
+       ]
       },
       {
        "t": "kgtrick",
@@ -649,9 +1091,9 @@
         "H10"
        ],
        "who": [
-        "Sol",
-        "Karşı",
-        "Sağ"
+        "Rıza",
+        "Nur",
+        "Cem"
        ],
        "hand": [
         "HQ",
@@ -659,149 +1101,1234 @@
         "S2",
         "C5"
        ],
-       "ex": "Kız eli alır. As da alırdı; ama as, daha sonra başka bir eli de alabilecek kart. Büyükleri boşa harcama."
+       "ex": "Kız eli alır. As da alırdı; ama as, sonra başka bir eli de alabilecek kart. Büyükleri boşa harcama."
       },
       {
-       "t": "info",
-       "h": "Koz",
-       "w": "kgfig",
-       "rows": [
+       "t": "anlat",
+       "h": "Koz: küçük ama güçlü",
+       "beats": [
         {
-         "l": "Atılan",
-         "c": [
-          "HA",
-          "HK",
-          "S2"
-         ],
-         "hi": [
-          2
-         ]
+         "b": "Bir renk **koz** ilan edilir. Koz, öteki bütün renkleri yener: kozun 2’lisi bile karo asını alır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "k": {
+           "k": "yazi",
+           "x": 415,
+           "y": 40,
+           "t": "koz: ♠",
+           "z1": 18,
+           "c": "#ffd95a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "DA",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "DK",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "S2",
+           "f": {
+            "x": -40,
+            "y": 146
+           },
+           "par": 1
+          }
+         }
+        },
+        {
+         "b": "Ama istediğin zaman koz atamazsın. Önce **renge uyacaksın**; o renk elinde bitmişse koz atarsın. Buna **çakmak** denir.",
+         "a": {
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 262,
+           "t": "Cem’de karo bitmiş: çaktı",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Batağın iki sert kuralı var. Bir: yerdekini **geçebiliyorsan geçeceksin**. İki: rengin yoksa ve kozun varsa **koz atacaksın**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 100,
+           "w": 330,
+           "h": 56,
+           "t": "geçebiliyorsan geç",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 190,
+           "w": 330,
+           "h": 56,
+           "t": "renk yoksa koz at",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir de sabır kuralı: biri çakana kadar **kozla çıkılmaz**. İlk çakma, koz kapısını herkese açar.",
+         "a": {
+          "k1": null,
+          "k2": null,
+          "a": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "SK",
+           "f": {
+            "x": 240,
+            "y": 340
+           }
+          },
+          "x": {
+           "k": "carpi",
+           "x": 240,
+           "y": 216,
+           "w": 26
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 80,
+           "t": "koz daha çıkmadı",
+           "z1": 19,
+           "c": "#ffd95a"
+          }
+         }
         }
-       ],
-       "b": "**Koz**, o oyunda en güçlü sayılan renktir. Elinde istenen renk yoksa koz atabilirsin. En küçük koz, istenen rengin en büyük kartını bile yener: burada koz maça."
+       ]
       },
       {
        "t": "kgtrick",
-       "h": "Rengin yok",
-       "b": "Koz maça. Batakta kural şöyle: istenen renk elinde yoksa **koz atmak zorundasın**. Bu eli en ucuza al.",
+       "h": "Elinde karo yok",
+       "b": "Koz maça. Karo istendi, sende karo yok; Cem’den sonra son sen oynuyorsun. Bu eli kurallara uyarak en ucuza al.",
        "rule": "batak",
        "goal": "cheap",
        "trump": "S",
        "table": [
         "DK",
-        "D5"
+        "D5",
+        "S6"
        ],
        "who": [
-        "Sol",
-        "Karşı"
+        "Rıza",
+        "Nur",
+        "Cem"
        ],
        "hand": [
         "S4",
+        "S9",
         "SQ",
         "C9",
         "H2"
        ],
-       "ex": "Elinde karo yok, koz atmak zorundasın. Maça 4 eli alıyor; maça kızı sonraki eller için kalıyor."
+       "ex": "Koz atmak ve Cem’in kozunu geçmek zorundasın: 9 yeter. Kızı, daha büyük bir koz kavgası için sakladın."
       },
       {
-       "t": "info",
-       "h": "Batakta üç kural",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🎯",
-          "t": "Renge uy"
-         },
-         {
-          "e": "⬆️",
-          "t": "Alabiliyorsan büyüt"
-         },
-         {
-          "e": "♠️",
-          "t": "Rengin yoksa koz at"
+       "t": "anlat",
+       "h": "Kozları çekmek",
+       "beats": [
+        {
+         "b": "Koz seninse ve büyükleri sendeyse bir silahın var: **koz çekmek**. Kozla çıkarsın, herkes koz vermek zorunda kalır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "k": {
+           "k": "yazi",
+           "x": 415,
+           "y": 40,
+           "t": "koz: ♠",
+           "z1": 18,
+           "c": "#ffd95a"
+          },
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "SA",
+           "f": {
+            "x": 240,
+            "y": 340
+           },
+           "par": 1
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "S7",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "S3",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "SJ",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          }
          }
-        ]
-       },
-       "b": "El başında oyuncular kaç el alacaklarını söyler; buna **ihale** denir. En yüksek ihaleyi veren kozu seçer. Söylediği kadar eli alamayan **batar**. Masaların çoğunda yukarıdaki üç kural geçer."
+        },
+        {
+         "b": "Bir turda üç koz eksildi. İki üç turda rakiplerin kozu biter; artık asına, papazına **kimse çakamaz**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 150,
+           "n": "HA HK DA",
+           "w": 82,
+           "ara": 92,
+           "par": "0 1 2"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 50,
+           "t": "kozlar bitti: bunlar kesin el",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
-       "t": "kgtrick",
-       "h": "Büyütmek zorunlu",
-       "b": "Koz kupa. Sol oyuncu sinek 8 açtı, diğerleri de sinek verdi; son sen oynuyorsun. Batak kurallarına uyarak bu eli en ucuza al.",
-       "rule": "batak",
-       "goal": "cheap",
-       "trump": "H",
-       "table": [
-        "C8",
-        "C6",
-        "C9"
+       "t": "kgel",
+       "h": "İlk elin",
+       "b": "İhale sende: koz **maça**, sözün **5 el**. On üç elin en az beşini al. Kartına dokun, sonra oyna; daha iyi bir hamle varsa koç seni durdurur.",
+       "tur": "batak",
+       "koz": "S",
+       "bid": 5,
+       "seed": 33,
+       "ihaleci": 0,
+       "ex": "Sözünü tutamayan **batar**: söylediği kadar puan kaybeder. Oyuna adını veren bu."
+      }
+     ]
+    },
+    {
+     "id": "ihale",
+     "title": "İhale: kaç el?",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Söz vermek",
+       "beats": [
+        {
+         "b": "Kartlar dağıtılınca herkes sırayla kaç el alacağını söyler: en az **5**. Yükseltmeyen **pas** der. En yüksek söz veren kozu seçer.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "b1": {
+           "k": "yazi",
+           "x": 440,
+           "y": 102,
+           "t": "pas",
+           "z1": 16,
+           "c": "#bfe6d0"
+          },
+          "b2": {
+           "k": "yazi",
+           "x": 215,
+           "y": 54,
+           "t": "5 el",
+           "z1": 18,
+           "c": "#ffd95a"
+          },
+          "b3": {
+           "k": "yazi",
+           "x": 48,
+           "y": 102,
+           "t": "pas",
+           "z1": 16,
+           "c": "#bfe6d0"
+          },
+          "s": {
+           "k": "yazi",
+           "x": 240,
+           "y": 215,
+           "t": "Sen: ?",
+           "z1": 20,
+           "c": "#ffffff"
+          }
+         }
+        },
+        {
+         "b": "Az dersen ihaleyi kaptırırsın, çok dersen batarsın. Her şey eline bakıp **doğru saymakta**.",
+         "a": {
+          "s": {
+           "t": "6? 7? pas?"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Eli saymak",
+       "beats": [
+        {
+         "b": "**Bir: en uzun rengin koz olsun.** Bu elde altı maça var. Büyük kart az olsa bile uzun renk güçlüdür.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 95,
+           "n": "SK SQ S9 S7 S5 S3",
+           "w": 62,
+           "ara": 52
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 210,
+           "n": "HA H6 DK D8 D2 C9 C4",
+           "w": 54,
+           "ara": 46
+          }
+         }
+        },
+        {
+         "b": "Neden? Rakiplerin kozu üç turda biter. Senin **dördüncü, beşinci, altıncı** kozların küçük de olsa tek başına kalır: üç el.",
+         "a": {
+          "a": {
+           "par": "3 4 5"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 28,
+           "t": "4. kozdan sonrası: 3 el",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "**İki: koz büyükleri.** Papaz ile kız yan yana: as dışarıda ama ikisinden biri eli alır. **Bir el** daha.",
+         "a": {
+          "a": {
+           "par": "0 1"
+          },
+          "t": {
+           "t": "+ 1 el"
+          }
+         }
+        },
+        {
+         "b": "**Üç: yan renkler.** As bir el. Papaz, yanında başka karosu varken **yarım** el. Toplam: 3 + 1 + 1 + yarım. Güvenle **5** dersin.",
+         "a": {
+          "a": {
+           "par": ""
+          },
+          "b": {
+           "par": "0 2"
+          },
+          "t": {
+           "t": "+ 1 + yarım = 5,5"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "kgihale",
+       "h": "Kaç el dersin?",
+       "b": "Kozu ve sözünü seç; bu el **5 etmiyorsa** pas. Dağıtımların en az yarısında tutturacağın en yüksek sayıyı ara. Sonra öteki kartlar 200 kez dağıtılacak.",
+       "el": [
+        "SA SK SQ SJ S8 S6 H8 H5 H3 C10 C9 D7 D6",
+        "S6 HQ HJ H10 H9 H6 H5 H4 CA C8 C6 D4 D3",
+        "SA SQ S10 S5 HA HJ H2 CQ C9 C8 C2 DJ D8"
        ],
-       "who": [
-        "Sol",
-        "Karşı",
-        "Sağ"
+       "not": [
+        "Dört büyük koz artı iki uzun koz: altı.",
+        "As da papaz da yok, ama **yedi** kupan var. İki üç koz eli kaybedersin, gerisi senin.",
+        "İki as, iki kız, bir sürü resim: göze güzel. Ama uzun rengi yok; resimler el almadan ezilir."
+       ]
+      },
+      {
+       "t": "kgel",
+       "h": "Gerçek ihale",
+       "b": "Kartları **sen dağıttın**, son söz senin. Ötekiler konuştu. Elini say; yükselt ya da pas de. Sonra sözünü tut.",
+       "tur": "batak",
+       "ihale": 1,
+       "seed": 96
+      },
+      {
+       "t": "mcq",
+       "q": "Elinde A K Q maça, A K kupa ve sekiz küçük kart var; hiçbir rengin dörtten uzun değil. Yanındaki “7 de geç!” diyor.",
+       "o": [
+        "Beş kesin elim var; 5 derim, 7 demem",
+        "On üç kartın beşi büyük, 7 rahat olur",
+        "Uzun renk yok, tek el bile alamam, pas",
+        "Kozu en kısa renkten seçer, 8 derim"
        ],
-       "hand": [
-        "C10",
-        "CA",
-        "C3",
-        "D9"
+       "a": 0,
+       "sh": 1,
+       "ex": "Üç maça, iki kupa: beş büyük kart. Altıncıyı getirecek uzun koz yok. 5 makul, 7 ise umut."
+      }
+     ]
+    },
+    {
+     "id": "okumak",
+     "title": "Kimde ne kaldı?",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Atılan her kart konuşur",
+       "beats": [
+        {
+         "b": "Rıza sinek çıktı, Nur sinek **veremedi**, karo attı. Az önce sana çok şey söyledi.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "k": {
+           "k": "yazi",
+           "x": 415,
+           "y": 40,
+           "t": "koz: ♠",
+           "z1": 18,
+           "c": "#ffd95a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "CQ",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "D3",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          }
+         }
+        },
+        {
+         "b": "Bir: Nur’da **sinek yok**. İki: koz da **yok**; olsaydı atmak zorundaydı.",
+         "a": {
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 250,
+           "t": "Nur: sinek ✗  koz ✗",
+           "z1": 19,
+           "c": "#ffd95a"
+          },
+          "b": {
+           "par": 1
+          }
+         }
+        },
+        {
+         "b": "Demek ki Nur bu eldeki hiçbir büyük kartına **çakamaz**. Böyle iki bilgi, oyunun sonunu değiştirir.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "x": {
+           "k": "carpi",
+           "x": 140,
+           "y": 48,
+           "w": 20
+          },
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 150,
+           "n": "HA",
+           "w": 80,
+           "par": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Üç kart kaldı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Son üç el",
+         "b": "Koz maça. Elinde **kupa ası, karo 6, maça 4**. Dışarıda tek koz kaldı: Cem’de olduğunu biliyorsun. Sıra sende.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "k": {
+           "k": "yazi",
+           "x": 415,
+           "y": 40,
+           "t": "koz: ♠",
+           "z1": 18,
+           "c": "#ffd95a"
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 205,
+           "n": "HA D6 S4",
+           "w": 66,
+           "ara": 78
+          }
+         },
+         "o": [
+          [
+           "Kupa asını çıkarırım",
+           "Cem’de kupa yoktu. Kozuyla çaktı, as gitti."
+          ],
+          [
+           "Maça 4 ile koz çekerim",
+           "Cem’in son kozu düştü ve eli o aldı. Ama artık asına çakacak kimse yok."
+          ]
+         ]
+        },
+        {
+         "z": "Son iki el",
+         "b": "Cem karo papazını çıktı. Elinde **kupa ası ve karo 6** kaldı.",
+         "a": {
+          "e": {
+           "n": "HA D6"
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "DK",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          }
+         },
+         "o": [
+          [
+           "Karo 6 veririm",
+           "Zaten zorunluydu: renge uyarsın. Son elde kupa asın kaldı ve kimsede koz yoktu: el senin.",
+           "son",
+           "As sona kaldı"
+          ],
+          [
+           "Kupa asını atarım",
+           "Olmaz: elinde karo varken karo vermek zorundasın.",
+           "son",
+           "Kural izin vermez"
+          ]
+         ]
+        }
        ],
-       "ex": "Sinek 3 atmak yasak: eli alabilecek kartın varken büyütmek zorundasın. Sinek 10 eli alır; as daha sonra işe yarar."
+       "ex": "Büyük kartını, ona çakabilecek son koz düştükten **sonra** oyna."
+      },
+      {
+       "t": "mcq",
+       "q": "Koz karo. Kupa çıkıldı: Rıza kupa 5, Nur kupa 9, Cem maça 2 attı. Cem hakkında ne biliyorsun?",
+       "o": [
+        "Kupası da kozu da yok",
+        "Kupası yok ama kozunu saklıyor",
+        "Maçası çok, kupası da var",
+        "Hiçbir şey: istediğini atabilir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Renge uymadı: kupası yok. Koz da atmadı; batakta rengi olmayan koz atmak **zorunda**, demek ki kozu da yok."
+      },
+      {
+       "t": "kgel",
+       "h": "Karşı masada",
+       "b": "Elini say; zayıfsa pas de. İhale rakipte kalırsa işin **onu batırmak** ve en az bir el almak. İzle: kim hangi renge uymadı?",
+       "tur": "batak",
+       "ihale": 1,
+       "seed": 35
       }
      ]
     },
     {
      "id": "king",
-     "title": "King: el almamak",
+     "title": "King: almamanın oyunu",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "Ceza elleri",
-       "w": "kgfig",
-       "rows": [
+       "t": "anlat",
+       "h": "Her şey tersine döner",
+       "beats": [
         {
-         "l": "Kupa almaz",
-         "c": [
-          "H5",
-          "H9",
-          "HQ"
-         ]
+         "b": "King’de kartlar batak gibi oynanır ama elin çoğunda amaç **almamaktır**. Altı ayrı **ceza** oyunu var.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "alma!",
+           "z1": 34,
+           "c": "#ffd95a"
+          }
+         }
         },
         {
-         "l": "Erkek almaz",
-         "c": [
-          "SK",
-          "DJ"
-         ]
+         "b": "**Rıfkı**: yalnız kupa papazı cezalı, tek başına **−320**. **Kız almaz**: her kız −100.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 105,
+           "y": 130,
+           "n": "HK",
+           "w": 84,
+           "t": "rıfkı −320"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 320,
+           "y": 130,
+           "n": "SQ HQ DQ CQ",
+           "w": 66,
+           "ara": 48,
+           "t": "kız başı −100"
+          }
+         },
+         "yeni": 1
         },
         {
-         "l": "Kız almaz",
-         "c": [
-          "CQ",
-          "DQ"
-         ]
+         "b": "**Erkek almaz**: her papaz ve vale −60. **Kupa almaz**: her kupa −30.",
+         "a": {
+          "a": null,
+          "b": {
+           "x": 130,
+           "n": "SK HJ DK CJ",
+           "ara": 40,
+           "t": "−60"
+          },
+          "c": {
+           "k": "kartlar",
+           "x": 350,
+           "y": 130,
+           "n": "H2 H7 H10 HA",
+           "w": 66,
+           "ara": 40,
+           "t": "−30"
+          }
+         }
         },
         {
-         "l": "Rıfkı",
-         "c": [
-          "HK"
-         ],
-         "hi": [
-          0
-         ]
+         "b": "**El almaz**: aldığın her el −50. **Son iki**: yalnız son iki el cezalı, her biri **−180**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 140,
+           "y": 140,
+           "w": 180,
+           "h": 80,
+           "t": "her el\n−50",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 345,
+           "y": 140,
+           "w": 180,
+           "h": 80,
+           "t": "son iki el\n−180, −180",
+           "z1": 20
+          }
+         },
+         "yeni": 1
         }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yirmi elin hesabı",
+       "beats": [
+        {
+         "b": "Oyun **20 el** sürer. Sırası gelen, eline bakıp oyunu **seçer**. Herkes üç ceza, iki **koz** oyunu seçer; koz oyununda alınan her el **+50**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 140,
+           "y": 120,
+           "w": 190,
+           "h": 70,
+           "t": "4 kişi × 3 ceza\n12 el",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 345,
+           "y": 120,
+           "w": 190,
+           "h": 70,
+           "t": "4 kişi × 2 koz\n8 el",
+           "z1": 18,
+           "c": "#ffe9a8"
+          }
+         }
+        },
+        {
+         "b": "Güzel bir denge: bütün cezalar toplam −5.200, bütün kozlar toplam +5.200 eder. Masadaki puanların toplamı hep **sıfır**.",
+         "a": {
+          "k1": {
+           "t": "cezalar\n−5.200"
+          },
+          "k2": {
+           "t": "kozlar\n+5.200"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "artıda bitiren kazanır",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Rengin yoksa: kurtuluş",
+       "beats": [
+        {
+         "b": "Renge uymak yine zorunlu. Ama rengin **bitmişse** eli alamazsın; elindeki belayı başkasına yollarsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "C9",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "CQ",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "C4",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          }
+         }
+        },
+        {
+         "b": "Rıfkı oyunu, sende sinek yok: kupa papazını atarsın. Eli Nur’un kızı aldı, **−320 Nur’a**.",
+         "a": {
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "HK",
+           "f": {
+            "x": 240,
+            "y": 340
+           },
+           "par": 1
+          }
+         }
+        },
+        {
+         "b": "Burada kural seni iter: rengin yoksa önce **ceza kartını** atmak zorundasın. Rıfkı ve kupa oyununda kupayla **ilk çıkan** da olamazsın; biri atınca açılır.",
+         "a": {
+          "t": {
+           "k": "yazi",
+           "x": 390,
+           "y": 226,
+           "t": "önce\nceza kartı",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "kgceza",
+       "h": "Bu elle hangi ceza?",
+       "b": "Seçim sırası sende. Altı cezanın **sıradan bir ele** kaça patladığını düşün; bu elin en çok kâr ettiğini seç. Sonuç 160 dağıtımdan geliyor.",
+       "el": [
+        "SK S5 S3 H9 H6 H5 H2 C6 C2 DA D8 D7 D2",
+        "SQ HK H9 H8 H7 H5 H4 C10 C7 DA DK D7 D3",
+        "S9 S5 HA H8 H5 H3 CK CQ C3 DQ DJ D8 D5"
        ],
-       "b": "King dört kişiyle oynanan bir Türk oyunu. Ellerin çoğunda amaç belli kartları **almamaktır**: el almaz, kupa almaz, erkek almaz (papaz ve vale), kız almaz, son iki el ve en ağır ceza olan **rıfkı**, yani kupa papazı. Kalan ellerde batak gibi koz oynanır."
+       "ip": [
+        "Her renkte küçük kartların var. Küçük kartın en çok işe yaradığı oyun hangisi?",
+        "Kupa papazı sende. Yanında kaç küçük kupa var, ona bak.",
+        "Bu el kötü, her ceza pahalı. En az zararı ara: birer birer küçük ceza kesen hangisi?"
+       ],
+       "not": [
+        "Her renkte 2, 3, 5 var: neredeyse her elin altından geçersin. En çok el alınan oyun **el almaz**, en çok kazandıran da bu.",
+        "Papazın yanında **beş küçük kupa** var. Kupa çıkılırsa küçük verirsin, başka rengin bitince papazı yollarsın. Bela senin elindeyken ne zaman düşeceğine sen karar verirsin.",
+        "Papaz, kız, vale dolu bir el. Ama kupada 3, 5, 8 var: kupa turlarının altından geçersin. Bazen seçim, **en az zararı** bulmaktır."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rifki",
+     "title": "Rıfkı kimde kalacak?",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Belayı elden çıkarmak",
+       "beats": [
+        {
+         "b": "Almak istemediğin oyunda küçük kart **hazinedir**, büyük kart yük. Fırsat varken büyükten kurtul.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "S10",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "SK",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "S3",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          }
+         }
+        },
+        {
+         "b": "Sende maça kızı ve 4 var. Eli papaz alıyor: **kızı** at, bedava kurtul. 4’ü sakla, sonda lazım olacak.",
+         "a": {
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "SQ",
+           "f": {
+            "x": 240,
+            "y": 340
+           },
+           "par": 1
+          },
+          "t": {
+           "k": "yazi",
+           "x": 390,
+           "y": 226,
+           "t": "papazın altından\nkız kaçtı",
+           "z1": 16,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Eli nasıl olsa alıyorsan **en büyüğünle** al. Küçükle almak, küçüğü boşa yakmaktır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 130,
+           "n": "SA S9",
+           "w": 84,
+           "ara": 100,
+           "par": "0"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "yerdekiler: 7, 5, 4",
+           "z1": 18,
+           "c": "#ffffff"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Az kartın olan rengi **çabuk bitir**. O renk bir daha çıkınca elin serbest: rıfkıyı o zaman yollarsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 150,
+           "y": 130,
+           "n": "D7 D4",
+           "w": 76,
+           "ara": 50,
+           "t": "iki karo: bitir"
+          },
+          "o": {
+           "k": "ok",
+           "x": 235,
+           "y": 130,
+           "x2": 300,
+           "y2": 130,
+           "c": "#ffd95a"
+          },
+          "b": {
+           "k": "kart",
+           "x": 360,
+           "y": 130,
+           "n": "HK",
+           "w": 84,
+           "par": 1,
+           "t": "sonra yolla"
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "kgtrick",
        "h": "Alma ama boşalt",
-       "b": "El almaz oyunu: aldığın her el ceza. Renge uyman gerekiyor. Eli **almayan en büyük** kartını at.",
+       "b": "El almaz oyunu: aldığın her el −50. Maça çıkıldı, son oynayan sensin. Eli **almayan en büyük** kartını at.",
        "rule": "basic",
        "goal": "lose",
        "trump": null,
@@ -811,9 +2338,9 @@
         "S5"
        ],
        "who": [
-        "Sol",
-        "Karşı",
-        "Sağ"
+        "Rıza",
+        "Nur",
+        "Cem"
        ],
        "hand": [
         "SK",
@@ -821,81 +2348,38 @@
         "S3",
         "D8"
        ],
-       "ex": "Maça 10 kızdan küçük, eli almaz. Maça 3’ü sonraya sakla: oyunun sonunda seni kurtaracak küçük kart o."
+       "ex": "Maça 10 kızdan küçük, eli almaz. 3’ü sonraya sakla: oyunun sonunda seni kurtaracak kart o."
       },
       {
-       "t": "info",
-       "h": "Rengin bitince",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "Atılan",
-         "c": [
-          "C9",
-          "CQ"
-         ]
-        },
-        {
-         "l": "Sen",
-         "c": [
-          "HK"
-         ],
-         "hi": [
-          0
-         ]
-        }
-       ],
-       "b": "İstenen renk elinde kalmadıysa başka renkten bir kart atarsın ve eli alamazsın. Tehlikeli kartından kurtulmanın zamanı budur; bazı masalarda bu durumda ceza kartını atmak zaten zorunludur."
+       "t": "kgel",
+       "h": "Rıfkı dışarıda",
+       "b": "Kupa papazı rakiplerden birinde, **ası sende**. As elindeyken bir kupa turu sana 320’ye patlayabilir. Hedef: rıfkıyı alma.",
+       "tur": "rifki",
+       "el": "SK S8 S4 HA H10 H9 H8 C6 C4 C3 DK D5 D2",
+       "seed": 3,
+       "hedef": 0
       },
       {
-       "t": "kgtrick",
-       "h": "Rıfkı elde",
-       "b": "Rıfkı oyunu: kupa papazını alan büyük ceza yer. Sinek istendi, son sen oynuyorsun; elinde sinek yok. Hangi kartı atarsın?",
-       "rule": "basic",
-       "goal": "lose",
-       "trump": null,
-       "table": [
-        "C9",
-        "CQ",
-        "C4"
-       ],
-       "who": [
-        "Sol",
-        "Karşı",
-        "Sağ"
-       ],
-       "hand": [
-        "HK",
-        "D2",
-        "S7"
-       ],
-       "ex": "Eli kız aldı; kupa papazı onun cezası oldu. Çoğu masada bu atış zaten zorunludur: istenen renk sende yoksa rıfkıyı atmak zorundasın."
+       "t": "kgel",
+       "h": "El almaz",
+       "b": "Aldığın her el −50. Sıradan bir oyuncu bu oyunda ortalama 3 el alır; sen **en çok 2** al.",
+       "tur": "elalmaz",
+       "seed": 8,
+       "sira": 1,
+       "hedef": 100
       },
       {
-       "t": "info",
-       "h": "Küçük kartlar sona",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🔼",
-         "t": "Büyük kartlar",
-         "items": [
-          "Erken, tehlikesizken boşalt"
-         ],
-         "tone": "warn"
-        },
-        "r": {
-         "e": "🔽",
-         "t": "Küçük kartlar",
-         "items": [
-          "Sona sakla",
-          "Son ellerde seni kurtarır"
-         ],
-         "tone": "good"
-        }
-       },
-       "b": "El almaz oyunlarında küçük kartlar seni korur. Büyük kartları, eli başkasının alacağı anlarda elden çıkar."
+       "t": "mcq",
+       "q": "Rıfkı oyunu. Kupa papazı dışarıda, sende kupa ası ve kupa 3 var. Kupa çıkıldı, sen ikinci sıradasın, yerde kupa 8 var. Hangisi?",
+       "o": [
+        "Kupa 3: eli almam, papaz bana gelmez",
+        "Kupa ası: büyükten hemen kurtulurum",
+        "Kupa ası: nasılsa papaz daha önce çıkmıştır",
+        "Fark etmez, ikisi de aynı eli alır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Asla alırsan ve arkadaki papazı vermek zorunda kalırsa −320 senin. Rıfkı düşene kadar kupa ası, elindeki en tehlikeli karttır."
       }
      ]
     }
@@ -903,117 +2387,2505 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Dünyanın masaları",
-   "desc": "Briç, 21 ve dünyadaki başka desteler.",
+   "title": "Bölüm 3: Oyun aileleri",
+   "desc": "Maça kızı, pis yedili, blöf, konken, altmış altı, solitaire",
    "lessons": [
     {
-     "id": "bric",
-     "title": "Briç: eli puanla",
+     "id": "aileler",
+     "title": "Binlerce oyun, altı aile",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kuralı değil, aileyi öğren",
+       "beats": [
+        {
+         "b": "Dünyada binlerce kart oyunu var ama hepsi **altı aileden** birine benzer. Aileyi tanırsan yeni oyunu beş dakikada kaparsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 140,
+           "n": "X X X X X X",
+           "w": 70,
+           "ara": 58,
+           "yel": 1
+          }
+         }
+        },
+        {
+         "b": "**1. El alma.** Herkes birer kart atar, en büyük alır. Batak, king, briç ve birazdan göreceğin **maça kızı** buradan.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 130,
+           "n": "S9 SJ S4 SA",
+           "w": 74,
+           "ara": 80,
+           "par": "3"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 226,
+           "t": "as alır",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**2. Yerden toplama.** Elindeki kart yerdekiyle eşleşirse toplarsın. Pişti böyledir; İtalyanların **scopa**’sında toplamı tutan kartlar da alınır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 150,
+           "y": 130,
+           "n": "C7",
+           "w": 78
+          },
+          "o": {
+           "k": "ok",
+           "x": 200,
+           "y": 130,
+           "x2": 265,
+           "y2": 130,
+           "c": "#ffd95a"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 340,
+           "y": 130,
+           "n": "H7 D3 SK",
+           "w": 66,
+           "ara": 40
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**3. Per kurma.** Çeker, atar, elini üçlü ve sıralı takımlara dizersin. **Konken**, **51**, hatta taşlarla oynanan **okey** bu ailedendir.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 130,
+           "y": 130,
+           "n": "H5 H6 H7",
+           "w": 70,
+           "ara": 44,
+           "t": "sıralı"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 345,
+           "y": 130,
+           "n": "S9 D9 C9",
+           "w": 70,
+           "ara": 44,
+           "t": "üçlü"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**4. Elden çıkarma.** Kartlarını ilk bitiren kazanır. **Pis yedili**, **papaz kaçtı**, **blöf**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 240,
+           "y": 110,
+           "n": "H8",
+           "w": 78
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 222,
+           "n": "S8 D2",
+           "w": 60,
+           "ara": 64
+          },
+          "t": {
+           "k": "yazi",
+           "x": 400,
+           "y": 222,
+           "t": "kaldı 2",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**5. El karşılaştırma.** Kimin eli daha iyi? Araya bahis girer: **poker** ve **21**. **6. Tek kişilik.** Rakip destenin kendisi: **solitaire**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 135,
+           "y": 130,
+           "n": "SA HA DA",
+           "w": 66,
+           "ara": 40,
+           "t": "daha iyisi var mı?"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 345,
+           "y": 130,
+           "n": "SK HQ CJ",
+           "w": 66,
+           "ara": 34,
+           "t": "sırala"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Dayın eski bir oyun anlatıyor: “Yedi kart alırdık, sırayla bir çeker bir atardık, üç aynıyı ya da üç sıralıyı ilk kuran elini açardı.” Hangi aile?",
+       "o": [
+        "Per kurma: konkenin akrabası",
+        "El alma: batağın akrabası",
+        "Elden çıkarma: pis yedilinin akrabası",
+        "Yerden toplama: piştinin akrabası"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Çek, at, takım kur: per ailesi. Demek ki işe yarar kartı toplamayı ve **rakibin ne topladığını** izlemeyi biliyorsan oyuna hazırsın."
+      },
+      {
+       "t": "mcq",
+       "q": "Başka bir oyun: herkes elini sayar, 7 atılınca yanındaki kart çeker, kartı ilk biten kazanır. Elinde az kalan birini görünce ne düşünürsün?",
+       "o": [
+        "Bitirmek üzere: önünü kesmeliyim",
+        "Kaybediyor: kartı kalmamış",
+        "Büyük kartları bitmiş: eli alamaz",
+        "Önemi yok, kart sayısı şanstır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Elden çıkarma ailesinde **az kart** iyidir. El alma oyunlarında ise herkesin kart sayısı hep eşit gider."
+      },
+      {
+       "t": "karar",
+       "h": "Kim var, ne oynanır?",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "İki kişi, 20 dakika",
+         "b": "Bir arkadaşınla vapur bekliyorsun. Sessiz, düşünmeli bir şey istiyorsunuz.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "oturan",
+           "x": 170,
+           "y": 140,
+           "t": "Sen",
+           "c": "#2f7d43",
+           "s": 1.4
+          },
+          "b": {
+           "k": "oturan",
+           "x": 310,
+           "y": 140,
+           "t": "Nur",
+           "s": 1.4
+          }
+         },
+         "o": [
+          [
+           "Batak",
+           "İki kişiyle olmadı: dört el, iki boş sandalye."
+          ],
+          [
+           "Konken ya da altmış altı",
+           "İkisi de iki kişi için birebir. Vapur geldiğinde üçüncü eldeydiniz."
+          ]
+         ]
+        },
+        {
+         "z": "Altı kişi, iki çocuk",
+         "b": "Bayram, salon kalabalık. En küçük oyuncu sekiz yaşında.",
+         "a": {
+          "a": null,
+          "b": null,
+          "k": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 190,
+           "n": 6,
+           "w": 44,
+           "s": 1.4
+          }
+         },
+         "o": [
+          [
+           "Pis yedili",
+           "Kural iki cümle, el beş dakika. Sekiz yaşındaki iki kez kazandı."
+          ],
+          [
+           "Briç",
+           "İhaleyi anlatırken çay soğudu."
+          ]
+         ]
+        },
+        {
+         "z": "Dört kişi, uzun gece",
+         "b": "Dört kişi, saat dokuz, kimsenin acelesi yok. Hepiniz pişti biliyorsunuz.",
+         "a": {
+          "k": null,
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "s": {
+           "k": "oturan",
+           "x": 240,
+           "y": 220,
+           "t": "Sen",
+           "c": "#2f7d43"
+          }
+         },
+         "o": [
+          [
+           "Önce batak, ısınınca king",
+           "El almayı batakta öğrendiler, king’de tersine çevirdiler. Saat ikiyi buldu.",
+           "son",
+           "Güzel gece"
+          ],
+          [
+           "Herkes tek başına solitaire",
+           "Dört kişi, dört sessiz telefon.",
+           "son",
+           "Yazık oldu"
+          ]
+         ]
+        }
+       ],
+       "ex": "Oyunu üç şey seçer: **kaç kişi**, **kaç dakika**, **en acemi kim**."
+      }
+     ]
+    },
+    {
+     "id": "maca",
+     "title": "Maça kızı",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir kız, on üç puan",
+       "beats": [
+        {
+         "b": "Maça kızı (dünyada **Hearts**) king’in yakın akrabasıdır: el alma oyunu ama **puan almamaya** çalışırsın. Koz yok, renge uymak zorunlu.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 240,
+           "y": 150,
+           "n": "SQ",
+           "w": 88,
+           "par": 1
+          }
+         }
+        },
+        {
+         "b": "Her **kupa 1** puan, **maça kızı** tek başına **13**. Toplam 26 puan; birine yazılacak. En az puanı olan kazanır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 135,
+           "y": 130,
+           "n": "H2 H8 HK HA",
+           "w": 62,
+           "ara": 36,
+           "t": "her kupa: 1"
+          },
+          "b": {
+           "k": "kart",
+           "x": 350,
+           "y": 130,
+           "n": "SQ",
+           "w": 84,
+           "t": "13"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Rengin bitince istediğini atarsın: **maça kızını** başkasının eline bırakmanın anı budur. Biri kupa atmadan kupayla **çıkılmaz**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "D8",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "DA",
+           "f": {
+            "x": 240,
+            "y": -60
+           }
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "D3",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          },
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "SQ",
+           "f": {
+            "x": 240,
+            "y": 340
+           },
+           "par": 1
+          },
+          "t": {
+           "k": "yazi",
+           "x": 395,
+           "y": 235,
+           "t": "13 puan\nNur’a",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kızı avlamak, kızdan kaçmak",
+       "beats": [
+        {
+         "b": "Elinde **maça ası ya da papazı** varsa dikkat: biri maça çıkar, sen büyük atarsın, arkadan **kız** düşer. 13 puan senin.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 350,
+           "y": 146,
+           "n": "S6",
+           "f": {
+            "x": 520,
+            "y": 146
+           }
+          },
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "SK",
+           "f": {
+            "x": 240,
+            "y": 340
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 76,
+           "n": "SQ",
+           "f": {
+            "x": 240,
+            "y": -60
+           },
+           "par": 1
+          },
+          "c": {
+           "k": "kart",
+           "x": 130,
+           "y": 146,
+           "n": "S2",
+           "f": {
+            "x": -40,
+            "y": 146
+           }
+          }
+         }
+        },
+        {
+         "b": "Elinde büyük maça **yoksa** tersini yap: küçük maçalarla çık. Kız kimdeyse er geç masaya düşmek zorunda kalır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "d": {
+           "k": "kart",
+           "x": 240,
+           "y": 216,
+           "n": "S5",
+           "f": {
+            "x": 240,
+            "y": 340
+           }
+          },
+          "o": {
+           "k": "halka",
+           "x": 240,
+           "y": 122,
+           "w": 42,
+           "c": "#ffd95a"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 127,
+           "t": "kız kimde?",
+           "z1": 13,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Ve delice bir yol: 26 puanın **hepsini** alırsan sana 0, ötekilere 26’şar yazılır. Buna **aya çıkmak** denir. Bir kupa eksik kalırsa 25 puan yersin.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "26 / 26",
+           "z1": 44,
+           "c": "#ffd95a"
+          },
+          "u": {
+           "k": "yazi",
+           "x": 240,
+           "y": 185,
+           "t": "ya hep ya hiç",
+           "z1": 18,
+           "c": "#ffffff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kgel",
+       "h": "Kızdan kaç",
+       "b": "Kupalar 1, maça kızı 13. Ortalama oyuncu 6–7 puan yer; sen **en çok 6** ile bitir. Gerçek oyunda elden önce üçer kart değiştirilir, burada onu atladık.",
+       "tur": "maca",
+       "seed": 14,
+       "hedef": 6
+      },
+      {
+       "t": "mcq",
+       "q": "Maça kızı daha çıkmadı. Elinde maça papazı ve maça 4 var. Rıza maça 9 çıktı, sen ikinci sıradasın. Hangisi?",
+       "o": [
+        "Maça 4: kız arkamdaysa bana yazılmaz",
+        "Maça papazı: eli alıp sırayı kaparım",
+        "Maça papazı: kız ondan küçük, zarar vermez",
+        "İkisi de aynı, kız zaten Rıza’dadır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Nur ya da Cem’de kız varsa ve papazı atarsan kızı tam sana bırakırlar. Kızdan **büyük** maçalar, bu oyunun gizli mayınıdır."
+      }
+     ]
+    },
+    {
+     "id": "cikar",
+     "title": "Elini bitir: pis yedili, papaz kaçtı, blöf",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Pis yedili",
+       "beats": [
+        {
+         "b": "Herkese **yedi kart**, yere bir açık kart. Yerdekiyle **aynı renk** ya da **aynı sayı** atarsın. Atamazsan desteden çekersin.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 240,
+           "y": 82,
+           "n": "H9",
+           "w": 74,
+           "t": "yerde"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 222,
+           "n": "H3 S9 CK",
+           "w": 56,
+           "ara": 74,
+           "par": "0 1"
+          }
+         }
+        },
+        {
+         "b": "**7** pis karttır: senden sonraki **üç kart** çeker. Onda da 7 varsa üstüne atar, ceza **altıya** çıkıp bir sonrakine geçer.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kart",
+           "x": 215,
+           "y": 140,
+           "n": "S7",
+           "w": 72
+          },
+          "b": {
+           "k": "kart",
+           "x": 265,
+           "y": 140,
+           "n": "D7",
+           "w": 72,
+           "f": {
+            "x": 440
+           }
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 236,
+           "t": "3 + 3 = 6 kart Nur’a",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Vale** her karta uyar ve rengi **sen** seçersin. En güçlü kart budur; yalnız vale üstüne vale atılmaz.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 150,
+           "y": 130,
+           "n": "CJ",
+           "w": 84
+          },
+          "o": {
+           "k": "ok",
+           "x": 205,
+           "y": 130,
+           "x2": 270,
+           "y2": 130,
+           "c": "#ffd95a"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 355,
+           "y": 138,
+           "t": "“kupa olsun!”",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Son kartın kalınca **“tek kart!”** dersin. Biri bitirince ötekiler elindekini ceza yazar: vale 25, yedi 20, as 15, resimliler 10.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 120,
+           "y": 130,
+           "n": "H4",
+           "w": 84,
+           "t": "tek kart!"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 330,
+           "y": 130,
+           "n": "SJ D7 CK",
+           "w": 70,
+           "ara": 56,
+           "t": "25 + 20 + 10"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kgyedi",
+       "h": "Yedi kart, dört kişi",
+       "b": "Elini ilk sen bitir. 8, 10 ve asa özel görev veren masalar da var; burada yalnız **7 ve vale** özel. Atacak kartın yoksa bir kart çekilir.",
+       "seed": 9
+      },
+      {
+       "t": "anlat",
+       "h": "Papaz kaçtı",
+       "beats": [
+        {
+         "b": "Desteden üç papaz çıkarılır, **bir papaz** kalır. Kartlar dağıtılır, herkes elindeki çiftleri yere atar.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 120,
+           "y": 130,
+           "n": "H4 S4",
+           "w": 70,
+           "ara": 50,
+           "t": "çift: at"
+          },
+          "b": {
+           "k": "kart",
+           "x": 340,
+           "y": 130,
+           "n": "SK",
+           "w": 84,
+           "par": 1,
+           "t": "tek kalan"
+          }
+         }
+        },
+        {
+         "b": "Sırayla yanındakinin elinden **bakmadan** bir kart çekersin; çift olursa atarsın. Sonunda papaz kimde kalırsa o kaybeder.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 110,
+           "n": "X X X X",
+           "w": 62,
+           "ara": 52,
+           "yel": 1.4
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 226,
+           "t": "hangisi papaz?",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Oyun kart değil **yüz** oyunudur. Papaz sendeyken yüzünü değiştirme; kartlarını da ara sıra karıştır.",
+         "a": {
+          "a": {
+           "n": "X X SK X"
+          },
+          "t": {
+           "t": "gülme!"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Blöf",
+       "beats": [
+        {
+         "b": "Kartlar dağıtılır. Sırası gelen, kartlarını **kapalı** koyar ve ne olduklarını söyler: “iki kız”. Doğru da olabilir, yalan da.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 330,
+           "y": 146,
+           "n": "X X",
+           "w": 54,
+           "ara": 24
+          },
+          "b": {
+           "k": "balon",
+           "x": 395,
+           "y": 58,
+           "t": "iki kız"
+          }
+         }
+        },
+        {
+         "b": "İnanmayan **“blöf!”** der, kartlar açılır. Yalansa söyleyen bütün yeri toplar; doğruysa itiraz eden toplar.",
+         "a": {
+          "a": {
+           "n": "D3 C8"
+          },
+          "b": {
+           "t": "…yakalandı"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Blöf mü?",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Rıza: “iki kız”",
+         "b": "Elinde **üç kız** var. Rıza iki kart koydu, “iki kız” dedi. Yerde 9 kart birikti.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 330,
+           "y": 146,
+           "n": "X X",
+           "w": 54,
+           "ara": 24
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 226,
+           "n": "SQ HQ DQ C5",
+           "w": 54,
+           "ara": 58
+          }
+         },
+         "o": [
+          [
+           "Blöf derim",
+           "Destede dört kız var, üçü sende: iki kız **imkânsızdı**. 11 kartı Rıza topladı."
+          ],
+          [
+           "Ses etmem",
+           "Rıza iki çürük kartından kurtuldu. Oysa kesin yalandı."
+          ]
+         ]
+        },
+        {
+         "z": "Cem: “bir 6”",
+         "b": "Elinde hiç 6 yok. Cem **tek** kart koydu, “bir 6” dedi. Yerde 14 kart var.",
+         "a": {
+          "a": {
+           "x": 150,
+           "n": "X"
+          },
+          "e": {
+           "n": "HQ C5 D2 S9"
+          }
+         },
+         "o": [
+          [
+           "Blöf derim",
+           "Doğruymuş: dört 6 da dışarıdaydı, birinin onda olması çok olağandı. 15 kart senin."
+          ],
+          [
+           "Bırakırım",
+           "İyi karar: kanıtın yoktu ve kaybedeceğin yığın büyüktü."
+          ]
+         ]
+        },
+        {
+         "z": "Son kartın",
+         "b": "Elinde tek kart kaldı: maça 9. Sıradaki sayı **papaz**. Rıza dikkatle sana bakıyor.",
+         "a": {
+          "a": null,
+          "e": {
+           "n": "S9"
+          }
+         },
+         "o": [
+          [
+           "Çabucak “bir papaz” derim",
+           "Son kartta herkes itiraz eder. Açtılar: 9. Yeri topladın.",
+           "son",
+           "Beklenen son"
+          ],
+          [
+           "Çekip geçemem, yine de söylerim ama oyalanırım",
+           "Oyalanman da ele verdi. Son karta kalan yalan neredeyse hep yakalanır.",
+           "son",
+           "Geç kaldın"
+          ]
+         ]
+        }
+       ],
+       "ex": "İki ders: elindeki kartlar **kanıttır**; yalanını da yer küçükken, son karta kalmadan söyle."
+      }
+     ]
+    },
+    {
+     "id": "per",
+     "title": "Konken ve 51: per kurmak",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Per nedir?",
+       "beats": [
+        {
+         "b": "**Per**, birbirine ait en az üç karttır. Ya **aynı sayı**, farklı renkler…",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 130,
+           "n": "S8 H8 D8",
+           "w": 84,
+           "ara": 88,
+           "t": "üç sekiz"
+          }
+         }
+        },
+        {
+         "b": "…ya da **aynı renkten sıralı** kartlar. Dört, beş, daha uzun da olur. As hem 2’nin altına hem papazın üstüne gelir.",
+         "a": {
+          "a": {
+           "n": "H5 H6 H7 H8",
+           "ara": 72,
+           "t": "kupa 5-6-7-8"
+          }
+         }
+        },
+        {
+         "b": "Renk karışık sıralı **per değildir**: kupa 5, maça 6, kupa 7 işe yaramaz.",
+         "a": {
+          "a": {
+           "n": "H5 S6 H7",
+           "ara": 88,
+           "t": ""
+          },
+          "x": {
+           "k": "carpi",
+           "x": 240,
+           "y": 130,
+           "w": 34
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bir tur: çek, düşün, at",
+       "beats": [
+        {
+         "b": "Sıra sende: ya kapalı **desteden** bir kart çekersin ya da yerdeki **açık** kartı alırsın. Sonra bir kart atarsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 190,
+           "y": 120,
+           "n": "X",
+           "w": 78,
+           "t": "deste"
+          },
+          "b": {
+           "k": "kart",
+           "x": 290,
+           "y": 120,
+           "n": "D9",
+           "w": 78,
+           "t": "yer"
+          }
+         }
+        },
+        {
+         "b": "Yerden almak kesin bilgidir ama herkes **ne topladığını** görür. Yalnız işini gören kartı al.",
+         "a": {
+          "b": {
+           "par": 1
+          }
+         }
+        },
+        {
+         "b": "Ne atacağın asıl beceridir. Şu ikisine bak: **6-7** yan yana. Bir 5 ya da bir 8 gelse per olur: aynı renkten **iki kart** bekliyorsun, iki uç.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 120,
+           "n": "H6 H7",
+           "w": 80,
+           "ara": 84
+          },
+          "b": {
+           "k": "kart",
+           "x": 90,
+           "y": 120,
+           "n": "H5",
+           "w": 60,
+           "o": 0.6
+          },
+          "c": {
+           "k": "kart",
+           "x": 390,
+           "y": 120,
+           "n": "H8",
+           "w": 60,
+           "o": 0.6
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 226,
+           "t": "iki ucu açık: 2 kart",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**6-8** arasında boşluk var: yalnız 7 yarar, **bir** kart. **Çift 8** ise iki kart bekler. Bekleyeni az olanı önce at.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 130,
+           "y": 120,
+           "n": "H6 H8",
+           "w": 72,
+           "ara": 78,
+           "t": "1 kart bekler"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 345,
+           "y": 120,
+           "n": "S8 D8",
+           "w": 72,
+           "ara": 78,
+           "t": "2 kart bekler"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kgkonken",
+       "h": "Yedi kartlık konken",
+       "b": "Karşında Nur. Yedi kartının **hepsi** pere girince bitirirsin: üçlü ve dörtlü gibi. Perlerin yeşil altlıkta kendiliğinden toplanır.",
+       "seed": 9
+      },
+      {
+       "t": "anlat",
+       "h": "51 ve okey",
+       "beats": [
+        {
+         "b": "**51** aynı ailenin kalabalığıdır: iki deste ve jokerler, kişi başı 14 kart. **Joker** istediğin kartın yerine geçer.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 130,
+           "n": "S10 SJ X SK",
+           "w": 80,
+           "ara": 84,
+           "t": "kapalı görünen joker: maça kızının yerine"
+          }
+         }
+        },
+        {
+         "b": "Perlerini yere ilk açışta sayıları toplanır ve en az **51** etmesi gerekir. As 11, resimliler 10 sayılır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 130,
+           "y": 120,
+           "n": "HK SK DK",
+           "w": 66,
+           "ara": 48,
+           "t": "30"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 345,
+           "y": 120,
+           "n": "C6 C7 C8",
+           "w": 66,
+           "ara": 48,
+           "t": "21"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 232,
+           "t": "30 + 21 = 51: açabilirsin",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Okey** de budur: taşlar kart, ıstaka elin, renkler takım. Konken bilen okeyi, okey bilen 51’i kapar.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 70,
+           "h": 92,
+           "t": "7",
+           "z1": 34,
+           "tc": "#c4262e"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 205,
+           "y": 130,
+           "w": 70,
+           "h": 92,
+           "t": "8",
+           "z1": 34,
+           "tc": "#c4262e"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 280,
+           "y": 130,
+           "w": 70,
+           "h": 92,
+           "t": "9",
+           "z1": 34,
+           "tc": "#c4262e"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 226,
+           "t": "7-8-9: per",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Konkende Nur iki tur önce yerden karo 9’u aldı, sonra karo 8’i de aldı. Elindeki işe yaramaz kartlar: karo 10, sinek 2, maça papazı. Hangisini atmazsın?",
+       "o": [
+        "Karo 10’u: tam onun sırasının ucu",
+        "Sinek 2’yi: küçük kart her zaman iyidir",
+        "Maça papazını: en büyük kart elde kalmalı",
+        "Fark etmez, Nur desteden de çekebilir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Karo 8-9 topluyor: karo 7 ve **karo 10** onun beklediği kartlar. İşine yaramasa da elinde tutmak, onu durdurur."
+      }
+     ]
+    },
+    {
+     "id": "altmis",
+     "title": "İki kişilik zekâ: altmış altı",
      "tag": "Öğren",
      "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Ortaklı oyun",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🤝",
-          "t": "Karşılıklı oturanlar ortak"
-         },
-         {
-          "e": "🗣️",
-          "t": "Önce ihale: kaç el alınacak"
-         },
-         {
-          "e": "🃏",
-          "t": "Sonra eller oynanır"
+       "t": "anlat",
+       "h": "Küçük deste, tuhaf sıra",
+       "beats": [
+        {
+         "b": "**Altmış altı** iki kişiliktir. Desteden yalnız 9, 10, vale, kız, papaz ve as alınır: **24 kart**. Herkese altı kart, bir de açık koz.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 200,
+           "y": 216,
+           "n": "X X X X X X",
+           "w": 50,
+           "ara": 34
+          },
+          "b": {
+           "k": "kart",
+           "x": 300,
+           "y": 100,
+           "n": "X",
+           "w": 64
+          },
+          "c": {
+           "k": "kart",
+           "x": 235,
+           "y": 100,
+           "n": "H9",
+           "w": 64,
+           "t": "koz: kupa",
+           "z": -1
+          }
          }
-        ]
-       },
-       "b": "Briç, dünyada en çok turnuvası yapılan kart oyunlarından biridir. İhale, ortağına elini anlatmanın tek yoludur: kartlarını gösteremezsin, yalnızca söyleyebilirsin."
-      },
-      {
-       "t": "info",
-       "h": "Puan sayma",
-       "w": "kgfig",
-       "rows": [
-        {
-         "l": "4 puan",
-         "c": [
-          "SA"
-         ]
         },
         {
-         "l": "3 puan",
-         "c": [
-          "SK"
-         ]
+         "b": "Güç sırası şaşırtır: as en büyük, hemen ardından **onlu**. Sonra papaz, kız, vale, dokuz.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 120,
+           "n": "SA S10 SK SQ SJ S9",
+           "w": 66,
+           "ara": 70
+          }
+         },
+         "yeni": 1
         },
         {
-         "l": "2 puan",
-         "c": [
-          "SQ"
-         ]
+         "b": "Aldığın kartlar puan verir: as **11**, onlu **10**, papaz **4**, kız **3**, vale **2**, dokuz 0.",
+         "a": {
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 206,
+           "t": "11      10       4        3        2        0",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
         },
         {
-         "l": "1 puan",
-         "c": [
-          "SJ"
-         ]
+         "b": "Hedef: elde **66** puana önce varmak. Destede toplam 120 kart puanı var; yarısından biraz fazlası yani.",
+         "a": {
+          "t": {
+           "t": "4 × 30 = 120"
+          }
+         }
         }
-       ],
-       "b": "Oyuncular elinin gücünü resimli kartları sayarak ölçer: as 4, papaz 3, kız 2, vale 1. Destede toplam 40 puan var; ortalama bir el 10 puandır."
+       ]
       },
       {
-       "t": "estimate",
-       "q": "Elin: ♠ A K 7 4 · ♥ Q J 3 · ♦ K 8 2 · ♣ 9 6 5. Kaç puan?",
-       "min": 0,
-       "max": 30,
-       "step": 1,
-       "answer": 13,
-       "tol": 0,
-       "unit": "puan",
-       "ex": "As 4, iki papaz 6, kız 2, vale 1: 13 puan. Ortalamanın biraz üstünde."
-      },
-      {
-       "t": "info",
-       "h": "Açmak ya da pas",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🗣️",
-         "t": "12 puan ve üstü",
-         "items": [
-          "İhaleyi aç"
-         ],
-         "tone": "good"
+       "t": "anlat",
+       "h": "Evlilik",
+       "beats": [
+        {
+         "b": "Elinde bir rengin **papazı ve kızı** birlikteyse “evlilik” ilan edersin: **20** puan. Koz rengindense **40**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 130,
+           "y": 120,
+           "n": "DK DQ",
+           "w": 78,
+           "ara": 66,
+           "t": "20"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 345,
+           "y": 120,
+           "n": "HK HQ",
+           "w": 78,
+           "ara": 66,
+           "t": "koz: 40",
+           "par": "0 1"
+          }
+         }
         },
-        "r": {
-         "e": "🤐",
-         "t": "11 ve altı",
-         "items": [
-          "Genellikle pas"
-         ],
-         "tone": "blue"
+        {
+         "b": "İlan için çıkma sırası **sende** olmalı; ikisinden birini oynarsın. Bu yüzden bazen küçük bir eli yalnız **sırayı kapmak** için alırsın.",
+         "a": {
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 232,
+           "t": "önce el, sonra ilan",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Deste bitene kadar renge uymak **zorunlu değil**; her elden sonra birer kart çekilir. Deste bitince batak gibi olur: renge uyarsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 180,
+           "h": 74,
+           "t": "deste varken\nserbest",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 228,
+           "y": 130,
+           "x2": 262,
+           "y2": 130,
+           "c": "#ffd95a"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 74,
+           "t": "deste bitince\nrenge uy",
+           "z1": 18,
+           "c": "#ffe9a8"
+          }
+         },
+         "yeni": 1
         }
-       },
-       "b": "Çoğu sistemde ilk ihaleyi açmak için 12 puan gerekir. Ortağın da 12 civarıysa ikinizin toplamı oyunun yarıdan fazlası eder."
+       ]
       },
       {
        "t": "mcq",
-       "q": "İlk konuşan sensin. Elin: ♠ K Q 5 · ♥ A 8 6 2 · ♦ 7 5 3 · ♣ J 9 4. Ne yaparsın?",
+       "q": "Kart puanların 47. Koz sinek. Eli yeni aldın, sıra sende; elinde karo papazı ve karo kızı var. Ne yaparsın?",
        "o": [
-        "Pas: 10 puan, açmak için az",
-        "Açarım: elimde as var",
-        "Açarım: dört kupam var"
+        "Evliliği ilan ederim: 67 ile oyun biter",
+        "Önce büyük koz çeker, puan toplarım",
+        "Papazı saklarım, sona 40 yazdırırım",
+        "Beklerim: 20 puan için erken"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Papaz 3, kız 2, as 4, vale 1: 10 puan. 12’nin altında; pas geçip ortağını dinlersin."
+       "ex": "47 + 20 = **67**. Altmış altı’nın bütün zevki burada: puanı kafandan sayarsın ve “altmış altı!” dersin."
+      },
+      {
+       "t": "mcq",
+       "q": "Deste daha bitmedi. Rakip koz olmayan bir onlu çıktı. Sende o renk yok ama küçük bir kozun var. Ne yaparsın?",
+       "o": [
+        "Kozla alırım: 10 puan bir küçük koza değer",
+        "Alamam: rengi yoksa kart vermek zorundayım",
+        "Dokuz veririm: kozlar sona saklanmalı",
+        "Alırım ama puan rakibe yazılır"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kozu saklamak güzeldir ama onlu destenin en ağır ikinci kartı. 10 puan, 66’nın neredeyse **altıda biri**."
+      }
+     ]
+    },
+    {
+     "id": "fal",
+     "title": "Solitaire: tek başına",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dört yuva, yedi sütun",
+       "beats": [
+        {
+         "b": "Solitaire’in en bilinen türü **Klondike**’tır. Rakip yok, karşında karışık bir deste var. Amaç her rengi **astan papaza** dört yuvaya dizmek.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 90,
+           "n": "SA HA DA CA",
+           "w": 66,
+           "ara": 74,
+           "t": "yuvalar astan başlar"
+          }
+         }
+        },
+        {
+         "b": "Masada yedi sütun var, çoğu kart **kapalı**. Sütunda kartlar **küçülerek** ve **renk değiştirerek** dizilir: kırmızı 8’in üstüne siyah 7.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 240,
+           "y": 110,
+           "n": "H8",
+           "w": 80
+          },
+          "b": {
+           "k": "kart",
+           "x": 240,
+           "y": 150,
+           "n": "S7",
+           "w": 80,
+           "f": {
+            "x": 420,
+            "y": 150
+           }
+          },
+          "t": {
+           "k": "yazi",
+           "x": 110,
+           "y": 140,
+           "t": "8 kırmızı\n7 siyah",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir sütunun açık kartları gidince alttaki **kapalı kart açılır**. Oyunun gerçek kazancı budur.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 160,
+           "y": 130,
+           "n": "X",
+           "w": 80
+          },
+          "o": {
+           "k": "ok",
+           "x": 215,
+           "y": 130,
+           "x2": 270,
+           "y2": 130,
+           "c": "#ffd95a"
+          },
+          "b": {
+           "k": "kart",
+           "x": 330,
+           "y": 130,
+           "n": "DQ",
+           "w": 80,
+           "par": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Boşalan sütuna yalnız **papaz** gelir. Takılırsan desteden kart açarsın; deste bitince baştan döner.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 160,
+           "y": 130,
+           "n": "SK",
+           "w": 84,
+           "t": "boş sütuna"
+          },
+          "b": {
+           "k": "kart",
+           "x": 340,
+           "y": 130,
+           "n": "X",
+           "w": 84,
+           "t": "deste"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç alışkanlık",
+       "beats": [
+        {
+         "b": "**Bir:** seçenek varsa en çok **kapalı kartı** olan sütundan oyna. En derin sütun en son açılır, ona erken başla.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 150,
+           "y": 130,
+           "n": "X X X X X H9",
+           "w": 62,
+           "ara": 14,
+           "t": "5 kapalı: önce bu"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 355,
+           "y": 130,
+           "n": "X S9",
+           "w": 62,
+           "ara": 14,
+           "t": "1 kapalı"
+          }
+         }
+        },
+        {
+         "b": "**İki:** bekleyen papazın yoksa sütunu **boşaltma**. Boş sütun, papaz gelmeden bir işe yaramaz.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 90,
+           "h": 124,
+           "t": "boş",
+           "z1": 20,
+           "c": "#2b7a58",
+           "tc": "#ffffff"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Üç:** as ve 2’yi hemen yuvaya gönder. Ama 6, 7 gibi kartlarda **acele etme**: üstüne karşı renkten bir kart koyman gerekebilir.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 130,
+           "y": 120,
+           "n": "HA H2",
+           "w": 72,
+           "ara": 60,
+           "t": "hemen"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 345,
+           "y": 120,
+           "n": "H6 H7",
+           "w": 72,
+           "ara": 60,
+           "t": "bekleyebilir"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kgfal",
+       "h": "Desteyi çöz",
+       "b": "Bir karta dokun, uygun yere kendisi gider. Bu dağıtımın çözümü var. Sıkışırsan **geri al** ya da ipucu iste.",
+       "seed": 5,
+       "seed2": 28
+      },
+      {
+       "t": "mcq",
+       "q": "Bir kırmızı 9’un var, iki siyah 10’a da gidebilir. 9’un şimdiki sütununda altında dört kapalı kart var. Başka bir kırmızı 9’un altında ise hiç kapalı kart yok. Hangisini oynatırsın?",
+       "o": [
+        "Altında dört kapalı kart olanı",
+        "Altında kapalı kart olmayanı",
+        "İkisini de bekletir, desteden açarım",
+        "Fark etmez, ikisi de aynı kart"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Her hamleye tek soru sor: “bu bana **kapalı bir kart** açıyor mu?” Açmıyorsa çoğu zaman bekleyebilir."
+      },
+      {
+       "t": "anlat",
+       "h": "Fareyi öğreten oyun",
+       "beats": [
+        {
+         "b": "1990’da Microsoft solitaire’i Windows’a koydu. Bir nedeni de insanları yeni bir alete alıştırmaktı: **fareye**. Kartı tut, sürükle, bırak.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kart",
+           "x": 160,
+           "y": 170,
+           "n": "C7",
+           "w": 74,
+           "f": {
+            "x": 330,
+            "y": 90
+           }
+          },
+          "b": {
+           "k": "kart",
+           "x": 160,
+           "y": 130,
+           "n": "H8",
+           "w": 74,
+           "z": -1
+          },
+          "o": {
+           "k": "ok",
+           "x": 330,
+           "y": 90,
+           "x2": 215,
+           "y2": 150,
+           "c": "#ffd95a",
+           "dash": 1
+          }
+         }
+        },
+        {
+         "b": "Fal bile her zaman açılmaz: kapalı kartları bilseydin dağıtımların kabaca **beşte dördünü** çözebilirdin. Kaybetmek bazen yalnızca kötü destedir.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "≈ 4 / 5",
+           "z1": 46,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Bölüm 4: Dünyanın masaları",
+   "desc": "Briç, poker, 21 ve kart saymak",
+   "lessons": [
+    {
+     "id": "bric",
+     "title": "Briç: ortağının eli açık",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Batağın büyük kardeşi",
+       "beats": [
+        {
+         "b": "Briçte karşında oturan **ortağındır**; sıra da saat yönünde, **sola** döner. Renge uymak zorunlu, ama geçmek ve koz atmak **zorunlu değil**.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "s": {
+           "k": "oturan",
+           "x": 240,
+           "y": 240,
+           "t": "Sen",
+           "c": "#2f7d43"
+          },
+          "o": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 205,
+           "x2": 165,
+           "y2": 75,
+           "c": "#ffd95a",
+           "w": 3
+          }
+         }
+        },
+        {
+         "b": "İhale bitince büyük numara: ihaleyi alanın ortağı elini **masaya açar**. Buna **yer** denir. İki elin 26 kartını da sen oynarsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 80,
+           "n": "SA SQ S7 HK H5 DA D9 D4 C8",
+           "w": 54,
+           "ara": 44,
+           "t": "yer: ortağının açık eli"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 220,
+           "n": "X X X X X X X X X",
+           "w": 46,
+           "ara": 34
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "El gücü sayıyla söylenir: as **4**, papaz **3**, kız **2**, vale **1**. Destede toplam 40 puan var; ortalama el 10.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 130,
+           "n": "SA SK SQ SJ",
+           "w": 84,
+           "ara": 96
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 226,
+           "t": "4          3          2          1",
+           "z1": 24,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "12–13 puanla konuşmaya başlanır. İki ortağın toplamı **25’i** bulursa **manş** denen büyük ikrama gidilir: örneğin dört maça, yani 10 el.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "sen\n13",
+           "z1": 22
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 275,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "ortağın\n12",
+           "z1": 22
+          },
+          "t": {
+           "k": "yazi",
+           "x": 395,
+           "y": 140,
+           "t": "= 25",
+           "z1": 30,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Ortağın “bir maça” diye açtı: en az 12 puanı ve uzun maçası var. Sende dört maça ve 14 puan var. Nereye gidersiniz?",
+       "o": [
+        "Dört maçaya: toplam 25’i geçiyor",
+        "Pas: ortağım zaten konuştu",
+        "İki maçada kalırız: 14 puan az",
+        "Yedi maçaya: bütün elleri alırız"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "12 + 14 = 26: manş için yeter. Yedi maça 13 elin hepsi demek; onun için kabaca 37 puan aranır."
+      },
+      {
+       "t": "anlat",
+       "h": "Empas: yarım şansı almak",
+       "beats": [
+        {
+         "b": "Yerde maça **as ve kız**, dışarıda **papaz**. İki el almak istiyorsun. Asla, sonra kızla çıkarsan papaz kızı ezer: bir el.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 72,
+           "n": "SA SQ",
+           "w": 66,
+           "ara": 74,
+           "t": ""
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 222,
+           "n": "S5 S3",
+           "w": 56,
+           "ara": 62
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 50,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 430,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          }
+         }
+        },
+        {
+         "b": "Akıllı yol: elinden **küçük** çık. Sıra önce soldaki Cem’de, sonra yerde. Cem küçük verdi.",
+         "a": {
+          "c": {
+           "k": "kart",
+           "x": 240,
+           "y": 148,
+           "n": "S3",
+           "w": 44,
+           "f": {
+            "x": 240,
+            "y": 222
+           }
+          },
+          "b": {
+           "n": "S5"
+          },
+          "d": {
+           "k": "kart",
+           "x": 160,
+           "y": 148,
+           "n": "S8",
+           "w": 44,
+           "f": {
+            "x": 50
+           }
+          }
+         }
+        },
+        {
+         "b": "Yerden **kızı** koyarsın. Papaz Cem’deyse Rıza kızı geçemez: iki el senin. Rıza’daysa olmadı. Buna **empas** denir: yarı yarıya şans.",
+         "a": {
+          "a": {
+           "par": "1"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 362,
+           "y": 72,
+           "t": "50 / 50",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Empas masası",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Karo rengi",
+         "b": "Yerde karo **as ve kız** var, papaz dışarıda. İki karo eline muhtaçsın. Cem ihalede güçlü konuşmuştu; senden sonra o oynayacak.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 72,
+           "n": "DA DQ",
+           "w": 66,
+           "ara": 74
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 222,
+           "n": "D7 D2",
+           "w": 56,
+           "ara": 62
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 50,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 430,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          }
+         },
+         "o": [
+          [
+           "Küçük çıkar, yerden kızı koyarım",
+           "Papaz Cem’deydi, araya giremedi. İki el aldın.",
+           "son",
+           "Empas tuttu"
+          ],
+          [
+           "Önce ası çeker, sonra kızı oynarım",
+           "As yürüdü. Kızı Cem’in papazı aldı: bir elde kaldın.",
+           "son",
+           "Bir el eksik"
+          ]
+         ]
+        }
+       ],
+       "ex": "Cem güçlü konuştuğu için papazın onda olması daha olasıydı. İhale yalnız fiyat değil, **bilgidir**."
+      }
+     ]
+    },
+    {
+     "id": "poker",
+     "title": "Poker: kartı değil kararı oyna",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yedi karttan en iyi beş",
+       "beats": [
+        {
+         "b": "Dünyada en çok oynanan poker **Texas Hold’em**. Sana iki kapalı kart gelir; ortaya herkesin kullandığı **beş** kart açılır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 95,
+           "n": "S9 H8 D8 CK S2",
+           "w": 66,
+           "ara": 74,
+           "t": "ortak kartlar"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 222,
+           "n": "HK DK",
+           "w": 60,
+           "ara": 66,
+           "par": "0 1"
+          }
+         }
+        },
+        {
+         "b": "Yedi kartın en iyi beşini kurarsın. Burada üç papaz ve iki sekiz: **ful**. Güçlü eller, seyrek gelenlerdir.",
+         "a": {
+          "a": {
+           "par": "1 2 3"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 395,
+           "y": 226,
+           "t": "K K K 8 8",
+           "z1": 19,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Güçlüden zayıfa: aynı renkten sıralı beş, **kare** (dört aynı), **ful**, **renk** (beşi aynı renk), **kent** (sıralı beş), üçlü, iki çift, çift.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 125,
+           "y": 72,
+           "n": "S5 S6 S7 S8 S9",
+           "w": 42,
+           "ara": 36,
+           "t": "sıralı renk",
+           "z1": 13
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 350,
+           "y": 72,
+           "n": "H9 D9 S9 C9",
+           "w": 42,
+           "ara": 40,
+           "t": "kare",
+           "z1": 13
+          },
+          "c": {
+           "k": "kartlar",
+           "x": 125,
+           "y": 190,
+           "n": "HK DK SK C8 D8",
+           "w": 42,
+           "ara": 36,
+           "t": "ful",
+           "z1": 13
+          },
+          "d": {
+           "k": "kartlar",
+           "x": 350,
+           "y": 190,
+           "n": "D2 D6 D9 DJ DA",
+           "w": 42,
+           "ara": 36,
+           "t": "renk",
+           "z1": 13
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Kartlar **üç, bir, bir** açılır; her açılıştan sonra bahis gelir. Görmek, artırmak ya da **çekilmek** serbest. Herkes çekilirse kalan, elini göstermeden kazanır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 150,
+           "y": 130,
+           "n": "S9 H8 D8",
+           "w": 66,
+           "ara": 60,
+           "t": "önce üç"
+          },
+          "b": {
+           "k": "kart",
+           "x": 300,
+           "y": 130,
+           "n": "CK",
+           "w": 66,
+           "t": "sonra bir"
+          },
+          "c": {
+           "k": "kart",
+           "x": 395,
+           "y": 130,
+           "n": "S2",
+           "w": 66,
+           "t": "bir daha"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kgout",
+       "h": "Renk tamamlanır mı?",
+       "b": "Dört kupan var; beşincisi gelirse **renk** yaparsın. Son kart açılacak. Seni renge götüren bütün kartlara dokun. Soldaki ♥ işareti satırın tamamını seçer.",
+       "hand": [
+        "HA",
+        "H9"
+       ],
+       "board": [
+        "H4",
+        "HK",
+        "S7",
+        "D2"
+       ],
+       "need": [
+        "H*"
+       ],
+       "ex": "13 kupanın 4’ünü görüyorsun: 9 kaldı. Masadaki kısayol: her kart için **kart sayısı × 2**, yani 9 × 2 = 18, gerçeğe yakın."
+      },
+      {
+       "t": "anlat",
+       "h": "Ucuz mu, pahalı mı?",
+       "beats": [
+        {
+         "b": "%20 az gibi. Ama soru “kazanır mıyım” değil: **fiyatı uygun mu?** Ortada 300 var, görmek 100. Kazanırsan 300 alırsın.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 150,
+           "y": 120,
+           "w": 150,
+           "h": 70,
+           "t": "ortada\n300",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 340,
+           "y": 120,
+           "w": 150,
+           "h": 70,
+           "t": "görmek\n100",
+           "z1": 20,
+           "c": "#ffd9c9"
+          }
+         }
+        },
+        {
+         "b": "100 koyunca ortada 400 olur; senin payın **dörtte bir**. Demek ki en az **%25** kazanman gerek. %20 yetmez: çekil.",
+         "a": {
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 215,
+           "t": "100 / 400 = %25",
+           "z1": 24,
+           "c": "#ffd95a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Aynı el, yine %20 şansın var. Bu kez ortada 700 var ve görmek 100. Ne yaparsın?",
+       "o": [
+        "Görürüm: %12,5 yeter, bende %20 var",
+        "Çekilirim: %20 her zaman azdır",
+        "Çekilirim: 700 çok büyük para",
+        "Görürüm: bu el artık kesin gelir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "100 / 800 = %12,5. Beş seferin dördünde yine kaybedersin, ama kazandığın bir sefer hepsini karşılar. İyi karar, o an kazandıran değil **uzun vadede** kazandırandır."
+      },
+      {
+       "t": "mcq",
+       "q": "Rakip her elde büyük bahis yapıyor ve kartını hiç göstermiyor, çünkü herkes çekiliyor. Ne öğrendin?",
+       "o": [
+        "Çoğu zaman eli zayıf olmalı: güçlü el seyrek gelir",
+        "Çok şanslı: her seferinde güçlü el geliyor",
+        "Büyük bahis yapanın eli hep güçlüdür",
+        "Kartını göstermiyorsa hile yapıyordur"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Buna **blöf** denir. İyi bir el on elde bir iki kez gelir; her elde büyük oynayan, ellerin çoğunda boştur."
       }
      ]
     },
@@ -1021,204 +4893,618 @@
      "id": "yirmibir",
      "title": "21: kasa neden kazanır?",
      "tag": "Yap",
-     "mins": 8,
+     "mins": 10,
      "steps": [
       {
-       "t": "info",
-       "h": "21’e yaklaş, geçme",
-       "w": "kgfig",
-       "rows": [
+       "t": "anlat",
+       "h": "Kurallar kısa",
+       "beats": [
         {
-         "l": "Sen",
-         "c": [
-          "S10",
-          "H7"
-         ]
+         "b": "21’de (blackjack) rakibin **kasa**. İki kart alırsın; amaç 21’e yaklaşmak ama **geçmemek**. Resimliler 10, as 1 ya da 11 sayılır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 80,
+           "n": "DK X",
+           "w": 70,
+           "ara": 78,
+           "t": "kasa: bir kartı kapalı"
+          },
+          "b": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 212,
+           "n": "S10 H6",
+           "w": 62,
+           "ara": 70
+          },
+          "t": {
+           "k": "yazi",
+           "x": 400,
+           "y": 212,
+           "t": "16",
+           "z1": 26,
+           "c": "#ffd95a"
+          }
+         }
         },
         {
-         "l": "Kasa",
-         "c": [
-          "DK",
-          "~🂠|kapalı"
-         ]
-        }
-       ],
-       "b": "Amaç kartlarının toplamını 21’i geçmeden kasanınkinden yükseğe çıkarmak. Resimli kartlar 10, as 1 ya da 11 sayılır. 21’i geçen **batar**."
-      },
-      {
-       "t": "info",
-       "h": "Kasanın kuralı",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "🙋",
-          "t": "Önce oyuncular oynar"
-         },
-         {
-          "e": "🏦",
-          "t": "Kasa 16 ve altında kart çeker"
-         },
-         {
-          "e": "✋",
-          "t": "17 ve üstünde durur"
+         "b": "**Çek** dersin, bir kart gelir. **Dur** dersin, sıra kasaya geçer. 21’i geçersen **battın**, bahis hemen gider.",
+         "a": {
+          "b": {
+           "n": "S10 H6 D9"
+          },
+          "t": {
+           "t": "25: battın"
+          }
          }
-        ]
-       },
-       "b": "Kasa karar vermez, kurala uyar. Sen ise her elde kart çekip çekmemeye kendin karar verirsin."
-      },
-      {
-       "t": "kgout",
-       "h": "16’dayım, çekeyim mi?",
-       "b": "Elin 16. Kasanın açık kartı 7. Bir kart daha çekersen **hangi kartlar seni batırmaz**? Hepsine dokun.",
-       "hand": [
-        "S10",
-        "H6"
-       ],
-       "board": [
-        "C7"
-       ],
-       "boardL": "Kasa",
-       "need": [
-        "*A",
-        "*2",
-        "*3",
-        "*4",
-        "*5"
-       ],
-       "ex": "As, 2, 3, 4 ve 5 seni kurtarır: 20 kart. Batma şansın kabaca %60. Yine de kasa 7 gösterirken 16’da durmak daha çok kaybettirir: 16, oyunun en kötü toplamıdır."
-      },
-      {
-       "t": "info",
-       "h": "Asıl avantaj",
-       "w": "vis",
-       "v": {
-        "type": "compare",
-        "l": {
-         "e": "🙋",
-         "t": "Sen batarsan",
-         "items": [
-          "Hemen kaybedersin"
-         ],
-         "tone": "bad"
         },
-        "r": {
-         "e": "🏦",
-         "t": "Kasa da batarsa",
-         "items": [
-          "Senin paran çoktan gitti"
-         ],
-         "tone": "warn"
-        }
-       },
-       "b": "Sen önce oynarsın. İkiniz birden batsanız bile kaybeden sensin. Kasanın kazancının kaynağı bu sıradır; en iyi oyunla bile kasa, kurallara göre her elde bahsin yaklaşık **%0,5**’ini kazanır, çoğu oyuncuya karşı daha fazla."
-      },
-      {
-       "t": "estimate",
-       "q": "En iyi stratejiyle oynasan bile kasa ortalama her elde bahsin %0,5’ini kazanıyor. Saatte 60 el, el başı 100 TL ile 4 saat oynarsan ortalama ne kaybedersin?",
-       "min": 0,
-       "max": 1000,
-       "step": 10,
-       "answer": 120,
-       "tol": 0,
-       "unit": "TL",
-       "ex": "60 × 4 = 240 el, 240 × 100 = 24.000 TL bahis, %0,5’i 120 TL. Hatalı oynayan için bu birkaç katına çıkar. Kumar uzun vadede hep bu hesabın içinden kaybettirir."
-      },
-      {
-       "t": "info",
-       "h": "Kart saymak",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1962",
-          "e": "📘",
-          "t": "Matematikçi Edward Thorp kart saymanın işe yaradığını gösterir"
+        {
+         "b": "Kasanın seçme hakkı yok: 16 ve altında **çekmek**, 17 ve üstünde **durmak** zorunda. Yani açık kartı 5 ya da 6 ise batma ihtimali yüksek.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 110,
+           "n": "C6 HK S9",
+           "w": 78,
+           "ara": 86
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 216,
+           "t": "6 + 10 + 9 = 25: kasa battı",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
          },
-         {
-          "y": "Sonra",
-          "e": "🃏🃏🃏",
-          "t": "Kumarhaneler 6–8 desteyle oynar, sık karıştırır"
+         "yeni": 1
+        },
+        {
+         "b": "Peki kasa nereden kazanır? **Sen önce oynarsın.** Batarsan paran gider; kasa da arkandan batsa bile geri gelmez.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 140,
+           "y": 130,
+           "w": 180,
+           "h": 80,
+           "t": "önce sen\nbattın: kayıp",
+           "z1": 18,
+           "c": "#ffd9c9"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 345,
+           "y": 130,
+           "w": 180,
+           "h": 80,
+           "t": "sonra kasa\nbattı: fark etmez",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "kgbj",
+       "h": "Kararı kasanın kartı verir",
+       "b": "Yalnız kendi toplamına değil, **kasanın açık kartına** bak. “İkiye katla”: bahsi iki katına çıkarır, tek kart alıp durursun. Sekiz doğru karar ver.",
+       "n": 8,
+       "seed": 21
+      },
+      {
+       "t": "kgkasa",
+       "h": "Üç oyuncu, bin el",
+       "b": "Üçünün de cebinde 10.000 TL var, el başı 100 TL koyuyorlar. Her birini **en az beş kez** oynat; tek deneme şanstır, ortalamaya bak."
+      },
+      {
+       "t": "anlat",
+       "h": "Neden yine de dolu?",
+       "beats": [
+        {
+         "b": "Hesaplı oyuncu bile 100 TL’de yaklaşık yarım–bir lira kaybeder. Az görünür. Ama saatte **60 el** oynanır, gece uzundur.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 300,
+           "h": 70,
+           "t": "60 el × 100 TL × %1",
+           "z1": 20
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 215,
+           "t": "saatte 60 TL",
+           "z1": 26,
+           "c": "#ffd95a"
+          }
          }
-        ]
-       },
-       "b": "Çıkan kartlar desteyi değiştirir; Thorp bunu hesaplayarak kasayı yenmenin yolunu buldu. Kumarhaneler de kart sayanı masadan uzaklaştırdı. Kasa kuralları kendisi koyar."
+        },
+        {
+         "b": "Üstelik arada **kazanırsın** ve onu hatırlarsın. Kasanın sana ihtiyacı olan tek şey, bir el daha oynaman. Türkiye’de kumarhaneler **1998’den beri** kapalı; hesap internette de aynı.",
+         "a": {
+          "k1": {
+           "t": "“Bir el daha…”"
+          },
+          "t": {
+           "t": "kasanın en sevdiği cümle"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sayma",
+     "title": "Kasayı yenen matematikçi",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Destenin hafızası var",
+       "beats": [
+        {
+         "b": "Zar unutur: her atış yenidir. **Deste unutmaz.** Çıkan kart geri gelmez; dört as gittiyse as beklemek boşunadır.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 130,
+           "n": "SA HA DA CA",
+           "w": 78,
+           "ara": 88,
+           "t": "hepsi çıktı"
+          }
+         }
+        },
+        {
+         "b": "1962’de matematikçi **Edward Thorp** bir kitapla şunu gösterdi: destede çok **10’luk ve as** kalmışsa avantaj oyuncuya geçer.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 120,
+           "n": "SK DQ HA C10 SJ",
+           "w": 74,
+           "ara": 72,
+           "par": "0 1 2 3 4"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 225,
+           "t": "kalan deste: büyükler → oyuncunun lehine",
+           "z1": 17,
+           "c": "#ffd95a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çünkü kasa 16’da çekmek **zorunda**; büyük kart onu batırır. Sen ise durabilirsin.",
+         "a": {
+          "a": {
+           "n": "D10 S6 HK",
+           "par": "2",
+           "t": "kasa: 26"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Tek sayı yeter",
+       "beats": [
+        {
+         "b": "Bütün kartları ezberlemezsin. Kafanda **tek bir sayı** tutarsın. Küçük kart (2–6) çıkınca **+1**: iyi haber, küçükler eksildi.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 120,
+           "n": "H2 S4 D6",
+           "w": 74,
+           "ara": 84
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 226,
+           "t": "+1  +1  +1  =  +3",
+           "z1": 24,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "Büyük kart (10, resimliler, as) çıkınca **−1**. 7, 8, 9 ise **sıfır**: görmezden gel.",
+         "a": {
+          "a": {
+           "n": "H2 S4 D6 CK H8"
+          },
+          "t": {
+           "t": "+3  −1  0  =  +2"
+          }
+         }
+        },
+        {
+         "b": "Ustanın numarası: kartları **ikili** gör. Bir küçük, bir büyük: birbirini siler, sayı değişmez.",
+         "a": {
+          "a": {
+           "n": "H5 SQ"
+          },
+          "t": {
+           "t": "5 ile kız: sıfır"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "kgsay",
+       "h": "Sayıyı tut",
+       "b": "Kartlar geçerken sayıyı aklında tut, sonunda gir. Tur tur hızlanıyor.",
+       "tur": [
+        {
+         "n": 8,
+         "ms": 1300,
+         "seed": 5
+        },
+        {
+         "n": 14,
+         "ms": 1000,
+         "seed": 12
+        },
+        {
+         "n": 20,
+         "ms": 750,
+         "seed": 31
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "MIT’li öğrenciler",
+       "beats": [
+        {
+         "b": "1980’lerde MIT’li öğrenciler takım kurdu. Biri masada **küçük bahisle** oturup saydı; sayı yükselince gizlice işaret verdi.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#5b6b8c",
+           "t": "sayan"
+          },
+          "b": {
+           "k": "balon",
+           "x": 190,
+           "y": 69,
+           "t": "+9"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 330,
+           "y": 60,
+           "t": "sinyal →",
+           "z1": 18,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "O an masaya “zengin turist” kılığındaki arkadaşı geldi ve **büyük** oynadı. Yıllarca kazandılar.",
+         "a": {
+          "c": {
+           "k": "kisi",
+           "x": 360,
+           "y": 235,
+           "s": 1.25,
+           "c": "#7a2a3a",
+           "ceket": 1,
+           "t": "büyük bahis",
+           "f": {
+            "x": 520
+           }
+          },
+          "y": null
+         }
+        },
+        {
+         "b": "Saymak hile değil, suç da değil; akıldan yapılan hesap. Ama kumarhane istediği müşteriyi **kapı dışarı** edebilir. Bugün karıştırma makineleri bu yolu büyük ölçüde kapattı.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 300,
+           "h": 80,
+           "t": "kural çiğnenmedi,\nyine de kapı gösterildi",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Destenin sonuna gelindi. Sayın +8. Yanındaki “hep küçük kart geldi, şimdi de küçük gelir” diyor.",
+       "o": [
+        "Tersi: küçükler tükendi, büyükler kaldı",
+        "Haklı: küçükler seri hâlinde gelir",
+        "Sayı bir şey söylemez, her kart eşit",
+        "+8, sıradaki kartın 8 olacağı demek"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Deste zar değildir. Çok küçük çıktıysa geriye oran olarak daha çok **büyük** kalır."
       }
      ]
     },
     {
      "id": "dunya",
-     "title": "Dünyanın desteleri",
-     "tag": "Öğren",
-     "mins": 6,
+     "title": "Son masa",
+     "tag": "Yap",
+     "mins": 8,
      "steps": [
       {
-       "t": "info",
-       "h": "Tarot önce oyundu",
-       "w": "vis",
-       "v": {
-        "type": "timeline",
-        "items": [
-         {
-          "y": "1440’lar",
-          "e": "🇮🇹",
-          "t": "İtalya: tarot, koz kartları eklenmiş bir oyun destesi"
-         },
-         {
-          "y": "1780’ler",
-          "e": "🔮",
-          "t": "Fransa: kartlara gizemli anlamlar yüklenir, fal başlar"
-         },
-         {
-          "y": "Bugün",
-          "e": "🇫🇷",
-          "t": "Fransa’da tarot hâlâ en sevilen kart oyunlarından"
-         }
-        ]
-       },
-       "b": "Koz fikri büyük olasılıkla tarot destesinden çıktı. Fal kullanımı ondan yaklaşık 340 yıl sonra geldi."
+       "t": "anlat",
+       "h": "Kart dünyayı dolaşınca",
+       "beats": [
+        {
+         "b": "Japonya’da Batı kartları kumar yüzünden defalarca **yasaklandı**. Çözüm: üstünde sayı olmayan, çiçekli küçük kartlar. **Hanafuda**: her ay için dört kart.",
+         "g": "isk-nintendo"
+        },
+        {
+         "b": "1889’da Kyoto’da bir dükkân bu kartları elle yapmaya başladı. Gördüğün deste de onların, 1926–1945 arasından. Dükkânın adı: **Nintendo**.",
+         "g": "isk-nintendo",
+         "z": [
+          0.3,
+          0.3,
+          1.6
+         ]
+        }
+       ]
       },
       {
-       "t": "info",
-       "h": "Japonya: çiçek kartları",
-       "w": "kgfig",
-       "rows": [
+       "t": "anlat",
+       "h": "Yeni bir masaya oturunca",
+       "beats": [
         {
-         "l": "Hanafuda",
-         "c": [
-          "~🌸|Mart",
-          "~🌕|Ağustos",
-          "~🍁|Ekim",
-          "~🌧️|Kasım"
+         "b": "Her kahvenin kuralı biraz farklıdır. Oyun başlamadan **üç soru** sor; tartışmanın çoğu böyle önlenir.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "n1": {
+           "k": "oturan",
+           "x": 440,
+           "y": 146,
+           "t": "Rıza",
+           "c": "#a8602c"
+          },
+          "n2": {
+           "k": "oturan",
+           "x": 140,
+           "y": 48,
+           "t": "Nur"
+          },
+          "n3": {
+           "k": "oturan",
+           "x": 40,
+           "y": 146,
+           "t": "Cem",
+           "c": "#7a4a8a"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "“Burada nasıl oynanıyor?”",
+           "z1": 20,
+           "c": "#ffd95a"
+          }
+         }
+        },
+        {
+         "b": "**Piştide:** vale piştisi kaç puan? **Batakta:** geçmek zorunlu mu, en az söz kaç? **Kingde:** rengi olmayan rıfkıyı atmak zorunda mı?",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 70,
+           "w": 360,
+           "h": 48,
+           "t": "pişti: vale piştisi 10 mu, 20 mi?",
+           "z1": 17
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 360,
+           "h": 48,
+           "t": "batak: geçmek zorunlu mu?",
+           "z1": 17
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 210,
+           "w": 360,
+           "h": 48,
+           "t": "king: rıfkı hemen atılır mı?",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Hangi oyunda ne yaparsın?",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Pişti",
+         "b": "Masa boş. Elinde **üç tanesi çıkmış** papaz ve hiç çıkmamış 4 var.",
+         "a": {
+          "fon": {
+           "k": "cuha",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "e": {
+           "k": "kartlar",
+           "x": 240,
+           "y": 150,
+           "n": "SK H4",
+           "w": 84,
+           "ara": 100
+          }
+         },
+         "o": [
+          [
+           "Papazı atarım",
+           "Dışarıda papaz kalmamıştı. Pişti yok."
+          ],
+          [
+           "4’ü atarım",
+           "Üç tane 4 dışarıdaydı. Pişti yedin: 10 puan."
+          ]
+         ]
+        },
+        {
+         "z": "Batak",
+         "b": "Koz maça. Elinde kupa papazı ve kupa 5 var, **kupa ası daha çıkmadı**. Sıra sende.",
+         "a": {
+          "e": {
+           "n": "HK H5"
+          }
+         },
+         "o": [
+          [
+           "Papazla çıkarım",
+           "As yan taraftaydı, papazını yedi."
+          ],
+          [
+           "5’le çıkarım",
+           "As bu ele düştü. Şimdi papazın kupanın en büyüğü."
+          ]
+         ]
+        },
+        {
+         "z": "King, el almaz",
+         "b": "Yerde kupa vale, 9, 3. Son oynayan sensin; elinde kupa **10 ve 2** var.",
+         "a": {
+          "e": {
+           "n": "H10 H2"
+          }
+         },
+         "o": [
+          [
+           "10’u atarım",
+           "Vale eli aldı, büyüğünden bedava kurtuldun.",
+           "son",
+           "Üç masada da yerin hazır"
+          ],
+          [
+           "2’yi atarım",
+           "Eli almadın ama 10 elinde kaldı. İki el sonra −50 getirdi.",
+           "son",
+           "Az kalsın"
+          ]
          ]
         }
        ],
-       "b": "Batı destesi Japonya’da yasaklandığı dönemde, 12 ay için çiçek resimleri taşıyan 48 kartlık **hanafuda** doğdu. 1889’da bu kartları üretmek için kurulan küçük bir şirketin adı Nintendo’ydu."
+       "ex": "Üç oyun, tek alışkanlık: **çıkanı aklında tut**, büyüğünü doğru ana sakla."
       },
       {
-       "t": "info",
-       "h": "Bilgisayardaki deste",
-       "w": "vis",
-       "v": {
-        "type": "flow",
-        "items": [
-         {
-          "e": "💻",
-          "t": "1990: Windows’a solitaire eklenir"
-         },
-         {
-          "e": "🖱️",
-          "t": "Amaç: insanlar fareyi öğrensin"
-         },
-         {
-          "e": "🃏",
-          "t": "Kartı tutup sürüklemek fare kullanmayı öğretir"
-         }
-        ]
-       },
-       "b": "Tek kişilik kart oyunlarına **patience** ya da **solitaire** denir. Microsoft onu insanlar sürükle-bırak alışsın diye ekledi."
+       "t": "kgel",
+       "h": "Bir el daha",
+       "b": "Son masa: Rıza, Nur, Cem ve sen. İhaleli batak; bu kez koç **yok**. Kartları sen dağıttın.",
+       "tur": "batak",
+       "ihale": 1,
+       "seed": 67,
+       "koc": 0,
+       "ex": "Bu masa hep açık: “Yeni el” dediğin sürece kartlar yeniden dağıtılır."
       }
      ]
     }

@@ -26,7 +26,7 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | para | baştan yazıldı (22 Ara): Türkiye kuralları internetten doğrulandı (oranlar her yılbaşı gözden geçirilmeli) |
 | ilk-yardim | baştan yazıldı (22 Ara): ERC 2025 kılavuzuna göre; genel `dokun` adımı eklendi |
 | **ekmek** | bitti |
-| **iskambil** (kullanıcı: önemli, ayrı özen) | sıradaki |
+| **iskambil** (kullanıcı: önemli, ayrı özen) | bitti: 19 ders; pişti, batak, king, maça kızı, pis yedili, konken, solitaire baştan sona oynanıyor (kagit2.js, kagit3.js), koç rastgele dağıtımlarla değerlendiriyor |
 | sabun, elektrik, gokyuzu, topraksiz-tarim, yelkenli, araba-dili, hafiza, nefes | sonra: emoji kartı en çok olanlar |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik, kup, piyano, ritim, darbuka-ritim, renk, yunan-oku | en son: uygulaması güçlü, yalnızca kartları ve sıralaması elden geçecek |
 

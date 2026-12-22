@@ -1,6 +1,6 @@
 """Observer: photographs every step of every course the way a learner sees it.
 
-  python tests/observer.py dist <out dir> [id,id,...]
+  python tests/observer.py dist <out dir> [id,id,...] [first-last lesson]
 
 For each course it writes <out>/<id>/home.png and one image per step, <out>/<id>/L03_S02.png,
 with up to three phone screens side by side:
@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 dist = pathlib.Path(sys.argv[1]).resolve(); out = pathlib.Path(sys.argv[2]).resolve()
 root = pathlib.Path(__file__).resolve().parent.parent
 only = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
+lo, hi = map(int, sys.argv[4].split('-')) if len(sys.argv) > 4 else (0, 999)   # optional lesson range, e.g. 12-18
 courses = []
 for f in sorted((root / 'courses').glob('*.json')):
     c = json.loads(f.read_text(encoding='utf-8'))
@@ -48,7 +49,7 @@ try:
                 idx.append(f"## {u['title']}")
                 for l in u['lessons']:
                     idx.append(f"### Ders {li}: {l['title']} [{l.get('tag', '')}]")
-                    for si, s in enumerate(l['steps']):
+                    for si, s in enumerate(l['steps'] if lo <= li <= hi else []):
                         name = f'L{li:02d}_S{si:02d}.png'
                         try:
                             pg.evaluate(f'window.__simp.open({li},{si})'); pg.wait_for_timeout(700)

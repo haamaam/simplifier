@@ -41,7 +41,7 @@ const kgRed=c=>c[0]==='H'||c[0]==='D';
 const kgName=c=>KGSN[c[0]]+' '+({A:'as',J:'vale',Q:'kız',K:'papaz'}[kgRank(c)]||kgRank(c));
 const kgTxt=c=>`<b class="kgt${kgRed(c)?' r':''}">${kgRank(c)}${KGSY[c[0]]}</b>`;
 function kgCard(c,cls=''){if(c[0]==='~'){const [e,l]=c.slice(1).split('|');return `<span class="kgc kgx ${cls}"><i>${e}</i>${l?`<small>${esc(l)}</small>`:''}</span>`;}
-  return `<span class="kgc${kgRed(c)?' r':''} ${cls}" data-c="${c}"><b>${kgRank(c)}</b><i>${KGSY[c[0]]}</i></span>`;}
+  return `<span class="kgc kgi ${cls}" data-c="${c}" role="img" aria-label="${kgName(c)}" style="background-image:url(${kkUrl(c)})"></span>`;}
 const kgFin=(s,ok,tries,t)=>{if(!ok)return false;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(tries===1);upd();bar({fb:{ok:true,t,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return true;};
 const kgMiss=(tries,t,x,check)=>{if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t,x},alt:tries>=3?{l:'Şimdilik geç',on:pass}:null,main:{l:'Kontrol et',on:check}});};
 
