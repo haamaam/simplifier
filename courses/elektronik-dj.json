@@ -1,0 +1,1979 @@
+{
+ "id": "elektronik-dj",
+ "title": "Elektronik müzik ve DJ’lik",
+ "sub": "Bir sesi sıfırdan kur, on altı kutuya bir house kalıbı diz, iki plağı kulakla aynı vuruşa oturt, canlı bir geçiş yap ve beş saatlik geceyi planla. Kulaklık önerilir.",
+ "cat": "kultur",
+ "icon": "🎧",
+ "theme": "mavi",
+ "hero": "dj",
+ "flag": true,
+ "review": [
+  {
+   "k": "Sinüs, testere, kare",
+   "v": "Yuvarlak ve derin; dolu ve vızıltılı; içi boş."
+  },
+  {
+   "k": "Filtre açılınca",
+   "v": "Tizler gelir, ses yaklaşıyormuş gibi olur."
+  },
+  {
+   "k": "Four on the floor",
+   "v": "Her vuruşta bas davul: 1, 5, 9 ve 13. kutular."
+  },
+  {
+   "k": "Break",
+   "v": "Şarkının yalnız davul kalan yeri. Hip-hop onu uzatarak doğdu."
+  },
+  {
+   "k": "House adını nereden aldı?",
+   "v": "Chicago’daki Warehouse kulübünden."
+  },
+  {
+   "k": "Fark zamanla artıyorsa",
+   "v": "Hızlar farklı. Aralık sabitse yalnız faz kaymış."
+  },
+  {
+   "k": "Bir cümle",
+   "v": "8 ölçü, 32 vuruş. Yeni parça ilk vuruşta girer."
+  },
+  {
+   "k": "Bas değiş tokuşu",
+   "v": "Yeni parça bası kapalı girer; cümle başında baslar aynı anda değişir."
+  },
+  {
+   "k": "100 dB’de güvenli süre",
+   "v": "15 dakika. Her 3 dB’de yarıya iner."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Ses ve ritim",
+   "desc": "Dalga, filtre, on altı kutu, üç şehir.",
+   "lessons": [
+    {
+     "id": "ses",
+     "title": "Makineden ses",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Titreşen elektrik",
+       "beats": [
+        {
+         "b": "Kulaklıktan gelen o derin basın arkasında tel, tahta, nefes yok. Bir devre saniyede 55 kez ileri geri gidiyor, hoparlör onunla birlikte **titriyor**. Elektronik müzik burada başlar.",
+         "a": {
+          "a": {
+           "k": "djdalga",
+           "x": 240,
+           "y": 120,
+           "d": "sine",
+           "w": 380,
+           "n": 4,
+           "h": 44,
+           "akar": 1,
+           "c": "#8a5fd0"
+          }
+         }
+        },
+        {
+         "b": "**Sinüs**: en yalın dalga. Yuvarlak, derin, köşesiz. Kulüplerdeki alt bas budur.",
+         "ses": "djsin",
+         "a": {
+          "a": {
+           "k": "djdalga",
+           "x": 240,
+           "y": 120,
+           "d": "sine",
+           "w": 340,
+           "h": 44
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Testere**: içinde bütün üst tınılar var. Vızıltılı, dolu, parlak.",
+         "ses": "djsaw",
+         "a": {
+          "a": {
+           "d": "saw",
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**Kare**: üst tınıların yarısı eksik. İçi boş, eski oyun konsolu gibi.",
+         "ses": "djkare",
+         "a": {
+          "a": {
+           "d": "square",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sesi yontmak",
+       "beats": [
+        {
+         "b": "**Filtre** bir kapıdır: parlak tınıları keser ya da bırakır. Dinle; aynı testere dalgası, yalnız kapı açılıp kapanıyor. Bir parçadaki “geliyor, geliyor” hissi çoğu zaman budur.",
+         "ses": "djfiltre",
+         "a": {
+          "a": {
+           "k": "djdalga",
+           "x": 100,
+           "y": 120,
+           "d": "saw",
+           "w": 130,
+           "c": "#b85a00",
+           "t": "testere"
+          },
+          "o": {
+           "k": "ok",
+           "x": 180,
+           "y": 120,
+           "x2": 240,
+           "y2": 120
+          },
+          "f": {
+           "k": "kutu",
+           "x": 310,
+           "y": 120,
+           "w": 110,
+           "h": 70,
+           "t": "filtre",
+           "c": "#fdf0cf",
+           "z1": 17
+          },
+          "b": {
+           "k": "djdalga",
+           "x": 420,
+           "y": 120,
+           "d": "sine",
+           "w": 90,
+           "n": 1.5,
+           "t": "koyu"
+          }
+         }
+        },
+        {
+         "b": "**Zarf** sesin zaman içindeki biçimidir: ne kadar çabuk yükselir, ne kadar uzun söner. Piyano vurur ve söner; yaylı **kabararak** gelir.",
+         "a": {
+          "z1": {
+           "k": "cizgi",
+           "x": 60,
+           "y": 190,
+           "x2": 80,
+           "y2": 70,
+           "w": 5,
+           "c": "#2f6fa3"
+          },
+          "z2": {
+           "k": "cizgi",
+           "x": 80,
+           "y": 70,
+           "x2": 200,
+           "y2": 190,
+           "w": 5,
+           "c": "#2f6fa3"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 130,
+           "y": 225,
+           "t": "vurur, söner",
+           "z1": 17,
+           "c": "#1d1d22"
+          },
+          "z3": {
+           "k": "cizgi",
+           "x": 280,
+           "y": 190,
+           "x2": 380,
+           "y2": 70,
+           "w": 5,
+           "c": "#b85a00"
+          },
+          "z4": {
+           "k": "cizgi",
+           "x": 380,
+           "y": 70,
+           "x2": 440,
+           "y2": 190,
+           "w": 5,
+           "c": "#b85a00"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 360,
+           "y": 225,
+           "t": "kabarır",
+           "z1": 17,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Dalga, filtre, zarf: bir **synthesizer** bu üçünü üreten kutudur. Bu, 1960’ların kablolu Moog’u; her ses, kabloları elle takarak **kurulurdu**.",
+         "g": "djm-moog"
+        },
+        {
+         "b": "O yıllarda New York’taki Columbia-Princeton stüdyosunda iki Türk besteci de çalıştı: **Bülent Arel** ve **İlhan Mimaroğlu**. Dans müziği değil, saf ses bestelediler.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#3a4a6a",
+           "ceket": 1,
+           "t": "Arel"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5a4a3a",
+           "ceket": 1,
+           "t": "Mimaroğlu"
+          },
+          "m": {
+           "k": "djdalga",
+           "x": 240,
+           "y": 60,
+           "d": "sine",
+           "w": 200,
+           "h": 20,
+           "akar": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "djsentez",
+       "h": "Duyduğunu kur",
+       "tur": [
+        {
+         "b": "**Kulüp bası.** Göğüste hissedilen, köşesiz bir ses. Kulaklıkla **hedefi** dinle, dört ayarı bul.",
+         "h": {
+          "d": "sine",
+          "k": 30,
+          "a": 0,
+          "s": 45
+         },
+         "m": 45,
+         "ex": "Sinüste filtre pek bir şey değiştirmez; kesecek üst tınısı yok. 808 davulunun uzun bası da bir **sinüs** kuyruğudur."
+        },
+        {
+         "b": "**Parlak ve kısa.** Sivri bir “pınk”.",
+         "h": {
+          "d": "saw",
+          "k": 75,
+          "a": 0,
+          "s": 15
+         },
+         "m": 57,
+         "ex": "Kısa zarf, açık filtre: ritim çalan synth’lerin çoğu böyle kurulur."
+        },
+        {
+         "b": "**Uzaktan gelen koro.** Yavaş açılıyor, uzun sönüyor, koyu.",
+         "h": {
+          "d": "saw",
+          "k": 35,
+          "a": 75,
+          "s": 80
+         },
+         "m": 57,
+         "ex": "Buna **pad** denir. Arkada durur, dinlediğini fark etmezsin; susunca oda boşalır."
+        }
+       ],
+       "ex": "Artık bir parçada duyduğun sesi dört soruyla sökebilirsin: hangi dalga, ne kadar parlak, nasıl başlıyor, nasıl sönüyor?"
+      },
+      {
+       "t": "mcq",
+       "q": "Parça boyunca aynı nota tekrarlıyor ama gittikçe yaklaşıyor gibi. Prodüktör neyi çeviriyor?",
+       "o": [
+        "Filtreyi yavaşça açıyor",
+        "Parçayı hızlandırıyor",
+        "Notayı inceltiyor"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Uzaktan gelen seste tizler havada ve duvarda kaybolur. Filtreyi açınca beyin bunu “yaklaşıyor” diye okur."
+      }
+     ]
+    },
+    {
+     "id": "adim",
+     "title": "On altı kutu",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Davulcusuz davul",
+       "beats": [
+        {
+         "b": "**Roland TR-808**, 1980. Alttaki on altı renkli düğme bir ölçüyü on altı eşit adıma böler. Düğmeye basarsan o adımda davul çalar. Nota bilmek gerekmez.",
+         "g": "djm-808"
+        },
+        {
+         "b": "Gerçek davula benzemediği için az sattı, üretimi 1983’te bitti. İkinci elde ucuzladı; onu **parası olmayan gençler** aldı. Hip-hop ve teknonun sesi böyle doğdu.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 110,
+           "w": 200,
+           "h": 84,
+           "t": "stüdyolar:\n“gerçekçi değil”",
+           "c": "#f0cfc8",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 110,
+           "w": 200,
+           "h": 84,
+           "t": "ikinci el:\n“bu ses ne!”",
+           "c": "#d9f0dd",
+           "z1": 17
+          },
+          "o": {
+           "k": "ok",
+           "x": 224,
+           "y": 110,
+           "x2": 256,
+           "y2": 110
+          }
+         }
+        },
+        {
+         "b": "Dört kutu bir **vuruş** eder; dört vuruş bir **ölçü**. Hız dakikadaki vuruştur: **BPM**. Her vuruşta bas davul varsa adı “four on the floor”, yani yere dört.",
+         "ses": "djdort",
+         "a": {
+          "a": {
+           "k": "djadimlar",
+           "x": 240,
+           "y": 120,
+           "v": {
+            "kk": "x...x...x...x..."
+           },
+           "h": 52,
+           "ak": 1,
+           "t": "her dört kutuda bir"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "djadim",
+       "h": "Kalıbı kur",
+       "tur": [
+        {
+         "b": "**House.** Bas davul her vuruşta. Alkış **2. ve 4.** vuruşta. Açık zil her iki vuruşun **tam ortasında**.",
+         "v": {
+          "kk": "x...x...x...x...",
+          "al": "....x.......x...",
+          "oh": "..x...x...x...x."
+         },
+         "bpm": 124,
+         "ex": "Bas “yere bas” der, aradaki zil “kaldır”. Dizin bu ikisi arasında gidip gelir; dans dediğimiz şey bu boşlukta olur."
+        },
+        {
+         "b": "**Kulakla.** Hip-hop hızında bir kalıp. Zil açık; bas ile trampeti duyarak yerleştir.",
+         "v": {
+          "k8": "x.....x...x.....",
+          "sn": "....x.......x...",
+          "hh": "x.x.x.x.x.x.x.x."
+         },
+         "acik": [
+          "hh"
+         ],
+         "dinle": 1,
+         "bpm": 88,
+         "ex": "Trampet yine 2 ve 4’te ama bas artık **düzensiz**. Yere dört basmak yürütür; bu ise baş sallatır."
+        }
+       ],
+       "ex": "İki kalıp, aynı on altı kutu. Türlerin çoğu, bu kutuların **hangilerinin boş** kaldığıdır."
+      },
+      {
+       "t": "tani",
+       "h": "Üç saniyede tür",
+       "tur": [
+        {
+         "b": "Önce ayağınla vuruşu bul, sonra karar ver.",
+         "ses": "djtechno",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 240,
+           "y": 125,
+           "w": 80,
+           "c": "#8a919e",
+           "hiz": 4
+          }
+         },
+         "o": [
+          "Tekno",
+          "Hip-hop",
+          "Drum and bass"
+         ],
+         "ex": "Yere dört, 130’un üstünde hız, tek notaya kilitli bas: **tekno**. Melodi değil, hipnoz ister.",
+         "no": [
+          "",
+          "Hip-hop yavaştır ve bas davulu düzensizdir.",
+          "Drum and bass’ta trampet kırık kırık koşar."
+         ]
+        },
+        {
+         "b": "Ya bu?",
+         "ses": "djdnb",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 240,
+           "y": 125,
+           "w": 80,
+           "c": "#2f7d43",
+           "hiz": 6
+          }
+         },
+         "o": [
+          "Drum and bass",
+          "House",
+          "Tekno"
+         ],
+         "ex": "170 dolayı hız, **kırık** davul, altında yarı hızda bas. İngiltere’de 90’larda, hızlandırılmış funk davullarından doğdu.",
+         "no": [
+          "",
+          "House her vuruşa düzenli basar.",
+          "Teknoda bas davul hiç şaşmaz."
+         ]
+        },
+        {
+         "b": "Bu hangisi?",
+         "ses": "djhiphop",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 240,
+           "y": 125,
+           "w": 80,
+           "c": "#c0561f",
+           "hiz": 1.6
+          }
+         },
+         "o": [
+          "Hip-hop",
+          "Drum and bass",
+          "House"
+         ],
+         "ex": "90 dolayında BPM, zilde hafif **sallanma** (swing): çift kutular biraz geç geliyor.",
+         "no": [
+          "",
+          "Hız bunun iki katı olurdu.",
+          "House dakikada 120’nin üstündedir."
+         ]
+        },
+        {
+         "b": "Son bir tane.",
+         "ses": "djhouse",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 240,
+           "y": 125,
+           "w": 80,
+           "c": "#8a5fd0",
+           "hiz": 3
+          }
+         },
+         "o": [
+          "House",
+          "Tekno",
+          "Hip-hop"
+         ],
+         "ex": "Tekno gibi yere dört, ama daha yavaş, alkışlı ve **akorlu**. İçinde hâlâ disko ve gospel duyulur.",
+         "no": [
+          "",
+          "Teknoda böyle sıcak akorlar enderdir.",
+          "Bas davul her vuruşta; hip-hopta öyle değil."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bir arkadaşın “bu parça ruhsuz, makine gibi” diyor. Hızı ve sesleri değiştirmeden ilk neyi denersin?",
+       "o": [
+        "Bazı vuruşları biraz geç çaldırmayı",
+        "Bas davulun sesini açmayı",
+        "Parçayı iki kat uzatmayı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Buna **swing** denir. İnsan davulcu kutunun tam ortasına vurmaz; birkaç milisaniyelik gecikme makineyi yürütür."
+      }
+     ]
+    },
+    {
+     "id": "dogus",
+     "title": "Bodrumdan doğan müzik",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bronx, 1973",
+       "beats": [
+        {
+         "b": "**DJ Kool Herc**. 11 Ağustos 1973’te Bronx’ta, kız kardeşi Cindy’nin düzenlediği partide çaldı. Şunu gördü: insanlar en çok şarkının **davul kaldığı** yerde dans ediyor.",
+         "g": "djm-herc"
+        },
+        {
+         "b": "O yer yalnız birkaç saniye sürer: **break**. Herc aynı plaktan iki tane aldı. Biri break’in sonuna gelince ötekini başa sardı. Beş saniye, beş dakika oldu.",
+         "ses": "djbreak",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 130,
+           "y": 120,
+           "w": 80,
+           "t": "1. plak: break",
+           "hiz": 3
+          },
+          "b": {
+           "k": "djplak",
+           "x": 350,
+           "y": 120,
+           "w": 80,
+           "t": "2. plak: başa sar",
+           "c": "#3fb6c9",
+           "hiz": -3
+          },
+          "o": {
+           "k": "ok",
+           "x": 215,
+           "y": 70,
+           "x2": 265,
+           "y2": 70,
+           "c": "#b85a00",
+           "iki": 1
+          }
+         }
+        },
+        {
+         "b": "**Hip-hop** böyle doğdu: iki pikap bir çalgıya dönüştü. Uzayan break’in üstünde dans edenlere “break boy”, konuşana “MC” dendi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3a2f55"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#241c38"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 90,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8372d",
+           "el": 1,
+           "t": "MC",
+           "tc": "#fff"
+          },
+          "p": {
+           "k": "djplak",
+           "x": 200,
+           "y": 190,
+           "w": 34
+          },
+          "q": {
+           "k": "djplak",
+           "x": 290,
+           "y": 190,
+           "w": 34,
+           "c": "#3fb6c9"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 400,
+           "y": 238,
+           "s": 1.25,
+           "c": "#3f8a6a",
+           "adim": 1,
+           "t": "b-boy",
+           "tc": "#fff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Chicago ve Detroit",
+       "beats": [
+        {
+         "b": "12 Temmuz 1979, Chicago. Bir beysbol maçında binlerce **disko plağı** patlatıldı. Hedefteki müziğin dinleyicisi çoğunlukla siyahlar, Latinler ve eşcinsellerdi. Disko radyodan silindi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "p": {
+           "k": "djplak",
+           "x": 240,
+           "y": 150,
+           "w": 60,
+           "c": "#d99ac0"
+          },
+          "x": {
+           "k": "carpi",
+           "x": 240,
+           "y": 150,
+           "w": 44
+          }
+         }
+        },
+        {
+         "b": "Ama kulüplerde sürdü. Chicago’da **Frankie Knuckles**, Warehouse adlı kulüpte eski diskoları uzatıp altına davul makinesi koydu. Plakçılar o plakları kulübün adıyla ayırdı: **house**.",
+         "g": "djm-knuckles"
+        },
+        {
+         "b": "**Kraftwerk**. Düsseldorflu dört kişi; “robotuz” dediler, müziği makineye çaldırdılar. Detroit’te üç lise arkadaşı, Atkins, May ve Saunderson, bunu funk ile birleştirdi: **tekno**.",
+         "g": "djm-kraftwerk"
+        },
+        {
+         "b": "1989’da Berlin Duvarı yıkılınca doğuda binlerce **sahipsiz** bodrum kaldı. Eski bir mağazanın kasa dairesinde Tresor açıldı. Detroit’in müziği orada ikinci evini buldu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3a2f55"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#241c38"
+          },
+          "a": {
+           "k": "bina",
+           "x": 110,
+           "y": 238,
+           "w": 120,
+           "h": 150,
+           "c": "#6a6a78"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 190,
+           "w": 190,
+           "h": 90,
+           "t": "kasa dairesi",
+           "c": "#8a8f9a",
+           "z1": 17
+          },
+          "p": {
+           "k": "djplak",
+           "x": 330,
+           "y": 100,
+           "w": 40
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yanlış makine",
+       "beats": [
+        {
+         "b": "**TB-303**, 1981. Tek başına çalan gitaristlere sahte basçı olsun diye yapıldı. Kimseyi inandıramadı, üretimi 1984’te bitti, ikinci elde çok ucuza düştü.",
+         "g": "djm-303"
+        },
+        {
+         "b": "Chicago’da üç genç, Phuture, birini alıp düğmelerini **çalarken** çevirdi. Çıkan cıvıldayan sese **acid** dendi. Tasarımcının hiç düşünmediği bir kullanım bir tür yarattı.",
+         "ses": "djacid",
+         "a": {
+          "a": {
+           "k": "djdalga",
+           "x": 240,
+           "y": 120,
+           "d": "saw",
+           "w": 380,
+           "n": 6,
+           "h": 40,
+           "akar": 1,
+           "c": "#c9b400"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Nereden çıktı?",
+       "b": "Az önce okuduklarını birbirine bağla: bu ses hangi şehirde doğdu?",
+       "bins": [
+        {
+         "k": "n",
+         "n": "New York"
+        },
+        {
+         "k": "c",
+         "n": "Chicago"
+        },
+        {
+         "k": "d",
+         "n": "Detroit"
+        }
+       ],
+       "items": [
+        {
+         "i": "🔁",
+         "t": "Aynı plaktan iki tane, break’i uzatmak için.",
+         "a": "n",
+         "ex": "Herc’in yöntemi. Grandmaster Flash bunu plağa **işaret** koyarak kusursuzlaştırdı.",
+         "no": "Break kimin buluşuydu?"
+        },
+        {
+         "i": "🏚️",
+         "t": "Adını bir kulüpten alan tür.",
+         "a": "c",
+         "ex": "Warehouse → **house**.",
+         "no": "Kulübün adını hatırla."
+        },
+        {
+         "i": "🤖",
+         "t": "Kraftwerk ile funk’ın buluşması.",
+         "a": "d",
+         "ex": "Derrick May’in tarifi: George Clinton ile Kraftwerk’in bir **asansörde** mahsur kalması.",
+         "no": "Üç lise arkadaşı nerede okuyordu?"
+        },
+        {
+         "i": "🟡",
+         "t": "303’ün düğmelerini çalarken çevirmek.",
+         "a": "c",
+         "ex": "Phuture’un “Acid Tracks” plağı, 1987.",
+         "no": "Phuture hangi şehirdendi?"
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "808, 303 ve pikabın ortak hikâyesi ne?",
+       "o": [
+        "Çalgılar, tasarlanandan başka türlü kullanıldı",
+        "Hepsi çok pahalıydı, onu ünlüler yaygınlaştırdı",
+        "Üçü de aynı ünlü DJ için yapıldı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Ucuzlayan bir alet, onu “yanlış” kullanacak kadar özgür birinin eline geçti. Yeni sanatların çoğu **böyle** doğar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Kabin",
+   "desc": "Hızı eşle, cümleyi bekle, bası değiştir.",
+   "lessons": [
+    {
+     "id": "esle",
+     "title": "İki plak, tek davul",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "DJ ne yapar?",
+       "beats": [
+        {
+         "b": "İki çalar, ortada **mikser**. Biri salona çalarken öteki yalnız **kulaklıkta** çalar. DJ sıradakini orada hazırlar; salon farkına varmadan geçer.",
+         "g": "djm-kurulum"
+        },
+        {
+         "b": "Hazırlamak iki iştir. Önce **hız**: iki parçanın BPM’i eşitlenir. Sonra **faz**: vuruşlar üst üste getirilir. İkisi tutmazsa salon bunu “ayak sesi” gibi duyar.",
+         "ses": "djkayma",
+         "a": {
+          "a": {
+           "k": "djadimlar",
+           "x": 240,
+           "y": 80,
+           "v": {
+            "kk": "x...x...x...x..."
+           },
+           "h": 44,
+           "t": "A"
+          },
+          "b": {
+           "k": "djadimlar",
+           "x": 240,
+           "y": 180,
+           "v": {
+            "kk": ".x....x....x...."
+           },
+           "h": 44,
+           "t": "B: hem hızı hem yeri başka"
+          }
+         }
+        },
+        {
+         "b": "Hızı bu sürgü değiştirir: **pitch**. Rakamlar yüzdedir. Pikapta hızla birlikte **ton** da değişir, bu yüzden büyük farklar sesi bozar.",
+         "g": "djm-pitch"
+        },
+        {
+         "b": "Faz için plak parmakla hafifçe **itilir** ya da yavaşlatılır. Hız eşitse bir kez itmek yeter. Hız eşit değilse sonsuza kadar iter durursun.",
+         "a": {
+          "p": {
+           "k": "djplak",
+           "x": 240,
+           "y": 130,
+           "w": 90,
+           "hiz": 3
+          },
+          "o": {
+           "k": "ok",
+           "x": 330,
+           "y": 60,
+           "x2": 372,
+           "y2": 110,
+           "c": "#b85a00",
+           "tx": 40,
+           "t": "ileri it"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "djesle",
+       "h": "Oturt",
+       "tur": [
+        {
+         "b": "A salonda, B kulaklığında. **Önce hız** sürgüsüyle BPM’leri eşitle, **sonra** iterek vuruşları sarı çizgide buluştur.",
+         "a": 124,
+         "c": 128,
+         "ex": "Dört BPM’lik fark yaklaşık yüzde üç. Kulak bu kadar ton değişimini çoğu parçada **fark etmez**."
+        },
+        {
+         "b": "Şimdi B daha **yavaş** bir parça.",
+         "a": 126,
+         "c": 122,
+         "ex": "Hız önce, faz sonra. Tersini yapan her düzeltmeyi iki kere yapar."
+        },
+        {
+         "b": "**Gözün kapalı.** Göstergeler yok. Ayak sesi hızlanıyorsa hızlar farklı; hep aynı aralıksa yalnız faz kaymış.",
+         "a": 124,
+         "c": 127,
+         "kor": 1,
+         "ex": "Bugünün çalarlarında **SYNC** düğmesi bunu bir saniyede yapar. Ama vuruşu yanlış okuduğunda seni kurtaran, kulağındır."
+        }
+       ],
+       "ex": "Bunun adı **beatmatch**. Gerçek öğrenme süresi günler değil haftalardır; her gün on dakika yeter."
+      },
+      {
+       "t": "tani",
+       "h": "Kulaklıktan rapor",
+       "tur": [
+        {
+         "b": "İki bas davul **üst üste başladı**. Yirmi saniye sonra ayak sesi gibi dağıldı. Neyi düzeltirsin?",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 130,
+           "y": 130,
+           "w": 70,
+           "t": "A",
+           "hiz": 3
+          },
+          "b": {
+           "k": "djplak",
+           "x": 350,
+           "y": 130,
+           "w": 70,
+           "t": "B",
+           "c": "#3fb6c9",
+           "hiz": 3.3
+          }
+         },
+         "o": [
+          "Hızı",
+          "Fazı",
+          "Sesin yüksekliğini"
+         ],
+         "ex": "Zamanla **artan** fark hız farkıdır. İtersen yirmi saniye daha kazanırsın, o kadar.",
+         "no": [
+          "",
+          "Faz baştan doğruydu.",
+          "Yükseklik vuruşun yerini değiştirmez."
+         ]
+        },
+        {
+         "b": "Baştan beri **hep aynı** aralıkla çift vuruş duyuyorsun: “ta-tak, ta-tak”. Değişmiyor.",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 130,
+           "y": 130,
+           "w": 70,
+           "t": "A",
+           "hiz": 3
+          },
+          "b": {
+           "k": "djplak",
+           "x": 350,
+           "y": 130,
+           "w": 70,
+           "t": "B",
+           "c": "#3fb6c9",
+           "hiz": 3
+          }
+         },
+         "o": [
+          "Fazı",
+          "Hızı",
+          "Hiçbirini"
+         ],
+         "ex": "Aralık sabitse hızlar **eşit**. Bir kez it, bitsin.",
+         "no": [
+          "",
+          "Hız farklı olsa aralık durmadan değişirdi.",
+          "Salon bu çift vuruşu duyar."
+         ]
+        },
+        {
+         "b": "Vuruşlar kusursuz ama alkışlar **ters** düşüyor: A’da alkış varken B’de yok.",
+         "a": {
+          "a": {
+           "k": "djadimlar",
+           "x": 240,
+           "y": 80,
+           "v": {
+            "al": "....x.......x..."
+           },
+           "h": 44,
+           "t": "A"
+          },
+          "b": {
+           "k": "djadimlar",
+           "x": 240,
+           "y": 180,
+           "v": {
+            "al": "x.......x......."
+           },
+           "h": 44,
+           "t": "B"
+          }
+         },
+         "o": [
+          "B bir vuruş kaymış",
+          "B çok hızlı çalıyor",
+          "B’nin tonu yanlış"
+         ],
+         "ex": "Vuruş tuttu ama **“bir”** tutmadı. B’yi 1. vuruşta başlatman gerekirdi. Sıradaki dersin konusu bu.",
+         "no": [
+          "",
+          "Hız farkında vuruşlar da dağılırdı.",
+          "Ton vuruşun yerini etkilemez."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "SYNC düğmesi hızı ve fazı kendisi eşitliyor. DJ’e ne kalıyor?",
+       "o": [
+        "Hangi parçanın, ne zaman gireceği",
+        "Yalnız ışıkları yönetmek",
+        "Hoparlörlerin fişini takmak"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Beatmatch dilbilgisidir. İnsanların hatırladığı, **ne söylediğindir**."
+      }
+     ]
+    },
+    {
+     "id": "gecis",
+     "title": "Görünmez geçiş",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Müzik cümleyle konuşur",
+       "beats": [
+        {
+         "b": "Dört vuruş bir ölçü, sekiz ölçü bir **cümle**: 32 vuruş. Dans müziğinde yeni bir şey neredeyse hep yeni cümlenin **ilk vuruşunda** olur. Saymayı bilen geleceği bilir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 75,
+           "y": 110,
+           "w": 90,
+           "h": 70,
+           "t": "1–8",
+           "c": "#8db7da",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 185,
+           "y": 110,
+           "w": 90,
+           "h": 70,
+           "t": "9–16",
+           "c": "#a9c9e3",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 295,
+           "y": 110,
+           "w": 90,
+           "h": 70,
+           "t": "17–24",
+           "c": "#cfdfec",
+           "z1": 17
+          },
+          "d": {
+           "k": "kutu",
+           "x": 405,
+           "y": 110,
+           "w": 90,
+           "h": 70,
+           "t": "25–32",
+           "c": "#f0b48a",
+           "z1": 17
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 190,
+           "t": "ölçüler: her kutu bir cümle",
+           "z1": 18,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Plağa yandan bak: koyu ve parlak **halkalar** var. Dolu yerler ile seyrek yerler oluğun biçimini değiştirir. DJ’ler break’i böyle **gözle** bulur.",
+         "g": "djm-plak"
+        },
+        {
+         "b": "Çoğu dans parçasının başında ve sonunda yalnız **davul** vardır. Bestecinin DJ’e bıraktığı koridordur: iki parça orada üst üste biner.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 80,
+           "y": 80,
+           "w": 110,
+           "h": 54,
+           "t": "davul",
+           "c": "#cfdfec",
+           "z1": 17
+          },
+          "a2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 200,
+           "h": 54,
+           "t": "melodi",
+           "c": "#8db7da",
+           "z1": 17
+          },
+          "a3": {
+           "k": "kutu",
+           "x": 400,
+           "y": 80,
+           "w": 110,
+           "h": 54,
+           "t": "davul",
+           "c": "#cfdfec",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 400,
+           "y": 180,
+           "w": 110,
+           "h": 54,
+           "t": "davul",
+           "c": "#f6d3bb",
+           "z1": 17
+          },
+          "o": {
+           "k": "ok",
+           "x": 400,
+           "y": 110,
+           "x2": 400,
+           "y2": 150,
+           "c": "#b85a00"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 200,
+           "y": 186,
+           "t": "B burada girer",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bir salonda bir bas",
+       "beats": [
+        {
+         "b": "Mikserde her kanalın üç düğmesi var: **tiz, orta, bas**. İki parçanın tizleri birlikte yaşar. İki **bas** yaşayamaz: birbirini boğar, ses çamura döner.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 60,
+           "w": 120,
+           "h": 46,
+           "t": "tiz",
+           "c": "#d9f0dd",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 120,
+           "y": 125,
+           "w": 120,
+           "h": 46,
+           "t": "orta",
+           "c": "#fdf0cf",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 120,
+           "y": 190,
+           "w": 120,
+           "h": 46,
+           "t": "bas",
+           "c": "#f0cfc8",
+           "z1": 17
+          },
+          "a2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 60,
+           "w": 120,
+           "h": 46,
+           "t": "tiz",
+           "c": "#d9f0dd",
+           "z1": 17
+          },
+          "b2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 125,
+           "w": 120,
+           "h": 46,
+           "t": "orta",
+           "c": "#fdf0cf",
+           "z1": 17
+          },
+          "c2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 190,
+           "w": 120,
+           "h": 46,
+           "t": "bas",
+           "c": "#f0cfc8",
+           "z1": 17
+          },
+          "x": {
+           "k": "carpi",
+           "x": 235,
+           "y": 190,
+           "w": 18
+          },
+          "t": {
+           "k": "tik",
+           "x": 235,
+           "y": 60,
+           "w": 16
+          }
+         }
+        },
+        {
+         "b": "Çözüm **bas değiş tokuşu**: yeni parça bası kapalı girer. Cümle başında eskisinin bası kapanır, yenisininki **aynı anda** açılır. Pist bunu taze bir güç gibi hisseder.",
+         "a": {
+          "c2": {
+           "t": "bas: kapalı",
+           "c": "#e2d8c4"
+          },
+          "x": null,
+          "o": {
+           "k": "ok",
+           "x": 185,
+           "y": 190,
+           "x2": 285,
+           "y2": 190,
+           "c": "#b85a00",
+           "t": "değiş"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "djgecis",
+       "h": "Canlı geçiş",
+       "b": "46 saniyen var. B’nin basını **kapat**, 2. bloğun başında B’yi **başlat**, 3. bloğun başında basları **değiştir**, sonra A’yı kapat.",
+       "ex": "Bütün iş dört düğmeye basmaktı; zor olan **ne zaman**. Yeni başlayanların çoğu erken basar. Cümleyi bekleyen, on yıldır çalıyor gibi duyulur."
+      },
+      {
+       "t": "tani",
+       "h": "Kulağın ne diyor?",
+       "tur": [
+        {
+         "b": "İki parçanın akorlarını dinle. Birlikte **çalınabilir mi**?",
+         "ses": "djuyum",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 130,
+           "y": 130,
+           "w": 70,
+           "t": "8A"
+          },
+          "b": {
+           "k": "djplak",
+           "x": 350,
+           "y": 130,
+           "w": 70,
+           "c": "#3fb6c9",
+           "t": "9A"
+          }
+         },
+         "o": [
+          "Evet, tonları akraba",
+          "Hayır, sesler çatışıyor"
+         ],
+         "ex": "DJ’ler tonları saat kadranı gibi numaralar: 1’den 12’ye, A ya da B. **Komşu sayı** ya da aynı sayının öteki harfi uyar.",
+         "no": [
+          "",
+          "Yeniden dinle: pürüz ya da titreme var mı?"
+         ]
+        },
+        {
+         "b": "Ya bu ikisi?",
+         "ses": "djcatis",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 130,
+           "y": 130,
+           "w": 70,
+           "t": "8A"
+          },
+          "b": {
+           "k": "djplak",
+           "x": 350,
+           "y": 130,
+           "w": 70,
+           "c": "#c8372d",
+           "t": "3A"
+          }
+         },
+         "o": [
+          "Hayır, sesler çatışıyor",
+          "Evet, tonları akraba"
+         ],
+         "ex": "Yarım ses arayla iki akor birbirine sürter. Yalnız **davul** çalan yerlerde geçersen ton hiç sorun olmaz.",
+         "no": [
+          "",
+          "Yeniden dinle: notalar birbirini iter gibi mi?"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Yeni parçanın vokali, eskisinin vokaliyle aynı anda başladı. Kural olarak ne yanlış?",
+       "o": [
+        "İki ön plan yarışıyor",
+        "İki vokal daima yanlış tondadır",
+        "Vokalli parça hiç çalınmaz"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Bas için geçerli olan söz için de geçerli: aynı anda **bir** kişi konuşur. Vokali, ötekinin çalgısal bölümüne denk getir."
+      }
+     ]
+    },
+    {
+     "id": "pist",
+     "title": "Pisti okumak",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Gece bir hikâyedir",
+       "beats": [
+        {
+         "b": "Yeni başlayan en iyi on parçasını **ilk yarım saatte** çalar. Gerisi iniş olur. Oysa gecenin bir eğrisi var: ısın, yüksel, doruk, bırak.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 50,
+           "y": 210,
+           "x2": 160,
+           "y2": 180,
+           "w": 6,
+           "c": "#2f6fa3"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 160,
+           "y": 180,
+           "x2": 310,
+           "y2": 70,
+           "w": 6,
+           "c": "#2f6fa3"
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 310,
+           "y": 70,
+           "x2": 370,
+           "y2": 80,
+           "w": 6,
+           "c": "#b85a00"
+          },
+          "d": {
+           "k": "cizgi",
+           "x": 370,
+           "y": 80,
+           "x2": 440,
+           "y2": 170,
+           "w": 6,
+           "c": "#2f6fa3"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 90,
+           "y": 240,
+           "t": "22.00",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 340,
+           "y": 240,
+           "t": "01.00",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 340,
+           "y": 50,
+           "t": "doruk",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "İlk saatte iş, insanları dans ettirmek değil, **içeri sokup rahatlatmaktır**. Bara, sohbete yer bırakan DJ, bir sonrakine sıcak bir salon verir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3a2f55"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#241c38"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5a7a9a"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 190,
+           "y": 238,
+           "s": 1.25,
+           "c": "#9a5a7a",
+           "kad": 1
+          },
+          "c": {
+           "k": "kisi",
+           "x": 350,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen",
+           "tc": "#fff"
+          },
+          "p": {
+           "k": "djplak",
+           "x": 420,
+           "y": 200,
+           "w": 30
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "djset",
+       "h": "Beş saatlik gece",
+       "b": "Kutunda dokuz parça var. Beş anın her birine **bir** parça seç.",
+       "saat": [
+        {
+         "ad": "22.00",
+         "en": 2,
+         "pist": "sohbet ediyor, ayaklar kıpırdıyor"
+        },
+        {
+         "ad": "23.00",
+         "en": 3,
+         "pist": "ilk dansçılar ortada"
+        },
+        {
+         "ad": "00.00",
+         "en": 4,
+         "pist": "doldu"
+        },
+        {
+         "ad": "01.00",
+         "en": 5,
+         "pist": "eller havada"
+        },
+        {
+         "ad": "02.00",
+         "en": 3,
+         "pist": "gülümseyerek yavaşlıyor"
+        }
+       ],
+       "sandik": [
+        {
+         "n": "Kadife",
+         "bpm": 118,
+         "ton": "7A",
+         "en": 2
+        },
+        {
+         "n": "Ay Işığı",
+         "bpm": 104,
+         "ton": "2B",
+         "en": 2
+        },
+        {
+         "n": "Merdiven",
+         "bpm": 121,
+         "ton": "8A",
+         "en": 3
+        },
+        {
+         "n": "Limon",
+         "bpm": 122,
+         "ton": "1B",
+         "en": 3
+        },
+        {
+         "n": "Cam Tavan",
+         "bpm": 125,
+         "ton": "9A",
+         "en": 4
+        },
+        {
+         "n": "Kırmızı Hat",
+         "bpm": 140,
+         "ton": "9A",
+         "en": 4
+        },
+        {
+         "n": "Fırtına",
+         "bpm": 128,
+         "ton": "9B",
+         "en": 5
+        },
+        {
+         "n": "Çelik",
+         "bpm": 130,
+         "ton": "3A",
+         "en": 5
+        },
+        {
+         "n": "Sabah Vapuru",
+         "bpm": 122,
+         "ton": "9A",
+         "en": 3
+        }
+       ],
+       "ex": "Üç süzgeçten geçirdin: **enerji, hız, ton**. Son söz yine pistindir. Plan bir haritadır; insanlar başka yere giderse haritayı bırak."
+      },
+      {
+       "t": "karar",
+       "h": "Pist boşaldı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "00.20",
+         "b": "Çok sevdiğin **bilinmedik** bir parçaya geçtin. Pistin yarısı bara yürüdü.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3a2f55"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#241c38"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen",
+           "tc": "#fff"
+          },
+          "p": {
+           "k": "djplak",
+           "x": 190,
+           "y": 200,
+           "w": 30
+          },
+          "h": {
+           "k": "kalabalik",
+           "x": 360,
+           "y": 238,
+           "n": 5,
+           "w": 24
+          }
+         },
+         "o": [
+          [
+           "Cümle bitince tanıdık bir ritme dönerim",
+           "Kesmedin, bekledin. İki dakikada yarısı geri geldi."
+          ],
+          [
+           "Hemen parçayı keserim",
+           "Ani sessizlik kalanları da durdurdu. İnsanlar **sana** baktı. Tanıdık bir parçayla toparladın."
+          ]
+         ]
+        },
+        {
+         "z": "00.45",
+         "b": "Biri kabine geldi, telefonunu uzatıyor: “**Bunu çalsana!**” Yavaş bir pop şarkısı.",
+         "a": {
+          "h": {
+           "n": 10,
+           "x": 375,
+           "w": 17
+          },
+          "m": {
+           "k": "kisi",
+           "x": 260,
+           "y": 238,
+           "s": 1.25,
+           "c": "#d98ac0",
+           "kad": 1,
+           "el": 1,
+           "t": "istek",
+           "tc": "#fff"
+          }
+         },
+         "o": [
+          [
+           "Gülümser, “bakarım” derim, akışı sürdürürüm",
+           "Kimseyi kırmadın. Gecenin sonunda, yavaşlarken gerçekten çaldın."
+          ],
+          [
+           "Hemen çalarım",
+           "Bir kişi mutlu, altmış kişi durdu."
+          ]
+         ]
+        },
+        {
+         "z": "02.00",
+         "b": "Mekân sahibi: “Bir saat **daha** çal, para aynı.”",
+         "a": {
+          "m": {
+           "k": "kisi",
+           "x": 260,
+           "y": 238,
+           "s": 1.25,
+           "c": "#3a4a6a",
+           "ceket": 1,
+           "t": "sahibi",
+           "tc": "#fff"
+          },
+          "h": null
+         },
+         "o": [
+          [
+           "Önce saatlik ücreti konuşuruz",
+           "“Tamam, yarısı kadar ekleyelim.” Baştan **yazılı** olsaydı bu konuşma hiç olmazdı.",
+           "son",
+           "İş"
+          ],
+          [
+           "Bu seferlik olsun, çalarım",
+           "Ertesi hafta da “geçen sefer çalmıştın” dedi.",
+           "son",
+           "Gelenek"
+          ]
+         ]
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "mcq",
+       "q": "Senden önceki DJ salonu coşkulu bir dorukta bıraktı, sen başlıyorsun. İlk parça?",
+       "o": [
+        "Enerjisi yakın, hızı uyan bir parça",
+        "En sakin ısınma parçan",
+        "Salondaki herkesi şaşırtacak bambaşka bir hız"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Devraldığın hikâyenin **ortasındasın**. İlk işin güven vermek; kendi yönüne birkaç parça sonra dönersin."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Başla",
+   "desc": "Ekipman, kulak, ilk kayıt.",
+   "lessons": [
+    {
+     "id": "basla",
+     "title": "Kendi odandan başla",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ne almalı?",
+       "beats": [
+        {
+         "b": "Başlamak için pikap şart değil. Bilgisayar ya da telefon, ücretsiz bir DJ programı, sonra ikinci el küçük bir **kontrolcü**. Asıl gerekli olan, iyi kapanan bir **kulaklık**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 100,
+           "y": 110,
+           "w": 130,
+           "h": 90,
+           "t": "1\nprogram",
+           "c": "#d9f0dd",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 130,
+           "h": 90,
+           "t": "2\nkulaklık",
+           "c": "#fdf0cf",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 380,
+           "y": 110,
+           "w": 130,
+           "h": 90,
+           "t": "3\nkontrolcü",
+           "c": "#cfe6f5",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "Üretmek istiyorsan yol ayrı: önceleri böyle bir **sampler** gerekirdi. Bugün aynı işi bilgisayarda **DAW** denen müzik programları yapıyor; ücretsiz olanları var.",
+         "g": "djm-mpc"
+        },
+        {
+         "b": "İlk ay yalnız **on parça** ile çalış. Her birinin cümlelerini, break’ini, sonunu ezbere bil. Bin parçalık bir klasörü tanımayan, onunla bir şey anlatamaz.",
+         "a": {
+          "a": {
+           "k": "djplak",
+           "x": 160,
+           "y": 120,
+           "w": 70,
+           "t": "10 parça: tanıyorsun"
+          },
+          "b": {
+           "k": "djplak",
+           "x": 350,
+           "y": 120,
+           "w": 40,
+           "c": "#8a919e",
+           "t": "1000 parça: ?"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kulağın yedeği yok",
+       "beats": [
+        {
+         "b": "85 desibelde sekiz saat, **100 desibelde on beş dakika**. Her üç desibelde güvenli süre yarıya iner. Kulüpler çoğu zaman 100 dolayındadır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 210,
+           "h": 150,
+           "w": 60,
+           "c": "#5f9f68",
+           "t": "85 dB",
+           "d": "8 saat"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 210,
+           "h": 75,
+           "w": 60,
+           "c": "#d9a62c",
+           "t": "88 dB",
+           "d": "4 saat"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 210,
+           "h": 20,
+           "w": 60,
+           "c": "#d9791e",
+           "t": "94 dB",
+           "d": "1 saat"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 420,
+           "y": 210,
+           "h": 6,
+           "w": 60,
+           "c": "#c8372d",
+           "t": "100 dB",
+           "d": "15 dk"
+          }
+         }
+        },
+        {
+         "b": "Çıkışta kulağın **çınlıyorsa** sınırı geçmişsindir. İç kulaktaki tüy hücreleri yenilenmez. Müzisyen tıpası sesi boğmaz, yalnız kısar; bir geceye iki kahve parası.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3a2f55"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#241c38"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen",
+           "tc": "#fff"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 150,
+           "y": 60,
+           "t": "zzzz…",
+           "z1": 26,
+           "c": "#ffd257"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 340,
+           "y": 130,
+           "w": 200,
+           "h": 90,
+           "t": "tıpa: −15 dB\nsüre: 32 kat",
+           "c": "#d9f0dd",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "İlk kayıt",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Pazar",
+         "b": "Yarım saatlik ilk setini kaydettin. Dinledin: üç geçiş **kötü**.",
+         "a": {
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen",
+           "tc": "#1d1d22"
+          },
+          "b": {
+           "k": "belge",
+           "x": 330,
+           "y": 130,
+           "w": 120,
+           "h": 140,
+           "t": "set 1"
+          }
+         },
+         "o": [
+          [
+           "Geçişleri not alır, yalnız onları çalışırım",
+           "Bir hafta sonra aynı üç geçiş temizdi. Kayıt, en dürüst öğretmendir."
+          ],
+          [
+           "Siler, bütün seti baştan çalarım",
+           "İkinci kayıtta aynı üç yerde yine takıldın. Bu kez **not aldın**."
+          ]
+         ]
+        },
+        {
+         "z": "İki ay sonra",
+         "b": "Seti internete koyacaksın. Parçalar **başkalarının**.",
+         "a": {
+          "b": {
+           "t": "set 9"
+          }
+         },
+         "o": [
+          [
+           "Hakları gözeten bir platforma koyar, liste yazarım",
+           "Bir yapımcı adını listede görüp teşekkür etti, yeni parçasını yolladı.",
+           "son",
+           "Çevre"
+          ],
+          [
+           "“Hepsi benim” diye koyarım",
+           "Kayıt iki günde kaldırıldı. Küçük çevrede adın böyle duyuldu.",
+           "son",
+           "Kısa yol"
+          ]
+         ]
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "mcq",
+       "q": "Kulüpte 100 desibel var, 15 desibel kesen tıpa taktın. Güvenli süren ne olur?",
+       "o": [
+        "Sekiz saat",
+        "Otuz dakika",
+        "Bir buçuk saat"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "100 − 15 = **85 dB**. Beş kere üç desibel azalttın; süre beş kez ikiye katlandı: 15 dakikadan 8 saate."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
