@@ -1,0 +1,2080 @@
+{
+ "id": "mimari-oku",
+ "title": "Mimariyi oku",
+ "sub": "Boşluğu neyle geçersin, duvarı nasıl cama çevirirsin, saçak kaç metre olmalı, deprem hangi katı arar? Dene, yıkılsın, yeniden kur. Sonra sokağına başka gözle bak.",
+ "cat": "kultur",
+ "icon": "🏛️",
+ "theme": "mavi",
+ "hero": "mimari",
+ "flag": true,
+ "review": [
+  {
+   "k": "Taş neyi sever?",
+   "v": "Ezilmeyi. Çekilince çatlar; bu yüzden uzun taş kiriş olmaz."
+  },
+  {
+   "k": "Kemerin bedeli",
+   "v": "Yanlara iter; destek ister."
+  },
+  {
+   "k": "Uçan payanda",
+   "v": "İtmeyi dışarıdaki ayağa taşır, duvar cam olabilir."
+  },
+  {
+   "k": "Pandantif",
+   "v": "Kare mekânı yuvarlak kubbeye bağlayan köşe üçgeni."
+  },
+  {
+   "k": "Yarım kubbe ne yapar?",
+   "v": "Ana kubbenin itmesini karşılayıp aşağı indirir."
+  },
+  {
+   "k": "Güney penceresi",
+   "v": "Saçakla yönetilir: yaz güneşi yüksek, kış güneşi alçak."
+  },
+  {
+   "k": "Batı penceresi",
+   "v": "Saçak yetmez; dış panjur ya da ağaç gerekir."
+  },
+  {
+   "k": "Yumuşak kat",
+   "v": "Üstündekilerden zayıf kat, çoğu zaman dükkânlı zemin. Deprem işi ona yükler."
+  },
+  {
+   "k": "Perde duvar",
+   "v": "Yan kuvveti tutar. İki yönde, karşılıklı ve temelden çatıya kesintisiz."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Taşımak",
+   "desc": "Kiriş, kemer, payanda, kubbe.",
+   "lessons": [
+    {
+     "id": "yuk",
+     "title": "Yük nereye gidiyor?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir binaya bakmak",
+       "beats": [
+        {
+         "b": "Her gün yüzlerce binanın önünden geçiyorsun. Her biri iki soruya verilmiş bir **cevap**: bu ağırlık yere nasıl inecek ve içeri ışık nasıl girecek? Bu kurs o cevapları okutuyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrkat",
+           "x": 110,
+           "y": 238,
+           "s": 0.85
+          },
+          "b": {
+           "k": "mrkubbe",
+           "x": 350,
+           "y": 238,
+           "s": 0.72
+          },
+          "k": {
+           "k": "kisi",
+           "x": 225,
+           "y": 238,
+           "s": 0.75,
+           "c": "#5b6b8c"
+          }
+         }
+        },
+        {
+         "b": "En eski çözüm: iki dikme, üstüne bir taş. Taş **ezilmeye** çok dayanır, **çekilmeye** hiç. Uzun bir taş kirişin alt yüzü çekilir ve çatlar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 180,
+           "w": 34,
+           "h": 116,
+           "c": "#c9b892"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 180,
+           "w": 34,
+           "h": 116,
+           "c": "#c9b892"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 240,
+           "y": 108,
+           "w": 290,
+           "h": 28,
+           "c": "#d8c9a8",
+           "t": "taş kiriş",
+           "z1": 15
+          },
+          "y": {
+           "k": "ok",
+           "x": 240,
+           "y": 40,
+           "x2": 240,
+           "y2": 90,
+           "c": "#b5302a",
+           "tx": 34,
+           "t": "yük"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "alt yüz çekiliyor: çatlak",
+           "z1": 16,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bu yüzden **Parthenon’un** sütunları bu kadar sık. Süs için değil: araları açılsa üstlerindeki mermer kırılırdı. Tapınağın içi de bir sütun ormanıydı.",
+         "g": "mim-parthenon"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sütunun kimliği",
+       "beats": [
+        {
+         "b": "Sütun başlığı bir imzadır. **Dor**: düz, sade bir yastık; altında kaide yok. **İyon**: iki kıvrım, koç boynuzu gibi. **Korint**: yaprak demeti.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrsutun",
+           "x": 100,
+           "y": 238,
+           "d": "dor",
+           "t": "Dor",
+           "h": 170,
+           "w": 46
+          },
+          "b": {
+           "k": "mrsutun",
+           "x": 240,
+           "y": 238,
+           "d": "iyon",
+           "t": "İyon",
+           "h": 170,
+           "w": 46
+          },
+          "c": {
+           "k": "mrsutun",
+           "x": 380,
+           "y": 238,
+           "d": "korint",
+           "t": "Korint",
+           "h": 170,
+           "w": 46
+          }
+         }
+        },
+        {
+         "b": "Bankaların, mahkemelerin, eski okulların kapısında yine onları görürsün. Çoğu orada **yük taşımaz**; “biz köklü ve ciddiyiz” der. Mimaride alıntı böyle yapılır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "b": {
+           "k": "banka",
+           "x": 240,
+           "y": 238,
+           "s": 2,
+           "ad": "BANKA"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mraciklik",
+       "h": "Bu boşluğu neyle geçersin?",
+       "tur": [
+        {
+         "b": "Antik bir tapınak. İki sütun arası **4 metre**. Elinde taş ve taş ustaları var.",
+         "m": 4,
+         "var": [
+          "lento",
+          "kemer"
+         ],
+         "ex": "Kısa mesafede tek parça taş yeter. Yunan tapınağının bütün oranları bu **4–5 metrelik** sınırdan çıkar."
+        },
+        {
+         "b": "Bir dere, **18 metre**. Köye taş köprü yapılacak.",
+         "m": 18,
+         "var": [
+          "lento",
+          "ahsap",
+          "kemer"
+         ],
+         "ex": "Kemerde her taş yanındakine **yaslanır**: hiçbiri çekilmez, hepsi ezilir. Taşın sevdiği iş. Ortadaki son taşın adı **kilit taşı**."
+        },
+        {
+         "b": "Okul sınıfı, **7 metre**. Üstünde bir kat daha var; tavan düz olacak ve **yangına** dayanacak.",
+         "m": 7,
+         "var": [
+          "ahsap",
+          "beton",
+          "kemer",
+          "makas"
+         ],
+         "ret": {
+          "ahsap": "Yangında ahşap kiriş yanar; okulda buna izin verilmez.",
+          "kemer": "Kemer yükselir; üstüne düz bir kat koymak zorlaşır."
+         },
+         "ex": "Betonun içindeki **demir**, alt yüzdeki çekmeyi üstlenir: beton ezilmeyi, demir çekilmeyi taşır. Bugünün apartmanı bu ortaklıktır."
+        },
+        {
+         "b": "Spor salonu, **45 metre**. Seyircinin önünde tek bir sütun olmayacak.",
+         "m": 45,
+         "var": [
+          "beton",
+          "kemer",
+          "makas"
+         ],
+         "ex": "**Makas** üçgenlerden kurulur; üçgen biçim değiştiremez. Az malzeme, uzun boşluk: köprüler, garlar, hangarlar."
+        }
+       ],
+       "ex": "Bir yapının **açıklığına** bakınca hangi malzemeye ve çağa ait olduğunu tahmin edebilirsin. Sınırları öğretmek için yuvarladık."
+      },
+      {
+       "t": "mcq",
+       "q": "Eski bir hanın 4 metrelik odalarında tavan ahşap, 9 metrelik avlu girişinde kemer var. Neden aynı değil?",
+       "o": [
+        "Ahşap kiriş 9 metrede sarkardı",
+        "Kemer daha ucuz olduğu için",
+        "Girişler hep yuvarlak yapılırdı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Usta her boşluk için ona **yeten** en kolay çözümü seçmiş. Aynı binada iki sistem görürsen açıklıkları karşılaştır."
+      }
+     ]
+    },
+    {
+     "id": "isik",
+     "title": "Duvarı eritmek",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kemer iter",
+       "beats": [
+        {
+         "b": "Kemerin bir bedeli var. Taşlar yalnız aşağı değil, **yanlara** da iter. Yanında onu tutacak bir şey yoksa ayaklar açılır, kemer çöker.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrkemer",
+           "x": 240,
+           "y": 238,
+           "w": 170,
+           "h": 90,
+           "itme": 1
+          }
+         }
+        },
+        {
+         "b": "Kemeri derinlemesine uzatırsan **tonoz** olur: taştan bir tünel. Şimdi itme bütün duvar boyunca. İlk çözüm: duvarı **iki üç metre** kalın yap, pencereyi küçük tut.",
+         "a": {
+          "a": {
+           "itme": 0,
+           "catla": 0
+          },
+          "b": {
+           "k": "kutu",
+           "x": 76,
+           "y": 60,
+           "w": 130,
+           "h": 44,
+           "t": "kalın duvar",
+           "c": "#d8c9a8",
+           "z1": 16
+          },
+          "c": {
+           "k": "kutu",
+           "x": 404,
+           "y": 60,
+           "w": 130,
+           "h": 44,
+           "t": "küçük pencere",
+           "c": "#cfe0ec",
+           "z1": 16
+          }
+         }
+        },
+        {
+         "b": "1140’larda Paris yakınlarında **Saint-Denis** kilisesini yenileyen başrahip Suger başka bir şey istiyordu: Tanrı’yı ışıkla anlatmak. Bunun için duvarın **yok olması** gerekiyordu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a4a3a",
+           "t": "Suger"
+          },
+          "p": {
+           "k": "kutu",
+           "x": 330,
+           "y": 140,
+           "w": 90,
+           "h": 170,
+           "c": "#8a4fb0",
+           "cc": "#4a3222"
+          },
+          "i": {
+           "k": "cizgi",
+           "x": 330,
+           "y": 140,
+           "x2": 170,
+           "y2": 236,
+           "c": "#ffe08a",
+           "w": 26
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mrpayanda",
+       "h": "İskeleyi sök, ayakta kalsın",
+       "tur": [
+        {
+         "ad": "1080 · Romanesk",
+         "b": "Tonoz 20 metrede duvara **yandan** basıyor. Dışarıdan destek henüz bilinmiyor. Yalnız duvar kalınlığını seç.",
+         "pencere": 10,
+         "payanda": 0,
+         "ex": "**Romanesk**: kalın duvar, küçük yuvarlak pencere, loş içeri. Kale gibi görünmesi zevk değil, mecburiyet."
+        },
+        {
+         "ad": "1200 · Gotik",
+         "b": "Bu kez duvarın en az **%60’ı** pencere olacak. Yeni bir aracın var: duvara dışarıdan yaslanan yarım kemer.",
+         "pencere": 60,
+         "payanda": 1,
+         "ex": "**Uçan payanda** itmeyi havadan alıp dışarıdaki ayağa indirir. Duvar artık taşımıyor; **cam** olabilir."
+        }
+       ],
+       "ex": "Gotik kilisenin dışındaki o örümcek ağı süs değil, içerideki ışığın **faturasıdır**."
+      },
+      {
+       "t": "anlat",
+       "h": "Sivri olmanın sırrı",
+       "beats": [
+        {
+         "b": "Paris’te **Notre-Dame’ın** arkası. Duvara kol gibi uzanan taş yaylar uçan payandalar. Kolların bastığı ayakların tepesine de ağırlık konur; itmeyi aşağıya büker.",
+         "g": "mim-payanda"
+        },
+        {
+         "b": "Yarım daire kemerin yüksekliği enine bağlıdır. **Sivri kemerde** değildir: dar da olsa geniş de olsa aynı yüksekliğe çıkabilir. Üstelik yana daha **az** iter. Sivri kemer İslam mimarisinde çok daha eskidir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrkemer",
+           "x": 130,
+           "y": 238,
+           "w": 130,
+           "h": 70,
+           "t": "yarım daire"
+          },
+          "b1": {
+           "k": "cizgi",
+           "x": 290,
+           "y": 238,
+           "x2": 290,
+           "y2": 130,
+           "w": 16,
+           "c": "#cbb98f"
+          },
+          "b2": {
+           "k": "cizgi",
+           "x": 290,
+           "y": 130,
+           "x2": 350,
+           "y2": 50,
+           "w": 16,
+           "c": "#cbb98f"
+          },
+          "b3": {
+           "k": "cizgi",
+           "x": 350,
+           "y": 50,
+           "x2": 410,
+           "y2": 130,
+           "w": 16,
+           "c": "#cbb98f"
+          },
+          "b4": {
+           "k": "cizgi",
+           "x": 410,
+           "y": 130,
+           "x2": 410,
+           "y2": 238,
+           "w": 16,
+           "c": "#cbb98f"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 350,
+           "y": 257,
+           "t": "sivri",
+           "z1": 15,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yükseklik yarışı **Beauvais’de** bitti. 48 metrelik tonoz 1284’te kısmen çöktü. Onardılar, 1569’da 153 metrelik bir kule eklediler; dört yıl sonra o da yıkıldı.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 215,
+           "h": 95,
+           "w": 60,
+           "c": "#c9b892",
+           "t": "Romanesk",
+           "d": "18 m"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 215,
+           "h": 130,
+           "w": 60,
+           "c": "#d9a62c",
+           "t": "Chartres",
+           "d": "37 m"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 390,
+           "y": 215,
+           "h": 168,
+           "w": 60,
+           "c": "#c8372d",
+           "t": "Beauvais",
+           "d": "48 m"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Beauvais** bugün hâlâ yarım: yalnız ön yarısı var, uzun gövdesi hiç yapılmadı. Yine de içinde, Gotik dünyanın en yüksek tonozu duruyor.",
+         "g": "mim-beauvais"
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bir kilisenin duvarları incecik ve cam dolu, ama dışında hiç payanda yok. En akla yakın açıklama?",
+       "o": [
+        "İçinde çelik iskelet var",
+        "Camlar yükü taşıyor",
+        "Ortaçağ ustaları büyü yaptı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "19. yüzyılda birçok “Gotik” kilise **demir** iskeletle yapıldı. İstanbul Balat’taki Sveti Stefan Kilisesi’nin duvarları bile **dökme demir**."
+      }
+     ]
+    },
+    {
+     "id": "kubbe",
+     "title": "Göğü taşımak",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yuvarlak dam, kare oda",
+       "beats": [
+        {
+         "b": "Roma’da **Pantheon**, 125 dolayları. 43 metrelik beton kubbe, neredeyse iki bin yıldır donatısız dünyanın en büyüğü. Tepedeki delik hem **ışık** hem hafiflik. Yağmur yağar, zemindeki deliklerden akar.",
+         "g": "mim-pantheon"
+        },
+        {
+         "b": "Pantheon’un altı da **yuvarlak**. Peki oda kare ise? Kare ile dairenin arasında dört köşe boş kalır. Mimarlık tarihinin en güzel bilmecelerinden biri budur.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 190,
+           "h": 190,
+           "c": "#f2e4c4"
+          },
+          "b": {
+           "k": "halka",
+           "x": 240,
+           "y": 130,
+           "w": 94,
+           "h": 7,
+           "c": "#2f6fa3"
+          },
+          "c1": {
+           "k": "yazi",
+           "x": 160,
+           "y": 56,
+           "t": "?",
+           "z1": 26,
+           "c": "#b5302a"
+          },
+          "c2": {
+           "k": "yazi",
+           "x": 320,
+           "y": 56,
+           "t": "?",
+           "z1": 26,
+           "c": "#b5302a"
+          },
+          "c3": {
+           "k": "yazi",
+           "x": 160,
+           "y": 216,
+           "t": "?",
+           "z1": 26,
+           "c": "#b5302a"
+          },
+          "c4": {
+           "k": "yazi",
+           "x": 320,
+           "y": 216,
+           "t": "?",
+           "z1": 26,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çözüm: köşelere küre parçasından dört üçgen. Resimde **sarı** olanlar. Adı **pandantif**: yükü daireden alıp dört ayağa indirir.",
+         "g": "mim-pandantif"
+        },
+        {
+         "b": "**Ayasofya**, 537 (resim 1852’den). Pandantifli kubbe burada ilk kez bu boyda denendi. Yirmi yıl sonra depremde kubbenin bir bölümü çöktü; yenisini daha **yüksek**, yani yana daha az iten biçimde yaptılar.",
+         "g": "mim-aya"
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Kubbeyi kim tutuyor?",
+       "a": {
+        "zf": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#e4edf2"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 238,
+         "z": -8,
+         "c": "#b8a888"
+        },
+        "m": {
+         "k": "mrkubbe",
+         "x": 240,
+         "y": 238,
+         "yar": 1,
+         "itme": 1
+        }
+       },
+       "yer": {
+        "a": [
+         240,
+         45,
+         "Ana kubbe",
+         34
+        ],
+        "y": [
+         135,
+         115,
+         "Yarım kubbe",
+         34
+        ],
+        "p": [
+         240,
+         93,
+         "Pencere halkası",
+         30
+        ],
+        "f": [
+         159,
+         190,
+         "Fil ayağı",
+         34
+        ]
+       },
+       "d": [
+        {
+         "b": "Kubbe yanlara itiyor. Bu itmeyi **karşılayan** parçaya dokun.",
+         "hedef": "y",
+         "ok": "**Yarım kubbe** ana kubbeye yaslanır, itmeyi daha alçağa taşır. Sonra küçük kubbeler, sonra dış duvar: ağırlık basamak basamak iner."
+        },
+        {
+         "b": "Bütün ağırlığı sonunda **yere** indiren parçaya dokun.",
+         "hedef": "f",
+         "ok": "**Fil ayağı**: kubbeyi taşıyan dev paye. Süleymaniye’de dört, Selimiye’de sekiz tane. Kalınlığını kubbe belirler."
+        },
+        {
+         "b": "Kubbeyi **havada asılı** gösteren parçaya dokun.",
+         "hedef": "p",
+         "ok": "Kubbenin eteğindeki **pencere** halkası. Işık taşıyıcının dibinden girince, kubbe hiçbir yere değmiyormuş gibi durur. Ayasofya’nın bulduğu numara."
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "anlat",
+       "h": "Sinan’ın üç denemesi",
+       "beats": [
+        {
+         "b": "**Süleymaniye**, 1557. Sinan, Ayasofya’nın şemasını aldı ve düzeltti: yan mekânlar ortadan kopuk değil, tek bir **ferah** hacim. Kendi deyişiyle “kalfalık” eseri.",
+         "g": "mim-suleymaniye"
+        },
+        {
+         "b": "**Selimiye**, Edirne, 1575: “ustalık” eseri. Sekiz ayağı duvara yaklaştırdı. 31 metrelik kubbenin altında araya giren **hiçbir şey** yok; nereden baksan bütün mekânı görürsün.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 160,
+           "h": 160,
+           "c": "#f2e4c4"
+          },
+          "a1": {
+           "k": "halka",
+           "x": 130,
+           "y": 130,
+           "w": 48,
+           "h": 5,
+           "c": "#2f6fa3"
+          },
+          "p1": {
+           "k": "daire",
+           "x": 94,
+           "y": 94,
+           "w": 11,
+           "c": "#8a6a42"
+          },
+          "p2": {
+           "k": "daire",
+           "x": 166,
+           "y": 94,
+           "w": 11,
+           "c": "#8a6a42"
+          },
+          "p3": {
+           "k": "daire",
+           "x": 94,
+           "y": 166,
+           "w": 11,
+           "c": "#8a6a42"
+          },
+          "p4": {
+           "k": "daire",
+           "x": 166,
+           "y": 166,
+           "w": 11,
+           "c": "#8a6a42"
+          },
+          "ya": {
+           "k": "yazi",
+           "x": 130,
+           "y": 238,
+           "t": "dört ayak ortada",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 160,
+           "h": 160,
+           "c": "#f2e4c4"
+          },
+          "b1": {
+           "k": "halka",
+           "x": 350,
+           "y": 130,
+           "w": 70,
+           "h": 5,
+           "c": "#2f6fa3"
+          },
+          "q0": {
+           "k": "daire",
+           "x": 320,
+           "y": 58,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q1": {
+           "k": "daire",
+           "x": 380,
+           "y": 58,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q2": {
+           "k": "daire",
+           "x": 422,
+           "y": 100,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q3": {
+           "k": "daire",
+           "x": 422,
+           "y": 160,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q4": {
+           "k": "daire",
+           "x": 380,
+           "y": 202,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q5": {
+           "k": "daire",
+           "x": 320,
+           "y": 202,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q6": {
+           "k": "daire",
+           "x": 278,
+           "y": 160,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "q7": {
+           "k": "daire",
+           "x": 278,
+           "y": 100,
+           "w": 8,
+           "c": "#8a6a42"
+          },
+          "yb": {
+           "k": "yazi",
+           "x": 350,
+           "y": 238,
+           "t": "sekiz ayak kenarda",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Selimiye’nin içi. Kemerlerin altı bile **pencere** dolu: yük ayaklara toplandığı için duvar açılabilmiş. Gotik ustanın payandayla yaptığını Sinan içeriden yaptı.",
+         "g": "mim-selimiye"
+        },
+        {
+         "b": "Bir caminin dışını okurken tepeden başla: **kubbe, yarım kubbe, küçük kubbe, payanda, duvar**. Gözün, yükün indiği yoldan aşağı iner. Klasik Osmanlı camisi dışından okunur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "m": {
+           "k": "mrkubbe",
+           "x": 240,
+           "y": 238,
+           "yar": 1
+          },
+          "o1": {
+           "k": "ok",
+           "x": 330,
+           "y": 70,
+           "x2": 395,
+           "y2": 150,
+           "c": "#b5302a"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 400,
+           "y": 160,
+           "x2": 410,
+           "y2": 230,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Minareler Osmanlı camisinde çoğunlukla caminin köşesindedir. Ezan dışında ne işe yarar?",
+       "o": [
+        "Köşeye ağırlık verip yapıyı sıkılaştırır",
+        "Kubbeyi yukarıdan halatla çeker",
+        "Yıldırımı caminin içine indirir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Gotiğin sivri kuleleri gibi, köşedeki ağırlık itmeye **karşı koymaya** yardım eder. Asıl görevi yine de ezan ve şehre “buradayım” demek."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Yaşamak",
+   "desc": "Güneşe göre ev, yüzyıla göre cephe.",
+   "lessons": [
+    {
+     "id": "ev",
+     "title": "Evin aklı",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Klimasız yaz, kombisiz kış",
+       "beats": [
+        {
+         "b": "**Safranbolu**. Alt kat kalın taş: kiler, ahır, kış odaları. Üst kat ince ahşap ve kerpiç dolgu: yazın serin, hafif, bol pencereli. Aynı evin içinde iki **iklim** var.",
+         "g": "mim-safran"
+        },
+        {
+         "b": "Üst katın sokağa taşan parçası **cumba**. Üç iş yapar: eğri arsanın üstünde odayı **dik köşeli** kılar, sokağın iki ucunu gösterir, altına gölge ve yağmur koruması verir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 200,
+           "y": 190,
+           "w": 170,
+           "h": 96,
+           "c": "#cbb98f",
+           "t": "taş: kış, kiler",
+           "z1": 16
+          },
+          "b": {
+           "k": "kutu",
+           "x": 220,
+           "y": 88,
+           "w": 230,
+           "h": 100,
+           "c": "#f4ead6",
+           "t": "ahşap: yaz, oda",
+           "z1": 16
+          },
+          "o": {
+           "k": "ok",
+           "x": 400,
+           "y": 60,
+           "x2": 345,
+           "y2": 88,
+           "c": "#b85a00",
+           "ty": -8,
+           "tx": 16,
+           "t": "cumba"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 0.75,
+           "c": "#5b6b8c"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Mardin ve Urfa’da ağaç az, güneş çok: kalın taş duvar gündüzün sıcağını **gece** içeri verir. Karadeniz’de yağmur çok: dik çatı, geniş saçak. Ev iklimin **portresidir**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 120,
+           "w": 190,
+           "h": 120,
+           "t": "Mardin\nkalın taş, avlu,\ndüz dam",
+           "c": "#f2d9a8",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 190,
+           "h": 120,
+           "t": "Rize\nahşap, dik çatı,\ngeniş saçak",
+           "c": "#cfe0b8",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mrsacak",
+       "h": "Saçak kaç metre?",
+       "tur": [
+        {
+         "ad": "İstanbul · 41° enlem",
+         "b": "Güneye bakan boydan cam. Yazın güneş **hiç** girmesin, kışın odanın en az **4 metre** içine kadar girsin.",
+         "en": 41,
+         "kis": 4,
+         "ex": "Haziranda güneş 72 dereceye çıkar, aralıkta 26’da kalır. **Bir metreden kısa** bir saçak ikisini ayırt eder. Elektriksiz, bozulmayan bir klima."
+        },
+        {
+         "ad": "Stockholm · 59° enlem",
+         "b": "Aynı ev, aynı istek; kışın yine en az **4 metre**. Aynı saçak burada da yeter mi?",
+         "en": 59,
+         "kis": 4,
+         "ex": "Kuzeyde yaz güneşi de **alçaktır**, saçak iki katından uzun olmalı. Bir ülkenin evini başka enleme kopyalamak bu yüzden tutmaz."
+        }
+       ],
+       "ex": "Ev bakarken cama değil, **yönüne** bak. Güneye bakan pencereyi saçakla yönetirsin; batıya bakanı yönetemezsin."
+      },
+      {
+       "t": "tani",
+       "h": "Bu ayrıntı neden var?",
+       "tur": [
+        {
+         "b": "Eski evin sokak kapısında **iki tokmak**: biri kalın ses veriyor, biri ince.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 170,
+           "h": 240,
+           "c": "#8a5a3a"
+          },
+          "a": {
+           "k": "halka",
+           "x": 210,
+           "y": 130,
+           "w": 22,
+           "h": 9,
+           "c": "#2a2420"
+          },
+          "b": {
+           "k": "halka",
+           "x": 274,
+           "y": 130,
+           "w": 13,
+           "h": 5,
+           "c": "#2a2420"
+          }
+         },
+         "o": [
+          "Kimin geldiği sesinden anlaşılsın",
+          "Biri bozulursa ötekiyle kapı çalınsın",
+          "Biri gündüz, biri gece çalınsın"
+         ],
+         "ex": "Anlatılan geleneğe göre kalın tokmağı erkekler, inceyi kadınlar çalardı; kapıyı açacak kişi **sesten** belli olurdu. Mahremiyetin mimarisi.",
+         "no": [
+          "",
+          "Yedek olsa ikisi aynı olurdu.",
+          "Gece gündüz ayrımının kime yararı var?"
+         ]
+        },
+        {
+         "b": "Batıya bakan salon yazın akşamüstü **fırın** gibi. Üstünde bir metrelik saçak var, işe yaramıyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "e": {
+           "k": "ev",
+           "x": 330,
+           "y": 238,
+           "s": 2
+          },
+          "g": {
+           "k": "daire",
+           "x": 70,
+           "y": 170,
+           "w": 22,
+           "c": "#f2a13a"
+          },
+          "o": {
+           "k": "ok",
+           "x": 100,
+           "y": 172,
+           "x2": 262,
+           "y2": 190,
+           "c": "#f2a13a"
+          }
+         },
+         "o": [
+          "Akşam güneşi saçağın altından girer",
+          "Batı yönü her mevsim daha rüzgârlıdır",
+          "Saçak güneşi odaya doğru yansıtır"
+         ],
+         "ex": "Çare yukarıda değil **önde**: dış panjur, kepenk, yaprağını döken bir ağaç. Perde geç kalır; ısı camdan girmiştir bile.",
+         "no": [
+          "",
+          "Rüzgâr odayı ısıtmaz, soğutur.",
+          "Saçağın altı gölgededir."
+         ]
+        },
+        {
+         "b": "Avlulu bir taş ev. Avluda havuz ve ağaç var. Dışarısı 40 derece, avlu belirgin biçimde **serin**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 330,
+           "h": 220,
+           "c": "#e0c090"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 190,
+           "h": 120,
+           "c": "#f4ead6"
+          },
+          "h": {
+           "k": "kutu",
+           "x": 215,
+           "y": 165,
+           "w": 90,
+           "h": 40,
+           "c": "#8cc8ea",
+           "t": "havuz",
+           "z1": 15
+          },
+          "g": {
+           "k": "agac",
+           "x": 300,
+           "y": 185,
+           "s": 0.8
+          }
+         },
+         "o": [
+          "Gölge ve buharlaşan su",
+          "Taşın içindeki kaynak suyu",
+          "Avlunun denize yakınlığı"
+         ],
+         "ex": "Su buharlaşırken çevresinden **ısı** alır. Yüksek duvar gölge verir, gece çöken serin havayı da avluda tutar.",
+         "no": [
+          "",
+          "Taş duvarda kaynak suyu olmaz.",
+          "Bu avlular denizden yüzlerce kilometre içeride de var."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Emlakçı “cephe batı, akşam güneşi harika” diyor. İzmir’de yaz için sorman gereken ilk soru?",
+       "o": [
+        "Dışarıdan gölgelik var mı?",
+        "Salonun duvarları ne renk?",
+        "Kaç kişi bu daireye baktı?"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Manzara doğru, bedeli de var. Dış panjuru olmayan batı cephesi, yazın faturada **klima** olarak geri döner."
+      }
+     ]
+    },
+    {
+     "id": "cephe",
+     "title": "Cephenin tarihi",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Türkiye’yi yıl yıl okumak",
+       "beats": [
+        {
+         "b": "Bir şehrin cepheleri yan yana duran **yüzyıllardır**. Üç ipucu yeter: pencerenin biçimi, süsün yeri, malzeme. Şimdi bu üçüyle Türkiye’nin son sekiz yüz yılına bakacağız.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 130,
+           "h": 90,
+           "t": "pencere\nbiçimi",
+           "c": "#cfe6f5",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 130,
+           "h": 90,
+           "t": "süsün\nyeri",
+           "c": "#fdf0cf",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 120,
+           "w": 130,
+           "h": 90,
+           "t": "malzeme",
+           "c": "#e6dcc8",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "**Selçuklu**, 13. yüzyıl. Konya’daki İnce Minareli Medrese: duvar düz ve sessiz, bütün süs **kapıda** toplanmış. Taş, dantel ya da yazı kuşağı gibi işlenmiş.",
+         "g": "mim-ince"
+        },
+        {
+         "b": "**Dolmabahçe**, 1856. Klasik sadelikten eser yok: yivli dev sütunlar, oyma taş, boş bırakılmamış yüzeyler. Devlet Avrupa’ya onun **dilinde** “ben de buradayım” diyor.",
+         "g": "mim-dolmabahce"
+        },
+        {
+         "b": "**Birinci Ulusal**, 1909 Sirkeci Postanesi, mimar Vedat Bey. Gövde Avrupa postanesi: büyük salon, demir, cam. Yüzü Osmanlı: **sivri kemer**, çini. Bir ülke kim olduğunu arıyor.",
+         "g": "mim-postane"
+        },
+        {
+         "b": "**Anıtkabir**, 1953. Süs neredeyse yok; kare ayaklar, düz gölge, **tekrar**. Eski Anadolu ve klasik tapınağın yalınlaştırılmış dili. Yaklaşırken yol seni bilerek yavaşlatır.",
+         "g": "mim-anitkabir"
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Hangi dönem?",
+       "b": "Fotoğraf yok; yalnız **tarif** var. Üç ipucunu kullan.",
+       "bins": [
+        {
+         "k": "s",
+         "n": "Selçuklu"
+        },
+        {
+         "k": "o",
+         "n": "Klasik Osmanlı"
+        },
+        {
+         "k": "b",
+         "n": "1800’ler, Batı etkisi"
+        },
+        {
+         "k": "c",
+         "n": "Cumhuriyet"
+        }
+       ],
+       "items": [
+        {
+         "i": "🚪",
+         "t": "Düz taş duvar, ortasında devasa işlemeli bir taç kapı.",
+         "a": "s",
+         "ex": "Süs **tek yerde**: girişte. Selçuklu kervansaraylarında da aynı.",
+         "no": "Süs nerede toplanmış?"
+        },
+        {
+         "i": "🕌",
+         "t": "Kurşun kaplı kubbeler basamak basamak iniyor, süs az, taş çıplak.",
+         "a": "o",
+         "ex": "Dışarıdaki güzellik **yapının kendisi**: kubbe yarım kubbeye, o da duvara yaslanıyor.",
+         "no": "Yük dışarıdan okunuyor mu?"
+        },
+        {
+         "i": "🏰",
+         "t": "Çift sütunlar, taş çiçekler, oval pencereler, kıvrım kıvrım bir merdiven.",
+         "a": "b",
+         "ex": "Barok ve ampir alıntıları. **Balyan** ailesi bu dilin İstanbul’daki ustalarıydı.",
+         "no": "Bu süs dili nereden geliyor?"
+        },
+        {
+         "i": "🏢",
+         "t": "Düz beyaz duvar, köşede yuvarlak balkon, şerit pencere, süs yok.",
+         "a": "c",
+         "ex": "1930’ların **kübik** apartmanları. Köşesi yuvarlak, gemi gibi olanları hâlâ Ankara ve Beyoğlu’nda.",
+         "no": "Betonarme olmadan şerit pencere açılır mı?"
+        },
+        {
+         "i": "🧭",
+         "t": "Avlulu medrese, girişinde firuze ve mor çiniler, sivri tuğla minare.",
+         "a": "s",
+         "ex": "**Sırlı tuğla ve mozaik çini**: Konya, Sivas, Erzurum.",
+         "no": "Tuğla minareyi hangi şehirlerde görürsün?"
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Eski apartman",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Karar toplantısı",
+         "b": "1930’lardan kalma, köşesi yuvarlak bir apartmandasın. Müteahhit: “Yıkalım, iki kat fazla verelim.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "b": {
+           "k": "bina",
+           "x": 330,
+           "y": 238,
+           "w": 120,
+           "h": 170,
+           "c": "#e6dcc8"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 100,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5b6b8c",
+           "t": "sen"
+          },
+          "m": {
+           "k": "kisi",
+           "x": 190,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "sapka": "kasket",
+           "t": "müteahhit"
+          }
+         },
+         "o": [
+          [
+           "Önce bina riskli mi, onu ölçtürürüz",
+           "Karot ve demir taraması yapıldı: **riskli**, ama güçlendirilebilir."
+          ],
+          [
+           "Eski olan güzeldir, dokunmayalım",
+           "Güzellik deprem hesabı yapmaz. Komşular ısrar etti, yine de ölçtürdünüz: **riskli**."
+          ]
+         ]
+        },
+        {
+         "z": "Rapor sonrası",
+         "b": "Güçlendirme pahalı, yıkım kolay. Bina koruma kurulunda **tescilli** değil.",
+         "a": {
+          "m": {
+           "c": "#3a4a6a",
+           "sapka": 0,
+           "ceket": 1,
+           "t": "mühendis"
+          }
+         },
+         "o": [
+          [
+           "Güçlendirme ve yıkım için iki teklif alırız",
+           "İçine perde duvar, dışında aynı yuvarlak köşe. Pahalıya geldi, sokak **yüzünü** korudu.",
+           "son",
+           "Güçlendirildi"
+          ],
+          [
+           "Yıkıp yenisini yaparız",
+           "Güvenli ve asansörlü. Köşede artık her yerde gördüğün o bina var.",
+           "son",
+           "Yenilendi"
+          ]
+         ]
+        }
+       ],
+       "ex": "İki yol da savunulabilir. Savunulamayacak tek yol, **ölçmeden** karar vermek."
+      },
+      {
+       "t": "mcq",
+       "q": "Sirkeci Postanesi’nin mimarı cepheye neden sivri kemer ve çini koydu?",
+       "o": [
+        "Yeni bir yapıya yerli kimlik vermek için",
+        "Sivri kemer yükü daha iyi taşıdığı için",
+        "Eski bir medreseyi onardığı için"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Bina demir ve betonla ayakta duruyor; kemer artık **taşımıyor, konuşuyor**. Cephede “kim söylüyor, kime?” diye sor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Bugün",
+   "desc": "Çelik, cam, deprem ve kendi sokağın.",
+   "lessons": [
+    {
+     "id": "modern",
+     "title": "Cam, çelik, deprem",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Duvar perdeye dönüştü",
+       "beats": [
+        {
+         "b": "19. yüzyıl sonunda Chicago’da ağırlık duvardan alınıp **çelik iskelete** verildi. Asansör de gelince bina göğe çıktı. Duvar artık yalnız yağmur tutan bir **perdeydi**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "bina",
+           "x": 130,
+           "y": 238,
+           "w": 80,
+           "h": 80,
+           "c": "#c9785a",
+           "t": "taşıyan duvar"
+          },
+          "b": {
+           "k": "bina",
+           "x": 340,
+           "y": 238,
+           "w": 80,
+           "h": 205,
+           "c": "#4a5a6a",
+           "t": "çelik iskelet"
+          },
+          "o": {
+           "k": "ok",
+           "x": 180,
+           "y": 150,
+           "x2": 290,
+           "y2": 150,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**Bauhaus**, Dessau, 1926. Koca bir cephe yalnız cam, çünkü kolonlar camın **arkasında**. Okul resim, marangozluk ve mimariyi aynı çatı altında öğretti. 1933’te kapandı; hocaları dünyaya dağıldı.",
+         "g": "mim-bauhaus"
+        },
+        {
+         "b": "Le Corbusier beş maddeyle özetledi: bina **ayaklar üstünde**, plan serbest, cephe serbest, pencere **şerit**, dam **bahçe**. Bugün her sitede bunun ucuz bir kopyasını görüyorsun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "c1": {
+           "k": "cizgi",
+           "x": 130,
+           "y": 238,
+           "x2": 130,
+           "y2": 170,
+           "w": 8,
+           "c": "#8a8f98"
+          },
+          "c2": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 238,
+           "x2": 240,
+           "y2": 170,
+           "w": 8,
+           "c": "#8a8f98"
+          },
+          "c3": {
+           "k": "cizgi",
+           "x": 350,
+           "y": 238,
+           "x2": 350,
+           "y2": 170,
+           "w": 8,
+           "c": "#8a8f98"
+          },
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 270,
+           "h": 80,
+           "c": "#fbfaf5"
+          },
+          "p": {
+           "k": "kutu",
+           "x": 240,
+           "y": 128,
+           "w": 240,
+           "h": 20,
+           "c": "#8fb6d6"
+          },
+          "d": {
+           "k": "agac",
+           "x": 300,
+           "y": 90,
+           "s": 0.4
+          },
+          "d2": {
+           "k": "agac",
+           "x": 190,
+           "y": 90,
+           "s": 0.4
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 414,
+           "y": 212,
+           "t": "ayaklar",
+           "z1": 15,
+           "c": "#b85a00"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 420,
+           "y": 132,
+           "t": "şerit",
+           "z1": 15,
+           "c": "#b85a00"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 100,
+           "y": 74,
+           "t": "dam bahçesi",
+           "z1": 15,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Herkes düz çizgiye koşarken Barselona’da **Gaudí** kolonları ağaç gibi dallandırdı. Süs gibi durur ama hesaplıdır: ipe ağırlık asıp sarkan biçimi **ters çevirerek** buldu. Sagrada Família 1882’den beri yapılıyor.",
+         "g": "mim-gaudi"
+        }
+       ]
+      },
+      {
+       "t": "mrdeprem",
+       "h": "Salla ve gör",
+       "tur": [
+        {
+         "tip": "plan",
+         "n": 4,
+         "b": "Dört **perde duvar** hakkın var: depremin yan kuvvetini tutan, temelden çatıya kesintisiz beton duvarlar. Yerlerini seç.",
+         "ex": "**İki yön, karşılıklı denge.** Bakkalı köşede, merdiveni kenarda olan binalar depremde bu yüzden burulur.",
+         "no": ""
+        },
+        {
+         "tip": "kat",
+         "k": [
+          1,
+          2,
+          3,
+          3,
+          3
+         ],
+         "n": 3,
+         "b": "Zeminde **dükkân**: duvarlar kaldırılmış. Birinci katta bir kolon kesilmiş. Üç parça perde duvarın var; zayıf yeri güçlendir.",
+         "ex": "Deprem en **zayıf** katı arar ve bütün işi ona yükler. Buna **yumuşak kat** denir. Türkiye’de depremde çöken birçok binada aynı resim vardı: üstü sapasağlam, altı yok.",
+         "no": "Üst katlar zaten sert. Yük aşağı indikçe **büyür**; en zayıf ve en alttakini düşün."
+        }
+       ],
+       "ex": "Bu bir model. Kendi binan için tek geçerli cevap, **mühendisin** yerinde yaptığı ölçümdür."
+      },
+      {
+       "t": "tani",
+       "h": "Kaldırımdan deprem gözü",
+       "tur": [
+        {
+         "b": "Zemin katı baştan başa **vitrin**, üstünde dört kat tuğla dolu. Neden dikkat çekici?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrkat",
+           "x": 240,
+           "y": 238,
+           "acik": 1,
+           "n": 5,
+           "s": 1.1
+          }
+         },
+         "o": [
+          "Zemin kat üsttekilerden yumuşak",
+          "Camlar depremde patlar",
+          "Dükkânlar gürültü yapar"
+         ],
+         "ex": "Kesin hüküm değil, bir **soru işareti**. Perde duvarı olan bir bina da böyle görünebilir. Projesini sor.",
+         "no": [
+          "",
+          "Cam kırılması en küçük dert.",
+          "Konumuz taşıyıcı sistem."
+         ]
+        },
+        {
+         "b": "İki bitişik bina: birinin döşemesi, ötekinin **kolonunun ortasına** denk geliyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrkat",
+           "x": 160,
+           "y": 238,
+           "n": 5
+          },
+          "b": {
+           "k": "mrkat",
+           "x": 318,
+           "y": 238,
+           "n": 4,
+           "s": 1.08
+          }
+         },
+         "o": [
+          "Depremde çekiç gibi vururlar",
+          "Kiracılar birbirini görür",
+          "Su boruları karışır"
+         ],
+         "ex": "Buna **çekiçleme** denir. Arada boşluk (derz) bırakılmalı; kat hizaları aynıysa zarar azalır.",
+         "no": [
+          "",
+          "Mahremiyet taşıyıcıyı etkilemez.",
+          "Tesisatın kat hizasıyla ilgisi yok."
+         ]
+        },
+        {
+         "b": "Komşu salonunu genişletmek için bir **kolonu** “biraz” inceltmiş. “Bina dimdik duruyor” diyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "mrkat",
+           "x": 330,
+           "y": 238,
+           "n": 5
+          },
+          "k": {
+           "k": "kisi",
+           "x": 130,
+           "y": 238,
+           "s": 1,
+           "c": "#7a6a4a",
+           "t": "komşu"
+          },
+          "b": {
+           "k": "balon",
+           "x": 130,
+           "y": 84,
+           "t": "Bir şey olmadı!"
+          }
+         },
+         "o": [
+          "Deprem gelene kadar fark edilmez",
+          "Bina durduğuna göre sorun yok",
+          "Yalnız o dairenin sorunudur"
+         ],
+         "ex": "Kolon durgun yükü taşımayı sürdürebilir; sınav **sarsıntıdır**. Kolon bütün binanındır. Belediyeye bildirmek komşuluğu bozmak değil, korumaktır.",
+         "no": [
+          "",
+          "Durgun yük ile deprem yükü aynı değil.",
+          "Kolon kesilince üstteki bütün katlar etkilenir."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Pompidou Merkezi’nin borularını ve merdivenini dışına taktılar. Bundan ne kazandılar?",
+       "o": [
+        "İçeride bomboş, serbest katlar",
+        "Daha ucuz boya masrafı",
+        "Depreme karşı ek ağırlık"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "1977, Paris. İçerisi bir futbol sahası gibi açık kaldı; sergi her seferinde yeniden bölünüyor. Biçim yine bir **soruya** cevap: burada yarın ne olacak, bilmiyoruz."
+      }
+     ]
+    },
+    {
+     "id": "sokak",
+     "title": "Sokakta oku",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Beş bakış",
+       "beats": [
+        {
+         "b": "Bir binanın önünde dur ve sırayla sor. **Bir**: yük nereden iniyor? **İki**: boşluğu ne geçiyor? **Üç**: ışık nasıl giriyor?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 120,
+           "h": 100,
+           "t": "1\nyük",
+           "c": "#f0dcc8",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 120,
+           "h": 100,
+           "t": "2\nboşluk",
+           "c": "#e6dcc8",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 120,
+           "w": 120,
+           "h": 100,
+           "t": "3\nışık",
+           "c": "#fdf0cf",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "**Dört**: süs nerede, kime konuşuyor? **Beş**: sonradan ne değişmiş? Kapatılmış balkon, örülmüş kemer, eklenmiş kat. Binalar da **yaşlanır** ve yamanır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 120,
+           "w": 130,
+           "h": 100,
+           "t": "4\nsüs",
+           "c": "#e8dcf2",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 120,
+           "w": 130,
+           "h": 100,
+           "t": "5\ndeğişen",
+           "c": "#d9f0dd",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Beş bakışı kullan",
+       "tur": [
+        {
+         "z": "Yük",
+         "b": "Bu fotoğrafta ağırlığı yana değil, yalnız **aşağı** ileten bir yapı görüyorsun. Neden?",
+         "g": "mim-parthenon",
+         "o": [
+          "Kemer yok, yalnız dikme ve kiriş var",
+          "Mermer çok hafif bir taştır",
+          "Çatısı yıkıldığı için yük kalmadı"
+         ],
+         "ex": "Düz kiriş yalnız basar. Kemer ve kubbe ise iter; onların **yanında** hep bir destek ararsın.",
+         "no": [
+          "",
+          "Mermerin metreküpü 2,7 ton.",
+          "Çatısı dururken de aynıydı."
+         ]
+        },
+        {
+         "z": "Işık",
+         "b": "Gün ışığı burada nereden geliyor ve en çok neyi aydınlatıyor?",
+         "g": "mim-suleymaniye",
+         "o": [
+          "Pencerelerden kubbeye ve üst duvara",
+          "Yerdeki lambalardan halıya",
+          "Tek bir kapıdan bütün salona"
+         ],
+         "ex": "Yukarısı aydınlık, aşağısı sakin. Göz ister istemez **kubbeye** çıkar.",
+         "no": [
+          "",
+          "Avizeler gece içindir; gündüzün ışığı değil.",
+          "Üst üste kaç sıra pencere sayabiliyorsun?"
+         ]
+        },
+        {
+         "z": "Süs",
+         "b": "Bu cephede süs **taşıyıcı** mı, yoksa konuşuyor mu?",
+         "g": "mim-dolmabahce",
+         "o": [
+          "Konuşuyor: güç ve zenginlik anlatıyor",
+          "Taşıyor: sökülürse bina yıkılır",
+          "Rastgele: ustanın canı istemiş"
+         ],
+         "ex": "Arkasında düz bir duvar var. Süs denizden gelen **elçiye** sesleniyor.",
+         "no": [
+          "",
+          "Kabartma çiçekler yük taşımaz.",
+          "Simetri ve tekrar, sıkı bir plan gösterir."
+         ]
+        },
+        {
+         "z": "Boşluk",
+         "b": "Bu cepheyi taş duvarla yapmak neden **mümkün değildi**?",
+         "g": "mim-bauhaus",
+         "o": [
+          "Taş duvar taşırdı, bu kadar açılamazdı",
+          "Taş, Almanya’da bulunmazdı",
+          "Cam, taştan daha dayanıklıdır"
+         ],
+         "ex": "Cam **hiçbir şey** taşımıyor. Yük içerideki betonarme kolonlarda.",
+         "no": [
+          "",
+          "Almanya taş kiliselerle dolu.",
+          "Dayanıklılık değil, görev farkı var."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Yirmi dakikalık yürüyüş",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "İlk köşe",
+         "b": "Mahallende eski bir dükkân: kapısının üstünde **örülmüş bir kemer** izi var. Ne düşünürsün?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e4edf2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "m": {
+           "k": "mrkemer",
+           "x": 330,
+           "y": 238,
+           "w": 120,
+           "h": 80
+          },
+          "d": {
+           "k": "kutu",
+           "x": 330,
+           "y": 190,
+           "w": 116,
+           "h": 94,
+           "c": "#c9785a",
+           "t": "sonradan örülmüş",
+           "tc": "#fff",
+           "z1": 13
+          },
+          "s": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          }
+         },
+         "o": [
+          [
+           "Burası eskiden daha geniş bir girişti",
+           "Dükkâncı doğruladı: “Dedemin zamanında at arabası girermiş.”"
+          ],
+          [
+           "Usta süs olsun diye yapmış",
+           "Yakından baktın: tuğlaların rengi farklı. Süs değil, **iz**. Dükkâncıya sordun."
+          ]
+         ]
+        },
+        {
+         "z": "Meydan",
+         "b": "Bir cami. Kitabesinde “1890” yazıyor ama fil ayakları ve sadelik **klasik** görünüyor.",
+         "a": {
+          "m": {
+           "k": "mrkubbe",
+           "x": 340,
+           "y": 238,
+           "s": 0.8
+          },
+          "d": null
+         },
+         "o": [
+          [
+           "Eski cami, 1890’da onarılmış olabilir",
+           "Kitabenin devamını okuttun: “**tamir** olundu.” Bina 1500’lerden."
+          ],
+          [
+           "Yazıyorsa 1890’da yapılmıştır",
+           "Kitabeyi birine okuttun: “tamir olundu” yazıyormuş. Yazı doğru, **okuyuş** eksikti."
+          ]
+         ]
+        },
+        {
+         "z": "Dönüş",
+         "b": "Kendi apartmanının önündesin. İlk kez **karşı kaldırımdan** bakıyorsun.",
+         "a": {
+          "m": {
+           "k": "mrkat",
+           "x": 340,
+           "y": 238,
+           "acik": 1
+          }
+         },
+         "o": [
+          [
+           "Yönetime projeyi ve deprem raporunu sorarım",
+           "Dosya bodrumda çıktı. Rapor hiç alınmamış; gündeme girdi.",
+           "son",
+           "Soran komşu"
+          ],
+          [
+           "Yalnız cephesine bakar geçerim",
+           "Balkon korkuluğunun 70’lerden kalma desenini ilk kez gördün.",
+           "son",
+           "Bakan göz"
+          ]
+         ]
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "mcq",
+       "q": "Hiç bilmediğin bir şehirdesin. Bir binanın yaşını en güvenle ne söyler?",
+       "o": [
+        "Açıklık, malzeme ve pencere birlikte",
+        "Duvarının kirli görünmesi",
+        "Üstündeki süsün eski tarzı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Süs kopyalanır, kir bir yılda oluşur. Ama çelik yokken 45 metre geçilemez: **yapı** yalan söylemez."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

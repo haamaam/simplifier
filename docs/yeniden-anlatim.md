@@ -43,7 +43,7 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 Bütün kurslarda yapılan: ödevler kaldırıldı.
 
 ### Yeni kurslar (kullanıcı seçimi, 22 Ara 2026)
-Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) · Arabanı tanı, bakımını yap (bitti, 22 Ara: `araba-bakimi`, src/mods/bakim.js; ortak adımlar `tani` ve `isle` _sahne.js’de) · İstanbul 1453 (bitti, 23 Ara: `istanbul-1453`, src/mods/kusatma.js) · Film nasıl çekilir (bitti, 23 Ara: `film-cek`, src/mods/film.js) · Soğuk Savaş (bitti, 23 Ara: `soguk-savas-tarihi`, src/mods/soguk.js) · Evde tamirat (sırada) · Roma'da bir hayat · Elektronik müzik ve DJ'lik · Mimariyi oku
+Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) · Arabanı tanı, bakımını yap (bitti, 22 Ara: `araba-bakimi`, src/mods/bakim.js; ortak adımlar `tani` ve `isle` _sahne.js’de) · İstanbul 1453 (bitti, 23 Ara: `istanbul-1453`, src/mods/kusatma.js) · Film nasıl çekilir (bitti, 23 Ara: `film-cek`, src/mods/film.js) · Soğuk Savaş (bitti, 23 Ara: `soguk-savas-tarihi`, src/mods/soguk.js) · Evde tamirat (bitti: `ev-tamiri`, tamir.js) · Roma'da bir hayat (bitti: `roma-hayat`, roma.js) · Elektronik müzik ve DJ'lik (bitti: `elektronik-dj`, dj.js) · Mimariyi oku (bitti: `mimari-oku`, mimari.js). Dokuz kursun hepsi 23 Aralık'ta tamam.
 
 ## Yeni kurs yazma akışı
 1. `docs/karne/<id>.md` ve kursun JSON'u okunur; iyi alıştırmalar `courses/uret/<id>.eski.json` içine alınır.
@@ -77,6 +77,10 @@ Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) 
 - Sorunun tek doğru cevabı vardır ve doğru şık en uzun şık değildir.
 
 **Kod**
+- `tani` her turda sahneyi siler: ikinci turun `a` alanında her öğe `k` ile baştan yazılır, yoksa sahne boş kalır (doğrulayıcı bakıyor).
+- Oyuncuya `x`, `y`, `k`, `s`, `r`, `o` adlı özel alan verilmez; konum ya da türle çakışır, çizim kaybolur (kubbede `y:1`, apartmanda `k:1`).
+- İlk seçimde yanlış yapmak da denenir: henüz “önceki” yokken hata iletisi `null` okuyup çökmüştü (DJ gecesi).
+- Sesli kursta hoparlöre giden sinyalin tepe değeri ölçülür; birkaç ses üst üste binince kırpılıyordu.
 - Adımdan çıkınca sayaç, ses ve çizim döngüsü durur; geç kalan geri çağrı eleman arayıp hata vermez.
 - Çizim döngüsü tuvalin kimlik adına değil, kendisine bakar; sonraki adım aynı adı kullanabilir.
 - CSS sınıf adı başka bir modülde var mı diye aranır; kısa ad çakışması başka kursu bozar.
