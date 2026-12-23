@@ -1,7 +1,7 @@
 {
  "id": "topraksiz-tarim",
- "title": "Topraksız tarım: evde hidroponik",
- "sub": "Mutfakta toprak olmadan marul: kök neden boğulur, besin nasıl hazırlanır, sararan yaprak ne söyler. Kendi tankını 35 gün büyüt ve hasat et.",
+ "title": "Topraksız tarım: balkondan seraya",
+ "sub": "Balkonda marul, arazide tünel, profesyonel sera: üçü de bu kursta. Kök neden boğulur, besin nasıl hazırlanır, iklim nasıl yönetilir, rakamlar tutuyor mu? Kendi reçeteni yaz, seranı bir sezon yönet.",
  "cat": "doga",
  "icon": "🥬",
  "theme": "yesil",
@@ -51,20 +51,173 @@
   {
    "k": "Kratky",
    "v": "Pompasız; su inince kök hava alır. Tepeye doldurma."
+  },
+  {
+   "k": "Günlük ışık toplamı",
+   "v": "Marul 12–17 mol, domates 20–30. LED: PPFD × saat × 0,0036."
+  },
+  {
+   "k": "Oluk (NFT) ölçüleri",
+   "v": "Eğim %1–4, en çok 7–9 metre, oluk başına dakikada 1–2 litre."
+  },
+  {
+   "k": "Domatesin altı siyah",
+   "v": "Çiçek burnu çürüklüğü: düzensiz sulama, uca kalsiyum yetişmemiş."
+  },
+  {
+   "k": "Drenaj payı",
+   "v": "Verilenin %15–30’u. Azsa tuz birikir, çoksa su ve gübre boşa gider."
+  },
+  {
+   "k": "Sulama neye göre?",
+   "v": "Işık toplamına göre. Saatle sulanan torba bulutta boğulur."
+  },
+  {
+   "k": "Nem açığı",
+   "v": "0,5–1,2 kPa. Düşükse mantar, yüksekse bitki gözeneğini kapatır."
+  },
+  {
+   "k": "Islak kış sabahı",
+   "v": "Aynı anda biraz ısıt, biraz hava aç."
+  },
+  {
+   "k": "Tünel havalandırması",
+   "v": "Açıklık taban alanının en az %30’u."
+  },
+  {
+   "k": "Reçete hesap sırası",
+   "v": "Ca, P, Mg, N, K: tek kaynaklıdan çok kaynaklıya. Önce suyun getirdiğini düş."
+  },
+  {
+   "k": "Çıkan EC girenden düşük",
+   "v": "Bitki besini sudan hızlı çekiyor: reçeteyi yükselt."
+  },
+  {
+   "k": "Sodyum",
+   "v": "Bitki içmez, kapalı sistemde birikir. Yağmur suyu karıştır, gerekirse boşalt."
+  },
+  {
+   "k": "Alarm çaldı",
+   "v": "Durdur, doğrula, nedenini bul, düzelt."
+  },
+  {
+   "k": "Başabaş fiyatı",
+   "v": "Yıllık gider bölü satılan kilo. Yatırımın dönmesi için daha yükseği gerekir."
   }
  ],
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Kök ve çorba",
-   "desc": "Hava, besin, pH",
+   "title": "Bölüm 1: Temel",
+   "desc": "Kök, besin, yaprak, ışık, fide. Herkes için.",
    "lessons": [
     {
      "id": "kok",
      "title": "Toprak ne işe yarar?",
      "tag": "Yap",
-     "mins": 9,
+     "mins": 11,
      "steps": [
+      {
+       "t": "anlat",
+       "h": "Üç yol, bir kök",
+       "beats": [
+        {
+         "b": "Bu kurs üç kişi için yazıldı. **Balkonunda** marul ve domates isteyen, **küçük bir arazide** tünel kurmak isteyen, işi **profesyonel** yapmak isteyen.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 90,
+           "y": 250,
+           "s": 0.42,
+           "t": "ev"
+          },
+          "b": {
+           "k": "sera",
+           "x": 245,
+           "y": 240,
+           "tip": "tunel",
+           "s": 0.55,
+           "t": "küçük arazi"
+          },
+          "c": {
+           "k": "sera",
+           "x": 395,
+           "y": 240,
+           "s": 0.45,
+           "vent": 0.5,
+           "t": "işletme"
+          }
+         }
+        },
+        {
+         "b": "Birinci bölüm herkesin. Kökün ne istediğini bilmeden ne kavanoz tutar ne sera. Sonra kendi bölümüne geç; dersler **kilitli değil**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 60,
+           "w": 300,
+           "h": 48,
+           "t": "1. Temel",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 95,
+           "y": 150,
+           "w": 140,
+           "h": 70,
+           "t": "2. Ev ve\nbalkon",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 130,
+           "h": 70,
+           "t": "3. Küçük\narazi",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 385,
+           "y": 150,
+           "w": 140,
+           "h": 70,
+           "t": "4. Profes-\nyonel",
+           "c": "#e8dcf2",
+           "z1": 18
+          },
+          "o1": {
+           "k": "ok",
+           "x": 170,
+           "y": 88,
+           "x2": 110,
+           "y2": 112
+          },
+          "o2": {
+           "k": "ok",
+           "x": 240,
+           "y": 88,
+           "x2": 240,
+           "y2": 112
+          },
+          "o3": {
+           "k": "ok",
+           "x": 310,
+           "y": 88,
+           "x2": 370,
+           "y2": 112
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
       {
        "t": "anlat",
        "h": "Topraksız ada",
@@ -189,6 +342,10 @@
            "c": "#2f76a8"
           }
          }
+        },
+        {
+         "b": "Aynı fikrin büyüğü: bir serada havuzun üstünde yüzen levhalar. Her delikte bir marul, altında ortak besinli su. Hasatta levha uçtan çekilip alınır.",
+         "g": "top-yuzen"
         }
        ]
       },
@@ -355,6 +512,10 @@
          }
         },
         {
+         "b": "EC aleti böyle bir kalem. Ucunu suya batırırsın, birkaç saniyede sayı sabitlenir. Alırken **sıcaklık telafili** ve ayarlanabilir olanı seç.",
+         "g": "top-ec"
+        },
+        {
          "b": "**pH**: bitki o besini **alabiliyor mu**? Hedef **5,5–6,5**. Dışına çıkınca besin suda durur ama kök alamaz. Dolu buzdolabı, kilitli kapı.",
          "a": {
           "k": {
@@ -498,14 +659,7 @@
        "ex": "Marul yaprak verir, düşük EC ile yetinir. Domates, biber, çilek meyve için daha çok potasyum ve kalsiyum çeker: EC 2–3."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Doktorluk",
-   "desc": "Yaprağı oku, ışığı ayarla",
-   "lessons": [
+    },
     {
      "id": "teshis",
      "title": "Yaprağı oku",
@@ -566,6 +720,10 @@
           }
          },
          "yeni": 1
+        },
+        {
+         "b": "Gerçek bir yaprakta böyle görünür: damarlar yeşil kalmış, araları sarı. Bu bir böğürtlen yaprağı; belirti bütün bitkilerde aynıdır.",
+         "g": "top-kloroz"
         },
         {
          "b": "**Yaşlı** alt yapraklardan başlayan genel soluklaşma: bitki **aç**. Azotu eskilerden çekip yenilere taşıyor. Yani **EC düşük**.",
@@ -902,131 +1060,305 @@
        "ex": "Yosunun tek ihtiyacı **ışık**. Işığı kes, temizle, çözeltiyi tazele. Şeffaf kutu kullanıyorsan dışını folyo ya da koyu bantla kapla."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u3",
-   "title": "Bölüm 3: Sofra",
-   "desc": "Bir sezon ve senin düzenin",
-   "lessons": [
+    },
     {
-     "id": "sezon",
-     "title": "Tohumdan sofraya",
+     "id": "fide",
+     "title": "Fide: işin yarısı burada",
      "tag": "Yap",
      "mins": 10,
      "steps": [
       {
        "t": "anlat",
-       "h": "Otuz beş günlük plan",
+       "h": "Tohum neyi bekler?",
        "beats": [
         {
-         "b": "Tohumu nemli **süngere** koy. Birkaç günde çatlar. İlk gerçek yapraklar çıkıp kök süngerin altından sarkınca **tanka** geçer.",
+         "b": "Tohum besin istemez; yemeğini içinde taşır. Beklediği üç şey **su**, **hava** ve doğru **sıcaklık**.",
          "a": {
-          "a": {
+          "k1": {
            "k": "kutu",
-           "x": 120,
-           "y": 200,
-           "w": 70,
-           "h": 46,
-           "t": "sünger",
-           "c": "#e8d9a8",
-           "z1": 14
+           "x": 90,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "su",
+           "c": "#cfe6f5",
+           "z1": 18
           },
-          "o": {
-           "k": "ok",
-           "x": 190,
-           "y": 190,
-           "x2": 250,
-           "y2": 190
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "hava",
+           "c": "#e8eef2",
+           "z1": 18
           },
-          "b": {
-           "k": "hidro",
-           "x": 360,
-           "y": 235,
-           "s": 0.75,
-           "b": 0.35,
-           "hava": 1,
-           "t": "2. hafta"
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 130,
+           "h": 60,
+           "t": "sıcaklık",
+           "c": "#f6d9c4",
+           "z1": 18
           }
          }
         },
         {
-         "b": "Sonra rutin: **üç günde bir** ölç. Su eksildiyse ekle; EC yükseldiyse **düz su**, düştüyse besin. pH her gün biraz **yukarı** kayar, geri çek.",
+         "b": "Marul tohumu **serin** sever: 18–22 derecede iki üç günde çıkar. 27 derecenin üstünde uykuya dalar. Yazın tohumu serin odada çimlendir.",
          "a": {
-          "k1": {
-           "k": "kutu",
-           "x": 110,
-           "y": 130,
-           "w": 120,
-           "h": 60,
-           "t": "ölç",
-           "c": "#cfe6f5",
-           "z1": 22
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 230,
+           "h": 110,
+           "w": 80,
+           "c": "#5f9f68",
+           "d": "20 °C",
+           "t": "çıkar"
           },
-          "o1": {
-           "k": "ok",
-           "x": 173,
-           "y": 130,
-           "x2": 205,
-           "y2": 130
-          },
-          "k2": {
-           "k": "kutu",
-           "x": 270,
-           "y": 130,
-           "w": 120,
-           "h": 60,
-           "t": "tamamla",
-           "c": "#d9f0dd",
-           "z1": 22
-          },
-          "o2": {
-           "k": "ok",
-           "x": 333,
-           "y": 130,
-           "x2": 362,
-           "y2": 130
-          },
-          "k3": {
-           "k": "kutu",
-           "x": 420,
-           "y": 130,
-           "w": 90,
-           "h": 60,
-           "t": "pH",
-           "c": "#f2d9a8",
-           "z1": 22
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 230,
+           "h": 165,
+           "w": 80,
+           "c": "#c8372d",
+           "d": "30 °C",
+           "t": "uyur"
           }
          },
          "yeni": 1
         },
         {
-         "b": "Bir şey daha: iki haftada bir **suyu baştan** hazırla. Bitki mineralleri eşit hızda tüketmez; EC doğru görünür ama içindeki **karışım** bozulmuştur.",
+         "b": "Domates ile biber **sıcak** ister: 24–26 derece. Aynı tepside marulla birlikte çimlendirme.",
          "a": {
           "a": {
-           "k": "beher",
-           "x": 140,
-           "y": 225,
-           "dol": 0.7,
-           "c": "#bfe0b0",
-           "t": "1. gün: dengeli"
+           "h": 138,
+           "d": "25 °C",
+           "t": "domates"
           },
           "b": {
-           "k": "beher",
-           "x": 340,
-           "y": 225,
-           "dol": 0.7,
-           "c": "#d8cfa0",
-           "t": "20. gün: potasyum bitti"
+           "h": 110,
+           "d": "20 °C",
+           "t": "marul",
+           "c": "#5f9f68"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sünger mi, taş yünü mü?",
+       "beats": [
+        {
+         "b": "Kök çıplak suya hemen konmaz; önce bir **yuva** ister. Evde ıslak fide süngeri yeter.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 170,
+           "w": 120,
+           "h": 70,
+           "t": "sünger",
+           "c": "#e8d9a8",
+           "z1": 20
           },
           "y": {
            "k": "yazi",
            "x": 240,
-           "y": 50,
-           "t": "ikisi de EC 1,3",
-           "z1": 20,
+           "y": 100,
+           "t": "🌱",
+           "z1": 34,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Seralarda **taş yünü** küp kullanılır: su tutar ama içinde hava bırakır. Çıktığında baziktir; kullanmadan önce pH’ı **5,5** olan suda bekletilir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 170,
+           "w": 120,
+           "h": 70,
+           "t": "taş yünü",
+           "c": "#c9c4a8",
+           "z1": 20
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 70,
+           "t": "önce pH 5,5 suda",
+           "z1": 18,
+           "c": "#2f76a8"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Küpü sıkma ve **boğma**. Damlayacak kadar değil, nemli olsun. Sürekli suda duran küpte kök havasız kalır, dibi yosunlanır.",
+         "a": {
+          "a": {
+           "c": "#8aa06a",
+           "t": "boğulmuş"
+          },
+          "y": {
+           "t": "su içinde bekletme",
            "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Bir hidroponik çiftlikte taş yünü küpler: her küpte bir marul fidesi. Üstlerindeki yeşillik **yosun**; ışık ve sürekli ıslaklık onu davet eder.",
+         "g": "top-tasyunu"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İlk on gün",
+       "beats": [
+        {
+         "b": "Yaprak görünür görünmez **ışık** aç. İki gün karanlıkta kalan fide ip gibi uzar ve bir daha toparlanmaz.",
+         "a": {
+          "a": {
+           "k": "hidro",
+           "x": 130,
+           "y": 235,
+           "s": 0.7,
+           "b": 0.45,
+           "uzun": 1,
+           "yc": "#a9c96a",
+           "t": "geç açılan ışık"
+          },
+          "b": {
+           "k": "hidro",
+           "x": 350,
+           "y": 235,
+           "s": 0.7,
+           "b": 0.45,
+           "t": "hemen ışık"
+          }
+         }
+        },
+        {
+         "b": "İlk günler düz su yeter. İlk **gerçek yaprak** çıkınca marulun yarı kuvvetinde besin ver: EC **0,6–0,8**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 150,
+           "h": 76,
+           "t": "çimlenme\nsu",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 200,
+           "y": 130,
+           "x2": 260,
+           "y2": 130
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 180,
+           "h": 76,
+           "t": "gerçek yaprak\nEC 0,6–0,8",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Cornell’in serasında bol ışıkta marul fidesi **11 günde** dikime gelir. Işık yarıya inince süre iki katına, 22 güne çıkar.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 230,
+           "h": 80,
+           "w": 90,
+           "c": "#5f9f68",
+           "d": "11 gün",
+           "t": "bol ışık"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 230,
+           "h": 160,
+           "w": 90,
+           "c": "#d9a62c",
+           "d": "22 gün",
+           "t": "yarı ışık"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Kök küpün **altından sarkınca** ve üç dört gerçek yaprak olunca yeni yerine geçir. Kök hemen suya ya da nemli yatağa değsin.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 100,
+           "h": 60,
+           "t": "",
+           "c": "#c9c4a8"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 108,
+           "t": "🌿",
+           "z1": 40,
+           "c": "#1d1d22"
+          },
+          "r1": {
+           "k": "cizgi",
+           "x": 220,
+           "y": 180,
+           "x2": 214,
+           "y2": 230,
+           "c": "#f6f2e2",
+           "w": 5
+          },
+          "r2": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 180,
+           "x2": 242,
+           "y2": 240,
+           "c": "#f6f2e2",
+           "w": 5
+          },
+          "r3": {
+           "k": "cizgi",
+           "x": 260,
+           "y": 180,
+           "x2": 268,
+           "y2": 228,
+           "c": "#f6f2e2",
+           "w": 5
+          },
+          "f": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#8fb8cf"
           }
          },
          "yeni": 1
@@ -1034,43 +1366,416 @@
        ]
       },
       {
-       "t": "hydro",
-       "q": "Bir sezon senin",
-       "b": "Fideler yeni dikildi. 35 gün boyunca ölç, düzelt, ilerle. Bir ara hava **değişecek**; hazır ol.",
-       "st": {
-        "ec": 1.3,
-        "ph": 5.9,
-        "a": 35,
-        "b": 35,
-        "B": 3
-       },
-       "days": 35,
-       "ev": {
-        "20": {
-         "T": 28
+       "t": "tani",
+       "h": "Fideyi oku",
+       "tur": [
+        {
+         "z": "Tepsi 1",
+         "b": "Fideler dün dimdikti. Bu sabah birkaçı **toprak hizasından** incelip yana devrilmiş. Küpler sırılsıklam.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 300,
+           "h": 50,
+           "t": "ıslak küpler",
+           "c": "#a9a58a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 150,
+           "y": 165,
+           "t": "🌱",
+           "z1": 34,
+           "c": "#1d1d22"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 330,
+           "y": 178,
+           "t": "🌱",
+           "z1": 34,
+           "c": "#1d1d22",
+           "r": 80
+          }
+         },
+         "o": [
+          "Çökerten mantarı",
+          "Işık fazla gelmiş",
+          "Besin çok koyu"
+         ],
+         "ex": "**Çökerten**, sürekli ıslak ve havasız yatakta gelişen mantarların işidir. Devrileni at, tepsiyi kurut, hava dolaştır. Eski tepsiyi yıkamadan kullanma.",
+         "no": [
+          "",
+          "Fazla ışık yaprağı yakar, sapı dipten inceltmez.",
+          "Koyu besin yaprak ucunu kurutur."
+         ]
+        },
+        {
+         "z": "Tepsi 2",
+         "b": "Sap **uzun ve beyazımsı**, iki küçük yaprak tepede. Işık günde 14 saat açık ama lamba tepsiden 80 santim yukarıda.",
+         "a": {
+          "a": {
+           "k": "hidro",
+           "x": 240,
+           "y": 235,
+           "s": 0.95,
+           "b": 0.45,
+           "uzun": 1,
+           "yc": "#b5cf7a"
+          }
+         },
+         "o": [
+          "Lamba çok uzakta",
+          "Işık süresi çok uzun",
+          "Sıcaklık çok düşük"
+         ],
+         "ex": "Süre doğru ama **şiddet** yetmiyor. Lambayı 20–30 santime indir. Uzamış domatesi derin dikebilirsin; marulu yeniden ekmek daha hızlıdır.",
+         "no": [
+          "",
+          "14 saat fide için uygundur.",
+          "Soğukta fide uzamaz, yerinde sayar."
+         ]
+        },
+        {
+         "z": "Tepsi 3",
+         "b": "İki haftalık marul fidesinin alt yaprakları **soluk**. Yalnız musluk suyu verilmiş.",
+         "a": {
+          "a": {
+           "k": "yaprak",
+           "x": 150,
+           "y": 140,
+           "tur": "saglam",
+           "t": "olması gereken"
+          },
+          "b": {
+           "k": "yaprak",
+           "x": 330,
+           "y": 140,
+           "tur": "soluk",
+           "t": "senin fiden"
+          }
+         },
+         "o": [
+          "Tohumun yemeği bitmiş",
+          "Su çok sertmiş",
+          "Küp mantarlanmış"
+         ],
+         "ex": "Tohumdaki yedek ilk gerçek yaprağa kadar yeter. O günden sonra **hafif besin** şart.",
+         "no": [
+          "",
+          "Sert su pH’ı oynatır; alt yaprak solması açlıktır.",
+          "Mantar sapı devirirdi."
+         ]
         }
-       },
-       "evt": {
-        "20": "Hava dalgası geldi: su 28 °C’ye çıktı."
-       },
-       "goal": {
-        "g": 200,
-        "rot": 0.2
-       },
-       "ex": "Ticari seralar da aynısını yapar: düzenli ölçüm, küçük düzeltmeler. Hidroponikte bitkiyi değil suyu yönetirsin."
+       ]
       },
       {
        "t": "mcq",
-       "q": "32. gün, hava ısındı. Marul ortadan uzun bir sap çıkarmaya başladı, yaprağı acılaştı. Ne yaparsın?",
+       "q": "Haftada 4 marul yiyorsunuz. Fide 2 hafta, büyüme 4 hafta sürüyor. Hiç bitmeyen bir düzen için aynı anda sistemde kaç bitki olur?",
        "o": [
-        "Hemen hasat ederim: tohuma kaçıyor",
-        "Besini artırırım ki yaprak yapsın",
-        "Sapı kesip iki hafta daha beklerim",
-        "Işığı 20 saate çıkarırım"
+        "8 fide, 16 büyüyen",
+        "4 fide, 4 büyüyen",
+        "4 fide, 16 büyüyen"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Sıcak ve uzun gün marula “ömrün bitiyor, tohum yap” der. Geri dönüşü yok, acılık her gün artar. Bir dahakine **dış yaprakları** daha erken topla ya da yaza dayanıklı çeşit seç."
+       "ex": "Her hafta 4 yeni tohum: fide yerinde 2 haftalık (8), büyütme yerinde 4 haftalık (16) bitki bulunur. Yerini **haftalık tüketimden** hesapla."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Ev ve balkon",
+   "desc": "Kavanozdan boruya, marul ile domatese.",
+   "lessons": [
+    {
+     "id": "balkon",
+     "title": "Balkonunu tanı",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Güneşi say, tahmin etme",
+       "beats": [
+        {
+         "b": "Güneşli bir günde balkonuna **üç kez** bak: sabah 9, öğlen 13, akşam 17. Güneş doğrudan kaç saat vuruyor, yaz.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 240,
+           "y": 250,
+           "s": 1.1,
+           "gun": 1
+          }
+         }
+        },
+        {
+         "b": "**Güney** cephe 6 saat ve üstü: domates, biber, çilek. **Doğu ya da batı** 3–5 saat: marul, fesleğen, maydanoz. **Kuzey**: nane, roka ve lamba.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 100,
+           "y": 230,
+           "h": 170,
+           "w": 90,
+           "c": "#f2b632",
+           "d": "6+ saat",
+           "t": "güney"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 230,
+           "h": 100,
+           "w": 90,
+           "c": "#f2cf7a",
+           "d": "3–5",
+           "t": "doğu, batı"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 230,
+           "h": 30,
+           "w": 90,
+           "c": "#b8c4cc",
+           "d": "0–2",
+           "t": "kuzey"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Kışın gün kısalır, güneş alçalır. Yazın dolup taşan balkon ocakta **üçte bire** düşebilir. Kışın yapraklı bitki, yazın meyve düşün.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 230,
+           "h": 170,
+           "w": 100,
+           "c": "#f2b632",
+           "t": "temmuz"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 230,
+           "h": 52,
+           "w": 100,
+           "c": "#f2cf7a",
+           "t": "ocak"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Işığın birimi: mol",
+       "beats": [
+        {
+         "b": "Bitkinin bir günde aldığı ışığa **günlük ışık toplamı** denir, birimi moldür. Marul **12–17**, domates **20–30** ister.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 120,
+           "y": 230,
+           "h": 80,
+           "w": 80,
+           "c": "#7ab08a",
+           "d": "12–17",
+           "t": "marul"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 250,
+           "y": 230,
+           "h": 100,
+           "w": 80,
+           "c": "#c98a8a",
+           "d": "17–20",
+           "t": "çilek"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 230,
+           "h": 150,
+           "w": 80,
+           "c": "#d98a5a",
+           "d": "20–30",
+           "t": "domates"
+          }
+         }
+        },
+        {
+         "b": "Lambanın kutusunda **PPFD** yazıyorsa hesabı kolaydır: PPFD × saat × 0,0036. 200 PPFD, 14 saat: yaklaşık **10 mol**. Lümen yazan kutu bitki için bir şey söylemez.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 360,
+           "h": 64,
+           "t": "200 × 14 × 0,0036 ≈ 10 mol",
+           "c": "#fff1cc",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttisik",
+       "h": "Kış marulu için lamba ayarla",
+       "b": "Ocak, doğuya bakan camın önü: güneşten günde **4 mol** geliyor. Yarım metrekarelik rafta marul için toplamı **12–17 mol** yap. Ayda en çok **16 kWh**, en az 6 saat karanlık.",
+       "gunes": 4,
+       "dli": [
+        12,
+        17
+       ],
+       "bitki": "marul",
+       "kwh": 16,
+       "kar": 6,
+       "ex": "Güç ile süre birbirinin yerini tutar. Uzun ve yumuşak ışık yaprağı daha az yorar; ama bitkiye gece de lazımdır."
+      },
+      {
+       "t": "anlat",
+       "h": "Ağırlık, rüzgâr, komşu",
+       "beats": [
+        {
+         "b": "Bir litre su **bir kilo**. 60 litrelik tank, kovalar ve sen: balkonun aynı köşesinde 200 kilo birikebilir. Ağırlığı **duvar dibine** ve boydan boya yay.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 240,
+           "y": 250,
+           "s": 1.1
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "60 L su = 60 kg",
+           "z1": 20,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Eski ya da çatlağı olan balkonda büyük tank kurma. Emin değilsen bir **inşaat mühendisine** sor; bu soru bir maruldan önemlidir.",
+         "a": {
+          "y": {
+           "t": "şüphe varsa önce sor"
+          }
+         }
+        },
+        {
+         "b": "Üst katlarda asıl düşman **rüzgâr**: yaprağı kurutur, uzun domatesi devirir. Korkuluğa file ger, saksıyı **bağla**; aşağıdan insan geçiyor.",
+         "a": {
+          "a": {
+           "ruz": 1
+          },
+          "y": {
+           "t": "rüzgâr kurutur ve devirir"
+          }
+         }
+        },
+        {
+         "b": "Priz dışarıdaysa kapaklı ve **kaçak akım rölesine** bağlı olsun. Taşan su komşunun balkonuna iner: altına tepsi koy.",
+         "a": {
+          "a": {
+           "ruz": 0
+          },
+          "y": {
+           "t": "su ve elektrik ayrı dursun"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hangi balkona ne?",
+       "tur": [
+        {
+         "z": "7. kat, güney",
+         "b": "Günde 7 saat güneş, sert rüzgâr. Ev sahibi **domates** hayal ediyor.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 240,
+           "y": 250,
+           "gun": 1,
+           "ruz": 1
+          }
+         },
+         "o": [
+          "Bodur domates, file ve bağ",
+          "Boylu sırık domates, iplerle",
+          "Yalnız marul, rüzgâr az vurur"
+         ],
+         "ex": "Işık domatese yeter. Rüzgâr yüzünden **bodur** çeşit, ağır saksı ve file gerekir. İki metrelik sırık domates yelken gibi çalışır.",
+         "no": [
+          "",
+          "İki metrelik bitki rüzgârda devrilir.",
+          "Marul yaz güneşinde burada tohuma kaçar."
+         ]
+        },
+        {
+         "z": "2. kat, kuzey",
+         "b": "Doğrudan güneş yok. Lamba istemiyorlar.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 240,
+           "y": 250
+          }
+         },
+         "o": [
+          "Nane ve roka, sabırla",
+          "Çilek ve biber",
+          "Hiçbir şey yetişmez"
+         ],
+         "ex": "Gölgede yavaş büyüyen **yapraklılar** yaşar. Meyve ise ışıkla yapılır; kuzeyde çiçek açsa da tutmaz.",
+         "no": [
+          "",
+          "Meyve için ışık çok az.",
+          "Nane gölgeye dayanır."
+         ]
+        },
+        {
+         "z": "Zemin, güneybatı",
+         "b": "Temmuz. Koyu renk 5 litrelik kavanozlar öğleden sonra güneşin altında. Marullar **öğlen pörsüyor**.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 240,
+           "y": 250,
+           "gun": 1
+          }
+         },
+         "o": [
+          "Kökler ısınıyor",
+          "Besin çok zayıf",
+          "Işık yetersiz"
+         ],
+         "ex": "Küçük ve koyu kap güneşte **35 dereceyi** geçer; sıcak suda oksijen kalmaz. Kabı beyaza sar, gölgeye al, daha **büyük** kap kullan.",
+         "no": [
+          "",
+          "Açlık öğlen gelip akşam geçmez.",
+          "Tam tersine çok güneş var."
+         ]
+        }
+       ]
       }
      ]
     },
@@ -1281,6 +1986,5632 @@
         }
        ],
        "ex": "Az aletle başlanır. Sırayla: ışık geçirmez kap, A+B besin, **pH kiti**; EC metre ikinci partide."
+      }
+     ]
+    },
+    {
+     "id": "sezon",
+     "title": "Tohumdan sofraya",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Otuz beş günlük plan",
+       "beats": [
+        {
+         "b": "Tohumu nemli **süngere** koy. Birkaç günde çatlar. İlk gerçek yapraklar çıkıp kök süngerin altından sarkınca **tanka** geçer.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 200,
+           "w": 70,
+           "h": 46,
+           "t": "sünger",
+           "c": "#e8d9a8",
+           "z1": 14
+          },
+          "o": {
+           "k": "ok",
+           "x": 190,
+           "y": 190,
+           "x2": 250,
+           "y2": 190
+          },
+          "b": {
+           "k": "hidro",
+           "x": 360,
+           "y": 235,
+           "s": 0.75,
+           "b": 0.35,
+           "hava": 1,
+           "t": "2. hafta"
+          }
+         }
+        },
+        {
+         "b": "Sonra rutin: **üç günde bir** ölç. Su eksildiyse ekle; EC yükseldiyse **düz su**, düştüyse besin. pH her gün biraz **yukarı** kayar, geri çek.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "ölç",
+           "c": "#cfe6f5",
+           "z1": 22
+          },
+          "o1": {
+           "k": "ok",
+           "x": 173,
+           "y": 130,
+           "x2": 205,
+           "y2": 130
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 270,
+           "y": 130,
+           "w": 120,
+           "h": 60,
+           "t": "tamamla",
+           "c": "#d9f0dd",
+           "z1": 22
+          },
+          "o2": {
+           "k": "ok",
+           "x": 333,
+           "y": 130,
+           "x2": 362,
+           "y2": 130
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 420,
+           "y": 130,
+           "w": 90,
+           "h": 60,
+           "t": "pH",
+           "c": "#f2d9a8",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir şey daha: iki haftada bir **suyu baştan** hazırla. Bitki mineralleri eşit hızda tüketmez; EC doğru görünür ama içindeki **karışım** bozulmuştur.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 140,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#bfe0b0",
+           "t": "1. gün: dengeli"
+          },
+          "b": {
+           "k": "beher",
+           "x": 340,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#d8cfa0",
+           "t": "20. gün: potasyum bitti"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 50,
+           "t": "ikisi de EC 1,3",
+           "z1": 20,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "hydro",
+       "q": "Bir sezon senin",
+       "b": "Fideler yeni dikildi. 35 gün boyunca ölç, düzelt, ilerle. Bir ara hava **değişecek**; hazır ol.",
+       "st": {
+        "ec": 1.3,
+        "ph": 5.9,
+        "a": 35,
+        "b": 35,
+        "B": 3
+       },
+       "days": 35,
+       "ev": {
+        "20": {
+         "T": 28
+        }
+       },
+       "evt": {
+        "20": "Hava dalgası geldi: su 28 °C’ye çıktı."
+       },
+       "goal": {
+        "g": 200,
+        "rot": 0.2
+       },
+       "ex": "Ticari seralar da aynısını yapar: düzenli ölçüm, küçük düzeltmeler. Hidroponikte bitkiyi değil suyu yönetirsin."
+      },
+      {
+       "t": "mcq",
+       "q": "32. gün, hava ısındı. Marul ortadan uzun bir sap çıkarmaya başladı, yaprağı acılaştı. Ne yaparsın?",
+       "o": [
+        "Hemen hasat ederim: tohuma kaçıyor",
+        "Besini artırırım ki yaprak yapsın",
+        "Sapı kesip iki hafta daha beklerim",
+        "Işığı 20 saate çıkarırım"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Sıcak ve uzun gün marula “ömrün bitiyor, tohum yap” der. Geri dönüşü yok, acılık her gün artar. Bir dahakine **dış yaprakları** daha erken topla ya da yaza dayanıklı çeşit seç."
+      }
+     ]
+    },
+    {
+     "id": "boru",
+     "title": "Boru sistemi kur",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İnce bir su perdesi",
+       "beats": [
+        {
+         "b": "Hafif eğik bir oluğun dibinden **film gibi ince** su akar. Kökün altı suda, üstü havada kalır. Adı NFT, yani besin filmi.",
+         "a": {
+          "a": {
+           "k": "boru",
+           "x": 240,
+           "y": 170,
+           "ad": 1,
+           "eg": 0.6
+          }
+         }
+        },
+        {
+         "b": "Eğim yüz santimde **1–4 santim**. Daha azı göl yapar, daha çoğunda su kökü yalayıp geçer.",
+         "a": {
+          "a": {
+           "eg": 0.15,
+           "gol": 60,
+           "t": "eğim az: göl"
+          }
+         }
+        },
+        {
+         "b": "Oluk en çok **7–9 metre** olsun. Baştaki bitki besini ve oksijeni alır, sondakine yorgun su kalır.",
+         "a": {
+          "a": {
+           "eg": 0.6,
+           "gol": 0,
+           "t": ""
+          }
+         }
+        },
+        {
+         "b": "Oluk başına dakikada **1–2 litre** su yeter. Yuvarlak boruda su ortada derinleşir, kökler dipte yumak olur; **düz tabanlı** oluk daha iyidir.",
+         "a": {
+          "a": {
+           "t": "düz tabanlı oluk"
+          }
+         }
+        },
+        {
+         "b": "Gerçeği: bir işçi oluklardaki deliklere fide yerleştiriyor. Oluklar alçak olduğu için çömelerek çalışıyor; seninki **bel hizasında** olsun.",
+         "g": "top-nft"
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Dört metrelik oluğu kur",
+       "b": "Parçalar yerde: oluk, depo, dalgıç pompa, hortum, fideler. **Doğru sırayla** kur.",
+       "a": {
+        "a": {
+         "k": "boru",
+         "x": 240,
+         "y": 170,
+         "n": 0,
+         "ak": 0,
+         "eg": 0
+        }
+       },
+       "is": [
+        {
+         "t": "Oluğu dört metrede 8 cm eğimle sabitle",
+         "ok": "Yüz santimde 2 santim: göl yapmadan akar.",
+         "a": {
+          "a": {
+           "eg": 0.6,
+           "t": "eğim tamam"
+          }
+         }
+        },
+        {
+         "t": "Depoyu alçak uca koy, kapağını kapat",
+         "ok": "Su kendi ağırlığıyla depoya döner. Kapak ışığı keser.",
+         "er": "Oluğun alçak ucu belli olmadan depo yerini bulamaz.",
+         "a": {
+          "a": {
+           "t": "depo alçak uçta"
+          }
+         }
+        },
+        {
+         "t": "Pompayı ve hortumu bağla",
+         "ok": "Pompa suyu yüksek uca basar.",
+         "er": "Pompanın duracağı depo henüz yerinde değil.",
+         "a": {
+          "a": {
+           "t": "hortum bağlandı"
+          }
+         }
+        },
+        {
+         "t": "Yalnız suyla bir gün çalıştır",
+         "ok": "Kaçak ve göl şimdi görünür; fide varken onarmak zordur.",
+         "er": "Suyu yürütecek düzen daha tamam değil.",
+         "a": {
+          "a": {
+           "ak": 1,
+           "t": "sızıntı denemesi"
+          }
+         }
+        },
+        {
+         "t": "Besini ve pH’ı ayarla",
+         "ok": "EC 1,2, pH 5,8. Depo küçükse her gün ölç; az su çabuk değişir.",
+         "er": "Önce kaçak denemesi. Yoksa besinli su yere akar.",
+         "a": {
+          "a": {
+           "t": "EC 1,2 · pH 5,8"
+          }
+         }
+        },
+        {
+         "t": "Köklü fideleri yerleştir",
+         "ok": "Kök filme değiyor. İlk günler akış kesintisiz olsun.",
+         "er": "Düzen denenmeden bitki konmaz.",
+         "a": {
+          "a": {
+           "n": 5,
+           "t": "hazır"
+          }
+         }
+        }
+       ],
+       "ex": "Kuruluş bir öğleden sonra sürer. En çok unutulan adım susuz değil, **bitkisiz** denemedir."
+      },
+      {
+       "t": "tani",
+       "h": "Olukta arıza",
+       "tur": [
+        {
+         "z": "Sabah",
+         "b": "Yalnız **ortadaki** iki marul sararıyor, kökleri kahverengi. Oluk oraya doğru hafif bel vermiş.",
+         "a": {
+          "a": {
+           "k": "boru",
+           "x": 240,
+           "y": 170,
+           "eg": 0.3,
+           "gol": -10
+          }
+         },
+         "o": [
+          "Çukurda su birikiyor",
+          "Besin baştakilere gidiyor",
+          "Pompa fazla güçlü"
+         ],
+         "ex": "Durgun su **oksijensizdir**. Oluğun altına bir destek daha koy; her metrede bir ayak bel vermeyi önler.",
+         "no": [
+          "",
+          "Öyle olsa en sondakiler sararırdı.",
+          "Güçlü akış göl yapmaz."
+         ]
+        },
+        {
+         "z": "Öğlen",
+         "b": "Bütün marullar **aynı anda** pörsüdü. Oluk kupkuru, pompadan ses geliyor.",
+         "a": {
+          "a": {
+           "k": "boru",
+           "x": 240,
+           "y": 170,
+           "ak": 0,
+           "sol": 1,
+           "eg": 0.6
+          }
+         },
+         "o": [
+          "Hortum ya da süzgeç tıkanmış",
+          "Elektrik kesilmiş",
+          "Besin çok koyu"
+         ],
+         "ex": "Pompa dönüyor ama su gelmiyor: girişte **yosun ya da kök**. Süzgeci haftada bir yıka. Sıcak günde olukta kökler bir saatte kurur.",
+         "no": [
+          "",
+          "Pompanın sesi geliyor; elektrik var.",
+          "Koyu besin oluğu kurutmaz."
+         ]
+        },
+        {
+         "z": "Üçüncü hafta",
+         "b": "Sondaki bitkiler baştakilerden **küçük**. Oluk 14 metre.",
+         "a": {
+          "a": {
+           "k": "boru",
+           "x": 240,
+           "y": 170,
+           "eg": 0.6,
+           "n": 5
+          }
+         },
+         "o": [
+          "Oluk çok uzun",
+          "Eğim çok fazla",
+          "Lamba başa yakın"
+         ],
+         "ex": "Suyun oksijeni ve azotu yolda tükenir. 14 metreyi **iki** 7 metreye böl, ikisini de ayrı besle.",
+         "no": [
+          "",
+          "Fazla eğim hepsini birden etkiler.",
+          "Soruda ışık farkı yok; tek fark uzaklık."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Sıcak bir yaz günü, apartmanda elektrik kesildi. Oluktaki 20 marulu kurtaracak en ucuz hazırlık hangisi?",
+       "o": [
+        "Şarjlı akvaryum pompası ve kısa hortum",
+        "Depoya fazladan besin koymak",
+        "Oluğun eğimini artırmak"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kökler havada; tek ihtiyaç **suyun yürümesi**. Pompan yoksa bir bardakla saatte iki kez üstten su dökmek de iş görür."
+      }
+     ]
+    },
+    {
+     "id": "kova",
+     "title": "Balkonda domates, biber, çilek",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Meyve başka bir iş",
+       "beats": [
+        {
+         "b": "Marul 6 haftada biter. Domates aylarca yaşar, ağırdır ve çok su içer. Ona **su tankı** değil, içi dolu bir **kova** yakışır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 215,
+           "w": 110,
+           "h": 80,
+           "t": "kova",
+           "c": "#c9a07a",
+           "z1": 20
+          },
+          "d": {
+           "k": "domates",
+           "x": 150,
+           "y": 176,
+           "boy": 0.8,
+           "sal": 3,
+           "ren": 0.7
+          }
+         }
+        },
+        {
+         "b": "Kovanın içi: yarı **perlit**, yarı **kokopit**. Perlit beyaz, hafif bir taştır; **hava** tutar. Kokopit hindistan cevizi lifidir; **su** tutar.",
+         "a": {
+          "p": {
+           "k": "kutu",
+           "x": 360,
+           "y": 90,
+           "w": 170,
+           "h": 54,
+           "t": "perlit: hava",
+           "c": "#f5f5f0",
+           "z1": 18
+          },
+          "k": {
+           "k": "kutu",
+           "x": 360,
+           "y": 160,
+           "w": 170,
+           "h": 54,
+           "t": "kokopit: su",
+           "c": "#c9a07a",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Bitki başına **15 litre** kova. Altına delik, deliğin altına tepsi. Kokopit bazen tuzludur; ilk doldurmadan önce bol suyla yıka.",
+         "a": {
+          "p": null,
+          "k": null,
+          "y": {
+           "k": "yazi",
+           "x": 360,
+           "y": 130,
+           "t": "bitki başına\n15 litre",
+           "z1": 22,
+           "c": "#2f76a8"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Suyu nasıl veririm?",
+       "beats": [
+        {
+         "b": "Besinli suyu üstten ver. Verdiğinin **beşte biri** alttan aksın. O akan su, birikmiş tuzu da götürür. Adı **drenaj**.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 2,
+           "dam": 1,
+           "dr": 0.4
+          },
+          "y": {
+           "k": "yazi",
+           "x": 420,
+           "y": 150,
+           "t": "%20",
+           "z1": 20,
+           "c": "#2f76a8"
+          }
+         }
+        },
+        {
+         "b": "Tepsideki suyu geri dökme: tuzu yüksektir. Çiçeklere ver ya da dök. Tepside su **bekletme**; kök boğulur, sinek ürer.",
+         "a": {
+          "y": {
+           "t": "geri dökme",
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "Yazın iki üç kez, serin günde bir kez. Emin değilsen kovayı **kaldır**: hafifse susamıştır.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 190,
+           "w": 110,
+           "h": 80,
+           "t": "kova",
+           "c": "#c9a07a",
+           "z1": 20
+          },
+          "o": {
+           "k": "ok",
+           "x": 240,
+           "y": 140,
+           "x2": 240,
+           "y2": 70,
+           "w": 6,
+           "tx": 70,
+           "t": "hafif mi?"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Arı yoksa sen varsın",
+       "beats": [
+        {
+         "b": "Domates çiçeğinin erkeği de dişisi de içindedir; polenin düşmesi için **titremesi** gerekir. Tarlada bunu rüzgâr ve yaban arısı yapar.",
+         "a": {
+          "a": {
+           "k": "bocek",
+           "x": 150,
+           "y": 120,
+           "tip": "ari",
+           "t": "yaban arısı",
+           "an": "salla"
+          },
+          "d": {
+           "k": "domates",
+           "x": 340,
+           "y": 240,
+           "sal": 2,
+           "ren": 0.1
+          }
+         }
+        },
+        {
+         "b": "Kapalı balkonda öğlen, çiçek sapına **elektrikli diş fırçasını** iki saniye değdir. Haftada üç kez yeter. Biberde hafifçe silkelemek de olur.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 150,
+           "y": 140,
+           "t": "🪥",
+           "z1": 54,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Gövdeyle yaprak arasından çıkan sürgüne **koltuk** denir. Sırık domateste koparılır, yoksa bitki ormana döner. **Bodur** çeşitte bırakılır; meyvesi oradadır.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 2,
+           "ren": 0.4,
+           "boy": 1.1
+          },
+          "o": {
+           "k": "ok",
+           "x": 380,
+           "y": 120,
+           "x2": 262,
+           "y2": 150,
+           "c": "#b5483a",
+           "tx": 78,
+           "ty": -12,
+           "t": "koltuk"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çileği dikerken ortadaki **taç** açıkta kalsın. Gömülürse çürür. İlk çiçekleri kopar ki bitki önce kök yapsın.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 160,
+           "h": 70,
+           "t": "",
+           "c": "#c9a07a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "🍓",
+           "z1": 46,
+           "c": "#1d1d22"
+          },
+          "o": {
+           "k": "ok",
+           "x": 370,
+           "y": 110,
+           "x2": 270,
+           "y2": 158,
+           "c": "#2f7d43",
+           "tx": 70,
+           "ty": -24,
+           "t": "taç dışarıda"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kovadaki domates neden böyle?",
+       "tur": [
+        {
+         "z": "Meyve",
+         "b": "Domateslerin **altı siyah ve çökük**. Yapraklar sağlam. Hafta sonu yoktun, sonra bolca suladın.",
+         "g": "top-burun",
+         "o": [
+          "Sulama düzensiz",
+          "Mantar bulaşmış",
+          "Demir eksik"
+         ],
+         "ex": "Adı **çiçek burnu çürüklüğü**. Mikrop değil; meyvenin ucuna kalsiyum yetişmemiş. Kalsiyum suyla taşınır, su kesilince yolda kalır. Düzenli sula, bozuk meyveyi kopar.",
+         "no": [
+          "",
+          "Mantar rastgele leke yapar, hep dipten başlamaz.",
+          "Demir yeni yaprağı sarartır, meyveyi değil."
+         ]
+        },
+        {
+         "z": "Çiçek",
+         "b": "Bitki gür, çiçek çok ama **meyve bağlamıyor**. Balkon camla kapalı, öğlen 36 derece.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 0,
+           "boy": 1.2
+          }
+         },
+         "o": [
+          "Sıcakta polen işlemiyor",
+          "Azot çok az",
+          "Kova çok büyük"
+         ],
+         "ex": "32 derecenin üstünde polen kısırlaşır; kapalı balkonda titreten de yoktur. Camı aç, gölgele, sabah serinliğinde çiçeği titret.",
+         "no": [
+          "",
+          "Bitki gür; azot az olsa cılız kalırdı.",
+          "Büyük kova meyveyi engellemez."
+         ]
+        },
+        {
+         "z": "Yaprak",
+         "b": "Yaprak kenarları kuru, drenaj suyu EC **5,8**. Verdiğin su 2,2.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 2,
+           "dr": 0.15,
+           "yc": "#8fa05a"
+          }
+         },
+         "o": [
+          "Kovada tuz birikmiş",
+          "Besin yetersiz",
+          "pH çok düşük"
+         ],
+         "ex": "Az drenajla sulayınca bitki suyu içer, tuz kalır. Bir kez **bol düz suya yakın** (EC 1) çözeltiyle yıka, sonra drenajı %20–30’da tut.",
+         "no": [
+          "",
+          "Çıkan su girenin iki katından koyu; besin fazla.",
+          "Kenar kuruması ve EC tuzu gösteriyor."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Dört kişilik aile, güney balkon, 6 kova. Yazın salata için ne ekersin?",
+       "o": [
+        "4 bodur domates, 2 biber",
+        "6 sırık domates",
+        "3 kabak, 3 karpuz"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Bodur domates balkona sığar, ipe ve sürekli budamaya ihtiyaç duymaz. Kabak ve karpuzun **bir** bitkisi balkonu kaplar."
+      }
+     ]
+    },
+    {
+     "id": "evbakim",
+     "title": "Haftada yarım saat",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Küçük bir takvim",
+       "beats": [
+        {
+         "b": "**Her gün**, on saniye: su var mı, pompa çalışıyor mu, yaprak dik mi?",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 130,
+           "h": 76,
+           "t": "her gün\nbak",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Üç günde bir**: EC ile pH. **Haftada bir**: süzgeci yıka, yaprakların **altına** bak.",
+         "a": {
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 140,
+           "h": 76,
+           "t": "3 günde bir\nölç",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 120,
+           "w": 130,
+           "h": 76,
+           "t": "haftada bir\ntemizle",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "pH aletinin ucu bir **camdır** ve kurursa bozulur. Kapağında saklama sıvısı olsun, ayda bir pH 7 ve pH 4 sıvısıyla **ayarla**. Yanlış ölçen alet, aletsizlikten kötüdür.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 150,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#a9d8a0",
+           "t": "pH 7"
+          },
+          "b": {
+           "k": "beher",
+           "x": 330,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#f0a8a0",
+           "t": "pH 4"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Yaprağın altındaki kim?",
+       "tur": [
+        {
+         "z": "Fesleğen",
+         "b": "Genç uçlarda kümelenmiş **yeşil, yavaş** böcekler, yaprak yapış yapış. İkisini kumaşın üstüne alıp yakından baktın.",
+         "g": "top-biti",
+         "o": [
+          "Yaprak biti",
+          "Beyaz sinek",
+          "Kırmızı örümcek"
+         ],
+         "ex": "Önce suyla yıka. Kalanına yarım litre suya bir çay kaşığı **sıvı arap sabunu**; akşam sık, sabah durula. Üç dört günde bir tekrar et.",
+         "no": [
+          "",
+          "Beyaz sinek dokununca uçuşur.",
+          "O böcek gözle zor görünür ve ağ örer."
+         ]
+        },
+        {
+         "z": "Domates",
+         "b": "Bitkiye dokununca **beyaz bir bulut** kalkıp yeniden konuyor.",
+         "g": "top-sinek",
+         "o": [
+          "Beyaz sinek",
+          "Yaprak biti",
+          "Küf sporu"
+         ],
+         "ex": "**Sarı yapışkan tuzak** hem yakalar hem sayar. Yumurtalar yaprak altındadır; sabunlu su oraya değmeli.",
+         "no": [
+          "",
+          "Yaprak bitinin çoğu kanatsızdır, uçuşmaz.",
+          "Küf konup kalkmaz."
+         ]
+        },
+        {
+         "z": "Çilek",
+         "b": "Yaprakta iğne ucu gibi **sarı noktalar**, uçlarda ince ağ. Balkon sıcak ve kuru.",
+         "a": {
+          "a": {
+           "k": "bocek",
+           "x": 240,
+           "y": 140,
+           "tip": "akar",
+           "t": "",
+           "s": 1.6
+          }
+         },
+         "o": [
+          "Kırmızı örümcek",
+          "Trips",
+          "Demir eksikliği"
+         ],
+         "ex": "Kuru sıcağı sever. Yaprak altını **ıslat**, havayı nemlendir, çok tutulmuş yaprağı kopar. Böcek değil akardır; böcek ilacı çoğu kez etkilemez.",
+         "no": [
+          "",
+          "Trips gümüşi çizik ve siyah nokta bırakır, ağ örmez.",
+          "Eksiklik ağ örmez."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sofraya giden yol",
+       "beats": [
+        {
+         "b": "Toprak yok diye **mikrop yok** demek değildir. Tanka elini, tabağına yaprağı sokuyorsun. Elini yıka, evcil hayvanı uzak tut, yaprağı yine yıka.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 130,
+           "y": 150,
+           "t": "🧼",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "🥬",
+           "z1": 50,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 350,
+           "y": 150,
+           "t": "🍽️",
+           "z1": 50,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Her sezon sonunda düzeni boşalt, ovala, sulandırılmış **çamaşır suyuyla** sil, durula ve kurut. Çamaşır suyunu asit ya da pH düşürücüyle **asla** karıştırma: zehirli gaz çıkar.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 170,
+           "h": 60,
+           "t": "çamaşır suyu",
+           "c": "#eaf1fb",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 170,
+           "h": 60,
+           "t": "pH düşürücü",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "x": {
+           "k": "yazi",
+           "x": 240,
+           "y": 132,
+           "t": "✕",
+           "z1": 34,
+           "c": "#b5483a"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 215,
+           "t": "karışırsa klor gazı",
+           "z1": 20,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Besin ve asit şişelerini çocuğun ulaşamayacağı yerde, **etiketli** sakla. Asidi suya ekle, suyu aside değil.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 330,
+           "y": 235,
+           "dol": 0.7,
+           "c": "#cfe6f5",
+           "s": 1.2,
+           "t": "su"
+          },
+          "o": {
+           "k": "ok",
+           "x": 190,
+           "y": 80,
+           "x2": 300,
+           "y2": 130,
+           "c": "#b5483a",
+           "tx": -72,
+           "ty": -22,
+           "t": "asit"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 130,
+           "y": 220,
+           "t": "asit → suya",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Üç haftalık tatil",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Gitmeden bir hafta önce",
+         "b": "Balkonda 6 marul, 2 domates var. Dönüş 21 gün sonra. Marullar neredeyse hazır.",
+         "a": {
+          "a": {
+           "k": "balkon",
+           "x": 240,
+           "y": 250,
+           "gun": 1
+          }
+         },
+         "o": [
+          [
+           "Marulu topla, yalnız domatesi bırak",
+           "Az bitki, az risk. Marul zaten beklese acılaşacaktı."
+          ],
+          [
+           "Hepsini bırak, tankı ağzına kadar doldur",
+           "Marullar üç haftada tohuma kaçtı, suyu da domateslerden önce içti."
+          ]
+         ]
+        },
+        {
+         "z": "Domatesler",
+         "b": "İki domates sıcak günde 4 litreye yakın su içiyor. Komşun yardım edebilir ama anlamıyor.",
+         "a": {
+          "a": {
+           "kap": 0
+          },
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 240,
+           "sal": 3,
+           "ren": 0.7,
+           "boy": 0.9
+          }
+         },
+         "o": [
+          [
+           "Şişelere günlük su hazırla, numarala",
+           "“Her sabah bir şişe.” Komşu hiçbir şey ölçmedi, domatesler yaşadı.",
+           "son",
+           "Sade tarif kazandı"
+          ],
+          [
+           "EC ve pH ölçmeyi öğret",
+           "İkinci gün aleti yanlış okudu, dört ölçü asit koydu.",
+           "son",
+           "Fazla bilgi"
+          ]
+         ]
+        }
+       ],
+       "ex": "Başkasına bırakılacak düzen **tek cümleyle** anlatılmalı."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Küçük arazi",
+   "desc": "100–1000 m²: su, tünel, damla, iklim, domates.",
+   "lessons": [
+    {
+     "id": "arazi",
+     "title": "Araziye çıkmadan: su, yer, izin",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Önce suyu tahlil ettir",
+       "beats": [
+        {
+         "b": "Evde musluk suyuyla başladın. Arazide **kuyu** var ve içinde ne olduğunu kimse bilmiyor. Sera kurmadan önce suyu laboratuvara yolla.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 110,
+           "y": 240,
+           "s": 1.25,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          },
+          "w": {
+           "k": "beher",
+           "x": 330,
+           "y": 238,
+           "dol": 0.7,
+           "c": "#bfe0ea",
+           "t": "kuyu suyu"
+          }
+         }
+        },
+        {
+         "b": "Dört sayı iste: **EC**, **pH**, **bikarbonat**, **sodyum**. EC 0,5’in altı çok iyi. 1’in üstünde besine az yer kalır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 230,
+           "h": 40,
+           "w": 70,
+           "c": "#5f9f68",
+           "d": "0,3",
+           "t": "yağmur"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 230,
+           "h": 70,
+           "w": 70,
+           "c": "#d9a62c",
+           "d": "0,8",
+           "t": "orta kuyu"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 230,
+           "h": 160,
+           "w": 70,
+           "c": "#c8372d",
+           "d": "1,9",
+           "t": "tuzlu kuyu"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Bikarbonat** suyun inadıdır: pH’ı sürekli yukarı iter. Asitle kırılır. **Sodyum** ise hiçbir şeyle kırılmaz; ya az olmalı ya arıtılmalı.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 190,
+           "h": 80,
+           "t": "bikarbonat\nasitle azalır",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 190,
+           "h": 80,
+           "t": "sodyum\nkalır",
+           "c": "#f8ded8",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Üç kuyu, üç karar",
+       "sabit": 1,
+       "tur": [
+        {
+         "z": "Kuyu A",
+         "b": "EC **0,5** · pH 7,6 · bikarbonat orta · sodyum düşük.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 240,
+           "y": 235,
+           "dol": 0.7,
+           "c": "#bfe0ea",
+           "s": 1.3
+          }
+         },
+         "o": [
+          "Asitle kullanırım",
+          "Yağmur suyuyla karıştırırım",
+          "Bu suyla başlamam"
+         ],
+         "d": 0,
+         "ex": "İyi su. Asit bikarbonatı kırar, pH iner."
+        },
+        {
+         "z": "Kuyu B",
+         "b": "EC **1,1** · pH 7,4 · sodyum sınırda (3 mmol/L).",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 240,
+           "y": 235,
+           "dol": 0.7,
+           "c": "#cfdca8",
+           "s": 1.3
+          }
+         },
+         "o": [
+          "Asitle kullanırım",
+          "Yağmur suyuyla karıştırırım",
+          "Bu suyla başlamam"
+         ],
+         "d": 1,
+         "ex": "Çatıdan toplanan **yağmur suyu** neredeyse saftır. Yarı yarıya karışım sodyumu yarıya indirir. 500 m² çatıya düşen 100 mm yağmur **50 ton** su demektir."
+        },
+        {
+         "z": "Kuyu C",
+         "b": "EC **2,8** · sodyum ve klor çok yüksek. Denize 400 metre.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 240,
+           "y": 235,
+           "dol": 0.7,
+           "c": "#d8c08a",
+           "s": 1.3
+          }
+         },
+         "o": [
+          "Asitle kullanırım",
+          "Yağmur suyuyla karıştırırım",
+          "Bu suyla başlamam"
+         ],
+         "d": 2,
+         "ex": "Besin koymadan marul sınırını aşıyor. **Ters ozmoz** cihazı arıtır, ama ilk masraf ve atık suyu hesaba katmadan başlanmaz."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Tuzlu suyu arıtmak",
+       "beats": [
+        {
+         "b": "Ters ozmoz cihazı suyu çok ince bir zardan **basınçla** geçirir; tuz geride kalır. Karşılığında suyun bir bölümü tuzlu atık olur, pompa da elektrik yakar.",
+         "g": "top-ozmoz"
+        },
+        {
+         "b": "Küçük arazide önce ucuzunu dene: **oluk ve yağmur deposu**. Arıtma, başka çare kalmayınca alınır.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 180,
+           "y": 240,
+           "tip": "tunel"
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 120,
+           "x2": 392,
+           "y2": 170,
+           "c": "#2f76a8",
+           "tx": 20,
+           "ty": -14,
+           "t": "yağmur"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 420,
+           "y": 206,
+           "w": 80,
+           "h": 66,
+           "t": "depo",
+           "c": "#5b656c",
+           "tc": "#ffffff",
+           "z1": 18
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yerin beş sorusu",
+       "beats": [
+        {
+         "b": "**Güneş**: kışın öğlen gölge düşüyor mu? **Rüzgâr**: hâkim yön nereden? Tepe değil, rüzgârı kırılmış düzlük.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "tip": "tunel"
+          },
+          "g": {
+           "k": "daire",
+           "x": 420,
+           "y": 50,
+           "w": 22,
+           "c": "#ffc93c"
+          }
+         }
+        },
+        {
+         "b": "**Su**: sıcak yaz gününde domates metrekareye **5–7 litre** içer. 500 m² için günde 3 tonu aşkın. Kuyun kesilirse diye en az **iki üç günlük** depo.",
+         "a": {
+          "d": {
+           "k": "kutu",
+           "x": 420,
+           "y": 200,
+           "w": 80,
+           "h": 70,
+           "t": "depo",
+           "c": "#5b656c",
+           "tc": "#ffffff",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Elektrik**: pompa durursa torbadaki bitki yarım gün, oluktaki marul bir saat dayanır. **Yol**: ürünü taşıyan araç kışın kapına gelebiliyor mu?",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "elektrik ve yol",
+           "z1": 20,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**Drenaj suyu**: damladan artan tuzlu suyu dereye verme. Meyve ağacına, çime ya da yeniden kullanmaya ayır.",
+         "a": {
+          "y": {
+           "t": "artan su nereye?"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kâğıt işi",
+       "beats": [
+        {
+         "b": "2024’te çıkan yönetmeliğe göre toplam **100 m² ve üstü** kapalı üretim alanı olanlar ilçe tarım müdürlüğüne kayıt yaptırıyor. Çiftçi belgesi ve üretici kayıt defteri isteniyor.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#b9b4a6"
+          },
+          "b": {
+           "k": "belge",
+           "x": 140,
+           "y": 140,
+           "w": 120,
+           "h": 140,
+           "t": "KAYIT",
+           "z1": 18,
+           "muhur": 1
+          },
+          "k": {
+           "k": "kisi",
+           "x": 330,
+           "y": 240,
+           "s": 1.25,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          }
+         }
+        },
+        {
+         "b": "Yapının izin durumu yere ve yapıya göre değişir. **Malzemeyi almadan önce** ilçe tarım müdürlüğüne ve belediyeye ya da il özel idaresine sor, cevabı yazılı al.",
+         "a": {
+          "b": {
+           "t": "İZİN"
+          }
+         }
+        },
+        {
+         "b": "Tarsim sera sigortası, faiz destekli kredi ve hibe çağrıları da oradan öğrenilir. Koşullar her yıl değişir; geçen yılın bilgisiyle **bütçe yapma**.",
+         "a": {
+          "b": {
+           "t": "DESTEK"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "600 m² tünelde yazın domates. Metrekareye günde 6 litre su, %25’i drenaj olarak akıyor ve bunu ayrı topluyorsun. Üç günlük depo en az kaç ton olmalı?",
+       "o": [
+        "11 ton",
+        "4 ton",
+        "2 ton"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "600 × 6 = 3.600 litre, yani 3,6 ton. Üç gün **10,8 ton**. Drenaj verilen suyun içindedir; ayrıca eklenmez."
+      }
+     ]
+    },
+    {
+     "id": "tunel",
+     "title": "Tünel mi, sera mı?",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Örtünün altında ne değişir?",
+       "beats": [
+        {
+         "b": "Örtü güneşi içeri alır, ısıyı tutar, yağmuru ve rüzgârı keser. Mevsimin başına ve sonuna **haftalar** ekler.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "tip": "tunel",
+           "s": 1.2
+          }
+         }
+        },
+        {
+         "b": "**Yüksek tünel**: ucuz, kendin kurabilirsin, ama kapıları açık tutmak dışında havası değişmez. **Sera**: yan duvarı yüksek, çatısı açılır, askı ve otomasyon taşır.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "a": {
+           "k": "sera",
+           "x": 120,
+           "y": 240,
+           "tip": "tunel",
+           "s": 0.75,
+           "t": "tünel"
+          },
+          "b": {
+           "k": "sera",
+           "x": 355,
+           "y": 240,
+           "s": 0.75,
+           "vent": 0.7,
+           "t": "sera"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir yüksek tünelin içi. Burada çilek toprağa dikilmiş; aynı yapının altına topraksız torba da dizilir.",
+         "g": "top-tunel"
+        },
+        {
+         "b": "Wageningen’in ölçüsü: hava açıklığı **taban alanının en az %30’u** olmalı. 9 × 45 metrelik bir tünelin yalnız iki ucunu açmak ancak **%10** sağlar.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 230,
+           "h": 55,
+           "w": 90,
+           "c": "#c8372d",
+           "d": "%10",
+           "t": "iki uç açık"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 230,
+           "h": 165,
+           "w": 90,
+           "c": "#5f9f68",
+           "d": "%30",
+           "t": "gereken"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çözüm: tünelin iki yanı boyunca plastiği yukarı **sarmak** ve tepeye açıklık vermek. Dışarısı 30 derece olduğunda kapalı tünel fırın olur.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "tip": "tunel",
+           "vent": 1,
+           "s": 1.2
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttiklim",
+       "h": "Temmuz, öğleden sonra",
+       "b": "Dışarısı **32 derece**, güneş tepede. İçeriyi **30 derecenin altında**, nem açığını 0,6–1,8 arasında tut.",
+       "dis": {
+        "T": 32,
+        "RH": 35,
+        "rad": 850
+       },
+       "sic": [
+        22,
+        30
+       ],
+       "acik": [
+        0.6,
+        1.8
+       ],
+       "isit": 0,
+       "sol": [
+        35,
+        0,
+        90,
+        1
+       ],
+       "ex": "**Nem açığı**, havanın bitkiden ne kadar su çektiğidir. Yalnız pencere açmak dışarıdan serin yapmaz. Önce gölge güneşi kesti, sonra hava ısıyı taşıdı, sis de buharlaşırken serinletti."
+      },
+      {
+       "t": "anlat",
+       "h": "Kurarken paranın gittiği yerler",
+       "beats": [
+        {
+         "b": "**Temel ve rüzgâr**: tüneli kar değil çoğu kez rüzgâr söker. Ayaklar betona ya da derin çakılan kazığa, plastik iki yandan toprağa gömülür.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "tip": "tunel"
+          },
+          "o": {
+           "k": "ok",
+           "x": 30,
+           "y": 120,
+           "x2": 100,
+           "y2": 160,
+           "w": 6,
+           "c": "#2f76a8",
+           "ty": -28,
+           "t": "rüzgâr"
+          }
+         }
+        },
+        {
+         "b": "**Kar**: ısıtmasız tünelde kar birikirse direk büker. Gece yağarsa kalk, içeriden süpürgeyle vurup düşür.",
+         "a": {
+          "o": null,
+          "k": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "❄ ❄ ❄",
+           "z1": 34,
+           "c": "#3f6f94"
+          }
+         }
+        },
+        {
+         "b": "**Örtü**: sera plastiği güneşte eskir, ışık geçirgenliği düşer; genelde **üç yılda bir** değişir. Her yıl yıka: kirli örtü ışığın üçte birine yakınını çalabilir.",
+         "a": {
+          "k": null,
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "%1 fazla ışık ≈ %1 fazla ürün",
+           "z1": 19,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "**Böcek filesi**: pencereye takılır, beyaz sineği dışarıda tutar ama **havayı da keser**. File taktıysan açıklığı büyüt.",
+         "a": {
+          "y": {
+           "t": "file = daha geniş pencere",
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Teklifleri oku",
+       "tur": [
+        {
+         "z": "Teklif 1",
+         "b": "“Tepesi 2,2 metre, daha ucuz.” **Sırık domates** yetiştireceksin.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "tip": "tunel",
+           "s": 0.8
+          }
+         },
+         "o": [
+          "Reddederim, alçak",
+          "Kabul, ısıtması kolay",
+          "Kabul, rüzgâr az tutar"
+         ],
+         "ex": "Domates askıya çıkar. Ayrıca alçak seranın havası **çabuk ısınır**; yükseklik ısıya tampon olur. Domates için oluk altı en az 3–4 metre istenir.",
+         "no": [
+          "",
+          "Az hacim yazın hızla ısınır.",
+          "Rüzgâr için ayak sağlamlaştırılır, tavan alçaltılmaz."
+         ]
+        },
+        {
+         "z": "Teklif 2",
+         "b": "“Çatı penceresi pahalı; yerine iki büyük **vantilatör** koyalım.” Köyde yazın elektrik sık kesiliyor.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "s": 0.95
+          }
+         },
+         "o": [
+          "Pencere isterim",
+          "Vantilatör yeter",
+          "İkisi de gereksiz"
+         ],
+         "ex": "Pencere elektriksiz de çalışır. Yalnız vantilatöre güvenen kapalı serada kesinti **yirmi dakikada** bitkiyi haşlayabilir.",
+         "no": [
+          "",
+          "Kesintide sera nefessiz kalır.",
+          "Yazın havalandırmasız sera olmaz."
+         ]
+        },
+        {
+         "z": "Teklif 3",
+         "b": "“Aynı paraya **iki kat** alan, ama ısıtma yok.” Plan: yaz domatesi, kış marulu. İlin Antalya.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "a": {
+           "k": "sera",
+           "x": 120,
+           "y": 240,
+           "tip": "tunel",
+           "s": 0.7
+          },
+          "b": {
+           "k": "sera",
+           "x": 350,
+           "y": 240,
+           "tip": "tunel",
+           "s": 0.7
+          }
+         },
+         "o": [
+          "Uygun, plan buna göre",
+          "Hayır, kışın domates şart",
+          "Hayır, alan hep küçük olmalı"
+         ],
+         "ex": "Marul **serin** ister, donmadıkça yaşar. Isıtmasız sera, ürün mevsime uydurulursa kazanır.",
+         "no": [
+          "",
+          "Kış domatesi ısıtma ister; planda yok.",
+          "Alan işçiliğe ve pazara göre seçilir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sulama",
+     "title": "Torba, damla, drenaj",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Toprağın yerine ne koyarız?",
+       "beats": [
+        {
+         "b": "Kökü tutan, besin vermeyen maddeye **substrat** denir. En yaygını **kokopit** torbası: hafif, su tutar, ucuzdur.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1
+          }
+         }
+        },
+        {
+         "b": "**Taş yünü** daha düzenlidir, her torbası aynıdır; ama hata affetmez ve atığı sorundur. **Perlit** yerlidir, çok hava tutar, sık sulama ister.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 140,
+           "h": 80,
+           "t": "kokopit\naffeder",
+           "c": "#c9a07a",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 140,
+           "h": 80,
+           "t": "taş yünü\ndüzgün",
+           "c": "#c9c4a8",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 140,
+           "h": 80,
+           "t": "perlit\nhavalı",
+           "c": "#f5f5f0",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Perlit** yakından: ısıyla patlatılmış volkan camı, mısır patlağı gibi. Tanelerin arası hava, yüzeyi su tutar.",
+         "g": "top-perlit"
+        },
+        {
+         "b": "Torbalar **%0,5 eğimli** oluğa dizilir ki artan su bir uçta toplansın. Üstü beyaz olur: ışığı geri verir, serin kalır, yosun tutmaz.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.5
+          },
+          "o": {
+           "k": "ok",
+           "x": 400,
+           "y": 150,
+           "x2": 418,
+           "y2": 238,
+           "c": "#2f76a8",
+           "tx": 30,
+           "ty": -20,
+           "t": "drenaj"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yeni dikilmiş bir sera: beyaz örtülü torbalar, her fidenin dibinde ince damla borusu, arada çalışma yolu.",
+         "g": "top-sira"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Drenaj bir israf değil, bir gösterge",
+       "beats": [
+        {
+         "b": "Metrekarede 2,5 domates, her birine bir **damlatıcı**: saatte 2 litre. Az ve sık verilir; yazın günde ondan çok kez.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1
+          }
+         }
+        },
+        {
+         "b": "Verdiğinin **%15–30’u** alttan akmalı. Daha azsa torbada **tuz** birikir. Daha çoksa su ve gübre boşa gider.",
+         "a": {
+          "a": {
+           "dr": 0.45
+          },
+          "y": {
+           "k": "yazi",
+           "x": 420,
+           "y": 150,
+           "t": "%15–30",
+           "z1": 19,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Bitkiyi içiren ışıktır. Güneşin gün boyu bıraktığı enerji ölçülür; her birimi için metrekareye **2–3 mililitre** su verilir. Bulut gelirse sulama kendiliğinden azalır.",
+         "a": {
+          "g": {
+           "k": "daire",
+           "x": 110,
+           "y": 90,
+           "w": 34,
+           "c": "#ffc93c"
+          },
+          "o": {
+           "k": "ok",
+           "x": 160,
+           "y": 110,
+           "x2": 260,
+           "y2": 150,
+           "c": "#b85a00",
+           "ty": -16,
+           "t": "ışık"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 360,
+           "y": 170,
+           "w": 210,
+           "h": 60,
+           "t": "su = ışık × 2–3 ml",
+           "c": "#cfe6f5",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttsula",
+       "h": "Beş gün, tek ayar",
+       "b": "Hava her gün değişecek, sen değiştiremeyeceksin. Beş günün **hepsinde** drenajı %15–35 arasında tutan tek ayarı bul.",
+       "ex": "Saat ayarı güneşlide aç, bulutluda boğulmuş bitki demek. Küçük bir **ışık ölçer** kendini bir sezonda çıkarır. Yoksa sabah havaya bakıp turu elle değiştirirsin."
+      },
+      {
+       "t": "tani",
+       "h": "Sabah turu",
+       "tur": [
+        {
+         "z": "07.00",
+         "b": "Güneş yeni doğdu. Torbalar gece boyunca hafiflemiş ama yaprakta hareket yok. İlk sulama **ne zaman**?",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3
+          }
+         },
+         "o": [
+          "Güneşten bir iki saat sonra",
+          "Gece yarısı, hazır olsun",
+          "Öğlen, iyice kuruyunca"
+         ],
+         "ex": "Bitki ışıkla içmeye başlar. Gece verilen su kökü **havasız** bırakır; geç verilen su sabah büyümesini kaçırır. Son sulama da gün batımından epey önce biter.",
+         "no": [
+          "",
+          "Gece bitki içmez, su torbada bekler.",
+          "Öğlene kadar bitki susuz çalışır."
+         ]
+        },
+        {
+         "z": "Aynı sıra",
+         "b": "Bir torbanın bitkisi pörsük, komşuları iyi. O torbadan **hiç drenaj yok**.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "yc": "#a9b86a",
+           "dr": 0
+          }
+         },
+         "o": [
+          "Damlatıcısı tıkalı",
+          "EC çok düşük",
+          "Işık az geliyor"
+         ],
+         "ex": "Tek bitki hastaysa önce **tek bitkinin** borusuna bak. Damlatıcıyı çıkar, bardağa akıt, komşusuyla karşılaştır. Hat başına süzgeç tıkanmanın çoğunu önler.",
+         "no": [
+          "",
+          "EC herkeste aynı; hepsi etkilenirdi.",
+          "Komşular aynı ışıkta."
+         ]
+        },
+        {
+         "z": "Drenaj kabı",
+         "b": "Verilen EC **2,4**, çıkan EC **4,9**. Drenaj payı %8.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.12
+          }
+         },
+         "o": [
+          "Su az, tuz birikiyor",
+          "Besin çok zayıf",
+          "Her şey yolunda"
+         ],
+         "ex": "Çıkan ile giren arasındaki fark **1–1,5’i** aşınca uyarıdır. Önce suyu artır, besini değil.",
+         "no": [
+          "",
+          "Çıkan su zaten çok koyu.",
+          "Drenaj %15’in altında, EC iki kat."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bugün drenaj %28, EC farkı 0,8. Yarın için hava raporu: sabahtan akşama kapalı. Işık ölçerin yok, turlar saatle dönüyor. Ne yaparsın?",
+       "o": [
+        "Tur sayısını düşürürüm",
+        "Aynen bırakırım",
+        "EC’yi düşürürüm"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Bulutlu günde domates güneşlidekinin **üçte biri** kadar içer. Tur aynı kalırsa torba bataklığa döner, kök havasız kalır."
+      }
+     ]
+    },
+    {
+     "id": "iklim",
+     "title": "Havayı okumak",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Nem değil, nem açığı",
+       "beats": [
+        {
+         "b": "Sıcak hava daha çok su taşır. O yüzden “nem %70” tek başına bir şey söylemez. Bitki için önemli olan, havanın **daha ne kadar su çekebileceği**: nem açığı.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 140,
+           "y": 230,
+           "dol": 0.7,
+           "c": "#9fd0ea",
+           "t": "15 °C, %70"
+          },
+          "b": {
+           "k": "beher",
+           "x": 340,
+           "y": 230,
+           "dol": 0.7,
+           "c": "#9fd0ea",
+           "s": 1.5,
+           "t": "30 °C, %70"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "ikisi de %70, boş yerleri farklı",
+           "z1": 18,
+           "c": "#2f76a8"
+          }
+         }
+        },
+        {
+         "b": "Birimi **kPa**. Çoğu sebze için **0,5–1,2** iyidir. Çok düşükse yaprak terleyemez, kalsiyum taşınmaz, mantar uyanır.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 400,
+           "h": 44,
+           "t": "",
+           "c": "#ece7da"
+          },
+          "m": {
+           "k": "kutu",
+           "x": 215,
+           "y": 110,
+           "w": 150,
+           "h": 44,
+           "t": "0,5–1,2",
+           "c": "#9fd6a4",
+           "z1": 20
+          },
+          "a": {
+           "k": "yazi",
+           "x": 85,
+           "y": 170,
+           "t": "ıslak: mantar",
+           "z1": 17,
+           "c": "#2f76a8"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 395,
+           "y": 170,
+           "t": "kuru: susar",
+           "z1": 17,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çok yüksekse bitki kendini korumak için yapraktaki **gözenekleri** kapatır. Gözenek kapanınca karbondioksit de giremez; bitki büyümeyi durdurur.",
+         "a": {
+          "a": {
+           "k": "yaprak",
+           "x": 140,
+           "y": 140,
+           "tur": "saglam",
+           "t": "açık gözenek"
+          },
+          "b": {
+           "k": "yaprak",
+           "x": 340,
+           "y": 140,
+           "tur": "soluk",
+           "t": "kapandı"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttiklim",
+       "h": "Nisan, öğlen",
+       "b": "Dışarısı 20 derece, güneşli. İçeriyi **20–26 derece**, nem açığını **0,5–1,2** yap.",
+       "dis": {
+        "T": 20,
+        "RH": 55,
+        "rad": 650
+       },
+       "sic": [
+        20,
+        26
+       ],
+       "acik": [
+        0.5,
+        1.2
+       ],
+       "isit": 0,
+       "sol": [
+        45,
+        0,
+        35,
+        0
+       ],
+       "ex": "Dışarısı serin ama kapalı sera yine de fırınlaşır. Baharda en sık hata, sabah kapalı unutulan penceredir."
+      },
+      {
+       "t": "anlat",
+       "h": "Sabahın tehlikeli saati",
+       "beats": [
+        {
+         "b": "Gece yaprak soğur. Güneş doğunca hava hızla ısınır ve nemlenir, **meyve ile yaprak soğuk kalır**. Üstlerinde çiy oluşur.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe4e6"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "buhar": 1
+          }
+         }
+        },
+        {
+         "b": "Su damlası, **kurşuni küfün** çimlenmesi için yeterlidir. Onu ilaçtan önce hava durdurur.",
+         "a": {
+          "m": {
+           "k": "daire",
+           "x": 240,
+           "y": 60,
+           "w": 26,
+           "c": "#8a8f86",
+           "t": "küf",
+           "z1": 15
+          }
+         }
+        },
+        {
+         "b": "Yöntem ters gelir: soğuk sabahta aynı anda **biraz ısıt, biraz hava aç**. Isınan hava nemi alır, pencereden çıkar.",
+         "a": {
+          "m": null,
+          "s": {
+           "buhar": 0,
+           "isi": 1,
+           "vent": 0.4
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "ttiklim",
+       "h": "Kasım sabahı, 07.30",
+       "b": "Dışarısı 9 derece ve nemli. Yapraklar ıslanmak üzere. **16–21 derece**, nem açığı **0,4–1,1**.",
+       "dis": {
+        "T": 9,
+        "RH": 88,
+        "rad": 60
+       },
+       "sic": [
+        16,
+        21
+       ],
+       "acik": [
+        0.4,
+        1.1
+       ],
+       "sis": 0,
+       "golge": 0,
+       "sol": [
+        5,
+        40,
+        0,
+        0
+       ],
+       "ex": "Isıtma nemi yok etmez; havanın **kapasitesini** büyütür. Hava da onu dışarı taşır. Isıtma pahalı olduğundan pencere yalnız parmak kadar açılır."
+      },
+      {
+       "t": "tani",
+       "h": "Kayıt defterini oku",
+       "tur": [
+        {
+         "z": "Gece kaydı",
+         "b": "22.00: 17 °C, %88 · 02.00: 13 °C, **%100** · 06.00: 12 °C, %100. Sabah alt yapraklar ıslak.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#2c3448"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#4a4a42"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "buhar": 1
+          }
+         },
+         "o": [
+          "Gece ısı ve hava eksik",
+          "Gündüz ışık eksik",
+          "Sulama eksik"
+         ],
+         "ex": "Hava soğudukça taşıyabileceği su azalır; dört saatte %88’den %100’e çıkar. Gece **14–16 derecenin** altına düşürmemek ve hafif hava bırakmak gerekir.",
+         "no": [
+          "",
+          "Kayıt geceye ait.",
+          "Yaprak zaten ıslak."
+         ]
+        },
+        {
+         "z": "Öğlen kaydı",
+         "b": "13.00: 29 °C, %35, nem açığı **2,6**. Domatesler öğlen pörsüyor, torbalar ıslak.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "yc": "#a9b86a",
+           "vent": 1
+          }
+         },
+         "o": [
+          "Hava fazla kuru",
+          "Torbalar susuz",
+          "Besin fazla zayıf"
+         ],
+         "ex": "Su var ama yaprak kökün yetiştiğinden **hızlı** kaybediyor. Sis, gölge ya da yola su dökmek açığı düşürür. Daha çok sulamak kökü boğar.",
+         "no": [
+          "",
+          "Torbalar ıslak.",
+          "Açlık öğlen pörsütmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "domates",
+     "title": "Domatesi yönetmek",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Askıdaki bitki",
+       "beats": [
+        {
+         "b": "Serada domates **ipe** sarılarak yukarı çıkar. Tepeye varınca ip gevşetilir, gövde yana yatırılır; bir sezonda sekiz on metre uzar.",
+         "a": {
+          "a": {
+           "k": "domates",
+           "x": 140,
+           "y": 250,
+           "boy": 1.2,
+           "sal": 4,
+           "ren": 0.7
+          },
+          "b": {
+           "k": "domates",
+           "x": 330,
+           "y": 250,
+           "boy": 1.2,
+           "sal": 4,
+           "ren": 0.7
+          }
+         }
+        },
+        {
+         "b": "Metrekareye **2,5 bitki**. Daha sık dikersen yaprak yaprağı gölgeler, hava dolaşmaz; ürün artmaz, hastalık artar.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "2,5 bitki / m²",
+           "z1": 20,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Haftalık iş hep aynıdır: **koltuk** al, tepeyi ipe sar, kızarmaya başlayan salkımın altındaki **yaşlı yaprakları** topla.",
+         "a": {
+          "y": {
+           "t": "her hafta aynı sıra"
+          }
+         }
+        },
+        {
+         "b": "Aylar sonra: taş yününde, askıda domates. Alt yapraklar toplanmış, salkımlar açıkta, yerdeki beyaz örtü ışığı geri veriyor.",
+         "g": "top-aski"
+        },
+        {
+         "b": "Salkımda çok meyve varsa **seyrelt**: dört beş iyi domates, sekiz cılızdan çok kazandırır.",
+         "a": {
+          "a": {
+           "k": "domates",
+           "x": 150,
+           "y": 250,
+           "sal": 2,
+           "ren": 0.8,
+           "t": "seyreltilmiş"
+          },
+          "b": {
+           "k": "domates",
+           "x": 330,
+           "y": 250,
+           "sal": 5,
+           "ren": 0.2,
+           "t": "hepsi kalmış"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bombus kovanı",
+       "beats": [
+        {
+         "b": "Seraya küçük bir kovan **bombus arısı** konur. Çiçeği göğsüyle titretir, polen düşer. Bakanlık raporu dekara **1,5 kovan** hesaplıyor ve her ay yeniliyor.",
+         "a": {
+          "a": {
+           "k": "bocek",
+           "x": 140,
+           "y": 120,
+           "tip": "ari",
+           "t": "bombus",
+           "an": "salla",
+           "s": 1.3
+          },
+          "d": {
+           "k": "domates",
+           "x": 340,
+           "y": 250,
+           "sal": 2,
+           "ren": 0.1
+          }
+         }
+        },
+        {
+         "b": "Yakından bir bombus kraliçesi. Tüylü göğsü polen toplar. Bu tür Amerika’da, Avrupa ve Türkiye seralarında ise **Bombus terrestris** kullanılır.",
+         "g": "top-ari"
+        },
+        {
+         "b": "Arı uğramış çiçeğin borusunda **kahverengi ısırık izi** kalır. Yürürken yirmi çiçeğe bak; izli olan yarının altındaysa kovan zayıftır.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "ısırık izi = tozlaştı",
+           "z1": 19,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Arılar 30 derecenin üstünde çalışmaz. İlaç sıkılacaksa kovan akşamdan **kapatılıp dışarı** alınır; her ilacın arıya zararı etikette yazar.",
+         "a": {
+          "y": {
+           "t": "30 °C üstünde dinlenir",
+           "c": "#b5483a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Pazartesi turu",
+       "b": "Sabah 8, tek başına 200 m² domates. İşleri **doğru sırayla** yap.",
+       "a": {
+        "d": {
+         "k": "domates",
+         "x": 150,
+         "y": 250,
+         "boy": 1.1,
+         "sal": 3,
+         "ren": 0.7,
+         "alt": "#a9a85a"
+        },
+        "k": {
+         "k": "kisi",
+         "x": 330,
+         "y": 250,
+         "s": 1,
+         "t": "sen",
+         "c": "#6a7a4a",
+         "sapka": "kasket",
+         "sc": "#8a7a4a"
+        }
+       },
+       "is": [
+        {
+         "t": "Temiz önlük giy, bıçağı dezenfekte et",
+         "ok": "Domates virüsleri elle ve bıçakla taşınır. Her seradan önce.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 330,
+           "y": 70,
+           "t": "🧼",
+           "z1": 40,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "t": "Sağlam sıralardan başla, hastayı sona bırak",
+         "ok": "Hastalığı sen taşımayacaksın.",
+         "er": "Önce kendini ve bıçağını temizle.",
+         "a": {
+          "y": {
+           "t": "1 → 2 → 3"
+          }
+         }
+        },
+        {
+         "t": "Koltukları kuru havada, küçükken kopar",
+         "ok": "Küçük yara öğlene kadar kapanır.",
+         "er": "Önce hangi sıradan başlayacağını belirle.",
+         "a": {
+          "y": {
+           "t": "✂"
+          }
+         }
+        },
+        {
+         "t": "Alttaki yaşlı yaprakları topla",
+         "ok": "Hava dolaşır, ışık meyveye iner. Haftada en çok iki üç yaprak.",
+         "er": "Koltuk işi bitmeden yaprağa geçersen aynı bitkiyi iki kez dolaşırsın.",
+         "a": {
+          "d": {
+           "alt": ""
+          },
+          "y": {
+           "t": "yaprak azaldı"
+          }
+         }
+        },
+        {
+         "t": "Artıkları torbayla dışarı çıkar",
+         "ok": "Yerde kalan yaprak küfün ve sineğin yuvasıdır.",
+         "er": "Daha artık oluşmadı.",
+         "a": {
+          "y": {
+           "t": "🗑️"
+          }
+         }
+        }
+       ],
+       "ex": "İyi seranın kokusu ve zemini temizdir. Turu haftanın **aynı günü** yap; bir hafta atlanan koltuk, dal olur."
+      },
+      {
+       "t": "tani",
+       "h": "Bitki dengesini oku",
+       "tur": [
+        {
+         "z": "1. sıra",
+         "b": "Gövde **çok kalın**, yapraklar içe kıvrık, tepe koyu yeşil. Çiçek az.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "boy": 1.2,
+           "sal": 1,
+           "ren": 0.1,
+           "yc": "#1f6a2a"
+          }
+         },
+         "o": [
+          "Fazla yaprağa çalışıyor",
+          "Meyveye çok yüklenmiş",
+          "Işığı yetmiyor"
+         ],
+         "ex": "Bitki rahat: su ve azot bol. Biraz **zorla**: sulama aralığını aç, EC’yi hafif yükselt, gece gündüz farkını artır. Meyveye döner.",
+         "no": [
+          "",
+          "Meyve yükü gövdeyi inceltirdi.",
+          "Az ışıkta gövde ince kalır."
+         ]
+        },
+        {
+         "z": "2. sıra",
+         "b": "Tepe **ip gibi ince**, çiçekler küçük. Altta altı dolu salkım var.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "boy": 1.2,
+           "sal": 5,
+           "ren": 0.6,
+           "yc": "#8fbf6a"
+          }
+         },
+         "o": [
+          "Meyve yükü ağır",
+          "Azotu fazla",
+          "Suyu fazla"
+         ],
+         "ex": "Bütün enerji meyveye gidiyor. Olgunları **hemen topla**, yeni salkımları üçe dörde seyrelt.",
+         "no": [
+          "",
+          "Fazla azot kalın gövde yapar.",
+          "Fazla su tepeyi ip gibi yapmaz."
+         ]
+        },
+        {
+         "z": "3. sıra",
+         "b": "Domatesler **çatlıyor**. Üç kapalı günün ardından güneş açtı, sulama aynı kaldı.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 3,
+           "ren": 1
+          }
+         },
+         "o": [
+          "Meyve birden su almış",
+          "Kalsiyum eksik",
+          "Arı yetersiz"
+         ],
+         "ex": "Kapalı günde torba doldu, güneşle basınç arttı; kabuk yetişemedi. Kapalı günde sulamayı kıs, olgunu bekletme.",
+         "no": [
+          "",
+          "Kalsiyum eksikliği meyvenin altını karartır.",
+          "Arı eksikliği meyveyi şekilsiz yapar."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "500 m² sera, haftada yalnız 20 saatin var. Metrekareye domates haftada 3 dakika, marul 1 dakika istiyor. Hangisi sığar?",
+       "o": [
+        "Yalnız marul sığar",
+        "İkisi de sığar",
+        "İkisi de sığmaz"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Domates 500 × 3 = 1.500 dakika, yani **25 saat**. Marul 8 saat 20 dakika. Küçük işletmede ürünü çoğu kez toprak değil, **işçilik saati** seçer."
+      }
+     ]
+    },
+    {
+     "id": "hastalik",
+     "title": "İlaçtan önce",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dört duvar",
+       "beats": [
+        {
+         "b": "Zararlıyı ilaçla kovalamak son çaredir. Önünde dört duvar var. Birincisi **temizlik**: kapıda ayak paspası, serada ot yok.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 85,
+           "y": 150,
+           "w": 120,
+           "h": 120,
+           "t": "temizlik",
+           "c": "#d9f0dd",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "İkincisi **engel**: pencerede böcek filesi, çift kapı. Üçüncüsü **tuzak**: sarı ve mavi yapışkan levhalar. Haftada bir say, yaz.",
+         "a": {
+          "k2": {
+           "k": "kutu",
+           "x": 205,
+           "y": 150,
+           "w": 110,
+           "h": 120,
+           "t": "engel",
+           "c": "#cfe6f5",
+           "z1": 17
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 320,
+           "y": 150,
+           "w": 110,
+           "h": 120,
+           "t": "tuzak",
+           "c": "#ffe89a",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "Dördüncüsü **dostlar**: zararlıyı yiyen böcekler satın alınıp salınır. İlaç, bunların yetmediği yerde ve **etikete uygun** kullanılır.",
+         "a": {
+          "k4": {
+           "k": "kutu",
+           "x": 430,
+           "y": 150,
+           "w": 90,
+           "h": 120,
+           "t": "dost",
+           "c": "#f2d9a8",
+           "z1": 17
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kim kimi yer?",
+       "beats": [
+        {
+         "b": "**Kırmızı örümceği** yiyen bir akar var: Phytoseiulus. Armut biçimli, parlak turuncu ve avından **hızlı**. Av bitince kendisi de biter.",
+         "a": {
+          "a": {
+           "k": "bocek",
+           "x": 140,
+           "y": 130,
+           "tip": "akar",
+           "t": "zararlı"
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 130,
+           "x2": 210,
+           "y2": 130
+          },
+          "b": {
+           "k": "bocek",
+           "x": 360,
+           "y": 130,
+           "tip": "akar",
+           "t": "avcı",
+           "c": "#e0502a"
+          }
+         }
+        },
+        {
+         "b": "Gerçek av: Phytoseiulus bir kırmızı örümceği yakalamış. İkisi de **yarım milimetre** kadar; büyüteç taşımak bu yüzden işin parçası.",
+         "g": "top-avci",
+         "z": [
+          0.52,
+          0.5,
+          1.8
+         ]
+        },
+        {
+         "b": "**Beyaz sineğin** yavrusuna yumurtasını bırakan minik bir yaban arısı var: Encarsia. Kararan yavru, işin yürüdüğünü gösterir.",
+         "a": {
+          "a": {
+           "tip": "sinek",
+           "t": "beyaz sinek"
+          },
+          "b": {
+           "tip": "ari",
+           "t": "Encarsia (1 mm)",
+           "s": 0.7
+          }
+         }
+        },
+        {
+         "b": "**Yaprak bitini** uğur böceği ve yavruları yer. Dostu zararlı **azken** sal. Serayı kapladıysa yetişemezler.",
+         "a": {
+          "a": {
+           "tip": "biti",
+           "t": "yaprak biti"
+          },
+          "b": {
+           "tip": "ugur",
+           "t": "uğur böceği",
+           "s": 1
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Teşhis turu",
+       "tur": [
+        {
+         "z": "Yaprak",
+         "b": "Üst yüzde **un serpilmiş** gibi beyaz lekeler. Silince çıkıyor. Havalar ılık, gece nemli.",
+         "a": {
+          "a": {
+           "k": "yaprak",
+           "x": 240,
+           "y": 140,
+           "tur": "saglam",
+           "t": ""
+          },
+          "l1": {
+           "k": "daire",
+           "x": 222,
+           "y": 120,
+           "w": 12,
+           "c": "#f4f4ee"
+          },
+          "l2": {
+           "k": "daire",
+           "x": 262,
+           "y": 150,
+           "w": 14,
+           "c": "#f4f4ee"
+          },
+          "l3": {
+           "k": "daire",
+           "x": 236,
+           "y": 170,
+           "w": 9,
+           "c": "#f4f4ee"
+          }
+         },
+         "o": [
+          "Külleme",
+          "Kurşuni küf",
+          "Kireç lekesi"
+         ],
+         "ex": "**Külleme** sık dikimi ve durgun havayı sever, yaprağın ıslak olmasını istemez. Hava dolaştır, tutulan yaprağı al; ruhsatlı **kükürt** eski ama etkili bir ilaçtır.",
+         "no": [
+          "",
+          "Kurşuni küf gri ve tüylüdür, çürütür.",
+          "Kireç silinince iz bırakır ve yayılmaz."
+         ]
+        },
+        {
+         "z": "Sap",
+         "b": "Budama yarasında **gri, tüylü** küf. Dokununca toz kalkıyor.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 2,
+           "ren": 0.6
+          },
+          "h": {
+           "k": "daire",
+           "x": 240,
+           "y": 170,
+           "w": 13,
+           "c": "#8a8f86"
+          }
+         },
+         "o": [
+          "Kurşuni küf",
+          "Külleme",
+          "Çökerten"
+         ],
+         "ex": "**Botrytis** yaradan ve çiyden girer. Tutulan yeri sağlam dokuya kadar kes, poşete koy; tozunu serada savurma. Sabah nemini düşür.",
+         "no": [
+          "",
+          "Külleme beyaz ve kurudur.",
+          "Çökerten fideyi dipten devirir."
+         ]
+        },
+        {
+         "z": "Domates yaprağı",
+         "b": "İki zar arasında **geniş, saydam galeriler**; içinde küçük tırtıl ve siyah pislik.",
+         "a": {
+          "a": {
+           "k": "yaprak",
+           "x": 240,
+           "y": 140,
+           "tur": "saglam",
+           "t": ""
+          },
+          "l": {
+           "k": "kutu",
+           "x": 255,
+           "y": 120,
+           "w": 46,
+           "h": 26,
+           "c": "#e9e4c8",
+           "cc": "#cfc79a"
+          }
+         },
+         "o": [
+          "Domates güvesi",
+          "Trips",
+          "Beyaz sinek"
+         ],
+         "ex": "**Tuta absoluta** birkaç haftada ürünün çoğunu bitirebilir. Dişi kokulu **feromon tuzağı** ilk kelebeği haber verir. File, tuzak, temizlik ve ruhsatlı biyolojik ilaç birlikte yürür.",
+         "no": [
+          "",
+          "Trips yüzeyi gümüşi çizer, galeri açmaz.",
+          "Beyaz sinek yaprak içine girmez."
+         ]
+        },
+        {
+         "z": "Kök",
+         "b": "Öğlen bitki pörsüyor, su bol. Kök **kahverengi**, dış kabuğu parmakta sıyrılıp içinden ip kalıyor.",
+         "a": {
+          "a": {
+           "k": "hidro",
+           "x": 240,
+           "y": 235,
+           "s": 1.1,
+           "kc": "#7a4a22",
+           "yc": "#a9b86a"
+          }
+         },
+         "o": [
+          "Pythium kök çürüklüğü",
+          "Besin fazlalığı",
+          "Kalsiyum eksikliği"
+         ],
+         "ex": "**Pythium** suyla yayılır ve havasız, ılık kökü sever. Hastayı çıkar, suyu serinlet ve havalandır, dönen suyu dezenfekte et.",
+         "no": [
+          "",
+          "Fazla besin kökü sıyrılır yapmaz.",
+          "Kalsiyum eksikliği meyve ve yaprak ucunda görünür."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Tuzakta yirmi sinek",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Pazartesi",
+         "b": "Geçen hafta sarı tuzakta 3 beyaz sinek vardı, bugün **20**. Hasada 5 gün var, bombus kovanı içeride.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 110,
+           "y": 250,
+           "s": 1.25,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          },
+          "t": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 80,
+           "h": 110,
+           "t": "20",
+           "c": "#ffe24a",
+           "z1": 30
+          },
+          "b": {
+           "k": "bocek",
+           "x": 380,
+           "y": 120,
+           "tip": "sinek",
+           "t": ""
+          }
+         },
+         "o": [
+          [
+           "Hangi sırada yoğun, ona bakarım",
+           "İki sıra kapıya yakın: file yırtılmış. Sorun bütün serada değilmiş."
+          ],
+          [
+           "Bütün serayı hemen ilaçlarım",
+           "Arılar öldü, salınan dost böcekler de. İki hafta sonra sinek daha çoktu."
+          ]
+         ]
+        },
+        {
+         "z": "Kapı tarafı",
+         "b": "Yaprak altları yumurta dolu. Bir ilaç seçmen gerekiyor. Etikette “hasattan önce son ilaçlama: **7 gün**” yazıyor.",
+         "a": {
+          "t": {
+           "t": "7 gün"
+          }
+         },
+         "o": [
+          [
+           "Önce toplarım, sonra o iki sırayı ilaçlarım",
+           "Olgunlar temiz toplandı. Kovan akşam dışarı alındı, etikette yazan süre sonunda geri kondu."
+          ],
+          [
+           "Beş gün yeter, yağmurla akar",
+           "Hal girişinde **kalıntı** çıktı. Ürün imha edildi, isminiz listeye girdi."
+          ]
+         ]
+        },
+        {
+         "z": "Ertesi hafta",
+         "b": "Sinek azaldı. Defteri açtın.",
+         "a": {
+          "t": {
+           "t": "6"
+          }
+         },
+         "o": [
+          [
+           "İlacı, dozu, tarihi, sırayı yazarım",
+           "Üretici kayıt defteri hem yasal zorunluluk hem seneye hatırlayacağın tek şey.",
+           "son",
+           "Kontrol sende"
+          ],
+          [
+           "Aklımda, yazmaya gerek yok",
+           "Üç hafta sonra aynı etken maddeyi üst üste kullandın; sinek bağışıklık kazandı.",
+           "son",
+           "Aklın yetmedi"
+          ]
+         ]
+        }
+       ],
+       "ex": "Say, yerini bul, dar alanda ve etikete göre müdahale et, **yaz**. İlaç seçimini reçete yazan bir ziraat mühendisiyle yap."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Bölüm 4: Profesyonel",
+   "desc": "Kendi reçeten, drenaj, kapalı sistem, para ve bir sezon.",
+   "lessons": [
+    {
+     "id": "recete",
+     "title": "Kendi reçeteni yaz",
+     "tag": "Yap",
+     "mins": 14,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Hazır şişeden çuvala",
+       "beats": [
+        {
+         "b": "Evde A ve B şişesi aldın. Bin litrede fark küçüktü. Günde **on ton** su veren bir serada hazır şişe parayı bitirir; gübreyi **çuvalla** alıp kendin karıştırırsın.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 110,
+           "y": 235,
+           "dol": 0.7,
+           "c": "#e8a85a",
+           "t": "şişe"
+          },
+          "b": {
+           "k": "cuval",
+           "x": 330,
+           "y": 235,
+           "s": 1.4
+          },
+          "bt": {
+           "k": "yazi",
+           "x": 330,
+           "y": 262,
+           "t": "çuval",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Reçete litrede kaç **miligram** besin olacağını söyler; buna ppm de denir. Cornell’in marul reçetesi: azot 150, fosfor 31, potasyum 210, kalsiyum 90, magnezyum 24.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 70,
+           "y": 230,
+           "h": 105,
+           "w": 60,
+           "c": "#7ab08a",
+           "d": "150",
+           "t": "N"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 155,
+           "y": 230,
+           "h": 22,
+           "w": 60,
+           "c": "#d9a62c",
+           "d": "31",
+           "t": "P"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 230,
+           "h": 147,
+           "w": 60,
+           "c": "#b07ab0",
+           "d": "210",
+           "t": "K"
+          },
+          "e": {
+           "k": "cubuk",
+           "x": 325,
+           "y": 230,
+           "h": 63,
+           "w": 60,
+           "c": "#7a9ad0",
+           "d": "90",
+           "t": "Ca"
+          },
+          "f": {
+           "k": "cubuk",
+           "x": 410,
+           "y": 230,
+           "h": 17,
+           "w": 60,
+           "c": "#c98a5a",
+           "d": "24",
+           "t": "Mg"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Domates daha çoğunu ister. Wageningen’in açık sistem reçetesi yaklaşık: azot **224**, fosfor **39**, potasyum **264**, kalsiyum **240**, magnezyum **36**.",
+         "a": {
+          "a": {
+           "h": 157,
+           "d": "224"
+          },
+          "b": {
+           "h": 27,
+           "d": "39"
+          },
+          "c": {
+           "h": 185,
+           "d": "264"
+          },
+          "e": {
+           "h": 168,
+           "d": "240"
+          },
+          "f": {
+           "h": 25,
+           "d": "36"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Beş çuval, beş görev",
+       "beats": [
+        {
+         "b": "**Kalsiyum nitrat** kalsiyumun tek kaynağı; azotun da çoğunu getirir. Hesaba **ondan** başlanır.",
+         "a": {
+          "a": {
+           "k": "cuval",
+           "x": 90,
+           "y": 200,
+           "s": 1.3
+          },
+          "at": {
+           "k": "yazi",
+           "x": 90,
+           "y": 236,
+           "t": "kalsiyum nitrat",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "**Monopotasyum fosfat** fosforun, **magnezyum sülfat** magnezyumun tek kaynağı. İkisi de reçeteyi başka yönde az bozar.",
+         "a": {
+          "b": {
+           "k": "cuval",
+           "x": 240,
+           "y": 200,
+           "s": 1.3
+          },
+          "bt": {
+           "k": "yazi",
+           "x": 240,
+           "y": 236,
+           "t": "MKP",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "cuval",
+           "x": 390,
+           "y": 200,
+           "s": 1.3
+          },
+          "ct": {
+           "k": "yazi",
+           "x": 390,
+           "y": 236,
+           "t": "mag. sülfat",
+           "z1": 16,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Eksik kalan azotu **potasyum nitrat**, en son eksik kalan potasyumu **potasyum sülfat** kapatır. Sıra: Ca, P, Mg, N, K.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 60,
+           "y": 130,
+           "w": 74,
+           "h": 54,
+           "t": "Ca",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 150,
+           "y": 130,
+           "w": 74,
+           "h": 54,
+           "t": "P",
+           "c": "#ffe89a",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 74,
+           "h": 54,
+           "t": "Mg",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 330,
+           "y": 130,
+           "w": 74,
+           "h": 54,
+           "t": "N",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "k5": {
+           "k": "kutu",
+           "x": 420,
+           "y": 130,
+           "w": 74,
+           "h": 54,
+           "t": "K",
+           "c": "#e8dcf2",
+           "z1": 18
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 200,
+           "t": "tek kaynaklıdan çok kaynaklıya",
+           "z1": 18,
+           "c": "#6b645c"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttrecete",
+       "h": "Domates, arıtılmış suyla",
+       "b": "Suyun neredeyse saf. 1000 litre için beş gübreyi ayarla; beş çubuk da **yeşil bölgeye** girsin. Tek kaynaklı besinden başla.",
+       "hedef": {
+        "N": 224,
+        "P": 39,
+        "K": 264,
+        "Ca": 240,
+        "Mg": 36
+       },
+       "su": {},
+       "sol": [
+        1260,
+        220,
+        170,
+        370,
+        290
+       ],
+       "ex": "Demir, mangan, bor, çinko, bakır ve molibden de gerekir ama **gramla** ölçülür; onlar hazır mikro karışım olarak eklenir. Kendin karıştırmaya kalkma."
+      },
+      {
+       "t": "ttrecete",
+       "h": "Aynı domates, kuyu suyuyla",
+       "b": "Kuyu litrede **80 mg kalsiyum**, **30 mg magnezyum** getiriyor; bikarbonatı kıran nitrik asit de **40 mg azot** ekledi (mavi kısım). Reçeteyi yeniden kur.",
+       "hedef": {
+        "N": 224,
+        "P": 39,
+        "K": 264,
+        "Ca": 240,
+        "Mg": 36
+       },
+       "su": {
+        "Ca": 80,
+        "Mg": 30,
+        "N": 40
+       },
+       "sol": [
+        840,
+        420,
+        170,
+        60,
+        120
+       ],
+       "ex": "Aynı bitki, bambaşka çuval listesi. İnternetten alınan reçete bu yüzden tutmaz: o reçete **başkasının suyuna** göre yazılmıştır."
+      },
+      {
+       "t": "anlat",
+       "h": "Yüz kat koyu iki tank",
+       "beats": [
+        {
+         "b": "Her gün gübre tartılmaz. **100 kat koyu** iki stok hazırlanır; makine her litreye onardan 10 mililitre karıştırır.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 130,
+           "y": 235,
+           "dol": 0.8,
+           "c": "#e8a85a",
+           "s": 1.2,
+           "t": "A tankı"
+          },
+          "b": {
+           "k": "beher",
+           "x": 350,
+           "y": 235,
+           "dol": 0.8,
+           "c": "#7a9ad0",
+           "s": 1.2,
+           "t": "B tankı"
+          }
+         }
+        },
+        {
+         "b": "Kalsiyum **A’ya**. Fosfat ve sülfat **B’ye**. Bir araya gelirlerse alçı ve kalsiyum fosfat çöker, damlatıcılar tıkanır. Demir şelatı A’da daha rahattır.",
+         "a": {
+          "a": {
+           "t": "A: Ca, demir"
+          },
+          "b": {
+           "t": "B: P, S, Mg"
+          }
+         }
+        },
+        {
+         "b": "Asit üçüncü bir tankta, **C’de** durur. Koyu asit gözlük, eldiven ve önlük ister; her zaman **suya asit** eklenir.",
+         "a": {
+          "a": {
+           "x": 90
+          },
+          "b": {
+           "x": 240
+          },
+          "c": {
+           "k": "beher",
+           "x": 390,
+           "y": 235,
+           "dol": 0.6,
+           "c": "#f0b0a0",
+           "s": 1.2,
+           "t": "C: asit"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Hangi tanka?",
+       "b": "100 kat koyu stok hazırlıyorsun.",
+       "bins": [
+        {
+         "k": "a",
+         "n": "A tankı"
+        },
+        {
+         "k": "b",
+         "n": "B tankı"
+        },
+        {
+         "k": "c",
+         "n": "C tankı"
+        }
+       ],
+       "items": [
+        {
+         "i": "🧂",
+         "t": "Kalsiyum nitrat",
+         "a": "a",
+         "ex": "Kalsiyum, fosfat ve sülfattan uzak durmalı.",
+         "no": "Kalsiyumun düşmanları hangi tanktaydı?"
+        },
+        {
+         "i": "🧂",
+         "t": "Magnezyum sülfat",
+         "a": "b",
+         "ex": "Sülfat kalsiyumla alçı yapar.",
+         "no": "Adının sonuna bak: sülfat."
+        },
+        {
+         "i": "🧂",
+         "t": "Monopotasyum fosfat",
+         "a": "b",
+         "ex": "Fosfat kalsiyumla çöker.",
+         "no": "Fosfat, kalsiyumla buluşmamalı."
+        },
+        {
+         "i": "🔩",
+         "t": "Demir şelatı",
+         "a": "a",
+         "ex": "Şelat, demiri çözünür tutan kılıftır; B’deki asit ve fosfat onu bozabilir.",
+         "no": "Demiri fosfattan uzak tut."
+        },
+        {
+         "i": "🧪",
+         "t": "Nitrik asit",
+         "a": "c",
+         "ex": "Asit ayrı tankta ve ayrı pompada. Böylece pH, besinden bağımsız ayarlanır.",
+         "no": "pH’ı besinden ayrı yönetmek istersin."
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Reçetede 1000 litre için 1.260 gram kalsiyum nitrat var. 100 kat koyu, 500 litrelik A tankına kaç kilo koyarsın?",
+       "o": [
+        "63 kg",
+        "126 kg",
+        "6,3 kg"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "500 litre stok, 50.000 litre sulama suyu demek: 50 × 1,26 = **63 kg**. Virgülü kaydıran sera, bütün gübreyi bir günde verir."
+      }
+     ]
+    },
+    {
+     "id": "drenaj",
+     "title": "Drenajı konuşturmak",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Her sabah iki bardak",
+       "beats": [
+        {
+         "b": "Bir bardak **damlatıcıdan**, bir bardak **drenajdan**. İkisinin EC’sini, pH’ını ve miktarını yan yana yaz. Profesyonel seranın nabzı budur.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.5
+          },
+          "y": {
+           "k": "yazi",
+           "x": 110,
+           "y": 40,
+           "t": "giren",
+           "z1": 18,
+           "c": "#2f7d43"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 420,
+           "y": 150,
+           "t": "çıkan",
+           "z1": 18,
+           "c": "#2f76a8"
+          }
+         }
+        },
+        {
+         "b": "Domateste kök bölgesinde hedef: EC yaklaşık **2,7**, pH **6,2**. Çıkan su girenin 1–1,5 üstünde olabilir. Daha çoğu bir **hikâye** anlatır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 160,
+           "h": 80,
+           "t": "giren\nEC 2,1",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 215,
+           "y": 130,
+           "x2": 262,
+           "y2": 130
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 170,
+           "h": 80,
+           "t": "çıkan\nEC 2,7–3,5",
+           "c": "#cfe6f5",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Sayıya değil **gidişe** bak. Üç gün üst üste yükselen EC, bir kez yüksek çıkandan önemlidir.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 120,
+           "y": 230,
+           "h": 80,
+           "w": 60,
+           "c": "#d9a62c",
+           "d": "3,0",
+           "t": "pzt"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 220,
+           "y": 230,
+           "h": 105,
+           "w": 60,
+           "c": "#d98a2c",
+           "d": "3,6",
+           "t": "sal"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 320,
+           "y": 230,
+           "h": 135,
+           "w": 60,
+           "c": "#c8372d",
+           "d": "4,3",
+           "t": "çar"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Sabah raporları",
+       "tur": [
+        {
+         "z": "Rapor 1",
+         "b": "Giren EC 2,2, çıkan **4,6**. Drenaj %9. Hava üç gündür güneşli.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.12
+          }
+         },
+         "o": [
+          "Sulamayı artır",
+          "Reçeteyi koyulaştır",
+          "Asidi artır"
+         ],
+         "ex": "Az su, çok ışık. Önce **miktar**: drenaj %25’e çıkınca tuz yıkanır, EC kendiliğinden iner.",
+         "no": [
+          "",
+          "Çıkan zaten iki kat koyu.",
+          "pH’tan söz yok."
+         ]
+        },
+        {
+         "z": "Rapor 2",
+         "b": "Giren EC 2,2, çıkan **1,7**. Drenaj %25. Bitkiler meyve dolu.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.45,
+           "sal": 4,
+           "ren": 0.6
+          }
+         },
+         "o": [
+          "Besini koyulaştır",
+          "Sulamayı artır",
+          "Sulamayı kes"
+         ],
+         "ex": "Çıkan su girenden **zayıf**: bitki sudan çok besin çekiyor. Meyve yükü arttı, reçeteyi yükselt.",
+         "no": [
+          "",
+          "Daha çok aynı su, aynı açlık.",
+          "Susuz bırakmak çözmez."
+         ]
+        },
+        {
+         "z": "Rapor 3",
+         "b": "Çıkan pH iki haftada 6,1’den **7,2’ye** çıktı. Yeni yapraklar sararıyor. Azotun hepsi nitrat.",
+         "a": {
+          "a": {
+           "k": "yaprak",
+           "x": 240,
+           "y": 140,
+           "tur": "damar",
+           "t": "yeni yaprak"
+          }
+         },
+         "o": [
+          "Azotun küçük payını amonyuma çevir",
+          "Demiri iki katına çıkar",
+          "Drenajı azalt"
+         ],
+         "ex": "Kök nitrat alırken pH’ı **yükseltir**, amonyum alırken **düşürür**. Azotun %5–10’u amonyum olunca denge gelir. Fazlası domateste zehirlidir.",
+         "no": [
+          "",
+          "Demir var, pH yüzünden alınamıyor.",
+          "pH’ı düzeltmez, tuzu artırır."
+         ]
+        },
+        {
+         "z": "Rapor 4",
+         "b": "Çıkan pH **4,8**, kök uçları kahverengi. Geçen hafta amonyum payı artırılmıştı.",
+         "a": {
+          "a": {
+           "k": "hidro",
+           "x": 240,
+           "y": 235,
+           "s": 1.05,
+           "kc": "#8a5a2b"
+          }
+         },
+         "o": [
+          "Amonyumu hemen azalt",
+          "Asidi artır",
+          "Besini kes"
+         ],
+         "ex": "İlaç fazla geldi. pH 5’in altında kök zarar görür. Amonyumu **sıfırla**, birkaç gün pH 6 ile yıka, sonra küçük payla dön.",
+         "no": [
+          "",
+          "pH zaten çok düşük.",
+          "Bitki aç değil, kökü yanıyor."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bitkiyi yönlendirmek",
+       "beats": [
+        {
+         "b": "Domates iki işten birine ağırlık verir: **yaprak** ya da **meyve**. Üretici dengeyi suyla ve iklimle iter.",
+         "a": {
+          "a": {
+           "k": "domates",
+           "x": 140,
+           "y": 250,
+           "sal": 1,
+           "yc": "#1f6a2a",
+           "t": "yaprağa çalışıyor"
+          },
+          "b": {
+           "k": "domates",
+           "x": 340,
+           "y": 250,
+           "sal": 5,
+           "ren": 0.8,
+           "t": "meyveye çalışıyor"
+          }
+         }
+        },
+        {
+         "b": "**Meyveye itmek** için: seyrek ama uzun sulama, biraz yüksek EC, gece gündüz sıcaklık farkı. Bitki “işler zorlaşıyor, tohum yap” der.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 70,
+           "w": 220,
+           "h": 50,
+           "t": "meyveye it",
+           "c": "#f8ded8",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 380,
+           "h": 54,
+           "t": "seyrek su · EC ↑ · gece serin",
+           "c": "#fffdf6",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Yaprağa itmek** için tersi: sık ve kısa sulama, düşük EC, ılık gece. Kararı her hafta aynı on bitkide **gövde kalınlığı ve boy** ölçerek ver.",
+         "a": {
+          "k1": {
+           "t": "yaprağa it",
+           "c": "#d9f0dd"
+          },
+          "k2": {
+           "t": "sık su · EC ↓ · gece ılık"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Ölçüm günü",
+       "tur": [
+        {
+         "z": "Kasım",
+         "b": "Haftalık uzama 28 cm, gövde **ince**. Işık az, gece 18 derece.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "boy": 1.3,
+           "sal": 2,
+           "ren": 0.2,
+           "yc": "#9cc46a"
+          }
+         },
+         "o": [
+          "Geceyi serinlet",
+          "Geceyi ısıt",
+          "Suyu sıklaştır"
+         ],
+         "ex": "Az ışıkta ılık gece, bitkiye kazanmadığını **harcatır**. Isıyı düşürmek hem bitkiyi güçlendirir hem yakıtı azaltır.",
+         "no": [
+          "",
+          "Daha çok uzar ve incelir.",
+          "Bu da yaprağa ve uzamaya iter."
+         ]
+        },
+        {
+         "z": "Mayıs",
+         "b": "Gövde çok kalın, tepe kıvrık, çiçek geç açıyor. Işık bol, sulama günde **30 kısa tur**.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 1,
+           "yc": "#1f6a2a",
+           "boy": 1.2
+          }
+         },
+         "o": [
+          "Turları azalt, uzat",
+          "Turları daha da sıklaştır",
+          "Geceyi ısıt"
+         ],
+         "ex": "Bitki fazla rahat. Seyrek ve uzun sulama torbayı araya **kurutur**, çiçeği öne çeker.",
+         "no": [
+          "",
+          "Rahatlığı artırır.",
+          "Ilık gece yaprağa iter."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Laboratuvardan drenaj tahlili geldi: EC tam hedefte ama potasyum yarıya inmiş, kalsiyum ve sülfat iki kat. EC neden uyarmadı?",
+       "o": [
+        "EC toplamı ölçer, içindekileri ayırmaz",
+        "EC aleti ayarsız kalmış",
+        "Potasyum iletken değildir"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kilodan insanın ne yediğini bilemezsin. Dönen suda her **iki haftada bir** laboratuvar tahlili bu yüzden zorunludur."
+      }
+     ]
+    },
+    {
+     "id": "kapali",
+     "title": "Suyu geri kazanmak",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Akan para",
+       "beats": [
+        {
+         "b": "Açık sistemde verilen suyun dörtte biri, içindeki gübreyle birlikte **dışarı** akar. Bir dekarda yılda yüzlerce ton su demek.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.8
+          },
+          "y": {
+           "k": "yazi",
+           "x": 420,
+           "y": 150,
+           "t": "gübreli su",
+           "z1": 16,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "**Kapalı sistem** drenajı toplar, süzer, mikrobunu öldürür, eksiğini tamamlayıp geri verir.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 85,
+           "y": 90,
+           "w": 120,
+           "h": 54,
+           "t": "drenaj",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "o1": {
+           "k": "ok",
+           "x": 148,
+           "y": 90,
+           "x2": 172,
+           "y2": 90
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 235,
+           "y": 90,
+           "w": 110,
+           "h": 54,
+           "t": "süz",
+           "c": "#f5f5f0",
+           "z1": 18
+          },
+          "o2": {
+           "k": "ok",
+           "x": 293,
+           "y": 90,
+           "x2": 317,
+           "y2": 90
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 90,
+           "w": 140,
+           "h": 54,
+           "t": "dezenfekte",
+           "c": "#e8dcf2",
+           "z1": 18
+          },
+          "o3": {
+           "k": "ok",
+           "x": 390,
+           "y": 120,
+           "x2": 390,
+           "y2": 160
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 390,
+           "y": 190,
+           "w": 130,
+           "h": 54,
+           "t": "tamamla",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "o4": {
+           "k": "ok",
+           "x": 322,
+           "y": 190,
+           "x2": 160,
+           "y2": 190
+          },
+          "k5": {
+           "k": "kutu",
+           "x": 90,
+           "y": 190,
+           "w": 120,
+           "h": 54,
+           "t": "bitki",
+           "c": "#fff1cc",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Karşılığında iki düşman kazanırsın: birikmeyi seven **sodyum** ve bir bitkiden hepsine yayılabilen **hastalık**.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 150,
+           "y": 130,
+           "w": 52,
+           "c": "#c8a24a",
+           "t": "sodyum",
+           "z1": 20
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 130,
+           "w": 52,
+           "c": "#7a8f5a",
+           "t": "hastalık",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttsodyum",
+       "h": "Sodyumu sınırda tut",
+       "b": "Kuyuda litrede **3 mmol** sodyum var. On dört hafta sonunda kökte **8 mmol’ü** geçmesin. En çok **%20** boşaltabilirsin; yağmur deposu suyun yarısına yetiyor.",
+       "na": 3,
+       "yag": 50,
+       "en": 20,
+       "sol": [
+        50,
+        20
+       ],
+       "ex": "Boşaltarak da olur, ama su ve gübre gider. **Kaynağı** temizlemek ucuza gelir. Ekim ayında çatı oluğunu temizlemek, bir yıllık sodyum hesabıdır."
+      },
+      {
+       "t": "anlat",
+       "h": "Mikrobu durdur",
+       "beats": [
+        {
+         "b": "Dönen suda Pythium, bakteri ve virüs dolaşabilir. Üç yaygın yol: **UV lamba**, **ısıtma**, **yavaş kum filtresi**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "UV",
+           "c": "#e8dcf2",
+           "z1": 22
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 150,
+           "h": 70,
+           "t": "95 °C, 30 sn",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 395,
+           "y": 130,
+           "w": 150,
+           "h": 70,
+           "t": "kum filtresi",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "UV yalnız **berrak** suda işe yarar: bulanıklık ışığı keser. Önünde ince bir süzgeç olmalı, lamba yılda bir yenilenmeli.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 140,
+           "y": 235,
+           "dol": 0.8,
+           "c": "#cfe9f5",
+           "s": 1.2,
+           "t": "berrak: UV geçer"
+          },
+          "b": {
+           "k": "beher",
+           "x": 340,
+           "y": 235,
+           "dol": 0.8,
+           "c": "#a89a6a",
+           "s": 1.2,
+           "t": "bulanık: geçmez"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Domatesin **kahverengi meyve kırışıklık virüsü** (ToBRFV) suyla değil çoğunlukla **elle**, bıçakla ve kasayla taşınır; ilacı yoktur. Kapıda eldiven, önlük, dezenfektan. Ziyaretçiyi sıralara sokma.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#b9b4a6"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 150,
+           "y": 240,
+           "s": 1.25,
+           "c": "#ffffff",
+           "t": "önlük, bone"
+          },
+          "c": {
+           "k": "carpi",
+           "x": 420,
+           "y": 150,
+           "w": 20
+          },
+          "v": {
+           "k": "kisi",
+           "x": 340,
+           "y": 240,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "t": "ziyaretçi"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Depoda ne oldu?",
+       "tur": [
+        {
+         "z": "Hafta 6",
+         "b": "Serada **bir köşede** başlayan pörsüme iki haftada bütün sıralara yayıldı. UV lamba yanıyor, su çay rengi.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 240,
+           "y": 235,
+           "dol": 0.8,
+           "c": "#b8935a",
+           "s": 1.3
+          }
+         },
+         "o": [
+          "UV bulanık suda işlemiyor",
+          "Lamba bitkiyi yakacak kadar güçlü",
+          "Dönen suda sodyum birikmiş"
+         ],
+         "ex": "Kokopit suyu boyar. Çay rengi suda UV birkaç santimde söner. Süzgeç, ön yıkama ve lambadan geçen ışığın **ölçülmesi** gerekir.",
+         "no": [
+          "",
+          "Fazlası bitkiye değmez.",
+          "Sodyum bir köşeden yayılmaz."
+         ]
+        },
+        {
+         "z": "Hafta 10",
+         "b": "EC 2,6’da sabit, büyüme yavaş. Tahlil: sodyum **11**, potasyum düşük.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.4,
+           "yc": "#8fa05a"
+          }
+         },
+         "o": [
+          "EC’nin yerini tuz doldurmuş",
+          "Bitkiye ışık fazla gelmiş",
+          "Pompa zamanla zayıflamış"
+         ],
+         "ex": "Makine EC’yi sabit tuttukça sodyum yer kaplar, besin **azalır**. Çözüm: suyun bir kısmını boşalt, temiz suyla yenile.",
+         "no": [
+          "",
+          "Işık tahlili bozmaz.",
+          "Zayıf pompa sodyumu artırmaz."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Kapalı sisteme geçersen yılda su ve gübreden 60 bin TL kurtarıyorsun. Süzgeç, UV ve depo 240 bin TL, yıllık bakım ve tahlil 20 bin TL. Kaç yılda döner?",
+       "o": [
+        "6 yıl",
+        "4 yıl",
+        "12 yıl"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Yılda net 60 − 20 = 40 bin; 240 / 40 = **6 yıl**. Bakımı unutan hesap 4 der. Suyun kıt olduğu yerde karar yalnız para değildir."
+      }
+     ]
+    },
+    {
+     "id": "otomasyon",
+     "title": "Gece üçte çalan alarm",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Makinenin gözleri",
+       "beats": [
+        {
+         "b": "Bilgisayar seranı **görmez**, sensörü okur. Sensör yanlışsa makine kusursuz bir hata yapar.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 100,
+           "y": 130,
+           "w": 130,
+           "h": 64,
+           "t": "sensör",
+           "c": "#cfe6f5",
+           "z1": 20
+          },
+          "o1": {
+           "k": "ok",
+           "x": 168,
+           "y": 130,
+           "x2": 196,
+           "y2": 130
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 255,
+           "y": 130,
+           "w": 110,
+           "h": 64,
+           "t": "karar",
+           "c": "#fff1cc",
+           "z1": 20
+          },
+          "o2": {
+           "k": "ok",
+           "x": 313,
+           "y": 130,
+           "x2": 340,
+           "y2": 130
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 405,
+           "y": 130,
+           "w": 120,
+           "h": 64,
+           "t": "pompa,\npencere",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Sıcaklık ve nem sensörü **bitki hizasında**, gölgeli ve havası akan bir kutuda durur. Güneş vuran sensör beş derece yüksek okur, pencereyi boşuna açar.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 200,
+           "y": 240,
+           "s": 0.95
+          },
+          "d": {
+           "k": "kutu",
+           "x": 200,
+           "y": 190,
+           "w": 44,
+           "h": 30,
+           "t": "28°",
+           "c": "#fffdf6",
+           "z1": 15
+          },
+          "o": {
+           "k": "ok",
+           "x": 400,
+           "y": 60,
+           "x2": 226,
+           "y2": 178,
+           "c": "#b5483a",
+           "tx": 76,
+           "ty": -66,
+           "t": "güneş vuruyor"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "pH ve EC sensörü zamanla **kayar**. Haftada bir elde taşıdığın aletle karşılaştır. Makineye kritik yerde **iki sensör** koy; anlaşamazlarsa seni arasın.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 150,
+           "y": 120,
+           "w": 180,
+           "h": 60,
+           "t": "sensör 1: 5,9",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 340,
+           "y": 120,
+           "w": 180,
+           "h": 60,
+           "t": "sensör 2: 7,1",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 210,
+           "t": "fark var → seni ara",
+           "z1": 20,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Cumartesi, 03.10",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "03.10",
+         "b": "Telefon: “Depo pH **3,1**. Sulama 06.30’da başlayacak.” Seraya 40 dakikan var.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#2c3448"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#4a4a42"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 130,
+           "y": 240,
+           "s": 1.25,
+           "yuz": "saskin",
+           "t": "sen",
+           "tc": "#ffffff",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          },
+          "t": {
+           "k": "kutu",
+           "x": 330,
+           "y": 120,
+           "w": 170,
+           "h": 80,
+           "t": "ALARM\npH 3,1",
+           "c": "#c8372d",
+           "cc": "#8a2018",
+           "tc": "#ffffff",
+           "z1": 24
+          }
+         },
+         "o": [
+          [
+           "Uzaktan sulamayı durdururum",
+           "İlk iş zararı **durdurmak**. Bitki sabaha kadar susuz dayanır, asitli suya dayanamaz."
+          ],
+          [
+           "Sabah bakarım, sensör hatasıdır",
+           "Sensör doğruydu. 06.30’da bin iki yüz bitki asitli su içti."
+          ]
+         ]
+        },
+        {
+         "z": "04.00",
+         "b": "Depodasın. Ekranda 3,1. Elinde ayrı bir pH aleti var.",
+         "a": {
+          "t": {
+           "t": "pH 3,1?"
+          }
+         },
+         "o": [
+          [
+           "Elimdeki aletle ölçerim",
+           "3,2. Alarm gerçek: asit pompası **açık kalmış**."
+          ],
+          [
+           "Hemen baz ekleyip düzeltirim",
+           "Nedenini bulmadan ekledin; pompa asit basmayı sürdürdü."
+          ]
+         ]
+        },
+        {
+         "z": "04.20",
+         "b": "Asit pompasını kapattın. Depoda 5 ton asitli besin var.",
+         "a": {
+          "t": {
+           "t": "5 ton"
+          }
+         },
+         "o": [
+          [
+           "Güvenle boşaltıp yeniden hazırlarım",
+           "Beş ton gübre gitti, bitkiler kaldı. Atık suyu nötrleştirip boşalttın.",
+           "son",
+           "Doğru takas"
+          ],
+          [
+           "Üstüne su koyup kullanırım",
+           "On katı su gerekirdi. EC düştü, pH yine 4’te kaldı.",
+           "son",
+           "Yarım çözüm"
+          ]
+         ]
+        }
+       ],
+       "ex": "Sıra hep aynı: **durdur, doğrula, nedenini bul, düzelt.** Sonra asit pompasına “en çok şu kadar çalış” sınırı koy."
+      },
+      {
+       "t": "anlat",
+       "h": "Ya hepsi birden durursa?",
+       "beats": [
+        {
+         "b": "Kendine sor: elektrik, su, internet ve **sen**. Biri olmazsa sera kaç saat dayanır?",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 85,
+           "y": 120,
+           "w": 120,
+           "h": 60,
+           "t": "elektrik",
+           "c": "#ffe89a",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 210,
+           "y": 120,
+           "w": 90,
+           "h": 60,
+           "t": "su",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 320,
+           "y": 120,
+           "w": 120,
+           "h": 60,
+           "t": "internet",
+           "c": "#e8dcf2",
+           "z1": 18
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 430,
+           "y": 120,
+           "w": 80,
+           "h": 60,
+           "t": "sen",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Jeneratör** aldıysan ayda bir gerçekten çalıştır. Kesinti günü çalışmayan jeneratörlerin çoğu hiç denenmemiştir. Yakıtı da dolu olsun.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 240,
+           "h": 70,
+           "t": "ayda bir dene",
+           "c": "#d9f0dd",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yedek pompa **rafta** dursun, tamirde değil. Kritik üç parça: pompa, süzgeç, pH probu. Vanaların adını yaz ki sen yokken başkası bulsun.",
+         "a": {
+          "k": {
+           "t": "yedek pompa\nsüzgeç · pH probu",
+           "h": 90
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Fırtınadan önce",
+       "b": "Akşama 90 km/sa rüzgâr ve kesinti bekleniyor. Dört saatin var. **Önem sırasıyla** yap.",
+       "a": {
+        "gg": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#9fb0bd"
+        },
+        "z": {
+         "k": "zemin",
+         "x": 240,
+         "y": 240,
+         "z": -6,
+         "c": "#a89a72"
+        },
+        "s": {
+         "k": "sera",
+         "x": 240,
+         "y": 240,
+         "vent": 0.8
+        }
+       },
+       "is": [
+        {
+         "t": "Jeneratörü çalıştırıp dene",
+         "ok": "İlk marşta aldı, yakıt dolu. Çalışmasaydı servis bulacak dört saatin vardı.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "jeneratör ✓",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "t": "Bitkileri bugün erken ve bol sula",
+         "ok": "Dolu torba kesintide yarım gün kazandırır.",
+         "er": "Önce jeneratör: çalışmıyorsa bulman saatler alır.",
+         "a": {
+          "y": {
+           "t": "torbalar dolu ✓"
+          }
+         }
+        },
+        {
+         "t": "Yırtık plastiği bantla, ipleri ger",
+         "ok": "Fırtına serayı küçük bir yırtıktan söker.",
+         "er": "Sulama uzun sürer; önce onu başlat, akarken dışarı çık.",
+         "a": {
+          "y": {
+           "t": "örtü sağlam ✓"
+          }
+         }
+        },
+        {
+         "t": "Pencereleri kapat, rüzgâr kilidini aç",
+         "ok": "Açık pencere yelken olur; kapanınca sera tek parça durur.",
+         "er": "Hava hâlâ sakin ve içerisi sıcak. Pencereyi en sona bırak.",
+         "a": {
+          "s": {
+           "vent": 0
+          },
+          "y": {
+           "t": "kapalı ✓"
+          }
+         }
+        }
+       ],
+       "ex": "Uzun süreni önce **başlat**, geri dönüşü olmayanı önce **dene**. Fırtına sırasında çatıya çıkma."
+      }
+     ]
+    },
+    {
+     "id": "para",
+     "title": "Rakamlar tutuyor mu?",
+     "tag": "Yap",
+     "mins": 13,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Gerçek bir hesap",
+       "beats": [
+        {
+         "b": "Tarım Bakanlığı 5 dekarlık, jeotermalle ısınan topraksız domates serası için bir fizibilite raporu yayımladı. Rakamlar **2023 fiyatları**; bugün hepsi değişti ama **oranlar** çok şey söylüyor.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#b9b4a6"
+          },
+          "b": {
+           "k": "belge",
+           "x": 150,
+           "y": 140,
+           "w": 130,
+           "h": 150,
+           "t": "5 DEKAR",
+           "z1": 18
+          },
+          "s": {
+           "k": "sera",
+           "x": 350,
+           "y": 240,
+           "s": 0.6
+          }
+         }
+        },
+        {
+         "b": "Kurulum **10,2 milyon TL**. Bunun yüzde 85’i sera ile donanım, kalanı montaj, tesviye ve nakliye.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 230,
+           "h": 170,
+           "w": 100,
+           "c": "#7a9ad0",
+           "d": "%85",
+           "t": "sera, donanım"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 230,
+           "h": 30,
+           "w": 100,
+           "c": "#c9ced6",
+           "d": "%15",
+           "t": "montaj, zemin"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yıllık gider **3,4 milyon**: yarısından fazlası **işçilik**, üçte biri **ısıtma**. Gübre, arı, ilaç ve tuzak birlikte yüzde 5’i bulmuyor.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 230,
+           "h": 168,
+           "w": 80,
+           "c": "#5b7fb5",
+           "d": "%52",
+           "t": "işçilik"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 230,
+           "h": 103,
+           "w": 80,
+           "c": "#d9763a",
+           "d": "%32",
+           "t": "ısıtma"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 230,
+           "h": 16,
+           "w": 80,
+           "c": "#5f9f68",
+           "d": "%5",
+           "t": "gübre, ilaç"
+          },
+          "e": {
+           "k": "cubuk",
+           "x": 415,
+           "y": 230,
+           "h": 35,
+           "w": 80,
+           "c": "#c9ced6",
+           "d": "%11",
+           "t": "diğer"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Gelir: dekardan **40 ton**, kilosu 30 TL, toplam 6 milyon. Kâğıt üstünde yatırım **dört yılda** dönüyor. Şimdi rakamları oynatalım.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 180,
+           "h": 80,
+           "t": "gelir\n6,0 milyon",
+           "c": "#d9f0dd",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 180,
+           "h": 80,
+           "t": "gider\n3,4 milyon",
+           "c": "#f8ded8",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "ttplan",
+       "h": "Sınırı bul",
+       "tur": [
+        {
+         "b": "2023 rakamlarıyla dekardan 40 ton domates. Yalnız **yıllık gideri** çıkaran en düşük fiyat kaç?",
+         "coz": "fiyat",
+         "bas": 30,
+         "ar": [
+          5,
+          60,
+          1
+         ],
+         "pay": 1.01,
+         "t": "Yaklaşık 18 TL",
+         "ex": "Buna **başabaş fiyatı** denir. Bunun altında her satılan kilo zarar yazar. Ama yatırım hâlâ geri dönmüyor."
+        },
+        {
+         "b": "Yatırımın **5 yılda** dönmesini istiyorsun. En düşük fiyat?",
+         "coz": "fiyat",
+         "yil": 5,
+         "bas": 18,
+         "ar": [
+          5,
+          60,
+          1
+         ],
+         "pay": 1.01,
+         "t": "Yaklaşık 28 TL",
+         "ex": "Başabaş ile “işe değer” fiyat arasında on lira var. Çoğu plan ilk rakamla yapılıp ikinci yıl batar."
+        },
+        {
+         "b": "Jeotermal yok, kömür ya da doğal gazla ısıtma gideri **iki katı**. Yatırım yine 5 yılda dönsün. Fiyat?",
+         "coz": "fiyat",
+         "yil": 5,
+         "ayar": {
+          "isi": 441100
+         },
+         "bas": 28,
+         "ar": [
+          5,
+          60,
+          1
+         ],
+         "pay": 1.01,
+         "t": "Yaklaşık 33 TL",
+         "ex": "Sera yerini belirleyen şey bu yüzden çoğu zaman toprak değil **ısı kaynağıdır**."
+        },
+        {
+         "b": "Fiyat 25 TL’ye düştü. Yalnız gideri çıkarmak için dekardan metrekare başına en az kaç **kilo** toplamalısın?",
+         "coz": "verim",
+         "ayar": {
+          "fiyat": 25
+         },
+         "bas": 40,
+         "ar": [
+          10,
+          60,
+          1
+         ],
+         "pay": 1.01,
+         "t": "Yaklaşık 28 kg",
+         "ex": "Acemi sera ilk yıl 40 kiloyu göremez. Plana **ilk yıl için yarıya yakın** verim yaz."
+        }
+       ],
+       "ex": "Fiyatın, verimin ve ısıtmanın **üçü birden** kötü giderse ne olur? Kredi imzalamadan önce o satırı da yaz."
+      },
+      {
+       "t": "anlat",
+       "h": "Satmadan ekme",
+       "beats": [
+        {
+         "b": "Domates her gün olur, bekletilemez. Tohumu atmadan önce kime, **kaç kilo**, hangi gün vereceğini bil.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#b9b4a6"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 120,
+           "y": 240,
+           "s": 1.25,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          },
+          "b": {
+           "k": "balon",
+           "x": 140,
+           "y": 58,
+           "t": "Haftada kaç kilo?"
+          },
+          "m": {
+           "k": "kisi",
+           "x": 340,
+           "y": 240,
+           "s": 1.25,
+           "c": "#5b6b8c",
+           "ceket": 1,
+           "t": "alıcı"
+          }
+         }
+        },
+        {
+         "b": "**Hal**: hepsini alır, fiyatı gün belirler. **Market zinciri**: düzenli alır, kalite belgesi ve kesintisiz ürün ister. **Restoran ve komşu**: az alır, iyi öder, her hafta emek ister.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 140,
+           "h": 90,
+           "t": "hal\nkolay, oynak",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 140,
+           "h": 90,
+           "t": "market\ndüzenli, sıkı",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 140,
+           "h": 90,
+           "t": "restoran\naz, iyi fiyat",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Büyük alıcı **iyi tarım** ya da GLOBALG.A.P. belgesi ister: kayıt, kalıntı tahlili, çalışan güvenliği. Defteri ilk günden tutan için belge almak kolaydır.",
+         "a": {
+          "b": {
+           "k": "belge",
+           "x": 240,
+           "y": 140,
+           "w": 150,
+           "h": 160,
+           "t": "SERTİFİKA",
+           "z1": 18,
+           "muhur": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Peki dikey çiftlik?",
+       "beats": [
+        {
+         "b": "Kat kat raf, güneş yok, bütün ışık **LED’den**. Az yer, az su, her mevsim aynı marul. Haberlerde en çok bunu görürsün.",
+         "g": "top-dikey"
+        },
+        {
+         "b": "Hesabı lamba belirler. Bir metrekare marula 35 gün boyunca günde 15 mol ışık vermek yaklaşık **58 kWh** ister. O metrekareden 3–4 kilo marul çıkar.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 140,
+           "y": 230,
+           "h": 165,
+           "w": 100,
+           "c": "#a05ad0",
+           "d": "58 kWh",
+           "t": "1 m², 35 gün"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 230,
+           "h": 40,
+           "w": 100,
+           "c": "#5f9f68",
+           "d": "3–4 kg",
+           "t": "marul"
+          }
+         }
+        },
+        {
+         "b": "Yani kilo başına yalnız lambadan kabaca **15 kWh**. Yerin çok pahalı, marulun çok değerli olduğu yerde tutabilir. Güneşi bol bir ülkede sera çoğu zaman kazanır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 190,
+           "h": 84,
+           "t": "dikey\nışık satın alınır",
+           "c": "#e8dcf2",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 190,
+           "h": 84,
+           "t": "sera\nışık bedava",
+           "c": "#ffe9a8",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tthesap",
+       "h": "Kendi seranı hesapla",
+       "b": "Kutulara **kendi bölgenin** bugünkü fiyatlarını yaz. İçindeki sayılar yalnız örnek. Bir de kötü yıl dene: fiyatı ve verimi dörtte bir düşür."
+      },
+      {
+       "t": "karar",
+       "h": "Ortaklık teklifi",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Kahvede",
+         "b": "Bir tanıdık: “10 dekar kuralım, krediyi ben bulurum. Dekardan 60 ton alırız.” Sen iki yıldır 300 m² tünelde yetiştiriyorsun.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#b9b4a6"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 120,
+           "y": 240,
+           "s": 1.25,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          },
+          "o": {
+           "k": "kisi",
+           "x": 330,
+           "y": 240,
+           "s": 1.25,
+           "c": "#33415c",
+           "ceket": 1,
+           "t": "tanıdık"
+          },
+          "b": {
+           "k": "balon",
+           "x": 330,
+           "y": 84,
+           "t": "60 ton alırız!"
+          }
+         },
+         "o": [
+          [
+           "60 ton hangi yıl, kimden? Belgesini isterim",
+           "Örnek yok. Bakanlık raporu bile **40** yazıyordu."
+          ],
+          [
+           "Heyecanlıyım, imzalayalım",
+           "İlk yıl 26 ton çıktı. Kredi taksiti 26 tona göre değildi."
+          ]
+         ]
+        },
+        {
+         "z": "Hesap",
+         "b": "40 tonla ve bugünkü fiyatla plan ancak dönüyor. Kötü yılı denemediniz.",
+         "a": {
+          "b": {
+           "t": "Kötü yıl olmaz."
+          }
+         },
+         "o": [
+          [
+           "Fiyat ve verim %25 düşerse diye yeniden hesaplarım",
+           "Kasa on ayda boşalıyor. Demek ki ya **alan küçülmeli** ya öz para artmalı."
+          ],
+          [
+           "Pozitif olmak lazım",
+           "Mart soğuğu ile hal fiyatı aynı ay düştü."
+          ]
+         ]
+        },
+        {
+         "z": "Karar",
+         "b": "Üç yol var.",
+         "a": {
+          "b": {
+           "t": "Ne diyorsun?"
+          }
+         },
+         "o": [
+          [
+           "1 dekarla başlar, tutarsa büyürüz",
+           "İki sezonda ekip, pazar ve hata birikti. Üçüncü yıl 3 dekar oldular.",
+           "son",
+           "Yavaş büyüme"
+          ],
+          [
+           "Ya on dekar ya hiç",
+           "Bazen “hiç” de iyi bir karardır. Tünelin kazandırmaya devam etti.",
+           "son",
+           "Vazgeçmek de karar"
+          ]
+         ]
+        }
+       ],
+       "ex": "Seracılıkta batanların çoğu yetiştirmeyi değil, **nakdi** bilemediği için batar."
+      }
+     ]
+    },
+    {
+     "id": "sezonpro",
+     "title": "Bir sezon senin seran",
+     "tag": "Yap",
+     "mins": 14,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Anahtar sende",
+       "beats": [
+        {
+         "b": "Bir dekarlık domates serası, on hafta. Her hafta bir olay, bir karar. **Sağlık** ürünü belirler, ürün geliri, kararların da masrafı var.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "vent": 0.5,
+           "s": 1.2
+          }
+         }
+        },
+        {
+         "b": "Doğru karar her zaman en pahalı ya da en ucuz olan değildir. Şimdiye kadar öğrendiklerini **birlikte** kullan. Sonuç kötüyse baştan başlayabilirsin.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 420,
+           "y": 250,
+           "s": 1.0,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "ttsera",
+       "h": "On hafta",
+       "bas": 82,
+       "taban": 1.6,
+       "fiyat": 30,
+       "gider": 17,
+       "hedef": 235,
+       "hafta": [
+        {
+         "z": "1. hafta",
+         "b": "Dikim yeni bitti. Çalışan soruyor: “Geceleri de sulayalım mı, kökler alışsın?”",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "boy": 0.5,
+           "sal": 0,
+           "dam": 1
+          }
+         },
+         "o": [
+          [
+           "Güneş varken az ve sık",
+           {
+            "s": 4
+           },
+           "Kök havayı ve suyu birlikte buldu, torbaya yayıldı."
+          ],
+          [
+           "Gece gündüz bol su",
+           {
+            "s": -10
+           },
+           "Torbalar bataklık oldu. Kökler üst üç santimde kaldı."
+          ],
+          [
+           "Üç gün su verme, kök arasın",
+           {
+            "s": -7
+           },
+           "Torbada kök su aramaz; fide küstü."
+          ]
+         ]
+        },
+        {
+         "z": "2. hafta",
+         "b": "Drenaj raporu: giren EC 2,2, çıkan **4,1**, drenaj %10. Hava güneşli.",
+         "a": {
+          "a": {
+           "k": "torba",
+           "x": 235,
+           "y": 226,
+           "n": 3,
+           "dam": 1,
+           "dr": 0.15,
+           "sal": 1
+          }
+         },
+         "o": [
+          [
+           "Tur sayısını artır",
+           {
+            "s": 5,
+            "p": -1
+           },
+           "Drenaj %25’e çıktı, tuz yıkandı."
+          ],
+          [
+           "EC’yi yükselt",
+           {
+            "s": -10,
+            "p": -2
+           },
+           "Tuzlu torbaya daha çok tuz. Uçlar yandı."
+          ],
+          [
+           "Bir hafta daha izle",
+           {
+            "s": -5
+           },
+           "EC 5,2 oldu. İzlemek de bir karardı."
+          ]
+         ]
+        },
+        {
+         "z": "3. hafta",
+         "b": "İlk çiçekler açtı. Kovan gelmedi, firma “haftaya” diyor.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 1,
+           "ren": 0,
+           "boy": 1.1
+          }
+         },
+         "o": [
+          [
+           "Titreştiriciyle elle tozlaştır",
+           {
+            "s": 1,
+            "k": 0.6,
+            "p": -4
+           },
+           "İki işçi, günde bir saat. İlk salkım tuttu."
+          ],
+          [
+           "Bir hafta bekle",
+           {
+            "k": -1.2
+           },
+           "İlk salkım boş kaldı; en iyi fiyatlı meyve oydu."
+          ],
+          [
+           "Yaprak gübresi at",
+           {
+            "s": -1,
+            "p": -3
+           },
+           "Çiçeğin istediği besin değil, titreşimdi."
+          ]
+         ]
+        },
+        {
+         "z": "4. hafta",
+         "b": "Sarı tuzakta beyaz sinek 4’ten **18’e** çıktı. Çoğu kapı tarafında.",
+         "a": {
+          "a": {
+           "k": "bocek",
+           "x": 170,
+           "y": 130,
+           "tip": "sinek",
+           "t": ""
+          },
+          "b": {
+           "k": "kutu",
+           "x": 340,
+           "y": 130,
+           "w": 80,
+           "h": 110,
+           "t": "18",
+           "c": "#ffe24a",
+           "z1": 30
+          }
+         },
+         "o": [
+          [
+           "Fileyi onar, o sıralara dost böcek sal",
+           {
+            "s": 3,
+            "p": -6
+           },
+           "İki haftada tuzak 5’e indi."
+          ],
+          [
+           "Bütün serayı ilaçla",
+           {
+            "s": -3,
+            "k": -0.8,
+            "p": -7
+           },
+           "Sinek azaldı, bombuslar öldü; çiçekler tutmadı."
+          ],
+          [
+           "Tuzak zaten yakalıyor",
+           {
+            "s": -10
+           },
+           "Tuzak sayar, bitirmez. Yapraklar yapış yapış oldu."
+          ]
+         ]
+        },
+        {
+         "z": "5. hafta",
+         "b": "Üç gündür kapalı ve soğuk. Sabah yapraklar **ıslak**. Yakıt pahalı.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe4e6"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "buhar": 1
+          }
+         },
+         "o": [
+          [
+           "Sabah kısa ısıt, parmak kadar hava aç",
+           {
+            "s": 3,
+            "p": -7
+           },
+           "Çiy kurudu, küf fırsat bulamadı."
+          ],
+          [
+           "Her yeri kapat, ısı kaçmasın",
+           {
+            "s": -13
+           },
+           "Yakıt kısıldı, gövdelerde gri küf çıktı."
+          ],
+          [
+           "Pencereleri tam aç, nem çıksın",
+           {
+            "s": -6,
+            "p": -2
+           },
+           "Nem çıktı, ısı da. Bitki 9 derecede dondu kaldı."
+          ]
+         ]
+        },
+        {
+         "z": "6. hafta",
+         "b": "Yeni yapraklar sarı, damarları yeşil. Çıkan pH **7,1**.",
+         "a": {
+          "a": {
+           "k": "yaprak",
+           "x": 240,
+           "y": 140,
+           "tur": "damar",
+           "t": "yeni yaprak"
+          }
+         },
+         "o": [
+          [
+           "Asidi ayarla, amonyum payı ekle",
+           {
+            "s": 5,
+            "p": -1
+           },
+           "On gün sonra yeni yapraklar yeşil geldi."
+          ],
+          [
+           "Demir gübresini ikiye katla",
+           {
+            "s": -4,
+            "p": -5
+           },
+           "Pahalı demir, yüksek pH’ta çöktü."
+          ],
+          [
+           "Sarı yaprakları kopar",
+           {
+            "s": -7
+           },
+           "Belirti gitti, neden kaldı."
+          ]
+         ]
+        },
+        {
+         "z": "7. hafta",
+         "b": "Sıcak dalga: dışarısı 36 derece. İçeride 34, nem açığı **2,8**.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 240,
+           "y": 240,
+           "vent": 1,
+           "yc": "#a9b86a"
+          },
+          "g": {
+           "k": "daire",
+           "x": 420,
+           "y": 50,
+           "w": 24,
+           "c": "#ffc93c"
+          }
+         },
+         "o": [
+          [
+           "Gölge perdesi ve sis",
+           {
+            "s": 2,
+            "p": -4
+           },
+           "İçerisi 29’a indi, yapraklar dik."
+          ],
+          [
+           "Sulamayı ikiye katla",
+           {
+            "s": -7
+           },
+           "Kök boğuldu; sorun suyun azlığı değil havanın kurusuydu."
+          ],
+          [
+           "Pencereleri kapat, sıcak girmesin",
+           {
+            "s": -16
+           },
+           "Kapalı sera 50 dereceyi gördü."
+          ]
+         ]
+        },
+        {
+         "z": "8. hafta",
+         "b": "Salkımlar dolu, tepe ip gibi **inceldi**.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 5,
+           "ren": 0.8,
+           "boy": 1.2,
+           "yc": "#8fbf6a"
+          }
+         },
+         "o": [
+          [
+           "Olgunu topla, yeni salkımı seyrelt",
+           {
+            "s": 4,
+            "k": 0.5
+           },
+           "Kalan meyve irileşti, tepe toparlandı."
+          ],
+          [
+           "Bitkiye karışma, meyve çok olsun",
+           {
+            "s": -9
+           },
+           "Bir hafta bolluk, sonra üç hafta boşluk."
+          ],
+          [
+           "Yaprakların yarısını al",
+           {
+            "s": -10
+           },
+           "Mutfağı söktün; şekeri yaprak yapar."
+          ]
+         ]
+        },
+        {
+         "z": "9. hafta",
+         "b": "Bir alıcı bütün ürünü istiyor: kilosu 26 TL, peşin. Hal bugün 33 ama **oynak**.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfe3df"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#b9b4a6"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 120,
+           "y": 240,
+           "s": 1,
+           "t": "sen",
+           "c": "#6a7a4a",
+           "sapka": "kasket",
+           "sc": "#8a7a4a"
+          },
+          "m": {
+           "k": "kisi",
+           "x": 340,
+           "y": 240,
+           "s": 1,
+           "c": "#33415c",
+           "ceket": 1,
+           "t": "alıcı"
+          },
+          "b": {
+           "k": "balon",
+           "x": 340,
+           "y": 84,
+           "t": "Hepsini alırım."
+          }
+         },
+         "o": [
+          [
+           "Yarısını ver, yarısını hale yolla",
+           {
+            "p": 6
+           },
+           "Taban garantili, yükseliş de sende. Riski böldün."
+          ],
+          [
+           "Hepsini sabit fiyata ver",
+           {
+            "p": -8
+           },
+           "Hal iki hafta yüksek kaldı."
+          ],
+          [
+           "Hepsini tut, fiyat daha çıkar",
+           {
+            "k": -1.5
+           },
+           "Domates beklemedi; üçte biri yumuşadı."
+          ]
+         ]
+        },
+        {
+         "z": "10. hafta",
+         "b": "Son hasat. Yeni fideler iki hafta sonra geliyor. Bitkiler **yorgun**, birkaçında virüs kuşkusu var.",
+         "a": {
+          "d": {
+           "k": "domates",
+           "x": 240,
+           "y": 250,
+           "sal": 3,
+           "ren": 1,
+           "yc": "#b5b86a",
+           "boy": 1.2
+          }
+         },
+         "o": [
+          [
+           "Hepsini çıkar, serayı boşken dezenfekte et",
+           {
+            "s": 0,
+            "p": -5
+           },
+           "Yeni sezon temiz başladı."
+          ],
+          [
+           "İki hafta daha topla, fideyi aralarına dik",
+           {
+            "k": 0.4,
+            "p": -14
+           },
+           "Virüs yeni fidelere geçti. Kazandığın yarım kilo, gelecek sezona mal oldu."
+          ],
+          [
+           "Kökleri bırak, yalnız tepeyi kes",
+           {
+            "p": -9
+           },
+           "Hastalık torbada bekledi."
+          ]
+         ]
+        }
+       ],
+       "ex": "Sezonu kurtaran tek bir büyük karar değildi; on küçük kararın çoğunu **bir hafta erken** vermekti."
+      },
+      {
+       "t": "anlat",
+       "h": "Buradan nereye?",
+       "beats": [
+        {
+         "b": "**Evdeysen**: bir kavanozla başla, ikinci partide EC metre al, üçüncüde boruya ya da kovaya geç.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 70,
+           "w": 340,
+           "h": 56,
+           "t": "ev: 1 kavanoz → 4 → oluk",
+           "c": "#cfe6f5",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Araziyse**: 100–300 m² tünelle iki sezon geçirmeden büyütme. İlk masrafın su tahlili olsun.",
+         "a": {
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 145,
+           "w": 340,
+           "h": 56,
+           "t": "arazi: tahlil → tünel → 2 sezon",
+           "c": "#f2d9a8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Profesyonelsen**: çalışan bir serada en az bir sezon geçir, kendi suyuna göre reçete yazdır, bir ziraat mühendisiyle çalış, kötü yılın hesabını **önce** yap.",
+         "a": {
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 220,
+           "w": 340,
+           "h": 56,
+           "t": "işletme: çıraklık → hesap → kredi",
+           "c": "#e8dcf2",
+           "z1": 18
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Üç kişi aynı gün 500 bin TL ile başlıyor. Hangisinin iki yıl sonra hâlâ üretiyor olması en olası?",
+       "o": [
+        "Tünelini 200 m² kuran, yarısını kenarda tutan",
+        "Bütün parayla 400 m² sera kuran",
+        "Kredi ekleyip 2 dekar kuran"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "İlk iki yılın ürünü domates değil **deneyimdir**. Kenarda duran para, pompanın bozulduğu haftanın ve düşük fiyatın sigortasıdır."
       }
      ]
     }

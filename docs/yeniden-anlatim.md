@@ -29,7 +29,8 @@ Araçlar: `src/mods/_sahne.js` (oyuncular ACT, görsel yakınlaştırma, işaret
 | **iskambil** (kullanıcı: önemli, ayrı özen) | bitti: 19 ders; pişti, batak, king, maça kızı, pis yedili, konken, solitaire baştan sona oynanıyor (kagit2.js, kagit3.js), koç rastgele dağıtımlarla değerlendiriyor |
 | sabun, elektrik | baştan yazıldı (22 Ara) |
 | gokyuzu | baştan yazıldı (22 Ara): gerçek gökyüzü (src/mods/sky2.js), tarih ve saate göre hesaplanıyor |
-| topraksiz-tarim, yelkenli | baştan yazıldı (22 Ara) |
+| topraksiz-tarim | 23 Ara: kullanıcı isteğiyle üç yollu uzun kurs (23 ders): temel, ev ve balkon, küçük arazi, profesyonel; src/mods/sera.js, kaynaklar WUR, Cornell, UF, Bakanlık fizibilite raporu |
+| yelkenli | baştan yazıldı (22 Ara) |
 | araba-dili, hafiza, nefes | baştan yazıldı (22 Ara) |
 | satranc, dama-turk, tavla-oyna, sudoku-teknik | baştan yazıldı (22 Ara): tam oyunlar ve hatayı nedeniyle söyleyen koç (chess2, dama2, tavla2, sudoku2) |
 | kup | baştan yazıldı (22 Ara): cube2.js, parmakla çevrilen küp, çözücü koç, kendi küpünü girme |
@@ -62,6 +63,8 @@ Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) 
 
 **Yerleşim**
 - Etiket resmin dışına taşmaz, başka etiketin üstüne binmez.
+- Fotoğrafın yanındaki cümle fotoğrafta **görülenle** çelişmez; yerleştirdikten sonra bir kez daha bakılır. (Çömelen işçiye “eğilmeden çalışıyor” yazılmıştı.)
+- `tani`, `ttsera` gibi sahne sahne ilerleyen adımlarda önceki sahnenin çizimi silinir (`yeni:1`).
 - Etiket kendi nesnesine, başka bir nesneden daha yakın durur. (Jüpiter yazısı Mars'ın yanına düşmüştü.)
 - Simge ile adı satır sonunda birbirinden kopmaz (`white-space:nowrap`).
 
