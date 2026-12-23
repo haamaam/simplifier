@@ -15,7 +15,7 @@ const IMGS=/*@IMGS*/{};
 const imgSrc=n=>(IMGS[n]||{}).u||'';
 const SKIN={a:'#e2ad88',b:'#c98a5e',c:'#8a5a3a',d:'#f0c8a8'};
 /* no drawn text may come out smaller than about 9 px on a 360 px phone, however far its actor is scaled down */
-const azP=(x,z)=>{const t=x.getTransform?x.getTransform():{a:1,b:0},W=x.canvas.width,k=Math.hypot(t.a,t.b)*344/W;return k>0.05?Math.max(z,9/k):z;};
+const azP=(x,z)=>{if(x._kucuk)return z;const t=x.getTransform?x.getTransform():{a:1,b:0},W=x.canvas.width,k=Math.hypot(t.a,t.b)*344/W;return k>0.05?Math.max(z,9/k):z;};
 const aT=(x,s,X,Y,z,c,al,w)=>{z=azP(x,z||16);x.font=`${w||800} ${z||16}px Nunito,system-ui`;x.textAlign=al||'center';x.fillStyle=c||'#1d1d22';String(s).split('\n').forEach((l,i)=>x.fillText(l,X,Y+i*(z||16)*1.2));};
 const aR=(x,a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();};
 const aP=(x,c,p)=>{x.fillStyle=c;x.beginPath();p.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));x.closePath();x.fill();};
