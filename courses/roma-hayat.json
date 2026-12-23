@@ -1,0 +1,2497 @@
+{
+ "id": "roma-hayat",
+ "title": "Roma’da bir hayat",
+ "sub": "Yıl 120. Efes’ten geldin, altı katlı bir evde oda tutacaksın. Suyu şehre indir, köle Hermes’in on yılını yaşa, sınırda nöbet tut, sonra tahta çık ve sekiz yıl kalmayı dene.",
+ "cat": "tarih",
+ "icon": "🏛️",
+ "theme": "mavi",
+ "hero": "roma",
+ "flag": true,
+ "review": [
+  {
+   "k": "İnsula",
+   "v": "Çok katlı kira evi. En üst kat en ucuzu."
+  },
+  {
+   "k": "Su yolu suyu nasıl iter?",
+   "v": "İtmez; kilometrede 20–30 santimlik eğimle akar."
+  },
+  {
+   "k": "Hypocaustum",
+   "v": "Döşemenin altından geçen sıcak havayla ısıtma."
+  },
+  {
+   "k": "1 denarius",
+   "v": "4 sesters, 16 as. İyi bir gündelik."
+  },
+  {
+   "k": "Peculium",
+   "v": "Kölenin biriktirebildiği para. Özgürlüğünü satın alabilirdi."
+  },
+  {
+   "k": "Yardımcı birlikte 25 yılın ödülü",
+   "v": "Roma yurttaşlığı."
+  },
+  {
+   "k": "Vomitorium",
+   "v": "Tribünden sokağa çıkış geçidi."
+  },
+  {
+   "k": "Gümüşü azaltmanın bedeli",
+   "v": "Bir sonraki yıl gelir: fiyatlar yükselir."
+  },
+  {
+   "k": "476",
+   "v": "Batıdaki son imparator indirildi. Doğu 1453’e kadar sürdü."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Şehir",
+   "desc": "Ev, su, ekmek parası.",
+   "lessons": [
+    {
+     "id": "ev",
+     "title": "Altı katlı ev",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir milyonluk şehir",
+       "beats": [
+        {
+         "b": "Yıl **120** dolayları. Efes’ten gemiye bindin, Roma’ya indin. Karşında bir milyona yakın insan var. Avrupa’da bir şehir yeniden bu kadar kalabalık olmak için **1800’leri** bekleyecek.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "e": {
+           "k": "rminsula",
+           "x": 340,
+           "y": 238,
+           "s": 0.95
+          }
+         }
+        },
+        {
+         "b": "Filmlerde Roma mermerdir. Senin Roma’n tuğla, ahşap, duman ve gürültü. Nüfusun çok küçük bir parçası bahçeli evde oturur; geri kalanı **kirada**.",
+         "a": {
+          "s": {
+           "yuz": "saskin"
+          }
+         }
+        },
+        {
+         "b": "Kira evinin adı **insula**, yani “ada”. Bu, Roma’nın limanı Ostia’da ayakta kalan biri: altta dükkân kapıları, üstte daire pencereleri.",
+         "g": "rom-insula"
+        },
+        {
+         "b": "Alt katlar tuğla, üst katlar çoğu zaman **ahşaptır**. Su yukarı çıkmaz, ısınma mangalladır. İmparatorlar yüksekliğe yirmi metre dolayında sınır koydu; uymayan çoktu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "e": {
+           "k": "rminsula",
+           "x": 160,
+           "y": 238
+          },
+          "a": {
+           "k": "kutu",
+           "x": 370,
+           "y": 80,
+           "w": 190,
+           "h": 48,
+           "t": "çatı altı: en ucuz",
+           "c": "#fdf0cf",
+           "z1": 16
+          },
+          "b": {
+           "k": "kutu",
+           "x": 370,
+           "y": 150,
+           "w": 190,
+           "h": 48,
+           "t": "1. kat: en pahalı",
+           "c": "#d7e6f3",
+           "z1": 16
+          },
+          "c": {
+           "k": "kutu",
+           "x": 370,
+           "y": 212,
+           "w": 190,
+           "h": 48,
+           "t": "zemin: dükkân",
+           "c": "#f0dcc8",
+           "z1": 16
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "rmev",
+       "h": "Kim hangi kata?",
+       "tur": [
+        {
+         "b": "**Hamal**. Kazancı günü gününe. Kiraya bir yılda en çok **250** sesters ayırabiliyor.",
+         "para": 250,
+         "ex": "Bugünün tersine, çatı katı en **ucuz** yerdi: yüz basamak, akan dam, güvercinler."
+        },
+        {
+         "b": "**Fırıncı**. Ekmeği fırından yeni çıkmış satacak. Kesesinde **1500** var.",
+         "para": 1500,
+         "sokak": 1,
+         "ex": "Aile dükkânın arkasında ya da üstündeki asma katta yatardı."
+        },
+        {
+         "b": "**Zengin dul**. **3000** sesters verebilir. Uykusu hafif, dizleri ağrıyor.",
+         "para": 3000,
+         "sessiz": 1,
+         "ex": "Julius Caesar gündüz yük arabalarını yasaklamıştı. Yük **gece** taşınırdı; zemin kat uyutmazdı."
+        },
+        {
+         "b": "**Terzi**, iki çocuklu. Kiraya **600** ayırabiliyor.",
+         "para": 600,
+         "ex": "Üçüncü kat: su kovası altmış basamak, ama kaçacak vakit var."
+        }
+       ],
+       "ex": "Yangın hep aşağıdan başlar. Şair Juvenalis yazmıştı: en son yanan, tepesinde yalnız **kiremit** olandır. Kaçacak yeri de yoktur. Kiraları öğretmek için yuvarladık."
+      },
+      {
+       "t": "karar",
+       "h": "Gece yarısı duman",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Üçüncü kat",
+         "b": "Uyandın. Alt kattan duman geliyor. İçeride bir yıllık birikimin duran **sandık** var.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen",
+           "yuz": "saskin"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 340,
+           "y": 203,
+           "w": 80,
+           "h": 70,
+           "c": "#8a5a3a",
+           "t": "sandık",
+           "tc": "#fff",
+           "z1": 15
+          }
+         },
+         "o": [
+          [
+           "Bağırır, herkesi merdivene sürerim",
+           "Komşu çocukları kucağında, aşağı indin. Merdiven iki dakika sonra çöktü."
+          ],
+          [
+           "Önce sandığı indirmeye çalışırım",
+           "Sandık merdivende sıkıştı. Arkandakiler üstünden atladı; zor kurtuldun."
+          ]
+         ]
+        },
+        {
+         "z": "Sokakta",
+         "b": "**Vigiles** geldi: yedi bin kişilik gece bekçileri. Ellerinde kova, kanca ve balta. Yan evi yıkmaya başladılar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "d": null,
+          "e": {
+           "k": "rminsula",
+           "x": 345,
+           "y": 238,
+           "s": 0.95,
+           "ates": 0.6
+          },
+          "v": {
+           "k": "kisi",
+           "x": 200,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a2f22",
+           "sapka": "migfer",
+           "t": "vigiles"
+          },
+          "s": {
+           "x": 80
+          }
+         },
+         "o": [
+          [
+           "Kancaya ben de asılırım",
+           "Yanacak bir şey kalmayınca ateş durdu. Hortum yoksa yangın **boşlukla** söndürülür."
+          ],
+          [
+           "Yan evi yıkmayın diye bağırırım",
+           "Yan evin sahibi sana sarıldı. Yarım saat sonra o ev de, arkasındaki de yandı."
+          ]
+         ]
+        },
+        {
+         "z": "Sabah",
+         "b": "Ev sahibi enkazın başında. Aynı arsaya **bir kat fazlasını** yapacak. Kiracı arıyor.",
+         "a": {
+          "v": null,
+          "e": null,
+          "en": {
+           "k": "kutu",
+           "x": 350,
+           "y": 220,
+           "w": 170,
+           "h": 36,
+           "c": "#5a4a40",
+           "t": "enkaz",
+           "tc": "#fff",
+           "z1": 16
+          },
+          "h": {
+           "k": "kisi",
+           "x": 200,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f1ece0",
+           "t": "ev sahibi"
+          }
+         },
+         "o": [
+          [
+           "Yine tutarım; işim bu sokakta",
+           "Yeni ev eskisinin aynısı oldu. Roma’da herkes en az bir yangın gördü.",
+           "son",
+           "Aynı sokak"
+          ],
+          [
+           "Şehrin kenarına taşınırım",
+           "Ucuz ve sakin. Her sabah şafaktan önce bir saat yürüyorsun.",
+           "son",
+           "Uzak ama sağlam"
+          ]
+         ]
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "mcq",
+       "q": "Bugün manzaralı üst kat pahalıdır. Roma’da neden ucuzdu?",
+       "o": [
+        "Suyu ve kendini sırtında çıkarırdın",
+        "Romalılar yüksekten korkardı, inmek isterdi",
+        "Üst katlarda yalnız köleler otururdu"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Pahalılığı tersine çeviren iki şey var: suyu iten **pompa** ve insanı taşıyan **asansör**. İkisi de 1800’lerde yaygınlaştı."
+      }
+     ]
+    },
+    {
+     "id": "su",
+     "title": "Su şehre yürüyor",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Pompa yok, eğim var",
+       "beats": [
+        {
+         "b": "Mahallenin çeşmesi gece gündüz akıyor. Su dağlardan geliyor ve onu iten tek şey **yokuş aşağı** olması.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "k": {
+           "k": "rmkemerli",
+           "x": 310,
+           "y": 238,
+           "n": 6,
+           "w": 50,
+           "h": 120
+          },
+          "s": {
+           "k": "kisi",
+           "x": 70,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          }
+         }
+        },
+        {
+         "b": "İspanya’da **Segovia**. Bu taşların arasında **harç yok**; onları kendi ağırlıkları tutuyor. Tepesindeki oluk yirminci yüzyıla kadar şehre su taşıdı.",
+         "g": "rom-segovia"
+        },
+        {
+         "b": "Asıl yol kemer değildir. Roma’ya gelen su yollarının **büyük kısmı yerin altındaydı**: serin, temiz, düşmanın gözünden uzak. Kemer yalnız çukuru geçmek için.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dde8ee"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#8fa06a"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 262,
+           "w": 440,
+           "h": 14,
+           "c": "#6fb6e6",
+           "cc": "#4a6a86"
+          },
+          "o": {
+           "k": "ok",
+           "x": 150,
+           "y": 170,
+           "x2": 150,
+           "y2": 250,
+           "c": "#2f6fa3",
+           "tx": 54,
+           "t": "su burada"
+          },
+          "m": {
+           "k": "agac",
+           "x": 330,
+           "y": 238
+          },
+          "m2": {
+           "k": "agac",
+           "x": 390,
+           "y": 238
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "rmkemer",
+       "h": "Suyu şehre indir",
+       "tur": [
+        {
+         "b": "Düz ova. Kaynak **30 km** uzakta ve depodan yalnız **10 metre** yüksek. Eğimi ayarla.",
+         "H": 10,
+         "L": 30,
+         "V": 0,
+         "ex": "On metreyi otuz kilometreye yaydın. Ustalar bu inceliği **chorobates** denen, üstünde su oluğu bulunan altı metrelik bir masayla ölçtü."
+        },
+        {
+         "b": "Kaynak **20 km** ötede, 17 metre yukarıda; arada derin bir **vadi** var. Düz gidersen köprü çok yüksek.",
+         "H": 17,
+         "L": 20,
+         "V": -80,
+         "ex": "Nîmes’te tam bunu yaptılar: kuş uçuşu yirmi kilometre için **elli kilometre** dolaştılar."
+        }
+       ],
+       "ex": "Mühendislik burada taş taşımak değil, **nereden geçeceğini** bilmektir."
+      },
+      {
+       "t": "anlat",
+       "h": "Vadinin üstündeki sonuç",
+       "beats": [
+        {
+         "b": "**Pont du Gard**, 49 metre. O elli kilometrelik yolun vadiyi geçtiği yer. Kanal kilometrede ortalama **25 santim** kadar iner.",
+         "g": "rom-gard"
+        },
+        {
+         "b": "Su şehirde depoya girer, oradan bölünür: **çeşmeler**, **hamamlar** ve parası olanın evi. Çoğunluk kovayla taşır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 240,
+           "y": 60,
+           "w": 120,
+           "h": 50,
+           "t": "depo",
+           "c": "#cfe6f5",
+           "z1": 17
+          },
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 180,
+           "w": 120,
+           "h": 50,
+           "t": "çeşme",
+           "c": "#d9f0dd",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 180,
+           "w": 120,
+           "h": 50,
+           "t": "hamam",
+           "c": "#fdf0cf",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 180,
+           "w": 130,
+           "h": 50,
+           "t": "zengin evi",
+           "c": "#f0dcc8",
+           "z1": 17
+          },
+          "o1": {
+           "k": "ok",
+           "x": 200,
+           "y": 88,
+           "x2": 110,
+           "y2": 150,
+           "c": "#2f6fa3"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 240,
+           "y": 88,
+           "x2": 240,
+           "y2": 150,
+           "c": "#2f6fa3"
+          },
+          "o3": {
+           "k": "ok",
+           "x": 280,
+           "y": 88,
+           "x2": 370,
+           "y2": 150,
+           "c": "#2f6fa3"
+          }
+         }
+        },
+        {
+         "b": "Artan su tuvaletleri yıkardı. Ostia’daki bu tuvalette bölme **yok**: yan yana oturulur, konuşulurdu. Mermerin altındaki oluktan su geçerdi.",
+         "g": "rom-tuvalet"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hamamda bir öğleden sonra",
+       "tur": [
+        {
+         "b": "Zemin o kadar sıcak ki herkes **tahta nalın** giyiyor. Duvarlar da ılık. Isı nereden geliyor?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 205,
+           "w": 200,
+           "h": 60,
+           "c": "#8cc8ea",
+           "t": "sıcak havuz",
+           "z1": 16
+          }
+         },
+         "o": [
+          "Zeminin altında ateş dolaşıyor",
+          "Havuzun dibinde kaynar kaynak var",
+          "Duvar diplerinde mangallar yanıyor"
+         ],
+         "ex": "**Hypocaustum**: döşeme tuğla ayaklar üstünde durur; odun ateşinin sıcak havası altından ve duvarların içinden geçer. Yerden ısıtmanın atası.",
+         "no": [
+          "",
+          "Kaynak olsa yalnız havuz ısınırdı.",
+          "İçeride duman yok."
+         ]
+        },
+        {
+         "b": "Giriş **çeyrek as**, neredeyse bedava. Bu dev binayı kim yaptırdı, neden?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "banka",
+           "x": 330,
+           "y": 238,
+           "s": 1.4,
+           "ad": "HAMAM"
+          },
+          "p": {
+           "k": "yazi",
+           "x": 330,
+           "y": 60,
+           "t": "giriş: çeyrek as",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "İmparator, halkın gönlü için",
+          "Tüccarlar, bilet kârı için",
+          "Hekimler, hastalarını iyileştirmek için"
+         ],
+         "ex": "İmparator adını kapıya yazdırır. Yoksul da senatör de **aynı suya** girer; Roma’da sınıfların karşılaştığı ender yerdir.",
+         "no": [
+          "",
+          "Bu fiyatla kâr çıkmaz.",
+          "Hekimler hamamı önerirdi ama yaptıran onlar değil."
+         ]
+        },
+        {
+         "b": "Bir hasta da aynı havuzda. Suyun yüzünde yağ var. Hamam seni **temiz** mi tutar?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "h": {
+           "k": "kisi",
+           "x": 230,
+           "y": 238,
+           "s": 1,
+           "c": "#8a919e",
+           "yuz": "uzgun",
+           "t": "hasta"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 380,
+           "y": 205,
+           "w": 160,
+           "h": 60,
+           "c": "#8cc8ea",
+           "t": "aynı su",
+           "z1": 16
+          }
+         },
+         "o": [
+          "Rahatlatır ama hastalık da yayar",
+          "Evet, sıcak su bütün mikropları öldürür",
+          "Hayır, çünkü kimse yıkanmazdı"
+         ],
+         "ex": "Mikrop bilinmiyordu, havuz suyu seyrek değişirdi. Kazılarda çıkan izler, **bağırsak kurtlarının** hamamlara rağmen yaygın olduğunu gösteriyor.",
+         "no": [
+          "",
+          "Havuz suyu kaynar değil, ılık.",
+          "Her gün giden çoktu."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bir su yolu yüz yıl aktıktan sonra daraldı, su azaldı. Ama hiç çatlak yok. Neden?",
+       "o": [
+        "İçinde kireç birikti",
+        "Yokuş zamanla düzleşti",
+        "Taşlar suyu içine çekti"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Nîmes kanalının duvarında yer yer yarım metreye yaklaşan **kireç** katmanı var. Ağaç halkası gibi okunur; bakımın ne zaman bırakıldığını söyler."
+      }
+     ]
+    },
+    {
+     "id": "para",
+     "title": "Bir günlük para",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dört sesters",
+       "beats": [
+        {
+         "b": "Limanda çuval taşıdın. Akşam avucuna **dört sesters**, yani bir gümüş **denarius** koydular. İyi bir gün.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "p": {
+           "k": "rmsikke",
+           "x": 330,
+           "y": 110,
+           "saf": 93,
+           "w": 46,
+           "d": "1 denarius",
+           "t": "= 4 sesters = 16 as"
+          }
+         }
+        },
+        {
+         "b": "Bir as’a kaba bir şarap, iki as’a bir ekmek. Kira, zeytinyağı, odun derken bir aile günde **üç sesters** kadar harcar. İş ise her gün yok.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 130,
+           "h": 80,
+           "t": "şarap\n1 as",
+           "c": "#ead3dc",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 130,
+           "h": 80,
+           "t": "ekmek\n2 as",
+           "c": "#f0dcc8",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 395,
+           "y": 120,
+           "w": 140,
+           "h": 80,
+           "t": "aile, bir gün\n12 as",
+           "c": "#fdf0cf",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Evde ocak yoksa yemek sokaktadır. Bu, bir **thermopolium**: tezgâha gömülü küplerden yemek ve kuru yiyecek satılırdı. Roma’nın hazır yemeği.",
+         "g": "rom-lokanta"
+        },
+        {
+         "b": "Bir de **annona**: kayıtlı iki yüz bin kadar erkek yurttaş her ay otuz kilodan fazla **bedava buğday** alır. Kadın, köle ve yabancı listede yoktur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 80,
+           "y": 238,
+           "s": 1.25,
+           "c": "#8a6a4a",
+           "t": "yurttaş"
+          },
+          "t1": {
+           "k": "tik",
+           "x": 80,
+           "y": 60,
+           "w": 16
+          },
+          "b": {
+           "k": "kisi",
+           "x": 190,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a5a7a",
+           "kad": 1,
+           "t": "kadın"
+          },
+          "x1": {
+           "k": "carpi",
+           "x": 190,
+           "y": 60,
+           "w": 13
+          },
+          "c": {
+           "k": "kisi",
+           "x": 300,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a6a5a",
+           "t": "köle"
+          },
+          "x2": {
+           "k": "carpi",
+           "x": 300,
+           "y": 60,
+           "w": 13
+          },
+          "d": {
+           "k": "kisi",
+           "x": 410,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "x3": {
+           "k": "carpi",
+           "x": 410,
+           "y": 60,
+           "w": 13
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Üç gün iş yok",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Sabah",
+         "b": "Kesende **altı sesters** var. Üç gün iş çıkmadı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen",
+           "yuz": "uzgun"
+          },
+          "p": {
+           "k": "para",
+           "x": 330,
+           "y": 238,
+           "n": 6,
+           "t": "6 sesters"
+          }
+         },
+         "o": [
+          [
+           "Zengin bir evin kapısında sıraya girerim",
+           "**Salutatio**: patron sabah kapısındakileri kabul eder. Selam verdin; küçük bir sepet yemek ve biraz para aldın."
+          ],
+          [
+           "Tefeciden borç alırım",
+           "Yirmi sesters verdi, ay sonunda daha fazlasını isteyecek. Komşun seni bir **patronla** tanıştırdı."
+          ]
+         ]
+        },
+        {
+         "z": "Forum",
+         "b": "Patronun mahkemede davası var. “Yarın forumda **benim için alkışlayacaksın**.”",
+         "a": {
+          "p": null,
+          "h": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f1ece0",
+           "t": "patron"
+          },
+          "b": {
+           "k": "balon",
+           "x": 330,
+           "y": 78,
+           "t": "Yarın forumdasın."
+          }
+         },
+         "o": [
+          [
+           "Giderim; bu ilişki karşılıklı",
+           "Sen ona kalabalık oldun, senin başın derde girince o **avukat** bulacak. Roma’nın gizli düzeni budur."
+          ],
+          [
+           "Gitmem; ben kimsenin alkışçısı değilim",
+           "Patron bir şey demedi. Ertesi sabah kapıda adın okunmadı."
+          ]
+         ]
+        },
+        {
+         "z": "Akşam",
+         "b": "Fırıncı sana ortaklık öneriyor: **bütün birikimin** karşılığı kârın yarısı.",
+         "a": {
+          "h": {
+           "c": "#e6dcc8",
+           "t": "fırıncı",
+           "sapka": "asci"
+          },
+          "b": {
+           "t": "Yarı yarıya!"
+          }
+         },
+         "o": [
+          [
+           "Önce tahılı nereden aldığını sorarım",
+           "Tahıl Mısır’dan geliyormuş; kışın gemi yok, fiyat artıyor. Payını kış **stokuna** göre pazarlık ettin.",
+           "son",
+           "Dikkatli ortak"
+          ],
+          [
+           "Hemen kabul ederim",
+           "İlk kış tahıl gemileri gelmedi. Fırın iki ay soğuk kaldı.",
+           "son",
+           "Aceleci ortak"
+          ]
+         ]
+        }
+       ],
+       "ex": "Emeklilik, işsizlik parası, banka hesabı yok. Güvence, **tanıdığın insanlardır**."
+      },
+      {
+       "t": "tani",
+       "h": "Duvardan okunan hayat",
+       "tur": [
+        {
+         "b": "Pompeii’de bir duvara kazınmış gerçek bir şiir böyle başlıyor. Bu bize en çok neyi gösterir?",
+         "a": {
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 400,
+           "h": 150,
+           "c": "#e3c9a0",
+           "t": "“Ah, keşke kollarını\nboynuma dolasaydın…”",
+           "z1": 23
+          }
+         },
+         "o": [
+          "Sokakta okuyup yazabilenler vardı",
+          "Duvara yazı yazmak yasaktı",
+          "Pompeii bir şairler şehriydi"
+         ],
+         "ex": "Pompeii duvarlarında **on bin** kadar yazı bulundu: aşk, seçim reklamı, hesap, küfür. Herkes okumazdı ama okuyan yalnız zengin değildi.",
+         "no": [
+          "",
+          "Yasak olsa on bin yazı olmazdı.",
+          "Aynı duvarlarda alışveriş hesapları da var."
+         ]
+        },
+        {
+         "b": "Bir meyhanenin duvarı. Bu yazı **ne**?",
+         "a": {
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 400,
+           "h": 150,
+           "c": "#e3c9a0",
+           "t": "1 as: içersin\n2 as: iyisini içersin\n4 as: Falernum içersin",
+           "z1": 23
+          }
+         },
+         "o": [
+          "Fiyat listesi",
+          "Vergi tarifesi",
+          "İlaç reçetesi"
+         ],
+         "ex": "Falernum en ünlü şaraptı. Roma’da da **marka** vardı; sahtesi de.",
+         "no": [
+          "",
+          "Vergi memuru içkinin iyisini ayırmaz.",
+          "İçilen ilaç değil, şarap."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Roma devleti neden iki yüz bin kişiye buğday dağıtıyordu?",
+       "o": [
+        "Aç kalabalık imparatoru devirebilirdi",
+        "Şehirde hiç kimse çalışmıyordu",
+        "Buğday çürümeden bitirilmeliydi"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Claudius kıtlıkta forumda ekmek kırıntılarıyla taşlandı. İmparatorlar Mısır’ı bu yüzden **kendi mülkleri** gibi tuttu: ekmeği tutan Roma’yı tutar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: İnsanlar",
+   "desc": "Köle, asker, seyirci.",
+   "lessons": [
+    {
+     "id": "kole",
+     "title": "Zincir ve özgürlük",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Şehri taşıyan insanlar",
+       "beats": [
+        {
+         "b": "Tahminlere göre İtalya’da her beş altı kişiden biri **köleydi**: savaş esiri, korsan kurbanı, terk edilmiş bebek ya da köle anneden doğan. Deri rengine göre değildi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 90,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a6a5a"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 170,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a6a4a",
+           "ten": "b"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 250,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5a6a5a",
+           "kad": 1,
+           "ten": "d"
+          },
+          "d": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a5a5a",
+           "ten": "c"
+          },
+          "e": {
+           "k": "kisi",
+           "x": 410,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a6a6a",
+           "kad": 1
+          }
+         }
+        },
+        {
+         "b": "Hukukta kişi değil **maldı**. Satılır, dövülür, ailesinden ayrılabilirdi. Romalıların çoğu bunu doğal bulurdu; düzeni toptan kaldırmayı öneren pek ses kalmadı.",
+         "a": {
+          "b": null,
+          "d": null
+         }
+        },
+        {
+         "b": "Bulunmuş bir demir tasmanın üstünde şu yazar: “**Kaçtım, yakala beni.** Beni efendim Zoninus’a geri götürürsen bir altın alırsın.” Benzeri kırk beş kadar tasma biliniyor.",
+         "a": {
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 100,
+           "w": 62,
+           "h": 9,
+           "c": "#6b6054"
+          },
+          "y": {
+           "k": "kutu",
+           "x": 240,
+           "y": 215,
+           "w": 300,
+           "h": 54,
+           "t": "“kaçtım, yakala beni”",
+           "c": "#c9b18a",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Köle olabilir miydi?",
+       "b": "Bu işi yapan biri Roma’da köle olabilir miydi, yoksa hukuken olamaz mıydı?",
+       "bins": [
+        {
+         "k": "e",
+         "n": "Olabilir"
+        },
+        {
+         "k": "h",
+         "n": "Olamaz"
+        }
+       ],
+       "items": [
+        {
+         "i": "📜",
+         "t": "Zengin çocuklara Yunanca öğreten hoca.",
+         "a": "e",
+         "ex": "Eğitimli Yunan esirler pahalıydı; öğrencisi efendisinin oğluydu.",
+         "no": "Bilgili olmak özgür yapar mıydı?"
+        },
+        {
+         "i": "⛏️",
+         "t": "İspanya’daki gümüş madeninde çalışan işçi.",
+         "a": "e",
+         "ex": "En ağır yazgılardan biri buydu; madende ömür kısaydı.",
+         "no": "Bu işe kim kendi isteğiyle girerdi?"
+        },
+        {
+         "i": "🏛️",
+         "t": "Senatoda oturan üye.",
+         "a": "h",
+         "ex": "Senatör özgür doğmuş ve çok varlıklı olmalıydı.",
+         "no": "Mal sayılan biri yasa oylayabilir mi?"
+        },
+        {
+         "i": "💰",
+         "t": "Bir bankerin hesaplarını yöneten muhasebeci.",
+         "a": "e",
+         "ex": "Bazı köleler efendileri adına servet yönetti, hatta **kendi köleleri** oldu.",
+         "no": "Güvenilen kişi mutlaka özgür müdür?"
+        },
+        {
+         "i": "🛡️",
+         "t": "Lejyondaki asker.",
+         "a": "h",
+         "ex": "Lejyona yalnız **yurttaş** girerdi. Köle olduğunu gizleyen ağır cezalandırılırdı.",
+         "no": "Lejyona girmenin ilk koşulu neydi?"
+        },
+        {
+         "i": "🩺",
+         "t": "Aile hekimi.",
+         "a": "e",
+         "ex": "Roma’daki hekimlerin çoğu Yunandı; birçoğu köle ya da azatlıydı.",
+         "no": "Hocalık yapan köle varsa hekimlik neden olmasın?"
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Hermes’in on yılı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Birinci yıl",
+         "b": "Bu kez sen **Hermes’sin**: bir kumaşçının kölesi. Efendin dükkândan küçük bir pay biriktirmene izin veriyor: **peculium**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a6a5a",
+           "t": "Hermes"
+          },
+          "h": {
+           "k": "kisi",
+           "x": 370,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f1ece0",
+           "t": "efendi"
+          },
+          "p": {
+           "k": "para",
+           "x": 240,
+           "y": 238,
+           "n": 3
+          }
+         },
+         "o": [
+          [
+           "Biriktiririm; bedelimi ödeyebilirim",
+           "Kendi fiyatın iki bin sesters. Yılda iki üç yüz biriktirebiliyorsun."
+          ],
+          [
+           "Kaçarım",
+           "Üç gün sonra bir kaçak avcısı seni buldu. Alnına damga vurdular, baştan başladın."
+          ]
+         ]
+        },
+        {
+         "z": "Altıncı yıl",
+         "b": "Sevdiğin kadın da aynı evde köle. Çocuğunuz olursa **o da köle doğar**. Birikimin bir kişiye yetiyor.",
+         "a": {
+          "k": {
+           "k": "kisi",
+           "x": 240,
+           "y": 238,
+           "s": 1.25,
+           "c": "#8a6a7a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Prima"
+          },
+          "p": null
+         },
+         "o": [
+          [
+           "Önce onu özgür kılarım",
+           "Artık çocuğunuz **özgür doğacak**: çocuk annenin durumunu alır."
+          ],
+          [
+           "Önce kendimi özgür kılarım",
+           "Dışarıda daha çok kazandın. Ama bir yıl sonra doğan oğlun efendinin malı oldu."
+          ]
+         ]
+        },
+        {
+         "z": "Onuncu yıl",
+         "b": "Yargıcın önünde değneğin ucu omzuna değdi: artık **azatlısın**. Eski efendin “patronun” oldu, ona iş borcun var.",
+         "a": {
+          "s": {
+           "yuz": "mutlu",
+           "c": "#c8773a"
+          }
+         },
+         "o": [
+          [
+           "Yanında ortak kalırım",
+           "Kumaşçı Hermes: tabelada senin adın var. Bundan sonra doğan çocukların **özgür doğmuş** sayılacak.",
+           "son",
+           "Tabeladaki ad"
+          ],
+          [
+           "Uzaklaşır, kendi yolumu çizerim",
+           "Ostia’da küçük bir dükkân. Eski efendin bayramlarda selam bekliyor.",
+           "son",
+           "Kendi kapın"
+          ]
+         ]
+        }
+       ],
+       "ex": "Roma’yı komşularının çoğundan ayıran buydu: azat edilen **yurttaş olabiliyordu**. Bu, köleliği yumuşatmaz; umut, düzenin en güçlü zinciriydi."
+      },
+      {
+       "t": "mcq",
+       "q": "Zoninus’un tasmasını okuyan bir tarihçi hangi sonucu güvenle çıkarabilir?",
+       "o": [
+        "Bazı köleler kaçıyordu",
+        "Bütün köleler tasma takardı",
+        "Köleler genelde iyi bakılırdı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Tek nesne herkesi anlatmaz; ama böyle bir tasmanın **yapılmış olması** kaçışın gerçek bir dert olduğunu gösterir. Kanıt neye izin veriyorsa o kadar söyle."
+      }
+     ]
+    },
+    {
+     "id": "lejyon",
+     "title": "Yirmi beş yıl",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kardeşin yazıldı",
+       "beats": [
+        {
+         "b": "Kardeşin lejyona girdi: yirmi yaşında, yurttaş, boyu tutuyor. Fotoğraftakiler bugünün canlandırmacıları; kalkan, miğfer ve plakalı zırh **buluntulara göre** yapılmış.",
+         "g": "rom-asker"
+        },
+        {
+         "b": "Yılda **300 denarius** alıyor; yemek, çizme ve çadır parası ondan kesiliyor. Süre yirmi beş yıl. Asker resmen evlenemez; çoğunun yine de bir ailesi olur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dde8ee"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#8fa06a"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "t": "kardeşin"
+          },
+          "k": {
+           "k": "rmkalkan",
+           "x": 175,
+           "y": 238
+          },
+          "p": {
+           "k": "rmsikke",
+           "x": 350,
+           "y": 110,
+           "saf": 89,
+           "w": 42,
+           "d": "300 / yıl"
+          }
+         }
+        },
+        {
+         "b": "Günde otuz kilometreye yakın yürür, sırtında otuz kilo dolayında yük. Sonra oturmaz: her akşam **kazma kürek** çıkar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dde8ee"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#8fa06a"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 90,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "adim": 1
+          },
+          "b": {
+           "k": "kisi",
+           "x": 170,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "adim": 1
+          },
+          "c": {
+           "k": "kisi",
+           "x": 250,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "adim": 1
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 150,
+           "x2": 430,
+           "y2": 150,
+           "c": "#b85a00",
+           "t": "30 km"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Akşam kampı",
+       "b": "Düşman topraklarındasın, hava kararmadan **üç saat** var. Beş bin kişilik kampı kur.",
+       "a": {
+        "z": {
+         "k": "rmkamp",
+         "x": 240,
+         "y": 140,
+         "e": 0
+        }
+       },
+       "is": [
+        {
+         "t": "Öncü ekip suya yakın bir yamaç seçsin",
+         "ok": "Su yakın, görüş açık, orman uzakta.",
+         "a": {
+          "z": {
+           "e": 1
+          }
+         }
+        },
+        {
+         "t": "Ölçücü merkeze bayrak dikip yolları çizsin",
+         "ok": "Her kamp **aynı plan**. Karanlıkta bile herkes çadırını bulur.",
+         "er": "Daha yer belli değil.",
+         "a": {
+          "z": {
+           "e": 2
+          }
+         }
+        },
+        {
+         "t": "Yarısı nöbette, yarısı hendek kazsın",
+         "ok": "Çıkan toprak içeriye yığıldı: hendek ile duvar aynı kürekten.",
+         "er": "Nereye kazılacağını çizgi söyler.",
+         "a": {
+          "z": {
+           "e": 3
+          }
+         }
+        },
+        {
+         "t": "Taşınan kazıkları duvarın üstüne dik",
+         "ok": "Askerler kazıkları sırtlarında taşımıştı. Çit bitti.",
+         "er": "Dikilecek toprak duvar daha yok.",
+         "a": {
+          "z": {
+           "e": 4
+          }
+         }
+        },
+        {
+         "t": "Çadırları kur, parolayı dağıt",
+         "ok": "Sekiz kişilik çadırlar. Parola her gece değişir, **tahtaya yazılıp** elden ele döner.",
+         "er": "Duvarsız uyunmaz.",
+         "a": {
+          "z": {
+           "e": 5
+          }
+         }
+        }
+       ],
+       "ex": "Sabah söküp yine yürüdüler. Roma savaşları cesaretten çok **düzenle** kazandı. Avrupa’daki birçok şehir böyle bir kampın üstünde büyüdü."
+      },
+      {
+       "t": "anlat",
+       "h": "Dünyanın kenarı",
+       "beats": [
+        {
+         "b": "Britanya’da **Hadrian Duvarı**: denizden denize 117 kilometre, 122’de başladı, üç lejyon yaptı. İşi yalnız savaş değil; geçeni saymak ve denetlemekti.",
+         "g": "rom-duvar"
+        },
+        {
+         "b": "Duvarın yakınındaki **Vindolanda** kalesinin çamurunda mektuplar bozulmadan kaldı. Biri askere gelen bir koliyi anlatıyor: çorap, iki çift sandalet ve **iki don**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dde8ee"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#8fa06a"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "t": "nöbetçi"
+          },
+          "m": {
+           "k": "kutu",
+           "x": 320,
+           "y": 120,
+           "w": 240,
+           "h": 110,
+           "t": "çorap,\niki çift sandalet,\niki don",
+           "c": "#c9a878",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "Bir başkasında komutanın karısı Claudia Severa arkadaşını **doğum gününe** çağırıyor. Son satırlar kendi elinden: Latincede bir kadının bilinen en eski el yazılarından.",
+         "a": {
+          "a": null,
+          "m": {
+           "t": "“Doğum günüme gel;\nseni bekliyorum,\nkardeşim.”"
+          },
+          "k": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#8a4a6a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "Severa"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Sınırda bir gece",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Nöbet",
+         "b": "Bu kez nöbetçi sensin. Kar yağıyor. Kapıda bir yerli aile **içeri** geçmek istiyor. Emir: gece kapı açılmaz.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dde8ee"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#8fa06a"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 120,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "t": "sen"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a7a4a",
+           "sakal": 1,
+           "t": "çoban"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 410,
+           "y": 238,
+           "s": 1.25,
+           "c": "#8a6a4a",
+           "kad": 1
+          }
+         },
+         "o": [
+          [
+           "Subayı uyandırır, kararı ona bırakırım",
+           "Subay silah aradı, aileyi avluda ateş başında tuttu. Emir de korundu, aile de."
+          ],
+          [
+           "Kapıyı kendim açarım",
+           "Sabah sayım tutmadı. Nöbette emre uymamanın cezası **dayak**, bazen ölümdü. Bu kez sopayla kurtuldun."
+          ]
+         ]
+        },
+        {
+         "z": "Yirmi beş yıl sonra",
+         "b": "Terhis. Önünde iki yol: **toprak** ya da **para**.",
+         "a": {
+          "s": {
+           "sakal": 1,
+           "sac": "#b8b2a8"
+          },
+          "a": null,
+          "b": null,
+          "t": {
+           "k": "kutu",
+           "x": 330,
+           "y": 100,
+           "w": 150,
+           "h": 60,
+           "t": "toprak",
+           "c": "#cfe0b8",
+           "z1": 17
+          },
+          "p": {
+           "k": "kutu",
+           "x": 330,
+           "y": 180,
+           "w": 170,
+           "h": 60,
+           "t": "3000 denarius",
+           "c": "#fdf0cf",
+           "z1": 17
+          }
+         },
+         "o": [
+          [
+           "Toprağı alır, sınırda yerleşirim",
+           "Eski askerler köy kurdu, köyler şehir oldu. Torunların Latince konuşuyor.",
+           "son",
+           "Sınır köyü"
+          ],
+          [
+           "Parayı alır, Roma’ya dönerim",
+           "On yıllık maaş bir kerede. Çatı altından birinci kata taşındın.",
+           "son",
+           "Birinci kat"
+          ]
+         ]
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "mcq",
+       "q": "Yurttaş olmayanlar yardımcı birliklerde aynı 25 yılı yapıyordu. Neden razı oldular?",
+       "o": [
+        "Terhiste yurttaşlık alıyorlardı",
+        "Lejyondan daha çok kazanıyorlardı",
+        "Hiç savaşa gönderilmiyorlardı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Terhiste verilen bronz belge şunu derdi: artık **Romalısın**. Roma, yendiği halkları böyle kendi ordusuna kattı."
+      }
+     ]
+    },
+    {
+     "id": "oyun",
+     "title": "Arenada bir gün",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Elli bin kişi, bedava",
+       "beats": [
+        {
+         "b": "**Colosseum**, 80 yılında açıldı, elli bin dolayında kişi alıyordu. Giriş parasızdı ama yerini **sınıfın** belirlerdi: önde senatörler, en tepede kadınlar ve köleler.",
+         "g": "rom-arena"
+        },
+        {
+         "b": "Günün programı bellidir. **Sabah** hayvanlar, **öğle** idamlar, **öğleden sonra** gladyatörler. Filozof Seneca öğle arasından “daha acımasız” döndüğünü yazdı.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 130,
+           "h": 84,
+           "t": "sabah\nhayvanlar",
+           "c": "#d9e6c8",
+           "z1": 17
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 130,
+           "h": 84,
+           "t": "öğle\nidamlar",
+           "c": "#f0cfc8",
+           "z1": 17
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 120,
+           "w": 140,
+           "h": 84,
+           "t": "öğleden sonra\ngladyatörler",
+           "c": "#fdf0cf",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "Gladyatör pahalı bir yatırımdır: yıllarca eğitilir, hekimi vardır, arpa ve baklayla beslenir. Çoğu köleydi; bazıları borçtan ya da ün için **gönüllü** yazıldı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1e0bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#e0c48a"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#8a6a4a",
+           "sapka": "migfer",
+           "sc": "#c9a24a",
+           "t": "kalkanlı"
+          },
+          "k": {
+           "k": "rmkalkan",
+           "x": 200,
+           "y": 238
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5a7a8a",
+           "t": "ağcı"
+          },
+          "u": {
+           "k": "cizgi",
+           "x": 352,
+           "y": 130,
+           "x2": 352,
+           "y2": 236,
+           "c": "#6b5232",
+           "w": 5
+          },
+          "u2": {
+           "k": "yazi",
+           "x": 352,
+           "y": 136,
+           "t": "Ψ",
+           "z1": 34,
+           "c": "#6b7380"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Film mi, kanıt mı?",
+       "tur": [
+        {
+         "b": "“Arenaya çıkan iki gladyatörden **biri mutlaka ölürdü**.”",
+         "a": {
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 320,
+           "h": 110,
+           "t": "“Ya zafer ya ölüm”",
+           "c": "#f0cfc8",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Abartı: çoğu dövüşten sağ çıkılırdı",
+          "Doğru: kural her zaman böyleydi",
+          "Yanlış: arenada hiç kimse ölmezdi"
+         ],
+         "ex": "Mezar taşlarında yenilip **affedilen** ve yeniden dövüşen çok ad var. Ölüm gerçek bir tehlikeydi ama her dövüşün sonu değildi.",
+         "no": [
+          "",
+          "Eğitimli dövüşçü pahalıydı; her maçta birini kaybetmek kimsenin işine gelmezdi.",
+          "Mezar taşları genç yaşta ölenlerle dolu."
+         ]
+        },
+        {
+         "b": "Gladyatörler her dövüşten önce “**Ölecekler seni selamlar**” derdi.",
+         "a": {
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 320,
+           "h": 110,
+           "t": "“Ölecekler\nseni selamlar”",
+           "c": "#f0cfc8",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Kaynaklarda tek bir olayda geçer",
+          "Her dövüşün açılış sözüydü",
+          "Bir film senaristi uydurdu"
+         ],
+         "ex": "52 yılında, bir gölde düzenlenen deniz savaşı gösterisinde idam **mahkûmları** söylemiş. Gladyatörlerin söylediğine dair kanıt yok.",
+         "no": [
+          "",
+          "Alışkanlık olsa başka yerde de geçerdi.",
+          "Cümle gerçekten antik bir metinde var."
+         ]
+        },
+        {
+         "b": "Başparmak **aşağı** “öldür”, **yukarı** “bağışla” demekti.",
+         "a": {
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 320,
+           "h": 110,
+           "t": "👍  👎",
+           "c": "#f0cfc8",
+           "z1": 54
+          }
+         },
+         "o": [
+          "Yönünü kesin bilmiyoruz",
+          "Doğru, taşa kazınmış",
+          "Tersi olduğu kanıtlandı"
+         ],
+         "ex": "Metin “**çevrilmiş** başparmak” der, yönünü söylemez. Bildiğimiz hareketi 1872’de Fransız ressam Gérôme’un tablosu yaydı.",
+         "no": [
+          "",
+          "Yönü açıkça anlatan bir yazı yok.",
+          "Tersini savunanlar var ama kanıt yetmiyor."
+         ]
+        },
+        {
+         "b": "**Vomitorium**, zenginlerin yemekte kustuğu odaydı.",
+         "a": {
+          "g": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 320,
+           "h": 110,
+           "t": "vomitorium",
+           "c": "#f0cfc8",
+           "z1": 30
+          }
+         },
+         "o": [
+          "Aslında tribünün çıkış geçidi",
+          "Doğru, her villada vardı",
+          "Aslında bir hastane bölümü"
+         ],
+         "ex": "Ad “**dışarı püskürtmek**”ten gelir: geçitler binlerce kişiyi dakikalar içinde sokağa boşaltırdı. Bugünün stadyumları aynı çözümü kullanıyor.",
+         "no": [
+          "",
+          "Kazılan villaların hiçbirinde böyle bir oda yok.",
+          "Bu ad tiyatro ve arenalarda geçer."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Tribünde",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Öğleden sonra",
+         "b": "Yenilen dövüşçü elini kaldırdı: **af diliyor**. İyi dövüştü. Gösteriyi düzenleyen, kalabalığa bakıyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1e0bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#e0c48a"
+          },
+          "h": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 100,
+           "n": 22
+          },
+          "a": {
+           "k": "kisi",
+           "x": 190,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5a7a8a",
+           "el": 1
+          },
+          "b": {
+           "k": "kisi",
+           "x": 300,
+           "y": 238,
+           "s": 1.25,
+           "c": "#8a6a4a",
+           "sapka": "migfer",
+           "sc": "#c9a24a"
+          }
+         },
+         "o": [
+          [
+           "“Bırak!” diye bağırırım",
+           "“Mitte!” sesleri çoğaldı. Düzenleyen kalabalığa uydu; dövüşçü yürüyerek çıktı."
+          ],
+          [
+           "Susar, izlerim",
+           "Yanındakiler senin yerine bağırdı. Karar yine **kalabalığın** oldu."
+          ]
+         ]
+        },
+        {
+         "z": "Çıkışta",
+         "b": "Bütün gün yiyecek dağıtıldı, vergi zammı **hiç konuşulmadı**. Komşun: “İmparatorumuz cömert.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "h": null,
+          "a": null,
+          "b": null,
+          "s": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "n": {
+           "k": "kisi",
+           "x": 320,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a6a4a",
+           "t": "komşu"
+          },
+          "bl": {
+           "k": "balon",
+           "x": 320,
+           "y": 78,
+           "t": "Ne cömert!"
+          }
+         },
+         "o": [
+          [
+           "Parayı kimin ödediğini sorarım",
+           "“Eyaletler,” dedi komşun, omuz silkerek. Cömertlik, başkasının vergisiyle.",
+           "son",
+           "Soran"
+          ],
+          [
+           "“Öyle,” derim",
+           "Juvenalis bunu iki kelimeyle yazmıştı: **ekmek ve sirk**.",
+           "son",
+           "Memnun"
+          ]
+         ]
+        }
+       ],
+       "ex": ""
+      },
+      {
+       "t": "mcq",
+       "q": "Colosseum’un elli bin kişiyi karışmadan içeri almasının sırrı hangisi?",
+       "o": [
+        "Numaralı kapılar ve ayrı merdivenler",
+        "Seyircilerin çok disiplinli olması",
+        "Yarısının her zaman boş kalması"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Kapıların üstündeki numaralar hâlâ okunuyor. Elindeki işaret hangi **kapıdan** gireceğini söylerdi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: İmparatorluk",
+   "desc": "Tahtta sekiz yıl ve geriye kalan.",
+   "lessons": [
+    {
+     "id": "imp",
+     "title": "Tahtın bedeli",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kral olmayan kral",
+       "beats": [
+        {
+         "b": "**Augustus**. İç savaşı kazandı ama “kral” demedi; Romalılar kralı sevmezdi. Kendine “birinci yurttaş” dedi, senatoyu yerinde bıraktı, **orduyu** kendinde tuttu.",
+         "g": "rom-augustus"
+        },
+        {
+         "b": "Böylece iki yüz yıllık görece barış başladı. Zayıf yanı şuydu: yeni imparatorun nasıl seçileceğine dair **kural yoktu**. Kararı çoğu zaman kılıç verdi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#f1ece0",
+           "t": "senato"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 310,
+           "y": 238,
+           "s": 1.25,
+           "c": "#a8281e",
+           "sapka": "migfer",
+           "t": "ordu"
+          },
+          "k": {
+           "k": "rmkalkan",
+           "x": 365,
+           "y": 238
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 50,
+           "t": "Kim seçecek?",
+           "z1": 24,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Torununun torunları zor bir yüzyıla doğdu. **235–284** arasında yirmiden fazla imparator geldi, çoğu öldürüldü. Salgın vardı, sınırlarda savaş vardı, para yetmiyordu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 80,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a3a8a",
+           "sapka": "tac"
+          },
+          "x1": {
+           "k": "carpi",
+           "x": 80,
+           "y": 56,
+           "w": 16
+          },
+          "b": {
+           "k": "kisi",
+           "x": 185,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a3a8a",
+           "sapka": "tac"
+          },
+          "x2": {
+           "k": "carpi",
+           "x": 185,
+           "y": 56,
+           "w": 16
+          },
+          "c": {
+           "k": "kisi",
+           "x": 290,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a3a8a",
+           "sapka": "tac"
+          },
+          "x3": {
+           "k": "carpi",
+           "x": 290,
+           "y": 56,
+           "w": 16
+          },
+          "d": {
+           "k": "kisi",
+           "x": 395,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a3a8a",
+           "sapka": "tac",
+           "yuz": "saskin"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 395,
+           "y": 64,
+           "t": "?",
+           "z1": 34,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "rmpara",
+       "h": "Sekiz yıl tahtta kal",
+       "b": "Her yıl para eksik. Dört yol var, hepsinin bedeli başka. Fiyatlar **%200’ü** geçmesin.",
+       "ex": "Tek bir yola yüklenen devrildi. Gerçekte imparatorlar en çok **gümüşü** seçti, çünkü bedeli bir sonraki yıla kalıyordu. Kuralları öğretmek için yalınlaştırdık."
+      },
+      {
+       "t": "anlat",
+       "h": "Aynı para, daha az gümüş",
+       "beats": [
+        {
+         "b": "Üçüncü yüzyılın paraları. Üst sıradakiler hâlâ gümüş rengi, alttakiler neredeyse **bakır**. Hepsinin üstünde yine imparatorun başı var.",
+         "g": "rom-paralar"
+        },
+        {
+         "b": "Augustus’un parasında gümüş yüzde doksan beş dolayındaydı, Severus’unkinde yarı yarıya, Gallienus’un sonlarında **birkaç puan**. Oranlar kaynağa göre biraz değişir.",
+         "a": {
+          "a": {
+           "k": "rmsikke",
+           "x": 90,
+           "y": 110,
+           "saf": 95,
+           "w": 44,
+           "d": "%95 dolayı",
+           "t": "Augustus"
+          },
+          "b": {
+           "k": "rmsikke",
+           "x": 240,
+           "y": 110,
+           "saf": 52,
+           "w": 44,
+           "d": "%50 dolayı",
+           "t": "Severus"
+          },
+          "c": {
+           "k": "rmsikke",
+           "x": 390,
+           "y": 110,
+           "saf": 5,
+           "w": 44,
+           "d": "birkaç puan",
+           "t": "Gallienus"
+          }
+         }
+        },
+        {
+         "b": "Diocletianus 301’de her malın **en yüksek fiyatını** taşa yazdırdı; aşana ölüm. Bir çağdaşı, malların tezgâhtan çekildiğini yazar. Yasa tutmadı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "t": {
+           "k": "kutu",
+           "x": 130,
+           "y": 110,
+           "w": 220,
+           "h": 100,
+           "t": "EN YÜKSEK FİYAT\nbuğday · et · ücret",
+           "c": "#d8d2c4",
+           "z1": 16
+          },
+          "b": {
+           "k": "kisi",
+           "x": 300,
+           "y": 238,
+           "s": 1.25,
+           "c": "#e6dcc8",
+           "yuz": "uzgun",
+           "t": "satıcı"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 405,
+           "y": 205,
+           "w": 120,
+           "h": 50,
+           "t": "boş tezgâh",
+           "c": "#c9a878",
+           "z1": 15
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Ne zaman bitti?",
+       "beats": [
+        {
+         "b": "Yüzyıllarca yeni sura gerek duymayan Roma’yı 270’lerde **Aurelianus Surları** çevirdi. Başkent kendine duvar örüyorsa, sınırdaki orduya artık güvenmiyordur.",
+         "g": "rom-sur"
+        },
+        {
+         "b": "**476**’da batıdaki son imparator, çocuk yaştaki Romulus tahttan indirildi. Sokaktakiler için o gün büyük ihtimalle sıradan bir gündü.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a3a8a",
+           "t": "Romulus"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#6a5a3a",
+           "sakal": 1,
+           "t": "Odoacer"
+          },
+          "o": {
+           "k": "ok",
+           "x": 190,
+           "y": 56,
+           "x2": 290,
+           "y2": 56,
+           "c": "#b85a00",
+           "t": "taç"
+          }
+         }
+        },
+        {
+         "b": "Doğu ise yaşadı. Bu, senin geldiğin **Efes**; Celsus Kütüphanesi. Doğudaki devletin insanları kendilerine 1453’e kadar **Romalı** dedi. O son günler İstanbul 1453 kursunda.",
+         "g": "rom-efes"
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Roma’dan mı kaldı?",
+       "b": "Bugün kullandığın bu şey bize Roma’dan mı geliyor?",
+       "bins": [
+        {
+         "k": "e",
+         "n": "Roma’dan"
+        },
+        {
+         "k": "h",
+         "n": "Değil"
+        }
+       ],
+       "items": [
+        {
+         "i": "📅",
+         "t": "Temmuz ve ağustosun İngilizce adları: July, August.",
+         "a": "e",
+         "ex": "Julius Caesar ve Augustus. İki ay da yöneticinin adını taşıyor.",
+         "no": "July’ı yüksek sesle söyle."
+        },
+        {
+         "i": "0️⃣",
+         "t": "Sıfır rakamı.",
+         "a": "h",
+         "ex": "**Hindistan’dan**, İslam dünyası üzerinden geldi. Roma rakamlarında sıfır yoktur.",
+         "no": "Romalılar sıfırı nasıl yazardı?"
+        },
+        {
+         "i": "⚖️",
+         "t": "“İddia eden ispatlamak zorundadır.”",
+         "a": "e",
+         "ex": "Roma hukukunun kuralı. Bugünkü medeni hukukun birçok kavramı da oradan.",
+         "no": "Hukuk terimlerinin çoğu hangi dilden?"
+        },
+        {
+         "i": "📖",
+         "t": "Rulo yerine sayfa çevrilen kitap.",
+         "a": "e",
+         "ex": "**Codex**: sayfalı kitap Roma döneminde yayıldı.",
+         "no": "Ruloda aradığın sayfayı nasıl bulursun?"
+        },
+        {
+         "i": "🐴",
+         "t": "At üstünde ayağını bastığın üzengi.",
+         "a": "h",
+         "ex": "Asya’dan geldi; Romalı süvari **üzengisiz** binerdi.",
+         "no": "Roma’nın atlı heykellerinde ayaklar nereye basıyor?"
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Batı Roma’nın çöküşünü en dürüst anlatan cümle hangisi?",
+       "o": [
+        "Para, sınır ve taht krizleri birbirini besledi",
+        "Romalılar tembelleşti, savaşmayı ve çalışmayı unuttu",
+        "Tek bir barbar saldırısı bütün imparatorluğu bir günde yıktı"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Savaş para istedi, para bozuldu, bozuk para askeri kızdırdı, asker imparatoru devirdi, sınır boş kaldı. Bu **döngüyü** az önce kendin yaşadın."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
