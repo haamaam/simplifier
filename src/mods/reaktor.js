@@ -57,7 +57,7 @@ ACT.blok=(x,a)=>{const k=a.acik||0,T=a.T||0;if(a.isin){const g=x.createLinearGra
   for(let i=0;i<4;i++)aR(x,-144+i*26,-42,16,9,1,'#6d7786');if(a.t)aT(x,a.t,0,20,15);};
 
 const nkPuan=(s,ok,tries,t)=>{if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=25;hit(tries===1);upd();bar({fb:{ok:true,t,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});};
-const nkYanlis=(tries,t,x,on)=>{if(tries===1)cur.tot++;cur.combo=0;buzz();upd();bar({fb:{ok:false,t,x},alt:tries>2?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on}});};
+const nkYanlis=(tries,t,x,on)=>{if(tries===1)cur.tot++;cur.combo=0;buzz();upd();bar({fb:{ok:false,t,x:fmt(x)},alt:tries>2?{l:'Şimdilik geç',on:pass}:null,main:{l:'Tekrar dene',on}});};
 const nkKutu=L=>`<div class="nkg">${L.map(([i,n])=>`<div id="${i}k"><small>${n}</small><b id="${i}"></b></div>`).join('')}</div>`;
 const nkYaz=(i,v,c)=>{const e=$(i);if(!e)return;if(e.textContent!==v)e.textContent=v;const k=$(i+'k');k.className=c||'';};
 const nkCiz=(h,l)=>`<div class="dofw"><canvas id="nkc" width="480" height="${h}" role="img" aria-label="${l}"></canvas></div>`;
