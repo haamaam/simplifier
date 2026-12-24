@@ -76,6 +76,14 @@ Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) 
 - Kişi, yıl ve sayı kaynaktan doğrulanır; kesin değilse "dolaylarında" denir.
 - Sorunun tek doğru cevabı vardır ve doğru şık en uzun şık değildir.
 
+**Önce öğret, sonra sor (not #13, 24 Aralık)**
+- Birim ilk geçtiği yerde açıklanır: adı, neyi ölçtüğü, büyük sayının ne demek olduğu (mS/cm, ppm, mol, kPa, mmol, knot, ohm). Kısaltma da öyle.
+- “Şu özelliktekini al” denirse o özelliğin ne işe yaradığı da söylenir (sıcaklık telafisi, ayar).
+- Her soruda sorulur: cevap için gereken bilgi bu sayfadan **önce** verildi mi? Hastalık, böcek, tür, arıza adı soruluyorsa hepsi önce tanıtılır. Bir iddia sorgulanıyorsa kanıt sorunun içindedir.
+- Aynı cümleyi geri sorma: bilgi genel verilir, soru bir duruma uygular.
+- Alıştırmada her düğmenin bir işi olur, istenen her hedef oyuncunun hamlesini ister. Bir hedef kendiliğinden tutuyorsa model bozuktur. `python tests/bos.py` hiçbir şey yapmadan geçilen adımları listeler; hedeflerin tek tek gerektiği elle denenir.
+- Kavram, onu kullanan alıştırmadan önceki derste değilse taşınır (nem açığı iki ders sonra anlatılıyordu).
+
 **Kod**
 - `tani` her turda sahneyi siler: ikinci turun `a` alanında her öğe `k` ile baştan yazılır, yoksa sahne boş kalır (doğrulayıcı bakıyor).
 - Oyuncuya `x`, `y`, `k`, `s`, `r`, `o` adlı özel alan verilmez; konum ya da türle çakışır, çizim kaybolur (kubbede `y:1`, apartmanda `k:1`).

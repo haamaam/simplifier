@@ -56,7 +56,7 @@ mayal=D('sicaklik','Mayalanma: saate değil hamura bak',10,
   T('**Parmak testi.** Unlu parmağınla bir santim bastır. Çukur **hemen** dolarsa erken, daha bekle.',a=dict(an='',kab=1.3,iz=1),y=yazi(420,90,'hemen\ndoldu',18,KR)),
   T('**Yavaşça**, yarısına kadar dolarsa: tam zamanı.',a=dict(kab=1.9,iz=0.6),y=dict(t='yavaş\ndoldu',c=YS)),
   T('Hiç dolmuyor, hamur sönüyorsa geç kaldın: ağ yoruldu, gazı tutamıyor.',a=dict(kab=2.5,yay=0.6,iz=1),y=dict(t='hiç\ndolmadı',c=KR))),
- eski('sicaklik1',h='Dört saatin var',b='Misafir akşam gelecek. Hamur %20 ekşi mayalı. **En çok 4 saatte** 1,6–2 katına çıksın. Nereye koyar, ne kadar beklersin?'),
+ eski('sicaklik1',start=dict(T=18,h=2),h='Dört saatin var',b='Misafir akşam gelecek. Hamur %20 ekşi mayalı. **En çok 4 saatte** 1,6–2 katına çıksın. Nereye koyar, ne kadar beklersin?'),
  eski('sicaklik2',h='Gece çalışan hamur',b='Bu kez mayayı az koydun (%5). Sen uyurken **10 saat** bekleyecek. Hamur kaç derecede dursun?'),
  S('Hamurun 5 saattir tezgâhta, tarif 4 demişti. Parmağını bastırdın: çukur anında doldu. Mutfak 19 derece. Ne yaparsın?',['Beklerim, ılık bir yere alırım: daha hazır değil','Hemen pişiririm: süre geçti bile','Yeniden yoğurup biraz daha maya katarım','Atarım: fazla mayalanmış'],'Süre tarifin mutfağına ait. Parmak “erken” diyor. Işığı yanan **kapalı fırın** 25 derece kadar olur, iyi bir yerdir.'),tag='Yap')
 

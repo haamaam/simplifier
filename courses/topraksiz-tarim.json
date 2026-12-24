@@ -393,7 +393,7 @@
      "id": "cozelti",
      "title": "Bitkinin çorbası",
      "tag": "Yap",
-     "mins": 10,
+     "mins": 14,
      "steps": [
       {
        "t": "anlat",
@@ -474,16 +474,69 @@
       },
       {
        "t": "anlat",
-       "h": "İki alet, iki soru",
+       "h": "EC: çorba ne kadar koyu?",
        "beats": [
         {
-         "b": "**EC**: suda **ne kadar** besin var? Tuz elektriği iletir; alet bunu ölçer. Marul **1,0–1,6** ister. Az: aç kalır. Çok: kökten su **çekilir**, bitki susuz kalır.",
+         "b": "Saf su elektriği çok zor geçirir. İçinde tuz eridikçe kolay geçirir. Bitki besini de bir çeşit **tuzdur**. O hâlde elektriğe bakıp besini ölçebiliriz.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 140,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#d6ecf8",
+           "t": "saf su: geçmez"
+          },
+          "b": {
+           "k": "beher",
+           "x": 340,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#bfe0b0",
+           "t": "besinli su: geçer"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 50,
+           "t": "⚡",
+           "z1": 34,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Bu ölçünün adı **EC**: elektriksel iletkenlik. Birimi **mS/cm**, “milisiemens bölü santimetre”: bir santimlik sudan elektrik ne kadar kolay geçiyor. Günlük dilde kısaca “EC 1,2” denir.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 260,
+           "h": 76,
+           "t": "EC 1,2 mS/cm",
+           "c": "#fff1cc",
+           "z1": 30
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 190,
+           "t": "sayı büyük: çorba koyu",
+           "z1": 20,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Musluk suyu 0,3 dolayındadır. Marul **1,0–1,6** ister, domates **2,0–2,5**. Az kalırsa bitki aç kalır. Fazlası daha kötüdür: tuzlu su kökten **suyu çeker**.",
          "a": {
           "a": {
            "k": "cubuk",
            "x": 110,
            "y": 230,
-           "h": 50,
+           "h": 40,
            "w": 70,
            "c": "#cfd8dc",
            "t": "musluk",
@@ -509,14 +562,300 @@
            "t": "domates",
            "d": "2,3"
           }
-         }
-        },
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Aleti seçmek",
+       "beats": [
         {
-         "b": "EC aleti böyle bir kalem. Ucunu suya batırırsın, birkaç saniyede sayı sabitlenir. Alırken **sıcaklık telafili** ve ayarlanabilir olanı seç.",
+         "b": "EC aleti böyle bir kalem. Ucunu suya batırırsın, birkaç saniyede sayı sabitlenir. Bazı modeller **µS** gösterir: bin tanesi 1 mS. Ekranda 1200 yazıyorsa EC 1,2’dir.",
          "g": "top-ec"
         },
         {
-         "b": "**pH**: bitki o besini **alabiliyor mu**? Hedef **5,5–6,5**. Dışına çıkınca besin suda durur ama kök alamaz. Dolu buzdolabı, kilitli kapı.",
+         "b": "Bir tuzak var: ılık su elektriği daha kolay geçirir. **Aynı çorba** soğukta 1,0, sıcakta 1,3 okunabilir. Besin değişmedi, sıcaklık değişti.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 140,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#a9cdf0",
+           "t": "15 °C"
+          },
+          "b": {
+           "k": "beher",
+           "x": 340,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#f0b8a0",
+           "t": "30 °C"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 140,
+           "y": 70,
+           "t": "1,0",
+           "z1": 30,
+           "c": "#2f76a8"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 340,
+           "y": 70,
+           "t": "1,3",
+           "z1": 30,
+           "c": "#b5483a"
+          }
+         }
+        },
+        {
+         "b": "**Sıcaklık telafili** alet suyun derecesini de ölçer ve sayıyı hep 25 dereceye göre düzeltir. İkisinde de aynı sayıyı görürsün. Kutusunda **ATC** yazar; böylesini al.",
+         "a": {
+          "y1": {
+           "t": "1,2",
+           "c": "#2f7d43"
+          },
+          "y2": {
+           "t": "1,2",
+           "c": "#2f7d43"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 80,
+           "h": 50,
+           "t": "ATC",
+           "c": "#d9f0dd",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Her alet zamanla şaşar. **Ayarlamak** şudur: değeri belli bir sıvıya, örneğin üstünde 1,41 yazan küçük şişeye batırırsın; ekran başka diyorsa düğmeyle 1,41’e getirirsin. Ayda bir yeter.",
+         "a": {
+          "a": {
+           "k": "beher",
+           "x": 150,
+           "y": 225,
+           "dol": 0.7,
+           "c": "#d6ecf8",
+           "t": "ayar sıvısı: 1,41"
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 350,
+           "y": 90,
+           "w": 160,
+           "h": 56,
+           "t": "ekran: 1,58",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 350,
+           "y": 122,
+           "x2": 350,
+           "y2": 158
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 190,
+           "w": 160,
+           "h": 56,
+           "t": "ayarla: 1,41",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Peki ppm ne?",
+       "beats": [
+        {
+         "b": "Tariflerin bir kısmı EC değil **ppm** yazar. Milyonda bir demektir: 1 litre suda 1 **miligram** madde.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 330,
+           "h": 76,
+           "t": "1 ppm = 1 litrede 1 mg",
+           "c": "#cfe6f5",
+           "z1": 24
+          }
+         }
+        },
+        {
+         "b": "Ama kalem suyu tartamaz. EC’yi ölçer, sonra bir **çarpanla** tahmin eder. Çarpan markaya göre 500 ya da 700’dür. Aynı su bir alette 600, ötekinde 840 ppm görünür.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 240,
+           "y": 60,
+           "w": 140,
+           "h": 54,
+           "t": "EC 1,2",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "o1": {
+           "k": "ok",
+           "x": 190,
+           "y": 90,
+           "x2": 130,
+           "y2": 140,
+           "tx": -34,
+           "t": "× 500"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 290,
+           "y": 90,
+           "x2": 350,
+           "y2": 140,
+           "tx": 34,
+           "t": "× 700"
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 120,
+           "y": 175,
+           "w": 150,
+           "h": 60,
+           "t": "600 ppm",
+           "c": "#d9f0dd",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 360,
+           "y": 175,
+           "w": 150,
+           "h": 60,
+           "t": "840 ppm",
+           "c": "#f2d9a8",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Geri dönmek için **böl**. “700 ppm, 500 çarpanı” yazan tarif: 700 ÷ 500 = EC **1,4**. Çarpanı yazmayan ppm tarifine güvenme.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 300,
+           "h": 76,
+           "t": "700 ÷ 500 = 1,4",
+           "c": "#fff1cc",
+           "z1": 28
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Bir marul tarifinde “600 ppm (500 çarpanı)” yazıyor. Senin aletin yalnız EC gösteriyor. Suyu hazırlarken ekranda kaçı ararsın?",
+       "o": [
+        "1,2",
+        "0,6",
+        "3,0",
+        "0,9"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "600 ÷ 500 = **1,2**. Çarpan 700 olsaydı aynı tarif 0,9’a düşerdi: marul için sulu bir çorba. Bu yüzden EC ile konuşmak daha güvenlidir."
+      },
+      {
+       "t": "anlat",
+       "h": "pH: kapı açık mı?",
+       "beats": [
+        {
+         "b": "**pH** suyun ekşiliğini söyler: 0 çok ekşi, 7 ortada, 14 çok bazik. Limon suyu 2, musluk suyu 7–8 dolayındadır.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 400,
+           "h": 44,
+           "t": "",
+           "c": "#ece7da"
+          },
+          "y1": {
+           "k": "yazi",
+           "x": 70,
+           "y": 165,
+           "t": "0 ekşi",
+           "z1": 17,
+           "c": "#6b645c"
+          },
+          "y2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 165,
+           "t": "7",
+           "z1": 19,
+           "c": "#6b645c"
+          },
+          "y3": {
+           "k": "yazi",
+           "x": 405,
+           "y": 165,
+           "t": "14 bazik",
+           "z1": 17,
+           "c": "#6b645c"
+          },
+          "a": {
+           "k": "daire",
+           "x": 98,
+           "y": 110,
+           "w": 13,
+           "c": "#e8d23f"
+          },
+          "b": {
+           "k": "daire",
+           "x": 255,
+           "y": 110,
+           "w": 13,
+           "c": "#7ab8e0"
+          },
+          "y4": {
+           "k": "yazi",
+           "x": 98,
+           "y": 80,
+           "t": "limon",
+           "z1": 15,
+           "c": "#1d1d22"
+          },
+          "y5": {
+           "k": "yazi",
+           "x": 262,
+           "y": 80,
+           "t": "musluk",
+           "z1": 15,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Bitki için soru şudur: o besini **alabiliyor mu**? Hedef **5,5–6,5**. Dışına çıkınca besin suda durur ama kök alamaz. Dolu buzdolabı, kilitli kapı.",
          "a": {
           "k": {
            "k": "kutu",
@@ -557,34 +896,51 @@
          "yeni": 1
         },
         {
-         "b": "Sıra önemli: **önce besin, sonra pH**. Çünkü besin pH’ı değiştirir. pH düşürücü çok güçlüdür: birkaç damla, karıştır, **ölç**.",
+         "b": "Sıra önemli: **su, besin, en son pH**. Besin pH’ı biraz indirir ama yetmez. Gerisini pH düşürücü yapar: 20 litrede **1 mililitre** kabaca 0,3 indirir. Koy, karıştır, ölç.",
          "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 80,
+           "y": 130,
+           "w": 90,
+           "h": 60,
+           "t": "su",
+           "c": "#cfe6f5",
+           "z1": 20
+          },
+          "o0": {
+           "k": "ok",
+           "x": 128,
+           "y": 130,
+           "x2": 152,
+           "y2": 130
+          },
           "k1": {
            "k": "kutu",
-           "x": 110,
+           "x": 230,
            "y": 130,
-           "w": 150,
-           "h": 64,
+           "w": 140,
+           "h": 60,
            "t": "EC’yi kur",
            "c": "#d9f0dd",
-           "z1": 20
+           "z1": 19
           },
           "o": {
            "k": "ok",
-           "x": 190,
+           "x": 303,
            "y": 130,
-           "x2": 250,
+           "x2": 327,
            "y2": 130
           },
           "k2": {
            "k": "kutu",
-           "x": 340,
+           "x": 400,
            "y": 130,
-           "w": 150,
-           "h": 64,
+           "w": 130,
+           "h": 60,
            "t": "sonra pH",
            "c": "#f2d9a8",
-           "z1": 20
+           "z1": 19
           }
          },
          "yeni": 1
@@ -595,8 +951,11 @@
        "t": "hydro",
        "mode": "mix",
        "q": "Marul tankını hazırla",
-       "b": "20 litre musluk suyu. Hedef **EC 1,1–1,4**, **pH 5,6–6,2**, A ile B eşit.",
-       "st": {},
+       "b": "Tank **boş**. 20 litreye doldur, sonra **EC 1,1–1,4**, en son **pH 5,6–6,2**. A ile B eşit olsun.",
+       "st": {
+        "V": 0,
+        "n": 0
+       },
        "goal": {
         "ec": [
          1.1,
@@ -606,7 +965,8 @@
          5.6,
          6.2
         ],
-        "ab": true
+        "ab": true,
+        "v": 0.95
        },
        "allow": [
         "A",
@@ -616,27 +976,21 @@
         "w",
         "fresh"
        ],
-       "ex": "Etiketlerdeki ml/L değeri bir başlangıç. Asıl ölçü EC metresi: musluk suyu bölgeden bölgeye değişir."
-      },
-      {
-       "t": "mcq",
-       "q": "İnternette “marul için 800 ppm” yazıyor. Senin aletinin ekranında yalnız EC var: 1,2 gösteriyor. Aynı aletin başka modeli ppm modunda 600, bir başkası 840 gösteriyor. Hangisine güvenirsin?",
-       "o": [
-        "EC’ye: ppm, aletin çarpanına göre değişir",
-        "840’a: büyük olan daha hassastır",
-        "600’e: 800’den az, demek ki besin eksik",
-        "Hiçbirine: üçü de bozuk olmalı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "ppm diye bir ölçüm yoktur; alet EC’yi ölçüp ya **500** ya **700** ile çarpar. 1,2 × 500 = 600, 1,2 × 700 = 840. Aynı su. Tarifte hep EC ara."
+       "ex": "Etiketteki ölçek bir başlangıçtır. Son sözü alet söyler, çünkü musluk suyu her yerde başkadır."
       },
       {
        "t": "hydro",
        "mode": "mix",
        "q": "Domates tankı",
-       "b": "Meyve veren bitkiler daha koyu çorba ister. 20 litre: **EC 2,0–2,5**, **pH 5,8–6,3**, A ile B eşit.",
-       "st": {},
+       "b": "Tankta dünden **8 litre çok koyu** çorba kalmış. Dökmeden kullan: 20 litreye tamamla, **EC 2,0–2,5**, **pH 5,8–6,3** yap.",
+       "st": {
+        "V": 8,
+        "n": 0,
+        "ec": 3.6,
+        "ph": 6.9,
+        "a": 48,
+        "b": 48
+       },
        "goal": {
         "ec": [
          2,
@@ -646,7 +1000,8 @@
          5.8,
          6.3
         ],
-        "ab": true
+        "ab": true,
+        "v": 0.95
        },
        "allow": [
         "A",
@@ -656,7 +1011,7 @@
         "w",
         "fresh"
        ],
-       "ex": "Marul yaprak verir, düşük EC ile yetinir. Domates, biber, çilek meyve için daha çok potasyum ve kalsiyum çeker: EC 2–3."
+       "ex": "Su ekleyince EC **düştü**, pH **yükseldi**: musluk suyu besinsiz ve baziktir. Her su tamamlamada ikisini de yeniden ölçmenin nedeni bu."
       }
      ]
     },
@@ -1362,6 +1717,28 @@
           }
          },
          "yeni": 1
+        },
+        {
+         "b": "Fidenin en sinsi düşmanı **çökerten**: sürekli ıslak, havasız yatakta üreyen mantarlar gövdenin tam dibini yer. Yaprak sağlamken fide **boynundan** yıkılır.",
+         "a": {
+          "a": {
+           "k": "hidro",
+           "x": 240,
+           "y": 235,
+           "s": 0.8,
+           "b": 0.35,
+           "su": 0.9
+          },
+          "y": {
+           "k": "yazi",
+           "x": 365,
+           "y": 110,
+           "t": "boyun: en zayıf yer",
+           "z1": 17,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -1581,7 +1958,7 @@
        "h": "Işığın birimi: mol",
        "beats": [
         {
-         "b": "Bitkinin bir günde aldığı ışığa **günlük ışık toplamı** denir, birimi moldür. Marul **12–17**, domates **20–30** ister.",
+         "b": "Bitkinin bir günde aldığı ışığa **günlük ışık toplamı** denir, birimi **mol**. Işık minik taneciklerden oluşur; mol onları sayar, yağmuru milimetreyle saymak gibi. Marul **12–17**, domates **20–30** ister.",
          "a": {
           "a": {
            "k": "cubuk",
@@ -1616,7 +1993,23 @@
          }
         },
         {
-         "b": "Lambanın kutusunda **PPFD** yazıyorsa hesabı kolaydır: PPFD × saat × 0,0036. 200 PPFD, 14 saat: yaklaşık **10 mol**. Lümen yazan kutu bitki için bir şey söylemez.",
+         "b": "**PPFD**, lambanın bir metrekareye **her saniye** düşürdüğü ışıktır; sayı büyükse lamba güçlü. Kutuda yalnız **lümen** yazıyorsa o insan gözüne göredir, bitkiye bir şey söylemez.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 260,
+           "h": 90,
+           "t": "PPFD 200: orta\nPPFD 400: güçlü",
+           "c": "#fff1cc",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Günlük toplam bir çarpma: PPFD × saat × 0,0036. 200 PPFD’lik lamba 14 saat yanarsa yaklaşık **10 mol** verir.",
          "a": {
           "k": {
            "k": "kutu",
@@ -2614,6 +3007,32 @@
           }
          },
          "yeni": 1
+        },
+        {
+         "b": "Meyve de yaprak da **suyla** beslenir: kalsiyum ancak akan suyla taşınır, en uçtaki meyveye en son varır. Çiçek ise sıcağa dayanmaz; **32 derecenin** üstünde polen iş görmez.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 210,
+           "h": 84,
+           "t": "su kesilirse\nuca kalsiyum gitmez",
+           "c": "#cfe6f5",
+           "z1": 16
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 190,
+           "h": 84,
+           "t": "32 °C üstü\npolen çalışmaz",
+           "c": "#f8ded8",
+           "z1": 16
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -2770,6 +3189,58 @@
            "dol": 0.7,
            "c": "#f0a8a0",
            "t": "pH 4"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Yaprak biti** özsu emer, fazlasını şekerli damla olarak bırakır; yumuşak genç uçları sever. **Beyaz sinek** yaprağın altında oturur, kanatlıdır, rahatsız edilince sürüyle havalanır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 210,
+           "h": 84,
+           "t": "yaprak biti\nemer, şeker bırakır",
+           "c": "#d9f0dd",
+           "z1": 16
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 200,
+           "h": 84,
+           "t": "beyaz sinek\nyaprak altında, uçar",
+           "c": "#eef2f5",
+           "z1": 16
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Kırmızı örümcek** gözle zor seçilir; hücreleri tek tek deler, incecik ağ örer, kuru sıcakta çoğalır. **Trips** ince uzundur, yaprakta gümüş rengi çizikler bırakır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 210,
+           "h": 84,
+           "t": "kırmızı örümcek\nnokta nokta, ağ",
+           "c": "#f8ded8",
+           "z1": 16
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 190,
+           "h": 84,
+           "t": "trips\ngümüş çizik",
+           "c": "#f2d9a8",
+           "z1": 16
           }
          },
          "yeni": 1
@@ -3104,7 +3575,7 @@
          "yeni": 1
         },
         {
-         "b": "**Bikarbonat** suyun inadıdır: pH’ı sürekli yukarı iter. Asitle kırılır. **Sodyum** ise hiçbir şeyle kırılmaz; ya az olmalı ya arıtılmalı.",
+         "b": "**Bikarbonat** suyun inadıdır: pH’ı sürekli yukarı iter. Asitle kırılır. **Sodyum** ise hiçbir şeyle kırılmaz; ya az olmalı ya arıtılmalı. Raporda **mmol/L** yazar, bir sayma birimi: 1,5’in altı rahat, 3 sınır.",
          "a": {
           "k1": {
            "k": "kutu",
@@ -3128,6 +3599,63 @@
           }
          },
          "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Tuzlu suyu arıtmak",
+       "beats": [
+        {
+         "b": "Ters ozmoz cihazı suyu çok ince bir zardan **basınçla** geçirir; tuz geride kalır. Karşılığında suyun bir bölümü tuzlu atık olur, pompa da elektrik yakar.",
+         "g": "top-ozmoz"
+        },
+        {
+         "b": "Küçük arazide önce ucuzunu dene: **oluk ve yağmur deposu**. Arıtma, başka çare kalmayınca alınır.",
+         "a": {
+          "gg": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "z": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -6,
+           "c": "#a89a72"
+          },
+          "s": {
+           "k": "sera",
+           "x": 180,
+           "y": 240,
+           "tip": "tunel"
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 120,
+           "x2": 392,
+           "y2": 170,
+           "c": "#2f76a8",
+           "tx": 20,
+           "ty": -14,
+           "t": "yağmur"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 420,
+           "y": 206,
+           "w": 80,
+           "h": 66,
+           "t": "depo",
+           "c": "#5b656c",
+           "tc": "#ffffff",
+           "z1": 18
+          }
+         }
         }
        ]
       },
@@ -3198,63 +3726,6 @@
          ],
          "d": 2,
          "ex": "Besin koymadan marul sınırını aşıyor. **Ters ozmoz** cihazı arıtır, ama ilk masraf ve atık suyu hesaba katmadan başlanmaz."
-        }
-       ]
-      },
-      {
-       "t": "anlat",
-       "h": "Tuzlu suyu arıtmak",
-       "beats": [
-        {
-         "b": "Ters ozmoz cihazı suyu çok ince bir zardan **basınçla** geçirir; tuz geride kalır. Karşılığında suyun bir bölümü tuzlu atık olur, pompa da elektrik yakar.",
-         "g": "top-ozmoz"
-        },
-        {
-         "b": "Küçük arazide önce ucuzunu dene: **oluk ve yağmur deposu**. Arıtma, başka çare kalmayınca alınır.",
-         "a": {
-          "gg": {
-           "k": "fon",
-           "x": 240,
-           "y": 145,
-           "z": -9,
-           "c": "#cfe4f0"
-          },
-          "z": {
-           "k": "zemin",
-           "x": 240,
-           "y": 240,
-           "z": -6,
-           "c": "#a89a72"
-          },
-          "s": {
-           "k": "sera",
-           "x": 180,
-           "y": 240,
-           "tip": "tunel"
-          },
-          "o": {
-           "k": "ok",
-           "x": 300,
-           "y": 120,
-           "x2": 392,
-           "y2": 170,
-           "c": "#2f76a8",
-           "tx": 20,
-           "ty": -14,
-           "t": "yağmur"
-          },
-          "d": {
-           "k": "kutu",
-           "x": 420,
-           "y": 206,
-           "w": 80,
-           "h": 66,
-           "t": "depo",
-           "c": "#5b656c",
-           "tc": "#ffffff",
-           "z1": 18
-          }
-         }
         }
        ]
       },
@@ -3534,6 +4005,47 @@
            "tip": "tunel",
            "vent": 1,
            "s": 1.2
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir de **nem açığına** bakacağız: hava daha ne kadar su çekebiliyor? Birimi kPa. Sıfıra yakınsa hava doymuştur, yaprak ıslanır. 2’ye yaklaşırsa hava yaprağı **kurutur**.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 400,
+           "h": 44,
+           "t": "",
+           "c": "#ece7da"
+          },
+          "m": {
+           "k": "kutu",
+           "x": 215,
+           "y": 110,
+           "w": 170,
+           "h": 44,
+           "t": "0,6–1,8",
+           "c": "#9fd6a4",
+           "z1": 20
+          },
+          "a": {
+           "k": "yazi",
+           "x": 75,
+           "y": 170,
+           "t": "0: ıslak",
+           "z1": 17,
+           "c": "#2f76a8"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 400,
+           "y": 170,
+           "t": "2+: kurutur",
+           "z1": 17,
+           "c": "#b5483a"
           }
          },
          "yeni": 1
@@ -4073,7 +4585,7 @@
          }
         },
         {
-         "b": "Birimi **kPa**. Çoğu sebze için **0,5–1,2** iyidir. Çok düşükse yaprak terleyemez, kalsiyum taşınmaz, mantar uyanır.",
+         "b": "Birimi **kPa** (kilopaskal), bir basınç birimi. Çoğu sebze için **0,5–1,2** iyidir. Çok düşükse yaprak terleyemez, kalsiyum taşınmaz, mantar uyanır.",
          "a": {
           "k": {
            "k": "kutu",
@@ -4401,6 +4913,32 @@
            "sal": 5,
            "ren": 0.2,
            "t": "hepsi kalmış"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bitki enerjisini ya **yaprağa** ya **meyveye** verir; tepesi bunu söyler. Yaprağa çalışan kalınlaşır, koyulaşır, çiçeği azalır. Yükü ağır olanın tepesi **incelir**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 190,
+           "h": 84,
+           "t": "kalın gövde\naz çiçek",
+           "c": "#d9f0dd",
+           "z1": 17
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 190,
+           "h": 84,
+           "t": "ip gibi tepe\nçok salkım",
+           "c": "#f2d9a8",
+           "z1": 17
           }
          },
          "yeni": 1
@@ -4776,6 +5314,78 @@
            "s": 1
           }
          }
+        },
+        {
+         "b": "**Domates güvesinin** tırtılı yumurtadan çıkar çıkmaz yaprağın iki zarı **arasına** girer ve içini yiyerek ilerler. İlaç ona orada değmez.",
+         "a": {
+          "y": {
+           "k": "kutu",
+           "x": 240,
+           "y": 70,
+           "w": 300,
+           "h": 36,
+           "t": "üst zar",
+           "c": "#7ab08a",
+           "z1": 18
+          },
+          "m": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 300,
+           "h": 50,
+           "t": "tırtıl burada",
+           "c": "#e8f0d8",
+           "z1": 18
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 170,
+           "w": 300,
+           "h": 36,
+           "t": "alt zar",
+           "c": "#7ab08a",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Üç mantarı ayırmanın yolu, **nereyi sevdikleri**. Külleme kuru yaprağın yüzünde yaşar. Kurşuni küf ıslaktan ve **yaradan** girer. Pythium suda yüzer, havasız ılık **köke** saldırır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 85,
+           "y": 120,
+           "w": 145,
+           "h": 84,
+           "t": "külleme\nyaprak yüzü",
+           "c": "#eef2f5",
+           "z1": 16
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 145,
+           "h": 84,
+           "t": "kurşuni küf\nyara, çiy",
+           "c": "#d8d8d8",
+           "z1": 16
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 395,
+           "y": 120,
+           "w": 145,
+           "h": 84,
+           "t": "Pythium\nsu ve kök",
+           "c": "#d9c3a0",
+           "z1": 16
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -5557,6 +6167,32 @@
            "c": "#c8372d",
            "d": "4,3",
            "t": "çar"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Azotu iki biçimde verebilirsin. Kök **nitrat** alırken çevresindeki pH’ı yükseltir, **amonyum** alırken düşürür. Yani gübrenin türü pH’ı asitten bağımsız kaydırır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 170,
+           "h": 84,
+           "t": "nitrat\npH ↑",
+           "c": "#cfe6f5",
+           "z1": 22
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 170,
+           "h": 84,
+           "t": "amonyum\npH ↓",
+           "c": "#f2d9a8",
+           "z1": 22
           }
          },
          "yeni": 1

@@ -39,7 +39,7 @@ function hySym(s){const f=hyF(s),out=[];
   if(f.ab<0.7)out.push(['ab','Yeni yapraklar buruşuk ve lekeli çıkıyor.']);
   return out;}
 function hyAct(s,a,v){v=v??1;
-  if(a==='A'||a==='B'){const k=a==='A'?'a':'b';s[k]+=v;s.ec+=0.3*v/Math.max(1,s.V);s.ph=Math.max(5.9,s.ph-0.5*v/Math.max(1,s.V));}
+  if(a==='A'||a==='B'){if(s.V<1)return s;const k=a==='A'?'a':'b';s[k]+=v;s.ec+=0.3*v/Math.max(1,s.V);s.ph=Math.max(5,s.ph-0.06*v/Math.max(1,s.V));}
   else if(a==='dn')s.ph=Math.max(2.5,s.ph-6*v/Math.max(1,s.V));
   else if(a==='up')s.ph=Math.min(9,s.ph+6*v/Math.max(1,s.V));
   else if(a==='w'){const add=Math.min(v,s.Vmax-s.V);if(add>0){s.ec=(s.ec*s.V+HYTAP.ec*add)/(s.V+add);s.ph=(s.ph*s.V+HYTAP.ph*add)/(s.V+add);s.V+=add;}}
@@ -53,7 +53,7 @@ function hyAuto(s,ecT){ecT=ecT||1.3;if(!s.air)hyAct(s,'air');if((s.cool?s.T-4:s.
   let g=0;while(s.ec<ecT-0.1&&g++<200){hyAct(s,'A',1);hyAct(s,'B',1);}
   g=0;while(s.ph>6.1&&g++<60)hyAct(s,'dn',0.5);g=0;while(s.ph<5.6&&g++<60)hyAct(s,'up',0.5);return s;}
 function hyRun(s0,days,ev,pol){const s=hyNew(JSON.parse(JSON.stringify(s0)));const E=ev||{};for(let d=0;d<days;d++){if(E[s.d])Object.assign(s,E[s.d]);if(pol&&d%3===0)pol(s);hyDay(s);}return s;}
-function hyGoal(s,G){const sy=hySym(s);if(G.ec&&!(s.ec>=G.ec[0]&&s.ec<=G.ec[1]))return'ec';if(G.ph&&!(s.ph>=G.ph[0]&&s.ph<=G.ph[1]))return'ph';
+function hyGoal(s,G){const sy=hySym(s);if(G.v&&s.V/s.Vmax<G.v)return'v';if(G.ec&&!(s.ec>=G.ec[0]&&s.ec<=G.ec[1]))return'ec';if(G.ph&&!(s.ph>=G.ph[0]&&s.ph<=G.ph[1]))return'ph';
   if(G.ab&&(s.a+s.b===0||Math.min(s.a,s.b)/Math.max(s.a,s.b)<0.85))return'ab';if(G.g&&s.B<G.g)return'g';if(G.rot!=null&&s.rot>G.rot)return'rot';if(G.ok&&sy.length)return'sym:'+sy[0][0];return'';}
 /*HYCORE-END*/
 let HYSID=0;
@@ -76,22 +76,22 @@ R.hydro=function(s){const id=++HYSID,mode=s.mode||'run',step=s.step||3,G=s.goal|
   const met=(k,l,v,u,bad)=>!s.hide||seen[k]?`<div class="hym1${bad?' bad':''}"><small>${l}</small><b>${v}</b><i>${u}</i></div>`:`<button class="hym1 hyms" data-m="${k}"><small>${l}</small><b>Ölç</b><i>&nbsp;</i></button>`;
   const btn=(a,l,v)=>AL.includes(a)?`<button class="hyb" data-a="${a}" data-v="${v??''}">${l}</button>`:'';
   const draw=()=>{$('hyv').innerHTML=hySvg(st);const f=hyF(st),T=st.cool?st.T-4:st.T;
-    $('hym').innerHTML=met('ph','pH',hyN(st.ph,1),'',st.ph<5.5||st.ph>6.5)+met('ec','EC',hyN(st.ec,2),'mS/cm',st.ec<(G.ec?G.ec[0]:0.8)||st.ec>(G.ec?G.ec[1]:1.8))+met('t','Su',hyN(T,0),'°C',T>23)+met('v','Seviye',Math.round(st.V/st.Vmax*100),'%',f.lvl<0.5)+
+    $('hym').innerHTML=met('ph','pH',st.V<1?'–':hyN(st.ph,1),'',st.V>=1&&(st.ph<(G.ph?G.ph[0]:5.5)||st.ph>(G.ph?G.ph[1]:6.5)))+met('ec','EC',st.V<1?'–':hyN(st.ec,2),'mS/cm',st.V>=1&&(st.ec<(G.ec?G.ec[0]:0.8)||st.ec>(G.ec?G.ec[1]:1.8)))+met('t','Su',hyN(T,0),'°C',T>23)+met('v','Seviye',Math.round(st.V/st.Vmax*100),'%',f.lvl<0.5)+
       (mode==='run'?`<div class="hym1"><small>Gün</small><b>${st.d}</b><i>/ ${s.days}</i></div><div class="hym1"><small>Bitki</small><b>${Math.round(st.B)}</b><i>g</i></div>`:`<div class="hym1"><small>A / B</small><b>${hyN(st.a,0)} / ${hyN(st.b,0)}</b><i>ml</i></div>`);
     $('hym').querySelectorAll('.hyms').forEach(b=>b.onclick=()=>{seen[b.dataset.m]=1;if(SOUND&&A())tok();draw();});
     const sy=hySym(st);$('hysym').innerHTML=mode==='run'&&sy.length?`<b>Gözlem</b>${sy.map(x=>`<span>${esc(x[1])}</span>`).join('')}`:'';
     $('hylog').textContent=log;
-    $('hyc').innerHTML=btn('A','A +5 ml',5)+btn('B','B +5 ml',5)+btn('A','A +1 ml',1)+btn('B','B +1 ml',1)+btn('dn','pH − 1 ml',1)+btn('up','pH + 1 ml',1)+btn('w','Su ekle 2 L',2)+btn('fresh','Suyu tazele')+
+    $('hyc').innerHTML=btn('A','A +5 ml',5)+btn('B','B +5 ml',5)+btn('A','A +1 ml',1)+btn('B','B +1 ml',1)+btn('dn','pH − 1 ml',1)+btn('up','pH + 1 ml',1)+btn('w',mode==='mix'?'Su ekle 4 L':'Su ekle 2 L',mode==='mix'?4:2)+btn('fresh','Suyu tazele')+
       (AL.includes('air')?`<button class="hyb tog${st.air?' on':''}" data-a="air">Hava pompası: ${st.air?'açık':'kapalı'}</button>`:'')+(AL.includes('cool')?`<button class="hyb tog${st.cool?' on':''}" data-a="cool">Gölge + buz şişesi: ${st.cool?'var':'yok'}</button>`:'')+
       (AL.includes('light')?`<div class="rnrow hylt"><label for="hyl">Işık</label><input type="range" id="hyl" min="6" max="20" step="1" value="${st.light}"><output>${st.light} saat/gün</output></div>`:'');
     $('hyc').querySelectorAll('.hyb').forEach(b=>b.onclick=()=>{if(won||HYSID!==id)return;const a=b.dataset.a,v=b.dataset.v?+b.dataset.v:undefined;act(a,v);});
     const l=$('hyl');if(l)l.oninput=()=>{st.light=+l.value;l.nextElementSibling.textContent=st.light+' saat/gün';$('hyv').innerHTML=hySvg(st);};};
   const NAME={A:'A besini',B:'B besini',dn:'pH düşürücü',up:'pH yükseltici',w:'Su',fresh:'',air:'',cool:''};
-  const act=(a,v)=>{const p={ph:st.ph,ec:st.ec};hyAct(st,a,v);if(SOUND&&A())tok();
+  const act=(a,v)=>{const p={ph:st.ph,ec:st.ec};if(st.V<1&&a!=='w'&&a!=='fresh'){log='Tank boş. Önce su: koyu şişeler susuz kapta birleşip çöker.';buzz();draw();return;}if(a==='w'&&st.V>=st.Vmax){log='Tank dolu.';draw();return;}hyAct(st,a,v);if(SOUND&&A())tok();
     log=a==='fresh'?'Tank boşaltıldı, temiz musluk suyuyla dolduruldu: besin yok, pH 7,4.':a==='air'?(st.air?'Hava taşı köpürüyor.':'Pompa kapandı: su durgun.'):a==='cool'?(st.cool?'Tank gölgede, içinde donmuş su şişesi: su ~4 °C serin.':'Soğutma kaldırıldı.'):
       `${NAME[a]} ${v} ${a==='w'?'L':'ml'}: pH ${hyN(p.ph,1)} → ${hyN(st.ph,1)}, EC ${hyN(p.ec,2)} → ${hyN(st.ec,2)}`;draw();};
-  const fail=(why)=>{if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:why[0],x:why[1]},alt:tries>=2?{l:'Şimdilik geç',on:pass}:null,main:{l:'Baştan dene',on:()=>{reset();draw();start();}}});};
-  const WHY={ec:['EC hedefte değil',`Hedef ${hyN(G.ec?.[0]||0,1)}–${hyN(G.ec?.[1]||0,1)} mS/cm. Az ise A ve B’yi eşit ekle; çoksa su ekle.`],ph:['pH hedefte değil','Besin ekledikten sonra pH’ı ayarla: çoğu bitki 5,5–6,5 arasında besin alır.'],ab:['A ve B eşit değil','İki şişe birlikte bir besin takımı: hep eşit miktarda, ayrı ayrı suya katılır.'],
+  const fail=(why)=>{if(tries===1)cur.tot++;cur.combo=0;buzz();bar({fb:{ok:false,t:why[0],x:why[1]},alt:tries>=2?{l:'Şimdilik geç',on:pass}:null,main:mode==='mix'?{l:'Düzelt',on:()=>start()}:{l:'Baştan dene',on:()=>{reset();draw();start();}}});};
+  const WHY={v:['Tank dolmadı','Bitkinin kökü suya yetişmeli. Suyu tamamla; unutma, su ekledikçe çorba seyrelir.'],ec:['EC hedefte değil',`Hedef ${hyN(G.ec?.[0]||0,1)}–${hyN(G.ec?.[1]||0,1)} mS/cm. Az ise A ve B’yi eşit ekle; çoksa su ekle.`],ph:['pH hedefte değil','Musluk suyu baziktir, besin onu yalnız biraz indirir; gerisi pH düşürücünün işi. 20 litrede 1 ml, pH’ı 0,3 kadar indirir. Fazla kaçırırsan yükselticiyle geri al.'],ab:['A ve B eşit değil','İki şişe birlikte bir besin takımı: hep eşit miktarda, ayrı ayrı suya katılır.'],
     g:['Hasat zayıf',''],rot:['Kökler çürüdü','Durgun ve ılık su oksijensiz kalır. Hava pompası ve serin su kökü korur.']};
   const judge=()=>{tries++;const r=hyGoal(st,G);
     if(!r){won=true;if(tries===1){cur.tot++;cur.ok++;}cur.done++;cur.xp+=20;hit(tries===1);upd();bar({fb:{ok:true,t:mode==='run'?`${Math.round(st.B)} g marul, kökler ${st.rot<0.1?'bembeyaz':'sağlam'}${(st.cool?st.T-4:st.T)>23?'; su hâlâ ılık, 22 °C altı daha güvenli':''}`:`EC ${hyN(st.ec,2)}, pH ${hyN(st.ph,1)}: çözelti hazır`,x:fmt(s.ex||'')},main:{l:'Devam',on:next}});return;}

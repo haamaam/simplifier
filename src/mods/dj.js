@@ -28,6 +28,10 @@ SES.djhouse=(b,t)=>djLoop(b,t,{bpm:122,v:{kk:'x...x...x...x...',al:'....x.......
 SES.djtechno=(b,t)=>djLoop(b,t,{bpm:136,n:3,v:{kk:'x...x...x...x...',hh:'x.xxx.xxx.xxx.xx',oh:'..x...x...x...x.'},bas:[0,33,33,33,0,33,33,33,0,33,33,33,0,33,33,33],bd:'saw'});
 SES.djhiphop=(b,t)=>djLoop(b,t,{bpm:90,v:{k8:'x......x..x.....',sn:'....x.......x...',hh:'x.x.x.x.x.x.x.x.'},sw:0.2,bas:[33,0,0,0,0,0,0,33,0,0,36,0,0,0,0,0],bd:'sine'});
 SES.djdnb=(b,t)=>djLoop(b,t,{bpm:172,n:4,v:{kk:'x.........x.....',sn:'....x..x.x..x..x',hh:'x.x.x.x.x.x.x.x.'},bas:[33,0,0,0,0,0,0,0,0,0,31,0,0,0,0,0],bd:'saw'});
+SES.djhouse2=(b,t)=>djLoop(b,t,{bpm:125,v:{kk:'x...x...x...x...',al:'....x.......x...',oh:'..x...x...x...x.',hh:'x.xxx.xxx.xxx.xx'},bas:[0,0,41,0,0,41,0,0,0,0,41,0,0,44,0,46],akor:[53,56,60,63],ak:[0,6,10]});
+SES.djtechno2=(b,t)=>djLoop(b,t,{bpm:132,n:3,v:{kk:'x...x...x...x...',hh:'xxxxxxxxxxxxxxxx',oh:'..x...x...x...x.'},bas:[0,0,31,31,0,0,31,31,0,0,31,31,0,0,31,31],bd:'square'});
+SES.djhiphop2=(b,t)=>djLoop(b,t,{bpm:84,v:{k8:'x..x......x.....',sn:'....x.......x...',hh:'x.xxx.x.x.xxx.x.'},sw:0.24,bas:[31,0,0,31,0,0,0,0,0,0,34,0,0,0,0,0],bd:'sine'});
+SES.djdnb2=(b,t)=>djLoop(b,t,{bpm:176,n:4,v:{kk:'x..x......x.....',sn:'....x.......x..x',hh:'x.x.x.x.x.x.x.x.'},bas:[29,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0],bd:'saw'});
 SES.djacid=(b,t)=>djLoop(b,t,{bpm:126,n:3,v:{kk:'x...x...x...x...',hh:'..x...x...x...x.'},bas:[33,33,45,33,0,36,33,48,33,0,45,33,31,33,43,33],bd:'saw',bk:46,bq:15});
 SES.djbreak=(b,t)=>djLoop(b,t,{bpm:108,n:2,v:{kk:'x.x.......xx....',sn:'....x..x.x..x..x',hh:'x.x.x.x.x.x.x.x.'}});
 SES.djdort=(b,t)=>djLoop(b,t,{bpm:124,n:2,v:{kk:'x...x...x...x...'}});
