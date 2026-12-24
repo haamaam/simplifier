@@ -46,7 +46,7 @@ Bütün kurslarda yapılan: ödevler kaldırıldı.
 Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) · Arabanı tanı, bakımını yap (bitti, 22 Ara: `araba-bakimi`, src/mods/bakim.js; ortak adımlar `tani` ve `isle` _sahne.js’de) · İstanbul 1453 (bitti, 23 Ara: `istanbul-1453`, src/mods/kusatma.js) · Film nasıl çekilir (bitti, 23 Ara: `film-cek`, src/mods/film.js) · Soğuk Savaş (bitti, 23 Ara: `soguk-savas-tarihi`, src/mods/soguk.js) · Evde tamirat (bitti: `ev-tamiri`, tamir.js) · Roma'da bir hayat (bitti: `roma-hayat`, roma.js) · Elektronik müzik ve DJ'lik (bitti: `elektronik-dj`, dj.js) · Mimariyi oku (bitti: `mimari-oku`, mimari.js). Dokuz kursun hepsi 23 Aralık'ta tamam.
 
 ### İkinci seçim (24 Ara 2026)
-Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mods/kurtulus.js; Anadolu haritası `kzharita` başka tarih kurslarında da kullanılabilir) · Ahşap işleri (sırada).
+Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mods/kurtulus.js; Anadolu haritası `kzharita` başka tarih kurslarında da kullanılabilir) · Ahşap işleri (bitti: `ahsap-isleri`, 8 ders, src/mods/ahsap.js).
 
 ## Yeni kurs yazma akışı
 1. `docs/karne/<id>.md` ve kursun JSON'u okunur; iyi alıştırmalar `courses/uret/<id>.eski.json` içine alınır.
@@ -91,6 +91,7 @@ Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mod
 **Kod**
 - `tani` her turda sahneyi siler: ikinci turun `a` alanında her öğe `k` ile baştan yazılır, yoksa sahne boş kalır (doğrulayıcı bakıyor).
 - Oyuncuya `x`, `y`, `k`, `s`, `r`, `o` adlı özel alan verilmez; konum ya da türle çakışır, çizim kaybolur (kubbede `y:1`, apartmanda `k:1`).
+- Oyuncu alanı `ters` de ayrılmıştır: çizimi (yazısıyla) aynalar. Yeni alan adı vermeden önce _sahne.js'te aranır.
 - İlk seçimde yanlış yapmak da denenir: henüz “önceki” yokken hata iletisi `null` okuyup çökmüştü (DJ gecesi).
 - Sesli kursta hoparlöre giden sinyalin tepe değeri ölçülür; birkaç ses üst üste binince kırpılıyordu.
 - Adımdan çıkınca sayaç, ses ve çizim döngüsü durur; geç kalan geri çağrı eleman arayıp hata vermez.
