@@ -30,6 +30,8 @@ def karar(h,*d,ex='',k='Karar senin'):
     for v in (q.get('a') or {}).values():
       if v and v.get('k')=='kisi': v['s']=round(v.get('s',1)*1.25,2)
   return dict(t='karar',h=h,k=k,d=list(d),ex=ex)
+def kk(kim,h,*d,**k):   # a decision played as somebody: the name stays above every situation
+  r=karar(h,*d,**k);r['kim']=kim;return r
 def _boy(a):
   for v in (a or {}).values():
     if v and v.get('k')=='kisi': v['s']=round(v.get('s',1)*1.25,2)

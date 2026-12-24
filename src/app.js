@@ -213,11 +213,16 @@ function bar(o){
   barEl.innerHTML=`<div class="lbi">${o.fb?`<div class="fb"><strong>${o.fb.t}</strong>${o.fb.x?`<span>${o.fb.x}</span>`:''}</div>`:''}<div class="row">${o.alt?`<button class="btn ghost" id="alt">${o.alt.l}</button>`:''}<button class="btn${o.fb&&o.fb.ok?' ok':''}" id="main"${o.main.dis?' disabled':''}>${o.main.l}</button></div></div>`;
   $('main').onclick=o.main.on;if(o.alt)$('alt').onclick=o.alt.on;}
 function upd(){if(!cur)return;$('prog').style.width=Math.min(100,cur.done/cur.L.steps.length*100)+'%';$('lxp').innerHTML=(cur.combo>=3?`<span class="combo">${ico('flame','f')}${cur.combo}</span>`:'')+ico('bolt','f')+cur.xp;}
-function begin(o){A();stopAll();cur=Object.assign({pos:0,xp:0,ok:0,tot:0,done:0},o);cur.q=cur.L.steps.map((_,k)=>k);$('home').hidden=true;$('lesson').hidden=false;render();}
+function begin(o){A();stopAll();cur=Object.assign({pos:0,xp:0,ok:0,tot:0,done:0,max:-1},o);cur.q=cur.L.steps.map((_,k)=>k);$('home').hidden=true;$('lesson').hidden=false;render();}
 function openLesson(i){begin({i,L:LS[i]});}
 function openReview(){const due=shuffle(dueCards().slice());if(!due.length)return;
   begin({i:-1,rev:true,L:{title:'Tekrar',steps:due.map(r=>({t:'recall',k:r.k,v:r.v}))}});}
-function render(){const s=cur.L.steps[cur.q[cur.pos]];upd();stage.onpointerdown=stage.onpointerup=null;stage.classList.remove('vcard');(R[s.t]||R.unknown)(s);stage.scrollTop=0;}
+/* looking back: the counters are remembered as they were when the furthest page was first opened, so rereading or answering again changes nothing */
+const SAY=['xp','ok','tot','done','combo','best'];
+function gerisi(){if(cur.pos>cur.max){cur.max=cur.pos;cur.gir=SAY.map(k=>cur[k]);cur.qn=cur.q.length;}else{SAY.forEach((k,i)=>cur[k]=cur.gir[i]);cur.q.length=cur.qn;}$('lgeri').disabled=!cur.pos;$('lileri').hidden=cur.pos>=cur.max;}
+function geri(){if(!cur||cur.bitti)return;gerisi();const s=cur.L.steps[cur.q[cur.pos]];if(s._geri&&s._geri())return;if(!cur.pos)return;stopAll();cur.pos--;cur.sonda=true;render();cur.sonda=false;}
+function ileri(){if(!cur||cur.bitti||cur.pos>=cur.max)return;stopAll();cur.pos++;render();}
+function render(){gerisi();const s=cur.L.steps[cur.q[cur.pos]];s._geri=null;upd();stage.onpointerdown=stage.onpointerup=null;stage.classList.remove('vcard');(R[s.t]||R.unknown)(s);stage.scrollTop=0;}
 function next(){stopAll();cur.pos++;if(cur.pos>=cur.q.length)finish();else render();}
 const pass=()=>{cur.done++;next();};
 
@@ -425,7 +430,7 @@ const R={
 
 const HERO={kit:{html:kit,bind:bindKit}};
 /*@MODS*/
-function finish(){
+function finish(){cur.bitti=true;$('lgeri').disabled=true;$('lileri').hidden=true;
   stopAll();cur.xp+=cur.rev?0:10;S.xp+=cur.xp;
   if(cur.rev){bumpStreak();save();upd();$('prog').style.width='100%';
     stage.innerHTML=`<div class="fin"><div class="medal">${ico('check')}</div><h2>Tekrar tamamlandı</h2><div class="scores"><div><b>+${cur.xp}</b><span>XP kazandın</span></div><div><b>${cur.ok}/${cur.tot}</b><span>hatırladın</span></div><div><b>${S.streak}</b><span>günlük seri</span></div></div><p class="note">Bildiğin kartlar bir sonraki sefere daha geç gelir; bilemediklerin yarın yeniden sorulur.</p></div>`;
@@ -440,9 +445,10 @@ function finish(){
 
 document.addEventListener('keydown',e=>{if(!$('feed').hidden&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();feedGo(e.key==='ArrowUp'?-1:1);return;}if(e.repeat||$('lesson').hidden)return;const k=e.key.toLowerCase();
   if(e.key==='Escape'){home();return;}
+  if(e.target.type!=='range'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.key==='ArrowLeft'?geri():ileri();return;}
   if(e.code==='Space'&&$('pad')){e.preventDefault();hitPad($('pad'),'tap');}
   else if(k==='f'&&$('pk'))hitPad($('pk'),'kk');else if(k==='j'&&$('ps'))hitPad($('ps'),'sn');});
-on('close',home);
+on('close',home);on('lgeri',geri);on('lileri',ileri);
 on('fclose',()=>{location.hash='';});on('fprev',()=>feedGo(-1));
 let armed=0;
 on('reset',()=>{const b=$('reset');if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='İlerlemeyi sıfırla';},3000);b.textContent='Emin misin? Tekrar dokun';return;}

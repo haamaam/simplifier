@@ -88,6 +88,16 @@ Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mod
 - Yeni kurs yayından önce üretici dosyası baştan sona okunur; her soru ve alıştırma için “bunu nereden bilecek?” diye sorulur. Son dört kursta ses, ton, dübel, güneş açısı ve deprem alıştırmaları anlatımdan önce geliyordu (24 Aralık).
 - Kavram, onu kullanan alıştırmadan önceki derste değilse taşınır (nem açığı iki ders sonra anlatılıyordu).
 
+**Anlatım kopmaz (not #14, 24 Aralık)**
+- Her olay bir öncekinin sonucu olarak anlatılır: kim, nerede, neden, sonra ne oldu. “Kabul etti”, “işgal edildi” gibi sonuç cümlesinden önce nasıl olduğu gelir. Taraf değiştiren biri varsa (saray, Meclis) neden değiştiği söylenir.
+- Bir kurum tek kişi gibi anılmaz: “Osmanlı” değil, saray / hükümet / Meclis. Terim ilk geçtiği yerde karşılığıyla verilir.
+- Rol yapılan karar sahnesinde kim olduğun her durumda üstte yazar: `kk('Kâzım Karabekir', …)`. Kim, nerede, elinde ne var, ne kaybedersin; bunlar yoksa sahne yazılmaz. Gerçekten ikilem olmayan yere karar konmaz.
+- Basit, cevabı belli soru konmaz. Ders sorusuz bitebilir; anlatım yetiyorsa yeter.
+- Haritada her rengin karşılığı göstergede yazar, **boyanmayan yerin kime ait olduğu da** (`kalan='…'`).
+- İçi boş cümle yok (“işlerin çoğunu kadınlar ve yaşlılar yapıyordu” gibi hiçbir yere bağlanmayan).
+- Önceki sayfayla çelişki aranır (ordusu olan bir harekete “silahsız” denmişti).
+- `python hiz.py` benzeri hareketsiz tarama ile bütün sayfalar sırayla okunur; hikâye yalnız bu sayfalardan anlaşılıyor mu diye bakılır.
+
 **Kod**
 - `tani` her turda sahneyi siler: ikinci turun `a` alanında her öğe `k` ile baştan yazılır, yoksa sahne boş kalır (doğrulayıcı bakıyor).
 - Oyuncuya `x`, `y`, `k`, `s`, `r`, `o` adlı özel alan verilmez; konum ya da türle çakışır, çizim kaybolur (kubbede `y:1`, apartmanda `k:1`).

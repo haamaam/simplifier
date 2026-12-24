@@ -82,7 +82,7 @@ function sahneDraw(x,L,i,beats,u,t){const now=L[i],prev=i?L[i-1]:{},e=ez(u*1.25)
   all.sort((a,b)=>(a.z||0)-(b.z||0));
   for(const a of all){if(a.an&&AN[a.an])AN[a.an](a,t);x.save();x.globalAlpha=Math.max(0,Math.min(1,a.O));x.translate(a.x||0,a.y||0);if(a.r)x.rotate(a.r*Math.PI/180);const s=a.s??1;x.scale(a.ters?-s:s,s);try{ACT[a.k](x,a);}catch(err){}x.restore();}}
 const credit=n=>{const c=IMGS[n];return c&&c.k?`<small class="krd">${esc(c.k)}</small>`:'';};
-R.anlat=s=>{let i=0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,L=s.story?null:sahneList(s.beats);
+R.anlat=s=>{let i=cur.sonda?s.beats.length-1:0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,L=s.story?null:sahneList(s.beats);
   s.beats.forEach(b=>{if(b.g)imgGet(b.g);for(const k in b.a||{})if(b.a[k]&&b.a[k].k==='resim')imgGet(b.a[k].n);});
   stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="dofw anw" id="anw"></div><div class="and" aria-hidden="true">${s.beats.map(()=>'<i></i>').join('')}</div><p class="ant" id="ant" aria-live="polite"></p><div id="anp"></div>`;
   /* the first frame's timestamp can be earlier than t0 (it is the frame start), so time is clamped at 0; the next frame is booked before drawing */
@@ -95,8 +95,8 @@ R.anlat=s=>{let i=0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&
      $('gmk').innerHTML=(b.m||[]).map(([x,y,t])=>`<span class="gm${0.5+z[2]*(x-0.5)+sh(z[0])/100>0.52?' sol':''}" style="left:${x*100}%;top:${y*100}%;transform:scale(${1/z[2]})"><i></i>${t?`<b>${esc(t)}</b>`:''}</span>`).join('');}
    else{if(vis!=='c'){W0.innerHTML=`<canvas id="anc" width="480" height="290" role="img" aria-label="${esc(s.h)}"></canvas>`;vis='c';}raf=requestAnimationFrame(loop);}
    $('anp').innerHTML=b.p?shotsH(b.p,'anq'):'';if(b.p)shotsR(b.p,'anq');if(typeof b.ses==='string'){$('anp').innerHTML='<div class="dfb tnses"><button class="toggle" id="tns">▶ Dinle</button></div>';$('tns').onclick=()=>sesCal(b.ses);}else if(b.ses)mzDugme($('anp'),b.ses);if(i&&s.beats[i-1].ses||b.ses)mzDur();
-   bar({alt:i?{l:'Geri',on:()=>{i--;show();}}:null,main:{l:i<n-1?'İleri':'Devam',on:()=>{if(i<n-1){i++;show();}else pass();}}});};
-  s._auto=()=>{i=n-1;show();};show();};
+   bar({alt:i||cur.pos?{l:'Geri',on:()=>geri()}:null,main:{l:i<n-1?'İleri':'Devam',on:()=>{if(i<n-1){i++;show();}else pass();}}});};
+  s._geri=()=>{if(!i)return false;i--;show();return true;};s._auto=()=>{i=n-1;show();};show();};
 /* foto: a row of real frames you can play or tap, with a caption per frame (Muybridge) */
 W.kareler={html:s=>`<div class="dofw"><figure class="gfig"><div class="krb"><div id="krb"></div></div>${credit(s.g)}</figure><p class="odt" id="krt" aria-live="polite"></p><div class="krs" id="krs">${s.cap.map((c,i)=>`<button class="krk" data-i="${i}" aria-label="Kare ${i+1}"></button>`).join('')}</div><div class="dfb"><button class="toggle tri" id="kro">▶ Oynat</button></div></div>`,
  bind:s=>{const C=s.col,Rw=Math.ceil(s.cap.length/C),url=`url(${imgSrc(s.g)})`,pos=i=>`${(i%C)/(C-1)*100}% ${((i/C)|0)/(Rw-1)*100}%`,K=[...document.querySelectorAll('.krk')];let i=s.bas||0,tm=null;
@@ -127,13 +127,13 @@ R.takas=s=>{let H,log,won=false,ad=0;const N=(k,n)=>`<span style="white-space:no
 /* karar: you stand in someone's place. s.d [{b, g?|a?, o:[[label, reaction, next?]]}]; next = index (default: the following one), 'son' ends */
 R.karar=s=>{let i=0;const L=sahneList(s.d);s.d.forEach(d=>d.g&&imgGet(d.g));
   const show=()=>{const d=s.d[i];cancelAnimationFrame(raf);
-    stage.innerHTML=`<p class="kicker">${esc(d.z||s.k||'Karar senin')}</p><h2 class="anh">${esc(s.h)}</h2>${d.g?`<figure class="gfig"><div class="gin" style="transform:none"><img src="${imgSrc(d.g)}" alt=""></div>${credit(d.g)}</figure>`:Object.keys(L[i]).length?'<div class="dofw anw"><canvas id="anc" width="480" height="290"></canvas></div>':''}<p class="ant" style="min-height:0">${fmt(d.b)}</p><div class="opts">${d.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>`;stage.scrollTop=0;
+    stage.innerHTML=`<p class="kicker">${s.kim?`Sen: ${esc(s.kim)} · `:''}${esc(d.z||s.k||'Karar senin')}</p><h2 class="anh">${esc(s.h)}</h2>${d.g?`<figure class="gfig"><div class="gin" style="transform:none"><img src="${imgSrc(d.g)}" alt=""></div>${credit(d.g)}</figure>`:Object.keys(L[i]).length?'<div class="dofw anw"><canvas id="anc" width="480" height="290"></canvas></div>':''}<p class="ant" style="min-height:0">${fmt(d.b)}</p><div class="opts">${d.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('')}</div>`;stage.scrollTop=0;
     if($('anc')){const t0=performance.now(),lp=now=>{if(!$('anc'))return;raf=requestAnimationFrame(lp);const e=Math.max(0,(now-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,L,i,s.d,Math.min(1,e/0.9),e);};raf=requestAnimationFrame(lp);}
     bar({main:{l:'Seç',dis:true,on:()=>{}}});
     stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=d.o[+b.dataset.k];stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===b);});const nx=o[2]??i+1,end=nx==='son'||nx>=s.d.length;
       if(end){cur.xp+=20;cur.done++;upd();ding(1);}
       bar({fb:{ok:true,n:1,t:o[3]||(end?'Böyle bitti':'Bunun üzerine…'),x:fmt(o[1])+(end&&s.ex?'<br><br>'+fmt(s.ex):'')},main:{l:end?'Devam':'Sonra ne oldu?',on:end?next:()=>{i=nx;show();}}});});};
-  s._auto=()=>{cur.xp+=20;cur.done++;bar({fb:{ok:true,t:'Tamam'},main:{l:'Devam',on:next}});};show();};
+  s._geri=()=>{if(!i)return false;i--;show();return true;};s._auto=()=>{cur.xp+=20;cur.done++;bar({fb:{ok:true,t:'Tamam'},main:{l:'Devam',on:next}});};show();};
 /* dokun: do a job on a drawing. s.a = actors on the stage (as in anlat), s.yer = {key:[x,y,'name',radius?]} the places that can be touched,
    s.d = [{b, a?: changes while waiting, hedef: key, son?: changes after the right touch, ok, yan?:{key:text}}]. The text tells the situation,
    not the action; after two wrong touches the right place is named.                                                                  */
