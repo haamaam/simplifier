@@ -82,6 +82,7 @@ Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) 
 - Her soruda sorulur: cevap için gereken bilgi bu sayfadan **önce** verildi mi? Hastalık, böcek, tür, arıza adı soruluyorsa hepsi önce tanıtılır. Bir iddia sorgulanıyorsa kanıt sorunun içindedir.
 - Aynı cümleyi geri sorma: bilgi genel verilir, soru bir duruma uygular.
 - Alıştırmada her düğmenin bir işi olur, istenen her hedef oyuncunun hamlesini ister. Bir hedef kendiliğinden tutuyorsa model bozuktur. `python tests/bos.py` hiçbir şey yapmadan geçilen adımları listeler; hedeflerin tek tek gerektiği elle denenir.
+- Yeni kurs yayından önce üretici dosyası baştan sona okunur; her soru ve alıştırma için “bunu nereden bilecek?” diye sorulur. Son dört kursta ses, ton, dübel, güneş açısı ve deprem alıştırmaları anlatımdan önce geliyordu (24 Aralık).
 - Kavram, onu kullanan alıştırmadan önceki derste değilse taşınır (nem açığı iki ders sonra anlatılıyordu).
 
 **Kod**

@@ -274,6 +274,87 @@
        ]
       },
       {
+       "t": "anlat",
+       "h": "Senin sınırın",
+       "beats": [
+        {
+         "b": "Bu kurstaki işlerde yanlış yaparsan en kötü ihtimalle **su** akar. Üç yerde yanlış can alır: **gaz borusu**, **elektrik panosu**, üst katları taşıyan **taşıyıcı duvar**. Bunlar ustanın işi.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 120,
+           "h": 64,
+           "t": "gaz",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 130,
+           "h": 64,
+           "t": "elektrik\npanosu",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 395,
+           "y": 120,
+           "w": 130,
+           "h": 64,
+           "t": "taşıyıcı\nduvar",
+           "c": "#f8ded8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Kör tapa**: borunun ağzına elle vidalanan küçük kapak. Hortumu ya da musluğu çıkardığın yeri kapatır. Birkaç liradır; bir tanesi çekmecede dursun.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 130,
+           "w": 180,
+           "h": 40,
+           "c": "#c9ced6",
+           "t": "boru ucu",
+           "z1": 16
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 130,
+           "w": 46,
+           "h": 62,
+           "c": "#d9a62c"
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 130,
+           "x2": 250,
+           "y2": 130,
+           "c": "#b85a00"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 330,
+           "y": 190,
+           "t": "kör tapa",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
        "t": "karar",
        "h": "Hortum patladı",
        "k": "Karar senin",
@@ -407,7 +488,7 @@
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Gaz kokusunda düğmeye basma, pencereyi aç, dışarı çık ve **187’yi** ara. Doğal gaz tesisatı, elektrik panosu ve taşıyıcı duvar evdeki amatörün sınırıdır."
+       "ex": "Öteki ikisinde en kötü su akar. Gaz kokusunda düğmeye basma, pencereyi aç, dışarı çık ve **187’yi** ara."
       }
      ]
     },
@@ -437,11 +518,27 @@
          }
         },
         {
+         "b": "Kolun hemen altındaki halka **bilezik**. Kartuşu yuvasına bastırır. Gevşerse kartuş oynar ve musluk açıkken su kolun dibinden çıkar.",
+         "a": {
+          "m": {
+           "sec": ""
+          },
+          "h": {
+           "k": "halka",
+           "x": 215,
+           "y": 101,
+           "w": 26,
+           "h": 6,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
          "b": "İki kollu eski musluklarda disk yerine vidalı bir **iç takım** ve ucunda lastik conta var. Damlatan çoğu zaman yalnız o contadır.",
          "g": "tmr-eski"
         },
         {
-         "b": "Ağzındaki süzgecin adı **perlatör**. Suya hava karıştırır. Kireç tutunca su yana sıçrar ya da cılız akar; bozuk değildir, kirlidir.",
+         "b": "Ağzındaki süzgecin adı **perlatör**. Suya hava karıştırır. Kireç tutunca su yana sıçrar ya da cılız akar. Bozuk değil, kirlidir; **sirke** kireci çözer.",
          "a": {
           "m": {
            "k": "tmmusluk",
@@ -451,6 +548,14 @@
           }
          },
          "yeni": 1
+        },
+        {
+         "b": "Su kesilip geri gelince borunun dibindeki **pas ve kum** yola çıkar. Perlatörün ince süzgeci bunları yakalar ve tıkanır.",
+         "a": {
+          "m": {
+           "t": "süzgeç pası tutar"
+          }
+         }
         }
        ]
       },
@@ -561,7 +666,7 @@
         },
         {
          "t": "Koldaki kapağı kaldır, vidayı sök",
-         "ok": "Kırmızı mavi küçük kapağın altında alyan vidası varmış.",
+         "ok": "Kırmızı mavi küçük kapağın altında, altıgen anahtarla (alyan) dönen bir vida varmış.",
          "er": "Vida düşebilir; önce deliği kapat.",
          "a": {
           "m": {
@@ -608,15 +713,15 @@
       },
       {
        "t": "mcq",
-       "q": "Vanayı açınca su kahverengi aktı ve bir dakika sonra düzeldi. Ne oldu?",
+       "q": "Mahallede su kesilmişti, şimdi geldi. Musluğu açtın, kahverengi akıyor. En doğrusu?",
        "o": [
-        "Boruda çöken pas sürüklendi",
-        "Kartuş ters takılmış",
-        "Yeni kartuş paslanmış"
+        "Perlatörü söküp bir dakika akıtırım",
+        "Kartuşu hemen yenisiyle değiştiririm",
+        "Musluğu kapatıp yarını beklerim"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Kesilip açılan suda borunun dibindeki tortu yola çıkar. Perlatörü söküp bir dakika akıtmak, o tortunun yeni parçaya dolmasını önler."
+       "ex": "Pas akıp gider. Perlatör yerinde olsaydı hepsi onun süzgecine dolardı. Kartuşta bir sorun yok; beklersen pas boruda yine çöker."
       }
      ]
     },
@@ -711,6 +816,76 @@
           }
          },
          "yeni": 1
+        },
+        {
+         "b": "Dairedeki bütün giderler sonunda **tek bir boruda** birleşir: ana hat. Yalnız biri yavaşsa sorun onun sifonundadır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 60,
+           "w": 110,
+           "h": 44,
+           "t": "lavabo",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 90,
+           "y": 125,
+           "w": 110,
+           "h": 44,
+           "t": "duş",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 90,
+           "y": 190,
+           "w": 110,
+           "h": 44,
+           "t": "mutfak",
+           "c": "#cfe6f5",
+           "z1": 18
+          },
+          "o1": {
+           "k": "ok",
+           "x": 150,
+           "y": 60,
+           "x2": 300,
+           "y2": 110,
+           "c": "#2f6fa3"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 150,
+           "y": 125,
+           "x2": 300,
+           "y2": 125,
+           "c": "#2f6fa3"
+          },
+          "o3": {
+           "k": "ok",
+           "x": 150,
+           "y": 190,
+           "x2": 300,
+           "y2": 140,
+           "c": "#2f6fa3"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 380,
+           "y": 125,
+           "w": 140,
+           "h": 60,
+           "t": "ana hat",
+           "c": "#d8c9a8",
+           "z1": 18
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -719,7 +894,7 @@
        "h": "Neden kimyasalla başlamıyoruz?",
        "beats": [
         {
-         "b": "Lavabo açıcılar çok kuvvetli **baz** ya da **asittir**. Gözü ve deriyi yakar, eski boruyu inceltir. İşe yaramazsa artık içi yakıcı sıvı dolu bir sifonu sökmek zorundasın.",
+         "b": "Lavabo açıcılar çok kuvvetli **yakıcı** kimyasallardır. Gözü ve deriyi yakar, eski boruyu inceltir. İşe yaramazsa artık içi yakıcı sıvı dolu bir sifonu sökmek zorundasın.",
          "a": {
           "a": {
            "k": "kutu",
@@ -727,7 +902,7 @@
            "y": 120,
            "w": 190,
            "h": 84,
-           "t": "lavabo açıcı\ngüçlü baz",
+           "t": "lavabo açıcı\nyakıcı",
            "c": "#f8ded8",
            "z1": 18
           },
@@ -862,7 +1037,7 @@
          }
         }
        ],
-       "ex": "Sifon temizse ama yine akmıyorsa tıkanıklık **duvarın içindedir**. O zaman tel yılan ya da usta."
+       "ex": "Sifon temizse ama yine akmıyorsa tıkanıklık **duvarın içindedir**. O zaman “yılan” denen, borunun içinde döne döne ilerleyen uzun yay ya da usta."
       },
       {
        "t": "tani",
@@ -1011,6 +1186,52 @@
           }
          },
          "yeni": 1
+        },
+        {
+         "b": "Su **sayacı** yalnız evde bir yerden su geçerken döner. Bir vanayı kapatmak, onun arkasında kalan her şeyi sudan ayırır.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 120,
+           "w": 56,
+           "c": "#fff"
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 120,
+           "w": 56,
+           "h": 7,
+           "c": "#2f6fa3"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 128,
+           "t": "00412",
+           "z1": 24,
+           "c": "#1d1d22"
+          },
+          "o": {
+           "k": "ok",
+           "x": 60,
+           "y": 120,
+           "x2": 170,
+           "y2": 120,
+           "c": "#2f6fa3",
+           "t": "su"
+          },
+          "o2": {
+           "k": "ok",
+           "x": 310,
+           "y": 120,
+           "x2": 420,
+           "y2": 120,
+           "c": "#2f6fa3"
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -1047,15 +1268,15 @@
       },
       {
        "t": "mcq",
-       "q": "Su faturan iki katına çıktı, evde görünür kaçak yok. İlk deneyin?",
+       "q": "Bütün musluklar kapalı ama sayaç dönüyor. Tuvaletin ara vanasını kapattın, sayaç durdu. Kaçak nerede?",
        "o": [
-        "Muslukları kapatıp sayaca bakmak",
-        "Bütün muslukları yenilemek",
-        "Banyo fayanslarını söktürmek"
+        "Rezervuarda",
+        "Mutfak musluğunda",
+        "Sayacın kendisinde"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Her şey kapalıyken sayaç dönüyorsa kaçak **vardır**. Sonra tuvaletin ara vanasını kapat: sayaç durduysa suçlu rezervuar."
+       "ex": "Musluklar kapalıyken dönen sayaç kaçağın **var** olduğunu, vana da **yerini** söyledi. Şimdi gıda boyası damlat: klape mi, taşma borusu mu, onu da görürsün."
       }
      ]
     }
@@ -1118,6 +1339,57 @@
          }
         },
         {
+         "b": "**Alçıpan**: iki karton arasında ince alçı levha, arkası boş. Vurunca davul gibi **boş** öter. Delince beyaz alçı tozu gelir.",
+         "ses": "tmalci",
+         "a": {
+          "a": {
+           "k": "tmduvar",
+           "x": 310,
+           "y": 120,
+           "duvar": "alci",
+           "w": 150,
+           "h": 170,
+           "t": "davul gibi"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Beton**: kolonlar ve kirişler. Ses **tiz, sert ve kısa**, tozu gri. Delmek için ucu dönerken çekiç gibi de vuran **darbeli** matkap ister.",
+         "ses": "tmbeton",
+         "a": {
+          "a": {
+           "duvar": "beton",
+           "t": "tiz ve kısa"
+          }
+         }
+        },
+        {
+         "b": "**Delikli tuğla**: içi oyuk pişmiş toprak. Ses **tok ve boğuk**, tozu kırmızı. Darbe içindeki ince duvarları kırar; darbesiz delinir.",
+         "ses": "tmtugla",
+         "a": {
+          "a": {
+           "duvar": "tugla",
+           "t": "tok, boğuk"
+          }
+         }
+        },
+        {
+         "b": "**Gazbeton**: içi hava kabarcığı dolu, hafif blok. Köpük gibi yumuşaktır, tırnağınla çizersin. Tozu beyaz ve pudra gibi ince.",
+         "a": {
+          "a": {
+           "duvar": "gaz",
+           "t": "yumuşak"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Duvara göre dübel",
+       "beats": [
+        {
          "b": "**Dübel** deliğin içinde genişleyip duvarı sıkar. Sıkacak bir şey yoksa döner. Bu yüzden her duvarın dübeli ayrıdır.",
          "a": {
           "a": {
@@ -1144,12 +1416,112 @@
          "yeni": 1
         },
         {
-         "b": "Plastik dübeller. Yanlardaki **kanatlar** delikte dönmesini engeller; vida girince ortadan yarılıp açılır. Üstteki uzun olan delikli duvarlar içindir.",
+         "b": "Plastik dübeller. Yanlardaki **kanatlar** delikte dönmesini engeller; vida girince ortadan yarılıp açılır. Üstteki uzun olan, delikli tuğlanın birkaç iç duvarını birden kavrar.",
          "g": "tmr-dubel"
         },
         {
          "b": "Boşluklu duvarın dübelleri başkadır: metal olanların gövdesi vidayı sıktıkça levhanın **arkasında** şişer ya da kelebek gibi açılır.",
          "g": "tmr-metal"
+        },
+        {
+         "b": "Gazbetonun dübeli ayrıdır: dişleri çok **geniş**, çünkü yumuşak malzemede yükü yaymak gerekir. Betonda ise arkada açılacak boşluk yoktur; sıkı oturan plastik dübel tutar.",
+         "a": {
+          "a": {
+           "k": "tmduvar",
+           "x": 330,
+           "y": 120,
+           "duvar": "gaz",
+           "w": 180,
+           "h": 170,
+           "db": 2,
+           "t": "geniş dişli"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Raf bir kaldıraçtır",
+       "beats": [
+        {
+         "b": "Rafın ucuna konan yük, rafın altını duvara bastırır, **üst vidayı** ise dışarı çeker. Yük duvardan uzaklaştıkça çekiş artar.",
+         "a": {
+          "a": {
+           "k": "tmduvar",
+           "x": 200,
+           "y": 130,
+           "duvar": "tugla",
+           "w": 120,
+           "h": 190,
+           "db": 1
+          },
+          "r": {
+           "k": "kutu",
+           "x": 290,
+           "y": 140,
+           "w": 170,
+           "h": 12,
+           "c": "#8a6a42"
+          },
+          "y": {
+           "k": "ok",
+           "x": 355,
+           "y": 60,
+           "x2": 355,
+           "y2": 128,
+           "c": "#b5302a",
+           "tx": 34,
+           "t": "yük"
+          },
+          "o": {
+           "k": "ok",
+           "x": 216,
+           "y": 104,
+           "x2": 266,
+           "y2": 104,
+           "c": "#b5302a",
+           "ty": -8,
+           "t": "çeker"
+          }
+         }
+        },
+        {
+         "b": "Çekişi azaltmanın üç yolu: yükü duvara **yaklaştır**, üstle alt vidanın arasını **aç**, üst sıraya **daha çok vida** koy. Alıştırmada bu çekişi sayı olarak göreceksin.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 120,
+           "w": 120,
+           "h": 80,
+           "t": "yakın\ntut",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 120,
+           "h": 80,
+           "t": "arayı\naç",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 120,
+           "w": 120,
+           "h": 80,
+           "t": "vidayı\nçoğalt",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -1248,7 +1620,7 @@
           "Alçıpan",
           "Tuğla"
          ],
-         "ex": "**Tiz, sert, kısa.** Parmağın acır. Kolon ve kirişler böyledir. Darbeli matkap ister, demire denk gelirsen birkaç santim kaydır; **kolonu delik deşik etme**.",
+         "ex": "**Tiz, sert, kısa.** Parmağın acır. Kolon ve kirişler böyledir. Demire denk gelirsen deliği birkaç santim kaydır; **kolonu delik deşik etme**.",
          "no": [
           "",
           "Alçıpan davul gibi öter.",
@@ -1406,7 +1778,7 @@
          }
         },
         {
-         "b": "Musluk, duş ve kaloriferin çevresinde de borular vardır. Ucuz bir **dedektör** ya da banyonun fayans döşenirken çekilmiş fotoğrafı seni selden kurtarır.",
+         "b": "Musluk, duş ve kaloriferin çevresinde de borular vardır. Duvardaki boruyu ve kabloyu bulan ucuz bir **dedektör** ya da banyonun fayans döşenirken çekilmiş fotoğrafı seni selden kurtarır.",
          "a": {
           "m": {
            "k": "tmmusluk",
@@ -1471,7 +1843,7 @@
        "t": "mcq",
        "q": "Dübel deliğe girdi ama vidayı sıktıkça dönüyor, tutmuyor. En doğrusu?",
        "o": [
-        "Çıkarıp daha uzun dübelle yeniden dener",
+        "Çıkarıp daha uzun dübelle yeniden denerim",
         "Kürdan sıkıştırıp vidalarım",
         "Daha kalın vidayı zorlarım"
        ],
@@ -1598,7 +1970,7 @@
           "Havalandırırım",
           "Neme dayanıklı boya sürerim"
          ],
-         "ex": "Duşla büyüyen leke **boru ya da derz** kaçağıdır. Kaynak kapanmadan sürülen her boya, iki ay sonra yine kabarır.",
+         "ex": "Duşla büyüyen leke **boru ya da derz** (fayans arası dolgu) kaçağıdır. Kaynak kapanmadan sürülen her boya, iki ay sonra yine kabarır.",
          "no": [
           "",
           "Yoğuşma duştan sonra arkadaki odada büyümez.",
@@ -1626,6 +1998,95 @@
           "Yürüyen çatlak macunu da yırtar.",
           "Altı ayda ilerledi; bekleme süresi doldu."
          ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Boyadan önce",
+       "beats": [
+        {
+         "b": "Boya altındakini gizlemez, **gösterir**. Delikler **macunla** dolar. Kuruyan macun **zımparayla** düzlenir, tozu silinir; tozlu yüzeye hiçbir şey yapışmaz.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 120,
+           "w": 170,
+           "h": 80,
+           "t": "macun\ndoldurur",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 170,
+           "h": 80,
+           "t": "zımpara\ndüzler",
+           "c": "#e6dcc8",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 210,
+           "y": 120,
+           "x2": 270,
+           "y2": 120
+          }
+         }
+        },
+        {
+         "b": "**Astar**, boyanın altına sürülen ilk kattır. Macunlu yer boyayı duvardan daha çok emer; astar emişi **eşitler**. Yoksa macunlar leke gibi görünür.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 120,
+           "w": 170,
+           "h": 80,
+           "t": "astarsız:\nlekeli",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 170,
+           "h": 80,
+           "t": "astarlı:\neşit",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Rulo köşeye giremez, orası fırçanın işi. Kuruyan boyaya sonradan değen rulo **iz** yapar. Bu yüzden ruloya, kenar daha **ıslakken** geçilir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 340,
+           "h": 180,
+           "c": "#a9d0e6",
+           "cc": "#3f7fa6",
+           "t": "orta: rulo",
+           "z1": 20
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 236,
+           "t": "kenar: fırça",
+           "z1": 17,
+           "c": "#2f6fa3"
+          }
+         },
+         "yeni": 1
         }
        ]
       },
@@ -1806,6 +2267,39 @@
            "c": "#b5302a"
           }
          }
+        },
+        {
+         "b": "**Sigorta** bekçidir: hattan fazla akım geçerse kablo ısınıp yanmadan elektriği keser. Sık atıyorsa çoğu zaman bozuk olan o değildir, hatta bir dert vardır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 120,
+           "w": 150,
+           "h": 60,
+           "t": "fazla akım",
+           "c": "#f8ded8",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 170,
+           "h": 60,
+           "t": "sigorta keser",
+           "c": "#d9f0dd",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 190,
+           "y": 120,
+           "x2": 270,
+           "y2": 120
+          }
+         },
+         "yeni": 1
         },
         {
          "b": "**Sallanan priz ya da düğme**: dokunma, sigortayı kapat, sonra bak. Isınan, cızırdayan ya da yanık kokan priz **elektrikçi** işidir.",

@@ -164,6 +164,116 @@
        ]
       },
       {
+       "t": "anlat",
+       "h": "Katın fiyatı",
+       "beats": [
+        {
+         "b": "Kira **sesters** denen parayla ödenir. Liman işçisi iyi bir günde dört sesters kazanır. Kira yıllık konuşulur: 300 sesters, yetmiş beş iyi günün parasıdır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8773a",
+           "t": "sen"
+          },
+          "p": {
+           "k": "para",
+           "x": 320,
+           "y": 238,
+           "n": 4,
+           "t": "bir gün: 4 sesters"
+          }
+         }
+        },
+        {
+         "b": "Alçak kat değerlidir: su ve odun sırtta çıkar, yangında tek kaçış **merdivendir**. Herkes parasının yettiği en alçak katı ister.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dcebf5"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#b8a888"
+          },
+          "e": {
+           "k": "rminsula",
+           "x": 170,
+           "y": 238
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 60,
+           "x2": 300,
+           "y2": 220,
+           "c": "#b85a00",
+           "tx": 56,
+           "t": "pahalanır"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Zemin katın derdi başka. Gündüz sokağa yük arabası sokmak yasak olduğu için arabalar **gece** girer. Demir tekerlek, taş yol, sabaha kadar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#8b93b0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#6b6050"
+          },
+          "e": {
+           "k": "rminsula",
+           "x": 150,
+           "y": 238
+          },
+          "a": {
+           "k": "kutu",
+           "x": 360,
+           "y": 205,
+           "w": 150,
+           "h": 54,
+           "t": "yük arabası",
+           "c": "#e6cfa0",
+           "z1": 17
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
        "t": "rmev",
        "h": "Kim hangi kata?",
        "tur": [
@@ -182,7 +292,7 @@
          "b": "**Zengin dul**. **3000** sesters verebilir. Uykusu hafif, dizleri ağrıyor.",
          "para": 3000,
          "sessiz": 1,
-         "ex": "Julius Caesar gündüz yük arabalarını yasaklamıştı. Yük **gece** taşınırdı; zemin kat uyutmazdı."
+         "ex": "Zemine de parası yeterdi ama uyuyamazdı. Yük arabalarını gündüz yasaklayan **Julius Caesar’dı**."
         },
         {
          "b": "**Terzi**, iki çocuklu. Kiraya **600** ayırabiliyor.",
@@ -578,7 +688,7 @@
        "h": "Hamamda bir öğleden sonra",
        "tur": [
         {
-         "b": "Zemin o kadar sıcak ki herkes **tahta nalın** giyiyor. Duvarlar da ılık. Isı nereden geliyor?",
+         "b": "Zemin o kadar sıcak ki herkes **tahta nalın** giyiyor. Duvarlar da ılık. Odada ateş de duman da yok; bitişik bölmede köleler durmadan odun atıyor. Isı nereden geliyor?",
          "a": {
           "zf": {
            "k": "fon",
@@ -618,7 +728,7 @@
           "Havuzun dibinde kaynar kaynak var",
           "Duvar diplerinde mangallar yanıyor"
          ],
-         "ex": "**Hypocaustum**: döşeme tuğla ayaklar üstünde durur; odun ateşinin sıcak havası altından ve duvarların içinden geçer. Yerden ısıtmanın atası.",
+         "ex": "Adı **hypocaustum**: döşeme tuğla ayaklar üstünde durur; odun ateşinin sıcak havası altından ve duvarların içinden geçer. Yerden ısıtmanın atası.",
          "no": [
           "",
           "Kaynak olsa yalnız havuz ısınırdı.",
@@ -626,7 +736,7 @@
          ]
         },
         {
-         "b": "Giriş **çeyrek as**, neredeyse bedava. Bu dev binayı kim yaptırdı, neden?",
+         "b": "Giriş, bir ekmeğin **sekizde biri**. Kapıda kocaman harflerle eski imparator **Traianus’un** adı yazıyor. Bu dev binayı neden yaptırdı?",
          "a": {
           "zf": {
            "k": "fon",
@@ -661,25 +771,25 @@
            "k": "yazi",
            "x": 330,
            "y": 60,
-           "t": "giriş: çeyrek as",
+           "t": "giriş: neredeyse bedava",
            "z1": 18,
            "c": "#b85a00"
           }
          },
          "o": [
-          "İmparator, halkın gönlü için",
-          "Tüccarlar, bilet kârı için",
-          "Hekimler, hastalarını iyileştirmek için"
+          "Halkın gönlünü kazanmak için",
+          "Biletten para kazanmak için",
+          "Yalnız senatörler yıkansın diye"
          ],
-         "ex": "İmparator adını kapıya yazdırır. Yoksul da senatör de **aynı suya** girer; Roma’da sınıfların karşılaştığı ender yerdir.",
+         "ex": "Her giren o adı görür. Yoksul da senatör de **aynı suya** girer; Roma’da sınıfların karşılaştığı ender yerdir.",
          "no": [
           "",
           "Bu fiyatla kâr çıkmaz.",
-          "Hekimler hamamı önerirdi ama yaptıran onlar değil."
+          "Senatör için olsa giriş bu kadar ucuz olur muydu?"
          ]
         },
         {
-         "b": "Bir hasta da aynı havuzda. Suyun yüzünde yağ var. Hamam seni **temiz** mi tutar?",
+         "b": "Bir hasta da aynı havuzda. Su ılık, yüzünde yağ var, günlerdir değişmemiş. Hamam seni **temiz** mi tutar?",
          "a": {
           "zf": {
            "k": "fon",
@@ -739,11 +849,11 @@
       },
       {
        "t": "mcq",
-       "q": "Bir su yolu yüz yıl aktıktan sonra daraldı, su azaldı. Ama hiç çatlak yok. Neden?",
+       "q": "Yüz yıllık bir su yolunda su azaldı, çatlak yok. İçine giren usta, duvarda çaydanlığın dibindeki gibi beyaz, sert bir kabuk gördü. Ne olmuş?",
        "o": [
-        "İçinde kireç birikti",
-        "Yokuş zamanla düzleşti",
-        "Taşlar suyu içine çekti"
+        "Biriken kireç kanalı daraltmış",
+        "Yokuş zamanla düzleşmiş",
+        "Taşlar suyu içine çekmiş"
        ],
        "a": 0,
        "sh": 1,
@@ -969,7 +1079,7 @@
         },
         {
          "z": "Forum",
-         "b": "Patronun mahkemede davası var. “Yarın forumda **benim için alkışlayacaksın**.”",
+         "b": "Patronun, şehrin ana meydanı **forumda** davası var. “Yarın orada **benim için alkışlayacaksın**.”",
          "a": {
           "p": null,
           "h": {
@@ -1089,15 +1199,15 @@
       },
       {
        "t": "mcq",
-       "q": "Roma devleti neden iki yüz bin kişiye buğday dağıtıyordu?",
+       "q": "Kıtlık yılı. İmparator Claudius forumda yürürken kalabalık üstüne ekmek kabuğu yağdırıyor, saraya zor kaçıyor. Bedava buğday en çok neye yarıyor?",
        "o": [
-        "Aç kalabalık imparatoru devirebilirdi",
-        "Şehirde hiç kimse çalışmıyordu",
-        "Buğday çürümeden bitirilmeliydi"
+        "Kalabalığı sakin tutmaya",
+        "Çiftçiyi zengin etmeye",
+        "Orduya asker bulmaya"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Claudius kıtlıkta forumda ekmek kırıntılarıyla taşlandı. İmparatorlar Mısır’ı bu yüzden **kendi mülkleri** gibi tuttu: ekmeği tutan Roma’yı tutar."
+       "ex": "Aç kalabalık imparatoru devirebilirdi. İmparatorlar Mısır’ı bu yüzden **kendi mülkleri** gibi tuttu: ekmeği tutan Roma’yı tutar."
       }
      ]
     }
@@ -1431,7 +1541,7 @@
        "h": "Kardeşin yazıldı",
        "beats": [
         {
-         "b": "Kardeşin lejyona girdi: yirmi yaşında, yurttaş, boyu tutuyor. Fotoğraftakiler bugünün canlandırmacıları; kalkan, miğfer ve plakalı zırh **buluntulara göre** yapılmış.",
+         "b": "Kardeşin **lejyona**, beş bin kişilik bir birliğe girdi: yirmi yaşında, yurttaş. Fotoğraftakiler bugünün canlandırmacıları; kalkan, miğfer ve plakalı zırh **buluntulara göre** yapılmış.",
          "g": "rom-asker"
         },
         {
@@ -1777,7 +1887,7 @@
       },
       {
        "t": "mcq",
-       "q": "Yurttaş olmayanlar yardımcı birliklerde aynı 25 yılı yapıyordu. Neden razı oldular?",
+       "q": "Yurttaş olmayan lejyona giremez; yardımcı birlikte aynı 25 yılı daha az maaşla yapar, savaşta öne sürülür. Neden razı olsun?",
        "o": [
         "Terhiste yurttaşlık alıyorlardı",
         "Lejyondan daha çok kazanıyorlardı",
@@ -2136,15 +2246,15 @@
       },
       {
        "t": "mcq",
-       "q": "Colosseum’un elli bin kişiyi karışmadan içeri almasının sırrı hangisi?",
+       "q": "Colosseum’un kemerlerinde hâlâ sayılar okunuyor: LII, LIII, LIIII. Seyircinin elinde de sayılı bir işaret vardı. Bu neye yarardı?",
        "o": [
-        "Numaralı kapılar ve ayrı merdivenler",
-        "Seyircilerin çok disiplinli olması",
-        "Yarısının her zaman boş kalması"
+        "Herkesin kendi kapısından girmesine",
+        "Gladyatörlerin sırasını belirlemeye",
+        "Kemerin yapıldığı yılı yazmaya"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Kapıların üstündeki numaralar hâlâ okunuyor. Elindeki işaret hangi **kapıdan** gireceğini söylerdi."
+       "ex": "Kapı ayrı bir **merdivene**, merdiven doğruca senin sırana çıkar. Elli bin kişi böyle karışmadan yerleşirdi. Bugünkü maç biletinde de kapı numarası yazar."
       }
      ]
     }
@@ -2300,9 +2410,93 @@
        ]
       },
       {
+       "t": "anlat",
+       "h": "Hazine boş",
+       "beats": [
+        {
+         "b": "Bu kez imparator sensin ve para yetmiyor. **Vergiyi artırırsan** eyaletler, yani İtalya dışındaki topraklar kızar. **Maaşı kısarsan** ordu kızar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ecd9bd"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 238,
+           "z": -8,
+           "c": "#a8714f"
+          },
+          "s": {
+           "k": "kisi",
+           "x": 110,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a3a8a",
+           "sapka": "tac",
+           "t": "sen"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 320,
+           "y": 90,
+           "w": 240,
+           "h": 54,
+           "t": "vergi: eyaletler kızar",
+           "c": "#f8ded8",
+           "z1": 16
+          },
+          "b": {
+           "k": "kutu",
+           "x": 320,
+           "y": 170,
+           "w": 240,
+           "h": 54,
+           "t": "maaş: ordu kızar",
+           "c": "#f8ded8",
+           "z1": 16
+          }
+         }
+        },
+        {
+         "b": "Üçüncü yol: paraya daha az gümüş koy, aynı gümüşten **daha çok para** bas. Bugün kimse kızmaz. Satıcı fark edince her şeye zam yapar; maaş daha az ekmek alır.",
+         "a": {
+          "a": {
+           "k": "rmsikke",
+           "x": 120,
+           "y": 110,
+           "saf": 90,
+           "w": 44,
+           "d": "gümüş %90"
+          },
+          "b": {
+           "k": "rmsikke",
+           "x": 350,
+           "y": 110,
+           "saf": 45,
+           "w": 44,
+           "d": "gümüş %45"
+          },
+          "o": {
+           "k": "ok",
+           "x": 180,
+           "y": 110,
+           "x2": 290,
+           "y2": 110,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
        "t": "rmpara",
        "h": "Sekiz yıl tahtta kal",
-       "b": "Her yıl para eksik. Dört yol var, hepsinin bedeli başka. Fiyatlar **%200’ü** geçmesin.",
+       "b": "Her yıl para eksik. Ordu ve eyalet sayısı **hoşnutluktur**; sıfıra inerse düşersin. Fiyatlar %100’den başlar, sonunda **%200’ü** geçmesin.",
        "ex": "Tek bir yola yüklenen devrildi. Gerçekte imparatorlar en çok **gümüşü** seçti, çünkü bedeli bir sonraki yıla kalıyordu. Kuralları öğretmek için yalınlaştırdık."
       },
       {
@@ -2314,7 +2508,7 @@
          "g": "rom-paralar"
         },
         {
-         "b": "Augustus’un parasında gümüş yüzde doksan beş dolayındaydı, Severus’unkinde yarı yarıya, Gallienus’un sonlarında **birkaç puan**. Oranlar kaynağa göre biraz değişir.",
+         "b": "Gümüş payı Augustus’ta yüzde doksan beş dolayındaydı. 200 yılında Severus’ta yarıya, 268’de Gallienus’ta **birkaç puana** indi. Oranlar kaynağa göre biraz değişir.",
          "a": {
           "a": {
            "k": "rmsikke",
@@ -2405,7 +2599,7 @@
          "g": "rom-sur"
         },
         {
-         "b": "**476**’da batıdaki son imparator, çocuk yaştaki Romulus tahttan indirildi. Sokaktakiler için o gün büyük ihtimalle sıradan bir gündü.",
+         "b": "**476**’da batıdaki son imparator, çocuk yaştaki Romulus’u komutan **Odoacer** tahttan indirdi. Sokaktakiler için o gün büyük ihtimalle sıradan bir gündü.",
          "a": {
           "zf": {
            "k": "fon",

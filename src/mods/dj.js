@@ -35,6 +35,7 @@ SES.djdnb2=(b,t)=>djLoop(b,t,{bpm:176,n:4,v:{kk:'x..x......x.....',sn:'....x....
 SES.djacid=(b,t)=>djLoop(b,t,{bpm:126,n:3,v:{kk:'x...x...x...x...',hh:'..x...x...x...x.'},bas:[33,33,45,33,0,36,33,48,33,0,45,33,31,33,43,33],bd:'saw',bk:46,bq:15});
 SES.djbreak=(b,t)=>djLoop(b,t,{bpm:108,n:2,v:{kk:'x.x.......xx....',sn:'....x..x.x..x..x',hh:'x.x.x.x.x.x.x.x.'}});
 SES.djdort=(b,t)=>djLoop(b,t,{bpm:124,n:2,v:{kk:'x...x...x...x...'}});
+SES.djvur=(b,t)=>djLoop(b,t,{bpm:120,n:1,v:{kk:'x...............',al:'...x............',sn:'......x.........',hh:'.........x......',oh:'............x...'}});
 const djAkr=(b,t,L)=>{L.forEach(([k,ak])=>ak.forEach(m=>djSes({d:'saw',k:52,a:8,s:62},m,t+k,b,0.09)));return 3.2;};
 SES.djuyum=(b,t)=>djAkr(b,t,[[0,[57,60,64]],[0.9,[52,59,64,67]],[1.8,[57,60,64,76]]]);
 SES.djcatis=(b,t)=>djAkr(b,t,[[0,[57,60,64]],[0.9,[57,60,64,58,61,65]],[1.8,[57,60,64,58,61,65]]]);
