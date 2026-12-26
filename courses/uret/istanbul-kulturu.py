@@ -1,6 +1,6 @@
 import json,os
 from kur import *
-from istanbul_yerler import Y,SEMT
+from istanbul_yerler import Y,SEMT,harita as hverisi
 ID='istanbul-kulturu'
 P=lambda lat,lon:(round((lon-28.5)*16792),round((41.35-lat)*22264))
 KAY=json.load(open(f'{KOK}/gorsel/kaynak.json',encoding='utf-8'))
@@ -194,10 +194,10 @@ halic=D('halic','Haliç kıyısı',7,
    ('Akşamüstü, Haliç’i **yukarıdan** görerek çay içeceksin.','pierreloti','Eyüp’ten teleferik; inişte mezarlığın içinden yürüyenler de olur.'),
    ('Bir dizi sahnesi: dik sokak, **renkli cumbalı** evler.','balat','T5 tramvayının Balat durağı, sonra içeri doğru iki sokak.')]),
  B('zaman','Haliç’in dört hayatı',
-  M('**Liman.** Rüzgârdan korunan derin su. Roma ve Bizans gemileri buraya sığınır; savaşta ağzına **zincir** gerilir, girişi kapanırdı.',41.03,28.965,7,'1453 öncesi',yaz='zincir@28.98,41.0195'),
-  M('**Tersane.** Osmanlı donanması kuzey kıyıda, Kasımpaşa’da yapıldı. Güney kıyıda Fener ve Balat’ın iskeleleri, depoları vardı.',41.035,28.958,6,'1500’ler',goster='fener balat',yaz='Tersane@28.963,41.034'),
-  M('**Fabrikalar.** Kıyıya mezbaha, boyahane, deri ve makine atölyeleri dizildi. Atık doğrudan suya aktı; Haliç yıllarca **kokusuyla** anıldı.',41.045,28.948,8,'1950’ler',goster='eyup balat',yaz='fabrikalar@28.944,41.058'),
-  M('**Park ve müze.** 1980’lerde kıyıdaki atölyeler kaldırıldı, sonra dip çamuru temizlendi. Kalan yapıların kimi müze oldu; suda kürekçiler var.',41.045,28.948,8,'Bugün',goster='koc miniaturk pierreloti balat')),
+  M('**Liman.** Rüzgârdan korunan derin su. Roma ve Bizans gemileri buraya sığınır; savaşta ağzına **zincir** gerilir, girişi kapanırdı.',41.03,28.965,7,'1453 öncesi',eski=2,yaz='zincir@28.98,41.0195'),
+  M('**Tersane.** Osmanlı donanması kuzey kıyıda, Kasımpaşa’da yapıldı. Güney kıyıda Fener ve Balat’ın iskeleleri, depoları vardı.',41.035,28.958,6,'1500’ler',eski=2,goster='fener balat',yaz='Tersane@28.963,41.034'),
+  M('**Fabrikalar.** Kıyıya mezbaha, boyahane, deri ve makine atölyeleri dizildi. Atık doğrudan suya aktı; Haliç yıllarca **kokusuyla** anıldı.',41.045,28.948,8,'1950’ler',eski=1,goster='eyup balat',yaz='fabrikalar@28.944,41.058'),
+  M('**Park ve müze.** 1980’lerde kıyıdaki atölyeler kaldırıldı, sonra dip çamuru temizlendi. Kalan yapıların kimi müze oldu; suda kürekçiler var.',41.045,28.948,8,'Bugün',eski=0,goster='koc miniaturk pierreloti balat')),
  koy('Haliç, yazısız',41.035,28.96,9,0.8,dict(yer='balat',ex='Güney kıyısı, Fener’in batısı.'),dict(yer='eyup',ex='Haliç’in dibi.'),dict(yer='koc',b='**Rahmi Koç Müzesi** nerede?',ex='Kuzey kıyısı, Hasköy.')),tag='İzle')
 
 # ═════════ 3. Boğaz ve yeni merkez
@@ -481,11 +481,11 @@ AG=dict(dugum=DN,hat=dict(
 
 UST=dict(id=ID,title='İstanbul kültürü',sub='Ne nerede, nereye bağlı, nasıl gidilir? Gerçek haritada 120’den çok yer: meydanlar, semtler, yollar, AVM’ler, vapurlar, lezzetler. Karışık şehri çizgi çizgi tanı.',cat='kultur',icon='🌉',theme='petrol',hero='istanbul',flag=True)
 if not os.path.exists(f'{KOK}/{ID}.json'): json.dump(dict(UST,units=[]),open(f'{KOK}/{ID}.json','w',encoding='utf-8'),ensure_ascii=False)
-HR=json.load(open(f'{KOK}/uret/veri/istanbul-harita.json',encoding='utf-8'));SM=HR.pop('semtler')
+HR,SM,SM2=hverisi(KOK)
 yaz(ID,[('Bölüm 1: Haritayı kur','İki yaka, ilçeler, karışan adlar, büyük yollar.',[harita,ilce,ikiz,yollar]),
  ('Bölüm 2: Eski merkez','Yarımada, Karaköy, İstiklal, Haliç.',[yarimada,karakoy,istiklal,halic]),
  ('Bölüm 3: Boğaz ve yeni merkez','Beşiktaş, vapur, metro hattı, AVM’ler.',[besiktas,bogaz,eksen,avm]),
  ('Bölüm 4: Anadolu ve uçlar','Kadıköy, Cadde, Üsküdar, batı, Adalar.',[kadikoy,bagdat,uskudar,bati,adalar]),
  ('Bölüm 5: Şehirde yaşamak','Ulaşım, etkinlik, yemek, semt seçmek, bir gün.',[ulasim,mac,lezzet,semtler,gun])],
- **{k:v for k,v in UST.items() if k!='id'},harita=HR,semtler=SM,yerler=yerler,ag=AG,
+ **{k:v for k,v in UST.items() if k!='id'},harita=HR,semtler=SM,semt2=SM2,yerler=yerler,ag=AG,
  review=[dict(k='Eminönü nerede?',v='Galata Köprüsü’nün güney ucu. Avrupa yakası, Fatih ilçesi.'),dict(k='Karaköy nerede?',v='Köprünün kuzey ucu. Avrupa yakası, Beyoğlu ilçesi.'),dict(k='“Karşı” ne demek?',v='Boğaz’ın öbür yakası. Haliç için söylenmez.'),dict(k='E-5 ile TEM farkı',v='E-5 güneyde, şehrin içinde, 1. köprü. TEM kuzeyde, otoyol, 2. köprü.'),dict(k='Basın Ekspres',v='E-5’i TEM’e bağlayan yol; Güneşli, İkitelli, Mall of İstanbul.'),dict(k='Akasya AVM',v='Acıbadem, E-5 kıyısı. Anadolu yakası, Üsküdar ilçesi. M4 Ünalan.'),dict(k='İstinyePark',v='Maslak yakını, Sarıyer ilçesi. M2 İTÜ-Ayazağa, sonra kısa yol.'),dict(k='Feneryolu, Fener, Fenerbahçe',v='Feneryolu ve Fenerbahçe Kadıköy’de; Fener Haliç’te, Fatih’te.'),dict(k='Galataport neden özel?',v='Pasaport salonu yerin altında; sahil gemi yokken herkese açık.'),dict(k='IST ve SAW',v='IST kuzeydeki İstanbul Havalimanı (M11), SAW Anadolu’daki Sabiha Gökçen (M4).'),dict(k='Beşiktaş’a nasıl gidilir?',v='Vapur, otobüs ya da Kabataş’tan 20 dakika yürüyüş. Metro durağı yok.'),dict(k='M2 hangi yerlerden geçer?',v='Yenikapı, Vezneciler, Taksim, Osmanbey, Mecidiyeköy, Levent, Maslak.')])

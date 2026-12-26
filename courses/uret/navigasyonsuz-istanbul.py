@@ -1,12 +1,12 @@
 import json,os,math
 from kur import *
-from istanbul_yerler import Y,SEMT
+from istanbul_yerler import Y,SEMT,harita
 from istanbul_tabela import N,K1,K2,K3
 ID='navigasyonsuz-istanbul'
 P=lambda lat,lon:(round((lon-28.5)*16792),round((41.35-lat)*22264))
 KAY=json.load(open(f'{KOK}/gorsel/kaynak.json',encoding='utf-8'))
 yaka={'a':'Avrupa yakası','k':'Anadolu yakası'}
-HR=json.load(open(f'{KOK}/uret/veri/istanbul-harita.json',encoding='utf-8'));SM=HR.pop('semtler')
+HR,SM,SM2=harita(KOK)
 # ── yerler: İstanbul kursundan alınanlar ve kavşaklar
 KULLAN='taksim besiktas kadikoy uskudar eminonu karakoy levent bakirkoy atasehir havalimani sabiha akasya istinyepark mall camlica galatakulesi kizkulesi yesilkoy maslak ortakoy sultanahmet moda rumelihisari mecidiyekoy beylikduzu bostanci caddebostan'.split()
 KISA=dict(taksim='Taksim',besiktas='Beşiktaş',sultanahmet='Sultanahmet',havalimani='İst. Havalimanı',sabiha='Sabiha Gökçen',camlica='Çamlıca',galatakulesi='Galata Kulesi')
@@ -34,7 +34,8 @@ KAV=dict(
 for k,(ad,i,la,lo,n,dd) in KAV.items():
   a,b=P(la,lo);yerler[k]=dict(a=ad,i=i,k='avrupa' if lo<29.03 else 'anadolu',x=a,y=b,n=n,d=dd)
 yerler['k_sey']['k2']='Seyrantepe'
-yerler['k_cob']['g']='tab-basin';yerler['k_sey']['g']='tab-tem'
+for k,ad,n,la,lo in(('aksaray','Aksaray','eski şehrin ortası',41.0100,28.9510),('harem','Harem','araba vapuru iskelesi',41.0125,29.0095),('sariyer','Sarıyer','Boğaz’ın kuzeyi',41.1695,29.0555)):
+  a,b=P(la,lo);yerler[k]=dict(a=ad,i=n,k='anadolu' if k=='harem' else 'avrupa',x=a,y=b,n=n,d='')
 # ── yol ağı: panellere gerçek yol çizgisi
 def pts(s):
   X=Y_=0;r=[]
@@ -60,7 +61,7 @@ def yol(a,b):
   p=en[1];s=[p[0]]
   for z in p[1:-1]:
     if math.dist(z,s[-1])>60: s.append(z)
-  return enc([a]+s+[p[-1],b])
+  return enc(s+[p[-1]])
 def cizgi(*d):   # d: (enlem,boylam) … → gerçek yol üstünde [[boylam,enlem],…]
   r=[]
   for a,b in zip(d,d[1:]):
@@ -79,7 +80,10 @@ for k,(a,y,la,lo,pan) in N.items():
     h=[q for q in p.get('hedef',[]) if q in HK]
     if h:p['s']=list(P(*HK[h[0]]))
     L.append(p)
+  R0=[pts(p['r'])[0] for p in L if p.get('r')]
+  if R0:x_,y_=R0[0]   # aracın yeri yolun üstünde
   dugum[k]=dict(a=a,yol=y,x=x_,y=y_,k=L)
+  if lo>29.04 or la<41.03 and lo>28.995:dugum[k]['k0']=1   # Anadolu yakası
 
 # ── kısaltmalar
 def M(b,en,boy,km,t=None,i=None,g=None,**o):
@@ -157,16 +161,16 @@ yon=D('yon','Ankara doğu, Edirne batı',7,
   M('Bütün büyük yollarda bu iki ad tekrarlanır. **Ankara** görürsen Anadolu yönüne, **Edirne** görürsen Avrupa’nın batısına gidiyorsun. Pusulan bu.',41.03,29.0,64,yol='e5 tem',goster='kadikoy besiktas bakirkoy atasehir',yaz='ANKARA →@29.26,41.06|← EDİRNE@28.74,41.09'),
   M('Kendine tek soru sor: hedefim **doğumda mı, batımda mı?** Levent’ten Akasya’ya: doğuda, Ankara. Kadıköy’den Bakırköy’e: batıda, Edirne. Yolculuğun yarısı bu.',41.01,28.98,40,yol='e5',goster='levent akasya kadikoy bakirkoy')),
  B('kartlar','Altı pusula adı',
-  M('**Doğu.** İki çevreyolunda da Anadolu’ya giden yön. Köprüden önce görüyorsan, düz gidersen **karşıya geçersin**.',41.02,29.05,44,'Ankara','doğuya',yol='e5 tem',goster='kadikoy atasehir'),
-  M('**Batı.** Anadolu’dan bakınca köprüye giden yön, Avrupa’dan bakınca şehrin dışı. **Tekirdağ** ve **Avcılar** da aynı yönü gösterir.',41.03,28.85,44,'Edirne','batıya',yol='e5 tem',goster='bakirkoy beylikduzu'),
-  M('**E-5’te doğu.** Kadıköy’den sonra Ankara yerine sık sık **Kocaeli** yazar. Kartal ve Pendik’e de bu yön.',40.94,29.15,34,'Kocaeli','E-5’te doğuya',yol='e5',goster='bostanci sabiha'),
-  M('**Eski şehir.** Bugün bir semt adı ama tabelada “Fatih, surların içi” demektir. E-5’ten eski şehre inecek olan **Aksaray** arar.',41.015,28.95,14,'Aksaray','eski şehir',yol='e5',goster='sultanahmet eminonu'),
-  M('**Kadıköy–Üsküdar arası kıyı.** Harem araba vapurunun iskelesi. Anadolu’da E-5’ten **denize** inen yönü gösterir.',41.0,29.03,14,'Harem','Anadolu’da sahil',yol='e5',goster='kadikoy uskudar'),
-  M('**Boğaz’ın kuzeyi**, Avrupa tarafı. Levent’ten Maslak’a, İstinye’ye giden herkes Sarıyer yazısını izler.',41.11,29.03,20,'Sarıyer','kuzeye',yol='tem',goster='levent maslak istinyepark'),b='Tabelalarda en çok bunlar tekrarlanır. Gideceğin yer yazmıyorsa bunlardan biri yazar.'),
+  M('**Nereye?** Başkente; 450 kilometre doğuda. Sen o kadar gitmeyeceksin, tabela yalnız yönü söylüyor: iki çevreyolunda da **Anadolu yakasına** doğru. Köprüden önceysen ve düz gidersen karşıya geçersin.',41.02,29.05,44,'Ankara','doğuya',yol='e5 tem',goster='kadikoy atasehir',yaz='ANKARA →@29.22,41.05'),
+  M('**Nereye?** Bulgaristan sınırındaki şehre; 240 kilometre batıda. Anadolu’dan bakınca bu yön köprüye, Avrupa’dan bakınca şehrin dışına gider. **Tekirdağ** ve **Avcılar** da aynı yönü gösterir.',41.03,28.85,44,'Edirne','batıya',yol='e5 tem',goster='bakirkoy beylikduzu',yaz='← EDİRNE@28.71,41.1'),
+  M('**Nereye?** İstanbul’un doğu komşusu olan ile; merkezi İzmit. E-5’te Kadıköy’ü geçince Ankara yerine sık sık bu yazar. **Bostancı, Maltepe, Kartal ve Pendik** hep bu yol üstünde.',40.94,29.15,34,'Kocaeli','E-5’te doğuya',yol='e5',goster='bostanci sabiha',yaz='KOCAELİ →@29.22,40.99'),
+  M('**Nereye?** Eski şehrin ortasındaki büyük meydana. Eski şehir haritadaki turuncu alan: üç yanı su, batısı **sur**; bugünkü **Fatih ilçesi**. E-5’ten **Topkapı’da** ayrılır, Vatan ya da Millet Caddesi’nden üç kilometre inersin. Sultanahmet’e de bu tabelayla gidilir.',41.0165,28.9450,9,'Aksaray','eski şehrin ortası',yol='e5',alan='yarimada',sur=1,sec='aksaray',goster='k_top eminonu sultanahmet',semt=0),
+  M('**Nereye?** Üsküdar ile Kadıköy arasındaki iskeleye. Arabalar buradan **vapura biner**, karşıya, Sirkeci’ye geçer. E-5’te batıya giderken bu adı görürsen yol denize iniyor demektir.',41.005,29.025,9,'Harem','Anadolu’da sahil',yol='e5',sec='harem',goster='kadikoy uskudar',semt=0),
+  M('**Nereye?** Boğaz’ın Avrupa kıyısındaki en kuzey ilçeye; Levent’ten on kilometre yukarıda. **Maslak’a ve İstinye’ye** giden de bu yazıyı izler, çünkü ikisi yolun üstünde.',41.125,29.04,20,'Sarıyer','kuzeye',yol='tem',sec='sariyer',goster='levent maslak istinyepark',semt=0),b='Tabelalarda en çok bunlar tekrarlanır. Gideceğin yer yazmıyorsa bunlardan biri yazar.'),
  tan('Doğu mu, batı mı?',
-  ('**Zincirlikuyu’dasın**, Avrupa yakasında. Kadıköy’e gideceksin.',dict(M('',41.03,29.02,16,yol='e5',goster='levent kadikoy')['a']),['Ankara','Edirne','Aksaray'],'Kadıköy karşıda, doğuda. **Ankara** yazan şerit köprüye çıkar.',['','Edirne batıya, Mecidiyeköy’e gider.','Aksaray eski şehir; o da batıda.']),
-  ('**Kozyatağı’ndasın**, Anadolu yakasında. Beşiktaş’a gideceksin.',dict(M('',41.01,29.05,20,yol='e5 tem',goster='besiktas bostanci')['a']),['Edirne','Ankara','Kocaeli'],'Beşiktaş batıda. Anadolu’da **Edirne** ve köprü adları aynı yönü gösterir.',['','Ankara seni şehirden çıkarır.','Kocaeli de doğu.']),
-  ('**Bakırköy’desin**. Taksim’e gideceksin. İkisi de Avrupa yakasında.',dict(M('',41.02,28.92,22,yol='e5',goster='bakirkoy taksim')['a']),['Ankara','Edirne','Tekirdağ'],'Taksim, Bakırköy’ün doğusunda. Karşıya geçmeyeceksin, ama **aynı yöne** gidiyorsun: Ankara. Köprüden önce çıkarsın.',['','Edirne seni havalimanına ve Avcılar’a götürür.','Tekirdağ da batıda.'])),
+  ('**Zincirlikuyu’dasın**, Avrupa yakasında. Kadıköy’e gideceksin.',dict(M('',41.035,29.02,19,yol='e5',sec='k_zin',goster='kadikoy',semt=0)['a']),['Ankara','Edirne','Aksaray'],'Kadıköy karşıda, doğuda. **Ankara** yazan şerit köprüye çıkar.',['','Edirne batıya, Mecidiyeköy’e gider.','Aksaray eski şehir; o da batıda.']),
+  ('**Kozyatağı’ndasın**, Anadolu yakasında. Beşiktaş’a gideceksin.',dict(M('',41.01,29.05,20,yol='e5 tem',sec='k_koz',goster='besiktas',semt=0)['a']),['Edirne','Ankara','Kocaeli'],'Beşiktaş batıda. Anadolu’da **Edirne** ve köprü adları aynı yönü gösterir.',['','Ankara seni şehirden çıkarır.','Kocaeli de doğu.']),
+  ('**Bakırköy’desin**. Taksim’e gideceksin. İkisi de Avrupa yakasında.',dict(M('',41.02,28.92,22,yol='e5',sec='bakirkoy',goster='taksim',semt=0)['a']),['Ankara','Edirne','Tekirdağ'],'Taksim, Bakırköy’ün doğusunda. Karşıya geçmeyeceksin, ama **aynı yöne** gidiyorsun: Ankara. Köprüden önce çıkarsın.',['','Edirne seni havalimanına ve Avcılar’a götürür.','Tekirdağ da batıda.'])),
  koy('Tabelanın gösterdiği uç',41.03,28.98,60,9,dict(yer='sabiha',b='Tabela: **Kocaeli, Ankara**. Bu yönün en ucundaki havalimanını işaretle.',ex='Doğu ucu: Sabiha Gökçen.'),dict(yer='beylikduzu',b='Tabela: **Avcılar, Tekirdağ, Edirne**. Bu yönün en ucundaki ilçeyi işaretle.',ex='Batı ucu: Beylikdüzü.'),dict(yer='maslak',tol=5,b='Tabela: **Sarıyer**. Levent’in kuzeyindeki iş merkezini işaretle.',ex='Kuzey: Maslak.'),yol='e5 tem'),
  S('Avrupa’da E-5’tesin, hedef Mecidiyeköy. Tabelada Mecidiyeköy yazmıyor; “Okmeydanı, 1. köprü, Ankara” yazıyor. Batıdan geliyorsun.',['Bu şeritte kalırım','Çıkıp sorarım','Geri dönerim'],'Mecidiyeköy, Okmeydanı ile köprünün **arasında**. Tabela her yeri yazamaz; sen hedefin hangi iki ad arasında kaldığını bil.'),tag='Yap')
 
@@ -180,29 +184,41 @@ serit=D('serit','Çıkışa iki bin metre',7,
   ('Levent’e gideceksin. **Orta şerittesin**, 1000 metre kaldı.',dict(m=dict(YOL,ser=0),a=lev(320,90,'↑ Ankara\n→ Levent',w=220,h=110,f=22,dir=2)),['Şimdi sağa geçerim','Son anda geçerim','Ortada beklerim'],'Bir şerit için kırk saniye bol. Son 200 metrede geçmek hem tehlikeli, hem çoğu yerde **düz çizgiyle** yasak.',['','Son anda yer bulamazsın, bulursan arkandaki fren yapar.','Ortası düz gider: köprüye.']),
   ('Yolun üstünde iki tabela var. **İstinye’ye** gidiyorsun; ikisinde de İstinye yazmıyor.',dict(m=YOL,a=lev(140,85,f'{K2}\nAnkara',w=240,h=125,no='O-2',ok1='asagi',f=19),b=lev(370,85,'Levent\nSarıyer','beyaz',w=180,h=125,ok1='sag',f=20)),['Levent, Sarıyer','Köprü, Ankara','İkisinin ortası'],'İstinye, Levent ile **Sarıyer arasında**. Aradığın ad yoksa onun yolundaki adı seç.',['','Karşıya geçersin; İstinye Avrupa’da.','Ortada tabela yok, beton var.']),
   ('Çıkış tabelasını gördüğünde **çizgi düz** olmuş, sen hâlâ yan şerittesin.',dict(m=dict(YOL,ser=0),a=lev(365,85,'Beşiktaş','beyaz',w=170,h=95,ok1='sag',f=22)),['Düz devam ederim','Çizgiyi kesip girerim','Durup beklerim'],'Kaçırılan bir çıkışın bedeli on dakika. Düz çizgiyi kesmenin bedeli bilinmez. **Geçti, bitti.**',['','Yandaki araç seni beklemiyor.','Otoyolda durulmaz.'])),
- sur('Levent','levent','alt_w','İlk sürüş, acelesi yok. **Altunizade’desin**, Anadolu yakasında. Tabela yaklaşınca durup okuyabilirsin. Altından geçmek istediğin tabelaya **dokun**.','Üç ayrım: köprü, düz, Levent. Hedefin adı ancak **son iki** tabelada yazıyordu; ilkinde yalnız yönü izledin.'),
+ dict(t='anlat',h='Kenardaki büyük levha',bicim='adim',giris=1,beats=[
+  dict(b='Gerçek bir levha. Yeri: Basın Ekspres, yani TEM’den E-5’e **güneye** inen yol. Üç hedef aynı levhada; sırayla oku.',g='tab-basin',z=[0.46,0.5,1.5]),
+  dict(b='Kalın çizgi **üstünde gittiğin yol**. Tepesindeki adlar düz gidince varacağın yerler: Atatürk Havalimanı ve Bakırköy.',g='tab-basin',z=[0.46,0.52,1.75],m=[[0.375,0.5,'']],t='Kalın çizgi'),
+  dict(b='Çizgiden sağa ayrılan her kol bir çıkış. **En alttaki kol ilk çıkıştır**: Halkalı. Onu geçersen sıradaki kol gelir.',g='tab-basin',z=[0.46,0.52,1.75],m=[[0.41,0.64,'']],t='En alttaki kol'),
+  dict(b='İkinci çıkış: Güneşli ve Yenibosna. Adlar **beyaz** kutuda, çünkü ikisi de semt; çıkınca şehir içi yola girersin.',g='tab-basin',z=[0.46,0.52,1.75],m=[[0.42,0.49,'']],t='Üstteki kol'),
+  dict(b='Sağ alttaki sayı **ilk çıkışa kalan yol**: 800 metre. Saatte 90 kilometreyle yaklaşık yarım dakika.',g='tab-basin',z=[0.46,0.52,1.75],m=[[0.545,0.71,'']],t='800 m')]),
+ dict(t='anlat',h='Ok aşağı bakıyor, ben nereye gidiyorum?',bicim='soru',giris=1,beats=[
+  T('Yolun üstündeki tabelalarda oklar kafa karıştırır. Sürmeden önce dört sorunun cevabına bak.',m=YOL),
+  dict(T('Hayır. Ok yalnız **altındaki şeridi** gösterir: “Bu şeritte kal, dümdüz git.” Geri dönmek ya da yokuş inmek demek değil.',yeni=1,m=YOL,a=lev(240,80,'Levent\nEdirne',w=230,h=125,no='O-1',ok1='asagi',f=21),o=ok(240,170,240,235)),t='Aşağı ok aşağı mı götürür?'),
+  dict(M('Tabeladaki ok haritayı bilmez. Haritada yukarı **kuzeydir**; tabelada aşağı ok ise **şeridindir**. Altunizade’den Levent’e giderken haritada yukarı çıkarsın, ama yol boyunca tabelalar aşağı oklu olur, çünkü hep şeridinde kalırsın.',41.05,29.03,15,yol='e5',goster='k_alt levent',semt=0,)|dict(yeni=1),t='Levent haritada yukarıda. Ok niye aşağı?'),
+  dict(T('Yan yatan ok **ayrıl** demek. Bu tabelanın altındaki şerit birazdan ana yoldan kopar. Levent’e çıkış böyle gelir.',yeni=1,m=YOL,a=lev(140,85,'Mecidiyeköy\nEdirne',w=235,h=125,no='O-1',ok1='asagi',f=19),b=lev(370,85,'Levent\nSarıyer','beyaz',w=180,h=125,ok1='sag',f=20)),t='Ok yana yatıksa?'),
+  dict(T('O zaman iki tabela da ayrılmadan ilerleyen şeritleri gösterir. Hedefin hangisinde yazıyorsa **onun altındaki şeride** geçersin; yol ileride kendiliğinden ikiye bölünür.',yeni=1,m=YOL,a=lev(130,85,'Kadıköy','mavi',w=200,h=110,no='D-100',ok1='asagi',f=21),b=lev(350,85,'Ankara',w=200,h=110,no='O-4',ok1='asagi',f=21)),t='İki tabelanın oku da aşağı bakıyorsa?')]),
+ sur('Levent','levent','alt_w','İlk sürüş, acelesi yok. **Altunizade’desin**, Anadolu yakasında; Levent karşıda, kuzeyde. Doğru tabelaya **dokun**; takılırsan sağ üstteki **haritaya** bas.','Köprüyü geçtin, düz gittin, Levent çıkışından ayrıldın. İlk tabelada Levent yazmıyordu; orada yalnız **yönü** izledin.'),
  S('90 km/s hızla giderken 500 metre levhasını gördün. Kabaca kaç saniyen var?',['20 saniye','5 saniye','60 saniye'],'90 km/s saniyede 25 metre demek. 500 bölü 25: **20 saniye**. 1000 metre levhası bunun iki katını verir; ona güven.'),tag='Yap')
 
 # ═════════ 2. Yola çık
 omurga=D('omurga','Kavşakları sıraya diz',8,
- dict(t='isyol',h='E-5, batıdan doğuya',b='Navigasyonsuz sürücü bütün yolları bilmez. İki ana yolun **kavşaklarını sırayla** bilir. İlki E-5.',arac='araba',km=9,ileri='Sonraki kavşak',semt=9,yolk='e5',
+ dict(t='isyol',h='E-5, batıdan doğuya',b='Navigasyonsuz sürücü bütün yolları bilmez. İki ana yolun **kavşaklarını sırayla** bilir. İlki E-5.',arac='araba',km=9,ileri='Sonraki kavşak',yolk='e5',
   yol=cizgi((40.9890,28.7900),(40.9800,29.0980)),
-  dur=[dict(yer='k_cob',b='Buradan doğuya bakıyorsun; tabelada **Ankara**. Kuzeye giden Basın Ekspres burada ayrılır.',sag='Yeşilköy, eski havalimanı'),
-   dict(yer='k_top',b='Eski şehrin kapısı. **Aksaray** yazan çıkış surların içine iner. Yol numarası D-100’den O-1’e döner.',sag='Aksaray, Avrasya Tüneli'),
-   dict(yer='k_hal',b='Kısa bir köprü. Yeni gelenler “Boğaz’ı geçtim” sanır. Değil: burası **Haliç**, hâlâ Avrupa’dasın.',sag='Eyüpsultan, Eminönü'),
-   dict(yer='k_okm',b='Sağa ayrılan **O-2** yolu kuzeye, Hasdal’a çıkar. İstanbul Havalimanı’na giden buradan sapar.'),
-   dict(yer='k_zin',b='**Köprüden önce son çıkış.** Kuzeyi Levent, güneyi Beşiktaş. Karşıya geçmeyeceksen burada mutlaka çık.',sag='Beşiktaş'),
-   dict(yer='k_alt',b='1. köprüyü geçtin. Anadolu’nun ilk büyük kavşağı: Üsküdar ve Çamlıca. Köprünün kulesi **arkanda** kaldı.',sag='Üsküdar'),
-   dict(yer='k_uzu',b='Köprüden inen yol, Anadolu’nun E-5’iyle birleşir. **Kadıköy, Akasya ve tünel** çıkışları arka arkaya gelir; sağda kal.',sag='Akasya AVM, Kadıköy'),
-   dict(yer='k_koz',b='Kuzeye dönersen Ataşehir ve TEM. Düz gidersen Bostancı, Kartal, Pendik.')]),
- dict(t='isyol',h='TEM, batıdan doğuya',b='İkinci omurga: O-2. Daha az kavşak, daha hızlı yol, **daha pahalı yanlış**: çıkışların arası uzun.',arac='araba',km=11,ileri='Sonraki kavşak',semt=9,yolk='tem',
+  dur=[dict(yer='k_cob',tb='cob_e',ner='Eski Atatürk Havalimanı’nın hemen kuzeyi. Bir yanında **Yenibosna**, öte yanında **Yeşilköy**; Bakırköy 4 kilometre güneydoğuda.',b='Burada iki büyük yol kesişir: üstünde gittiğin E-5 ve kuzeye, TEM’e çıkan **Basın Ekspres** (tabelada O-7). Düz gidersen Ankara yönü, yani şehrin içi.',sag='Yeşilköy, eski havalimanı'),
+   dict(yer='k_top',tb='top_e',ner='Eski şehrin surlarının dibi. Batısı **Zeytinburnu**, doğusu **Fatih**. Topkapı **Sarayı** burada değil; o 6 kilometre ötede, denizin kıyısında.',b='**Aksaray** yazan çıkış seni surdan içeri sokar. Yolun numarası buradan sonra D-100 değil **O-1** olur.',sag='Aksaray, Avrasya Tüneli'),
+   dict(yer='k_hal',tb='hal_e',ner='Eski şehir ile Beyoğlu’nun arasındaki dar su. Güney ucunda **Ayvansaray**, kuzey ucunda Hasköy sırtları.',b='Kısa bir köprü. Yeni gelenler “Boğaz’ı geçtim” sanır. Değil: burası **Haliç**, hâlâ Avrupa’dasın.',sag='Eyüpsultan, Eminönü'),
+   dict(yer='k_okm',tb='okm_e',ner='Haliç ile Mecidiyeköy’ün ortası; **Şişli ve Kâğıthane** sınırı.',b='Sağa ayrılan **O-2** yolu kuzeye, TEM üstündeki Hasdal kavşağına çıkar. İstanbul Havalimanı’na giden buradan sapar.'),
+   dict(yer='k_zin',tb='zin_e',ner='**Mecidiyeköy ile Levent’in arası**. Kuzeye giden cadde Büyükdere, güneye inen Barbaros Bulvarı.',b='**Köprüden önce son çıkış.** Karşıya geçmeyeceksen burada mutlaka çık.',sag='Beşiktaş'),
+   dict(yer='k_alt',tb='alt_e',ner='Anadolu yakası, **Üsküdar’ın üstündeki tepe**. Çamlıca tepesi hemen doğusunda.',b='1. köprüyü geçtin; bu, Anadolu’nun ilk büyük kavşağı. Köprünün kulesi **arkanda** kaldı.',sag='Üsküdar'),
+   dict(yer='k_uzu',tb='uzu_s',ner='**Kadıköy’ün 3 kilometre kuzeydoğusu**; Acıbadem ile Fikirtepe’nin arası.',b='Köprüden inen yol, Anadolu’nun E-5’iyle burada birleşir. **Kadıköy, Akasya ve tünel** çıkışları arka arkaya gelir; sağda kal.',sag='Akasya AVM, Kadıköy'),
+   dict(yer='k_koz',tb='koz_e',ner='**Bostancı’nın 3 kilometre kuzeyi**, Ataşehir’in güney ucu.',b='Kuzeye dönersen Ataşehir ve TEM. Düz gidersen Bostancı, Kartal, Pendik.')]),
+ dict(t='isyol',h='TEM, batıdan doğuya',b='İkinci omurga: O-2. Daha az kavşak, daha hızlı yol, **daha pahalı yanlış**: çıkışların arası uzun.',arac='araba',km=11,ileri='Sonraki kavşak',yolk='tem',
   yol=cizgi((41.0610,28.7900),(40.9975,29.1250)),
-  dur=[dict(yer='k_mah',b='Batının düğümü. Burada **dört yön** var: Edirne, Ankara, havalimanı ve Bakırköy. Tabelayı iki kez oku.'),
-   dict(yer='k_has',b='Havalimanı yolu D-020 burada bağlanır. Okmeydanı kestirmesi de buradan **E-5’e** iner.'),
-   dict(yer='k_sey',b='Stat, Vadistanbul ve hemen ardından Levent. **2. köprüden önce son çıkış.** Beşiktaş’a, Maslak’a gidecek olan burada iner.'),
-   dict(yer='k_kav',b='2. köprüyü geçtin. İlk çıkış **Kavacık**: Beykoz ve sahil. Köprüyü yanlışlıkla geçen de buradan döner.'),
-   dict(yer='k_umr',b='Üsküdar, Çamlıca ve **Şile** yolu burada ayrılır.'),
-   dict(yer='k_ana',b='Yol ikiye ayrılır. Düz: Ankara ve **Sabiha Gökçen**. Sağ: Ataşehir, Kozyatağı, **Kadıköy**.')]),
+  dur=[dict(yer='k_mah',tb='mah_n',tbt='Basın Ekspres’ten gelirken göreceğin tabela',ner='Çobançeşme’nin 8 kilometre kuzeyi. Güneyinde **Güneşli ve Bağcılar**, kuzeyinde **İkitelli ve Başakşehir**.',b='TEM ile Basın Ekspres burada kesişir. **Dört yön** var: Edirne, Ankara, havalimanı ve Bakırköy. Tabelayı iki kez oku.'),
+   dict(yer='k_has',tb='has_e',ner='**Kâğıthane ile Kemerburgaz’ın arası**; binaların bitip ormanın başladığı yer.',b='İstanbul Havalimanı yolu D-020 burada bağlanır. Okmeydanı kestirmesi de buradan **E-5’e** iner.'),
+   dict(yer='k_sey',tb='sey_e',ner='**Levent’in 3 kilometre kuzeybatısı**. Galatasaray’ın stadı yolun kenarında.',b='**2. köprüden önce son çıkış.** Levent’e, Maslak’a, Beşiktaş’a gidecek olan burada iner.'),
+   dict(yer='k_kav',tb='kav_e',ner='Anadolu yakası, 2. köprünün hemen ucu; **Beykoz ilçesinin** güneyi.',b='Köprüden sonraki ilk çıkış: Beykoz ve sahil. Köprüyü yanlışlıkla geçen de buradan döner.'),
+   dict(yer='k_umr',tb='umr_e',ner='Üsküdar’ın 9 kilometre doğusu; **Çamlıca’nın arka tarafı**.',b='Üsküdar, Çamlıca ve Karadeniz kıyısındaki **Şile’nin** yolu burada ayrılır.'),
+   dict(yer='k_ana',tb='ana_e',ner='**Ataşehir’in doğu kenarı**; Kozyatağı 3 kilometre güneybatıda.',b='Yol ikiye ayrılır. Düz: Ankara ve **Sabiha Gökçen**. Sağ: Ataşehir, Kozyatağı, **Kadıköy**.')]),
  gez('İki omurgayı bağlayanlar','E-5 ile TEM yan yana gider. Birinden ötekine yalnız **birkaç yerden** geçilir. Dört bağlantıyı bul.',41.04,28.97,40,'k_cob k_mah k_okm k_has k_zin k_sey k_koz k_ana',
   [('E-5’te Bakırköy’desin, TEM’e çıkman gerek. **En yakın** bağlantının E-5’teki kavşağı?','k_cob','Çobançeşme’den Basın Ekspres’e, Mahmutbey’de TEM’e.','Batıdaki ilk kavşak.'),
    ('E-5’te Haliç’i geçtin. TEM’e ve havalimanına çıkan **kestirme** nerede ayrılır?','k_okm','Okmeydanı’ndan Hasdal’a.','Haliç Köprüsü’nden hemen sonra.'),
@@ -374,5 +390,5 @@ for u in UN:
       if 'not_' in s: s['not']=s.pop('not_')
       for b in s.get('beats',[]):
         if b.get('g') is None: b.pop('g',None)
-yaz(ID,UN,**{k:v for k,v in UST.items() if k!='id'},harita=HR,semtler=SM,yerler=yerler,ag=AG,yolag=dict(dugum=dugum),
+yaz(ID,UN,**{k:v for k,v in UST.items() if k!='id'},harita=HR,semtler=SM,semt2=SM2,yerler=yerler,ag=AG,yolag=dict(dugum=dugum,hk={k:[round(z) for z in P(*v)] for k,v in HK.items()},asya='akasya sabiha uskudar kadikoy'.split()),
  review=[dict(k='Yeşil tabela',v='Otoyol. Geri dönüş yok, sonraki çıkışa kadar gidilir.'),dict(k='Mavi tabela',v='Devlet yolu; D harfiyle başlar. D-100, yani E-5.'),dict(k='Beyaz tabela',v='Şehir içi. Kaybolunca üstünde “Çevreyolu” yazısını ara.'),dict(k='Tabelada Ankara',v='Doğu yönü. Avrupa’da görürsen düz gidince köprüye çıkarsın.'),dict(k='Tabelada Edirne',v='Batı yönü.'),dict(k='O-1 ve O-2',v='O-1: 1. çevreyolu, 1. köprü. O-2: 2. çevreyolu, 2. köprü, TEM.'),dict(k='1. köprünün tabeladaki adı',v='15 Temmuz Şehitler Köprüsü.'),dict(k='Köprüden önce son çıkışlar',v='E-5’te Zincirlikuyu, TEM’de Seyrantepe–Levent.'),dict(k='Çıkışı kaçırınca',v='Geri gitme. İlk çıkış, beyaz tabelada Çevreyolu, ters yönün adı.'),dict(k='Yol kâğıdının beş satırı',v='Yön, yol ve köprü, bir önceki ad, çıkış, geçtin işareti.'),dict(k='Kapı numaraları',v='Sokağın başından bakınca tek solda, çift sağda. Baş, caddeye bağlanan uçtur.'),dict(k='Metroda yön',v='Panoda hattın son durağı yazar.')])

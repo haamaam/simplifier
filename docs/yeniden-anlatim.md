@@ -87,6 +87,10 @@ Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
 **Yerleşim**
 - Etiket resmin dışına taşmaz, başka etiketin üstüne binmez.
 - Fotoğrafın yanındaki cümle fotoğrafta **görülenle** çelişmez; yerleştirdikten sonra bir kez daha bakılır. (Çömelen işçiye “eğilmeden çalışıyor” yazılmıştı.)
+- **Harita sayfası** (not #15): cümlede adı geçen her yer haritada işaretli; “buradasın” denen nokta işaretli; çevresinde tanınan komşu adlar ve yol adları görünür. “Eski şehir”, “surların içi” gibi bir ad ilk geçtiğinde **nerede olduğu** söylenir ve alan boyanır.
+- Bir yerin fotoğrafı **o yerin** fotoğrafıdır; tabela fotoğrafı varsa cümledeki yazı tabelada okunur. Komşu yolun tabelası konmaz.
+- Geçmişi anlatan haritada bugünün yolları görünmez (`eski=1`).
+- Araç kullandıran sayfada nerede olduğunu gösteren küçük harita ve isteyince açılan ipucu bulunur.
 - `tani`, `ttsera` gibi sahne sahne ilerleyen adımlarda önceki sahnenin çizimi silinir (`yeni:1`).
 - Etiket kendi nesnesine, başka bir nesneden daha yakın durur. (Jüpiter yazısı Mars'ın yanına düşmüştü.)
 - Simge ile adı satır sonunda birbirinden kopmaz (`white-space:nowrap`).

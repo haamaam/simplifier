@@ -153,3 +153,10 @@ Y={
 'heybeliada':('Heybeliada','Adalar','k',40.8774,29.0993,'çam ve koy','İskelede Deniz Lisesi’nin binası, arkada **çam ormanı** ve yüzülen koylar.','Vapurun üçüncü adası.'),
 }
 SEMT=['Taksim','Kasımpaşa','Tophane','Fındıklı','Kabataş','Maçka','Osmanbey','Kurtuluş','Feriköy','Okmeydanı','Gayrettepe','Zincirlikuyu','Etiler','4. Levent','Kuruçeşme','Baltalimanı','İstinye','Yeniköy','Tarabya','Büyükdere','Rumelikavağı','Hasköy','Sütlüce','Alibeyköy','Aksaray','Kumkapı','Yedikule','Cağaloğlu','Tahtakale','Cibali','Merter','İncirli','Şirinevler','Yenibosna','Sefaköy','İkitelli','Mahmutbey','Halkalı','Avcılar','Esenyurt','Esenler','Bağcılar','Bayrampaşa','Gaziosmanpaşa','Salacak','Kandilli','Vaniköy','Çubuklu','Paşabahçe','Beykoz','Altunizade','Bağlarbaşı','Acıbadem','Koşuyolu','Hasanpaşa','Fikirtepe','Göztepe','Erenköy','Selamiçeşme','Çiftehavuzlar','Şaşkınbakkal','Kozyatağı','İçerenköy','Kalamış','Küçükyalı','Maltepe','Kartal','Pendik','Tuzla','Kurtköy','Ümraniye','Çekmeköy','Kavacık','Göktürk','Harbiye','Kızıltoprak','Şişhane','Unkapanı','Samatya','Kısıklı','Ünalan']
+def harita(kok):
+  """Harita verisi: temel çizgiler + ayrıntı katmanı (istanbul_yollar.py). Dönen: (harita, semtler, semt2)"""
+  import json
+  H=json.load(open(f'{kok}/uret/veri/istanbul-harita.json',encoding='utf-8'));E=json.load(open(f'{kok}/uret/veri/istanbul-yollar.json',encoding='utf-8'));S=H.pop('semtler')
+  for k,L in E['ek'].items():H['yol'][k]=H['yol'][k]+L
+  H['ana']=E['ana'];H['ara']=E['ara'];H['ad']=E['ad']
+  return H,S,E['semt2']
