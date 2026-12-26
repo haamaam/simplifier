@@ -51,6 +51,8 @@ Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mod
 ### 26 Aralık 2026
 İstanbul kültürü (`istanbul-kulturu`, 22 ders, src/mods/istanbul.js, courses/uret/istanbul_yerler.py): gerçek harita (OpenStreetMap, ODbL; `veri/istanbul-harita.json`), gezme, iğne batırma, vapur ve metro turu, yol kurma, semt süzme, gün planlama.
 
+Navigasyonsuz İstanbul (`navigasyonsuz-istanbul`, 15 ders, src/mods/tabela.js, courses/uret/istanbul_tabela.py): 58 kavşaklık yönlü ağ, tabela metinleri OpenStreetMap `destination` etiketlerinden, renk ve mesafe kuralları KGM'nin erişme kontrollü yol standardından. `tbsur` (sürüş, ara yoldan dönüş), `tbsokak` (kapı numarası). `TBSUR=1 node scripts/validate.mjs` her görevin en kısa yolunu yazar.
+
 ## Anlatım biçimi (kullanıcı, 26 Aralık: “hep 1-2-3 sayfa yan yana, tek düze”)
 Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
 - Neden–sonuç zinciri, kısa: sayfa sayfa `anlat` (en çok 6 sayfa).

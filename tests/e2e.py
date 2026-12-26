@@ -88,7 +88,7 @@ def answer(pg, s):
     elif t == 'gok':
         if s.get('hedef'): pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         click('#main')
-    elif t == 'anlat' and s.get('bicim') or t in ('sohbet', 'isgez', 'iskoy', 'isyol', 'iskat', 'isgit', 'issuz', 'isgun'):
+    elif t == 'anlat' and s.get('bicim') or t in ('sohbet', 'isgez', 'iskoy', 'isyol', 'iskat', 'isgit', 'issuz', 'isgun', 'tbsur', 'tbsokak'):
         if s.get('bicim') != 'oku': pg.evaluate('()=>{const c=window.__simp.cur;c.L.steps[c.q[c.pos]]._auto()}')
         click('#main')
     elif t == 'anlat':
