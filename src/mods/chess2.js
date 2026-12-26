@@ -2,7 +2,8 @@
      chgame  play the computer from s.fen (default the start). s.sen 'w'|'b', s.sev 1 (weak) | 2 | 3, s.hedef 'mat' or
              'terfi' (pawn battle: first to queen safely). The coach stops a move that loses two pawns or more and shows
              the reply that punishes it; s.koc:0 turns it off.
-     chtara  tap every piece of side s.kim ('b'|'w') that can be taken for nothing; s.tur = [fen, …], answers computed
+     chtara  tap every piece of side s.kim ('b'|'w') that can be taken for nothing; s.tur = [fen, …], answers computed;
+             s.evim 1 = the scanned side is the learner's own (board not turned)
    stage actor tahta: a board. n fen, hl 'e4 d5' squares, ok 'e2e4 g1f3' arrows, kot 'f7' red squares               */
 /*CH2CORE*/
 const CGV={p:100,n:310,b:325,r:500,q:930,k:0};
@@ -36,7 +37,7 @@ R.chgame=function(s){const sid=++CHSID,ben=(s.sen||'w')==='w',R0=rng((s.seed||3)
   $('cb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||lock)return;const i=+b.dataset.i,L=legal(P);if(sel>=0){const m=L.find(x=>x.f===sel&&x.t===i);if(m){sel=-1;return dene(m);}}sel=own(P.b[i],ben)&&sel!==i?i:-1;ciz({dots:sel<0?[]:L.filter(x=>x.f===sel).map(x=>x.t)});});
   const bas=()=>{P=fenP(s.fen||'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');Hs={};say=0;last=null;sel=-1;uyari=0;ciz();msg(ben?'Beyazsın.':'Siyahsın.');if(P.w===ben)sira();else rakip();};
   s._auto=()=>{son(true,'Tamam','');};bas();};
-R.chtara=function(s){s._bit=0;let i=0,yan=0;const show=()=>{const P=fenP(s.tur[i]),w=(s.kim||'b')==='w',an=cgBedava(P,w),bul=[];let bad=[];stage.innerHTML=`<p class="kicker">${i+1} / ${s.tur.length}</p>`+ktBasla(s)+boardUI('cb',w)+`<p class="cmsg" id="cm">${an.length===1?'Bir taş arıyorsun.':an.length+' taş arıyorsun.'}</p>`;const ciz=()=>boardDraw('cb',P,{hl:bul,bad});ciz();
+R.chtara=function(s){s._bit=0;let i=0,yan=0;const show=()=>{const P=fenP(s.tur[i]),w=(s.kim||'b')==='w',an=cgBedava(P,w),bul=[];let bad=[];stage.innerHTML=`<p class="kicker">${i+1} / ${s.tur.length}</p>`+ktBasla(s)+boardUI('cb',w&&!s.evim)+`<p class="cmsg" id="cm">${an.length===1?'Bir taş arıyorsun.':an.length+' taş arıyorsun.'}</p>`;const ciz=()=>boardDraw('cb',P,{hl:bul,bad});ciz();
     const tap=k=>{const p=P.b[k];bad=[];if(!own(p,w))return;if(an.includes(k)){if(!bul.includes(k))bul.push(k);if(SOUND&&A())tok();ciz();if(bul.length===an.length){const son=i===s.tur.length-1,t=an.map(q=>chAd(P.b[q])+' '+sqN(q)).join(', ')+': bedava';if(son)ktBit(s,yan<3,t,'');else{ding(1);bar({fb:{ok:true,t,x:''},main:{l:'Sıradaki',on:()=>{i++;show();}}});}}return;}
       yan++;bad=[k];buzz();ciz();$('cm').innerHTML=attacked(P.b,k,!w)?`${chAd(p)} ${sqN(k)} tehdit altında ama <b>korunuyor</b>: alan taş geri alınır.`:`${chAd(p)} ${sqN(k)} karesine bakan bir ${w?'siyah':'beyaz'} taş yok.`;};
     $('cb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(b&&bul.length<an.length)tap(+b.dataset.i);});bar({main:{l:'Taşlara dokun',dis:true,on:()=>{}}});s._hep=()=>an.forEach(tap);};

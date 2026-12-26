@@ -55,6 +55,7 @@ Navigasyonsuz İstanbul (`navigasyonsuz-istanbul`, 15 ders, src/mods/tabela.js, 
 
 ### Üçüncü seçim (27 Ara 2026)
 Yeni, hepsi ayrıntılı: Türkiye'yi tanı → Osmanlı'nın son yüzyılı → Balık tutmak → Birinci Dünya Savaşı ve Çanakkale → Gitar → Dünya haritası → İkinci Dünya Savaşı → Arıcılık.
+Derinleşenler: Satranç (7 → 19 ders, courses/uret/satranc_ek.py; bulmacalar tests/chess_check.py ve uygulamanın kendi motoruyla denendi).
 Bitti: Türkiye'yi tanı (`turkiyeyi-tani`, 22 ders, src/mods/cografya.js, courses/uret/turkiye_yerler.py; harita verisi `cografya_veri.py` ile Natural Earth + OpenStreetMap + SRTM'den üretilir, aynı motor başka ülke ve dünya haritalarını da taşır: `C.harita.pro`).
 Aralarda kısa kalan kurslar derinleşir: Satranç, Soğuk Savaş, Para, Roma, Elektrik, Gökyüzü, Direksiyon, Büyük Buhran, Kara Veba, İstanbul 1453, Film, Mimari, Yelkenli, Tavla, Darbuka, Piyano, DJ, Parfüm, Ev tamiri, Araba bakımı ve ötekiler. Derinleştirmek yeni bilgi ve alıştırma demektir, cümle uzatmak değil.
 Olduğu gibi kalanlar: Sudoku, Dama, Rubik küp, Nefes, Ritim, Yunan alfabesi, Fotoğraf.
