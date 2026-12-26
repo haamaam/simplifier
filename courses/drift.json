@@ -405,7 +405,8 @@
            "w": 5,
            "t": "gidiş"
           }
-         }
+         },
+         "t": "Düz gidiş"
         },
         {
          "b": "Arka sağa kaydı, burun sola döndü. Ama araba hâlâ **eski yönüne** gidiyor. Aradaki bu açıya **drift açısı** denir.",
@@ -420,11 +421,12 @@
            "x2": 270,
            "y2": 62,
            "c": "#fff",
-           "tx": 20,
-           "ty": -12,
+           "tx": -62,
+           "ty": -22,
            "t": "burnun baktığı yön"
           }
-         }
+         },
+         "t": "Arka kaydı"
         },
         {
          "b": "Ön tekerlekleri gidiş yönüne çevir: burun sola döndüyse direksiyonu **sağa**. Ön lastikler yeniden tutunur ve burnu geri çeker.",
@@ -432,7 +434,8 @@
           "a": {
            "fw": 32
           }
-         }
+         },
+         "t": "Karşı direksiyon"
         },
         {
          "b": "Araba doğrulurken en çok unutulan adım: **direksiyonu ortaya geri getir**. Hâlâ sağa çevriliyse araba bu kez sağa savrulur.",
@@ -451,7 +454,8 @@
            "z1": 17,
            "c": "#ffd86b"
           }
-         }
+         },
+         "t": "Direksiyonu ortala"
         },
         {
          "b": "Buzlu yol kazalarının çoğu ilk kaymada değil, bu **ikinci savrulmada** olur. İlkini yakalayıp sevinen sürücü direksiyonu geç toplar.",
@@ -467,9 +471,11 @@
            "t": "geç toplandı: öbür yana savruldu",
            "c": "#ff9a85"
           }
-         }
+         },
+         "t": "İkinci savrulma"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "drift",
@@ -647,7 +653,8 @@
            "ty": 40,
            "t": "arka savrulur"
           }
-         }
+         },
+         "t": "El freni"
         },
         {
          "b": "Güç hangi tekerlekte? **Arkadan itişli** arabada gaz arkayı döndürür: kayan arkayı gazla kaydırmaya devam edersin.",
@@ -678,7 +685,8 @@
            "c": "#9fe0a8"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Arkadan itişli"
         },
         {
          "b": "**Önden çekişli** arabada gaz önü çeker, araba düzelir. Arka bir an kayar ama tutamazsın. Yoldaki arabaların çoğu böyledir; drift arabaları bu yüzden arkadan itişlidir.",
@@ -699,9 +707,11 @@
            "z1": 16,
            "c": "#ffd86b"
           }
-         }
+         },
+         "t": "Önden çekişli"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "drift",
@@ -909,7 +919,8 @@
        "beats": [
         {
          "b": "1970’lerin Japonya’sı. Gençler gece dağ yollarında (**touge**) yarışıyor. Virajı en hızlı alan değil, en gösterişli kayan konuşulmaya başlıyor.",
-         "g": "dri-dag"
+         "g": "dri-dag",
+         "t": "1970’ler"
         },
         {
          "b": "**Keiichi Tsuchiya** o yollardan çıkıp yarış pilotu oldu, kaymayı yarışa taşıdı. 1987’de çektiği video öyle ünlendi ki “Drift Kralı” diye anıldı; o videonun ardından ehliyeti geçici olarak elinden alındı.",
@@ -918,13 +929,16 @@
           0.5,
           0.6,
           1.5
-         ]
+         ],
+         "t": "1987"
         },
         {
          "b": "1995’te bir çizgi roman, dağ yolunda gece tofu dağıtan bir genci anlattı: “Initial D”. Çizgi roman ve çizgi film, eski ve ucuz arabaları bir kuşağın hayali yaptı.",
-         "g": "dri-ebisu"
+         "g": "dri-ebisu",
+         "t": "1995"
         }
-       ]
+       ],
+       "bicim": "zaman"
       },
       {
        "t": "anlat",
@@ -932,7 +946,8 @@
        "beats": [
         {
          "b": "Drift yarışında **en hızlı kazanmaz**. Hakemler puan verir: çizilen yola ne kadar sadıksın, açın ne kadar büyük, hareketlerin ne kadar akıcı?",
-         "g": "dri-lexus"
+         "g": "dri-lexus",
+         "t": "Ne için puan verilir?"
         },
         {
          "b": "Pistte **dokunma noktaları** vardır: arabanın burnu birinin, arkası ötekinin dibinden geçmeli. Duvara santimle yaklaşan puan toplar.",
@@ -981,7 +996,8 @@
            "z1": 15,
            "c": "#ffd86b"
           }
-         }
+         },
+         "t": "Pistte nereden geçilir?"
         },
         {
          "b": "Finalde ikişer ikişer çıkılır: **tandem**. Öndeki kusursuz bir çizgi çizer, arkadaki ona yapışık kalıp aynısını yapmaya çalışır. Sonra yer değiştirirler.",
@@ -1013,16 +1029,18 @@
            "t": "takipçi"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Final nasıl yapılır?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "anlat",
        "h": "Bir drift arabasında ne farklı?",
        "beats": [
         {
-         "b": "**Kilitli diferansiyel.** Normal arabada iki arka tekerlek ayrı hızda dönebilir; virajda içteki boşa döner, güç kaçar. Driftte ikisi birlikte dönsün istenir.",
+         "b": "Normal arabada iki arka tekerlek ayrı hızda dönebilir; virajda içteki boşa döner, güç kaçar. Driftte ikisi birlikte dönsün istenir.",
          "a": {
           "f": {
            "k": "fon",
@@ -1047,10 +1065,12 @@
            "z1": 16,
            "c": "#fff"
           }
-         }
+         },
+         "t": "Kilitli diferansiyel",
+         "i": "iki teker birlikte"
         },
         {
-         "b": "**Büyük direksiyon açısı.** Karşı direksiyonu daha çok verebilmek için ön tekerlekler normalden fazla döner.",
+         "b": "Karşı direksiyonu daha çok verebilmek için ön tekerlekler normalden fazla döner.",
          "a": {
           "a": {
            "fw": 50,
@@ -1059,10 +1079,12 @@
           "y": {
            "t": "ön tekerlek: normalden çok döner"
           }
-         }
+         },
+         "t": "Büyük direksiyon açısı",
+         "i": "ön tekerler çok döner"
         },
         {
-         "b": "**ESP kapalı.** ESP kaymayı sezer, tek tek tekerleklere fren yapıp gücü keser. Pistte kapatılır. **Yolda asla kapatma**: seni senden hızlı kurtarır.",
+         "b": "ESP kaymayı sezer, tek tek tekerleklere fren yapıp gücü keser. Pistte kapatılır. **Yolda asla kapatma**: seni senden hızlı kurtarır.",
          "a": {
           "a": {
            "fw": 0
@@ -1077,9 +1099,12 @@
            "y": 130,
            "w": 16
           }
-         }
+         },
+         "t": "ESP kapalı",
+         "i": "yalnız pistte"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "anlat",

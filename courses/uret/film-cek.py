@@ -166,8 +166,7 @@ final=D('final','Kendi sahnen',11,
   dict(b='Arkadaşların filmi izledi: “Güzel olmuş.” İşe yarar bir yorum almak istiyorsun.',a=dict(**ODA,a=kisi(120,240,c='#5b6b8c',t='sen'),b=ob('kalabalik',340,240,n=5,w=26),c=ob('balon',340,100,t='Güzel olmuş.')),o=['“Hikâyeyi bana anlatır mısın?”','“En çok hangi planı sevdin?”','“Kaç puan verirsin?”'],ex='Anlattıkları hikâye senin çektiğin değilse **eksik plan** oradadır. Bir de sıkıldıkları anda yüzlerine bak; sormana gerek kalmaz.',no=['','Beğeni öğrenirsin, anlaşılıp anlaşılmadığını değil.','Sayı neyi düzelteceğini söylemez.'])]),
  A('İlk filmin',
   T('Bir oda, bir oyuncu, bir nesne, **on plan**, üç dakika. Söz yok. Önce kâğıda on kutu çiz; çekim ondan sonra bir öğleden sonra sürer.',a=kt(100,120,'1 oda',110,60,'#cfe6f5'),b=kt(225,120,'1 oyuncu',120,60,'#d9f0dd'),c=kt(355,120,'10 plan',120,60,'#f2d9a8')),
-  T('Yarım kalmış uzun bir filmden, bitmiş **bir dakikalık** film yeğdir. Bitirmek ayrı bir beceridir ve yalnız bitirerek öğrenilir.',y=yazi(240,220,'bitmiş 1 dakika > yarım 90 dakika',18,Y))),
- S('Bir sahneni izliyorsun: ışık güzel, oyuncu iyi, müzik etkileyici. Yine de seyirci ne olduğunu anlamıyor. İlk nereye bakarsın?',['Planların sırasına ve eksik bilgiye','Kameranın kalitesine','Renk ayarına'],'Seyirci bilgiyi planların **arasında** kurar. Bir plan eksik ya da yanlış yerdeyse en pahalı kamera da onu tamamlayamaz.'),tag='Yap')
+  T('Yarım kalmış uzun bir filmden, bitmiş **bir dakikalık** film yeğdir. Bitirmek ayrı bir beceridir ve yalnız bitirerek öğrenilir.',y=yazi(240,220,'bitmiş 1 dakika > yarım 90 dakika',18,Y))),tag='Yap')
 
 yaz(ID,[('Bölüm 1: Göz','Plan, kurgu ve görünmez çizgi.',[plan,kurgu,aks]),('Bölüm 2: Duygu','Işık ve ses.',[isik,ses]),('Bölüm 3: Set','Senaryodan bitmiş sahneye.',[yazi_,final])],
  sub='Neyi çerçeveye alırsın, planları nasıl dizersin, ışık ve ses ne söyler? Kadrajı sen kur, kurgu masasında sahneyi oynat, bir yüzü dört ayrı filme çevir. Kameran telefon olabilir.',

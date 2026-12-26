@@ -67,8 +67,7 @@ dogus=D('dogus','Bodrumdan doğan müzik',9,
   dict(i='🔁',t='1975, mahalle salonu. İki pikapta aynı plak dönüyor, biri mikrofonda kalabalığı coşturuyor, ortada dans yarışı var.',a='n',ex='Uzayan break, MC, b-boy: **hip-hop**. Grandmaster Flash aynı işi plağa işaret koyarak kusursuzlaştırdı.',no='Herc iki aynı plağı hangi şehirde kullanıyordu?'),
   dict(i='🪩',t='1982, bir kulüp. Uzatılmış eski disko şarkıları çalıyor, altlarına davul makinesi eklenmiş.',a='c',ex='Knuckles’ın Warehouse geceleri: **house**.',no='Disko radyodan silinince hangi kulüpte yaşadı?'),
   dict(i='🤖',t='1987. Söz neredeyse yok. Robot gibi soğuk melodiler, altında funk gibi kıvrılan bir bas.',a='d',ex='**Tekno**. Derrick May’in tarifi: George Clinton ile Kraftwerk’in bir **asansörde** mahsur kalması.',no='Kraftwerk’i funk ile kimler birleştirdi?'),
-  dict(i='🟡',t='1987. Bas davul her vuruşta. Bas cıvıldıyor, çalarken bir koyulaşıp bir parlıyor.',a='c',ex='Phuture’un “Acid Tracks” plağı, 1987.',no='303’ün düğmelerini çalarken çeviren Phuture hangi şehirdendi?')]),
- S('808, 303 ve pikabın ortak hikâyesi ne?',['Çalgılar, tasarlanandan başka türlü kullanıldı','Hepsi çok pahalıydı, onu ünlüler yaygınlaştırdı','Üçü de aynı ünlü DJ için yapıldı'],'Ucuzlayan bir alet, onu “yanlış” kullanacak kadar özgür birinin eline geçti. Yeni sanatların çoğu **böyle** doğar.'))
+  dict(i='🟡',t='1987. Bas davul her vuruşta. Bas cıvıldıyor, çalarken bir koyulaşıp bir parlıyor.',a='c',ex='Phuture’un “Acid Tracks” plağı, 1987.',no='303’ün düğmelerini çalarken çeviren Phuture hangi şehirdendi?')]))
 
 esle=D('esle','İki plak, tek davul',10,
  A('DJ ne yapar?',
@@ -85,7 +84,7 @@ esle=D('esle','İki plak, tek davul',10,
   dict(b='İki bas davul **üst üste başladı**. Yirmi saniye sonra ayak sesi gibi dağıldı. Neyi düzeltirsin?',a=dict(a=ob('djplak',130,130,w=70,t='A',hiz=3),b=ob('djplak',350,130,w=70,t='B',c='#3fb6c9',hiz=3.3)),o=['Hızı','Fazı','Sesin yüksekliğini'],ex='Zamanla **artan** fark hız farkıdır. İtersen yirmi saniye daha kazanırsın, o kadar.',no=['','Faz baştan doğruydu.','Yükseklik vuruşun yerini değiştirmez.']),
   dict(b='Baştan beri **hep aynı** aralıkla çift vuruş duyuyorsun: “ta-tak, ta-tak”. Değişmiyor.',a=dict(a=ob('djplak',130,130,w=70,t='A',hiz=3),b=ob('djplak',350,130,w=70,t='B',c='#3fb6c9',hiz=3)),o=['Fazı','Hızı','Hiçbirini'],ex='Aralık sabitse hızlar **eşit**. Bir kez it, bitsin.',no=['','Hız farklı olsa aralık durmadan değişirdi.','Salon bu çift vuruşu duyar.']),
   dict(b='Vuruşlar kusursuz ama alkışlar **ters** düşüyor: A’da alkış varken B’de yok.',a=dict(a=ob('djadimlar',240,80,v=dict(al='....x.......x...'),h=44,t='A'),b=ob('djadimlar',240,180,v=dict(al='x.......x.......'),h=44,t='B')),o=['B bir vuruş kaymış','B çok hızlı çalıyor','B’nin tonu yanlış'],ex='Vuruş tuttu ama **“bir”** tutmadı. B’yi 1. vuruşta başlatman gerekirdi. Sıradaki dersin konusu bu.',no=['','Hız farkında vuruşlar da dağılırdı.','Ton vuruşun yerini etkilemez.'])]),
- S('SYNC düğmesi hızı ve fazı kendisi eşitliyor. DJ’e ne kalıyor?',['Hangi parçanın, ne zaman gireceği','Yalnız ışıkları yönetmek','Hoparlörlerin fişini takmak'],'Beatmatch dilbilgisidir. İnsanların hatırladığı, **ne söylediğindir**.'),tag='Yap')
+ S('1975’ten, davulcunun **elle** çaldığı bir plağı SYNC ile eşledin. Yarım dakika sonra vuruşlar dağıldı. Neden?',['Davulcunun hızı oynuyor, SYNC onu sabit sayıyor','Eski plaklar yeni parçalardan daha kısık','İki parçanın tonu birbirine uymuyor'],'SYNC çoğu zaman parçaya **tek bir hız** yazar. Makineyle yapılmış parçada haklı çıkar; insan eli ise bir hızlanır bir yavaşlar. Orada kulağın gerekir.'),tag='Yap')
 
 gecis=D('gecis','Görünmez geçiş',10,
  A('Müzik cümleyle konuşur',

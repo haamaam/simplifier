@@ -621,7 +621,7 @@
        "h": "Arabada nasıl yapılır?",
        "beats": [
         {
-         "b": "**Sol ayna:** başını sol cama **yasla**. Bu duruştayken kendi arabanın yanını ancak görecek kadar ayarla. Başını düzeltince arabanın yanı aynadan çıkar.",
+         "b": "Başını sol cama **yasla**. Bu duruştayken kendi arabanın yanını ancak görecek kadar ayarla. Başını düzeltince arabanın yanı aynadan çıkar.",
          "a": {
           "zem": {
            "k": "zemin",
@@ -663,10 +663,11 @@
            "z1": 20,
            "c": "#1d1d22"
           }
-         }
+         },
+         "t": "Sol ayna"
         },
         {
-         "b": "**Sağ ayna:** bu kez başını ortaya, iki koltuğun **arasına** eğ. Sağda da aynısını yap.",
+         "b": "Bu kez başını ortaya, iki koltuğun **arasına** eğ. Sağda da aynısını yap.",
          "a": {
           "b": {
            "x": 250,
@@ -676,7 +677,8 @@
            "x": 345,
            "t": "baş\nortada"
           }
-         }
+         },
+         "t": "Sağ ayna"
         },
         {
          "b": "İlk günler tuhaf gelir, “araba nerede?” dersin. Park ederken aynayı biraz indir. Ayna ne kadar iyi olursa olsun, şerit değiştirmeden önce **omzunun üstünden** bir bakış şart.",
@@ -712,9 +714,11 @@
            "y2": 130
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "İlk günler"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "mcq",
@@ -774,7 +778,7 @@
          }
         },
         {
-         "b": "**1. Tampon.** Öndeki arabayla yan yana dur, arada bir kol boyu. Arka tamponlar hizada. Direksiyonu **tam sağa** kır, yavaşça geri gel.",
+         "b": "Öndeki arabayla yan yana dur, arada bir kol boyu. Arka tamponlar hizada. Direksiyonu **tam sağa** kır, yavaşça geri gel.",
          "a": {
           "w": {
            "k": "parkus",
@@ -785,10 +789,11 @@
            "r1": 0
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Tampon"
         },
         {
-         "b": "**2. Far.** Sol aynana bak: arkadaki arabanın **sağ farı** göründüğü an dur. Açı tamam. Direksiyonu **düzelt**, geri devam et.",
+         "b": "Sol aynana bak: arkadaki arabanın **sağ farı** göründüğü an dur. Açı tamam. Direksiyonu **düzelt**, geri devam et.",
          "a": {
           "w": {
            "x1": -62,
@@ -796,10 +801,11 @@
            "r1": -38,
            "isa": 1
           }
-         }
+         },
+         "t": "Far"
         },
         {
-         "b": "**3. Köşe.** Senin sağ ön köşen öndeki arabanın arka tamponunu geçti mi? Şimdi direksiyonu **tam sola** kır; burnun içeri girer.",
+         "b": "Senin sağ ön köşen öndeki arabanın arka tamponunu geçti mi? Şimdi direksiyonu **tam sola** kır; burnun içeri girer.",
          "a": {
           "w": {
            "x1": -108,
@@ -807,7 +813,8 @@
            "r1": -38,
            "isa": 2
           }
-         }
+         },
+         "t": "Köşe"
         },
         {
          "b": "Kaldırıma paralel olunca dur, direksiyonu düzelt, ortala. Kaldırımla aran bir karıştan az olsun. Boşluk arabanın boyunun **iki katıysa** rahat, bir buçuk katıysa ancak dikkatle girersin.",
@@ -818,9 +825,12 @@
            "r1": 0,
            "isa": 0
           }
-         }
+         },
+         "t": "Paralel olunca dur"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "refpark",
@@ -852,7 +862,7 @@
        "h": "Olmadıysa neden olmadı?",
        "beats": [
         {
-         "b": "**Arka teker kaldırıma çıktı:** ikinci işareti geç gördün, açı fazla büyüdü. Bir dahakine direksiyonu daha erken düzelt.",
+         "b": "İkinci işareti geç gördün, açı fazla büyüdü. Bir dahakine direksiyonu daha erken düzelt.",
          "a": {
           "w": {
            "k": "parkus",
@@ -868,10 +878,11 @@
            "y": 235,
            "w": 12
           }
-         }
+         },
+         "t": "Arka teker kaldırıma çıktı"
         },
         {
-         "b": "**Kaldırımdan çok uzak kaldın:** sola fazla erken kırdın. Üçüncü işareti bekle.",
+         "b": "Sola fazla erken kırdın. Üçüncü işareti bekle.",
          "a": {
           "w": {
            "x1": -112,
@@ -879,7 +890,8 @@
            "r1": 0
           },
           "x": null
-         }
+         },
+         "t": "Kaldırımdan çok uzak kaldın"
         },
         {
          "b": "Kurtarmaya çalışma: çık, birinci işarete dön, yeniden gir. Kötü bir açıyı düzeltmek, baştan girmekten **uzun** sürer.",
@@ -897,9 +909,11 @@
            "z1": 20,
            "c": "#2f7d43"
           }
-         }
+         },
+         "t": "Düzeltmeye çalışma"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "refpark",
@@ -956,7 +970,8 @@
            "h": 40,
            "t": "1. polis"
           }
-         }
+         },
+         "t": "Polis"
         },
         {
          "b": "Polis yoksa **ışık**. Işık yoksa ya da sarı yanıp sönüyorsa **levha**.",
@@ -977,10 +992,11 @@
            "h": 40,
            "t": "3. levha: DUR, YOL VER"
           }
-         }
+         },
+         "t": "Işık, sonra levha"
         },
         {
-         "b": "Hiçbiri yoksa: **sağdan gelen** geçer. Türkiye’de en çok unutulan budur; “ben düz gidiyorum” ya da “yolum geniş” geçiş hakkı vermez.",
+         "b": "**Sağdan gelen** geçer. Türkiye’de en çok unutulan budur; “ben düz gidiyorum” ya da “yolum geniş” geçiş hakkı vermez.",
          "a": {
           "d": {
            "k": "kutu",
@@ -991,9 +1007,11 @@
            "t": "4. sağdan gelen",
            "c": "#f2d9a8"
           }
-         }
+         },
+         "t": "Hiçbiri yoksa"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "yield",
@@ -1136,7 +1154,8 @@
            "sahne": "yan",
            "tt": 2.6
           }
-         }
+         },
+         "t": "Hakkın var ama…"
         },
         {
          "b": "Karşıdakinin **el işaretine** güvenme. O sana yol verir ama yanındaki şeritten gelen motosikletten haberi yoktur.",
@@ -1167,7 +1186,8 @@
            "w": 6
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "El işareti"
         },
         {
          "b": "**Selektör** de iki anlama gelir: kimi “geç” der, kimi “sakın, ben geliyorum”. Türkiye’de çoğu zaman ikincisidir. Araba **yavaşlamıyorsa** geçme.",
@@ -1188,9 +1208,11 @@
            "c": "#ffe9b0"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Selektör"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "mcq",
@@ -1598,7 +1620,9 @@
            "on": 30,
            "kmh": 40
           }
-         }
+         },
+         "t": "Siste far",
+         "i": "uzun farı yakma"
         },
         {
          "b": "Hızını **görebildiğin yere** göre seç: 40 metre görüyorsan 40 metrede durabilmelisin. Yolun sağ kenar çizgisi en iyi rehberin; öndekinin lambasına yapışma.",
@@ -1607,7 +1631,9 @@
            "on": 18,
            "kmh": 35
           }
-         }
+         },
+         "t": "Siste hız",
+         "i": "gördüğün kadar"
         },
         {
          "b": "**Gece** kısa far yaklaşık 40–50 metre aydınlatır. 90’la giderken durma mesafen 65 metreyi geçer: gördüğün anda **geç** kalmış olursun.",
@@ -1628,7 +1654,9 @@
            "c": "#ffb0a0"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Gece far",
+         "i": "40–50 metre"
         },
         {
          "b": "Karşıdan gelen farı gözünü alırsa ona bakma, **sağ kenar çizgisine** bak. Göz bir kez kamaşınca birkaç saniye kör gidersin.",
@@ -1640,9 +1668,12 @@
            "t": "gözün sağ çizgide",
            "c": "#ffe9b0"
           }
-         }
+         },
+         "t": "Göz kamaşınca",
+         "i": "sağ çizgiye bak"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "anlat",
@@ -1774,7 +1805,8 @@
            "z1": 26,
            "c": "#b5483a"
           }
-         }
+         },
+         "t": "Frene basma"
         },
         {
          "b": "**İki elle** düz tut. Gazı **yavaşça** bırak, araba kendi ağırlığıyla yavaşlasın. 50’nin altında hafif frenle sağa çek.",
@@ -1786,7 +1818,8 @@
           "k": {
            "kmh": 60
           }
-         }
+         },
+         "t": "Düz tut, gazı bırak"
         },
         {
          "b": "Emniyet şeridinde dur, dörtlüleri yak, yeleği giy. Reflektörü en az **30 metre** geriye koy; otoyolda **150 metreden** görülmesi gerek, yani daha da geriye.",
@@ -1832,7 +1865,8 @@
            "c": "#2f7d43"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Emniyet şeridinde dur"
         },
         {
          "b": "Lastiği otoyol kenarında **değiştirme**. Herkes bariyerin **arkasına** geçsin, yol yardımı bekle. Emniyet şeridinde duran arabaya çarpılması sık olur.",
@@ -1875,9 +1909,11 @@
            "c": "#2f7d43"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Bariyerin arkasına geç"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "karar",

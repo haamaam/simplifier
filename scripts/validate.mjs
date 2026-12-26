@@ -961,7 +961,7 @@ function checkStep(where, s) {
       if (!isStr(s.h)) err(where, 'anlat: h gerekli');
       if (s.story && !STORIES[s.story]) err(where, `anlat: bilinmeyen çizim "${s.story}"`);
       if (!Array.isArray(s.beats) || !s.beats.length || s.beats.some(b => !isStr(b.b))) { err(where, 'anlat: beats listesi'); break; }
-      if (s.bicim) { if (!['oku', 'kartlar', 'zaman'].includes(s.bicim)) err(where, 'anlat: bicim'); if (s.bicim !== 'oku' && s.beats.slice(s.giris ? 1 : 0).some(b => !isStr(b.t))) err(where, 'kart ve zaman çizgisinde her öğeye t (başlık) gerekli');
+      if (s.bicim) { if (!['oku', 'kartlar', 'zaman', 'adim', 'soru'].includes(s.bicim)) err(where, 'anlat: bicim'); if (s.bicim !== 'oku' && s.beats.slice(s.giris ? 1 : 0).some(b => !isStr(b.t))) err(where, 'kart ve zaman çizgisinde her öğeye t (başlık) gerekli');
         s.beats.forEach((b, i) => { const w = `${where}.${i + 1}`; checkText(w, b.b); if (b.b.length > (s.bicim === 'oku' ? 460 : 300)) warn(w, `uzun (${b.b.length})`); if (b.g && !GORSEL[b.g]) err(w, `görsel yok: ${b.g}`);
           for (const [id, q] of Object.entries(b.a || {})) if (q && q.k && !kinds.has(q.k)) err(w, `${id}: bilinmeyen oyuncu "${q.k}"`); if (s.bicim !== 'oku' && !b.g && !b.a && !i) err(w, 'görsel ya da çizim yok'); }); break; }
       if (s.story && s.beats.length !== STORIES[s.story]) err(where, `anlat ${s.story}: ${STORIES[s.story]} adım olmalı`);

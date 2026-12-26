@@ -477,18 +477,6 @@
         }
        ],
        "ex": "Sıra: **suyu kes, elektriği kes, kurula, sonra düşün.**"
-      },
-      {
-       "t": "mcq",
-       "q": "Hangisini kendin yapma, ustayı çağır?",
-       "o": [
-        "Gaz kokusu gelen ocak hortumu",
-        "Damlayan banyo musluğu",
-        "Yavaş boşalan lavabo"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Öteki ikisinde en kötü su akar. Gaz kokusunda düğmeye basma, pencereyi aç, dışarı çık ve **187’yi** ara."
       }
      ]
     },
@@ -515,7 +503,9 @@
            "y": 150,
            "sec": "kartus"
           }
-         }
+         },
+         "t": "Kartuş",
+         "i": "ağızdan damlar"
         },
         {
          "b": "Kolun hemen altındaki halka **bilezik**. Kartuşu yuvasına bastırır. Gevşerse kartuş oynar ve musluk açıkken su kolun dibinden çıkar.",
@@ -531,11 +521,15 @@
            "h": 6,
            "c": "#b85a00"
           }
-         }
+         },
+         "t": "Bilezik",
+         "i": "kolun dibinden sızar"
         },
         {
          "b": "İki kollu eski musluklarda disk yerine vidalı bir **iç takım** ve ucunda lastik conta var. Damlatan çoğu zaman yalnız o contadır.",
-         "g": "tmr-eski"
+         "g": "tmr-eski",
+         "t": "İç takım ve conta",
+         "i": "eski, iki kollu"
         },
         {
          "b": "Ağzındaki süzgecin adı **perlatör**. Suya hava karıştırır. Kireç tutunca su yana sıçrar ya da cılız akar. Bozuk değil, kirlidir; **sirke** kireci çözer.",
@@ -547,7 +541,9 @@
            "sec": "perlator"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Perlatör",
+         "i": "cılız akar"
         },
         {
          "b": "Su kesilip geri gelince borunun dibindeki **pas ve kum** yola çıkar. Perlatörün ince süzgeci bunları yakalar ve tıkanır.",
@@ -555,9 +551,13 @@
           "m": {
            "t": "süzgeç pası tutar"
           }
-         }
+         },
+         "t": "Pas ve kum",
+         "i": "su kesintisinden sonra"
         }
-       ]
+       ],
+       "bicim": "kartlar",
+       "giris": 1
       },
       {
        "t": "tani",
@@ -744,11 +744,13 @@
            "y": 165,
            "su": 1
           }
-         }
+         },
+         "t": "O kıvrım neden var?"
         },
         {
          "b": "Seninki kıvrım değil de böyle bir **şişe** olabilir. İş aynı: su dipte bekler, alttaki kapak elle çevrilince açılır.",
-         "g": "tmr-sifon"
+         "g": "tmr-sifon",
+         "t": "Bende kıvrım yok, şişe var?"
         },
         {
          "b": "Uzun süre kullanılmayan giderde su **kurur**, kapı açılır, koku gelir. İlacı bir bardak sudur.",
@@ -760,7 +762,8 @@
            "su": 0,
            "koku": 1
           }
-         }
+         },
+         "t": "Banyo neden kokuyor?"
         },
         {
          "b": "Aynı kıvrım saçı, yağı ve sabunu da toplar. Tıkanıklıkların çoğu **elinin yetişeceği** yerdedir.",
@@ -771,7 +774,8 @@
            "tik": 1,
            "dol": 1
           }
-         }
+         },
+         "t": "Tıkanıklık nerede olur?"
         },
         {
          "b": "Binanın borusu da **nefes** alır: çatıya çıkan bir kolu vardır, adı havalık. Su inerken oradan hava girer. Giremezse boru, havayı en yakın **sifondan** çeker.",
@@ -815,7 +819,8 @@
            "c": "#2f6fa3"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Boruya hava nereden girer?"
         },
         {
          "b": "Dairedeki bütün giderler sonunda **tek bir boruda** birleşir: ana hat. Yalnız biri yavaşsa sorun onun sifonundadır.",
@@ -885,9 +890,11 @@
            "z1": 18
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Sorun bende mi, binada mı?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "anlat",
@@ -1135,7 +1142,8 @@
            "ad": 1,
            "h": 0.85
           }
-         }
+         },
+         "t": "Klape"
         },
         {
          "b": "Su alçalınca **şamandıra** iner ve doldurma vanasını açar. Su yükselince şamandıra vanayı kapatır. Elektriksiz, yüz yıldır aynı düzen.",
@@ -1144,7 +1152,8 @@
            "h": 0.35,
            "akis": 1
           }
-         }
+         },
+         "t": "Şamandıra"
         },
         {
          "b": "Ortadaki dik boru **taşma borusudur**: vana kapanmazsa su yere değil klozete gider. Evi korur ama arızayı da **gizler**; ses yoksa fark etmezsin.",
@@ -1155,7 +1164,8 @@
            "akis": 1,
            "tas": 1
           }
-         }
+         },
+         "t": "Taşma borusu"
         },
         {
          "b": "Sessiz kaçağı bulmak için suya birkaç damla **gıda boyası** damlat, yarım saat sifonu çekme. Klozetin suyu renklendiyse klape kaçırıyordur.",
@@ -1185,7 +1195,8 @@
            "t": "klozet: renkli!"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Boya ile kaçak testi"
         },
         {
          "b": "Su **sayacı** yalnız evde bir yerden su geçerken döner. Bir vanayı kapatmak, onun arkasında kalan her şeyi sudan ayırır.",
@@ -1231,9 +1242,11 @@
            "c": "#2f6fa3"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Sayaç"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "tmrez",
@@ -2233,7 +2246,7 @@
        "h": "Küçük işler, büyük rahatlık",
        "beats": [
         {
-         "b": "**Gıcırdayan kapı**: pimi yukarı çek, sil, bir damla makine yağı ya da mum sür. Zeytinyağı kısa sürede yapışkanlaşır.",
+         "b": "Pimi yukarı çek, sil, bir damla makine yağı ya da mum sür. Zeytinyağı kısa sürede yapışkanlaşır.",
          "a": {
           "zf": {
            "k": "fon",
@@ -2276,7 +2289,7 @@
          "t": "Gıcırdayan kapı"
         },
         {
-         "b": "**Sürten kapı**: önce menteşe vidasını sık. Gevşemişse deliğe tutkallı kürdan doldur, kuruyunca yeniden vidala. Rendeye çoğu zaman gerek kalmaz.",
+         "b": "Önce menteşe vidasını sık. Gevşemişse deliğe tutkallı kürdan doldur, kuruyunca yeniden vidala. Rendeye çoğu zaman gerek kalmaz.",
          "a": {
           "h": {
            "c": "#b5302a"
@@ -2522,15 +2535,15 @@
       },
       {
        "t": "mcq",
-       "q": "Beş yıl önceki sen, bu eve taşınıyor. Ona ilk gün için tek görev vereceksin.",
+       "q": "Yeni eve taşındın. İlk akşam yalnız yarım saatin var. Hangisini yaparsın?",
        "o": [
-        "Vanaları ve sigortayı bul, dene",
-        "İyi bir matkap al",
-        "Bütün duvarları boya"
+        "Vanayı ve sigortayı bulup bir kez denerim",
+        "Sallanan prizi hemen sıkılaştırırım",
+        "Gıcırdayan kapıları yağlarım"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Diğer her şey bekler. Su ve elektrik **beklemez**."
+       "ex": "Priz de önemli, ama ona dokunmak için bile önce **hangi sigortayı** kapatacağını bilmen gerekir. Kapı bekler; su ve elektrik beklemez."
       }
      ]
     }

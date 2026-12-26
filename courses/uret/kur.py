@@ -2,7 +2,7 @@
 A(heading, beat, …)  one guided page. A beat is
    T('sentence', id=dict(k='kisi',x=…,y=…), other=None, yeni=1)      actors (see src/mods/_sahne.js)
    G('sentence', 'picture', [x,y,zoom], ['x,y,label'], …)            a real picture from courses/gorsel"""
-import json,os
+import json,os,re
 KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 def oku(id): return json.load(open(f'{KOK}/{id}.json',encoding='utf-8'))
 def A(h,*b): return dict(t='anlat',h=h,beats=list(b))
@@ -41,6 +41,8 @@ def dokun(h,a,yer,*d,ex=''):
   return dict(t='dokun',h=h,a=_boy(a),yer=yer,d=list(d),ex=ex)
 def adimlar(c): return {l['id']:l['steps'] for u in c['units'] for l in u['lessons']}
 # bicim.json: which pages of which course are told in another form (kartlar, zaman, oku); key 'lesson|heading'
+def buyut(r):   # capital first letter, also inside **bold** or quotes
+  k=next(i for i,h in enumerate(r) if h.isalnum());return r[:k]+{'i':'İ'}.get(r[k],r[k].upper())+r[k+1:]
 def bicimle(c):
   B=json.load(open(f'{KOK}/uret/bicim.json',encoding='utf-8')).get(c['id'],{});kul=set()
   for u in c['units']:
@@ -53,6 +55,21 @@ def bicimle(c):
         for k in 'ti':
           for b,v in zip(s['beats'][g:],q.get(k,[])):
             if v: b[k]=v
+        for b in s['beats'][g:]:
+          # "**1. Tampon.** Öndeki…" under the title "Tampon" says the name twice
+          # opened in any order: no "Ama…" from the page before, no second question under a question
+          if b.get('t') and s['bicim'] in('soru','kartlar'):
+            r=re.sub(r'^(?:Ama|Peki) ','',b['b'])
+            if s['bicim']=='soru': r=re.sub(r'^[^.!?“*]{4,40}\? (?=\S)','',r)
+            if r!=b['b']: b['b']=buyut(r)
+          if b.get('t') and s['bicim']!='oku':
+            m=re.match(r'\*\*(?:(?:\d+|Bir|İki|Üç)[.:] ?)?(.+?)[.:]?\*\*([.:]?) ?(?=\S)',b['b'])
+            if m and m[1].casefold()==b['t'].casefold() and (m[2] or m[0].rstrip()[-3] in '.:?'):
+              r=b['b'][m.end():].lstrip();b['b']=buyut(r)
+            else:
+              t=b['t'].rstrip('?');n=len(t)
+              if b['b'][:n].casefold()==t.casefold() and b['b'][n:n+2] in ('. ',': ','? '):
+                r=b['b'][n+2:];b['b']=buyut(r)
   for k in B:
     if k not in kul: print('bicim.json: sayfa bulunamadı:',c['id'],k)
   return c

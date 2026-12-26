@@ -169,8 +169,7 @@ miras=D('miras','Bulut bize de geldi',8,
   T('1986’daki ilk uluslararası rapor asıl suçu **operatörlere** yükledi: kuralları çiğnemişlerdi. Dyatlov ile santralin yöneticileri hapis cezası aldı.',**ODA,b=ob('belge',130,140,w=120,h=140,t='1986',z1=22),k=op(340,yuz='uzgun',t='operatör'),o=ok(204,140,300,160,w=6,c=K)),
   T('1992’de rapor düzeltildi. Asıl neden **tasarımdı**: gücü artıran buhar ve ters çalışan çubuk ucu. Bu kusurlar operatörlere anlatılmamıştı.',b=dict(t='1992'),k=None,o=None,r=kor(350,150,w=150,h=110,n=0.17,p=0.9),o2=ok(204,140,262,140,w=6,c=K)),
   G('Kazayı inceleyen ekibin başındaki bilim insanlarından **Valeri Legasov**, 1986’da Viyana’da olayı dünyaya saatlerce anlattı.','cer-legasov'),
-  T('Aynı tür reaktörlerin çubukları değiştirildi, içeride tutulan pay büyütüldü, acil durdurma hızlandı. Rusya’da birkaçı bu hâliyle **hâlâ çalışıyor**.',yeni=1,k=kor(n=0.6,p=0.4,uc=0),t=ob('tik',400,80,w=22))),
- S('Bir uçak üreticisi testte nadir bir kusur buluyor ve “bu koşullar hiç oluşmaz” diyor. Çernobil’den sonra ilk ne istersin?',['Kusurun pilotlara açıkça anlatılması','Pilotlara kurallara uymalarının hatırlatılması','Kusur bir daha görülene kadar beklenmesi'],'1983’te Ignalina’da kusur görülmüş, kayda geçmişti. Eksik olan, onu düğmeye basacak kişiye anlatmaktı.'))
+  T('Aynı tür reaktörlerin çubukları değiştirildi, içeride tutulan pay büyütüldü, acil durdurma hızlandı. Rusya’da birkaçı bu hâliyle **hâlâ çalışıyor**.',yeni=1,k=kor(n=0.6,p=0.4,uc=0),t=ob('tik',400,80,w=22))))
 
 yaz(ID,[('Bölüm 1: Makine','Reaktör nasıl çalışır, Çernobil’inkinde ne farklıydı?',[santral,kusur,deney]),('Bölüm 2: O gece','Kontrol odası ve Pripyat, Nisan 1986.',[gece,sabah]),('Bölüm 3: Sonrası','Temizleyenler, gizleyenler ve bize gelen bulut.',[temiz,miras])],
  sub='26 Nisan 1986, saat 01.23. Operatör reaktörü durduran düğmeye bastı ve reaktör patladı. Gücü sen yönet, gecenin kararlarını sen ver, düğmenin neden ters çalıştığını kendin bul.',

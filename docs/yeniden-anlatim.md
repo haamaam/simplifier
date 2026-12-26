@@ -60,7 +60,11 @@ Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
 - Birbirinden bağımsız örnekler, türler, karıştırılanlar: `bicim:'kartlar'` (`t` ad, `i` küçük satır; `g` ve `a` birlikte olabilir).
 - Yer, hava, gezi yazısı: `bicim:'oku'` (tek uzun sayfa, `t` ara başlık).
 - Görgü, konuşma, pazarlık: `sohbet`.
-- Var olan sayfanın biçimi `courses/uret/bicim.json` içinde değiştirilir (anahtar `ders|başlık`); 26 Aralık’ta 23 kursta 46 sayfa.
+- Yapılış, parça tanıtma, sıralı kural: `bicim:'adim'` (resim üstte kalır, adımlar altta birikir; `t` adım adı). Sırası önemliyse kart değil bu seçilir.
+- “Neden, nasıl, ne zaman” soran içerik: `bicim:'soru'` (`t` okurun soracağı soru; istenen sırayla açılır, cevap kendi başına anlaşılmalı).
+- `kartlar`, `zaman`, `adim`, `soru` sayfalarında ses düğmesi (`ses`) çalışır.
+- Var olan sayfanın biçimi `courses/uret/bicim.json` içinde değiştirilir (anahtar `ders|başlık`); 26 Aralık’ta 42 kursta 248 sayfa. Fotoğraf kursu kullanıcının onayladığı hâliyle duruyor.
+- Yeni CSS sınıfı açmadan önce adın `src/styles.css` içinde olmadığına bakılır (`srl` ve `srg` doluydu, sayfa bozuldu).
 - Yer ve yön: `isgez`, `iskoy`, `isyol` (kursta `harita` ve `yerler` gerekir).
 - İşlem, alet: yaptırılır (`isle`, kendi modülü).
 

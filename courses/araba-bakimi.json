@@ -163,12 +163,13 @@
          }
         },
         {
-         "b": "**Sarı yağ kapağı.** Motor yağı buradan konur. Üstünde yağdanlık resmi vardır.",
+         "b": "Motor yağı buradan konur. Üstünde yağdanlık resmi vardır.",
          "a": {
           "k": {
            "sec": "kapak"
           }
-         }
+         },
+         "t": "Sarı yağ kapağı"
         },
         {
          "b": "**Sarı halka**, yağ çubuğunun sapıdır. Yağın yeterli mi diye bununla bakılır. Bir araba için en değerli iki dakika.",
@@ -176,15 +177,17 @@
           "k": {
            "sec": "cubuk"
           }
-         }
+         },
+         "t": "Yağ çubuğu"
         },
         {
-         "b": "**Soğutma suyu kabı.** İçindeki pembe, yeşil ya da mavi sıvı motoru soğutur. Kabın yanında MIN ve MAX çizgisi vardır. Sıcakken **asla açılmaz**.",
+         "b": "İçindeki pembe, yeşil ya da mavi sıvı motoru soğutur. Kabın yanında MIN ve MAX çizgisi vardır. Sıcakken **asla açılmaz**.",
          "a": {
           "k": {
            "sec": "su"
           }
-         }
+         },
+         "t": "Soğutma suyu kabı"
         },
         {
          "b": "**Mavi kapak: cam suyu.** Sileceklerin fışkırttığı su. Yanlış sıvıyı yanlış kaba koymak pahalıya patlar; kapaktaki resme bak.",
@@ -192,15 +195,17 @@
           "k": {
            "sec": "cam"
           }
-         }
+         },
+         "t": "Cam suyu"
         },
         {
-         "b": "**Fren hidroliği.** Pedala bastığında gücü tekerleklere taşıyan sıvı. Düzeyi durup dururken düşüyorsa ya balata incelmiş ya da **kaçak** vardır.",
+         "b": "Pedala bastığında gücü tekerleklere taşıyan sıvı. Düzeyi durup dururken düşüyorsa ya balata incelmiş ya da **kaçak** vardır.",
          "a": {
           "k": {
            "sec": "fren"
           }
-         }
+         },
+         "t": "Fren hidroliği"
         },
         {
          "b": "**Akü** marş basarken elektriği verir. Kırmızı uç artı, siyah uç eksi. **Hava filtresi** ise motorun soluduğu havayı süzer.",
@@ -208,7 +213,8 @@
           "k": {
            "sec": "aku"
           }
-         }
+         },
+         "t": "Akü ve hava filtresi"
         },
         {
          "b": "Gerçeği de böyle: 1992 model bir Mini. Yerler farklı, kapak burada turuncu; ama aynı parçaları bulabiliyorsun.",
@@ -234,9 +240,12 @@
            0.2,
            "hava filtresi"
           ]
-         ]
+         ],
+         "t": "Gerçek bir motor"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "dokun",
@@ -523,7 +532,8 @@
            "y": 110,
            "s": 1.1
           }
-         }
+         },
+         "t": "Düz yere çek"
         },
         {
          "b": "Çubuğu ilk çektiğinde bulaşıktır; yağ, motor çalışırken her yere sıçramıştır. Bezle **sil**.",
@@ -536,7 +546,8 @@
            "t": "ilk çekiş: okunmaz"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Çek ve sil"
         },
         {
          "b": "Geri sok, bir daha çek. Şimdi yağın bittiği yere bak: **MIN ile MAX arasında** olmalı.",
@@ -546,7 +557,8 @@
            "v": 0.6,
            "t": "ikinci çekiş"
           }
-         }
+         },
+         "t": "Geri sok, yeniden çek"
         },
         {
          "b": "İki çizginin arası çoğu arabada yaklaşık **1 litredir**. Az az eklenir, çünkü fazlası da zararlıdır.",
@@ -555,9 +567,11 @@
            "v": 0.95,
            "t": "üst sınıra yakın: yeter"
           }
-         }
+         },
+         "t": "Eksikse az az ekle"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "abcubuk",
@@ -703,7 +717,7 @@
          }
         },
         {
-         "b": "**Kırmızı**: dur. Sürmeye devam edersen araba ya da sen zarar görürsün.",
+         "b": "Dur. Sürmeye devam edersen araba ya da sen zarar görürsün.",
          "a": {
           "a": {
            "k": "lamba",
@@ -727,10 +741,12 @@
            "t": "fren"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kırmızı",
+         "i": "dur"
         },
         {
-         "b": "**Sarı**: araba yürür ama bir şey bozuk. Birkaç gün içinde baktır.",
+         "b": "Araba yürür ama bir şey bozuk. Birkaç gün içinde baktır.",
          "a": {
           "a": {
            "k": "lamba",
@@ -754,7 +770,9 @@
            "t": "lastik basıncı"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Sarı",
+         "i": "baktır"
         },
         {
          "b": "Bir istisna: sarı motor ışığı **yanıp sönüyorsa** motor ateşlemeyi kaçırıyor demektir. Gazı bırak, çok yavaş git ya da dur; yoksa pahalı egzoz parçası yanar.",
@@ -769,9 +787,13 @@
            "s": 1.5
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yanıp sönen sarı",
+         "i": "çok yavaş git ya da dur"
         }
-       ]
+       ],
+       "bicim": "kartlar",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -1127,7 +1149,8 @@
            "x": 240,
            "y": 140
           }
-         }
+         },
+         "t": "Kabloları bağla"
         },
         {
          "b": "Son siyah maşa boş akünün eksisine değil, uzaktaki **boyasız metale** takılır. Son bağlantıda küçük bir kıvılcım çıkar; akü ise yanıcı gaz salmış olabilir.",
@@ -1142,7 +1165,8 @@
            "w": 30,
            "c": "#2f7d43"
           }
-         }
+         },
+         "t": "Son maşa akünün uzağına"
         },
         {
          "b": "Bazı arabalarda akü bagajdadır ve kaputun altında takviye için ayrı uçlar bulunur. Hibrit ve elektrikliler **başkasına takviye vermemelidir**. Önce kitapçığa bak.",
@@ -1159,9 +1183,11 @@
            "z1": 16,
            "c": "#1d1d22"
           }
-         }
+         },
+         "t": "Akü bagajdaysa"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "dokun",
@@ -1573,7 +1599,8 @@
            "c": "#e2b93b",
            "z": -2
           }
-         }
+         },
+         "t": "Önce kendin"
         },
         {
          "b": "Her arabada **iki reflektör** bulunmalı: biri önde, biri arkada, arabadan en az **30’ar metre** uzağa ve 150 metreden görülecek yere.",
@@ -1626,7 +1653,8 @@
            "t": "en az 30 m"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Reflektörler"
         },
         {
          "b": "Bagajda stepne, kriko ve bijon anahtarı var mı, **bugün** bak. Birçok yeni arabada stepne yoktur, yerine tamir köpüğü ve küçük pompa gelir. Köpük yalnız tabandaki küçük delikte işe yarar.",
@@ -1656,9 +1684,11 @@
            "t": "bijon\nanahtarı"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Bagajında ne var?"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "isle",
@@ -1989,7 +2019,9 @@
            "d": "yağ",
            "t": "1 yıl"
           }
-         }
+         },
+         "t": "Yağ",
+         "i": "yılda bir"
         },
         {
          "b": "**Fren hidroliği** iki yılda bir; havadan nem çeker ve zayıflar. **Soğutma suyu** çoğu arabada dört beş yılda bir.",
@@ -2014,7 +2046,9 @@
            "d": "soğutma",
            "t": "4–5 yıl"
           }
-         }
+         },
+         "t": "Fren ve soğutma",
+         "i": "iki yıl, dört beş yıl"
         },
         {
          "b": "En pahalı unutkanlık **triger kayışı**. Motorun içindeki parçaları aynı anda döndürür. Koparsa parçalar birbirine çarpar, motor dağılır. Süresi modele göre değişir; kiminde zincir vardır, kayış yoktur.",
@@ -2062,7 +2096,9 @@
            "w": 18
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Triger kayışı",
+         "i": "modele göre"
         },
         {
          "b": "İkinci el arabada “triger ne zaman değişti?” diye sor, **faturasını** iste. Fatura yoksa değişmemiş say.",
@@ -2097,9 +2133,12 @@
            "t": "satıcı"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "İkinci el araba",
+         "i": "faturasını iste"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "karar",
@@ -2282,7 +2321,8 @@
            "z1": 16,
            "c": "#1d1d22"
           }
-         }
+         },
+         "t": "Ne zaman gidilir?"
         },
         {
          "b": "Kalanların çoğu küçük şeylerden kalır: yanmayan bir **ampul**, bitmiş lastik, geçmiş egzoz ölçümü, eksik reflektör. Hepsini evde görebilirsin.",
@@ -2315,7 +2355,8 @@
            "c": "#c0392b"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Arabalar neden kalır?"
         },
         {
          "b": "Gece bir duvara yanaş: kısa far, uzun far, sinyaller, fren lambası. Duvardaki yansıma tek başına bakmana yeter.",
@@ -2360,21 +2401,23 @@
            "o": 0.7
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Evde nasıl bakarım?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "mcq",
-       "q": "120 bin kilometrede bir araba. Satıcı “bakımı yapıldı, evrakı kayboldu” diyor. İlk neye para ayırırsın?",
+       "q": "120 bin kilometrede bir araba. Satıcı “triger kayışı geçen yıl değişti” diyor. Hangisi seni ikna eder?",
        "o": [
-        "Triger kayışına",
-        "Yeni ampullere",
-        "Motor temizliğine"
+        "Plaka, kilometre ve “triger seti” yazan fatura",
+        "“Genel bakım” yazan bir kredi kartı fişi",
+        "Ustanın telefonda “ben değiştirdim” demesi"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Belgesi olmayan bakım, yapılmamış bakımdır. Bu motorda zincir varsa bile öğrenmeden para verme."
+       "ex": "Belgesi olmayan bakım, yapılmamış bakımdır: pazarlıkta triger parasını **düş**. Motorda kayış değil zincir varsa bunu da önce öğren."
       }
      ]
     }

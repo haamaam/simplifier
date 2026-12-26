@@ -92,7 +92,8 @@
            "y": 238,
            "s": 0.95
           }
-         }
+         },
+         "t": "Kalabalık"
         },
         {
          "b": "Filmlerde Roma mermerdir. Senin Roma’n tuğla, ahşap, duman ve gürültü. Nüfusun çok küçük bir parçası bahçeli evde oturur; geri kalanı **kirada**.",
@@ -100,11 +101,13 @@
           "s": {
            "yuz": "saskin"
           }
-         }
+         },
+         "t": "Tuğla ve duman"
         },
         {
          "b": "Kira evinin adı **insula**, yani “ada”. Bu, Roma’nın limanı Ostia’da ayakta kalan biri: altta dükkân kapıları, üstte daire pencereleri.",
-         "g": "rom-insula"
+         "g": "rom-insula",
+         "t": "İnsula"
         },
         {
          "b": "Alt katlar tuğla, üst katlar çoğu zaman **ahşaptır**. Su yukarı çıkmaz, ısınma mangalladır. İmparatorlar yüksekliğe yirmi metre dolayında sınır koydu; uymayan çoktu.",
@@ -159,9 +162,11 @@
            "z1": 16
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Üst katlar"
         }
-       ]
+       ],
+       "bicim": "oku"
       },
       {
        "t": "anlat",
@@ -451,18 +456,6 @@
        ],
        "ex": "",
        "kim": "Efes’ten gelmiş kiracı"
-      },
-      {
-       "t": "mcq",
-       "q": "Bugün manzaralı üst kat pahalıdır. Roma’da neden ucuzdu?",
-       "o": [
-        "Suyu ve kendini sırtında çıkarırdın",
-        "Romalılar yüksekten korkardı, inmek isterdi",
-        "Üst katlarda yalnız köleler otururdu"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Pahalılığı tersine çeviren iki şey var: suyu iten **pompa** ve insanı taşıyan **asansör**. İkisi de 1800’lerde yaygınlaştı."
       }
      ]
     },
@@ -1292,14 +1285,16 @@
            "c": "#6a6a6a",
            "kad": 1
           }
-         }
+         },
+         "t": "Kimler köleydi?"
         },
         {
          "b": "Hukukta kişi değil **maldı**. Satılır, dövülür, ailesinden ayrılabilirdi. Romalıların çoğu bunu doğal bulurdu; düzeni toptan kaldırmayı öneren pek ses kalmadı.",
          "a": {
           "b": null,
           "d": null
-         }
+         },
+         "t": "Hukuk onlara ne diyordu?"
         },
         {
          "b": "İşe bakarak ayıramazdın: tarlada, madende, mutfakta da köle vardı; **okulda, muayenehanede, kasanın başında** da. Kapalı olan, yurttaşlık isteyen yerlerdi: oy, mahkeme, ordu, yönetim.",
@@ -1325,7 +1320,8 @@
            "z1": 16
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Hangi işleri yapıyorlardı?"
         },
         {
          "b": "Bulunmuş bir demir tasmanın üstünde şu yazar: “**Kaçtım, yakala beni.** Beni efendim Zoninus’a geri götürürsen bir altın alırsın.” Benzeri kırk beş kadar tasma biliniyor.",
@@ -1349,9 +1345,11 @@
            "z1": 17
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kaçan olur muydu?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "fmsort",
@@ -1529,12 +1527,12 @@
        "q": "Zoninus’un tasmasını okuyan bir tarihçi hangi sonucu güvenle çıkarabilir?",
        "o": [
         "Bazı köleler kaçıyordu",
-        "Bütün köleler tasma takardı",
-        "Köleler genelde iyi bakılırdı"
+        "Kölelerin çoğu kaçmayı denerdi",
+        "Zoninus kölelerini döverdi"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Tek nesne herkesi anlatmaz; ama böyle bir tasmanın **yapılmış olması** kaçışın gerçek bir dert olduğunu gösterir. Kanıt neye izin veriyorsa o kadar söyle."
+       "ex": "Tek nesne herkesi anlatmaz, sahibinin huyunu da söylemez. Ama böyle bir tasmanın **yapılmış olması** kaçışın gerçek bir dert olduğunu gösterir. Kanıt neye izin veriyorsa o kadar söyle."
       }
      ]
     },
@@ -1893,18 +1891,6 @@
        ],
        "ex": "",
        "kim": "sınırda bir lejyoner"
-      },
-      {
-       "t": "mcq",
-       "q": "Yurttaş olmayan lejyona giremez; yardımcı birlikte aynı 25 yılı daha az maaşla yapar, savaşta öne sürülür. Neden razı olsun?",
-       "o": [
-        "Terhiste yurttaşlık alıyorlardı",
-        "Lejyondan daha çok kazanıyorlardı",
-        "Hiç savaşa gönderilmiyorlardı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Terhiste verilen bronz belge şunu derdi: artık **Romalısın**. Roma, yendiği halkları böyle kendi ordusuna kattı."
       }
      ]
     },
@@ -2259,8 +2245,8 @@
        "q": "Colosseum’un kemerlerinde hâlâ sayılar okunuyor: LII, LIII, LIIII. Seyircinin elinde de sayılı bir işaret vardı. Bu neye yarardı?",
        "o": [
         "Herkesin kendi kapısından girmesine",
-        "Gladyatörlerin sırasını belirlemeye",
-        "Kemerin yapıldığı yılı yazmaya"
+        "Kaç bilet satıldığını saymaya",
+        "Halkla soyluları ayrı günlere bölmeye"
        ],
        "a": 0,
        "sh": 1,
@@ -2768,18 +2754,6 @@
          "no": "Roma’nın atlı heykellerinde ayaklar nereye basıyor?"
         }
        ]
-      },
-      {
-       "t": "mcq",
-       "q": "Batı Roma’nın çöküşünü en dürüst anlatan cümle hangisi?",
-       "o": [
-        "Para, sınır ve taht krizleri birbirini besledi",
-        "Romalılar tembelleşti, savaşmayı ve çalışmayı unuttu",
-        "Tek bir barbar saldırısı bütün imparatorluğu bir günde yıktı"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Savaş para istedi, para bozuldu, bozuk para askeri kızdırdı, asker imparatoru devirdi, sınır boş kaldı. Bu **döngüyü** az önce kendin yaşadın."
       }
      ]
     }

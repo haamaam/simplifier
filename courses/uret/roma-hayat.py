@@ -33,8 +33,7 @@ ev=D('ev','Altı katlı ev',9,
   dict(z='Sokakta',b='**Vigiles** geldi: yedi bin kişilik gece bekçileri. Ellerinde kova, kanca ve balta. Yan evi yıkmaya başladılar.',a=dict(**SOK,d=None,e=ob('rminsula',345,238,s=0.95,ates=0.6),v=kisi(200,238,c='#7a2f22',sapka='migfer',t='vigiles'),s=dict(x=80)),
    o=[['Kancaya ben de asılırım','Yanacak bir şey kalmayınca ateş durdu. Hortum yoksa yangın **boşlukla** söndürülür.'],['Yan evi yıkmayın diye bağırırım','Yan evin sahibi sana sarıldı. Yarım saat sonra o ev de, arkasındaki de yandı.']]),
   dict(z='Sabah',b='Ev sahibi enkazın başında. Aynı arsaya **bir kat fazlasını** yapacak. Kiracı arıyor.',a=dict(v=None,e=None,en=ob('kutu',350,220,w=170,h=36,c='#5a4a40',t='enkaz',tc='#fff',z1=16),h=kisi(200,238,c=TOG,t='ev sahibi')),
-   o=[['Yine tutarım; işim bu sokakta','Yeni ev eskisinin aynısı oldu. Roma’da herkes en az bir yangın gördü.','son','Aynı sokak'],['Şehrin kenarına taşınırım','Ucuz ve sakin. Her sabah şafaktan önce bir saat yürüyorsun.','son','Uzak ama sağlam']])),
- S('Bugün manzaralı üst kat pahalıdır. Roma’da neden ucuzdu?',['Suyu ve kendini sırtında çıkarırdın','Romalılar yüksekten korkardı, inmek isterdi','Üst katlarda yalnız köleler otururdu'],'Pahalılığı tersine çeviren iki şey var: suyu iten **pompa** ve insanı taşıyan **asansör**. İkisi de 1800’lerde yaygınlaştı.'),tag='Yap')
+   o=[['Yine tutarım; işim bu sokakta','Yeni ev eskisinin aynısı oldu. Roma’da herkes en az bir yangın gördü.','son','Aynı sokak'],['Şehrin kenarına taşınırım','Ucuz ve sakin. Her sabah şafaktan önce bir saat yürüyorsun.','son','Uzak ama sağlam']])),tag='Yap')
 
 su=D('su','Su şehre yürüyor',9,
  A('Pompa yok, eğim var',
@@ -95,7 +94,7 @@ kole=D('kole','Zincir ve özgürlük',9,
   dict(z='Onuncu yıl',b='Yargıcın önünde değneğin ucu omzuna değdi: artık **azatlısın**. Eski efendin “patronun” oldu, ona iş borcun var.',a=dict(s=dict(yuz='mutlu',c='#c8773a')),
    o=[['Yanında ortak kalırım','Kumaşçı Hermes: tabelada senin adın var. Bundan sonra doğan çocukların **özgür doğmuş** sayılacak.','son','Tabeladaki ad'],['Uzaklaşır, kendi yolumu çizerim','Ostia’da küçük bir dükkân. Eski efendin bayramlarda selam bekliyor.','son','Kendi kapın']]),
   ex='Roma’yı komşularının çoğundan ayıran buydu: azat edilen **yurttaş olabiliyordu**. Bu, köleliği yumuşatmaz; umut, düzenin en güçlü zinciriydi.'),
- S('Zoninus’un tasmasını okuyan bir tarihçi hangi sonucu güvenle çıkarabilir?',['Bazı köleler kaçıyordu','Bütün köleler tasma takardı','Köleler genelde iyi bakılırdı'],'Tek nesne herkesi anlatmaz; ama böyle bir tasmanın **yapılmış olması** kaçışın gerçek bir dert olduğunu gösterir. Kanıt neye izin veriyorsa o kadar söyle.'),tag='Yap')
+ S('Zoninus’un tasmasını okuyan bir tarihçi hangi sonucu güvenle çıkarabilir?',['Bazı köleler kaçıyordu','Kölelerin çoğu kaçmayı denerdi','Zoninus kölelerini döverdi'],'Tek nesne herkesi anlatmaz, sahibinin huyunu da söylemez. Ama böyle bir tasmanın **yapılmış olması** kaçışın gerçek bir dert olduğunu gösterir. Kanıt neye izin veriyorsa o kadar söyle.'),tag='Yap')
 
 lejyon=D('lejyon','Yirmi beş yıl',9,
  A('Kardeşin yazıldı',
@@ -116,8 +115,7 @@ lejyon=D('lejyon','Yirmi beş yıl',9,
   dict(z='Nöbet',b='Bu kez nöbetçi sensin. Kar yağıyor. Kapıda bir yerli aile **içeri** geçmek istiyor. Emir: gece kapı açılmaz.',a=dict(**KIR,s=ask(120,t='sen'),a=kisi(330,238,c='#6a7a4a',sakal=1,t='çoban'),b=kisi(410,238,c='#8a6a4a',kad=1)),
    o=[['Subayı uyandırır, kararı ona bırakırım','Subay silah aradı, aileyi avluda ateş başında tuttu. Emir de korundu, aile de.'],['Kapıyı kendim açarım','Sabah sayım tutmadı. Nöbette emre uymamanın cezası **dayak**, bazen ölümdü. Bu kez sopayla kurtuldun.']]),
   dict(z='Yirmi beş yıl sonra',b='Terhis. Önünde iki yol: **toprak** ya da **para**.',a=dict(s=dict(sakal=1,sac='#b8b2a8'),a=None,b=None,t=kt(330,100,'toprak',150,60,'#cfe0b8'),p=kt(330,180,'3000 denarius',170,60,'#fdf0cf')),
-   o=[['Toprağı alır, sınırda yerleşirim','Eski askerler köy kurdu, köyler şehir oldu. Torunların Latince konuşuyor.','son','Sınır köyü'],['Parayı alır, Roma’ya dönerim','On yıllık maaş bir kerede. Çatı altından birinci kata taşındın.','son','Birinci kat']])),
- S('Yurttaş olmayan lejyona giremez; yardımcı birlikte aynı 25 yılı daha az maaşla yapar, savaşta öne sürülür. Neden razı olsun?',['Terhiste yurttaşlık alıyorlardı','Lejyondan daha çok kazanıyorlardı','Hiç savaşa gönderilmiyorlardı'],'Terhiste verilen bronz belge şunu derdi: artık **Romalısın**. Roma, yendiği halkları böyle kendi ordusuna kattı.'),tag='Yap')
+   o=[['Toprağı alır, sınırda yerleşirim','Eski askerler köy kurdu, köyler şehir oldu. Torunların Latince konuşuyor.','son','Sınır köyü'],['Parayı alır, Roma’ya dönerim','On yıllık maaş bir kerede. Çatı altından birinci kata taşındın.','son','Birinci kat']])),tag='Yap')
 
 oyun=D('oyun','Arenada bir gün',8,
  A('Elli bin kişi, bedava',
@@ -134,7 +132,7 @@ oyun=D('oyun','Arenada bir gün',8,
    o=[['“Bırak!” diye bağırırım','“Mitte!” sesleri çoğaldı. Düzenleyen kalabalığa uydu; dövüşçü yürüyerek çıktı.'],['Susar, izlerim','Yanındakiler senin yerine bağırdı. Karar yine **kalabalığın** oldu.']]),
   dict(z='Çıkışta',b='Bütün gün yiyecek dağıtıldı, vergi zammı **hiç konuşulmadı**. Komşun: “İmparatorumuz cömert.”',a=dict(**SOK,h=None,a=None,b=None,s=sen(150),n=kisi(320,238,c='#7a6a4a',t='komşu'),bl=ob('balon',320,78,t='Ne cömert!')),
    o=[['Parayı kimin ödediğini sorarım','“Eyaletler,” dedi komşun, omuz silkerek. Cömertlik, başkasının vergisiyle.','son','Soran'],['“Öyle,” derim','Juvenalis bunu iki kelimeyle yazmıştı: **ekmek ve sirk**.','son','Memnun']])),
- S('Colosseum’un kemerlerinde hâlâ sayılar okunuyor: LII, LIII, LIIII. Seyircinin elinde de sayılı bir işaret vardı. Bu neye yarardı?',['Herkesin kendi kapısından girmesine','Gladyatörlerin sırasını belirlemeye','Kemerin yapıldığı yılı yazmaya'],'Kapı ayrı bir **merdivene**, merdiven doğruca senin sırana çıkar. Elli bin kişi böyle karışmadan yerleşirdi. Bugünkü maç biletinde de kapı numarası yazar.'),tag='Yap')
+ S('Colosseum’un kemerlerinde hâlâ sayılar okunuyor: LII, LIII, LIIII. Seyircinin elinde de sayılı bir işaret vardı. Bu neye yarardı?',['Herkesin kendi kapısından girmesine','Kaç bilet satıldığını saymaya','Halkla soyluları ayrı günlere bölmeye'],'Kapı ayrı bir **merdivene**, merdiven doğruca senin sırana çıkar. Elli bin kişi böyle karışmadan yerleşirdi. Bugünkü maç biletinde de kapı numarası yazar.'),tag='Yap')
 
 imp=D('imp','Tahtın bedeli',10,
  A('Kral olmayan kral',
@@ -161,8 +159,7 @@ imp=D('imp','Tahtın bedeli',10,
   dict(i='0️⃣',t='Sıfır rakamı.',a='h',ex='**Hindistan’dan**, İslam dünyası üzerinden geldi. Roma rakamlarında sıfır yoktur.',no='Romalılar sıfırı nasıl yazardı?'),
   dict(i='⚖️',t='“İddia eden ispatlamak zorundadır.”',a='e',ex='Roma hukukunun kuralı. Bugünkü medeni hukukun birçok kavramı da oradan.',no='Hukuk terimlerinin çoğu hangi dilden?'),
   dict(i='📖',t='Rulo yerine sayfa çevrilen kitap.',a='e',ex='**Codex**: sayfalı kitap Roma döneminde yayıldı.',no='Ruloda aradığın sayfayı nasıl bulursun?'),
-  dict(i='🐴',t='At üstünde ayağını bastığın üzengi.',a='h',ex='Asya’dan geldi; Romalı süvari **üzengisiz** binerdi.',no='Roma’nın atlı heykellerinde ayaklar nereye basıyor?')]),
- S('Batı Roma’nın çöküşünü en dürüst anlatan cümle hangisi?',['Para, sınır ve taht krizleri birbirini besledi','Romalılar tembelleşti, savaşmayı ve çalışmayı unuttu','Tek bir barbar saldırısı bütün imparatorluğu bir günde yıktı'],'Savaş para istedi, para bozuldu, bozuk para askeri kızdırdı, asker imparatoru devirdi, sınır boş kaldı. Bu **döngüyü** az önce kendin yaşadın.'),tag='Yap')
+  dict(i='🐴',t='At üstünde ayağını bastığın üzengi.',a='h',ex='Asya’dan geldi; Romalı süvari **üzengisiz** binerdi.',no='Roma’nın atlı heykellerinde ayaklar nereye basıyor?')]),tag='Yap')
 
 yaz(ID,[('Bölüm 1: Şehir','Ev, su, ekmek parası.',[ev,su,para]),('Bölüm 2: İnsanlar','Köle, asker, seyirci.',[kole,lejyon,oyun]),('Bölüm 3: İmparatorluk','Tahtta sekiz yıl ve geriye kalan.',[imp])],
  sub='Yıl 120. Efes’ten geldin, altı katlı bir evde oda tutacaksın. Suyu şehre indir, köle Hermes’in on yılını yaşa, sınırda nöbet tut, sonra tahta çık ve sekiz yıl kalmayı dene.',

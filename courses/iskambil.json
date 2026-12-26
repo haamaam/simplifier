@@ -153,7 +153,8 @@
            "w": 78,
            "t": "karo"
           }
-         }
+         },
+         "t": "Dört renk"
         },
         {
          "b": "Her renkten **13 kart**: 2’den 10’a sayılar, sonra üç resimli kart ve as. 4 × 13 = **52**.",
@@ -170,10 +171,11 @@
            "w": 60,
            "ara": 31
           }
-         }
+         },
+         "t": "On üç kart"
         },
         {
-         "b": "Resimliler: **vale** (J), **kız** (Q), **papaz** (K). Harfler İngilizceden: jack, queen, king.",
+         "b": "**Vale** (J), **kız** (Q), **papaz** (K). Harfler İngilizceden: jack, queen, king.",
          "a": {
           "d": null,
           "a": {
@@ -200,7 +202,8 @@
            "w": 88,
            "t": "papaz"
           }
-         }
+         },
+         "t": "Resimliler"
         },
         {
          "b": "Çoğu oyunda en büyük kart **as**, sonra papaz, kız, vale, 10, 9… ve en küçük **2**. Bu sırayı bilmen, bu kurstaki her oyun için yeter.",
@@ -224,9 +227,12 @@
            "z1": 17,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Büyükten küçüğe"
         }
-       ]
+       ],
+       "bicim": "kartlar",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -397,7 +403,8 @@
            "w": 56,
            "ara": 60
           }
-         }
+         },
+         "t": "Masayı kur"
         },
         {
          "b": "Sırayla birer kart atılır. Kural tek: attığın kart **üsttekiyle aynı sayıysa** yerdeki her şeyi alırsın. Renk önemsiz.",
@@ -424,7 +431,8 @@
            "z1": 18,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Aynı sayıyla al"
         },
         {
          "b": "Aynı sayı yoksa kartın yerde kalır, yığın büyür. **Vale** ise özeldir: üstte ne olursa olsun hepsini alır.",
@@ -463,7 +471,8 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yoksa bırak"
         },
         {
          "b": "Elindeki dört kart bitince dört kart daha dağıtılır. İki kişilik oyunda bu **altı kez** olur, sonra deste biter.",
@@ -483,9 +492,11 @@
            "t": "deste"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yeniden dağıt"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "anlat",
@@ -527,7 +538,9 @@
            "z1": 26,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Pişti",
+         "i": "10 puan"
         },
         {
          "b": "Tek vale üstüne vale atmak ise **çifte pişti**: 20. Ama tek kartı valeyle almak pişti sayılmaz.",
@@ -541,10 +554,12 @@
           "t": {
            "t": "+20"
           }
-         }
+         },
+         "t": "Çifte pişti",
+         "i": "20 puan"
         },
         {
-         "b": "Puanlı kartlar: her **as** ve her **vale** 1, **sinek 2’lisi** 2, **karo 10’lusu** 3.",
+         "b": "Her **as** ve her **vale** 1, **sinek 2’lisi** 2, **karo 10’lusu** 3.",
          "a": {
           "fon": {
            "k": "cuha",
@@ -585,7 +600,9 @@
            "t": "3"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Puanlı kartlar",
+         "i": "1, 2 ya da 3 puan"
         },
         {
          "b": "En çok kart toplayana **3 puan** daha. Hepsini topla: 4 as, 4 vale, 2, 3, 3 = **16**. Yani iki pişti, bütün bu puanlardan fazla eder.",
@@ -616,9 +633,12 @@
            "c": "#ffe9a8"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "En çok kart",
+         "i": "3 puan"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "kgpisti",
@@ -1005,7 +1025,8 @@
            "t": "Sen",
            "c": "#2f7d43"
           }
-         }
+         },
+         "t": "Masaya otur"
         },
         {
          "b": "Biri kart çıkar, ötekiler birer kart atar. Bu dört karta **el** denir. Rıza karo 9 çıktı.",
@@ -1021,7 +1042,8 @@
             "y": 146
            }
           }
-         }
+         },
+         "t": "El başlar"
         },
         {
          "b": "Herkes **çıkan renge uymak** zorunda: elinde karo varsa karo atar. Nur vale, Cem 4 verdi.",
@@ -1046,7 +1068,8 @@
             "y": 146
            }
           }
-         }
+         },
+         "t": "Renge uy"
         },
         {
          "b": "O renkten **en büyüğü** atan dört kartı da alır. Sen kızı attın: el senin, yeni eli de sen çıkarsın.",
@@ -1062,7 +1085,8 @@
            },
            "par": 1
           }
-         }
+         },
+         "t": "En büyük alır"
         },
         {
          "b": "Başka renkten büyük kart **işe yaramaz**. Karo bitmiş olsaydı ve maça ası atsaydın eli yine vale alırdı.",
@@ -1074,9 +1098,11 @@
            "n": "SA",
            "par": 0
           }
-         }
+         },
+         "t": "Başka renk almaz"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "kgtrick",
@@ -2235,7 +2261,8 @@
             "y": 146
            }
           }
-         }
+         },
+         "t": "Küçük kart hazine"
         },
         {
          "b": "Sende maça kızı ve 4 var. Eli papaz alıyor: **kızı** at, bedava kurtul. 4’ü sakla, sonda lazım olacak.",
@@ -2259,7 +2286,8 @@
            "z1": 16,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Bedava kurtul"
         },
         {
          "b": "Eli nasıl olsa alıyorsan **en büyüğünle** al. Küçükle almak, küçüğü boşa yakmaktır.",
@@ -2288,7 +2316,8 @@
            "c": "#ffffff"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Alacaksan büyükle al"
         },
         {
          "b": "Az kartın olan rengi **çabuk bitir**. O renk bir daha çıkınca elin serbest: rıfkıyı o zaman yollarsın.",
@@ -2326,9 +2355,11 @@
            "t": "sonra yolla"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kısa rengi bitir"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "kgtrick",
@@ -2426,7 +2457,7 @@
          }
         },
         {
-         "b": "**1. El alma.** Herkes birer kart atar, en büyük alır. Batak, king, briç ve birazdan göreceğin **maça kızı** buradan.",
+         "b": "Herkes birer kart atar, en büyük alır. Batak, king, briç ve birazdan göreceğin **maça kızı** buradan.",
          "a": {
           "fon": {
            "k": "cuha",
@@ -2457,7 +2488,7 @@
          "i": "batak, king, briç"
         },
         {
-         "b": "**2. Yerden toplama.** Elindeki kart yerdekiyle eşleşirse toplarsın. Pişti böyledir; İtalyanların **scopa**’sında toplamı tutan kartlar da alınır.",
+         "b": "Elindeki kart yerdekiyle eşleşirse toplarsın. Pişti böyledir; İtalyanların **scopa**’sında toplamı tutan kartlar da alınır.",
          "a": {
           "fon": {
            "k": "cuha",
@@ -2494,7 +2525,7 @@
          "i": "pişti, scopa"
         },
         {
-         "b": "**3. Per kurma.** Çeker, atar, elini üçlü ve sıralı takımlara dizersin. **Konken**, **51**, hatta taşlarla oynanan **okey** bu ailedendir.",
+         "b": "Çeker, atar, elini üçlü ve sıralı takımlara dizersin. **Konken**, **51**, hatta taşlarla oynanan **okey** bu ailedendir.",
          "a": {
           "fon": {
            "k": "cuha",
@@ -2526,7 +2557,7 @@
          "i": "konken, 51, okey"
         },
         {
-         "b": "**4. Elden çıkarma.** Kartlarını ilk bitiren kazanır. **Pis yedili**, **papaz kaçtı**, **blöf**.",
+         "b": "Kartlarını ilk bitiren kazanır. **Pis yedili**, **papaz kaçtı**, **blöf**.",
          "a": {
           "fon": {
            "k": "cuha",
@@ -2613,16 +2644,16 @@
       },
       {
        "t": "mcq",
-       "q": "Başka bir oyun: herkes elini sayar, 7 atılınca yanındaki kart çeker, kartı ilk biten kazanır. Elinde az kalan birini görünce ne düşünürsün?",
+       "q": "Hiç bilmediğin bir oyuna oturtuldun, tek soru sorma hakkın var. Hangisi en çok işine yarar?",
        "o": [
-        "Bitirmek üzere: önünü kesmeliyim",
-        "Kaybediyor: kartı kalmamış",
-        "Büyük kartları bitmiş: eli alamaz",
-        "Önemi yok, kart sayısı şanstır"
+        "Kazanan, ne yaparak kazanıyor?",
+        "Kişi başı kaç kart dağıtılıyor?",
+        "Vale bu oyunda kaç puan?",
+        "Oyun kaç el sürüyor?"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Elden çıkarma ailesinde **az kart** iyidir. El alma oyunlarında ise herkesin kart sayısı hep eşit gider."
+       "ex": "Bu sorunun yanıtı **aileyi** söyler: el almak, yerden toplamak, per kurmak ya da kartı bitirmek. Aile belli olunca büyük kartın iyi mi kötü mü olduğunu da bilirsin."
       },
       {
        "t": "karar",
@@ -2792,7 +2823,8 @@
            "w": 88,
            "par": 1
           }
-         }
+         },
+         "t": "Nasıl bir oyun?"
         },
         {
          "b": "Her **kupa 1** puan, **maça kızı** tek başına **13**. Toplam 26 puan; birine yazılacak. En az puanı olan kazanır.",
@@ -2821,7 +2853,8 @@
            "t": "13"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Puanlar ne?"
         },
         {
          "b": "Rengin bitince istediğini atarsın: **maça kızını** başkasının eline bırakmanın anı budur. Biri kupa atmadan kupayla **çıkılmaz**.",
@@ -2902,9 +2935,11 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kızdan nasıl kurtulurum?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "anlat",
@@ -3185,7 +3220,9 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yedi",
+         "i": "üç kart çektirir"
         },
         {
          "b": "**Vale** her karta uyar ve rengi **sen** seçersin. En güçlü kart budur; yalnız vale üstüne vale atılmaz.",
@@ -3220,7 +3257,9 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Vale",
+         "i": "rengi sen seç"
         },
         {
          "b": "Son kartın kalınca **“tek kart!”** dersin. Biri bitirince ötekiler elindekini ceza yazar: vale 25, yedi 20, as 15, resimliler 10.",
@@ -3249,9 +3288,13 @@
            "t": "25 + 20 + 10"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Son kart",
+         "i": "“tek kart!”"
         }
-       ]
+       ],
+       "bicim": "kartlar",
+       "giris": 1
       },
       {
        "t": "kgyedi",
@@ -3862,7 +3905,9 @@
            "t": "koz: kupa",
            "z": -1
           }
-         }
+         },
+         "t": "Deste",
+         "i": "24 kart"
         },
         {
          "b": "Güç sırası şaşırtır: as en büyük, hemen ardından **onlu**. Sonra papaz, kız, vale, dokuz.",
@@ -3882,7 +3927,9 @@
            "ara": 70
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Güç sırası",
+         "i": "onlu ikinci"
         },
         {
          "b": "Aldığın kartlar puan verir: as **11**, onlu **10**, papaz **4**, kız **3**, vale **2**, dokuz 0.",
@@ -3895,17 +3942,22 @@
            "z1": 18,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Kart puanları",
+         "i": "as 11, onlu 10"
         },
         {
-         "b": "Hedef: elde **66** puana önce varmak. Destede toplam 120 kart puanı var; yarısından biraz fazlası yani.",
+         "b": "Elde **66** puana önce varmak. Destede toplam 120 kart puanı var; yarısından biraz fazlası yani.",
          "a": {
           "t": {
            "t": "4 × 30 = 120"
           }
-         }
+         },
+         "t": "Hedef",
+         "i": "66 puan"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "anlat",
@@ -4089,7 +4141,8 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yedi sütun"
         },
         {
          "b": "Bir sütunun açık kartları gidince alttaki **kapalı kart açılır**. Oyunun gerçek kazancı budur.",
@@ -4124,7 +4177,8 @@
            "par": 1
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kapalı kartı aç"
         },
         {
          "b": "Boşalan sütuna yalnız **papaz** gelir. Takılırsan desteden kart açarsın; deste bitince baştan döner.",
@@ -4152,9 +4206,12 @@
            "t": "deste"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Boş sütun ve deste"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -4393,7 +4450,8 @@
            "c": "#ffd95a",
            "w": 3
           }
-         }
+         },
+         "t": "Kim kiminle oynar?"
         },
         {
          "b": "İhale bitince büyük numara: ihaleyi alanın ortağı elini **masaya açar**. Buna **yer** denir. İki elin 26 kartını da sen oynarsın.",
@@ -4422,7 +4480,8 @@
            "ara": 34
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "İhaleyi alınca ne olur?"
         },
         {
          "b": "El gücü sayıyla söylenir: as **4**, papaz **3**, kız **2**, vale **1**. Destede toplam 40 puan var; ortalama el 10.",
@@ -4450,7 +4509,8 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Elim güçlü mü, nasıl anlarım?"
         },
         {
          "b": "12–13 puanla konuşmaya başlanır. İki ortağın toplamı **25’i** bulursa **manş** denen büyük ikrama gidilir: örneğin dört maça, yani 10 el.",
@@ -4488,9 +4548,11 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Ne zaman konuşurum?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "mcq",
@@ -4701,7 +4763,8 @@
            "ara": 66,
            "par": "0 1"
           }
-         }
+         },
+         "t": "Kartlar nasıl gelir?"
         },
         {
          "b": "Yedi kartın en iyi beşini kurarsın. Burada üç papaz ve iki sekiz: **ful**. Güçlü eller, seyrek gelenlerdir.",
@@ -4717,7 +4780,8 @@
            "z1": 19,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Elimi nasıl kurarım?"
         },
         {
          "b": "Güçlüden zayıfa: aynı renkten sıralı beş, **kare** (dört aynı), **ful**, **renk** (beşi aynı renk), **kent** (sıralı beş), üçlü, iki çift, çift.",
@@ -4769,7 +4833,8 @@
            "z1": 13
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Hangi el daha güçlü?"
         },
         {
          "b": "Kartlar **üç, bir, bir** açılır; her açılıştan sonra bahis gelir. Görmek, artırmak ya da **çekilmek** serbest. Herkes çekilirse kalan, elini göstermeden kazanır.",
@@ -4806,9 +4871,11 @@
            "t": "bir daha"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Bahis ne zaman?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "kgout",
@@ -4950,7 +5017,8 @@
            "z1": 26,
            "c": "#ffd95a"
           }
-         }
+         },
+         "t": "Amaç ne?"
         },
         {
          "b": "**Çek** dersin, bir kart gelir. **Dur** dersin, sıra kasaya geçer. 21’i geçersen **battın**, bahis hemen gider.",
@@ -4961,7 +5029,8 @@
           "t": {
            "t": "25: battın"
           }
-         }
+         },
+         "t": "Sıra bende, ne yaparım?"
         },
         {
          "b": "Kasanın seçme hakkı yok: 16 ve altında **çekmek**, 17 ve üstünde **durmak** zorunda. Yani açık kartı 5 ya da 6 ise batma ihtimali yüksek.",
@@ -4989,10 +5058,11 @@
            "c": "#ffd95a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kasa nasıl oynar?"
         },
         {
-         "b": "Peki kasa nereden kazanır? **Sen önce oynarsın.** Batarsan paran gider; kasa da arkandan batsa bile geri gelmez.",
+         "b": "**Sen önce oynarsın.** Batarsan paran gider; kasa da arkandan batsa bile geri gelmez.",
          "a": {
           "fon": {
            "k": "cuha",
@@ -5020,9 +5090,11 @@
            "z1": 18
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kasa nereden kazanır?"
         }
-       ]
+       ],
+       "bicim": "soru"
       },
       {
        "t": "kgbj",

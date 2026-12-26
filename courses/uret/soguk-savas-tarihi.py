@@ -24,8 +24,7 @@ dunya=D('dunya','Ateşlenmeyen savaş',10,
   T('1947’de Sovyetler Boğazlar’da üs isterken ABD, Türkiye ve Yunanistan’a yardım kararı aldı: **Truman Doktrini**. Soğuk Savaş’ın resmî başlangıcı çoğu zaman bu tarihle anılır.',a=kt(240,70,'Sovyetler Birliği',260,54,SB),b=kt(240,170,'Türkiye',180,60,'#fff1cc',z1=22),c=kt(70,170,'NATO',110,54,AB),o=ok(130,170,146,170,c=M,w=4),d=yazi(240,240,'1947 yardım · 1952 NATO',18,G1)),
   T('1950’de Kore’ye asker yolladı, 1952’de **NATO’ya** girdi. Sovyet sınırındaki iki NATO ülkesinden biriydi. İzmir ve İncirlik birazdan hikâyenin tam ortasına oturacak.',d=dict(t='sınırdaki ülke'))),
  dict(t='ssyaris',h='Sekiz yıl, iki ülke',b='Her yıl karar ver: füze yap ya da yapma. Karşı taraf, **geçen yıl ne yaptığını sandığını** kopyalar. Halkının refahını en az **20’ye** çıkar.',denetim=0,hedef=20,ex='İki taraf da durmak istese bile yarış sürebilir, çünkü karşının ne yaptığını **yanlış görebilirsin**. Her yanlış görüş yeni bir karşılık doğurur.'),
- dict(t='ssyaris',h='Aynı sekiz yıl, denetçilerle',b='Bir anlaşma yapıldı: iki taraf da birbirinin üslerine **denetçi** yolluyor, artık yanlış görme yok. Refahı **30’a** çıkar.',denetim=1,hedef=30,ex='1987’deki INF anlaşması tam bunu yaptı: denetçiler sahaya indi, iki binden fazla füze **parçalandı**. Reagan bir Rus atasözünü tekrar edip duruyordu: “Güven, ama doğrula.”'),
- S('Komşunla bahçe duvarının yüksekliği konusunda yarışıyorsunuz. İkiniz de aslında alçak duvar istiyorsunuz ama güvenmiyorsunuz. İlk ne işe yarar?',['Duvarı birlikte ölçmek','Biraz daha yüksek örmek','Ondan önce davranmak'],'Sorun kötü niyet değil **bilgi eksikliği**. Ölçüm ortaksa kimse “ya o yükselttiyse” diye tuğla almaz.'),tag='Yap')
+ dict(t='ssyaris',h='Aynı sekiz yıl, denetçilerle',b='Bir anlaşma yapıldı: iki taraf da birbirinin üslerine **denetçi** yolluyor, artık yanlış görme yok. Refahı **30’a** çıkar.',denetim=1,hedef=30,ex='1987’deki INF anlaşması tam bunu yaptı: denetçiler sahaya indi, iki binden fazla füze **parçalandı**. Reagan bir Rus atasözünü tekrar edip duruyordu: “Güven, ama doğrula.”'),tag='Yap')
 
 casus=D('casus','Gölgedekiler',10,
  A('Kırılamayan şifre',
@@ -107,8 +106,7 @@ alarm=D('alarm','Beş füze',10,
   T('Neden ona inanmalı? Petrov asıl nöbetçi değildi, hasta bir arkadaşının yerine gelmişti. Üstelik askerden çok **mühendisti**; sistemin nasıl yanılabileceğini biliyordu.',**GECE,k=kisi(240,238,c='#4a5a3a',sapka='kasket',t='mühendis',tc='#ffffff'),b=ob('balon',240,90,t='Beş füze mi? Saçma.'))),
  A('Kırmızı telefon',
   T('Küba krizinde mektuplar elçilikten elçiliğe **saatlerce** gidiyordu. 1963’te Moskova ile Washington arasına doğrudan hat çekildi.',a=kt(90,140,'Washington',140,60,AB),b=kt(390,140,'Moskova',140,60,SB),l=ob('cizgi',165,140,x2=315,y2=140,c=K,w=5),t=ob('sstel',240,80,cal=1,s=0.8)),
-  T('Filmlerdeki gibi kırmızı bir telefon değildi: **yazıcıydı**. Yazılı mesaj yanlış anlaşılmaya, ses tonuna ve kötü çeviriye daha az açıktır. Her saat başı deneme metni yollanırdı.',t=dict(cal=0,o=0.3),x=ob('carpi',240,80,w=20),y=kt(240,220,'yazıcı: şiir, yemek tarifi, futbol sonucu',360,50,'#fffdf6',z1=16))),
- S('Bankan arıyor: “Hesabınızdan para çekiliyor, hemen şifrenizi söyleyin.” Arkadan bir ses daha: “Ben de müdürüm, doğru.” Petrov olsa ne yapardı?',['Kapatıp bankayı kendisi arardı','İki kişi söylediği için inanırdı','Süre dolmadan şifreyi verirdi'],'İki ses **aynı kaynaktan** geliyor, yani tek kaynak. Bağımsız yol, numarayı kendinin çevirmesidir. Aceleyi yaratan da çoğu zaman yalanı söyleyendir.'),tag='Yap')
+  T('Filmlerdeki gibi kırmızı bir telefon değildi: **yazıcıydı**. Yazılı mesaj yanlış anlaşılmaya, ses tonuna ve kötü çeviriye daha az açıktır. Her saat başı deneme metni yollanırdı.',t=dict(cal=0,o=0.3),x=ob('carpi',240,80,w=20),y=kt(240,220,'yazıcı: şiir, yemek tarifi, futbol sonucu',360,50,'#fffdf6',z1=16))),tag='Yap')
 
 yasam=D('yasam','İki tarafta bir gün',9,
  A('Başkalarının toprağında',
@@ -147,7 +145,7 @@ miras=D('miras','Hâlâ içinde yaşıyoruz',8,
  A('Kaynaklara dikkat',
   T('Bu kurstaki en önemli olayların çoğu yıllarca **gizliydi**: İzmir takası, Arhipov, Petrov. Bugün bildiklerimizin arasında da henüz açılmamış dosyalar var.',a=ob('belge',150,140,w=120,h=140,t='GİZLİ',z1=20,muhur=1),b=ob('belge',330,140,w=120,h=140,t='1962 → 2002',z1=16)),
   T('O yüzden “tarih böyle oldu” cümlesinin sonuna küçük bir **şimdilik** eklemek iyi bir alışkanlıktır.',y=yazi(240,250,'şimdilik',26,OR))),
- S('Dünya 1945–1991 arasında nükleer savaştan nasıl kurtuldu? En dürüst cevap hangisi?',['Denge, sağduyu ve epeyce şans','Yalnız caydırıcılık sayesinde','Liderler hiç hata yapmadığı için'],'Caydırıcılık savaşı istenmez kıldı, ama **kazayı** önlemedi. Onu birkaç kişinin o gün nöbette olması önledi.'),tag='Yap')
+ S('Biri diyor ki: “1962’de de 1983’te de savaş çıkmadı. Demek ki sistem iyi çalışıyordu.” Ne dersin?',['İyi bitmesi, güvenli olduğunu göstermez','Doğru, caydırıcılık iki kez işe yaradı','Yanlış, iki olay da büyütülmüş hikâyeler'],'Karşılıklı korku savaşı istenmez kıldı, ama **kazayı** önlemedi. O iki gecede kazayı önleyen, birkaç kişinin o gün nöbette olmasıydı.'),tag='Yap')
 
 yaz(ID,[('Bölüm 1: Yarış','Füzeler, casuslar ve uzay.',[dunya,casus,uzay]),('Bölüm 2: Uçurum','Küba’da on üç gün, 1983’te on iki dakika.',[kuba,alarm]),('Bölüm 3: İnsanlar','İki tarafta yaşam ve bugüne kalan.',[yasam,miras])],
  sub='İki dev kırk beş yıl savaşmadan savaştı. Silah yarışını sen yönet, casus mesajını çöz, uyduyu yörüngeye oturt, Kennedy’nin masasında karar ver ve beş füzenin gerçek olup olmadığını on iki dakikada anla.',

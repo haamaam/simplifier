@@ -263,7 +263,7 @@
          }
         },
         {
-         "b": "**Genel plan**: nerede olduğumuzu söyler. İnsan küçüktür, mekân konuşur.",
+         "b": "Nerede olduğumuzu söyler. İnsan küçüktür, mekân konuşur.",
          "a": {
           "a": {
            "t": "genel plan"
@@ -273,7 +273,7 @@
          "i": "neredeyiz?"
         },
         {
-         "b": "**Bel plan**: ne yaptığını gösterir. Eller, duruş, karşısındaki kişi.",
+         "b": "Ne yaptığını gösterir. Eller, duruş, karşısındaki kişi.",
          "a": {
           "a": {
            "k": "flkare",
@@ -394,7 +394,7 @@
          "i": "ne yapıyor?"
         },
         {
-         "b": "**Yakın plan**: ne hissettiğini gösterir. Yüz perdeyi doldurunca seyirci düşünceyi okumaya başlar.",
+         "b": "Ne hissettiğini gösterir. Yüz perdeyi doldurunca seyirci düşünceyi okumaya başlar.",
          "a": {
           "a": {
            "k": "flkare",
@@ -515,7 +515,7 @@
          "i": "ne hissediyor?"
         },
         {
-         "b": "**Ayrıntı planı**: “buna bak” der. Bir mektup, bir düğme, titreyen bir el. Az kullanılırsa güçlüdür.",
+         "b": "“Buna bak” der. Bir mektup, bir düğme, titreyen bir el. Az kullanılırsa güçlüdür.",
          "a": {
           "a": {
            "k": "flkare",
@@ -1627,15 +1627,18 @@
            "w": 190,
            "t": "ne hissetti?"
           }
-         }
+         },
+         "t": "Göz kırpmak gibi"
         },
         {
          "b": "**Büyük Tren Soygunu**, 1903. On iki dakikada soygun, kovalamaca ve dans salonu arasında gidip gelir. Seyirci “aynı anda, başka yerde” fikrini böyle öğrendi.",
-         "g": "fil-tren"
+         "g": "fil-tren",
+         "t": "Aynı anda, başka yerde"
         },
         {
          "b": "Yüz yıla yakın süre kurgu gerçekten **kesmekti**: film şeridi böyle bir masada makasla kesilip bantla yapıştırılırdı. Telefondaki kurgu uygulamasının “kes” düğmesi oradan kalma.",
-         "g": "fil-masa"
+         "g": "fil-masa",
+         "t": "Makas ve bant"
         },
         {
          "b": "**Hareket üstüne kes.** Adam kapıyı açarken uzak plandan yakına geçersen göz hareketi izler, kesmeyi görmez.",
@@ -1735,9 +1738,11 @@
            "t": "…kolu tutar"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Hareket üstüne"
         }
-       ]
+       ],
+       "bicim": "oku"
       },
       {
        "t": "flkurgu",
@@ -2952,7 +2957,9 @@
            "t": "ses yakından"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Mikrofon yakın",
+         "i": "bir karış öte"
         },
         {
          "b": "Çekimin başında bir kez **el çırp**. Görüntüde ellerin birleştiği kare ile sesteki tepeyi üst üste koyarsan iki kayıt eşlenir. Sinema tahtası da bunun içindir.",
@@ -2965,7 +2972,9 @@
            "ac": 0.5
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "El çırp",
+         "i": "iki kaydı eşler"
         },
         {
          "b": "Filmde duyduğun seslerin çoğu sette kaydedilmez, sonradan **elle** yapılır. Buna foley denir. Kulak kaynağı değil **dokuyu** tanır: çıtırtı, hışırtı, cızırtı.",
@@ -2991,13 +3000,19 @@
            "z1": 17
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Elle yapılan sesler",
+         "i": "foley"
         },
         {
          "b": "Tahtanın üstünde sahne, plan ve tekrar numarası yazar. Çırpılınca çıkan **tak** sesi eşleme noktasıdır.",
-         "g": "fil-tahta"
+         "g": "fil-tahta",
+         "t": "Sinema tahtası",
+         "i": "“tak”"
         }
-       ]
+       ],
+       "bicim": "kartlar",
+       "giris": 1
       },
       {
        "t": "tani",
@@ -4747,18 +4762,6 @@
          }
         }
        ]
-      },
-      {
-       "t": "mcq",
-       "q": "Bir sahneni izliyorsun: ışık güzel, oyuncu iyi, müzik etkileyici. Yine de seyirci ne olduğunu anlamıyor. İlk nereye bakarsın?",
-       "o": [
-        "Planların sırasına ve eksik bilgiye",
-        "Kameranın kalitesine",
-        "Renk ayarına"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Seyirci bilgiyi planların **arasında** kurar. Bir plan eksik ya da yanlış yerdeyse en pahalı kamera da onu tamamlayamaz."
       }
      ]
     }

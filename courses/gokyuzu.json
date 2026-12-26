@@ -346,7 +346,9 @@
            "fov": 90,
            "z": -8
           }
-         }
+         },
+         "t": "Dolunay",
+         "i": "gün batarken doğar"
         },
         {
          "b": "Ay her gün yaklaşık **50 dakika geç** doğar. Dolunaydan bir hafta sonra gece yarısı doğar: sabah işe giderken gördüğün **yarım Ay** odur.",
@@ -388,7 +390,9 @@
            "z1": 13
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yarım Ay",
+         "i": "gece yarısı doğar"
         },
         {
          "b": "Yeni aydan sonraki ince hilal ise Güneş’in **hemen arkasındadır**: gün batınca batıda alçakta görünür, bir iki saatte batar.",
@@ -404,9 +408,12 @@
            "z": -8
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "İnce hilal",
+         "i": "gün batınca batıda"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "phase",
@@ -809,7 +816,8 @@
            "c": "#ffffff"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Güneş neden karardı?"
         },
         {
          "b": "**Ay tutulmasında** sıra değişir: Dünya ortada. Bizim koca gölgemiz Ay’a düşer, Ay **kızarır**. Gece olan her yerden görünür.",
@@ -851,10 +859,11 @@
            "c": "#ff9a8a"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Ay tutulması farklı mı?"
         },
         {
-         "b": "Neden her ay olmaz? Ay’ın yolu **5 derece eğik**: çoğu ay gölge üstten ya da alttan geçer. Yılda iki dönemde yollar kesişir.",
+         "b": "Ay’ın yolu **5 derece eğik**: çoğu ay gölge üstten ya da alttan geçer. Yılda iki dönemde yollar kesişir.",
          "a": {
           "fon": {
            "k": "uzay",
@@ -902,9 +911,12 @@
            "c": "#b9c7e6"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Neden her ay olmuyor?"
         }
-       ]
+       ],
+       "bicim": "soru",
+       "giris": 1
       },
       {
        "t": "eclipse",
@@ -1324,7 +1336,8 @@
            "l": "ori",
            "isim": 0
           }
-         }
+         },
+         "t": "Kemeri bul"
         },
         {
          "b": "Omzundaki turuncu yıldız **Betelgeuse**, ayağındaki mavi beyaz **Rigel**. Renk **sıcaklıktır**: mavi olan çok daha sıcak.",
@@ -1335,7 +1348,8 @@
            "alt": 40,
            "fov": 55
           }
-         }
+         },
+         "t": "Omuz ve ayak"
         },
         {
          "b": "Kemer bir **ok** gibidir. Sola, aşağı uzat: göğün en parlak yıldızı **Sirius**. Sağa, yukarı uzat: turuncu **Aldebaran**, sonra küçük bir yıldız öbeği, **Ülker**.",
@@ -1346,9 +1360,11 @@
            "fov": 105,
            "cizgi": "mintaka-sirius-1 alnitak-aldebaran-1"
           }
-         }
+         },
+         "t": "Kemeri uzat"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "gok",
@@ -1521,7 +1537,8 @@
            "isim": 0,
            "l": "leo"
           }
-         }
+         },
+         "t": "Titriyor mu?"
         },
         {
          "b": "İkinci ipucu: hep **aynı yolda** dizilirler. Güneş’in ve Ay’ın geçtiği yol. Kuzeyde, kepçenin yanında gezegen **olmaz**.",
@@ -1529,7 +1546,8 @@
           "s": {
            "isim": 1
           }
-         }
+         },
+         "t": "Nerede duruyor?"
         },
         {
          "b": "Üçüncüsü parlaklık ve renk. **Venüs**: en parlak, hep alacakaranlıkta. **Jüpiter**: bütün gece, beyaz sarı. **Mars** turuncu, **Satürn** solgun sarı.",
@@ -1601,9 +1619,11 @@
            "c": "#ffffff"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Ne kadar parlak?"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "gok",
@@ -1924,16 +1944,16 @@
       },
       {
        "t": "mcq",
-       "q": "Güneş şu an birdenbire sönse (sönmez ama diyelim), ne zaman fark ederdin?",
+       "q": "Ay’daki bir astronotla konuşuyorsun. Soruyu sordun; o da hiç beklemeden cevap verdi. Cevabı en erken ne zaman duyarsın?",
        "o": [
-        "Yaklaşık 8 dakika sonra",
-        "Hemen, aynı anda",
-        "Ertesi sabah doğmayınca",
-        "Yaklaşık 1 saniye sonra"
+        "Yaklaşık 2,6 saniye sonra",
+        "Yaklaşık 1,3 saniye sonra",
+        "Hemen, telefondaki gibi",
+        "Yaklaşık 8 dakika sonra"
        ],
        "a": 0,
        "sh": 1,
-       "ex": "Son ışık 8 dakika daha gelir. **Çekimi** de aynı hızda yol alır: Dünya da 8 dakika boyunca olmayan bir Güneş’in çevresinde dönmeyi sürdürürdü."
+       "ex": "Radyo dalgası da ışık hızıyla gider: soru 1,3 saniyede varır, cevap 1,3 saniyede döner. Apollo kayıtlarında her sorudan sonra duyulan **sessizlik** budur."
       }
      ]
     }

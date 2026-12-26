@@ -88,7 +88,7 @@ dokuz=D('roman','Dokuz sekizlik',10,
   T('Dokuzun başka bölünüşleri de var. İster kısa kısa uzun kısa, ister uzun başta. Yeni bir aksak duyunca tek soru: **uzun adım nerede?**',yeni=1,k=KU('D.T.D..T.',sub=1,grp='2232',w=46),ses=Z('D.T.D..T.',170,sub=1,n=4,grp='2232'))),tag='Yap')
 
 sahne=D('sahne','Bir şarkıya eşlik et',9,
- A('Darbukacının dört işi',
+ A('Darbukacının işi ne?',
   T('Eşlik etmek kalıp ezberlemek değildir. Önce **dinle**: ezgi kaça sayılıyor? İkişer mi yürüyor, aksıyor mu?',k=DR(),ses=dict(mel=HIC,bpm=92,d='........',sub=2,n=4)),
   T('Sonra **uyanı seç**. Yerinde bir Maksum her şeye uyar; ağır ve köylü istiyorsan Baladi, sert istiyorsan Said.',ses=[dict(mel=HIC,bpm=92,d=MAK,sub=2,n=4,ad='Maksum ile'),dict(mel=HIC,bpm=92,d=BAL,sub=2,n=4,ad='Baladi ile')]),
   T('Bölüm sonunu **haber ver**: son ölçüde boşlukları doldur. Ve hep aynı kural: ezgi konuşurken **az** çal, ezgi susunca **sen** konuş.',yeni=1,a=KU(MAK,y=90,w=48),b=KU('DTkTTkTk',y=190,w=48,t='bölüm sonu'),ses=Z(MAK+MAK+MAK+'DTkTTkTk',100,n=1))),

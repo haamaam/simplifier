@@ -103,8 +103,7 @@ tarih=D('devrim','Tarihi değiştiren şişeler',11,
   G('**Shalimar**, 1925, Jacques Guerlain. Anlatılana göre Jicky’ye bir şişe vanilin boşalttı, ne olacak diye. Bol vanilya ve bergamot; amber ailesinin **annesi** sayılır.','pf-shalimar'),
   T('**Eau Sauvage**, 1966, Edmond Roudnitska. Yaseminin havadar yanını veren **hedione** ilk kez öne çıktı. Limonlu kolonyanın içinden ışık geçiyor gibiydi.',p=ob('piramit',170,160,ust='limon',orta='hedione',dip='meşe yosunu'),y=yazi(390,140,'1966',34,TR)),
   T('**Angel**, 1992, Olivier Cresp’in imzasını taşıyor. Pamuk şekeri kokan **etil maltol** ile toprak kokan paçuli, yan yana. İnsanlar ya bayıldı ya nefret etti; tatlı (**gurme**) parfüm çağını açtı.',p=dict(ust='meyve',orta='pamuk şekeri',dip='bol paçuli'),y=dict(t='1992')),
-  T('**CK One**, 1994. Kadın ya da erkek değil, **ikisi**. Temiz, saydam, çay ve misk. Bir kuşak parfümü artık arkadaşıyla paylaşıyordu.',p=dict(ust='bergamot',orta='yeşil çay',dip='beyaz misk'),y=dict(t='1994'))),
- S('Fougère Royale, No. 5 ve Angel’ı aynı listeye koyduran ortak yan ne?',['Yeni bir maddeyi alışılmadık cesaretle kullanıp yeni bir yol açmaları','En pahalı doğal çiçekleri kullanmaları','Herkesin ilk koklayışta sevmesi','Kokularının çok uzun kalması'],'Kumarin, aldehit, etil maltol: üçü de laboratuvar işi ve üçü de “fazla” bulunmuştu. Angel’dan nefret eden de çoktu; önemli olmak herkese sevilmek değil.'))
+  T('**CK One**, 1994. Kadın ya da erkek değil, **ikisi**. Temiz, saydam, çay ve misk. Bir kuşak parfümü artık arkadaşıyla paylaşıyordu.',p=dict(ust='bergamot',orta='yeşil çay',dip='beyaz misk'),y=dict(t='1994'))))
 
 usta=D('usta','Burunlar',9,
  A('Adını bilmediğin yazar',

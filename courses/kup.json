@@ -135,28 +135,34 @@
          }
         },
         {
-         "b": "**Merkez**: tek renk, altı tane. İçerideki çekirdeğe vidalıdır, komşuluğu hiç değişmez. Bu yüzden yüzün rengini **merkez söyler**.",
+         "b": "Tek renk, altı tane. İçerideki çekirdeğe vidalıdır, komşuluğu hiç değişmez. Bu yüzden yüzün rengini **merkez söyler**.",
          "a": {
           "k": {
            "gri": "merkez"
           }
-         }
+         },
+         "t": "Merkez",
+         "i": "tek renk, altı tane"
         },
         {
-         "b": "**Kenar**: iki renk, on iki tane. Hep iki merkezin arasında durur.",
+         "b": "İki renk, on iki tane. Hep iki merkezin arasında durur.",
          "a": {
           "k": {
            "gri": "kenar"
           }
-         }
+         },
+         "t": "Kenar",
+         "i": "iki renk, on iki tane"
         },
         {
-         "b": "**Köşe**: üç renk, sekiz tane. Kenar asla köşe olmaz, köşe asla kenar olmaz.",
+         "b": "Üç renk, sekiz tane. Kenar asla köşe olmaz, köşe asla kenar olmaz.",
          "a": {
           "k": {
            "gri": "kose"
           }
-         }
+         },
+         "t": "Köşe",
+         "i": "üç renk, sekiz tane"
         },
         {
          "b": "Her parçanın **tek bir evi** var: renklerinin merkezlerinin buluştuğu yer. Beyaz-yeşil kenar, beyaz ile yeşil merkezin arasına aittir.",
@@ -171,9 +177,13 @@
            "hl": "WG"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Parçanın evi",
+         "i": "tek bir yer"
         }
-       ]
+       ],
+       "bicim": "kartlar",
+       "giris": 1
       },
       {
        "t": "kpev",
@@ -232,7 +242,9 @@
            "hx": 0,
            "hy": -118
           }
-         }
+         },
+         "t": "R",
+         "i": "sağ yüz"
         },
         {
          "b": "Kesme işareti **ters yön**: R’. İki ise **yarım tur**: R2.",
@@ -256,7 +268,9 @@
            "hy": -96
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "İşaretler",
+         "i": "ters ve yarım tur"
         },
         {
          "b": "**U** üst, **F** ön. Karşılarındakiler: **D** alt, **B** arka, **L** sol. Harfler merkezlerin üstünde yazılı duracak.",
@@ -280,7 +294,9 @@
            "hy": -96
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Öteki harfler",
+         "i": "U D F B L"
         },
         {
          "b": "**y** bir hamle değil: bütün küpü elinde döndürürsün, hiçbir şey bozulmaz. Yalnız **önündeki yüz** değişir.",
@@ -295,9 +311,12 @@
            "hy": -118
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "y",
+         "i": "küpü döndür"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "kpcoz",
@@ -609,7 +628,8 @@
            "gri": "arti",
            "pit": 22
           }
-         }
+         },
+         "t": "Evini bul"
         },
         {
          "b": "**U** ile üstü çevir, yan renk **kendi merkeziyle** alt alta gelsin. Sonra o yüzü iki kez çevir: beyaz tam yerine, aşağı iner.",
@@ -620,7 +640,8 @@
            "hy": -118,
            "sf": "{\"kur\":\"\"}"
           }
-         }
+         },
+         "t": "Üstüne getir, indir"
         },
         {
          "b": "Dördü inince altta **beyaz artı** olur ve her kolunun yan rengi merkeziyle aynıdır. Yan renkler tutmuyorsa artı değil, **süs**tür: üst katlar oturmaz.",
@@ -635,9 +656,11 @@
            "pit": -27
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yanlarını kontrol et"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "kpkarar",
@@ -1177,7 +1200,8 @@
            "hiz1": 1.4,
            "hy": -112
           }
-         }
+         },
+         "t": "U ile say"
         },
         {
          "b": "Uyan ikisini **arkaya ve sağa** al. Dizi öndekiyle soldakini değiştirir: **R U R’ U R U2 R’ U**.",
@@ -1194,7 +1218,8 @@
            "hiz1": 0.7
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Arkaya ve sağa al"
         },
         {
          "b": "Uyan ikisi **karşılıklıysa** nasıl tutarsan tut: bir kez yap, sonra uyanlar yan yana gelir.",
@@ -1210,9 +1235,12 @@
            "hiz1": 0.7
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Karşılıklıysa"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "kpkarar",
@@ -1300,7 +1328,8 @@
            "hl": "GOY"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Doğru yerde mi?"
         },
         {
          "b": "Yerinde olanı **sağ öne** al. Dizi ona dokunmaz, öteki **üçünü** sırayla kaydırır: **U R U’ L’, U R’ U’ L**. İki el nöbetleşe çalışır.",
@@ -1317,7 +1346,8 @@
            "hiz1": 0.75
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Yerinde olanı sağ öne al"
         },
         {
          "b": "Hepsi yerine gelmediyse bir kez daha. **Hiçbiri** yerinde değilse de aynı dizi: bir turdan sonra biri mutlaka oturur.",
@@ -1326,9 +1356,12 @@
            "oy": "",
            "n": ""
           }
-         }
+         },
+         "t": "Gerekirse bir daha"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "kpcoz",

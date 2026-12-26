@@ -30,8 +30,7 @@ vana=D('vana','Önce vanayı bul',8,
    o=[['Önce sigortayı kapatırım','Doğru sıra. Islak zeminde fişe dokunulmaz; sigorta kuru yerdedir.'],['Fişi hemen çekerim','Şansın yaver gitti. Islak ayakla prize uzanmak evdeki en tehlikeli hareketlerden biridir.']]),
   dict(z='02.30',b='Her yer kurudu. Yeni hortum yarın alınacak. Kız kardeşin duş almak istiyor.',a=dict(s=None,u=None,g=kisi(330,240,c='#c8773a',kad=1,uzun=1,t='kardeşin')),
    o=[['Lavabo ağzını kör tapayla kapatıp suyu açarım','Beş liralık bir kör tapa. Evin geri kalanı sabaha kadar çalıştı.','son','Usta işi'],['Bütün gece susuz kalırız','Olur, ama mutfak çekmecesinde duran bir **kör tapa** herkesi kurtarırdı.','son','Yarına kadar']]),
-  ex='Sıra: **suyu kes, elektriği kes, kurula, sonra düşün.**'),
- S('Hangisini kendin yapma, **ustayı** çağır?'.replace('**',''),['Gaz kokusu gelen ocak hortumu','Damlayan banyo musluğu','Yavaş boşalan lavabo'],'Öteki ikisinde en kötü su akar. Gaz kokusunda düğmeye basma, pencereyi aç, dışarı çık ve **187’yi** ara.'),tag='Yap')
+  ex='Sıra: **suyu kes, elektriği kes, kurula, sonra düşün.**'),tag='Yap')
 
 musluk=D('musluk','Damlayan musluk',9,
  A('Damla nereden?',
@@ -165,7 +164,7 @@ sinir=D('sinir','Ne zaman dur?',8,
   dict(z='Çıkarken',b='İş bitti. Neyi istersin?',a=dict(b=dict(t='Eline sağlık.')),
    o=[['Fatura ve “şu kadar ay benden” sözünü yazılı','İki ay sonra yine sızdı; bir telefon, ücretsiz geldi.','son','Yazılı söz'],['Bir şey istemem, güveniyorum','İki ay sonra telefonu açan olmadı.','son','Uçan söz']]),
   ex='Bilmek yalnız kendin yapmak için değil, **ne istediğini söyleyebilmek** içindir.'),
- S('Beş yıl önceki sen, bu eve taşınıyor. Ona ilk gün için **tek** görev vereceksin.'.replace('**',''),['Vanaları ve sigortayı bul, dene','İyi bir matkap al','Bütün duvarları boya'],'Diğer her şey bekler. Su ve elektrik **beklemez**.'),tag='Yap')
+ S('Yeni eve taşındın. İlk akşam yalnız yarım saatin var. Hangisini yaparsın?',['Vanayı ve sigortayı bulup bir kez denerim','Sallanan prizi hemen sıkılaştırırım','Gıcırdayan kapıları yağlarım'],'Priz de önemli, ama ona dokunmak için bile önce **hangi sigortayı** kapatacağını bilmen gerekir. Kapı bekler; su ve elektrik beklemez.'),tag='Yap')
 
 yaz(ID,[('Bölüm 1: Su','Vana, musluk, gider, rezervuar.',[vana,musluk,gider,rezervuar]),('Bölüm 2: Duvar','Asmak, çatlağı okumak, boyamak.',[duvar,boya]),('Bölüm 3: Sınır','Kendin mi, usta mı?',[sinir])],
  sub='Damlayan musluk, tıkanan gider, susmayan rezervuar, duvardan düşen raf. Önce arızayı bul, sonra tek parçayı onar. Duvara vurup dinle, rafı asıp bırak, düşerse nedenini gör.',

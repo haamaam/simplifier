@@ -237,8 +237,7 @@ yol=D('inebolu','İnebolu yolu',10,
  dict(t='kzkagni',h='Cephaneyi Ankara’ya ulaştır',tur=[
   dict(gun=17,hedef=205,b='800 kişin var. Her kağnıyı biri sürer, her durakta **40 kişi** bekler. Bir kağnı 400 kilo taşır, yemi de buna dahil. En az **205 ton** cephane ulaştır.',ex='Hiç durak olmayınca öküz yükünün çoğunu kendi yer; çok durak olunca kağnı sürecek kişi kalmaz. İyi lojistik bu ikisinin **arasını** bulmaktır.'),
   dict(gun=34,hedef=168,b='**Kış**. Yol çamur ve kar; aynı mesafe iki kat uzun sürüyor. Aynı 800 kişiyle en az **168 ton** ulaştır.',ex='Yol uzayınca durak sayısı arttı. Kışın kaybedilen gün, **yem** olarak ödenir.')],
-  ex='Sayıları öğretmek için yuvarladık; mesafe ve yöntem gerçek.'),
- S('Hikâyesi bilinen Şerife Bacı, kağnısındaki cephaneyi örtüp kendisi donarak ölen genç bir kadındır. Olay tanıklardan değil, sonraki anlatılardan biliniyor. Ona nasıl bakarsın?',['Ayrıntısı kesin değil, anlattığı gerçek','Belgesi yoksa baştan sona uydurmadır','Anıtı varsa her ayrıntısı doğrudur'],'Yolda ölen kadınlar oldu; adlarının çoğu yazılmadı. Tek bir hikâye, adı bilinmeyen **birçok kişinin** yerine konuşuyor.'),tag='Yap')
+  ex='Sayıları öğretmek için yuvarladık; mesafe ve yöntem gerçek.'),tag='Yap')
 
 sakarya=D('sakarya','Sakarya: 22 gün, 22 gece',11,
  A('Geri çekilme kararı',
@@ -264,7 +263,7 @@ taarruz=D('buyuk-taarruz','Büyük Taarruz',11,
   T('Sakarya’dan sonra herkes saldırı bekledi. Meclis sabırsızdı: “Ordu neden duruyor?” Mustafa Kemal’in yanıtı: yarım hazırlıkla saldırmak, **hiç saldırmamaktan** kötüdür.',**ODA,a=ask(120,t='M. Kemal'),s=dedi(130,'Daha hazır değiliz.'),k=ob('kalabalik',350,238,n=12,w=15,t='Meclis')),
   T('Yunan ordusu Eskişehir ve Afyon önünde bir yıl boyunca **siper ve tel örgü** hazırladı. İki ordu da iki yüz bine yakındı. Saldıran için kötü bir hesap.',yeni=1,h=har(bak='125,95,2',bolge='yunan21',hat='afyon',kalan='Ankara’nın bölgesi',goster='Eskişehir Afyon Ankara İzmir')),
   T('Sipere saldıran, o noktada yaklaşık **üç kat** kalabalık olmalıdır. Toplamda eşitsen tek yol var: bir yere **yığılmak**, geri kalanı çok az askerle tutmak.',yeni=1,a=kt(120,90,'her yerde eşit\n10’a 10',190,80,KI),b=kt(360,90,'bir yerde\n12’ye 4',190,80,YE),y=yazi(240,215,'toplam aynı, sonuç başka',18))),
- A('Dört gizli karar',
+ A('Gizli hazırlık',
   T('Yığılma görülürse karşı taraf da oraya asker kaydırır. Bu yüzden birlikler **gece** yürüdü, gündüz ağaç altında ve köylerde saklandı. Keşif uçakları yalnız boş yol gördü.',zf=ob('fon',240,145,z=-9,c='#2a3350'),zz=ob('zemin',240,238,z=-8,c='#4a4a3a'),a=ask(100,adim=1),b=ask(170,adim=1),c=ask(240,adim=1),m=ob('daire',400,60,w=18,c='#f2ecd0')),
   T('**Kuzeyde** ise az sayıda asker çok görünmeye çalıştı: fazladan ateş yakıldı, yollarda toz kaldırıldı. Karşı taraf asıl saldırıyı Eskişehir’de beklesin diye.',yeni=1,**KIR,a=ask(110),f1=ob('daire',230,226,w=11,c='#ff9a3a'),f2=ob('daire',290,226,w=11,c='#ff9a3a'),f3=ob('daire',350,226,w=11,c='#ff9a3a'),f4=ob('daire',410,226,w=11,c='#ff9a3a')),
   T('**Süvari**, yani atlı birlik, düşmanın gece boş bıraktığı bir dağ geçidinden arkaya sızacak, İzmir’e giden **demiryolunu ve telgrafı** kesecekti. Yarılan ordu kaçamasın diye.',yeni=1,h=har(bak='85,115,2.4',bolge='yunan21',hat='afyon',kalan='Ankara’nın bölgesi',goster='Afyon İzmir Uşak',yol='Afyon Uşak İzmir'))),

@@ -150,8 +150,7 @@ sonra=D('sonra','Şehrin yeni hayatı',9,
   dict(z='İddia 3',b='“Büyük toplar, yüksek taş surların **devrini** kapattı.”',a=dict(s=sur(yik=0.7)),o=['Büyük ölçüde doğru','Yanlış, sur çok az hasar gördü','Yanlış, toplar yeni değildi'],ex='Toplar yeni değildi ama bu ölçüsü yeniydi. Sonraki yüzyılda kaleler **alçaldı, kalınlaştı** ve toprakla doldu. Tek başına topun yetmediğini, son sözü yine piyadenin söylediğini de unutma.',no=['','Surda dokuz büyük gedik açılmıştı.','Yeni olan ölçü ve süreydi.'])]),
  A('Bugün gez',
   T('**Topkapı–Edirnekapı** arasındaki surlarda yürü: hendek yer yer bostan, iç sur 12 metre. Vatan Caddesi tam **Lykos vadisinden** geçer; durduğun yer 29 Mayıs’ın gediğidir.',s=seh(sec=0)),
-  G('Zincirin halkalarını İstanbul Arkeoloji ve Deniz müzelerinde ararsın. Boğaz’dan geçerken Rumelihisarı’na bak: dört ayda yapılmış bir kale için fazla sağlam.','fet-hisar',[0.5,0.5,1.4])),
- S('Arkadaşın soruyor: “İstanbul tek cümleyle neden düştü?” En doğru cümle hangisi?',['Uzun bir hazırlık, azalan savunucuyu yordu','Dev top surları yıktı','Açık unutulan bir kapıdan girildi'],'Top gediği açtı, gemiler savunmayı inceltti, Boğazkesen yardımı kesti, dinlenmiş birlik son darbeyi vurdu. **Tek neden** arayan cümleler akılda kalır ama yanıltır.'),tag='Yap')
+  G('Zincirin halkalarını İstanbul Arkeoloji ve Deniz müzelerinde ararsın. Boğaz’dan geçerken Rumelihisarı’na bak: dört ayda yapılmış bir kale için fazla sağlam.','fet-hisar',[0.5,0.5,1.4])),tag='Yap')
 
 yaz(ID,[('Bölüm 1: Kuşatmadan önce','Bin yıllık sur ve 19 yaşında bir sultan.',[sehir,hazir]),('Bölüm 2: Elli üç gün','Toplar, gemiler, tüneller.',[top,gemi,yeralti]),('Bölüm 3: 29 Mayıs ve sonrası','Son gece, efsaneler ve yeni bir şehir.',[son,sonra])],
  sub='Bin yıldır alınamayan bir şehir, 7.000 savunucu ve 21 yaşında bir sultan. Surları sen paylaştır, topa nişan al, gemileri tepeden aşır, tünelleri dinle. Sonra efsaneyi kanıttan ayır.',

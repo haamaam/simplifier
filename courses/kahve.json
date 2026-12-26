@@ -150,25 +150,31 @@
        "beats": [
         {
          "b": "Kahve ağacının meyvesi kiraza benzer. Dalda yeşildir, olgunlaşınca kızarır.",
-         "g": "kah-kiraz"
+         "g": "kah-kiraz",
+         "t": "Meyve"
         },
         {
          "b": "Meyveyi kesince içinden yan yana duran iki tohum çıkar. **Kahve çekirdeği** dediğimiz bu tohumlardır.",
-         "g": "kah-meyve"
+         "g": "kah-meyve",
+         "t": "İki tohum"
         },
         {
          "b": "Tohumlar meyveden ayrılıp günlerce kurutulur.",
-         "g": "kah-kurut"
+         "g": "kah-kurut",
+         "t": "Kurutma"
         },
         {
          "b": "Kuruyan çekirdek yeşilimsidir ve ot gibi kokar. Bundan içilecek bir şey çıkmaz.",
-         "g": "kah-r00"
+         "g": "kah-r00",
+         "t": "Çiğ çekirdek"
         },
         {
          "b": "Kavrulunca kahve kokusu ve tadı oluşur. Tat artık bu kuru çekirdeğin **içinde kilitli**. Onu dışarı sıcak su çıkaracak.",
-         "g": "kah-r05"
+         "g": "kah-r05",
+         "t": "Kavrulmuş"
         }
-       ]
+       ],
+       "bicim": "zaman"
       },
       {
        "t": "anlat",
@@ -426,7 +432,8 @@
            "ogut": 1,
            "hl": "ogutme:öğütme düğmesi,yuva:öğütme yuvası"
           }
-         }
+         },
+         "t": "Öğütme düğmesi"
         },
         {
          "b": "Saplı metal parçaya **kol**, içindeki küçük kaba **sepet** denir. Kahveyle dolan kol ortadaki **demleme başlığına** takılır, sıcak su içinden basınçla geçer.",
@@ -438,13 +445,17 @@
            "dolu": 0.5,
            "hl": "grup:demleme başlığı"
           }
-         }
+         },
+         "t": "Kol ve sepet"
         },
         {
          "b": "Fincana inen küçük, koyu, üstü köpüklü kahvenin adı **espresso**. Latte, cappuccino, americano hep bunun üstüne kurulur.",
-         "g": "kah-naked"
+         "g": "kah-naked",
+         "t": "Espresso"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -771,7 +782,8 @@
            "c": "#ff9d2e",
            "o": 0
           }
-         }
+         },
+         "t": "Soldaki iki sayı"
         },
         {
          "b": "Öneri zamanla **değişir**: makine her espressonun nasıl aktığını ölçer. Yeni pakette doğru sayıyı 2–3 kahvede bulur; çekirdek bayatladıkça yeniden oynatır.",
@@ -782,7 +794,8 @@
           },
           "h": null,
           "h2": null
-         }
+         },
+         "t": "Öneri neden değişir?"
         },
         {
          "b": "**TAMP** yazısı yanıp sönerse sıra sende: kahveyi bastırman gerekiyor. Eksik bir şey olunca da böyle yazar: ADD WATER su ekle, ADD BEANS çekirdek ekle.",
@@ -791,9 +804,12 @@
            "cur": 8,
            "msg": "TAMP"
           }
-         }
+         },
+         "t": "TAMP yazısı"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -1492,7 +1508,7 @@
          ]
         },
         {
-         "b": "**1. Hava al.** Çubuğun ucu sütün tam yüzeyindeyken “tsss” diye kâğıt yırtılır gibi ses çıkar. Süte hava girer, hacmi artar.",
+         "b": "Çubuğun ucu sütün tam yüzeyindeyken “tsss” diye kâğıt yırtılır gibi ses çıkar. Süte hava girer, hacmi artar.",
          "a": {
           "s": {
            "k": "katman",
@@ -1521,10 +1537,11 @@
            "z1": 17,
            "c": "#1d1d22"
           }
-         }
+         },
+         "t": "Hava al"
         },
         {
-         "b": "**2. Döndür.** Ucu biraz daldır. Ses kesilir, süt girdap gibi döner. İri kabarcıklar parçalanıp gözle görülmez olur.",
+         "b": "Ucu biraz daldır. Ses kesilir, süt girdap gibi döner. İri kabarcıklar parçalanıp gözle görülmez olur.",
          "a": {
           "s": {
            "kop": 40
@@ -1536,17 +1553,19 @@
           "y": {
            "t": "uç içeride:\nkarışır, ısınır"
           }
-         }
+         },
+         "t": "Döndür"
         },
         {
-         "b": "**3. Dur.** Avucunu sürahide ancak 1–2 saniye tutabiliyorsan süt 60–65 derecededir: en tatlı hâli. 70’i geçerse pişmiş süt kokar.",
+         "b": "Avucunu sürahide ancak 1–2 saniye tutabiliyorsan süt 60–65 derecededir: en tatlı hâli. 70’i geçerse pişmiş süt kokar.",
          "a": {
           "c": null,
           "y": {
            "t": "avucun yanıyorsa\nkapat",
            "c": "#b5483a"
           }
-         }
+         },
+         "t": "Dur"
         },
         {
          "b": "Havayı **baştan**, süt soğukken al. Isınmış süte giren hava iri kabarcık olarak kalır, köpük bulaşık suyuna benzer.",
@@ -1555,9 +1574,12 @@
            "t": "önce hava,\nsonra ısı",
            "c": "#2f7d43"
           }
-         }
+         },
+         "t": "Havayı neden baştan?"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "ckmilk",
@@ -1590,7 +1612,7 @@
        "h": "Hepsinin altında aynı espresso var",
        "beats": [
         {
-         "b": "**Espresso.** Tek başına 30 ml kadar, iki yudumluk.",
+         "b": "Tek başına 30 ml kadar, iki yudumluk.",
          "a": {
           "k": {
            "k": "katman",
@@ -1605,7 +1627,7 @@
          "i": "iki yudum"
         },
         {
-         "b": "**Americano.** Espressonun üstüne sıcak su. Sertliği kırılır, büyük bardakta sade kahve olur. Makinende hazır seçeneği var; **hot water** düğmesiyle elle de eklersin.",
+         "b": "Espressonun üstüne sıcak su. Sertliği kırılır, büyük bardakta sade kahve olur. Makinende hazır seçeneği var; **hot water** düğmesiyle elle de eklersin.",
          "a": {
           "l": {
            "k": "katman",
@@ -1622,7 +1644,7 @@
          "i": "üstüne su"
         },
         {
-         "b": "**Cappuccino.** Espresso, sıcak süt ve sütle aşağı yukarı aynı kalınlıkta köpük.",
+         "b": "Espresso, sıcak süt ve sütle aşağı yukarı aynı kalınlıkta köpük.",
          "a": {
           "k": {
            "k": "katman",
@@ -1641,7 +1663,7 @@
          "i": "süt kadar köpük"
         },
         {
-         "b": "**Latte.** Aynı espressoya çok daha fazla süt, üstünde parmak kadar köpük. En yumuşağı budur.",
+         "b": "Aynı espressoya çok daha fazla süt, üstünde parmak kadar köpük. En yumuşağı budur.",
          "a": {
           "k": {
            "ad": 0
@@ -1661,7 +1683,7 @@
          "i": "bol süt"
         },
         {
-         "b": "**Flat white.** Çift espresso, orta miktarda süt, neredeyse köpüksüz. Sütlü içip kahveyi de almak isteyenin içeceği.",
+         "b": "Çift espresso, orta miktarda süt, neredeyse köpüksüz. Sütlü içip kahveyi de almak isteyenin içeceği.",
          "a": {
           "m": {
            "k": "katman",
@@ -2236,29 +2258,37 @@
           0.4,
           0.75,
           1.4
-         ]
+         ],
+         "t": "Kahveyi koy"
         },
         {
          "b": "Üstüne sıcak su dökülür. Filtredeki gibi kahve kabarır, üstte bir köpük tabakası olur.",
-         "g": "kah-fp11"
+         "g": "kah-fp11",
+         "t": "Suyu dök"
         },
         {
          "b": "Bir kez karıştırılır ki kuru kahve kalmasın.",
-         "g": "kah-fp12"
+         "g": "kah-fp12",
+         "t": "Bir kez karıştır"
         },
         {
          "b": "Kapak takılır, piston **yukarıda** bekler. Su akıp gitmez; kahve **4 dakika** suyun içinde durur.",
-         "g": "kah-fp13"
+         "g": "kah-fp13",
+         "t": "4 dakika bekle"
         },
         {
          "b": "Sonra piston yavaşça bastırılır. Süzgeç telveyi, yani kullanılmış kahveyi, dibe iter.",
-         "g": "kah-fp16"
+         "g": "kah-fp16",
+         "t": "Pistonu bastır"
         },
         {
          "b": "Üstteki kahve fincana dökülür. Kâğıt olmadığı için kahvenin yağı da fincana geçer; bu yüzden filtreden daha dolgun gelir.",
-         "g": "kah-fp18"
+         "g": "kah-fp18",
+         "t": "Fincana dök"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -2525,7 +2555,7 @@
        "h": "Köpüğü ateş belirler",
        "beats": [
         {
-         "b": "**Harlı ateş.** Su, köpük oluşmaya vakit bulamadan kaynar. Kabarcıklar iri olur, birden taşar ve söner.",
+         "b": "Su, köpük oluşmaya vakit bulamadan kaynar. Kabarcıklar iri olur, birden taşar ve söner.",
          "a": {
           "c": {
            "k": "czv",
@@ -2537,10 +2567,12 @@
            "tas": 1,
            "t": "harlı ateş"
           }
-         }
+         },
+         "t": "Harlı ateş",
+         "i": "iri kabarcık, söner"
         },
         {
-         "b": "**Kısık ateş.** Yavaş ısınır, küçük ve sık kabarcıklar üst üste birikir. Köpük 3–4 dakikada cezvenin ağzına yükselir.",
+         "b": "Yavaş ısınır, küçük ve sık kabarcıklar üst üste birikir. Köpük 3–4 dakikada cezvenin ağzına yükselir.",
          "a": {
           "d": {
            "k": "czv",
@@ -2550,7 +2582,9 @@
            "ates": 0.2,
            "t": "kısık ateş"
           }
-         }
+         },
+         "t": "Kısık ateş",
+         "i": "kalın köpük"
         },
         {
          "b": "Köpük ağza gelince **kaynamadan** ocaktan alınır. Kaynarsa köpük dağılır, kahve acılaşır.",
@@ -2568,11 +2602,15 @@
            "z1": 22,
            "c": "#b5483a"
           }
-         }
+         },
+         "t": "Ne zaman alınır?",
+         "i": "kaynamadan"
         },
         {
          "b": "Safranbolu’da közde kahve. Kor ateş yavaş ve eşit ısıtır, köpük kalın olur. Evde kısık ocak aynı işi görür.",
-         "g": "kah-koz"
+         "g": "kah-koz",
+         "t": "Közde",
+         "i": "yavaş ve eşit"
         },
         {
          "b": "Kumda kahve de aynı sebeple yapılır: sıcak kum cezveyi yalnız alttan değil **her yandan** ısıtır.",
@@ -2581,9 +2619,12 @@
           0.55,
           0.45,
           1.5
-         ]
+         ],
+         "t": "Kumda",
+         "i": "her yandan ısı"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "anlat",
@@ -2620,7 +2661,8 @@
            "tx": -14,
            "t": "1 fincan su"
           }
-         }
+         },
+         "t": "Suyu ve kahveyi ölç"
         },
         {
          "b": "Şeker de **şimdi** konur ve hepsi karıştırılır. Sonradan şeker atıp karıştırırsan köpük söner.",
@@ -2636,7 +2678,8 @@
            "t": "az şekerli: yarım kaşık\norta: 1 kaşık\nşekerli: 2 kaşık",
            "z1": 15
           }
-         }
+         },
+         "t": "Şekeri şimdi koy"
         },
         {
          "b": "Kısık ateşe koy, artık **karıştırma**. Köpük kabarınca önce onu fincanlara paylaştır.",
@@ -2654,7 +2697,8 @@
            "z1": 18,
            "c": "#b5483a"
           }
-         }
+         },
+         "t": "Köpüğü paylaştır"
         },
         {
          "b": "Cezvede kalan kahveyi bir kez daha ısıt, fincanın kenarından yavaşça dök. Köpük üstte kalır.",
@@ -2675,9 +2719,11 @@
            "koy": 1,
            "kopuk": 1
           }
-         }
+         },
+         "t": "Kalanı ısıt, dök"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "cezve",
@@ -2904,7 +2950,8 @@
        "beats": [
         {
          "b": "O güne kadar erkekler camide, hamamda, evde buluşurdu. Kahvehane başkaydı: **kim olursan ol**, bir kahve parasına saatlerce oturabilirdin.",
-         "g": "kah-preziosi"
+         "g": "kah-preziosi",
+         "t": "Kim olursan ol"
         },
         {
          "b": "Kâtip, asker, esnaf yan yana. Şiir okunur, satranç ve tavla oynanır, meddah hikâye anlatır.",
@@ -2913,7 +2960,8 @@
           0.7,
           0.6,
           1.8
-         ]
+         ],
+         "t": "Masadakiler"
         },
         {
          "b": "Ve haber konuşulurdu: savaş, vergi, saray. Gazetenin olmadığı bir şehirde haber kahvehanede yayılırdı.",
@@ -2922,13 +2970,16 @@
           0.5,
           0.45,
           1.2
-         ]
+         ],
+         "t": "Haber"
         },
         {
          "b": "1633’te Cibali’de çıkan yangın İstanbul’un büyük bir bölümünü yaktı, halk öfkeliydi. Sultan **IV. Murad** aynı yıl tütünü yasakladı ve kahvehaneleri kapattırdı.",
-         "g": "kah-murad"
+         "g": "kah-murad",
+         "t": "Yasak"
         }
-       ]
+       ],
+       "bicim": "oku"
       },
       {
        "t": "karar",
@@ -3175,19 +3226,6 @@
        "bicim": "oku"
       },
       {
-       "t": "mcq",
-       "q": "İki hükümdar, iki ayrı ülke, aynı karar. Kahvehanede onları en çok ne rahatsız etmiş olmalı?",
-       "o": [
-        "Her kesimden insanın bir masada yönetimi konuşması",
-        "Kahvenin insanları sarhoş etmesi",
-        "Kahvenin yurt dışından gelip pahalı olması",
-        "İnsanların gece uykusuz kalması"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Charles’ın emri bunu açıkça yazar: kahvehanelerde hükümet hakkında “asılsız haberler” yayılıyordu. İstanbul’da gerekçe yangındı, ama tarihçiler aynı korkuyu görür."
-      },
-      {
        "t": "anlat",
        "h": "Bugün",
        "beats": [
@@ -3227,33 +3265,41 @@
        "beats": [
         {
          "b": "Kavurma makinesi, içi sıcak dönen bir tamburdur. Çiğ çekirdek 10–15 dakika döner, sonra soğutma tepsisine boşaltılır.",
-         "g": "kah-kavurma"
+         "g": "kah-kavurma",
+         "t": "Tambur"
         },
         {
          "b": "Şimdi kavrulan kahveyi farklı sıcaklıklarda göreceksin. **24 °C:** çiğ. Sert, yeşilimsi, ot kokulu.",
-         "g": "kah-r00"
+         "g": "kah-r00",
+         "t": "24 °C"
         },
         {
-         "b": "**166 °C:** suyunu kaybetti, sarardı.",
-         "g": "kah-r01"
+         "b": "Suyunu kaybetti, sarardı.",
+         "g": "kah-r01",
+         "t": "166 °C"
         },
         {
-         "b": "**196 °C:** kahverengi oldu. İçindeki buhar çekirdeği çatlatmak üzere. Mısır patlar gibi “çıt çıt” sesi gelir: **birinci çatlama**. Kahve bundan sonra içilebilir.",
-         "g": "kah-r02"
+         "b": "Kahverengi oldu. İçindeki buhar çekirdeği çatlatmak üzere. Mısır patlar gibi “çıt çıt” sesi gelir: **birinci çatlama**. Kahve bundan sonra içilebilir.",
+         "g": "kah-r02",
+         "t": "196 °C"
         },
         {
-         "b": "**218 °C:** orta. Şekeri karamelleşti; karamel ve fındık tatları geldi.",
-         "g": "kah-r05"
+         "b": "Orta. Şekeri karamelleşti; karamel ve fındık tatları geldi.",
+         "g": "kah-r05",
+         "t": "218 °C"
         },
         {
-         "b": "**232 °C:** koyu. Daha ince bir çıtırtı duyuldu: **ikinci çatlama**. Yüzeyde yağ parlamaya başladı.",
-         "g": "kah-r07"
+         "b": "Koyu. Daha ince bir çıtırtı duyuldu: **ikinci çatlama**. Yüzeyde yağ parlamaya başladı.",
+         "g": "kah-r07",
+         "t": "232 °C"
         },
         {
-         "b": "**249 °C:** neredeyse kömür. Çekirdek hangi ülkeden gelmiş olursa olsun tadı aynı: yanık.",
-         "g": "kah-r10"
+         "b": "Neredeyse kömür. Çekirdek hangi ülkeden gelmiş olursa olsun tadı aynı: yanık.",
+         "g": "kah-r10",
+         "t": "249 °C"
         }
-       ]
+       ],
+       "bicim": "zaman"
       },
       {
        "t": "anlat",
@@ -3505,7 +3551,8 @@
            "z1": 16,
            "c": "#2f7d43"
           }
-         }
+         },
+         "t": "Kavrulma tarihi"
         },
         {
          "b": "İlk birkaç gün gazı çoktur, espressoda sorun çıkarır. Kavrulduktan **1 ile 3 hafta** arası en iyi zamanıdır. Makinenin kılavuzu da ilk **20 günü** önerir.",
@@ -3532,7 +3579,8 @@
            "z1": 16,
            "c": "#6b645c"
           }
-         }
+         },
+         "t": "Kaç gün geçmeli?"
         },
         {
          "b": "**Yıkanmış**: meyvesi ayıklanıp öyle kurutulmuş; temiz, canlı bir tat. **Doğal**: meyvesiyle birlikte kurumuş; daha tatlı, olgun meyve gibi.",
@@ -3556,7 +3604,8 @@
            "z1": 16
           },
           "y3": null
-         }
+         },
+         "t": "Yıkanmış mı, doğal mı?"
         },
         {
          "b": "**Çekirdek** al, içeceğin zaman öğüt. Hazneye birkaç günlük koy; kalanı kapalı kutuda, serin ve karanlık dolapta dursun. Buzdolabı olmaz: nem ve yemek kokusu çeker.",
@@ -3591,9 +3640,11 @@
            "w": 16
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Çekirdek al"
         }
-       ]
+       ],
+       "bicim": "kartlar"
       },
       {
        "t": "mcq",

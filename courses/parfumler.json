@@ -326,25 +326,25 @@
          }
         },
         {
-         "b": "**Ferah.** Limon, portakal ve bu yeşil meyve: **bergamot**. Çayda da vardır, Earl Grey’in kokusu odur. Canlı, temiz, çabuk uçar.",
+         "b": "Limon, portakal ve bu yeşil meyve: **bergamot**. Çayda da vardır, Earl Grey’in kokusu odur. Canlı, temiz, çabuk uçar.",
          "g": "pf-bergamot",
          "t": "Ferah",
          "i": "limon, bergamot"
         },
         {
-         "b": "**Çiçeksi.** En kalabalık aile. Bu gül, parfümcülüğün gözdesi **Isparta gülü**: hem tatlı hem biraz ballı.",
+         "b": "En kalabalık aile. Bu gül, parfümcülüğün gözdesi **Isparta gülü**: hem tatlı hem biraz ballı.",
          "g": "pf-gul",
          "t": "Çiçeksi",
          "i": "gül"
         },
         {
-         "b": "**Odunsu.** Sandal ağacı sütlü ve yumuşak, sedir kurşun kalem gibi kuru, paçuli toprak ve nem kokar.",
+         "b": "Sandal ağacı sütlü ve yumuşak, sedir kurşun kalem gibi kuru, paçuli toprak ve nem kokar.",
          "g": "pf-sandal",
          "t": "Odunsu",
          "i": "sandal, sedir"
         },
         {
-         "b": "**Amber.** Sıcak ve tatlı: vanilya, reçineler, baharat. Eskiden “oryantal” denirdi. **Amber** tek bir madde değil, reçineyle vanilyadan kurulan bir karışımın adı.",
+         "b": "Sıcak ve tatlı: vanilya, reçineler, baharat. Eskiden “oryantal” denirdi. **Amber** tek bir madde değil, reçineyle vanilyadan kurulan bir karışımın adı.",
          "g": "pf-vanilya",
          "t": "Amber",
          "i": "vanilya, reçine"
@@ -542,7 +542,8 @@
        "beats": [
         {
          "b": "Gül sabah erken toplanır. Güneş yükseldikçe kokulu yağ **uçar gider**; öğleye kalan çiçek daha az verir.",
-         "g": "pf-gul3"
+         "g": "pf-gul3",
+         "t": "Toplama"
         },
         {
          "b": "Toplanan gül aynı gün kaynatılır. Kazanda su ve çiçek var; buhar kalkarken kokulu yağı da **yanında götürür**. Buna **damıtma** denir.",
@@ -554,11 +555,13 @@
            "s": 1.05
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Kaynatma"
         },
         {
          "b": "Gerçek bir bakır **imbik**, parfümün başkenti sayılan Grasse’tan. Sağdaki kazanda çiçek kaynar, buhar kıvrık borudan soldaki soğutucuya gider.",
-         "g": "pf-imbik"
+         "g": "pf-imbik",
+         "t": "İmbik"
         },
         {
          "b": "Buhar soğuk borudan geçerken yeniden suya döner. Yağ suyla karışmaz, **üste çıkar**. Alttaki de boşa gitmez: gül suyu.",
@@ -571,7 +574,8 @@
            "ad": 1
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Ayrılma"
         },
         {
          "b": "Bir kilo gül yağı için **3,5–4 ton** çiçek gerekir. Bir kamyon dolusu gülden bir su şişesi yağ.",
@@ -608,9 +612,11 @@
            "t": "1 kg yağ"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Sonuç"
         }
-       ]
+       ],
+       "bicim": "zaman"
       },
       {
        "t": "anlat",
@@ -955,7 +961,8 @@
            "c": "#e8e4da",
            "t": "parfümcü"
           }
-         }
+         },
+         "t": "İstek"
         },
         {
          "b": "Parfümcünün çalışma masasına **org** denir: basamak basamak dizilmiş yüzlerce şişe. İyi bir parfümcü binden fazla maddeyi koklayınca tanır.",
@@ -966,7 +973,8 @@
            "y": 250
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Org"
         },
         {
          "b": "Kokular önce **kafada** birleşir, kâğıda formül yazılır: “bergamot 120, gül 30…” Asistan gramı gramına tartar.",
@@ -988,7 +996,8 @@
            "eg": 4
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Formül"
         },
         {
          "b": "Koklanır, beğenilmez, değiştirilir. Bir parfüm yayına kadar **yüzlerce** deneme görebilir; iki yıl sürmesi olağandır.",
@@ -1018,9 +1027,11 @@
            "s": 0.7,
            "c": "#c98a3c"
           }
-         }
+         },
+         "t": "Yüzlerce deneme"
         }
-       ]
+       ],
+       "bicim": "oku"
       },
       {
        "t": "anlat",
@@ -1535,19 +1546,6 @@
         }
        ],
        "bicim": "kartlar"
-      },
-      {
-       "t": "mcq",
-       "q": "Fougère Royale, No. 5 ve Angel’ı aynı listeye koyduran ortak yan ne?",
-       "o": [
-        "Yeni bir maddeyi alışılmadık cesaretle kullanıp yeni bir yol açmaları",
-        "En pahalı doğal çiçekleri kullanmaları",
-        "Herkesin ilk koklayışta sevmesi",
-        "Kokularının çok uzun kalması"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Kumarin, aldehit, etil maltol: üçü de laboratuvar işi ve üçü de “fazla” bulunmuştu. Angel’dan nefret eden de çoktu; önemli olmak herkese sevilmek değil."
       }
      ]
     },
@@ -1866,7 +1864,7 @@
          }
         },
         {
-         "b": "**1. Fikri var.** Koklayınca bir yer, bir an, bir insan gelir aklına. “Güzel ama hangisiydi?” dedirtmez.",
+         "b": "Koklayınca bir yer, bir an, bir insan gelir aklına. “Güzel ama hangisiydi?” dedirtmez.",
          "a": {
           "k": {
            "k": "kutu",
@@ -1877,10 +1875,12 @@
            "z1": 17
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Fikri var",
+         "i": "akılda kalır"
         },
         {
-         "b": "**2. Denge.** Hiçbir madde bağırmaz. Limon limon diye değil, bütünün parlaklığı olarak duyulur.",
+         "b": "Hiçbir madde bağırmaz. Limon limon diye değil, bütünün parlaklığı olarak duyulur.",
          "a": {
           "k2": {
            "k": "kutu",
@@ -1890,10 +1890,12 @@
            "t": "2. denge: kimse bağırmaz",
            "z1": 17
           }
-         }
+         },
+         "t": "Denge",
+         "i": "kimse bağırmaz"
         },
         {
-         "b": "**3. Yolculuk.** Üst, orta ve dip birbirine yumuşak geçer. Kötü parfümde üst nota biter, ortada **delik** kalır.",
+         "b": "Üst, orta ve dip birbirine yumuşak geçer. Kötü parfümde üst nota biter, ortada **delik** kalır.",
          "a": {
           "k3": {
            "k": "kutu",
@@ -1903,10 +1905,12 @@
            "t": "3. yolculuk: geçişler pürüzsüz",
            "z1": 17
           }
-         }
+         },
+         "t": "Yolculuk",
+         "i": "yumuşak geçer"
         },
         {
-         "b": "**4. İz.** Sen gidince havada kalan şey. Fransızcası **sillage**, geminin suda bıraktığı iz. İyi iz fark edilir, **boğmaz**.",
+         "b": "Sen gidince havada kalan şey. Fransızcası **sillage**, geminin suda bıraktığı iz. İyi iz fark edilir, **boğmaz**.",
          "a": {
           "k4": {
            "k": "kutu",
@@ -1916,9 +1920,13 @@
            "t": "4. iz: fark edilir, boğmaz",
            "z1": 17
           }
-         }
+         },
+         "t": "İz",
+         "i": "boğmadan kalır"
         }
-       ]
+       ],
+       "bicim": "adim",
+       "giris": 1
       },
       {
        "t": "anlat",
@@ -2033,7 +2041,8 @@
            "z1": 22,
            "c": "#b85a00"
           }
-         }
+         },
+         "t": "Önce kâğıda sık"
         },
         {
          "b": "Beğendiğin **bir** tanesini tenine sür. Cildin sıcaklığı, yağı kokuyu değiştirir. Akşama kadar taşı, sonra karar ver.",
@@ -2073,7 +2082,8 @@
            "t": "akşam"
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Sonra birini tenine"
         },
         {
          "b": "Nabız yerleri sıcaktır, kokuyu yayar: boyun, bilek, dirsek içi. Bileklerini **ovuşturma**: üst nota çabuk uçar. İki üç fıs yeter; kendi kokuna alışırsın, başkası alışmaz.",
@@ -2085,7 +2095,8 @@
            "yuz": "saskin",
            "t": "üç fıstan sonra"
           }
-         }
+         },
+         "t": "Nabız yerlerine"
         },
         {
          "b": "Parfümü **banyoda** tutma: ısı, ışık ve nem bozar. Serin, karanlık bir dolapta yıllarca durur.",
@@ -2120,9 +2131,11 @@
            "y": 195
           }
          },
-         "yeni": 1
+         "yeni": 1,
+         "t": "Karanlık dolapta sakla"
         }
-       ]
+       ],
+       "bicim": "adim"
       },
       {
        "t": "karar",
