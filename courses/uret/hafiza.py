@@ -12,7 +12,7 @@ def em(x,y,e,z=54,**k): return yazi(x,y,e,z,**k)
 olc=D('olc','Önce ölçelim',7,
  A('Kötü hafıza yoktur, boş el vardır',
   T('2017’de bilim insanları sıradan insanlara 72 kelime gösterdi. Ortalama **26** tanesini hatırladılar. Altı hafta, günde yarım saat bir yöntem çalıştılar: **62**.',a=ob('cubuk',160,225,h=70,w=90,c='#c9d3dc',t='önce',d='26'),b=ob('cubuk',320,225,h=168,w=90,c='#7ab08a',t='altı hafta sonra',d='62')),
-  T('Beyinleri değişmedi mi? Değişti: şampiyonların beynine **benzer** bağlantılar kurdu. O yöntemi bu kursta öğreneceksin. Adı **hafıza sarayı**, yaşı 2.500.',y=Y(240,30,'yetenek değil, yöntem',19,YS)),
+  T('Beyinleri değişmedi mi? Değişti: şampiyonların beynine **benzer** bağlantılar kurdu. O yöntemi bu kursta öğreneceksin. Adı **hafıza sarayı**, yaşı 2.500.',y=Y(120,60,'yetenek değil,\nyöntem',19,YS)),
   T('Önce bugünkü halini ölç ki farkı **gör**. Ezberlemek için özel bir şey yapma, her zamanki gibi bak.',yeni=1,k=ob('saat',240,130,w=56,n=3,t='12 eşya, üçer saniye'))),
  dict(t='hatirla',h='Başlangıç ölçümü',b='On iki eşya, her biri **üç saniye**. Sonra ekran boşalacak ve aklında kalanları **yazacaksın**. Seçenek yok.',n=12,sec=3,bench='start',need=1,ex='Bu sayı kötü ya da iyi değil, yalnız **başlangıç**. Çoğu insan 5–7 arasında kalır. Sonda aynısını yeniden yapacağız.'),
  A('Hangileri kaldı?',

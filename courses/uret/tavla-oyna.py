@@ -55,7 +55,7 @@ acilis=D('acilis','Açılış: kapı yapmayan zarlar',10,
  A('Asıl sınav burada',
   T('6-2, 4-1, 5-4… Hazır kapı yok. Ustalar iki şey yapar: ortadan bir pul **indirir** (13’ten), arkadan bir pulu **kıpırdatır** (24’ten).',t=tt(hl='13 24')),
   T('İnen pul bir sonraki turda **kapı malzemesi** olur. Açıkta kalmak kötü değil mi? **Erkenken** değil: kırılırsan az yol kaybedersin.',t=dict(me='24:2 13:4 10:1 8:3 6:5',hl='10')),
-  T('Açık vereceksen **uzağa** ver. Rakip puluna 6 hane ve daha yakınsa bir zarla vurulursun; 7 ve ötesi **iki** zar ister.',t=dict(hl=''),y=Y(50,120,'6 hane:\n36’da 17',15),y2=Y(50,180,'7 hane:\n36’da 6',15))),
+  T('Açık vereceksen **uzağa** ver. Rakip puluna 6 hane ve daha yakınsa bir zarla vurulursun; 7 ve ötesi **iki** zar ister.',t=dict(hl='',x=300),y=Y(56,110,'6 hane:\n36’da 17',15),y2=Y(56,180,'7 hane:\n36’da 6',15))),
  dict(t='tvatlas',h='Ustanın eli',b='Kapı yok. Ya ortadan malzeme indir, ya arka pulu öne al, ya ikisini birden. Bazı zarların **birden çok** doğru cevabı var.',tur=[
   Z([6,5],'24/18 18/13',n='İngilizcesi “âşığın sıçrayışı”: arka pul bir solukta ortaya, güvene vardı.',ip='İki zarı tek pulla dene.'),
   Z([5,2],'13/11 13/8','24/22 13/8',n='11’deki pul yarın 5 ya da 4’e kapı kurar.',ip='13’ten iki pul indirmeyi düşün.'),

@@ -20,7 +20,7 @@ gun1=D('dumen','İlk gün: dümen',9,
   T('**Yeke**, dümenin kolu. Ön tarafa **pruva**, arkaya **kıç** denir. Öne bakarken sağ **sancak**, sol **iskele**.',b=dict(par='yeke'))),
  A('Yeke ters çalışır',
   T('Yekeyi **sola** itersen dümenin ucu sağa gider, su kıçı sola iter ve pruva **sağa** döner. Beş dakikada elin öğrenir.',d=DN,t=tk(240,170,0,dum=-32,s=1.5,motor=1),o=ok(300,70,365,95,'pruva sağa',c=SR,tx=45,ty=-6)),
-  T('Bir kural yeter: **gitmek istemediğin** yana it. Küçük hareket yap, bekle, düzelt.',o=None,t=dict(dum=32),o2=ok(180,70,115,95,'pruva sola',c=SR,tx=-45,ty=-6))),
+  T('Bir kural yeter: **gitmek istemediğin** yana it. Küçük hareket yap, bekle, düzelt.',o=None,t=dict(dum=32),o2=ok(180,70,115,95,'pruva sola',c=SR,tx=30,ty=-22))),
  eski('dumen3',q='İki şamandıra',b='Yelken kendi ayarlanıyor; sen yalnız **yekeyi** tut. Şamandıraları sırayla dolaş.'),
  eski('dumen4',q='Slalom',b='Üç şamandıra, sağ sol. Dönüşe **erken** başla: tekne arabaya benzemez, kayarak döner.'),tag='Yap')
 
@@ -51,7 +51,7 @@ aci=D('acilar','Rüzgâra göre yol',9,
  eski('acilar5',q='İki açı, iki ayar',b='İlk şamandıra apazda, ikincisi daha **rüzgâr altında**. Dönünce iskotayı da değiştirmeyi unutma.'),
  A('Yüzüne vuran rüzgâr',
   T('Rüzgârsız günde bisiklete binince yüzüne rüzgâr vurur. Tekne de öyle: hissettiğin, gerçek rüzgârla **kendi hızının** toplamıdır. Adı **görünür rüzgâr**.',d=ob('deniz',240,145,z=-9,ruz=0),a=tk(240,160,90,s=1.2,hiz=1),o1=ok(120,40,120,110,'gerçek',c=W,tx=-34),o2=ok(400,160,320,160,'kendi hızın',c='#a8dcff',ty=-6)),
-  T('İkisi birleşince rüzgâr **öne kayar**. Yani tekne hızlandıkça yelkeni biraz daha **çekmen** gerekir.',o3=ok(330,60,262,118,'hissettiğin',c=SR,tx=34,ty=-10)),
+  T('İkisi birleşince rüzgâr **öne kayar**. Yani tekne hızlandıkça yelkeni biraz daha **çekmen** gerekir.',o3=ok(330,60,262,118,'hissettiğin',c=SR,tx=88,ty=-14)),
   T('Arkadan rüzgârda tersi olur: rüzgârla birlikte gittiğin için hava **sakin** gelir. Sonra dönersin ve birden fırtına varmış gibi olur.',yeni=1,d=DN,a=tk(240,150,180,s=1.4,hiz=1,t='15 esiyor, 10 hissediyorsun'))),
  eski('gorunur5',q='Kalkış',b='Tekne duruyor, yelken duran tekne için doğru ayarda. Hızlandıkça ne olduğuna bak ve **yetiş**.'),
  dict(t='anlat',h='Büyük teknede dört kelime daha',bicim='kartlar',b='Küçük teknede bir yelken yeter. Daha büyüğüne binince şunları duyarsın.',beats=[

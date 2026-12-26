@@ -168,7 +168,7 @@ bayil=D('bayilma','Bayılma, nöbet, inme',11,
  A('Yüz, kol, konuşma',
   T('**İnme**: beyne giden damar tıkanır ya da yırtılır. Her dakika beyin hücresi ölür. Üç şeye bak. **Yüz**: “Gülümse.” Bir yanı düşüyor mu?',a=kisi(150,226,c='#6b7f9a',yuz='uzgun'),z2=YER,k1=ob('kutu',350,70,w=190,t='yüz: gülümse',c='#f2d9a8')),
   T('**Kol**: “İki kolunu kaldır.” Biri aşağı kayıyor mu? **Konuşma**: “Bugün hava güzel” desin. Peltek mi, saçma mı?',a=dict(el=1),k2=ob('kutu',350,130,w=190,t='kol: ikisini kaldır',c='#f2d9a8'),k3=ob('kutu',350,190,w=190,t='konuşma: tekrarla',c='#f2d9a8')),
-  T('Biri bile varsa 112. En son **ne zaman iyi göründüğünü** söyle: damarı açan ilaç ilk 4,5 saatte veriliyor. Geçse bile git; büyük inmenin habercisi olabilir.',y=yazi(120,60,'saat kaçta\nbaşladı?',19,KR)),
+  T('Biri bile varsa 112. En son **ne zaman iyi göründüğünü** söyle: damarı açan ilaç ilk 4,5 saatte veriliyor. Geçse bile git; büyük inmenin habercisi olabilir.',y=yazi(62,70,'saat kaçta\nbaşladı?',17,KR)),
   T('Karıştırma: şeker hastası **birden** saçmalıyor, terliyor, titriyorsa şekeri düşmüş olabilir. Uyanık ve yutabiliyorsa şekerli su ya da meyve suyu ver, 10 dakika bekle.',yeni=1,k=ob('kutu',240,120,w=300,h=80,t='şekeri düşmüş olabilir\nşekerli içecek',c='#dcefdf',z1=19))),
  S('Baban kahvaltıda çatalını düşürdü, sağ eli tutmuyor, “şey… hani…” deyip duruyor. Beş dakika sonra düzeldi: “İyiyim, geçti.” Ne yaparsın?',['Geçse de 112’yi arar, başladığı saati söylerim','Bir saat izlerim, tekrarlarsa giderim','Aspirin verip yatırırım','Şekerli su verir, beklerim'],'Geçen belirti **geçici inme** olabilir; büyük inme çoğu zaman ilk günlerde gelir. Kanama da olabileceği için aspirin verilmez.'),tag='Yap')
 

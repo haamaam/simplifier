@@ -62,4 +62,6 @@ Metin dökümü: `python -X utf8 tests/metin.py <kurs>`
 
 Fotoğraflar (26 Aralık 2026): 45 kursun bütün fotoğrafları cümleleriyle yan yana bakıldı. Düzelen: Bostancı iskelesi (cümleyle çelişiyordu, kalktı), Galatasaray Lisesi, Tünel, İnci Küpeli Kız.
 
-Yapılmayan: çizimli sayfaların hepsine tek tek ekran görüntüsüyle bakılmadı; yalnız eklenen ve değişen sayfalara bakıldı.
+Çizimler (26 Aralık 2026): anlatım sayfalarındaki 2.395 çizim tarandı, boş çizim yok (`python -X utf8 tests/cizimler.py <klasör>`). 42 kursun çizimlerine cümleleriyle birlikte tek tek bakıldı; İstanbul kursları ayrıca, Fotoğraf yalnız boşluk taramasıyla. Düzelen: tavlada tahtanın altında kalan olasılık yazısı, turnike çizimde dirseğe çok yakındı, Almanya, drift, ekmek, hafıza, yelkenli, ahşap ve buhran kurslarında üst üste binen yazılar.
+
+Yapılmayan: alıştırmaların ve karar sayfalarının çizimlerine bu turda tek tek bakılmadı; bot hepsini oynuyor ama göze hitap eden kusuru görmez. Gerçek telefonda denenmedi.

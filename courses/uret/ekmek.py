@@ -78,7 +78,7 @@ katla=D('katla','Yoğurmadan güçlü hamur',9,
 
 sekil=D('sekil','Şekil ve çizik',8,
  A('Hamura bir deri gerek',
-  T('Mayalanan hamuru olduğu gibi fırına atarsan **yayılır**. Onu dik tutan şey, dışındaki **gergin yüzey**: şişmiş bir balonun derisi gibi.',a=ob('hamur',130,215,yay=0.9,kab=1.7,t='gerginlik yok'),b=ob('hamur',350,215,kab=1.7,ger=1,t='gergin')),
+  T('Mayalanan hamuru olduğu gibi fırına atarsan **yayılır**. Onu dik tutan şey, dışındaki **gergin yüzey**: şişmiş bir balonun derisi gibi.',a=ob('hamur',135,215,yay=0.9,kab=1.7,s=0.82,t='gerginlik yok'),b=ob('hamur',365,215,kab=1.7,ger=1,s=0.9,t='gergin')),
   T('**Ön şekil:** hamuru unsuz tezgâhta bıçakla kendine doğru çek. Altı tezgâha tutunur, üstü gerilir. 20 dakika dinlendir.',yeni=1,a=ob('hamur',300,215,s=1.1,kab=1.7,ger=1),o=ok(420,190,360,190,'kendine çek',c=TR,tx=10,ty=-8)),
   T('**Son şekil:** ters çevir, kenarları ortaya topla, rulo yap, dikişini sıkıştır. Yüzeyde küçük kabarcıklar çıkıyor ve elin yapışmıyorsa yeterince gergin.',o=None,a=dict(x=240),y=yazi(240,40,'çok çekersen yırtılır: dur',17,KR))),
  A('Gece buzdolabında',
