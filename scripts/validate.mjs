@@ -111,6 +111,7 @@ function checkChoice(where, s) {
 let KURS = {}; // the course being checked (its own data: map, places)
 function checkStep(where, s) {
   if (!STEP_TYPES.has(s.t)) return err(where, `bilinmeyen adım tipi "${s.t}"`);
+  for (const k of ['h', 'q']) if (isStr(s[k]) && s[k].includes('**')) err(where, `${k}: başlıkta ** yıldız olarak görünür`);
   for (const k of ['h', 'b', 'q', 'ex', 'note', 'tip']) checkText(`${where}.${k}`, s[k]);
   switch (s.t) {
     case 'info':

@@ -233,8 +233,7 @@ surus1=D('surus1','İki yolculuk',9,
  A('İkincisi karşıya',
   M('**Levent’ten Akasya’ya.** Akasya Acıbadem’de, E-5’in Anadolu’daki kıvrımında. 1. köprü, Altunizade, sonra Uzunçayır çıkışları.',41.04,29.04,17,yol='e5',goster='levent akasya k_alt k_uzu'),
   M('Tuzak Çamlıca’da: yol ikiye ayrılır. **O-4** seni Ankara otoyoluna atar. Akasya için **Kadıköy, D-100** yazan kol.',41.005,29.065,8,yol='e5',goster='akasya k_uzu atasehir')),
- sur('Akasya AVM','akasya','zin_s','**Zincirlikuyu.** Levent’ten aşağı indin. Önce köprüye çıkacaksın.','Çamlıca’da “Ankara” yazan kol artık yanlıştı: hedefe **yaklaşınca** pusula adını bırakır, semt adlarına bakarsın.',not_=['**1. köprü** (15 Temmuz)','Altunizade’yi geç','Çamlıca’da **Kadıköy, D-100** kolu','Çıkış: **Akasya, Acıbadem**','Göztepe görürsem geçtim']),
- S('İki yolculukta da hedefin adı yalnız sonda yazdı. Öyleyse yolun başında neye bakarsın?',['Hedefin ötesindeki büyük ada','Hedefin en yakın sokağına','Öndeki arabanın plakasına'],'Tabela uzağa **uzak adla** konuşur. Levent’in ötesinde köprü ve Ankara, Akasya’nın ötesinde Kadıköy ve Kocaeli var.'),tag='Yap')
+ sur('Akasya AVM','akasya','zin_s','**Zincirlikuyu.** Levent’ten aşağı indin. Önce köprüye çıkacaksın.','Çamlıca’da “Ankara” yazan kol artık yanlıştı: hedefe **yaklaşınca** pusula adını bırakır, semt adlarına bakarsın.',not_=['**1. köprü** (15 Temmuz)','Altunizade’yi geç','Çamlıca’da **Kadıköy, D-100** kolu','Çıkış: **Akasya, Acıbadem**','Göztepe görürsem geçtim']),tag='Yap')
 
 kacir=D('kacir','Çıkışı kaçırdın',8,
  B('kartlar','Dört kural',
@@ -331,8 +330,7 @@ peron=D('peron','Peronda yön',7,
   ('**Üsküdar’da** Marmaray’a indin, **Bakırköy’e** gideceksin. Gelen trenin ekranında “Ataköy” yazıyor.',dict(M('',41.0,28.94,24,hat='MR',goster='uskudar bakirkoy',yaz='Ataköy@28.845,40.965')['a']),['Binerim, Bakırköy önce','Binmem, Halkalı beklerim','Karşı perona geçerim'],'Ataköy, Bakırköy’den **bir durak sonra**. Son durak hedefinin ötesindeyse o tren sana uyar.',['','Beklemen gerekmez, bu tren de geçiyor.','Orası Gebze yönü.'])),
  dict(t='isgit',h='Kâğıda yaz, sonra bin',tur=[
   dict(saat='Pazar 13.00',b='Telefonsuzsun. **Kadıköy’den Levent’e.** Hat hat bin; her binişte panodaki **son durağı** düşün.',bas='kadikoy',son='levent',araba=45,ex='Kâğıdın üç satır olurdu. Marmaray’da yön **Halkalı**, M2’de yön **Hacıosman**.'),
-  dict(saat='Salı 09.00',b='**Bakırköy’den Taksim’e.**',bas='bakirkoy',son='taksim',araba=55,ex='Marmaray’da yön **Gebze** (doğu), Yenikapı’da M2, yön **Hacıosman** (kuzey).')]),
- S('Taksim’desin, M2 ile Osmanbey’e gideceksin. Panoda Osmanbey yok; “Hacıosman” ve “Yenikapı” var.',['Hacıosman, çünkü Osmanbey kuzeyde','Yenikapı, çünkü daha yakın','Tabela yanlış, sorarım'],'Ara durak panoda yazmaz. Hedefin hangi **uca doğru** olduğunu bilirsen yeter.'),tag='Yap')
+  dict(saat='Salı 09.00',b='**Bakırköy’den Taksim’e.**',bas='bakirkoy',son='taksim',araba=55,ex='Marmaray’da yön **Gebze** (doğu), Yenikapı’da M2, yön **Hacıosman** (kuzey).')]),tag='Yap')
 
 otobus=D('otobus','Otobüs, minibüs, vapur',6,
  A('Otobüsün alnı',

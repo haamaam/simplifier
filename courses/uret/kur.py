@@ -23,7 +23,7 @@ def G(b,g,z=None,*m):
   if z:r['z']=z
   if m:r['m']=[list(q) for q in m]
   return r
-def S(q,o,ex): return dict(t='mcq',q=q,o=o,a=0,sh=1,ex=ex)          # first option is the right one
+def S(q,o,ex): return dict(t='mcq',q=q.replace('**',''),o=o,a=0,sh=1,ex=ex)          # first option is the right one
 def D(id,title,mins,*steps,tag='Öğren'): return dict(id=id,title=title,tag=tag,mins=mins,steps=list(steps))
 def karar(h,*d,ex='',k='Karar senin'):
   for q in d:

@@ -121,7 +121,7 @@ yollar=D('yollar','E-5, TEM, Basın Ekspres',9,
   M('On buçuk milyondan fazla. 1999 depreminden sonra yeni ve sağlam ev arayanlar uçlara gitti: Beylikdüzü, Başakşehir, Ataşehir. **Siteler** ve AVM’ler oralara dizildi.',41.02,28.97,60,'2005',yil=2005,yol='e5 tem',sade=1),
   M('15,7 milyon. En kalabalık ilçe, 1950’de köy olan **Esenyurt**. Yeni havalimanı ve 3. köprü kuzeyde. Kuzeydeki yeşil ormanlar şehrin suyunu ve havasını tutuyor.',41.06,28.97,66,'Bugün',yil=2025,yol='e5 tem o7',sade=1)),
  S('Haritaya bakmadan söyle: bir yer “E-5 kenarında, metrobüs durağına yakın” diye anlatılıyor. Hangisi olabilir?',['Mecidiyeköy','Bebek','Kuzguncuk'],'Bebek ve Kuzguncuk Boğaz kıyısındadır; ikisine de E-5 değil **sahil yolu** gider.'),
- S('Cuma 18.00, Levent’ten Ataşehir’e arabayla döneceksin. İki seçenek var; hangisi yolun kendisi?',['TEM’den 2. köprü','Sahil yolundan Avrasya Tüneli','Basın Ekspres’ten Mahmutbey'],'Levent’in arkasından TEM’e çıkılır, 2. köprüden sonra Ümraniye ve Ataşehir gelir. O saatte **yavaş** gider; metro bölümünde bunun çaresi var.'),tag='Öğren')
+ S('Cuma 18.00, Levent’ten Ataşehir’e arabayla döneceksin. Hangi yoldan gidersin?',['TEM’den 2. köprü','Sahil yolundan Avrasya Tüneli','Basın Ekspres’ten Mahmutbey'],'Levent’in arkasından TEM’e çıkılır, 2. köprüden sonra Ümraniye ve Ataşehir gelir. O saatte **yavaş** gider; metro bölümünde bunun çaresi var.'),tag='Öğren')
 
 # ═════════ 2. Eski merkez
 yarimada=D('yarimada','Eski şehir',9,
@@ -176,7 +176,10 @@ istiklal=D('istiklal','İstiklal’i yürü',9,
    ('Opera bileti aldın: “**AKM**, büyük salon”.','akm','Taksim Meydanı’nın doğu yüzü. Metrodan çıkınca karşında.'),
    ('Gece bir buçuk. Konserden çıktınız, acıktınız, herkes ayakta **küçük kırmızı hamburger** yiyor.','islak','Taksim’in köşesindeki büfeler.'),
    ('Arkadaşın “sakin bir kahve, Boğaz görelim, **yürüyerek** gidelim” diyor.','cihangir','Taksim’den on dakika, yokuş aşağı.','Meydanın güneyi, denize doğru.')]),
- S('Taksim’den Karaköy’e yürüyen biriyle, Karaköy’den Taksim’e yürüyen biri aynı yolu alıyor. Neden ilki daha çok önerilir?',['Yol Karaköy’e doğru yokuş aşağı','Cadde tek yönlü yürünür','Tramvay yalnız o yöne gider'],'Taksim yaklaşık 80 metre yüksekte. Çıkarken **Tünel’e** ya da Kabataş fünikülerine binmek akıllıca.'),
+ soh('Nerede buluşuyoruz?','Mina','Taksim’e metroyla geliyor',
+  (['Metrodan çıkıyorum. “Anıtın önü” dedin, hangi anıt?'],('Meydanın ortasındaki, İstiklal’in başında.','Gördüm! Etrafında tramvay dönüyor.','Cumhuriyet Anıtı. Taksim’de “anıt” denince yalnız **o** anlaşılır.',1),('Kulenin önündeki.','Kule? Burada kule yok ki.','Kule, caddenin öbür ucunda, yarım saat ötede: Galata.',0)),
+  (['Cem de gelecek ama “Galatasaray’dayım” yazmış. Maça mı gitti?'],('Yok, caddenin ortasındaki lisenin önünde.','Ha, on dakikaya oradayız.','İstiklal’de **Galatasaray** lisenin önüdür; stat Seyrantepe’de.',1),('Evet, stattadır, beklemeyelim.','Aradım, caddede bizi bekliyormuş.','Bu caddede konuşuluyorsa **lise** kastedilir.',0)),
+  (['Yorgunum, dönüşte yokuş çıkmayalım. Karaköy’den Taksim’e nasıl döneriz?'],('Tünel’le yukarı, sonra caddeden yürürüz.','Bir buçuk dakikada çıktık!','Tünel seni **İstiklal’in ucuna** çıkarır. Ya da tramvayla Kabataş, oradan füniküler.',1),('Galata yokuşundan yürürüz.','Kulenin orada pes ettik, oturduk.','Taksim denizden yaklaşık 80 metre yüksekte; o yokuş **inilir**, çıkılmaz.',0))),
  koy('Beyoğlu, yazısız',41.0310,28.980,3.4,0.35,dict(yer='galatakulesi',ex='Haliç’e yakın, caddenin güney ucunun altı.'),dict(yer='cicek',b='**Çiçek Pasajı** nerede?',ex='İstiklal’in ortası, Galatasaray’ın yanı.'),dict(yer='galataport',ex='Sahil, Karaköy’ün doğusu.'),dict(yer='cihangir',ex='Taksim ile deniz arası.'),cad='istiklal'),tag='Yap')
 
 halic=D('halic','Haliç kıyısı',7,
@@ -190,7 +193,11 @@ halic=D('halic','Haliç kıyısı',7,
   [('On yaşındaki yeğenin **denizaltının içine** girmek istiyor.','koc','Karşı kıyıda, Hasköy. Haliç vapuru iskelesine yanaşır.','Haliç’in kuzey kıyısı.'),
    ('Akşamüstü, Haliç’i **yukarıdan** görerek çay içeceksin.','pierreloti','Eyüp’ten teleferik; inişte mezarlığın içinden yürüyenler de olur.'),
    ('Bir dizi sahnesi: dik sokak, **renkli cumbalı** evler.','balat','T5 tramvayının Balat durağı, sonra içeri doğru iki sokak.')]),
- S('Fener’deki kırmızı tuğlalı büyük yapıyı gördün. Yanındaki “ne güzel saray” dedi. Doğrusu?',['Orası bir lise','Orası bir kilise','Orası bir otel'],'Özel Fener Rum Lisesi. Tepede ve çok büyük olduğu için uzaktan **şatoyu** andırır.'),
+ B('zaman','Haliç’in dört hayatı',
+  M('**Liman.** Rüzgârdan korunan derin su. Roma ve Bizans gemileri buraya sığınır; savaşta ağzına **zincir** gerilir, girişi kapanırdı.',41.03,28.965,7,'1453 öncesi',yaz='zincir@28.98,41.0195'),
+  M('**Tersane.** Osmanlı donanması kuzey kıyıda, Kasımpaşa’da yapıldı. Güney kıyıda Fener ve Balat’ın iskeleleri, depoları vardı.',41.035,28.958,6,'1500’ler',goster='fener balat',yaz='Tersane@28.963,41.034'),
+  M('**Fabrikalar.** Kıyıya mezbaha, boyahane, deri ve makine atölyeleri dizildi. Atık doğrudan suya aktı; Haliç yıllarca **kokusuyla** anıldı.',41.045,28.948,8,'1950’ler',goster='eyup balat',yaz='fabrikalar@28.944,41.058'),
+  M('**Park ve müze.** 1980’lerde kıyıdaki atölyeler kaldırıldı, sonra dip çamuru temizlendi. Kalan yapıların kimi müze oldu; suda kürekçiler var.',41.045,28.948,8,'Bugün',goster='koc miniaturk pierreloti balat')),
  koy('Haliç, yazısız',41.035,28.96,9,0.8,dict(yer='balat',ex='Güney kıyısı, Fener’in batısı.'),dict(yer='eyup',ex='Haliç’in dibi.'),dict(yer='koc',b='**Rahmi Koç Müzesi** nerede?',ex='Kuzey kıyısı, Hasköy.')),tag='İzle')
 
 # ═════════ 3. Boğaz ve yeni merkez
@@ -272,7 +279,7 @@ avm=D('avm','AVM’ler nerede?',8,
   M('Zorlu, Akasya, Mall of İstanbul. Artık yalnız mağaza değil; yanında **ev, ofis, sahne**. AVM bir mahalle gibi satılıyor.',41.03,28.96,40,'2013',goster='zorlu akasya mall forum marmaraforum',yol='e5 tem'),
   M('Yüzden fazla AVM var. Eskilerin bir bölümü boşaldı; ayakta kalanlar ya durağın üstünde ya da **içinde başka bir şey** olanlar: sahne, akvaryum, açık hava.',41.03,28.98,52,'Bugün',goster='zorlu akasya mall kanyon istinyepark vadistanbul emaar',yol='e5 tem',hat='M2 M4 MR')),
  dict(t='iskoy',h='AVM’yi yerine koy',en=41.03,boy=28.99,km=40,tol=3,yol='e5 tem',tur=[dict(yer='istinyepark',ex='2. köprünün batısı, TEM’in kuzeyi.'),dict(yer='akasya',ex='Kadıköy’ün doğusu, E-5’in tam kıvrımı.'),dict(yer='mall',ex='Batıda, TEM ile Basın Ekspres’in ucu.'),dict(yer='cevahir',ex='Taksim ile Levent arasında, E-5’in altı.')]),
- S('Cumartesi 16.00. Levent’tesin, sinemaya gideceksin. Hangisi metrodan **hiç dışarı çıkmadan** olur?',['Kanyon','İstinyePark','Akasya'],'Levent durağının çıkışı doğrudan Kanyon’a açılır. İstinyePark’a duraktan sonra yürümek ya da taksi gerekir; Akasya karşı yakada.'),tag='Öğren')
+ dict(t='isgit',h='AVM’ye arabasız',tur=[dict(saat='Cumartesi 16.00',b='Kadıköy’desin, **Zorlu Center’a** gideceksin. Otopark kuyruğu caddeye taşmış. Zorlu’nun durağı **Gayrettepe**.',bas='kadikoy',son='gayret',araba=60,ex='Metrobüs de olur, yeşil metro da. İkisi de seni **tünelle** AVM’nin içine bırakır.',ip='Metrobüsün Zincirlikuyu durağı da buraya bağlı.')]),tag='Öğren')
 
 # ═════════ 4. Anadolu yakası ve uçlar
 kadikoy=D('kadikoy','Kadıköy ve Moda',8,
@@ -321,8 +328,7 @@ uskudar=D('uskudar','Üsküdar, Çamlıca, Ataşehir',8,
  dict(t='tani',h='Neresi olduğunu çıkar',tur=[
   dict(b='Arkadaşın yazıyor: “Kıyıda, dev bir **çınarın** altındayım. Çay söyledim, börek yanımda. Tepemde köprü yok ama solda uzakta görünüyor.” Anadolu yakasında.',a=M('',41.045,29.045,6,sade=1,goster='uskudar beylerbeyi')['a'],o=['Çengelköy','Kadıköy','Çamlıca'],ex='Kıyı, çınar, dışarıdan getirilen börek: **Çengelköy** çınaraltı.',no=['','Kadıköy Boğaz’da değil; köprü görünmez.','Çamlıca kıyıda değil, tepede.']),
   dict(b='“Ofis kulelerinin arasındayım, öğle arası, deniz yok. Metro durağının adı **benim iş yerimin** adı gibi.” Anadolu yakasında.',a=M('',41.0,29.09,9,sade=1,goster='kadikoy')['a'],o=['Finans Merkezi','Levent','Üsküdar'],ex='M12 metrosunda **Finans Merkezi** diye bir durak var. Levent Avrupa yakasında.',no=['','Levent Avrupa’da.','Üsküdar’da deniz var, kule yok.'])]),
- koy('Anadolu, yazısız',41.02,29.06,15,1.3,dict(yer='camlica',b='**Çamlıca Tepesi** nerede?',ex='Üsküdar’ın doğusu, sırt.'),dict(yer='atasehir',ex='Kadıköy’ün doğusu, içeride.'),dict(yer='kuzguncuk',ex='Üsküdar ile 1. köprü arası.')),
- S('Kız Kulesi’ni en yakından, **vapura binmeden** görmek istiyorsun. Nereye gidersin?',['Üsküdar’dan Salacak sahiline','Karaköy rıhtımına','Moda burnuna'],'Kule Salacak’ın 200 metre açığında. Kıyıdaki basamaklarda oturup izlemek âdettir.'),tag='Yap')
+ koy('Anadolu, yazısız',41.02,29.06,15,1.3,dict(yer='camlica',b='**Çamlıca Tepesi** nerede?',ex='Üsküdar’ın doğusu, sırt.'),dict(yer='atasehir',ex='Kadıköy’ün doğusu, içeride.'),dict(yer='kuzguncuk',ex='Üsküdar ile 1. köprü arası.')),tag='Yap')
 
 bati=D('bati','Batı: Bakırköy’den Beylikdüzü’ne',8,
  A('Havalimanı taşınınca',
@@ -404,8 +410,11 @@ lezzet=D('lezzet','Ne, nerede yenir?',6,
   dict(t='Islak hamburger',g='ist-islak',i='Taksim',b='Domates sosuna batırılmış ekmek, buharda bekler, yumuşar. Gece çıkışının yemeği. **İki tane** söylenir; biri yetmez.',a=M('',41.0362,28.9843,1.6,sec='islak',goster='islak taksim')['a']),
   dict(t='Kumpir',g='ist-kumpir',i='Ortaköy',b='Fırınlanmış büyük patates, içinde tereyağı ve kaşar ezilir. Sonra sosis, mısır, zeytin, salata: **parmağınla gösterirsin**, doldurur.',a=M('',41.0474,29.0268,2,sec='kumpir',goster='kumpir')['a']),
   dict(t='Boza',g='ist-x-boza',i='Vefa',b='Koyu, hafif ekşi, soğuk içilir. Üstüne **tarçın**, içine leblebi. Kış içeceğidir; eskiden satıcısı geceleri sokak sokak “bozaaa” diye bağırırdı.',a=M('',41.0153,28.9584,2.2,sec='vefa',goster='vefa suleymaniye')['a']),b='Altı kelime. Birini bile bilmeden İstanbul’da bir gün geçmez.'),
- S('Turist arkadaşın “gerçek İstanbul tatlısı” istiyor, Karaköy’desiniz. Yürüyerek ne önerirsin?',['Fıstıklı baklava, köşede','Pudra şekerli yoğurt, iskelede','Kumpir, köprünün ayağında'],'Karaköy’ün adı **baklavayla** anılır. Yoğurt Kanlıca’da, kumpir Ortaköy’de; üstelik kumpir tatlı da değil.'),
- S('Midyecinin önündesin, on tane yedin, eliyle bir tane daha uzatıyor. Doyduysan?',['“Yeter, sağ ol” derim','Bırakıp yürürüm','Hepsini alıp cebime koyarım'],'O uzatmayı **sen durdurursun**. Sonra kabuklar sayılır, hesap çıkar.'),tag='Öğren')
+ koy('Kokuyu izle',41.03,29.0,16,1.3,dict(yer='kumpir',b='**Kumpir** büfeleri nerede yan yana?',ex='Ortaköy, köprünün yanı.'),dict(yer='vefa',b='**Boza** içmeye nereye?',ex='Eski şehir, Süleymaniye’ye yakın.'),dict(yer='gulluoglu',b='1949’dan beri **baklava**: iğneyi koy.',ex='Karaköy, köprünün kuzey ucu.'),dict(yer='kanlicayogurt',tol=1.8,b='Yoğurdun **pudra şekeriyle** yendiği iskele?',ex='Kanlıca, Anadolu kıyısı.')),
+ soh('Midye tezgâhında','Midyeci','Akşam, Beşiktaş çarşısı',
+  (['Buyur, limonlu mu?'],('Bol limonlu, üç tane.','(Açtı, sıktı, uzattı. Dördüncüyü de açıyor.)','Sayı söylesen de uzatmaya **devam eder**; âdet böyle.',1),('Menü var mı?','Menü bu işte, midye.','Tek çeşit var: içi pilavlı midye. Söylenecek tek şey **limon**.',1)),
+  (['(Yedinciyi uzatıyor.)'],('Yeter, eline sağlık.','Afiyet olsun. Yedi tane.','**Sen** durdurursun; sonra boş kabuklar sayılır.',1),('(Bir şey demeden alırım.)','(Sekizinciyi açtı bile.)','Alırsan sürer. Elini kaldırıp “yeter” demek kabalık değil.',0)),
+  (['Yazın da gelirsin artık.'],('Sıcakta da taze mi oluyor?','Bizde akşama kalmaz, gün içinde biter.','Güzel soru. Sıcakta açıkta bekleyen midyeden **uzak dur**; satışı hızlı, buzda duran tezgâhı seç.',1),('Tabii, plaja da alırım.','Beklemesin ama, hemen ye.','Midye çabuk bozulur; **paket** yapılacak yemek değildir.',0))),tag='Öğren')
 
 semtler=D('semtler','Hangi semt kimin?',7,
  B('oku','İstanbul’da “nerelisin?” iki soru birden',

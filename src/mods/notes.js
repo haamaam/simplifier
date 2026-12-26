@@ -36,8 +36,8 @@ function nWrite(){const x=nCtx();
       <div class="nrow"><button class="btn ghost" id="ngo">Şimdi gönder</button><button class="btn" id="ncl">Tamam</button></div>`);on('ncl',nClose);on('ngo',nSend);});}
 function nList(){const a=nGet().filter(n=>!n.sent);
   nSheet(`<h3>Notların</h3>${a.length?`<ul class="nls">${a.map(n=>`<li><div><small>${esc(nWhere(n))}</small><p>${esc(n.txt)}</p></div><button class="icon ndel" data-id="${n.id}" aria-label="Notu sil">×</button></li>`).join('')}</ul>
-    <p class="nctx">${nDirect()?'Bunlar henüz gönderilemedi (internet yoktu). Gönder’e bas ya da bağlantı gelince kendiliğinden gider.':'Gönder’e basınca GitHub’da notlarınla dolu bir sayfa açılır; orada <b>Create</b> düğmesine bas.'} Notlar herkese açık depoda görünür.</p>`:'<p class="nctx">Bekleyen not yok. Her ders sayfasının üstündeki ya da kısa bilgi kartlarının sağ altındaki konuşma balonuna basarak not bırakabilirsin.</p>'}
-    <div class="nrow"><button class="btn ghost" id="ncl">Kapat</button>${a.length?`<button class="btn" id="ngo">Gönder (${a.length})</button>`:''}</div>`);
+    <p class="nctx">${nDirect()?'Bunlar henüz gönderilemedi (internet yoktu). Gönder’e bas ya da bağlantı gelince kendiliğinden gider.':'Gönder’e basınca GitHub’da notlarınla dolu bir sayfa açılır; orada en alttaki yeşil <b>Create</b> düğmesine basınca bana ulaşır.'} Notlar herkese açık depoda görünür.</p>`:'<p class="nctx">Bekleyen not yok. Her ders sayfasının üstündeki ya da kısa bilgi kartlarının sağ altındaki konuşma balonuna basarak not bırakabilirsin.</p>'}
+    ${a.length?'<div class="nrow"><button class="btn ghost" id="ncp">Hepsini kopyala</button></div>':''}<div class="nrow"><button class="btn ghost" id="ncl">Kapat</button>${a.length?`<button class="btn" id="ngo">Gönder (${a.length})</button>`:''}</div>`);if(a.length)on('ncp',nCopy);
   on('ncl',nClose);on('ngo',()=>{if(!nDirect())return nSend();$('ngo').disabled=true;$('ngo').textContent='Gönderiliyor…';nPost().then(ok=>{if(ok){nSheet(`<h3>Gönderildi ✓</h3>`);setTimeout(nClose,1100);}else nList();});});
   $('nsh').querySelectorAll('.ndel').forEach(b=>b.onclick=()=>{nPut(nGet().filter(n=>String(n.id)!==b.dataset.id));nList();});}
 const nDay=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
@@ -50,13 +50,20 @@ async function nPost(){if(!nDirect())return false;if(nBusy)return false;const to
     if(r.status===401||r.status===403||r.status===404)nBroken=true;
     if(!r.ok)return false;const ids=todo.map(n=>n.id);nPut(nGet().map(n=>ids.includes(n.id)?Object.assign(n,{sent:true}):n));return true;}
   catch(e){return false;}finally{nBusy=false;}}
+/* opening GitHub's page is not sending: a note counts as sent only after the user says "Create" was pressed */
 function nSend(){const a=nGet(),todo=a.filter(n=>!n.sent);let body='<!-- simplifier-notes v1 -->\n',used=[];
   for(const n of todo){const part=nPart(n);
     if(encodeURIComponent(body+part).length>6500&&used.length)break;body+=part;used.push(n.id);}
   const url=`${NURL}?labels=not&title=${encodeURIComponent(nTitle(todo.filter(n=>used.includes(n.id))))}&body=${encodeURIComponent(body)}`;
   window.open(url,'_blank','noopener');
-  nPut(a.map(n=>used.includes(n.id)?Object.assign(n,{sent:true}):n));const left=nOpenCount();
-  nSheet(`<h3>GitHub açıldı</h3><p class="nctx">${used.length} not hazır. Açılan sayfada <b>Create</b>’e basınca bana ulaşır.${left?` ${left} not sığmadı; onlar için Notlar’dan bir kez daha gönder.`:''}</p><div class="nrow"><button class="btn" id="ncl">Tamam</button></div>`);on('ncl',nClose);}
+  const left=todo.length-used.length;
+  nSheet(`<h3>Bir adım kaldı</h3><p class="nctx">GitHub’da ${used.length} notla dolu bir sayfa açıldı. Orada en alttaki yeşil <b>Create</b> düğmesine basmadan notlar <b>gitmez</b>. Bastıktan sonra buraya dön.${left?` ${left} not sığmadı; onlar için bir kez daha gönder.`:''}</p>
+    <div class="nrow"><button class="btn ghost" id="nno">Hayır, kalsın</button><button class="btn" id="nyes">Evet, Create’e bastım</button></div>`);
+  on('nno',nList);on('nyes',()=>{nPut(nGet().map(n=>used.includes(n.id)?Object.assign(n,{sent:true}):n));if(nOpenCount())nList();else{nSheet('<h3>Teşekkürler ✓</h3>');setTimeout(nClose,1100);}});}
+function nCopy(){const t=nGet().filter(n=>!n.sent).map(nPart).join('').trim(),b=$('ncp'),ok=()=>{if(b)b.textContent='Kopyalandı ✓';},el=()=>{const e=document.createElement('textarea');e.value=t;$('nsh').appendChild(e);e.select();try{document.execCommand('copy');ok();}catch(_){}e.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,el);else el();}
+/* until 26 Dec 2026 a note was marked sent as soon as the page opened; none written after issue #14 ever arrived → put those back once */
+{const K='simplifier-notes-geri1';try{if(!localStorage.getItem(K)){localStorage.setItem(K,'1');const L=nGet();if(L.some(n=>n.sent&&String(n.at)>'2026-12-24T19:32:38'))nPut(L.map(n=>n.sent&&String(n.at)>'2026-12-24T19:32:38'?Object.assign(n,{sent:false}):n));}}catch(e){}}
 function nBadge(){const n=nOpenCount(),b=$('nout');if(b){b.hidden=!n;b.innerHTML=`💬 ${n} not · gönder`;}}
 on('lnote',nWrite);on('fnote',nWrite);on('hnote',nWrite);on('nout',nList);on('nall',nList);nBadge();
 if(NTOK){addEventListener('online',()=>nPost());setTimeout(()=>{if(nOpenCount())nPost();},3000);}

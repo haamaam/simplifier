@@ -1250,7 +1250,7 @@
       },
       {
        "t": "mcq",
-       "q": "Cuma 18.00, Levent’ten Ataşehir’e arabayla döneceksin. İki seçenek var; hangisi yolun kendisi?",
+       "q": "Cuma 18.00, Levent’ten Ataşehir’e arabayla döneceksin. Hangi yoldan gidersin?",
        "o": [
         "TEM’den 2. köprü",
         "Sahil yolundan Avrasya Tüneli",
@@ -2025,16 +2025,69 @@
        ]
       },
       {
-       "t": "mcq",
-       "q": "Taksim’den Karaköy’e yürüyen biriyle, Karaköy’den Taksim’e yürüyen biri aynı yolu alıyor. Neden ilki daha çok önerilir?",
-       "o": [
-        "Yol Karaköy’e doğru yokuş aşağı",
-        "Cadde tek yönlü yürünür",
-        "Tramvay yalnız o yöne gider"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Taksim yaklaşık 80 metre yüksekte. Çıkarken **Tünel’e** ya da Kabataş fünikülerine binmek akıllıca."
+       "t": "sohbet",
+       "h": "Nerede buluşuyoruz?",
+       "kisi": "Mina",
+       "ne": "Taksim’e metroyla geliyor",
+       "d": [
+        {
+         "m": [
+          "Metrodan çıkıyorum. “Anıtın önü” dedin, hangi anıt?"
+         ],
+         "o": [
+          [
+           "Meydanın ortasındaki, İstiklal’in başında.",
+           "Gördüm! Etrafında tramvay dönüyor.",
+           "Cumhuriyet Anıtı. Taksim’de “anıt” denince yalnız **o** anlaşılır.",
+           1
+          ],
+          [
+           "Kulenin önündeki.",
+           "Kule? Burada kule yok ki.",
+           "Kule, caddenin öbür ucunda, yarım saat ötede: Galata.",
+           0
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Cem de gelecek ama “Galatasaray’dayım” yazmış. Maça mı gitti?"
+         ],
+         "o": [
+          [
+           "Yok, caddenin ortasındaki lisenin önünde.",
+           "Ha, on dakikaya oradayız.",
+           "İstiklal’de **Galatasaray** lisenin önüdür; stat Seyrantepe’de.",
+           1
+          ],
+          [
+           "Evet, stattadır, beklemeyelim.",
+           "Aradım, caddede bizi bekliyormuş.",
+           "Bu caddede konuşuluyorsa **lise** kastedilir.",
+           0
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Yorgunum, dönüşte yokuş çıkmayalım. Karaköy’den Taksim’e nasıl döneriz?"
+         ],
+         "o": [
+          [
+           "Tünel’le yukarı, sonra caddeden yürürüz.",
+           "Bir buçuk dakikada çıktık!",
+           "Tünel seni **İstiklal’in ucuna** çıkarır. Ya da tramvayla Kabataş, oradan füniküler.",
+           1
+          ],
+          [
+           "Galata yokuşundan yürürüz.",
+           "Kulenin orada pes ettik, oturduk.",
+           "Taksim denizden yaklaşık 80 metre yüksekte; o yokuş **inilir**, çıkılmaz.",
+           0
+          ]
+         ]
+        }
+       ]
       },
       {
        "t": "iskoy",
@@ -2154,16 +2207,99 @@
        ]
       },
       {
-       "t": "mcq",
-       "q": "Fener’deki kırmızı tuğlalı büyük yapıyı gördün. Yanındaki “ne güzel saray” dedi. Doğrusu?",
-       "o": [
-        "Orası bir lise",
-        "Orası bir kilise",
-        "Orası bir otel"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Özel Fener Rum Lisesi. Tepede ve çok büyük olduğu için uzaktan **şatoyu** andırır."
+       "t": "anlat",
+       "h": "Haliç’in dört hayatı",
+       "bicim": "zaman",
+       "beats": [
+        {
+         "b": "**Liman.** Rüzgârdan korunan derin su. Roma ve Bizans gemileri buraya sığınır; savaşta ağzına **zincir** gerilir, girişi kapanırdı.",
+         "a": {
+          "m": {
+           "k": "istharita",
+           "x": 240,
+           "y": 145,
+           "en": 41.03,
+           "boy": 28.965,
+           "km": 7,
+           "goster": "",
+           "sec": "",
+           "yol": "",
+           "hat": "",
+           "cad": "",
+           "alan": "",
+           "yaz": "zincir@28.98,41.0195",
+           "sur": 0
+          }
+         },
+         "t": "1453 öncesi"
+        },
+        {
+         "b": "**Tersane.** Osmanlı donanması kuzey kıyıda, Kasımpaşa’da yapıldı. Güney kıyıda Fener ve Balat’ın iskeleleri, depoları vardı.",
+         "a": {
+          "m": {
+           "k": "istharita",
+           "x": 240,
+           "y": 145,
+           "en": 41.035,
+           "boy": 28.958,
+           "km": 6,
+           "goster": "fener balat",
+           "sec": "",
+           "yol": "",
+           "hat": "",
+           "cad": "",
+           "alan": "",
+           "yaz": "Tersane@28.963,41.034",
+           "sur": 0
+          }
+         },
+         "t": "1500’ler"
+        },
+        {
+         "b": "**Fabrikalar.** Kıyıya mezbaha, boyahane, deri ve makine atölyeleri dizildi. Atık doğrudan suya aktı; Haliç yıllarca **kokusuyla** anıldı.",
+         "a": {
+          "m": {
+           "k": "istharita",
+           "x": 240,
+           "y": 145,
+           "en": 41.045,
+           "boy": 28.948,
+           "km": 8,
+           "goster": "eyup balat",
+           "sec": "",
+           "yol": "",
+           "hat": "",
+           "cad": "",
+           "alan": "",
+           "yaz": "fabrikalar@28.944,41.058",
+           "sur": 0
+          }
+         },
+         "t": "1950’ler"
+        },
+        {
+         "b": "**Park ve müze.** 1980’lerde kıyıdaki atölyeler kaldırıldı, sonra dip çamuru temizlendi. Kalan yapıların kimi müze oldu; suda kürekçiler var.",
+         "a": {
+          "m": {
+           "k": "istharita",
+           "x": 240,
+           "y": 145,
+           "en": 41.045,
+           "boy": 28.948,
+           "km": 8,
+           "goster": "koc miniaturk pierreloti balat",
+           "sec": "",
+           "yol": "",
+           "hat": "",
+           "cad": "",
+           "alan": "",
+           "yaz": "",
+           "sur": 0
+          }
+         },
+         "t": "Bugün"
+        }
+       ]
       },
       {
        "t": "iskoy",
@@ -2828,7 +2964,7 @@
       },
       {
        "t": "mcq",
-       "q": "Misafirin Boğaz’ı görmek istiyor ama yalnız **iki saatiniz** var. Kavak turu bütün günü alır. Ne yaparsınız?",
+       "q": "Misafirin Boğaz’ı görmek istiyor ama yalnız iki saatiniz var. Kavak turu bütün günü alır. Ne yaparsınız?",
        "o": [
         "Kısa Boğaz turuna bineriz",
         "Uzun turun yarısında ineriz",
@@ -3281,16 +3417,19 @@
        ]
       },
       {
-       "t": "mcq",
-       "q": "Cumartesi 16.00. Levent’tesin, sinemaya gideceksin. Hangisi metrodan **hiç dışarı çıkmadan** olur?",
-       "o": [
-        "Kanyon",
-        "İstinyePark",
-        "Akasya"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Levent durağının çıkışı doğrudan Kanyon’a açılır. İstinyePark’a duraktan sonra yürümek ya da taksi gerekir; Akasya karşı yakada."
+       "t": "isgit",
+       "h": "AVM’ye arabasız",
+       "tur": [
+        {
+         "saat": "Cumartesi 16.00",
+         "b": "Kadıköy’desin, **Zorlu Center’a** gideceksin. Otopark kuyruğu caddeye taşmış. Zorlu’nun durağı **Gayrettepe**.",
+         "bas": "kadikoy",
+         "son": "gayret",
+         "araba": 60,
+         "ex": "Metrobüs de olur, yeşil metro da. İkisi de seni **tünelle** AVM’nin içine bırakır.",
+         "ip": "Metrobüsün Zincirlikuyu durağı da buraya bağlı."
+        }
+       ]
       }
      ]
     }
@@ -3891,18 +4030,6 @@
          "ex": "Üsküdar ile 1. köprü arası."
         }
        ]
-      },
-      {
-       "t": "mcq",
-       "q": "Kız Kulesi’ni en yakından, **vapura binmeden** görmek istiyorsun. Nereye gidersin?",
-       "o": [
-        "Üsküdar’dan Salacak sahiline",
-        "Karaköy rıhtımına",
-        "Moda burnuna"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Kule Salacak’ın 200 metre açığında. Kıyıdaki basamaklarda oturup izlemek âdettir."
       }
      ]
     },
@@ -4055,7 +4182,7 @@
       },
       {
        "t": "mcq",
-       "q": "Uçuşun 09.00’da, biletinde **SAW** yazıyor. Taksici soruyor: “Hangi havalimanı?”",
+       "q": "Uçuşun 09.00’da, biletinde SAW yazıyor. Taksici soruyor: “Hangi havalimanı?”",
        "o": [
         "Sabiha Gökçen, Anadolu yakası",
         "İstanbul Havalimanı, kuzey",
@@ -4755,7 +4882,7 @@
       },
       {
        "t": "mcq",
-       "q": "Arkadaşın iki ayrı fuara bilet almış: sabah **TÜYAP**, öğleden sonra **İstanbul Fuar Merkezi**. Plan nasıl?",
+       "q": "Arkadaşın iki ayrı fuara bilet almış: sabah TÜYAP, öğleden sonra İstanbul Fuar Merkezi. Plan nasıl?",
        "o": [
         "Arada en az bir buçuk saat bırak",
         "Yan yanalar, on dakika yeter",
@@ -4999,28 +5126,100 @@
        "b": "Altı kelime. Birini bile bilmeden İstanbul’da bir gün geçmez."
       },
       {
-       "t": "mcq",
-       "q": "Turist arkadaşın “gerçek İstanbul tatlısı” istiyor, Karaköy’desiniz. Yürüyerek ne önerirsin?",
-       "o": [
-        "Fıstıklı baklava, köşede",
-        "Pudra şekerli yoğurt, iskelede",
-        "Kumpir, köprünün ayağında"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Karaköy’ün adı **baklavayla** anılır. Yoğurt Kanlıca’da, kumpir Ortaköy’de; üstelik kumpir tatlı da değil."
+       "t": "iskoy",
+       "h": "Kokuyu izle",
+       "en": 41.03,
+       "boy": 29.0,
+       "km": 16,
+       "tol": 1.3,
+       "tur": [
+        {
+         "yer": "kumpir",
+         "b": "**Kumpir** büfeleri nerede yan yana?",
+         "ex": "Ortaköy, köprünün yanı."
+        },
+        {
+         "yer": "vefa",
+         "b": "**Boza** içmeye nereye?",
+         "ex": "Eski şehir, Süleymaniye’ye yakın."
+        },
+        {
+         "yer": "gulluoglu",
+         "b": "1949’dan beri **baklava**: iğneyi koy.",
+         "ex": "Karaköy, köprünün kuzey ucu."
+        },
+        {
+         "yer": "kanlicayogurt",
+         "tol": 1.8,
+         "b": "Yoğurdun **pudra şekeriyle** yendiği iskele?",
+         "ex": "Kanlıca, Anadolu kıyısı."
+        }
+       ]
       },
       {
-       "t": "mcq",
-       "q": "Midyecinin önündesin, on tane yedin, eliyle bir tane daha uzatıyor. Doyduysan?",
-       "o": [
-        "“Yeter, sağ ol” derim",
-        "Bırakıp yürürüm",
-        "Hepsini alıp cebime koyarım"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "O uzatmayı **sen durdurursun**. Sonra kabuklar sayılır, hesap çıkar."
+       "t": "sohbet",
+       "h": "Midye tezgâhında",
+       "kisi": "Midyeci",
+       "ne": "Akşam, Beşiktaş çarşısı",
+       "d": [
+        {
+         "m": [
+          "Buyur, limonlu mu?"
+         ],
+         "o": [
+          [
+           "Bol limonlu, üç tane.",
+           "(Açtı, sıktı, uzattı. Dördüncüyü de açıyor.)",
+           "Sayı söylesen de uzatmaya **devam eder**; âdet böyle.",
+           1
+          ],
+          [
+           "Menü var mı?",
+           "Menü bu işte, midye.",
+           "Tek çeşit var: içi pilavlı midye. Söylenecek tek şey **limon**.",
+           1
+          ]
+         ]
+        },
+        {
+         "m": [
+          "(Yedinciyi uzatıyor.)"
+         ],
+         "o": [
+          [
+           "Yeter, eline sağlık.",
+           "Afiyet olsun. Yedi tane.",
+           "**Sen** durdurursun; sonra boş kabuklar sayılır.",
+           1
+          ],
+          [
+           "(Bir şey demeden alırım.)",
+           "(Sekizinciyi açtı bile.)",
+           "Alırsan sürer. Elini kaldırıp “yeter” demek kabalık değil.",
+           0
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Yazın da gelirsin artık."
+         ],
+         "o": [
+          [
+           "Sıcakta da taze mi oluyor?",
+           "Bizde akşama kalmaz, gün içinde biter.",
+           "Güzel soru. Sıcakta açıkta bekleyen midyeden **uzak dur**; satışı hızlı, buzda duran tezgâhı seç.",
+           1
+          ],
+          [
+           "Tabii, plaja da alırım.",
+           "Beklemesin ama, hemen ye.",
+           "Midye çabuk bozulur; **paket** yapılacak yemek değildir.",
+           0
+          ]
+         ]
+        }
+       ]
       }
      ]
     },
@@ -5321,7 +5520,7 @@
       },
       {
        "t": "mcq",
-       "q": "Biri “metrobüse iki dakika” diye övünüyor. Hangi cümle büyük olasılıkla **da** doğrudur?",
+       "q": "Biri “metrobüse iki dakika” diye övünüyor. Hangi cümle büyük olasılıkla da doğrudur?",
        "o": [
         "Evi E-5’in kenarında",
         "Evi Boğaz’ı görüyor",
