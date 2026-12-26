@@ -40,10 +40,26 @@ def dokun(h,a,yer,*d,ex=''):
   for q in d: _boy(q.get('a'));_boy(q.get('son'))
   return dict(t='dokun',h=h,a=_boy(a),yer=yer,d=list(d),ex=ex)
 def adimlar(c): return {l['id']:l['steps'] for u in c['units'] for l in u['lessons']}
+# bicim.json: which pages of which course are told in another form (kartlar, zaman, oku); key 'lesson|heading'
+def bicimle(c):
+  B=json.load(open(f'{KOK}/uret/bicim.json',encoding='utf-8')).get(c['id'],{});kul=set()
+  for u in c['units']:
+    for l in u['lessons']:
+      for s in l['steps']:
+        q=B.get(l['id']+'|'+s.get('h',''))
+        if not q or s['t']!='anlat' or l['id']+'|'+s['h'] in kul: continue
+        kul.add(l['id']+'|'+s['h']);s['bicim']=q['bicim'];g=q.get('giris',0)
+        if g: s['giris']=1
+        for k in 'ti':
+          for b,v in zip(s['beats'][g:],q.get(k,[])):
+            if v: b[k]=v
+  for k in B:
+    if k not in kul: print('bicim.json: sayfa bulunamadı:',c['id'],k)
+  return c
 def yaz(id,units,**ust):
   c=oku(id);c.update(ust);old=c['units'];out=[]
   for i,(t,desc,ls) in enumerate(units): out.append(dict(id=(old[i]['id'] if i<len(old) and 'id' in old[i] else f'u{i+1}'),title=t,desc=desc,lessons=ls))
-  c['units']=out;open(f'{KOK}/{id}.json','w',encoding='utf-8').write(json.dumps(c,ensure_ascii=False,indent=1))
+  c['units']=out;bicimle(c);open(f'{KOK}/{id}.json','w',encoding='utf-8').write(json.dumps(c,ensure_ascii=False,indent=1))
   print(id,sum(len(u[2]) for u in units),'ders',sum(len(l['steps']) for u in units for l in u[2]),'adım')
 # short actor makers
 def kisi(x,y=235,/,**k): return dict(dict(k='kisi',x=x,y=y,s=1),**k)

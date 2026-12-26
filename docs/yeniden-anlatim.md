@@ -58,6 +58,7 @@ Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
 - Birbirinden bağımsız örnekler, türler, karıştırılanlar: `bicim:'kartlar'` (`t` ad, `i` küçük satır; `g` ve `a` birlikte olabilir).
 - Yer, hava, gezi yazısı: `bicim:'oku'` (tek uzun sayfa, `t` ara başlık).
 - Görgü, konuşma, pazarlık: `sohbet`.
+- Var olan sayfanın biçimi `courses/uret/bicim.json` içinde değiştirilir (anahtar `ders|başlık`); 26 Aralık’ta 23 kursta 46 sayfa.
 - Yer ve yön: `isgez`, `iskoy`, `isyol` (kursta `harita` ve `yerler` gerekir).
 - İşlem, alet: yaptırılır (`isle`, kendi modülü).
 
