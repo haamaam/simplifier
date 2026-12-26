@@ -98,6 +98,12 @@ Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mod
 - Önceki sayfayla çelişki aranır (ordusu olan bir harekete “silahsız” denmişti).
 - `python hiz.py` benzeri hareketsiz tarama ile bütün sayfalar sırayla okunur; hikâye yalnız bu sayfalardan anlaşılıyor mu diye bakılır.
 
+**Taraf tutma, konudan taşma (kullanıcı, 24 Aralık)**
+- Hassas ya da tartışmalı bir konu kursun olay zincirine gerekmiyorsa hiç açılmaz. Gerekiyorsa yalnız olayı anlamaya yetecek kadar, bir iki yalın cümleyle geçer.
+- Yorum olgu gibi yazılmaz. “X böyledir” yerine kimin ne dediği yazılır; tarafların görüşü yan yana verilir. Kurs hüküm vermez, okuru bir görüşe götüren soru sormaz.
+- Duygu yükleyen sözler (felaket, kahraman, susturuldu, yok oldu) anlatıcının ağzına konmaz.
+- Kesin olan ile tahmin ayrılır: sayı tartışmalıysa öyle denir.
+
 **Kod**
 - `tani` her turda sahneyi siler: ikinci turun `a` alanında her öğe `k` ile baştan yazılır, yoksa sahne boş kalır (doğrulayıcı bakıyor).
 - Oyuncuya `x`, `y`, `k`, `s`, `r`, `o` adlı özel alan verilmez; konum ya da türle çakışır, çizim kaybolur (kubbede `y:1`, apartmanda `k:1`).
