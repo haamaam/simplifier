@@ -48,6 +48,19 @@ Sıra: Çernobil gecesi (bitti, 22 Ara: `cernobil-gecesi`, src/mods/reaktor.js) 
 ### İkinci seçim (24 Ara 2026)
 Kurtuluş Savaşı ve Cumhuriyet (bitti: `kurtulus-cumhuriyet`, 18 ders, src/mods/kurtulus.js; Anadolu haritası `kzharita` başka tarih kurslarında da kullanılabilir) · Ahşap işleri (bitti: `ahsap-isleri`, 8 ders, src/mods/ahsap.js).
 
+### 26 Aralık 2026
+İstanbul kültürü (`istanbul-kulturu`, 22 ders, src/mods/istanbul.js, courses/uret/istanbul_yerler.py): gerçek harita (OpenStreetMap, ODbL; `veri/istanbul-harita.json`), gezme, iğne batırma, vapur ve metro turu, yol kurma, semt süzme, gün planlama.
+
+## Anlatım biçimi (kullanıcı, 26 Aralık: “hep 1-2-3 sayfa yan yana, tek düze”)
+Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
+- Neden–sonuç zinciri, kısa: sayfa sayfa `anlat` (en çok 6 sayfa).
+- Dönemler, yıllar: `anlat` + `bicim:'zaman'` (her öğede `t` yıl).
+- Birbirinden bağımsız örnekler, türler, karıştırılanlar: `bicim:'kartlar'` (`t` ad, `i` küçük satır; `g` ve `a` birlikte olabilir).
+- Yer, hava, gezi yazısı: `bicim:'oku'` (tek uzun sayfa, `t` ara başlık).
+- Görgü, konuşma, pazarlık: `sohbet`.
+- Yer ve yön: `isgez`, `iskoy`, `isyol` (kursta `harita` ve `yerler` gerekir).
+- İşlem, alet: yaptırılır (`isle`, kendi modülü).
+
 ## Yeni kurs yazma akışı
 1. `docs/karne/<id>.md` ve kursun JSON'u okunur; iyi alıştırmalar `courses/uret/<id>.eski.json` içine alınır.
 2. Görseller: Wikimedia kategorilerinden (arama servisi yavaş), curl ile; lisans ve kaynak `kaynak.json` içinde. Görselin ne olduğu gözle doğrulanır (22 Ara'da iki görsel sanılandan başka çıktı).

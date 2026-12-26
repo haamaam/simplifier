@@ -82,7 +82,36 @@ function sahneDraw(x,L,i,beats,u,t){const now=L[i],prev=i?L[i-1]:{},e=ez(u*1.25)
   all.sort((a,b)=>(a.z||0)-(b.z||0));
   for(const a of all){if(a.an&&AN[a.an])AN[a.an](a,t);x.save();x.globalAlpha=Math.max(0,Math.min(1,a.O));x.translate(a.x||0,a.y||0);if(a.r)x.rotate(a.r*Math.PI/180);const s=a.s??1;x.scale(a.ters?-s:s,s);try{ACT[a.k](x,a);}catch(err){}x.restore();}}
 const credit=n=>{const c=IMGS[n];return c&&c.k?`<small class="krd">${esc(c.k)}</small>`:'';};
-R.anlat=s=>{let i=cur.sonda?s.beats.length-1:0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,L=s.story?null:sahneList(s.beats);
+/* other ways to tell the same beats: s.bicim
+     oku     one long page to scroll, picture after paragraph (b.t = sub-heading)
+     kartlar a deck on the table, opened in any order (b.t = name on the card, b.i = small line)
+     zaman   a year rail over one picture that changes (b.t = year or date)                                       */
+const bcGor=(b,h)=>b.g?`<figure class="gfig"><div class="gin" style="transform:none"><img src="${imgSrc(b.g)}" alt="${esc((IMGS[b.g]||{}).a||h)}"></div>${credit(b.g)}</figure>`:'';
+const bcBitir=()=>{pass();};
+const BICIM={
+ oku:s=>{const L=sahneList(s.beats);stage.innerHTML=`<article class="oku"><h2>${esc(s.h)}</h2>${s.beats.map((b,k)=>`<section>${b.t?`<h3>${esc(b.t)}</h3>`:''}${b.g?bcGor(b,s.h):Object.keys(L[k]).length&&(b.a||b.yeni)?`<div class="dofw anw"><canvas id="okc${k}" width="480" height="290" role="img" aria-label="${esc(b.t||s.h)}"></canvas></div>`:''}<p${k?'':' class="ilk"'}>${fmt(b.b)}</p></section>`).join('')}</article>`;
+  const ciz=()=>s.beats.forEach((b,k)=>{if(!$('okc'+k))return;const x=hi2('okc'+k);panelBg(x,480,290);sahneDraw(x,[{},L[k]],1,[{},{}],1,0);});ciz();setTimeout(ciz,350);setTimeout(ciz,1400);
+  bar({main:{l:'Okudum, devam',on:bcBitir}});},
+ kartlar:s=>{const L=sahneList(s.beats),G=new Set();s.beats.forEach(b=>b.g&&imgGet(b.g));
+  const masa=()=>{cancelAnimationFrame(raf);s._geri=null;const r=s.beats.length-G.size;stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><p class="lead">${fmt(s.b||'İstediğinden başla.')}</p><div class="dst">${s.beats.map((b,k)=>`<button data-k="${k}" class="${G.has(k)?'on':''}">${b.g?`<img src="${imgSrc(b.g)}" alt="">`:`<canvas id="dsc${k}" width="480" height="290" aria-hidden="true"></canvas>`}<b>${esc(b.t)}</b>${b.i?`<small>${esc(b.i)}</small>`:''}</button>`).join('')}</div>`;stage.querySelectorAll('.dst button').forEach(b=>b.onclick=()=>ac(+b.dataset.k));s.beats.forEach((b,k)=>{if($('dsc'+k)){const x=hi2('dsc'+k);panelBg(x,480,290);sahneDraw(x,[{},L[k]],1,[{},{}],1,0);}});bar({main:{l:r?`${r} kart kaldı`:'Devam',dis:!!r,on:bcBitir}});};
+  const ac=k=>{G.add(k);const b=s.beats[k];s._geri=()=>{masa();return true;};stage.innerHTML=`<p class="kicker">${esc(b.i||s.h)}</p><h2 class="anh">${esc(b.t)}</h2>${b.g?bcGor(b,b.t):''}${b.g&&b.a?`<p class="ant" style="min-height:0">${fmt(b.b)}</p>`:''}${b.a?'<div class="dofw anw"><canvas id="anc" width="480" height="290"></canvas></div>':''}${b.g&&b.a?'':`<p class="ant" style="min-height:0">${fmt(b.b)}</p>`}`;stage.scrollTop=0;
+   const cv=$('anc');if(cv){const t0=performance.now(),lp=n=>{if($('anc')!==cv)return;raf=requestAnimationFrame(lp);const e=Math.max(0,(n-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,[{},L[k]],1,[{},{}],Math.min(1,e/0.7),e);};raf=requestAnimationFrame(lp);}
+   const nx=s.beats.findIndex((_,j)=>!G.has(j));bar({alt:{l:'Masaya dön',on:masa},main:nx<0?{l:'Devam',on:bcBitir}:{l:'Sıradaki kart',on:()=>ac(nx)}});};
+  s._auto=()=>{s.beats.forEach((_,k)=>G.add(k));masa();};masa();},
+ zaman:s=>{const L=sahneList(s.beats),G=new Set(),n=s.beats.length;let i=0,o=-1,t0=0,vis='';s.beats.forEach(b=>b.g&&imgGet(b.g));const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="dofw anw" id="anw"></div><div class="zmr" role="tablist">${s.beats.map((b,k)=>`<button role="tab" data-k="${k}">${esc(b.t)}</button>`).join('')}</div><p class="ant" id="ant" aria-live="polite"></p>`;
+  const lp=now=>{const cv=$('anc');if(!cv)return;raf=requestAnimationFrame(lp);const e=Math.max(0,(now-t0)/1000),x=hi2('anc');panelBg(x,480,290);sahneDraw(x,[o<0||s.beats[i].yeni?{}:L[o],L[i]],1,[{},{}],still?1:Math.min(1,e/1.3),still?0:e);};
+  const go=k=>{o=G.size?i:-1;i=k;G.add(k);cancelAnimationFrame(raf);const b=s.beats[k];t0=performance.now();if(b.g){$('anw').innerHTML=bcGor(b,s.h);vis='g';}else{if(vis!=='c'){$('anw').innerHTML=`<canvas id="anc" width="480" height="290" role="img" aria-label="${esc(b.t)}"></canvas>`;vis='c';o=-1;}raf=requestAnimationFrame(lp);}
+   $('ant').innerHTML=fmt(b.b);stage.querySelectorAll('.zmr button').forEach((q,j)=>{q.setAttribute('aria-selected',j===k);q.classList.toggle('on',G.has(j));if(j===k)q.scrollIntoView({block:'nearest',inline:'center'});});
+   bar({alt:k||cur.pos?{l:'Geri',on:()=>geri()}:null,main:{l:k<n-1?s.beats[k+1].t:'Devam',on:()=>k<n-1?go(k+1):pass()}});};
+  stage.querySelectorAll('.zmr button').forEach(b=>b.onclick=()=>go(+b.dataset.k));s._geri=()=>{if(!i)return false;go(i-1);return true;};s._auto=()=>{for(let k=0;k<n;k++)G.add(k);go(n-1);};go(cur.sonda?n-1:0);}};
+/* sohbet: a chat you take part in. s.kisi name, s.ne who they are, s.d [{m:['…'], o:[[your line, their answer, note?, ok 0/1]]}] */
+R.sohbet=s=>{let i=0;stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="shb"><div class="shu"><i>${esc(s.kisi[0])}</i><div><b>${esc(s.kisi)}</b><small>${esc(s.ne||'')}</small></div></div><div class="shm" id="shm" aria-live="polite"></div></div><div class="opts" id="sho"></div>`;const B=$('shm');
+  const yaz=(t,c)=>{const e=document.createElement('p');e.className=c;e.innerHTML=fmt(t);B.appendChild(e);requestAnimationFrame(()=>e.scrollIntoView({block:'nearest'}));};
+  const tur=()=>{const d=s.d[i];d.m.forEach(t=>yaz(t,'o'));$('sho').innerHTML=d.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join('');requestAnimationFrame(()=>$('sho')&&$('sho').scrollIntoView({block:'end'}));bar({main:{l:'Cevabını seç',dis:true,on:()=>{}}});$('sho').querySelectorAll('.opt').forEach(b=>b.onclick=()=>sec(+b.dataset.k));};
+  const sec=k=>{const o=s.d[i].o[k],sn=i===s.d.length-1,pu=s.d[i].o.some(q=>q[3]===0);$('sho').innerHTML='';yaz(o[0],'b');yaz(o[1],'o');if(o[2])yaz(o[2],'n');if(pu){cur.tot++;if(o[3]!==0)cur.ok++;hit(o[3]!==0);}if(sn){cur.done++;cur.xp+=20;}upd();bar({main:{l:sn?'Devam':'Konuşmaya devam',on:sn?next:()=>{i++;tur();}}});};
+  s._auto=()=>{for(;;){sec(Math.max(0,s.d[i].o.findIndex(q=>q[3]!==0)));if(i===s.d.length-1)break;i++;tur();}};tur();};
+R.anlat=s=>{if(s.bicim&&BICIM[s.bicim])return BICIM[s.bicim](s);let i=cur.sonda?s.beats.length-1:0,t0=0,vis='';const n=s.beats.length,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,L=s.story?null:sahneList(s.beats);
   s.beats.forEach(b=>{if(b.g)imgGet(b.g);for(const k in b.a||{})if(b.a[k]&&b.a[k].k==='resim')imgGet(b.a[k].n);});
   stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="dofw anw" id="anw"></div><div class="and" aria-hidden="true">${s.beats.map(()=>'<i></i>').join('')}</div><p class="ant" id="ant" aria-live="polite"></p><div id="anp"></div>`;
   /* the first frame's timestamp can be earlier than t0 (it is the frame start), so time is clamped at 0; the next frame is booked before drawing */
