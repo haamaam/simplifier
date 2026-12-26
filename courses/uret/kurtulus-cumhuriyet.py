@@ -290,7 +290,7 @@ eylul=D('izmir-1922','9 Eylül, yangın ve ateşkes',10,
   dict(z='Sen Mustafa Kemal’sin · ekim 1922',b='Ordun zafer sarhoşu. İstanbul üç gün uzakta, karşında az sayıda İngiliz var. Subayların: “**Yürüyelim!**”',a=dict(**KIR,a=ask(120,t='sen'),k=ob('kalabalik',350,238,n=12,w=15,c='#6f7355',t='ordu'),s=dedi(350,'İstanbul’a!')),
    o=[['Durur, ateşkes masasına otururum','İstediğini masada aldın: Trakya hemen, İstanbul **antlaşmadan** sonra.'],['Yürürüm, fırsat bu','İlk çatışmada İngiltere’nin bütün donanması karşında olurdu. Subaylarınla konuşup **son anda** durdun.']]),
   dict(z='Sen Mustafa Kemal’sin · Mudanya’daki görüşmeyi telgrafla izliyorsun',b='İngiliz general: “İstanbul’dan ancak barış imzalanınca çekiliriz.”',a=dict(k=siv(350,c='#6a6a4a',t='Harington'),s=dict(t='Barıştan sonra.')),
-   o=[['Kabul: tarih yazılsın yeter','İtilaf askerleri 4 Ekim 1923’te ayrıldı.','son','Bir yıl sonra'],['Bugün çıkın, yoksa savaş','Konferans dağılacaktı. İsmet Paşa Ankara’ya sordu; yanıt: **bekle**.','son','Yine masa']])),tag='Yap')
+   o=[['Kabul: tarih yazılsın yeter','Müttefik askerleri 4 Ekim 1923’te ayrıldı.','son','Bir yıl sonra'],['Bugün çıkın, yoksa savaş','Konferans dağılacaktı. İsmet Paşa Ankara’ya sordu; yanıt: **bekle**.','son','Yine masa']])),tag='Yap')
 
 # ───────────────────────── Bölüm 4
 lozan=D('lozan','Lozan: masadaki savaş',11,

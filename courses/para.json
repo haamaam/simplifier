@@ -973,6 +973,119 @@
        "ex": "Ayda 1.750 ödeseydin 40 ay sürecek, faiz 39.000 ₺’yi geçecekti. 500 ₺ fazlası süreyi 23 aya, faizi yaklaşık yarıya indirdi."
       },
       {
+       "t": "anlat",
+       "h": "Bankanın sana verdiği not",
+       "bicim": "soru",
+       "beats": [
+        {
+         "b": "Bankalar ödeme geçmişini ortak bir yerde toplar. Oradan çıkan sayıya **kredi notu** denir: 1 ile 1900 arası, yüksek olan iyi. Kredi, kart ve bazen ev kiralarken buna bakılır.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 70,
+           "y": 150,
+           "x2": 410,
+           "y2": 150,
+           "c": "#8a7a6a",
+           "w": 10
+          },
+          "b": {
+           "k": "yazi",
+           "x": 70,
+           "y": 190,
+           "t": "1",
+           "z1": 18,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 410,
+           "y": 190,
+           "t": "1900",
+           "z1": 18,
+           "c": "#1d1d22"
+          },
+          "d": {
+           "k": "daire",
+           "x": 330,
+           "y": 150,
+           "w": 13,
+           "c": "#2f8a35"
+          }
+         },
+         "t": "Kredi notu nedir?"
+        },
+        {
+         "b": "En çok **zamanında ödemek**. Sonra borcunun limitine oranı: kartın sürekli dolu olması notu düşürür. Kısa sürede birçok bankaya başvurmak da iyi görünmez. Maaşın nota girmez; banka onu ayrıca sorar.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 320,
+           "t": "1. zamanında ödeme",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 320,
+           "t": "2. borcun, limitine göre",
+           "c": "#fff1cc",
+           "z1": 20
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 220,
+           "w": 320,
+           "t": "3. sık başvuru",
+           "c": "#f6d9cf",
+           "z1": 20
+          }
+         },
+         "yeni": 1,
+         "t": "Neyle yükselir, neyle düşer?"
+        },
+        {
+         "b": "Notun **düşük değil, yok** demektir: seni tanımıyorlar. Küçük limitli bir kart al, her ay tamamını öde. Birkaç ayda not oluşur. Sırf not için borçlanıp **faiz ödemek** gerekmez.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 180,
+           "h": 84,
+           "t": "küçük limit",
+           "c": "#d5e6f2",
+           "z1": 20
+          },
+          "o": {
+           "k": "ok",
+           "x": 226,
+           "y": 140,
+           "x2": 256,
+           "y2": 140
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 356,
+           "y": 140,
+           "w": 190,
+           "h": 84,
+           "t": "her ay tamamı",
+           "c": "#dcefdf",
+           "z1": 20
+          }
+         },
+         "yeni": 1,
+         "t": "Hiç kredi kullanmadım. İyi mi?"
+        }
+       ]
+      },
+      {
        "t": "mcq",
        "q": "Üç borcun var: kart 10.000 ₺ (ayda %4,5), taksitli kredi 40.000 ₺ (ayda %3,2), arkadaşa 5.000 ₺ (faizsiz, acelesi yok). Bu ay elinde fazladan 6.000 ₺ var. Nereye?",
        "o": [
@@ -2077,6 +2190,189 @@
         }
        ],
        "bicim": "soru"
+      },
+      {
+       "t": "anlat",
+       "h": "Adlarını duyduğun yerler",
+       "bicim": "kartlar",
+       "b": "Her kartta aynı üç soru: nereden kazanır, ne kadar savrulur, parayı ne zaman geri alırsın?",
+       "beats": [
+        {
+         "t": "Vadeli mevduat",
+         "yeni": 1,
+         "i": "banka faiz verir",
+         "b": "Parayı belli bir gün için bankaya verirsin, **faiz** alırsın. Tutar bellidir, savrulmaz; devlet güvencesinin bir üst sınırı vardır. Vadesinden önce çekersen faiz yanar. Zayıf yanı: faiz enflasyonun altında kalırsa para **erir**.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 320,
+           "t": "savrulma: çok az",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 320,
+           "t": "geri alma: vade günü",
+           "c": "#fff1cc",
+           "z1": 19
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 220,
+           "w": 320,
+           "t": "tehlikesi: enflasyon",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         }
+        },
+        {
+         "t": "Yatırım fonu",
+         "yeni": 1,
+         "i": "paran bir havuza girer",
+         "b": "Binlerce kişinin parası bir havuzda toplanır, yönetici onu dağıtır. **Para piyasası fonu** kısa vadeli kâğıtlar alır, neredeyse hiç savrulmaz. **Hisse fonu** şirketlere ortak olur, çok savrulur. Adına değil **içindekine** ve yıllık **yönetim ücretine** bak.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 340,
+           "t": "para piyasası fonu: sakin",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 340,
+           "t": "hisse fonu: dalgalı",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 220,
+           "w": 340,
+           "t": "sor: yönetim ücreti kaç?",
+           "c": "#fff1cc",
+           "z1": 19
+          }
+         }
+        },
+        {
+         "t": "Altın ve döviz",
+         "yeni": 1,
+         "i": "fiyat farkı",
+         "b": "İkisi de sana **faiz ya da kâr payı ödemez**; kazanç yalnız fiyat artarsa olur. Lira değer kaybederken koruyabilir, sonra yıllarca yerinde sayabilir. Kuyumcuda ve bankada **alış ile satış arasındaki farka** bak: bugün alıp bugün satsan bile o kadar kaybedersin.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 180,
+           "h": 90,
+           "t": "satış fiyatı\nsen alırken",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 180,
+           "h": 90,
+           "t": "alış fiyatı\nsen satarken",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 240,
+           "t": "aradaki fark kuyumcunun, bankanın",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "t": "Hisse senedi",
+         "yeni": 1,
+         "i": "bir şirkete ortaklık",
+         "b": "Şirketin küçük bir parçası senindir. Şirket büyürse fiyatı artar, bazıları her yıl **kâr payı** dağıtır. Tek bir şirket batabilir de. Yarın lazım olacak para için değil, **uzun yıllar** bekleyebilecek para için.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 320,
+           "t": "savrulma: çok",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 320,
+           "t": "kazanç: fiyat + kâr payı",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 220,
+           "w": 320,
+           "t": "süre: uzun",
+           "c": "#fff1cc",
+           "z1": 19
+          }
+         }
+        },
+        {
+         "t": "Ev",
+         "yeni": 1,
+         "i": "kira ve değer",
+         "b": "Kira getirir, değeri artabilir, içinde de oturabilirsin. Ama **bir parçasını satamazsın**: paraya çevirmek aylar sürer. Tapu harcı, bakım, boş kaldığı aylar ve vergi hesaba katılmadan kazancı olduğundan iyi görünür.",
+         "a": {
+          "h": {
+           "k": "ev",
+           "x": 140,
+           "y": 220,
+           "s": 1.1
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 110,
+           "w": 190,
+           "h": 70,
+           "t": "satması aylar sürer",
+           "c": "#f6d9cf",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 200,
+           "w": 190,
+           "h": 70,
+           "t": "masrafı hesaba kat",
+           "c": "#fff1cc",
+           "z1": 18
+          }
+         }
+        }
+       ]
       },
       {
        "t": "mnspread",

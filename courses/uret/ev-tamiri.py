@@ -91,7 +91,7 @@ rezervuar=D('rezervuar','Susmayan rezervuar',8,
 
 duvar=D('duvar','Duvara asmak',10,
  A('Duvar konuşur',
-  T('Rafı düşüren şey çoğu zaman vida değil, duvarın **ne olduğunu bilmemektir**. Dört türü var: beton, delikli tuğla, gazbeton, alçıpan.',a=duv(120,120,duvar='beton',w=80,h=90,t='beton'),b=duv(230,120,duvar='tugla',w=80,h=90,t='tuğla'),c=duv(340,120,duvar='gaz',w=80,h=90,t='gazbeton'),d=duv(450,120,duvar='alci',w=80,h=90,t='alçıpan')),
+  T('Rafı düşüren şey çoğu zaman vida değil, duvarın **ne olduğunu bilmemektir**. Evlerde en sık dört türü çıkar: beton, delikli tuğla, gazbeton, alçıpan.',a=duv(120,120,duvar='beton',w=80,h=90,t='beton'),b=duv(230,120,duvar='tugla',w=80,h=90,t='tuğla'),c=duv(340,120,duvar='gaz',w=80,h=90,t='gazbeton'),d=duv(450,120,duvar='alci',w=80,h=90,t='alçıpan')),
   T('**Alçıpan**: iki karton arasında ince alçı levha, arkası boş. Vurunca davul gibi **boş** öter. Delince beyaz alçı tozu gelir.',yeni=1,ses='tmalci',a=duv(310,120,duvar='alci',w=150,h=170,t='davul gibi')),
   T('**Beton**: kolonlar ve kirişler. Ses **tiz, sert ve kısa**, tozu gri. Delmek için ucu dönerken çekiç gibi de vuran **darbeli** matkap ister.',ses='tmbeton',a=dict(duvar='beton',t='tiz ve kısa')),
   T('**Delikli tuğla**: içi oyuk pişmiş toprak. Ses **tok ve boğuk**, tozu kırmızı. Darbe içindeki ince duvarları kırar; darbesiz delinir.',ses='tmtugla',a=dict(duvar='tugla',t='tok, boğuk')),

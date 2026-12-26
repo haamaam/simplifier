@@ -19,6 +19,10 @@ nedir=D('nedir','Yağ nasıl sabun olur?',9,
   T('Doğru tartılırsa kostiğin **tamamı** yağla birleşir. Bitmiş sabunda kostik kalmaz. Etikette “kostiksiz” yazan katı sabun da vaktiyle kostikle yapılmıştır.',yeni=1,a=ob('kalipsabun',240,220,s=1.5,c='#e9dba0'),y=yazi(240,50,'kostik: 0',24,YS)),
   T('Kostiğin iki türü var: **sodyumlu** ve **potasyumlu**. Yağ aynı kalsa da hangisini koyduğun, elindekinin kalıp mı krem mi olacağını belirler. Bu kursta katı kalıbın türünü, sodyumluyu kullanacağız.',yeni=1,k1=ob('kutu',130,120,w=205,h=88,t='sodyum hidroksit',c='#d9f0dd',z1=17),k2=ob('kutu',355,120,w=205,h=88,t='potasyum hidroksit',c='#f2d9a8',z1=17)),
   T('**Gliserin** nemi tutar, cildi yumuşatır. Fabrikalar çoğu zaman onu ayırıp satar; elde yapılan sabunda **içinde kalır**.',y=dict(t='gliserin içinde'))),
+ dict(t='anlat',h='Evde sabunun üç yolu',bicim='kartlar',b='Üçünde de sonuç sabundur; süre ve zorluk değişir. Bu kurs birincisini öğretiyor.',beats=[
+  dict(t='Soğuk işlem',i='bu kurs',b='Yağ ve kostikli su ılıkken karışır, kalıpta kendi kendine sabunlaşır. **4–6 hafta** bekler. Her şeyi sen seçersin, yüzü pürüzsüz çıkar.',yeni=1,a=dict(a=ob('kalipsabun',240,215,s=1.5,c='#e9dba0',t='4–6 hafta'))),
+  dict(t='Sıcak işlem',i='tencerede pişer',b='Aynı karışım kısık ateşte birkaç saat **pişirilir**; sabunlaşma ocakta biter. Birkaç günde kullanılır ama hamuru koyudur, yüzü pürüzlü olur.',yeni=1,a=dict(a=ob('kalipsabun',240,215,s=1.5,c='#cdb882',t='birkaç gün'))),
+  dict(t='Erit, dök',i='kostiksiz iş',b='Hazır sabun bazı alıp eritir, renk ve koku katıp kalıba dökersin. Kostiğe **dokunmazsın**; çocukla yapılacak yol budur. Ama yağları başkası seçmiştir.',yeni=1,a=dict(a=ob('kalipsabun',240,215,s=1.5,c='#dff0ee',t='1 saat')))]),
  S('Arkadaşın “kostik zehir, ben kostiksiz, doğal sabun yapacağım; zeytinyağını kaynatıp kalıba dökerim” diyor. Sonuç?',['Soğuyunca yine yağ olur, sabun olmaz','Yumuşak ama kullanılır bir sabun olur','Kaynatma kostiğin yerini tutar','Gliserinli, şeffaf bir sabun olur'],'Yağı sabuna çeviren kostiktir. Kaynatmak yalnız hızlandırır. Eskiden bu işi **odun külünden** süzülen küllü su yapardı.'),
  S('Sıvı arap sabunu da yağdan yapılır ama taş gibi sertleşmez, jöle gibi kalır. En olası neden?',['Başka bir kostikle yapılır: potasyumlu','İçine hiç kostik konmaz','Zeytinyağı yerine su kullanılır','Yeterince beklenmemiştir'],'Sodyumlu kostik **katı**, potasyumlu kostik (KOH) **yumuşak** sabun verir. İkisinin miktarı da farklıdır; tarifte birini ötekinin yerine koyamazsın.'))
 
@@ -44,10 +48,11 @@ guv=D('guvenlik','Kostik günü',9,
   ex='**Göze** gelirse suyu kesmeden **112**. Yutulursa kusturma; **114** Zehir Danışma ya da 112.'),tag='Yap')
 
 yaglar=D('yaglar','Her yağın huyu',9,
- A('Üç yağ, üç karakter',
+ A('Yağların karakteri',
   T('Her yağdan sabun olur ama **aynı** sabun olmaz. Zeytinyağı: yumuşacık cilt, az ve kremsi köpük. İlk aylarda **yumuşak** bir kalıp.',a=ob('kalipsabun',240,215,s=1.4,c='#e7e0a8',yum=0.7,t='%100 zeytinyağı')),
   T('**Hindistan cevizi yağı:** taş gibi sert, bol köpüklü. Ama öyle iyi temizler ki cildin yağını da söker; fazlası **gerginlik** yapar.',a=dict(c='#fbf8ef',yum=0,t='%100 hindistan cevizi')),
   T('**Shea ve kakao yağı:** sertlik ve krem gibi köpük. **Hint yağı:** az miktarda bile köpüğü çoğaltır ve kalıcı yapar.',a=dict(c='#f0e4c8',yum=0.1,t='karışım')),
+  T('**Badem yağı** cildi yumuşatır ama kalıbı yumuşak bırakır; az konur. **İç yağı** (sığırdan) sert ve kremsi bir kalıp verir, ucuzdur; köyde evde kaynatılan sabun çoğu zaman ondan yapılırdı.',a=dict(c='#efe6d6',yum=0.2,t='badem ya da iç yağı')),
   T('Ayçiçeği gibi hafif yağlar yumuşak kalır ve çabuk **acır**: sabunda turuncu lekeler, bayat yağ kokusu. O yüzden en çok **%15–20**.',a=dict(c='#f3ecc0',yum=0.8,t='%100 ayçiçeği'))),
  A('Tezgâhı okumak',
   T('Birazdan yağların oranını değiştireceksin. Her kaydırıcı **beş çubuğu birden** oynatır, çünkü her yağın beş huyu vardır.',a=kt(120,140,'bir yağı\nartır',150,70),o=ok(200,140,250,140),b=ob('cubuk',290,200,w=26,h=90,c='#7ab08a',t=''),c=ob('cubuk',325,200,w=26,h=60,c='#7ab08a'),d=ob('cubuk',360,200,w=26,h=110,c='#d98a5a'),e=ob('cubuk',395,200,w=26,h=40,c='#7ab08a'),g=ob('cubuk',430,200,w=26,h=75,c='#7ab08a')),
@@ -101,7 +106,7 @@ kur=D('kur','Kalıp, bekleyiş ve klinik',10,
   T('Kesince ortada koyu bir halka görürsen ortası ısınıp **jelleşmiş**, kenarı soğuk kalmıştır. Görüntüsü bozuktur, sabunu değil.',yeni=1,k1=ob('kutu',130,120,w=205,h=88,t='orta: jel',c='#d9c98a',z1=16),k2=ob('kutu',355,120,w=205,h=88,t='kenar: jelleşmemiş',c='#efe9bd',z1=16))),
  bak(dict(col='#efe3c4',gel=1),'Klinik 1. Kesitte ortada koyu bir daire var. Kesiminden önce kalıbın üstü açık, mutfak serindi.',['Kısmi jel: güvenli, kullan','Kostik cebi: at','Acıma: yağı bayatlamış','Terleme: kurumamış'],'Ortası ısındı, kenarlar soğuk kaldı. Yalnız görüntü. Bir dahakine havluya sar.'),
  bak(dict(col='#e9dba0',ash=1),'Klinik 2. Ertesi sabah üstü beyaz ve tozlu; altı normal. Parmakla silinince çıkıyor.',['Soda külü: sil, kullan','Küf: at','Kostik cebi: at','Kısmi jel: havluya sar'],'Havadaki karbondioksit yüzeydeki kostikle birleşti. Buhar tutmak ya da ince bir dilim almak yeter.'),
- bak(dict(col='#efe3c4',pocket=1),'Klinik 3. İçinde sert beyaz cepler var. pH şeridi o noktalarda 13 gösteriyor.',['Kostik cebi: at','Soda külü: sil, kullan','Kısmi jel: güvenli, kullan','Terleme: kuru yere al'],'Kostik karışmamış, orada bekliyor. İyi bir sabun **8–10** gösterir. Bunu yıkanmak için kurtarmaya çalışma.'),
+ bak(dict(col='#efe3c4',pocket=1),'Klinik 3. İçinde sert beyaz cepler var. pH şeridi o noktalarda 13 gösteriyor.',['Kostik cebi: at','Soda külü: sil, kullan','Kısmi jel: güvenli, kullan','Terleme: kuru yere al'],'Kostik karışmamış, orada bekliyor. İyi bir sabun **9–10** gösterir. Bunu yıkanmak için kurtarmaya çalışma.'),
  bak(dict(col='#efe3c4',sweat=1),'Klinik 4. Yağmurlu bir hafta. Raftaki sabunların üstünde berrak damlacıklar var, kokusu normal.',['Terleme: kuru yere al','Acıma: yağı bayatlamış','Kostik cebi: at','Kısmi jel: güvenli, kullan'],'İçindeki **gliserin** havadaki nemi çekiyor. Banyoda bekletme; sil, havadar yere al. Damla turuncu ve kötü kokulu olsaydı acıma derdik.'),tag='Yap')
 
 senin=D('senin','Ustalar ve senin tarifin',9,

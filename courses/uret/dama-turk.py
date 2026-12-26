@@ -21,7 +21,8 @@ def feda(h,b,pos,sol,n,ex,**k): return dict(t='dama',q=h,b=b,pos=pos,goal=f'net:
 kural=D('kural','Taşlar nasıl gider?',9,
  A('Kahvenin öbür tahtası',
   T('Tavla şakırdarken yandaki masada **sessiz** bir oyun döner: dama. Şans yok, zar yok. Türk daması dünyada az bulunur bir türdür: taşlar **düz** gider.',t=tt(BAS)),
-  T('Sen **beyazsın**, yukarı oynarsın. Taş bir kare **ileri**, **sola** ya da **sağa** gider. Çapraz yok, **geri yok**.',t=dict(n=P(w='e4'),ok='e4e5 e4d4 e4f4')),
+  T('Herkesin **16 taşı** var; iki sıraya dizilir, en arkadaki sıra **boş** kalır. Beyaz başlar. Rakibin bütün taşlarını yiyen ya da onu **hamlesiz** bırakan kazanır.',t=dict(hl='a1 b1 c1 d1 e1 f1 g1 h1 a8 b8 c8 d8 e8 f8 g8 h8')),
+  T('Sen **beyazsın**, yukarı oynarsın. Taş bir kare **ileri**, **sola** ya da **sağa** gider. Çapraz yok, **geri yok**.',t=dict(hl='',n=P(w='e4'),ok='e4e5 e4d4 e4f4')),
   T('Yanında ya da önünde rakip taş, onun da **arkası boşsa** üstünden atlar, yersin. Yenen taş hemen kalkar.',t=dict(n=P(w='e4',b='e5'),ok='e4e6',kot='e5')),
   T('**Yana** da yenir; çapraz oyunlardan gelenin en çok unuttuğu budur. Ama **geriye** yenmez.',t=dict(n=P(w='e4',b='f4 e3'),ok='e4g4',kot='f4'))),
  eski('zorunlu1',q='Üç taş birden',b='Yedikten sonra yine yiyebiliyorsan aynı hamlede **devam** edersin. e3’teki taşla üç taş ye; konduğun karelere sırayla dokun.'),
@@ -36,9 +37,9 @@ dama=D('dama','Dama olmak',9,
   T('Damanın yemesi de uzaktandır: yolunda **tek** bir taş, arkasında boş kare varsa atlar ve boş karelerden **istediğine** iner.',t=dict(n=P(W='a1',b='a4'),ok='a1a7',kot='a4',hl='a5 a6 a7 a8')),
   T('Nereye indiğin çok önemli: oradan **yeni** bir taş görebilirsin. Tek yasak: aynı çizgide **geri** dönmek.',t=dict(n=P(W='a7',b='d7'),ok='a7e7',kot='d7',hl=''))),
  eski('dama1',b='a1’deki daman ile **en çok** taşı ye. İneceğin kareyi seçerken bir sonraki taşa bak.'),
- A('Arka sıranı boşaltma',
-  T('Rakip de dama olmak istiyor. Onu durduran, kendi **arka sırandaki** taşlardır. Hepsini öne sürersen kapı açık kalır.',t=tt(P(w='a3 b3 c3 d3 e3 f3 g3 h3',b='d5'),hl='a1 b1 c1 d1 e1 f1 g1 h1')),
-  T('Ustalar oyunun sonuna kadar arkada **iki üç** bekçi bırakır. Damanın değeri kabaca **üç taş**; bedavaya verme.',t=dict(n=P(w='a3 c3 d3 e3 g3 h3 b2 f2',b='d5'),hl='b2 f2'))),
+ A('Arkanı boş bırakma',
+  T('Rakip de dama olmak istiyor. Taşın geri dönemez; o yüzden onu ancak **geride bıraktığın** taşlar durdurur. Hepsini öne sürersen en arkadaki sıra ona açık kalır.',t=tt(P(w='a3 b3 c3 d3 e3 f3 g3 h3',b='d5'),hl='a1 b1 c1 d1 e1 f1 g1 h1')),
+  T('Ustalar oyunun sonuna kadar geride **iki üç** bekçi bırakır. Damanın değeri kabaca **üç taş**; bedavaya verme.',t=dict(n=P(w='a3 c3 d3 e3 g3 h3 b2 f2',b='d5'),hl='b2 f2'))),
  eski('dama2',b='İki taşın son sıraya bir adım uzakta. Biri tuzak kurar, öteki boşa gider. **Hangisi**?'),
  dict(t='dmgame',h='Damayla av',b='Bir daman var, rakibin tek taşı. Kaçamadan yakala. **Uzaktan** yaklaş: yanına gidersen seni yiyebilir.',pos=P(W='a1',b='e5'),sev=3,hedef=8,ip='Taşın önüne değil, geçeceği karenin **çizgisine** gir. Yanına değil bir kare öteye dur.',ex='Dama tek başına bir taşı yakalar. İki dama ise tek damayı zor yakalar: oyunların çoğu orada berabere biter.'),tag='Yap')
 
@@ -69,7 +70,7 @@ oyun=D('oyun','Masaya otur',12,
   T('Taşlar azalınca **hamlesizlik** belirir: oynayacak hamlesi kalmayan **kaybeder**. Bazen beklemek, yemekten güçlüdür.',t=dict(n=P(w='a5 b4',b='a6 a7'),hl='',ok='',kot='a6'))),
  dict(t='dmgame',h='Çırakla ilk oyun',b='Rakip acemi. Her hamleden önce tek soru: **bana taş verip beni nereye çeker?** Tuzağa girersen koç durdurur.',sev=1,seed=5),
  dict(t='dama',mode='ask',q='Hangi taş yem?',b='Sıra siyahta olsaydı, beyazın hangi taşını **karşılıksız** yerdi?',pos=P(w='d4 e4 b5 g3 h3',b='b7 b6 d7 e7 g6 h6'),o=['b5: önünde siyah var, arkası boş','d4: ortada duruyor','h3: kenarda kalmış','g3: önü açık'],a=0,sh=1,ex='b6 aşağı atlar: b5’in arkası (b4) boş. d4 ile e4 omuz omuza, h3 ise kenarda.') ,
- dict(t='dmgame',h='Ustayla son oyun',b='Bu rakip fedaları **görür**. Arka sırada bekçi bırak, taşlarını yan yana yürüt.',sev=3,seed=8,ex='Yenildiysen başa sar: hangi hamlenden sonra yemek **zorunda** kaldın? Damada kaybeden hamle, hep ondan bir önceki hamledir.'),tag='Yap')
+ dict(t='dmgame',h='Ustayla son oyun',b='Bu rakip fedaları **görür**. Geride iki üç bekçi bırak, taşlarını yan yana yürüt.',sev=3,seed=8,ex='Yenildiysen başa sar: hangi hamlenden sonra yemek **zorunda** kaldın? Damada kaybeden hamle, hep ondan bir önceki hamledir.'),tag='Yap')
 
 yaz(ID,[('Bölüm 1: Kurallar','Yürümek, yemek, dama olmak',[kural,dama]),('Bölüm 2: Feda','Ver ve al',[feda1,feda2]),('Bölüm 3: Oyun','Çıraktan ustaya',[oyun])],
  sub='Zar yok, şans yok. Yemek zorunluluğunu silaha çevir: bir taş ver, rakibi istediğin kareye çek, üç taş al. Gerçek oyunlardan çıkmış fedalar ve koçlu maçlar.',

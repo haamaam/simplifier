@@ -1698,6 +1698,32 @@
          },
          "t": "Flat white",
          "i": "çift espresso, az köpük"
+        },
+        {
+         "b": "**Macchiato**: espressoya bir kaşık süt köpüğü. **Cortado**: espresso kadar sıcak süt, köpüksüz. **Mocha**: çikolatalı latte. **Affogato**: vanilyalı dondurmanın üstüne espresso. Menüdeki öteki adların çoğu bunlara şurup eklenmiş hâlidir.",
+         "a": {
+          "k": {
+           "k": "katman",
+           "x": 120,
+           "y": 240,
+           "h": 170,
+           "esp": 30,
+           "kop": 12,
+           "t": "macchiato"
+          },
+          "l": {
+           "k": "katman",
+           "x": 350,
+           "y": 240,
+           "h": 170,
+           "esp": 30,
+           "sut": 30,
+           "t": "cortado"
+          }
+         },
+         "yeni": 1,
+         "t": "Ötekiler",
+         "i": "macchiato, cortado, mocha"
         }
        ],
        "bicim": "kartlar"
@@ -1782,6 +1808,80 @@
          "ad": "Flat white",
          "ip": "Çift espresso, 90–150 ml süt, köpük yok.",
          "ex": "Latte’den asıl farkı oran: iki kat kahve, daha az süt."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Evde rastlayacağın öteki araçlar",
+       "bicim": "kartlar",
+       "b": "Aynı kural hepsinde işler: su ne kadar uzun kalırsa kahve o kadar iri.",
+       "beats": [
+        {
+         "t": "Moka pot",
+         "i": "ocakta, koyu",
+         "g": "kah-moka",
+         "b": "İtalyan evlerinin aleti. Alt hazneye su, ortadaki sepete kahve konur; kaynayan suyun **buharı** suyu kahvenin içinden yukarı iter. Espressodan iri, filtreden ince öğüt, kahveyi **bastırma**. Fokurdama başlayınca ocaktan al; sonrası acıdır."
+        },
+        {
+         "t": "AeroPress",
+         "i": "elle bastırılır",
+         "g": "kah-aero",
+         "b": "Plastik bir tüp, dibinde kâğıt filtre. Kahve suda **1–2 dakika** bekler, sonra elinle bastırırsın. Temiz ve yumuşak bir fincan verir; kırılmaz, çantaya sığar."
+        },
+        {
+         "t": "Soğuk demleme",
+         "yeni": 1,
+         "i": "12–18 saat",
+         "b": "İri kahve soğuk suda, buzdolabında **bir gece** bekler, sonra süzülür. Soğuk su ekşiyi ve acıyı az çeker: yumuşak, tatlı. Acelesi olana değil; bir sürahi üç gün dayanır.",
+         "a": {
+          "s": {
+           "k": "saat",
+           "x": 150,
+           "y": 140,
+           "w": 60,
+           "n": 8,
+           "t": "12–18 saat"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 170,
+           "h": 80,
+           "t": "1 kahve\n10 su",
+           "c": "#cfe6f5",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "t": "Hazır kahve ve kapsül",
+         "yeni": 1,
+         "i": "en hızlısı",
+         "b": "**Hazır kahve** önceden demlenip kurutulmuştur; suda erir, ayarlayacak bir şey yoktur. **Kapsülde** kahve ölçülü ve öğütülmüş gelir: her seferinde aynı tat, ama fincan başına en pahalısı.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 180,
+           "h": 84,
+           "t": "hazır kahve\nerir",
+           "c": "#f2d9a8",
+           "z1": 20
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 180,
+           "h": 84,
+           "t": "kapsül\nhep aynı",
+           "c": "#d5e6f2",
+           "z1": 20
+          }
+         }
         }
        ]
       }
@@ -3510,6 +3610,75 @@
        "erken": "Daha orta kavrulmuş; sütün içinde ince kalır.",
        "gec": "Fazla kaldı: süt bile isi bastıramaz.",
        "ex": "İkinci çatlamadan sonra her saniye önemli: birkaç derece sonra yalnız yanık tadı kalırdı."
+      },
+      {
+       "t": "anlat",
+       "h": "Arabika mı, robusta mı?",
+       "beats": [
+        {
+         "b": "İçtiğimiz kahvenin neredeyse tamamı **iki türden** gelir. **Arabika**: yüksek ve serin yerde yetişir; tatlı, meyvemsi, ekşisi canlı. Dünyadaki kahvenin yarıdan fazlası budur.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 180,
+           "h": 110,
+           "t": "arabika\ntatlı, meyvemsi",
+           "c": "#f2d9a8",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "**Robusta**: sıcak ve alçak yerde yetişir, hastalığa dayanır, ucuzdur. Tadı acı ve topraksı, kafeini kabaca **iki kat**. Espressoda köpüğü artırır; hazır kahvelerin çoğunda da bulunur.",
+         "a": {
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 180,
+           "h": 110,
+           "t": "robusta\nacı, 2 kat kafein",
+           "c": "#d8c3a5",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Paketteki **ülke adı** da bir ipucudur. Kabaca: Etiyopya çiçeksi ve meyvemsi, Kolombiya dengeli, Brezilya fındık ve çikolata. Kural değil, başlangıç: çiftlik ve kavurma da tadı değiştirir.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 240,
+           "y": 70,
+           "w": 330,
+           "t": "Etiyopya: çiçek, meyve",
+           "c": "#f6d9e4",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 330,
+           "t": "Kolombiya: dengeli",
+           "c": "#f2d9a8",
+           "z1": 19
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 210,
+           "w": 330,
+           "t": "Brezilya: fındık, çikolata",
+           "c": "#d8c3a5",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
       },
       {
        "t": "anlat",

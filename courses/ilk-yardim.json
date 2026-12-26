@@ -1,7 +1,7 @@
 {
  "id": "ilk-yardim",
  "title": "İlk yardım: ilk beş dakika",
- "sub": "2025 Avrupa kılavuzuna göre: ilk otuz saniye, kalp masajı ritmi, şok cihazını adım adım kullanmak, boğulan bebeğe yardım. Karar senin, saat işliyor.",
+ "sub": "2025 Avrupa kılavuzuna göre: ilk otuz saniye, kalp masajı ritmi, şok cihazını adım adım kullanmak, boğulan bebeğe yardım, kalp krizi, alerji şoku, zehirlenme, kırık ve ısırık. Karar senin, saat işliyor.",
  "cat": "saglik",
  "icon": "⛑️",
  "theme": "kirmizi",
@@ -43,6 +43,30 @@
   {
    "k": "Nöbet",
    "v": "Başını koru, tutma, ağzına bir şey koyma, süreyi say. 5 dakikayı geçerse 112."
+  },
+  {
+   "k": "Kalp krizi",
+   "v": "Geçmeyen göğüs baskısı, soğuk ter: 112, oturt, yürütme, yalnız bırakma."
+  },
+  {
+   "k": "Alerji şoku",
+   "v": "Dudak ve boğaz şişer, nefes zorlanır: adrenalin kalemi uyluğun dış yanına, 112."
+  },
+  {
+   "k": "Zehirlenme",
+   "v": "Kusturma. Kutuyu al, 114’ü ara. Herkesin başı ağrıyorsa karbonmonoksit: dışarı, 112."
+  },
+  {
+   "k": "Kırık",
+   "v": "Düzeltme. Alt ve üst eklemi sabitle, buz beze sarılı, 20 dakika."
+  },
+  {
+   "k": "Sıcak çarpması",
+   "v": "Sıcakta kafası karıştı: 112, ıslat, yelpazele."
+  },
+  {
+   "k": "Köpek, kedi ısırığı",
+   "v": "15 dakika sabunlu su, aynı gün hastane."
   },
   {
    "k": "İnme",
@@ -1907,8 +1931,8 @@
   },
   {
    "id": "u3",
-   "title": "Bölüm 3: Bilinç",
-   "desc": "Bayılma, nöbet, inme ve baştan sona",
+   "title": "Bölüm 3: Bilinç ve kalp",
+   "desc": "Bayılma, nöbet, inme, kalp krizi, alerji şoku, zehirlenme",
    "lessons": [
     {
      "id": "bayilma",
@@ -2299,6 +2323,974 @@
        "a": 0,
        "sh": 1,
        "ex": "Geçen belirti **geçici inme** olabilir; büyük inme çoğu zaman ilk günlerde gelir. Kanama da olabileceği için aspirin verilmez."
+      }
+     ]
+    },
+    {
+     "id": "acil",
+     "title": "Kalp krizi, alerji, zehir",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kalp krizi başka, kalp durması başka",
+       "beats": [
+        {
+         "b": "**Kalp krizinde** kalbi besleyen damar tıkanır. Kişi çoğu zaman **uyanıktır**, konuşur. Damar açılmazsa kalbin o parçası ölür ve kalp durabilir. Erken davranmak bunu önler.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 226,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "yuz": "uzgun",
+           "t": "uyanık"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 90,
+           "w": 200,
+           "h": 70,
+           "t": "kalp krizi:\ndamar tıkalı",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 180,
+           "w": 230,
+           "h": 70,
+           "t": "kalp durması:\nyanıt yok, nefes yok",
+           "c": "#e9c4bb",
+           "z1": 19
+          }
+         }
+        },
+        {
+         "b": "Belirtisi filmlerdeki gibi göğsünü tutup yıkılmak değildir. Göğüste **baskı, sıkışma**; birkaç dakikada geçmez. Kola, çeneye, sırta ya da mideye yayılır. Soğuk ter, bulantı, nefes darlığı.",
+         "a": {
+          "k": {
+           "t": "göğüste baskı,\ngeçmiyor"
+          },
+          "k2": {
+           "t": "kol · çene · sırt\nsoğuk ter, bulantı",
+           "c": "#f6d9cf"
+          }
+         }
+        },
+        {
+         "b": "Kadınlarda, yaşlılarda ve şeker hastalarında ağrı **hafif olabilir ya da hiç olmaz**; yalnız nefes darlığı, bulantı ve aşırı yorgunluk görülür. “Midemdir” deyip beklemek bu kişilerde özellikle tehlikelidir.",
+         "a": {
+          "k": {
+           "t": "ağrısız da olabilir"
+          },
+          "k2": {
+           "t": "nefes darlığı,\nani halsizlik"
+          }
+         }
+        },
+        {
+         "b": "**112’yi ara**, onu yarı oturur rahat bir yere al, yürütme. Kendi arabanızla çıkmayın: ambulansta şok cihazı var. Alerjisi yoksa ve 112 söylerse bir **aspirin çiğner**. Yanıtı kesilirse masaja başlarsın.",
+         "a": {
+          "k": {
+           "t": "112, otur, yürüme",
+           "c": "#dcefdf"
+          },
+          "k2": {
+           "t": "aspirin: 112 söylerse,\nalerjisi yoksa",
+           "c": "#dcefdf"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Alerji şoku",
+       "bicim": "kartlar",
+       "b": "Adı **anafilaksi**. Dakikalar içinde solunumu kapatabilir.",
+       "beats": [
+        {
+         "t": "Nasıl anlarım?",
+         "i": "kaşıntı değil, nefes",
+         "b": "Arı sokması, ilaç ya da fıstık gibi bir yiyecekten az sonra: **dudak, dil ya da boğaz şişer**, ses kısılır, nefes hırıldar. Yanında yaygın kızarıklık, kusma ya da baygınlık olabilir. Yalnız sokulan yerin şişmesi ise şok değildir.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "yalnız o yer\nşişti: bekle",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "nefes, dudak,\nbaygınlık: ŞOK",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Adrenalin kalemi",
+         "i": "uyluğun dış yanına",
+         "b": "Alerjisi bilinen kişi çantasında **adrenalin kalemi** taşır. Kapağını aç, uyluğun **dış yanına** bastır, giysinin üstünden de olur. Beş dakikada düzelmezse ve ikinci kalem varsa öteki bacağa yapılır.",
+         "a": {
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 240,
+           "s": 1.1,
+           "c": "#6b7f9a"
+          },
+          "h": {
+           "k": "halka",
+           "x": 176,
+           "y": 196,
+           "w": 14,
+           "c": "#b3261e"
+          },
+          "o": {
+           "k": "ok",
+           "x": 300,
+           "y": 196,
+           "x2": 196,
+           "y2": 196
+          },
+          "t": {
+           "k": "yazi",
+           "x": 370,
+           "y": 190,
+           "t": "uyluk, dış yan",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Nasıl dururum?",
+         "i": "yatır, ayağa kaldırma",
+         "b": "**112’yi ara.** Kişiyi yatır. Nefesi zorsa bacakları uzatılmış oturabilir. Ayağa kaldırma ve yürütme: tansiyon birden düşer. Kalem işe yarasa bile hastaneye gidilir; belirti geri gelebilir.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "y": {
+           "k": "yatan",
+           "x": 240,
+           "y": 226,
+           "s": 1.35
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Arının iğnesi",
+         "i": "hemen çıkar",
+         "b": "Bal arısı iğnesini **bırakır** ve iğne zehir vermeyi sürdürür. Tırnağınla ya da bir kartla hemen sıyır. Yıka, beze sarılı buz koy. Eşek arısı iğne bırakmaz, yeniden sokabilir: uzaklaş.",
+         "a": {
+          "b": {
+           "k": "bocek",
+           "x": 150,
+           "y": 140,
+           "tip": "ari",
+           "s": 1.6
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "sıyır, yıka,\nsoğuk tut",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Zehirlenme",
+       "bicim": "kartlar",
+       "b": "Nereden girdiğine göre dört yol. Danışma hattı **114**, acil durum **112**.",
+       "beats": [
+        {
+         "t": "Yutulan",
+         "i": "kusturmak yok",
+         "b": "İlaç, çamaşır suyu, lavabo açıcı. **Kusturma**: yakıcı madde çıkarken bir kez daha yakar, nefes borusuna da kaçabilir. Yoğurt ve süt panzehir değildir. Kutuyu yanına al, **114 Zehir Danışma’yı** ara. Baygınsa ya da nefesi zorsa 112.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "kusturmak yok",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "kutusu elinde\n114’ü ara",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Solunan: karbonmonoksit",
+         "i": "kokusuz",
+         "b": "Soba, şofben, mangal, kapalı garajda çalışan araba. Gazın **kokusu yok**. İpucu şudur: evdeki **herkesin** aynı anda başı ağrır, midesi bulanır; dışarı çıkınca hafifler. Hemen dışarı çıkın, sonra 112. Geri dönüp pencere açmaya uğraşma.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 226,
+           "s": 1,
+           "yuz": "uzgun",
+           "c": "#6b7f9a"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 210,
+           "y": 226,
+           "s": 1,
+           "yuz": "uzgun",
+           "c": "#c0562c"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 360,
+           "y": 120,
+           "w": 200,
+           "h": 70,
+           "t": "ikinizin de mi\nbaşı ağrıyor?",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Deriye ve göze",
+         "i": "bol su",
+         "b": "Kimyasal bulaşan giysiyi çıkar. Deriyi ve gözü **15–20 dakika** akan suyla yıka. Gözde su içten dışa aksın ki öteki göze kaçmasın. Başka bir kimyasalla “nötrlemeye” çalışma.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 240,
+           "h": 90,
+           "t": "15–20 dk\nakan su",
+           "c": "#d5e6f2",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Elektrik",
+         "i": "önce akım",
+         "b": "Zehir değil ama kural aynı: önce **sen**. Kişiye dokunma, akım sana geçer. **Sigortayı kapat** ya da fişi çek, sonra yanına git. Yanık küçük görünse de hastaneye gidilir; akım içeriden geçmiştir.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "önce sigorta",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "o": {
+           "k": "ok",
+           "x": 236,
+           "y": 140,
+           "x2": 262,
+           "y2": 140
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 360,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "sonra dokun",
+           "c": "#d5e6f2",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "İlk hareketin ne?",
+       "tur": [
+        {
+         "b": "Baban akşam yemeğinden sonra göğsünde **baskı** olduğunu söylüyor. Yirmi dakikadır geçmemiş, alnı soğuk terli. “Hazımsızlık, soda içerim” diyor.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 1,
+           "c": "#6b7f9a",
+           "yuz": "uzgun",
+           "t": "baban"
+          },
+          "b": {
+           "k": "balon",
+           "x": 330,
+           "y": 100,
+           "t": "Hazımsızlık bu."
+          }
+         },
+         "o": [
+          "112’yi arar, oturturum",
+          "Soda verir, bir saat beklerim",
+          "Arabaya bindirir, hastaneye sürerim"
+         ],
+         "ex": "Geçmeyen baskı ve soğuk ter: kalp krizi say. Yanılmış olmak, **geç kalmaktan** iyidir.",
+         "no": [
+          "",
+          "Beklenen her dakikada kalp kası ölür.",
+          "Yolda kalbi durursa direksiyondasın; ambulansta cihaz var."
+         ]
+        },
+        {
+         "b": "Piknikte arkadaşını arı soktu. On dakika sonra **dudakları şişti**, sesi kısıldı. Çantasında adrenalin kalemi var.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 1,
+           "c": "#c0562c",
+           "yuz": "uzgun",
+           "t": "arkadaşın"
+          },
+          "b": {
+           "k": "bocek",
+           "x": 340,
+           "y": 110,
+           "tip": "ari",
+           "s": 1.3
+          }
+         },
+         "o": [
+          "Kalemi uyluğuna yaparım, 112",
+          "Alerji hapı verir, izlerim",
+          "Soktuğu yere yoğurt sürerim"
+         ],
+         "ex": "Boğaz kapanıyor. **Adrenalin** dakikalar içinde etki eden tek ilaçtır; hap yarım saatte başlar.",
+         "no": [
+          "",
+          "Hap boğazdaki şişmeye yetişemez.",
+          "Sorun artık deride değil, nefeste."
+         ]
+        },
+        {
+         "b": "Kış, soba yanıyor. Annenin de kardeşinin de senin de **aynı anda** başınız ağrımaya başladı, kardeşin kustu.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 110,
+           "y": 226,
+           "s": 1,
+           "yuz": "uzgun",
+           "c": "#7a5a7a",
+           "kad": 1
+          },
+          "b": {
+           "k": "kisi",
+           "x": 200,
+           "y": 226,
+           "s": 0.8,
+           "yuz": "uzgun",
+           "c": "#c0562c"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 300,
+           "y": 226,
+           "s": 1,
+           "c": "#3f6fa8",
+           "yuz": "uzgun",
+           "t": "sen"
+          }
+         },
+         "o": [
+          "Herkesi dışarı çıkarır, 112’yi ararım",
+          "Ağrı kesici verir, yatırırım",
+          "Yemekten zehirlendik, 114’ü ararım"
+         ],
+         "ex": "Üç kişide birden baş ağrısı ve yanan soba: **karbonmonoksit**. Uyuyan bir daha uyanmayabilir.",
+         "no": [
+          "",
+          "Yatmak, gazın içinde kalmak demek.",
+          "Olabilir, ama önce dışarı: gaz varsa telefon konuşması bile uzun."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Komşunun çocuğu deterjan kapsülünü ısırıp yutmuş. Ağlıyor, bilinci açık. Annesi parmağını boğazına sokmak üzere. Ne dersin?",
+       "o": [
+        "Kusturma, kutuyu getir, 114’ü arayalım",
+        "Kustur, içeride kalmasın",
+        "Bir bardak süt içir, uyusun"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Yakıcı ve köpüren madde kusarken nefes borusuna kaçar. Kutuda **ne olduğu** yazar; 114 ona göre ne yapacağını söyler."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Bölüm 4: Dışarıda",
+   "desc": "Kırık, baş çarpması, sıcak çarpması, ısırık ve son sınav",
+   "lessons": [
+    {
+     "id": "dis",
+     "title": "Kırık, sıcak, ısırık",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kırık mı, burkulma mı?",
+       "bicim": "kartlar",
+       "b": "Ayırt edemezsin; röntgen eder. Emin değilsen **kırık say**.",
+       "beats": [
+        {
+         "t": "Kıpırdatma",
+         "i": "bulduğun gibi",
+         "b": "Şekli bozulmuşsa **düzeltmeye çalışma**, yerinden çıkan eklemi yerine oturtma: damar ve sinir kopabilir. Kişi en rahat tuttuğu biçimde kalsın.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 1,
+           "c": "#6b7f9a",
+           "yuz": "uzgun"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 200,
+           "h": 70,
+           "t": "çekmek,\ndüzeltmek yok",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Destekle",
+         "i": "alt ve üst eklem",
+         "b": "Kırığın **altındaki ve üstündeki eklemi** birlikte sabitle. Kolu göğse bir eşarpla bağla; bacağı sağlam bacağa ya da katlanmış dergiye. Sıkma: parmaklar morarmasın, soğumasın.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 200,
+           "h": 70,
+           "t": "üst eklem",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 118,
+           "x2": 240,
+           "y2": 182,
+           "c": "#8a7a6a",
+           "w": 14
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 215,
+           "w": 200,
+           "h": 70,
+           "t": "alt eklem",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Soğut, yükselt",
+         "i": "beze sar, 20 dakika",
+         "b": "Buzu **beze sar**, en çok 20 dakika tut. Yükselt. Bastığında dört adım atamıyorsa ya da kemiğin üstüne basınca ağrıyorsa röntgen gerekir.",
+         "a": {
+          "s": {
+           "k": "saat",
+           "x": 130,
+           "y": 140,
+           "w": 46,
+           "n": 4,
+           "t": "20 dk"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 340,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "buz + bez",
+           "c": "#d5e6f2",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Ne zaman 112?",
+         "i": "kemik, uyluk, omurga",
+         "b": "Kemik **dışarı çıkmışsa**, uyluk ya da kalça kırığından kuşkulanıyorsan, kişi yüksekten düştüyse. Yarayı temiz bezle ört, içeri itme. Bir şey yedirip içirme; ameliyat gerekebilir.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 280,
+           "h": 90,
+           "t": "açık kırık · uyluk\nyüksekten düşme",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Başını çarptı",
+       "bicim": "kartlar",
+       "b": "Çoğu küçük bir şişlikle geçer. Bakılacak şey **sonraki saatler**.",
+       "beats": [
+        {
+         "t": "Beyin sarsıntısı",
+         "i": "bir gün izle",
+         "b": "Baş ağrısı, sersemlik, bulantı, olanı hatırlamama. Oyunu ve sporu **o gün** bırakır, hekim görür. Yanında bir gün biri kalsın.",
+         "a": {
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 240,
+           "s": 1.1,
+           "c": "#6b7f9a",
+           "yuz": "uzgun"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 200,
+           "h": 70,
+           "t": "24 saat\nyalnız bırakma",
+           "c": "#fff1cc",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Hemen 112",
+         "i": "tehlike işaretleri",
+         "b": "Baygınlık, tekrar tekrar **kusma**, gittikçe artan baş ağrısı, uyandırılamayacak kadar uyku, nöbet, bir gözbebeğinin büyümesi, kulaktan ya da burundan berrak su gelmesi. Kan sulandırıcı kullanan yaşlı, belirtisi olmasa da hastaneye gider.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 300,
+           "h": 90,
+           "t": "kusma · uyuklama\nartan ağrı · nöbet",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Çok sıcak, çok soğuk",
+       "bicim": "kartlar",
+       "b": "İkisinde de ilk işaret **kafanın karışmasıdır**.",
+       "beats": [
+        {
+         "t": "Sıcak bitkinliği",
+         "i": "terliyor, aklı yerinde",
+         "b": "Bol ter, baş dönmesi, kas krampı; konuşması düzgün. **Gölgeye** al, giysisini gevşet, su ve tuzlu ayran içir. Yarım saatte toparlar.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 1,
+           "c": "#e0a030",
+           "yuz": "uzgun"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 130,
+           "w": 200,
+           "h": 70,
+           "t": "gölge + su",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Sıcak çarpması",
+         "i": "saçmalıyor: 112",
+         "b": "Sıcakta kalan biri **saçmalıyor**, sendeliyor ya da bayılıyorsa beyni ısınmıştır. 112’yi ara ve **beklemeden soğut**: boynuna kadar soğuk suya sok; olmuyorsa ıslat ve yelpazele. Yutamayana su verme.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "şaşkınlık = 112",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "ıslat, yelpazele",
+           "c": "#d5e6f2",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Donma",
+         "i": "ovmak yok",
+         "b": "Islak giysiyi çıkar, sar, sıcak ve şekerli içecek ver. Donmuş parmağı karla **ovma**, sobaya tutma: hissetmediği için yanar. Alkol ısıtmaz, ısıyı deriden kaçırır.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "kuru giysi,\nbattaniye",
+           "c": "#dcefdf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "ovmak yok,\nalkol yok",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Isırık ve sokma",
+       "bicim": "kartlar",
+       "b": "Filmlerde gördüğün yılan sahnesini unut.",
+       "beats": [
+        {
+         "t": "Yılan",
+         "i": "emme, kesme, bağlama",
+         "b": "Yarayı **kesme, emme, sıkıca bağlama**, buz koyma. Yüzüğü ve saati çıkar, kolu ya da bacağı kıpırdatmadan tut, 112. Yılanı yakalamaya çalışma; rengini hatırlaman yeter.",
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "kesmek, emmek,\nbağlamak yok",
+           "c": "#f6d9cf",
+           "z1": 19
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "kıpırdatma,\n112",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Köpek, kedi, yarasa",
+         "i": "kuduz için yıka",
+         "b": "Isırık küçük olsa da yarayı **15 dakika sabunlu suyla** yıka ve aynı gün hastaneye git. Kuduz, belirtisi başlayınca **tedavisi olmayan** bir hastalıktır; aşı ondan önce yapılırsa korur.",
+         "a": {
+          "s": {
+           "k": "saat",
+           "x": 130,
+           "y": 140,
+           "w": 46,
+           "n": 3,
+           "t": "15 dk"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 340,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "sabunlu su,\nsonra aşı",
+           "c": "#dcefdf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "t": "Kene",
+         "i": "ezmeden, çıplak elle değil",
+         "b": "Üstüne kolonya, sigara, yağ **koyma**; içindekini kana kusturur. Çıplak elle tutma ve ezme. En yakın sağlık kuruluşunda çıkarttır; gidemiyorsan ince cımbızla deriye en yakın yerden tutup düz çek. On gün ateş olursa hekime söyle.",
+         "a": {
+          "b": {
+           "k": "bocek",
+           "x": 130,
+           "y": 140,
+           "tip": "akar",
+           "s": 1.5
+          },
+          "k": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 200,
+           "h": 70,
+           "t": "ezmek, yakmak\nyok",
+           "c": "#f6d9cf",
+           "z1": 19
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Doğru mu, eski usul mü?",
+       "tur": [
+        {
+         "b": "Halı sahada arkadaşının bileği burkuldu, şişti. Üstüne basamıyor. Biri “çekip yerine oturtayım” diyor.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5,
+           "c": "#8fae7a"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 1,
+           "c": "#c0562c",
+           "yuz": "uzgun"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 226,
+           "s": 1,
+           "c": "#6b7f9a",
+           "t": "çekeyim"
+          }
+         },
+         "o": [
+          "Dokundurmam, buz koyarım",
+          "Çeksin, sonra sıkıca sararız",
+          "Biraz yürüsün, açılır"
+         ],
+         "ex": "Basamıyorsa kırık olabilir. Çekmek kırığı **kaydırır**.",
+         "no": [
+          "",
+          "Kırıksa damarı keser.",
+          "Yük, çatlağı kırığa çevirir."
+         ]
+        },
+        {
+         "b": "Ağustos, inşaat. İşçi kızarmış, **ne dediği anlaşılmıyor**, sendeliyor. Gölgede oturuyor.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 200,
+           "y": 226,
+           "s": 1,
+           "c": "#e0a030",
+           "yuz": "uzgun"
+          },
+          "d": {
+           "k": "daire",
+           "x": 400,
+           "y": 60,
+           "w": 26,
+           "c": "#f0c040"
+          }
+         },
+         "o": [
+          "112, ıslatıp yelpazelerim",
+          "Tuzlu ayran içirir, dinlendiririm",
+          "Üstünü örter, terletirim"
+         ],
+         "ex": "Kafası karıştıysa bu bitkinlik değil **sıcak çarpması**. Ambulans gelene kadar soğutmak hayat kurtarır.",
+         "no": [
+          "",
+          "Şaşkın kişi yutamaz, ayran nefes borusuna kaçar.",
+          "Isıyı içeride tutarsın."
+         ]
+        },
+        {
+         "b": "Sokak kedisi yeğeninin elini **hafifçe** ısırdı, bir damla kan. Kedi kaçtı.",
+         "a": {
+          "z2": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 170,
+           "y": 226,
+           "s": 0.7,
+           "c": "#e0a030"
+          },
+          "k": {
+           "k": "kutu",
+           "x": 340,
+           "y": 130,
+           "w": 170,
+           "t": "bir damla kan",
+           "c": "#f6d9cf"
+          }
+         },
+         "o": [
+          "Yıkar, hastaneye götürürüm",
+          "Bol kolonya döker, bandaj yaparım",
+          "Küçük, kendiliğinden geçer"
+         ],
+         "ex": "Kedinin aşısı bilinmiyor. Yaranın büyüklüğü değil **tükürük** önemli; aşı kararını hekim verir.",
+         "no": [
+          "",
+          "Kolonya virüsü yaradan yıkayıp götürmez.",
+          "Kuduzda beklemek geri alınamaz."
+         ]
+        }
+       ]
       }
      ]
     },

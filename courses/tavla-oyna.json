@@ -82,6 +82,14 @@
          }
         },
         {
+         "b": "Her oyuncunun **15 pulu** var ve oyun hep aynı dizilişle başlar: **24**’te 2, **13**’te 5, **8**’de 3, **6**’da 5. Rakibin dizilişi bunun aynadaki hâlidir.",
+         "a": {
+          "t": {
+           "hl": "24 13 8 6"
+          }
+         }
+        },
+        {
          "b": "Son altı hane (1–6) **evin**. Bütün pulların oraya gelince toplamaya başlarsın. Hepsini ilk toplayan kazanır.",
          "a": {
           "t": {
@@ -142,6 +150,145 @@
           }
          },
          "t": "Zar adları"
+        },
+        {
+         "b": "Çift gelen zarların kendi adı vardır. 6-6 en sevilenidir.",
+         "a": {
+          "c00": {
+           "k": "tvzar",
+           "x": 68,
+           "y": 88,
+           "n": 1,
+           "w": 38
+          },
+          "c01": {
+           "k": "tvzar",
+           "x": 112,
+           "y": 88,
+           "n": 1,
+           "w": 38
+          },
+          "c10": {
+           "k": "tvzar",
+           "x": 228,
+           "y": 88,
+           "n": 2,
+           "w": 38
+          },
+          "c11": {
+           "k": "tvzar",
+           "x": 272,
+           "y": 88,
+           "n": 2,
+           "w": 38
+          },
+          "c20": {
+           "k": "tvzar",
+           "x": 388,
+           "y": 88,
+           "n": 3,
+           "w": 38
+          },
+          "c21": {
+           "k": "tvzar",
+           "x": 432,
+           "y": 88,
+           "n": 3,
+           "w": 38
+          },
+          "c30": {
+           "k": "tvzar",
+           "x": 68,
+           "y": 212,
+           "n": 4,
+           "w": 38
+          },
+          "c31": {
+           "k": "tvzar",
+           "x": 112,
+           "y": 212,
+           "n": 4,
+           "w": 38
+          },
+          "c40": {
+           "k": "tvzar",
+           "x": 228,
+           "y": 212,
+           "n": 5,
+           "w": 38
+          },
+          "c41": {
+           "k": "tvzar",
+           "x": 272,
+           "y": 212,
+           "n": 5,
+           "w": 38
+          },
+          "c50": {
+           "k": "tvzar",
+           "x": 388,
+           "y": 212,
+           "n": 6,
+           "w": 38
+          },
+          "c51": {
+           "k": "tvzar",
+           "x": 432,
+           "y": 212,
+           "n": 6,
+           "w": 38
+          },
+          "ad0": {
+           "k": "yazi",
+           "x": 90,
+           "y": 140,
+           "t": "hepyek",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "ad1": {
+           "k": "yazi",
+           "x": 250,
+           "y": 140,
+           "t": "dubara",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "ad2": {
+           "k": "yazi",
+           "x": 410,
+           "y": 140,
+           "t": "düse",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "ad3": {
+           "k": "yazi",
+           "x": 90,
+           "y": 264,
+           "t": "dörtcihar",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "ad4": {
+           "k": "yazi",
+           "x": 250,
+           "y": 264,
+           "t": "dübeş",
+           "z1": 17,
+           "c": "#b85a00"
+          },
+          "ad5": {
+           "k": "yazi",
+           "x": 410,
+           "y": 264,
+           "t": "düşeş",
+           "z1": 17,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1,
+         "t": "Çiftlerin adı"
         },
         {
          "b": "İki zar, **iki ayrı** hamledir; istersen ikisini de aynı pulla oynarsın. **Çift** gelirse aynı sayıyı **dört** kez oynarsın.",
@@ -1285,6 +1432,74 @@
        "b": "İlk zarı sen atıyorsun; Türk usulü, çift de gelebilir. Çok daha iyi bir hamle **kaçırırsan** koç seni durdurur.",
        "ex": "Tavlada iyi oyuncu da kaybeder. Ölçü skor değil, koçun kaç kez konuştuğudur.",
        "koc": 1
+      },
+      {
+       "t": "anlat",
+       "h": "Aynı tahta, başka oyunlar",
+       "bicim": "kartlar",
+       "b": "Burada öğrendiğin, kahvede “erkek tavlası” denen klasik oyun. Aynı tahtada başka oyunlar da oynanır.",
+       "beats": [
+        {
+         "t": "Hapis",
+         "i": "kırmak yok",
+         "b": "Rakibin tek pulunun üstüne gelirsen pul **kırılmaz**, altında **hapis** kalır; sen kalkana kadar oynayamaz. Bütün pullar tek hanede başlar.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "tvtahta",
+           "x": 240,
+           "y": 145,
+           "me": "24:15",
+           "op": "1:15"
+          }
+         }
+        },
+        {
+         "t": "Gülbahar",
+         "i": "çift zincirleme",
+         "b": "Kırma ve hapis **yoktur**; tek pul bile haneyi kapatır. Çift atınca yalnız onu değil, **sıradaki çiftleri** de oynarsın. Ayrıntısı kahveden kahveye değişir; oturmadan sor.",
+         "yeni": 1,
+         "a": {
+          "z0": {
+           "k": "tvzar",
+           "x": 120,
+           "y": 140,
+           "n": 4
+          },
+          "z1": {
+           "k": "tvzar",
+           "x": 240,
+           "y": 140,
+           "n": 5
+          },
+          "z2": {
+           "k": "tvzar",
+           "x": 360,
+           "y": 140,
+           "n": 6
+          }
+         }
+        },
+        {
+         "t": "Turnuva tavlası",
+         "i": "katlama küpü",
+         "b": "Dünya turnuvalarında bir de **katlama küpü** vardır: önde olan “iki katına” der, rakip ya kabul eder ya eli bırakır.",
+         "yeni": 1,
+         "a": {
+          "k": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 110,
+           "t": "2",
+           "c": "#fffdf5",
+           "cc": "#8a7a58",
+           "z1": 54
+          }
+         }
+        }
+       ]
       },
       {
        "t": "anlat",

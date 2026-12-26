@@ -153,7 +153,7 @@ elise=D('elise','Für Elise',10,
  akis('İlk nefes','Yalnız titreme ve iniş. Yavaş başla; parmak numaraları gerçek parçanınki.','E5:0.5 D#5:0.5 E5:0.5 D#5:0.5 E5:0.5 B4:0.5 D5:0.5 C5:0.5 A4:3',bpm=76,alan=['A4','E5'],parmak='5 4 5 4 5 2 4 3 1',say=3,giris=1,sik=1.3),
  akis('Bütün giriş','Sol eli ben çalıyorum; sen onun **sustuğu** yerlerde karşılık veriyorsun. “Beklesin” ile bir kez dolaşmadan tempoya geçme.',EL,es=ESEL,bpm=72,alan=['C4','E5'],say=3,giris=1,sik=1.5,need=0.65,ex='Dünyanın en çok çalınan piyano parçasının girişini, eşlikle çaldın.'),
  A('Yanlış nota yok',
-  T('Son olarak: kendi müziğin. Gamdan iki notayı çıkarırsan geriye **beş** nota kalır ve hiçbiri ötekiyle çarpışmaz. Blues’tan Anadolu türkülerine herkes bu beşliyi kullanır.',k=KL(80,lo='A4',hi='A5',w=420,h=130,yak='A4 C5 D5 E5 G5 A5',ad=1),ses=P('A4:1 C5:1 D5:1 E5:1 G5:1 A5:2',140)),
+  T('Son olarak: kendi müziğin. Gamdan iki notayı çıkarırsan geriye **beş** nota kalır ve hiçbiri ötekiyle çarpışmaz. Adı **pentatonik**; blues, rock ve dünyanın pek çok halk ezgisi onu kullanır.',k=KL(80,lo='A4',hi='A5',w=420,h=130,yak='A4 C5 D5 E5 G5 A5',ad=1),ses=P('A4:1 C5:1 D5:1 E5:1 G5:1 A5:2',140)),
   T('Birazdan bir eşlik başlayacak. Yalnız **sarı** tuşlara bas. Az nota çal, **boşluk** bırak, hoşuna giden üç notayı **tekrar et**.')),
  dict(t='pydoga',h='Doğaçla',b='Doğrusu yok. Bir cümle söyle, sus, cevap ver.',es='A2+C3+E3:4 F2+A2+C3:4 C3+E3+G3:4 G2+B2+D3:4',v=dict(kk='x...x...',sn='..x...x.',hh='xxxxxxxx'),sub=2,bpm=92,yak='A4 C5 D5 E5 G5 A5',lo='A4',hi='A5',tekrar=3,enaz=12,ex='Bir önceki turda çaldığın üç notayı ikinci turda **yeniden** çalarsan dinleyen “şarkı” duyar. Müzik, tekrar edilen fikirdir.'),tag='Yap')
 

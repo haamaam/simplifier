@@ -128,13 +128,43 @@
          },
          "t": "SUV",
          "i": "yüksek iki kutu"
+        },
+        {
+         "b": "SUV gibi yüksek görünür ama altı **binek araba**. Daha hafif, yolda daha rahat; araziye göre değil. Bugün “küçük SUV” diye satılanların çoğu budur.",
+         "a": {
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 200,
+           "tip": "cross",
+           "kutu": 2,
+           "c": "#c98a2a"
+          }
+         },
+         "t": "Crossover",
+         "i": "SUV kılığında binek"
+        },
+        {
+         "b": "Kısa burun, arkası dik kutu, kayar kapı. Türkiye’de çok aile bunu binek diye kullanır: beş kişi ve bir dolap birlikte sığar. Rüzgârda sallanır, ruhsatında **kamyonet** yazabilir; hız sınırı ve muayene süresi buna göre değişir.",
+         "a": {
+          "a": {
+           "k": "araba",
+           "x": 240,
+           "y": 200,
+           "tip": "van",
+           "kutu": 2,
+           "c": "#7a7f86"
+          }
+         },
+         "t": "Hafif ticari",
+         "i": "kutu arka, kayar kapı"
         }
        ],
        "bicim": "kartlar"
       },
       {
        "t": "anlat",
-       "h": "Keyif için olanlar",
+       "h": "Keyif ve iş için olanlar",
        "beats": [
         {
          "b": "**Coupe**: iki kapı, arkaya akan çizgi. Arka koltuk çoğunlukla çantaya yarar.",
@@ -1217,6 +1247,76 @@
          "yeni": 1,
          "t": "CVT",
          "i": "dişlisiz"
+        },
+        {
+         "b": "**Yarı otomatik** (robotize): içi düz manuel, debriyaja ve vitese senin yerine **küçük motorlar** basar. Ucuz ve az yakar; ama geçişte araba bir an durup kafanı öne atar. İlanda “otomatik” diye geçebilir, sor.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 130,
+           "y": 120,
+           "w": 170,
+           "h": 64,
+           "t": "manuel kutu",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "o": {
+           "k": "ok",
+           "x": 220,
+           "y": 120,
+           "x2": 262,
+           "y2": 120
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 355,
+           "y": 120,
+           "w": 170,
+           "h": 80,
+           "t": "vitesi robot\ndeğiştirir",
+           "c": "#d5e6f2",
+           "z1": 18
+          }
+         },
+         "yeni": 1,
+         "t": "Yarı otomatik",
+         "i": "manuel, robot ayaklı"
+        },
+        {
+         "b": "Hibritlerde olur. Adı benzer ama kayışı da kavraması da yoktur; motorla elektrik motorunu bir **dişli takımı** birleştirir. Uğultusu CVT’ye benzer, trafikte yıpranacak parçası azdır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 110,
+           "y": 120,
+           "w": 130,
+           "h": 80,
+           "t": "benzinli\nmotor",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "k2": {
+           "k": "daire",
+           "x": 240,
+           "y": 120,
+           "w": 36,
+           "c": "#8a9097"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 370,
+           "y": 120,
+           "w": 130,
+           "h": 80,
+           "t": "elektrik\nmotoru",
+           "c": "#d9f0dd",
+           "z1": 18
+          }
+         },
+         "yeni": 1,
+         "t": "e-CVT",
+         "i": "hibritlerin kutusu"
         }
        ],
        "bicim": "kartlar"
@@ -1431,6 +1531,32 @@
            "t": "FWD ön · RWD arka · AWD dört",
            "c": "#cfe6f5",
            "z1": 17
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**LPG**: benzinli motora sonradan takılan gaz düzeni. Yakıtı ucuzlatır, bagajdan yer yer. İki şeye bak: ruhsata **işlenmiş mi**, tankın **on yıllık** ömrü dolmuş mu? Biri eksikse araba muayenede kalır.",
+         "a": {
+          "k1": {
+           "k": "kutu",
+           "x": 140,
+           "y": 120,
+           "w": 210,
+           "h": 84,
+           "t": "ruhsatta\nLPG yazıyor mu?",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 350,
+           "y": 120,
+           "w": 180,
+           "h": 84,
+           "t": "tankın tarihi?",
+           "c": "#d5e6f2",
+           "z1": 18
           }
          },
          "yeni": 1

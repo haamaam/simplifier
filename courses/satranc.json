@@ -294,6 +294,67 @@
        "bicim": "kartlar"
       },
       {
+       "t": "anlat",
+       "h": "Tahta nasıl dizilir?",
+       "bicim": "adim",
+       "beats": [
+        {
+         "t": "Tahtayı çevir",
+         "b": "Sağ alt köşen **beyaz** kare olsun. Kahvedeki yanlış dizilmiş tahtaların çoğu buradan belli olur.",
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "8/8/8/8/8/8/8/8 w - - 0 1",
+           "hl": "h1"
+          }
+         }
+        },
+        {
+         "t": "Köşeden içeri",
+         "b": "Köşelere **kaleler**, yanlarına **atlar**, onların yanına **filler**.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/8/8/8/RNB2BNR w - - 0 1",
+           "hl": ""
+          }
+         }
+        },
+        {
+         "t": "Vezir ve şah",
+         "b": "Vezir **kendi renginde** durur: beyaz vezir beyaz karede, siyah vezir siyah karede. Kalan kare şahın.",
+         "a": {
+          "t": {
+           "n": "8/8/8/8/8/8/8/RNBQKBNR w - - 0 1",
+           "hl": "d1"
+          }
+         }
+        },
+        {
+         "t": "Piyonlar ve ilk hamle",
+         "b": "Piyonlar bir ön sıraya. Rakip aynısını karşıda kurar. İlk hamle hep **beyazındır**, sonra sırayla oynanır.",
+         "a": {
+          "t": {
+           "n": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+           "hl": ""
+          }
+         }
+        },
+        {
+         "t": "Hamle nasıl yazılır?",
+         "b": "Taşın harfi, sonra gittiği kare: Ş şah, V vezir, K kale, F fil, A at. **Af3**: at f3’e gitti. Piyonun harfi yoktur; yalnız **e4** yazılır.",
+         "a": {
+          "t": {
+           "n": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b - - 0 1",
+           "ok": "g1f3",
+           "hl": "f3"
+          }
+         }
+        }
+       ]
+      },
+      {
        "t": "chgame",
        "h": "Piyon savaşı",
        "b": "Yalnız piyonlar ve şahlar. Önce **vezir çıkan** kazanır. Yan yana duran piyonlar birbirini korur; tek kalan düşer.",
@@ -586,6 +647,17 @@
           "t": {
            "ok": "",
            "hl": "a8"
+          }
+         }
+        },
+        {
+         "b": "Beraberliğin başka yolları da var: iki oyuncu **anlaşır**, aynı konum **üç kez** oluşur, elli hamle boyunca ne taş alınır ne piyon oynar ya da mat edecek kadar taş kalmaz (yalnız iki şah gibi).",
+         "a": {
+          "t": {
+           "n": "8/8/3k4/8/8/4K3/8/8 w - - 0 1",
+           "ok": "",
+           "kot": "",
+           "hl": ""
           }
          }
         }
@@ -1056,6 +1128,78 @@
         "f8c5": "Güzel gelişim ama f7 hâlâ korumasız: Vezir f7’yi alır, mat."
        },
        "ex": "g6 veziri kovar ve f7’yi dolaylı korur. Çoban matı, yeni başlayanların ilk 10 oyunundan birinde mutlaka karşılarına çıkar."
+      },
+      {
+       "t": "anlat",
+       "h": "Adını duyacağın açılışlar",
+       "bicim": "kartlar",
+       "b": "Ezberlemen gerekmez; ama biri “Sicilya oynadım” dediğinde neyi kastettiğini bil.",
+       "beats": [
+        {
+         "t": "İtalyan",
+         "i": "fil f7’ye bakar",
+         "b": "Atlar çıkar, beyaz fil **c4**’e gelir. Hızlı rok, açık oyun: başlangıç için en iyisi.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w - - 0 1",
+           "hl": "c4",
+           "ok": "f1c4"
+          }
+         }
+        },
+        {
+         "t": "İspanyol",
+         "i": "fil ata bakar",
+         "b": "Aynı başlar ama fil bir kare daha gider, **b5**’ten atı sıkıştırır. Beş yüz yıldır oynanıyor.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w - - 0 1",
+           "hl": "b5",
+           "ok": "f1b5"
+          }
+         }
+        },
+        {
+         "t": "Sicilya",
+         "i": "siyahın kavgası",
+         "b": "Beyazın e4’üne siyah **c5** ile cevap verir. Tahta simetrik olmaz; iki taraf da saldırır.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w - - 0 1",
+           "hl": "c5",
+           "ok": "c7c5"
+          }
+         }
+        },
+        {
+         "t": "Vezir gambiti",
+         "i": "piyon teklifi",
+         "b": "Beyaz d4 oynar, sonra **c4** piyonunu uzatır. Siyah alırsa ortayı beyaza bırakır. **Gambit**, karşılık için taş teklif etmektir.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "tahta",
+           "x": 240,
+           "y": 145,
+           "n": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR w - - 0 1",
+           "hl": "c4",
+           "ok": "c2c4"
+          }
+         }
+        }
+       ]
       },
       {
        "t": "anlat",

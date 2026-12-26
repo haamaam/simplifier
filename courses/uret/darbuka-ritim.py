@@ -11,7 +11,7 @@ def DR(x=240,y=130,**k): return ob('darbuka',x,y,**k)
 def cal(h,b,d,bpm,**k): return dict(t='mzvur',h=h,b=b,d=d,bpm=bpm,**k)
 def diz(h,b,p,bpm=84,**k): return dict(t='darb',mode='build',q=h,b=b,p=p,bpm=bpm,**k)
 MAK='DT.TD.T.';BAL='DD.TD.T.';SAI='DT.DD.T.';MAL='D..T..T.';ROM='D.T.D.TTT';AKS='D.TkD.T.T'
-SMAK='DkTkDkTk'
+SMAK='DkTkDkTk';CIF='D..T..T.D.D.T...';AYB='D..kD.T.'
 HIC='A4:1 A#4:1 C#5:1 D5:1 E5:1 D5:0.5 C#5:0.5 A#4:1 A4:1 A4:1 C#5:1 D5:1 C#5:1 A#4:1 C#5:0.5 A#4:0.5 A4:2'
 
 ses=D('ses','İki ses, iki yer',8,
@@ -66,6 +66,11 @@ malfuf=D('malfuf','3 + 3 + 2',7,
   T('Malfuf hızlı ve hafiftir: sahneye **girişte**, çıkışta, iki bölüm arasında çalınır. Dansçı salonu onunla dolaşır.',y=Y(240,240,'say: BİR iki üç  BİR iki üç  BİR iki',18))),
  diz('Malfuf’u diz','Üç ses, sekiz kutu. Aralarındaki **boşlukları** say: iki boş, iki boş, bir boş.',MAL,70,sub=4,grp='332',ex='D · · T · · T ·'),
  cal('Döndür','Sekiz ölçü, hiç durmadan. Boşluklar eşit **değil**; son ikisi yakın.',MAL,72,sub=4,grp='332',n=8,sus=[5,6],need=0.7),
+ dict(t='anlat',h='Adını duyacağın iki ritim, iki ses',bicim='kartlar',b='Bölüşmeyi tanıdın. Aynı mantıkla şunları da duyunca ayırırsın.',beats=[
+  dict(t='Çiftetelli',i='ağır, on altı kutu',b='Başı bildiğin **3 + 3 + 2**, sonu iki düm ve bir tek: düm · · tek · · tek · düm · düm · tek. Uzun taksimlerin altında ağır ağır döner. Resimde **D** düm, **T** tek.',yeni=1,a=dict(k=KU(CIF,sub=4,w=29)),ses=Z(CIF,72,sub=2,n=2)),
+  dict(t='Ayyub',i='kısa, dönen',b='Yalnız **iki vuruş**, durmadan döner: düm · · ka düm · tek. Zikirde ağırdan başlar, hızlanır; sahnede baş döndürür.',yeni=1,a=dict(k=KU(AYB,sub=4)),ses=[Z(AYB,72,sub=4,n=4,ad='ağır'),Z(AYB,116,sub=4,n=8,ad='hızlı')]),
+  dict(t='Şak',i='tokat',b='Avucunu hafif çukurlaştırıp derinin ortasına **tokat** gibi vurursan kısa, patlayan bir ses çıkar. Düm’ün yerine değil, vurguya konur.',yeni=1,a=dict(k=DR(el='D'))),
+  dict(t='Yuvarlama',i='parmak yağmuru',b='İki elin parmakları kenarda hızla sıralanınca ses **kesintisiz** gelir. Solo başlangıçlarında ve bölüm geçişlerinde duyduğun yağmur budur.',yeni=1,a=dict(k=KU('TkTkTkTk',sub=4)),ses=Z('TkTkTkTk',120,sub=4,n=4))]),
  dict(t='mzsec',h='3 + 3 + 2 var mı?',tur=[
   dict(q='Bu ritimde o aksama var mı?',ses=Z(MAL,96,sub=4,n=6),o=['Var: Malfuf','Yok: eşit bölünmüş'],ex='Hızlansa da son iki ses hep **yakın** gelir.'),
   dict(q='Peki bu?',ses=Z('D.T.T.T.',84,sub=4,n=6),o=['Yok: eşit bölünmüş','Var: Malfuf'],ex='Dört ses, araları eşit.'),

@@ -144,7 +144,8 @@ neden=D('neden','Merak edilenler',7,
   T('Yarışçılar ortada durur: köşe ile kenarı **birlikte** yerleştirir, son kat için onlarca dizi ezberler. Yaklaşık **55** hamle. En iyiler dört saniyenin altına indi.',b=dict(d='~170',x=390),c=ob('cubuk',275,225,h=54,w=80,c='#7db4d6',d='~55',t='yarışçı'),a=dict(x=110))),
  A('Hızlanmak istersen',
   T('İlk hızlanma parmakta değil **gözde**. Eller bir diziyi yaparken göz sıradaki parçayı arar. Yavaş ama **durmadan** çevirmek, hızlı çevirip durmaktan çabuktur.',k=K(240,140,oy=KOSE+" y "+KOSE,hiz1=0.5,hy=-112)),
-  T('Sonra orta kat: köşeyle kenarı üstte **eşleştirip** birlikte sokmak. Bu, iki kat işini teke indirir. Adı **F2L**; ezber değil, bildiğin “buluştur ve indir” fikri.',yeni=1,k=K(240,150,n="R U' R'",oy="R U R'",hy=-118,hl='GO GOW'))),
+  T('Sonra orta kat: köşeyle kenarı üstte **eşleştirip** birlikte sokmak. Bu, iki kat işini teke indirir. Adı **F2L**; ezber değil, bildiğin “buluştur ve indir” fikri.',yeni=1,k=K(240,150,n="R U' R'",oy="R U R'",hy=-118,hl='GO GOW')),
+  T('Başka küpler de aynı düşünceyle çözülür. **2 × 2** yalnız köşelerden oluşur: köşe derslerin yeter. **4 × 4**’te merkezler sabit değildir; önce onları toplar, kenarları eşler, sonra bildiğin gibi bitirirsin.')),
  coz('Saatle yarış','Yeni bir karışık küp. İpucu istemeden dene, süren sonda yazacak. Kendi süreni geçmek için bu adıma istediğin zaman dön.',tohum=2026,sure=1,ex='İlk çözümler 5–15 dakika sürer. Diziler ele yerleşince 2 dakikanın altına inmek yalnız **tekrar** işidir.'),tag='Yap')
 
 yaz(ID,[('Küpü tanı','Parçalar ve hamlelerin dili',[tani,hamle]),('Alt kat','Papatya, beyaz artı, köşeler',[papatya,arti,kose]),('Orta kat','Kenarı yana sokmak',[orta]),('Üst kat','Sarı artıdan son köşeye',[sari,kenar,koseyer,cevir]),('Baştan sona','Karışık küp, kendi küpün, hız',[son,neden])],

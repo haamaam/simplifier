@@ -474,6 +474,15 @@
          }
         },
         {
+         "b": "Biraz daha açılırsan **dar apaz**: orsa ile yandan rüzgârın arası. Yelkeni bir parça bırakırsın, tekne hemen hızlanır.",
+         "a": {
+          "a": {
+           "yon": 67,
+           "t": "dar apaz"
+          }
+         }
+        },
+        {
          "b": "Rüzgâr tam yandan: **apaz**. En rahat, en hızlı yol. Yelken yarı açık.",
          "a": {
           "a": {
@@ -483,11 +492,20 @@
          }
         },
         {
-         "b": "Çaprazlama arkadan: **geniş apaz**. Tam arkadan: **pupa**. Yelken sonuna kadar açık.",
+         "b": "Çaprazlama arkadan: **geniş apaz**. Yelken epey açık.",
          "a": {
           "a": {
            "yon": 138,
            "t": "geniş apaz"
+          }
+         }
+        },
+        {
+         "b": "Tam arkadan: **pupa**. Yelken sonuna kadar açık. Beş rota bu kadar: orsa, dar apaz, apaz, geniş apaz, pupa.",
+         "a": {
+          "a": {
+           "yon": 180,
+           "t": "pupa"
           }
          }
         }
@@ -615,10 +633,68 @@
        "ex": "Başta doğru olan ayar, hız artınca yelkeni titretti. Görünür rüzgâr öne geldi, yelken içeri alındı."
       },
       {
+       "t": "anlat",
+       "h": "Büyük teknede dört kelime daha",
+       "bicim": "kartlar",
+       "b": "Küçük teknede bir yelken yeter. Daha büyüğüne binince şunları duyarsın.",
+       "beats": [
+        {
+         "t": "Ön yelken",
+         "i": "flok, cenova",
+         "b": "Direğin **önündeki** ikinci yelken. Küçüğüne **flok**, büyüğüne **cenova** denir. Arkadaki büyük yelkenin adı **ana yelken**.",
+         "yeni": 1,
+         "a": {
+          "b": {
+           "k": "yandan",
+           "x": 240,
+           "y": 170,
+           "flok": 1,
+           "par": "flok"
+          }
+         }
+        },
+        {
+         "t": "Mandar",
+         "i": "yelkeni kaldırır",
+         "b": "Yelkeni direğe **yukarı çeken** halat. İskota yelkeni içeri dışarı, mandar yukarı aşağı oynatır.",
+         "yeni": 1,
+         "a": {
+          "b": {
+           "k": "yandan",
+           "x": 240,
+           "y": 170,
+           "par": "mandar"
+          }
+         }
+        },
+        {
+         "t": "Camadan",
+         "i": "yelkeni küçültür",
+         "b": "Rüzgâr sertleşince yelkenin alt kısmını indirip bağlarsın; alan küçülür, tekne daha az yatar. Denizcilerin kuralı: **aklına geldiyse vakti gelmiştir**.",
+         "yeni": 1,
+         "a": {
+          "b": {
+           "k": "yandan",
+           "x": 240,
+           "y": 170,
+           "cam": 1,
+           "par": "yelken"
+          }
+         }
+        },
+        {
+         "t": "Koç boynuzu",
+         "i": "halatı tutar",
+         "b": "Halatın bağlandığı iki boynuzlu demir. Çevresinden bir tur, sonra çapraz bir **sekiz**, sonda ters bir ilmek. Tekne iskeleye böyle bağlanır.",
+         "g": "yel-koc"
+        }
+       ]
+      },
+      {
        "t": "mcq",
        "q": "Rüzgâr arkandan esiyor, tişörtle güneşleniyorsun, her şey sakin. Dönüp rüzgâra karşı eve gideceksin. Dönmeden önce ne yaparsın?",
        "o": [
-        "Montu giyer, yelkeni küçültmeyi düşünürüm",
+        "Montu giyer, camadan vurmayı düşünürüm",
         "Hiçbir şey: hava zaten sakin",
         "Yelkeni sonuna kadar açık bırakırım",
         "Rüzgâr dinene kadar bekleyip dönerim"
@@ -1411,12 +1487,132 @@
        "h": "Bizim denizin huyu",
        "beats": [
         {
+         "b": "Türkçede sekiz yönden esen rüzgârın ayrı adı var. Üçünü her gün duyarsın: **poyraz**, **lodos**, **karayel**. Hepsinin yeri şu.",
+         "a": {
+          "d": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#eaf3f8"
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 52,
+           "h": 3,
+           "c": "#8fa9b8"
+          },
+          "r0": {
+           "k": "yazi",
+           "x": 240,
+           "y": 62,
+           "t": "YILDIZ (kuzey)",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r1": {
+           "k": "yazi",
+           "x": 360,
+           "y": 94,
+           "t": "POYRAZ",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r2": {
+           "k": "yazi",
+           "x": 390,
+           "y": 150,
+           "t": "GÜNDOĞUSU (doğu)",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r3": {
+           "k": "yazi",
+           "x": 365,
+           "y": 208,
+           "t": "KEŞİŞLEME",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r4": {
+           "k": "yazi",
+           "x": 240,
+           "y": 248,
+           "t": "KIBLE (güney)",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r5": {
+           "k": "yazi",
+           "x": 120,
+           "y": 208,
+           "t": "LODOS",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r6": {
+           "k": "yazi",
+           "x": 90,
+           "y": 150,
+           "t": "GÜNBATISI (batı)",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "r7": {
+           "k": "yazi",
+           "x": 120,
+           "y": 94,
+           "t": "KARAYEL",
+           "z1": 15,
+           "c": "#1f4a63"
+          }
+         }
+        },
+        {
          "b": "**Poyraz** kuzeydoğudan eser: serin, düzgün, yazın Marmara’nın her günkü rüzgârı. **Lodos** güneybatıdan: ılık, dengesiz, **sert dalgalı**.",
          "a": {
+          "d": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#eaf3f8"
+          },
+          "h": {
+           "k": "daire",
+           "x": 240,
+           "y": 145,
+           "w": 16,
+           "c": "#2f6f98"
+          },
+          "s0": {
+           "k": "yazi",
+           "x": 240,
+           "y": 185,
+           "t": "sen",
+           "z1": 15,
+           "c": "#1f4a63"
+          },
+          "o1": {
+           "k": "ok",
+           "x": 300,
+           "y": 105,
+           "x2": 262,
+           "y2": 130
+          },
+          "o2": {
+           "k": "ok",
+           "x": 180,
+           "y": 185,
+           "x2": 218,
+           "y2": 160
+          },
           "k1": {
            "k": "kutu",
-           "x": 130,
-           "y": 120,
+           "x": 375,
+           "y": 75,
            "w": 180,
            "h": 80,
            "t": "poyraz\nkuzeydoğu",
@@ -1425,15 +1621,16 @@
           },
           "k2": {
            "k": "kutu",
-           "x": 350,
-           "y": 120,
+           "x": 105,
+           "y": 215,
            "w": 180,
            "h": 80,
            "t": "lodos\ngüneybatı",
            "c": "#f5d2b0",
            "z1": 20
           }
-         }
+         },
+         "yeni": 1
         },
         {
          "b": "Ege’de yazın **meltem**: öğlene doğru başlar, ikindide coşar, akşam diner. Acemi için en iyi saat **sabahtır**.",

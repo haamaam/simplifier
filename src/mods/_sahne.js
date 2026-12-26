@@ -132,7 +132,7 @@ R.anlat=s=>{if(s.bicim&&BICIM[s.bicim])return BICIM[s.bicim](s);let i=cur.sonda?
   s.beats.forEach(b=>{if(b.g)imgGet(b.g);for(const k in b.a||{})if(b.a[k]&&b.a[k].k==='resim')imgGet(b.a[k].n);});
   stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><div class="dofw anw" id="anw"></div><div class="and" aria-hidden="true">${s.beats.map(()=>'<i></i>').join('')}</div><p class="ant" id="ant" aria-live="polite"></p><div id="anp"></div>`;
   /* the first frame's timestamp can be earlier than t0 (it is the frame start), so time is clamped at 0; the next frame is booked before drawing */
-  const loop=now=>{if(!$('anc'))return;if(!still)raf=requestAnimationFrame(loop);const el=Math.max(0,(now-t0)/1000),x=hi2('anc'),d=s.story?DUR[s.story][i]:(s.beats[i].d||0.9),u=still?1:Math.min(1,el/d);panelBg(x,480,290);
+  const loop=now=>{if(!$('anc'))return;if(!still||now-t0<3000)raf=requestAnimationFrame(loop);/* still: pictures drawn inside the scene may load late */const el=Math.max(0,(now-t0)/1000),x=hi2('anc'),d=s.story?DUR[s.story][i]:(s.beats[i].d||0.9),u=still?1:Math.min(1,el/d);panelBg(x,480,290);
     if(s.story)STORY[s.story](x,i,u,still?0.9:el);else sahneDraw(x,L,i,s.beats,u,still?0:el);};
   const show=()=>{cancelAnimationFrame(raf);const b=s.beats[i],W0=$('anw');t0=performance.now();$('ant').innerHTML=fmt(b.b);stage.querySelectorAll('.and i').forEach((e,k)=>e.className=k<=i?'on':'');
    if(b.g){if(vis!==b.g){W0.innerHTML=`<figure class="gfig"><div class="gin" id="gin"><img src="${imgSrc(b.g)}" alt="${esc((IMGS[b.g]||{}).a||s.h)}"><div id="gmk"></div></div>${credit(b.g)}</figure>`;vis=b.g;}

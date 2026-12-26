@@ -516,6 +516,83 @@
        "ex": "İlk iki hücre 2 ile 6’yı kendi arasında paylaşacak. Üçüncüye kalan tek rakam **9**."
       },
       {
+       "t": "anlat",
+       "h": "Adını duyacağın ötekiler",
+       "bicim": "kartlar",
+       "b": "Gazete sudokusu için bildiklerin yeter. Daha zorunda şu adlar geçer; hepsi bildiğin fikrin büyüğüdür.",
+       "beats": [
+        {
+         "t": "Üçlü",
+         "i": "ikilinin büyüğü",
+         "b": "Üç hücre aralarında yalnız **üç rakamı** paylaşıyorsa o üç rakam başka hücreden silinir. Her birinde üçünün de yazması gerekmez: 2-6, 6-9, 2-9 da üçlüdür.",
+         "yeni": 1,
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 100,
+           "h": 84,
+           "t": "2 6",
+           "c": "#fffdf5",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 100,
+           "h": 84,
+           "t": "6 9",
+           "c": "#fffdf5",
+           "z1": 26
+          },
+          "c": {
+           "k": "kutu",
+           "x": 370,
+           "y": 130,
+           "w": 100,
+           "h": 84,
+           "t": "2 9",
+           "c": "#fffdf5",
+           "z1": 26
+          }
+         }
+        },
+        {
+         "t": "Kılıçbalığı",
+         "i": "X kanadının büyüğü",
+         "b": "X kanadı iki satır, iki sütundu. Aynısı **üç satır, üç sütunla** olursa adı kılıçbalığıdır.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "dkkagit",
+           "x": 240,
+           "y": 145,
+           "n": ".................................................................................",
+           "cz": "10 13 16 37 40 43 64 67 70",
+           "hl": "r1 r4 r7"
+          }
+         }
+        },
+        {
+         "t": "Değişik tahtalar",
+         "i": "kural eklenir",
+         "b": "**Çapraz** sudokuda iki köşegen de 1–9 ister. **Katil** sudokuda ipucu yerine toplamlar verilir. **Samuray**, iç içe geçmiş beş tahtadır.",
+         "yeni": 1,
+         "a": {
+          "t": {
+           "k": "dkkagit",
+           "x": 240,
+           "y": 145,
+           "n": ".................................................................................",
+           "cz": "0 10 20 30 40 50 60 70 80 8 16 24 32 40 48 56 64 72"
+          }
+         }
+        }
+       ]
+      },
+      {
        "t": "dkcoz",
        "h": "Zor sudoku",
        "b": "Kursun son bulmacası: kilitli aday da ikili de gerekiyor. **Acele yok**; yarıda bırakıp sonra yeni bir gözle bakmak da bir tekniktir.",
