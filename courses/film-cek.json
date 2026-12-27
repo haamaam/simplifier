@@ -1,13 +1,49 @@
 {
  "id": "film-cek",
  "title": "Film nasıl çekilir?",
- "sub": "Neyi çerçeveye alırsın, planları nasıl dizersin, ışık ve ses ne söyler? Kadrajı sen kur, kurgu masasında sahneyi oynat, bir yüzü dört ayrı filme çevir. Kameran telefon olabilir.",
+ "sub": "Neyi çerçeveye alırsın, planları nasıl dizersin, ışık ve ses ne söyler? Kadrajı sen kur, kurgu masasında sahneyi oynat, bir yüzü dört ayrı filme çevir, topa kare kare ağırlık ver, oyuncunu konuştur. Kameran telefon olabilir.",
  "cat": "kultur",
  "icon": "🎬",
  "theme": "lacivert",
  "hero": "film",
  "flag": true,
  "review": [
+  {
+   "k": "Uzun ve geniş mercek",
+   "v": "Uzun mercek arka planı öne çeker, sıkıştırır; geniş mercek uzağa iter, yakındaki yüzü bozar."
+  },
+  {
+   "k": "Hareket üstüne kesme",
+   "v": "Hareketin ortasında kes; ikinci plan elin aynı yerde olduğu andan başlasın."
+  },
+  {
+   "k": "J ve L kesme",
+   "v": "J: yeni ses görüntüden önce gelir. L: eski ses yeni görüntüde sürer."
+  },
+  {
+   "k": "Topa ağırlık veren nedir?",
+   "v": "Aralıklar: tepede sık, yere yakın seyrek kareler."
+  },
+  {
+   "k": "Beyaz ayarı",
+   "v": "Işığın rengini kameraya sen söyle ve kilitle; iki ayrı renkte ışığı karıştırma."
+  },
+  {
+   "k": "Ama / bu yüzden",
+   "v": "Sahneler “ve sonra” ile değil, “ama” ve “bu yüzden” ile bağlanır."
+  },
+  {
+   "k": "Oyuncuya sıfat değil…",
+   "v": "…eylem ver: “üzgün ol” yerine “vazgeçir”."
+  },
+  {
+   "k": "Röportajda ilk soru",
+   "v": "“Evet–hayır” sorusu değil: “İlk … anlatır mısınız?” Sonra sus ve bekle."
+  },
+  {
+   "k": "Bir işi beş plan",
+   "v": "Eller, yüz, ikisi birlikte, omuz üstünden, uzaktan."
+  },
   {
    "k": "Genel, bel, yakın, ayrıntı planı",
    "v": "Nerede, ne yapıyor, ne hissediyor, neye bak."
@@ -45,7 +81,7 @@
   {
    "id": "u1",
    "title": "Bölüm 1: Göz",
-   "desc": "Plan, kurgu ve görünmez çizgi.",
+   "desc": "Plan, mercek ve yürüyen kamera.",
    "lessons": [
     {
      "id": "plan",
@@ -1802,6 +1838,869 @@
      ]
     },
     {
+     "id": "mercek",
+     "title": "Merceğin karakteri",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Aynı kadın, iki dağ",
+       "beats": [
+        {
+         "b": "Telefonunda 0,5x, 1x, 3x yazar. Çoğu kişi bunu “uzağı görme” sanır. Oysa mercek, kişi ile **arkasındaki dünya** arasındaki ilişkiyi kurar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 180,
+           "t": "0,5x\n1x\n3x",
+           "c": "#23262d",
+           "tc": "#fff",
+           "z1": 24
+          }
+         }
+        },
+        {
+         "b": "Merceğin gücü **milimetre** ile söylenir. 16–24 mm **geniş**: çok şey alır, arkayı küçültür. 50 mm göze yakın. 85–135 mm **uzun**: az şey alır, arkayı öne çeker.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "16–24\ngeniş",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "50\ngöz gibi",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "85–135\nuzun",
+           "c": "#dfe6f2",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Neden arka büyür?",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Kişi 2 metrede, dağ 5 kilometrede. İki şey değişebilir: **nerede durduğun** ve hangi merceği taktığın.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "dag",
+           "x": 400,
+           "y": 226,
+           "s": 0.8
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 230,
+           "y": 236,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "c": {
+           "k": "flkam",
+           "x": 90,
+           "y": 236,
+           "s": 0.8
+          }
+         }
+        },
+        {
+         "b": "İki metreden dört metreye gidersen kişi **yarıya** iner. Dağ mı? 5.000 metreden 5.002 metreye: hiç değişmez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "dag",
+           "x": 400,
+           "y": 226,
+           "s": 0.8
+          },
+          "b": {
+           "k": "kisi",
+           "s": 0.75,
+           "x": 230,
+           "y": 236,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "c": {
+           "k": "flkam",
+           "x": 50,
+           "y": 236,
+           "s": 0.8
+          },
+          "d": {
+           "k": "ok",
+           "x": 110,
+           "y": 250,
+           "x2": 60,
+           "y2": 250,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1,
+         "t": "Geri çekil"
+        },
+        {
+         "b": "Şimdi görüntüyü iki kat büyüt. Kişi eski boyuna döndü, **dağ iki kat** oldu. Sihir yok, oran var.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "dag",
+           "x": 360,
+           "y": 226,
+           "s": 1.8
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 200,
+           "y": 236,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "c": {
+           "k": "flkam",
+           "x": 50,
+           "y": 236,
+           "s": 0.8
+          }
+         },
+         "yeni": 1,
+         "t": "Merceği uzat"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "flmercek",
+       "h": "Merceği ve yerini seç",
+       "tur": [
+        {
+         "b": "Bir tırmanış filminin afişi. Kadın belinden yukarı görünsün, arkadaki dağ **ezici** olsun.",
+         "tip": "dag",
+         "oz": [
+          1.25,
+          1.75
+         ],
+         "ar": [
+          0.55,
+          1.2
+         ],
+         "bf": 35,
+         "bd": 2,
+         "ex": "Uzun mercek uzaklıkları **sıkıştırır**. Trafikte araba denizi, kalabalıkta tek yüz, dolunayın önünde insan hep böyle çekilir."
+        },
+        {
+         "b": "Aynı kadın, aynı boyda. Bu kez dünyada **yalnız**: dağ ufukta minicik.",
+         "tip": "dag",
+         "oz": [
+          1.25,
+          1.75
+         ],
+         "ar": [
+          0,
+          0.2
+         ],
+         "bf": 100,
+         "bd": 4.5,
+         "ex": "Yakınına girdin, geniş mercekle dünyayı **uzağa ittin**. Küçük bir odayı büyük göstermenin yolu da bu; emlakçılar bilir."
+        },
+        {
+         "b": "Yakın plan portre. Şu an burnu patates gibi. Yüz **doğal** dursun, çerçeveyi doldursun.",
+         "tip": "yuz",
+         "oz": [
+          0.7,
+          1.1
+         ],
+         "bur": [
+          1,
+          1.22
+         ],
+         "bf": 28,
+         "bd": 0.3,
+         "ex": "Otuz santimden burun, kulaktan **çok daha yakındır**; o yüzden büyür. Özçekimlerin derdi bu. Bir adım geri git, sonra yakınlaştır."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Netlik nereye?",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Yalnız yüz net, arkası **yumuşak** bulanık. “Başka hiçbir şeye bakma” der. Uzun mercek, açık diyafram ve yakın kişi bunu yapar. Telefonun portre modu taklit eder.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 110,
+           "w": 46,
+           "c": "#cfe0c0"
+          },
+          "b": {
+           "k": "daire",
+           "x": 370,
+           "y": 150,
+           "w": 60,
+           "c": "#e8d5b0"
+          },
+          "c": {
+           "k": "daire",
+           "x": 300,
+           "y": 70,
+           "w": 34,
+           "c": "#cfd9e8"
+          },
+          "d": {
+           "k": "kisi",
+           "s": 1.88,
+           "x": 230,
+           "y": 250,
+           "c": "#b5483a",
+           "kad": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Sığ netlik",
+         "i": "tek bir şey"
+        },
+        {
+         "b": "**Yurttaş Kane**, 1941. Öndeki de, ortadaki de, pencereden görünen çocuk da **aynı anda** net. Seyirci nereye bakacağını kendi seçer; yönetmen herkesi aynı planda oynatır.",
+         "g": "fil-kane",
+         "t": "Derin netlik",
+         "i": "her şey"
+        },
+        {
+         "b": "Plan sürerken netlik öndeki yüzden arkadaki kapıya **kayar**. Kesmeden “şimdi şuna bak” demektir. Telefonda ekrana basılı tutup sonra arkaya dokun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.88,
+           "x": 130,
+           "y": 250,
+           "c": "#5b6b8c"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 390,
+           "y": 160,
+           "w": 70,
+           "h": 140,
+           "t": "",
+           "c": "#7a5236"
+          },
+          "c": {
+           "k": "ok",
+           "x": 200,
+           "y": 110,
+           "x2": 340,
+           "y2": 110,
+           "c": "#b85a00",
+           "w": 6
+          }
+         },
+         "yeni": 1,
+         "t": "Netlik kaydırma",
+         "i": "bakışı taşı"
+        },
+        {
+         "b": "Kamera geri giderken mercek uzar: kişi aynı kalır, **arka plan üstüne gelir**. 1958’de Hitchcock baş dönmesi için kullandı. Az önce oynadığın iki kaydırıcının birlikte hareketi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "dag",
+           "x": 330,
+           "y": 226,
+           "s": 1.7
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.38,
+           "x": 190,
+           "y": 240,
+           "c": "#5b6b8c",
+           "yuz": "saskin"
+          },
+          "c": {
+           "k": "ok",
+           "x": 150,
+           "y": 260,
+           "x2": 60,
+           "y2": 260,
+           "c": "#b85a00",
+           "w": 6
+          }
+         },
+         "yeni": 1,
+         "t": "Vertigo",
+         "i": "geri git, yakınlaş"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hangi mercek?",
+       "tur": [
+        {
+         "b": "Küçücük bir mutfakta aile kavgası. Oda **boğucu**, insanlar üst üste gözüksün istiyorsun. Kapının dışından çekebilirsin.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.1,
+           "x": 180,
+           "y": 240,
+           "c": "#b5483a"
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.1,
+           "x": 240,
+           "y": 240,
+           "c": "#5b6b8c",
+           "kad": 1
+          },
+          "c": {
+           "k": "kisi",
+           "s": 1.1,
+           "x": 300,
+           "y": 240,
+           "c": "#4f8a6a"
+          }
+         },
+         "o": [
+          "Uzakta durup uzun mercek",
+          "Yakından geniş mercek",
+          "Tavandan geniş mercek"
+         ],
+         "ex": "Uzun mercek duvarı ve insanları **birbirine yapıştırır**. Geniş mercek aynı mutfağı ferah gösterirdi.",
+         "no": [
+          "",
+          "Emlak ilanı gibi olur.",
+          "Kim kime bağırıyor, görünmez."
+         ]
+        },
+        {
+         "b": "Telefonla röportaj çekiyorsun. Yüz doğal, arka plan sakin olsun. İlk **iki** hareketin?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 180,
+           "t": "0,5x\n1x\n3x",
+           "c": "#23262d",
+           "tc": "#fff",
+           "z1": 24
+          }
+         },
+         "o": [
+          "İki adım geri, 2x ya da 3x",
+          "Yarım metreden 0,5x",
+          "Özçekim kamerasıyla 1x"
+         ],
+         "ex": "Dijital yakınlaştırmayı değil, telefonun **gerçek ikinci merceğini** kullan: genelde tam sayılarda (2x, 3x, 5x) devreye girer.",
+         "no": [
+          "",
+          "Burun büyür, oda eğilir.",
+          "Ön kamera daha zayıftır."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hareket",
+     "title": "Kameranın ayakları",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kamerayı ne taşır?",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "**Ray ve araba.** Kamera küçük bir vagonda, raylar düz döşenmiş. En pürüzsüz yürüyüş. Evdeki karşılığı: ofis sandalyesi, market arabası, halı üstünde çekilen battaniye.",
+         "g": "fil-dolly",
+         "t": "Dolly",
+         "i": "raylı araba"
+        },
+        {
+         "b": "**Steadicam**, 1975. Yay ve ağırlık, yürüyenin sarsıntısını yutar. Kamera merdiven çıkar, kapıdan geçer, ring boyunca döner. Küçük elektronik torunu: **gimbal**.",
+         "g": "fil-steadicam",
+         "t": "Steadicam",
+         "i": "giyilen kamera"
+        },
+        {
+         "b": "**Vinç.** Sokaktan çatıya tek harekette yükselir: bir kişiden **bütün şehre**. Bugün işin çoğunu drone yapıyor; Türkiye’de drone için kayıt ve uçuş izni gerekir.",
+         "g": "fil-vinc",
+         "t": "Vinç",
+         "i": "yukarı"
+        },
+        {
+         "b": "Dirsekleri kaburgaya yapıştır, telefonu iki elle tut, **dizlerini bük**, topuktan parmağa yürü. Telefona bağladığın ipin öbür ucuna **basıp** gerdirirsen titreme yarıya iner.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.88,
+           "x": 240,
+           "y": 240,
+           "c": "#5b6b8c",
+           "el": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 282,
+           "y": 100,
+           "w": 16,
+           "h": 28,
+           "t": "",
+           "c": "#23262d"
+          }
+         },
+         "yeni": 1,
+         "t": "İki el, iki dirsek",
+         "i": "bedava"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kamera neden kalktı?",
+       "beats": [
+        {
+         "b": "Kural tek: kamera **sebepsiz** yürümez. Biri kalkarsa onunla kalkar, biri bakarsa oraya döner, biri bir şey anlarsa ona **yaklaşır**. Sebep yoksa seyirci kamerayı fark eder.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 190,
+           "h": 70,
+           "t": "kişi yürüdü",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "b": {
+           "k": "ok",
+           "x": 222,
+           "y": 130,
+           "x2": 262,
+           "y2": 130
+          },
+          "c": {
+           "k": "kutu",
+           "x": 365,
+           "y": 130,
+           "w": 190,
+           "h": 70,
+           "t": "kamera yürüdü",
+           "c": "#dcefdf",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Hareketin üç parçası var: **dur, git, dur**. Üç saniye sabit başla, yavaşça hızlan, varınca yavaşla ve üç saniye bekle. Kurguda hep o duruşlara ihtiyacın olacak.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 60,
+           "y": 200,
+           "x2": 140,
+           "y2": 200,
+           "w": 6,
+           "c": "#4a463e"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 140,
+           "y": 200,
+           "x2": 340,
+           "y2": 90,
+           "w": 6,
+           "c": "#b85a00"
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 340,
+           "y": 90,
+           "x2": 430,
+           "y2": 90,
+           "w": 6,
+           "c": "#4a463e"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 100,
+           "y": 232,
+           "t": "dur",
+           "z1": 20,
+           "c": "#1d1d22"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 240,
+           "y": 232,
+           "t": "git",
+           "z1": 20,
+           "c": "#1d1d22"
+          },
+          "f": {
+           "k": "yazi",
+           "x": 385,
+           "y": 232,
+           "t": "dur",
+           "z1": 20,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Takip ederken kişinin **önünde** yer bırak: koştuğu yere bakmak isteriz. Arkasında yer kalırsa “peşinden biri mi geliyor?” deriz. Bu da bir seçenektir, ama bilerek.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#cfe4f0"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9db36a"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 1.2,
+             "x": 150,
+             "y": 250,
+             "c": "#e07b00",
+             "adim": 1
+            },
+            "o": {
+             "k": "ok",
+             "x": 200,
+             "y": 160,
+             "x2": 330,
+             "y2": 160
+            }
+           },
+           "kam": [
+            240,
+            150,
+            1
+           ],
+           "w": 190,
+           "t": "önünde yer"
+          },
+          "b": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#cfe4f0"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9db36a"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 1.2,
+             "x": 400,
+             "y": 250,
+             "c": "#e07b00",
+             "adim": 1
+            }
+           },
+           "kam": [
+            240,
+            150,
+            1
+           ],
+           "w": 190,
+           "t": "arkasında ne var?"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fltakip",
+       "h": "Çocuğu kaçırma",
+       "b": "On üç saniye, tek plan. Kaydırıcıyla kamerayı çevir: çocuk **önünde boşluk** kalacak biçimde çerçevede olsun. Durabilir, geri dönebilir.",
+       "ex": "İyi kameraman çerçeveye değil, çerçevenin **dışına** bakar: bir gözü vizörde, öteki açık. Dönüşü çocuk dönmeden önce omzundan okur."
+      },
+      {
+       "t": "anlat",
+       "h": "Uçan binanın altında",
+       "beats": [
+        {
+         "b": "**Buster Keaton**, 1928. İki tonluk duvar üstüne devriliyor; açık pencerenin tam altında duruyor. Kamera **kıpırdamıyor** ve kesme yok. Neden? Kesseydi “hile” derdik.",
+         "g": "fil-keaton2"
+        },
+        {
+         "b": "Tek plan, seyirciye verilen bir sözdür: **bu gerçekten oldu**. Kamera hareketi, kesme ya da sabit duruş; üçü de bir şey vadeder. Hangisini seçtiğini bil.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 130,
+           "w": 190,
+           "h": 90,
+           "t": "kesme:\n“anlatıyorum”",
+           "c": "#dfe6f2",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 360,
+           "y": 130,
+           "w": 190,
+           "h": 90,
+           "t": "tek plan:\n“gözünle gör”",
+           "c": "#fff1cc",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Sebep mi, süs mü?",
+       "tur": [
+        {
+         "b": "Kız telefonda kötü haber alıyor, oturup kalıyor. Kamera ne yapsın?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.2,
+           "x": 240,
+           "y": 240,
+           "c": "#7a5a7a",
+           "kad": 1,
+           "yuz": "uzgun"
+          }
+         },
+         "o": [
+          "Çok yavaş yaklaşsın",
+          "Etrafında hızlı dönsün",
+          "Yandaki pencereye çevirsin"
+         ],
+         "ex": "O kadar yavaş ki seyirci **fark etmesin**, yalnız yüz büyüsün. Haber içine işliyor gibi olur.",
+         "no": [
+          "",
+          "Baş döner; ama onun başı mı, kameranın mı?",
+          "Asıl olay yüzde."
+         ]
+        },
+        {
+         "b": "Düğün videosu izliyorsun: kamera sürekli dönüyor, yaklaşıyor, yükseliyor. Neden **yoruluyorsun**?",
+         "a": {
+          "a": {
+           "k": "flkam",
+           "x": 240,
+           "y": 240,
+           "s": 1.6
+          }
+         },
+         "o": [
+          "Hareketlerin bir nedeni yok",
+          "Kamera ucuz",
+          "Müzik kısa"
+         ],
+         "ex": "Beyin her harekette “bir şey oldu” diye uyanır, bakar, bir şey bulamaz. On planın **dokuzu sabit** olsun; onuncusu konuşur.",
+         "no": [
+          "",
+          "Pahalısı da yorardı.",
+          "Müzik derdi örter."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Makas",
+   "desc": "Kurgu, görünmez çizgi, dikiş yeri ve hile.",
+   "lessons": [
+    {
      "id": "kurgu",
      "title": "Kesmek: asıl yazı masası",
      "tag": "Yap",
@@ -3349,13 +4248,1110 @@
        "ex": "Hareket yönü de bir akstır. Sağdan çıkan, bir sonraki planda **soldan** girer; ikisi de sağa koşmayı sürdürür. Tersi yapılırsa birbirlerine koşuyor sanılır."
       }
      ]
+    },
+    {
+     "id": "kesme",
+     "title": "Makasın yeri",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dikiş yeri",
+       "beats": [
+        {
+         "b": "Aynı hareketi iki uzaklıktan çektin: adam bardağı kaldırıyor. İlk plan **genel**, ikincisi **yakın**. İki çekimde hareket iki kez yapıldı. Birinden ötekine **nerede** geçersin?",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 1.1,
+             "x": 240,
+             "y": 240,
+             "c": "#5b6b8c"
+            },
+            "b": {
+             "k": "kutu",
+             "x": 290,
+             "y": 190,
+             "w": 18,
+             "h": 22,
+             "c": "#fff",
+             "t": ""
+            }
+           },
+           "kam": [
+            240,
+            145,
+            1
+           ],
+           "w": 190,
+           "t": "genel plan"
+          },
+          "b": {
+           "k": "ok",
+           "x": 226,
+           "y": 120,
+           "x2": 254,
+           "y2": 120
+          },
+          "c": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2.2,
+             "x": 240,
+             "y": 260,
+             "c": "#5b6b8c"
+            },
+            "b": {
+             "k": "kutu",
+             "x": 300,
+             "y": 150,
+             "w": 36,
+             "h": 44,
+             "c": "#fff",
+             "t": ""
+            }
+           },
+           "kam": [
+            250,
+            130,
+            1.2
+           ],
+           "w": 190,
+           "t": "yakın plan"
+          }
+         }
+        },
+        {
+         "b": "Göz hareketi izlerken kesmeyi görmez. O yüzden **hareketin ortasından** kes. İkinci planı da elin **aynı** yerde olduğu andan başlat; yoksa bardak iki kez kalkar ya da havada sıçrar.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 190,
+           "h": 90,
+           "w": 60,
+           "t": "başı"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 190,
+           "h": 130,
+           "w": 60,
+           "t": "ortası",
+           "c": "#4f9a5a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 350,
+           "y": 190,
+           "h": 60,
+           "w": 60,
+           "t": "sonu"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 240,
+           "y": 40,
+           "t": "kesme burada saklanır",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "flkesme",
+       "h": "Dikişi sakla",
+       "tur": [
+        {
+         "tip": "el",
+         "b": "İki kaydırıcı: genel plan **nerede bitsin**, yakın plan **nereden başlasın**? Adam bardağı bir kez, kesintisiz kaldırsın.",
+         "ex": "Çekerken hareketi iki planda da **baştan sona** yaptır: kesme yerini masada seçersin. Yalnız “gereken kadar” çekersen seçim hakkın kalmaz."
+        },
+        {
+         "tip": "ses",
+         "b": "Kadın odada düşünüyor; sonraki plan deniz kıyısı. **Deniz sesi** kesmeden önce mi, sonra mı başlasın? Oynatıp dinle.",
+         "ex": "Buna **J kesme** denir: kurgu ekranında alttaki ses, J harfinin kuyruğu gibi sola uzar. Tersi **L kesme**: eski ses yeni görüntüde sürer. İzlediğin her dizide dakikada birkaç tane var."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Makasın öteki işleri",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Aynı kişi, aynı açı, ortadan bir parça atılmış: görüntü **zıplar**. Godard 1960’ta bilerek yaptı. YouTube’da “ııı”ları atmanın adı da bu; artık kimse yadırgamıyor.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 1.5,
+             "x": 200,
+             "y": 250,
+             "c": "#5b6b8c"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190
+          },
+          "b": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 1.5,
+             "x": 270,
+             "y": 250,
+             "c": "#5b6b8c",
+             "yuz": "saskin"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190
+          }
+         },
+         "yeni": 1,
+         "t": "Sıçrama",
+         "i": "jump cut"
+        },
+        {
+         "b": "Havaya fırlatılan kemik, uzayda dönen gemi. Biçimi ya da hareketi **benzeyen** iki plan, araya milyon yıl da girse tek nefeste bağlanır.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#cfe4f0"
+            },
+            "a": {
+             "k": "daire",
+             "x": 240,
+             "y": 140,
+             "w": 60,
+             "c": "#e0a030"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "portakal"
+          },
+          "b": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#232c44"
+            },
+            "a": {
+             "k": "daire",
+             "x": 240,
+             "y": 140,
+             "w": 60,
+             "c": "#fff3c4"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "dolunay"
+          }
+         },
+         "yeni": 1,
+         "t": "Benzerle geç",
+         "i": "eşleşme kesmesi"
+        },
+        {
+         "b": "Konuşan yüzden ellere, saate, pencereye bir saniye geç. Altında konuşmayı kısaltır, hatayı **saklarsın**. Çekimde her yerden beş ara plan topla; kurguda dua edersin.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 80,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2.2,
+             "x": 240,
+             "y": 280,
+             "c": "#5b6b8c"
+            }
+           },
+           "kam": [
+            240,
+            130,
+            1
+           ],
+           "w": 135
+          },
+          "b": {
+           "k": "flkare",
+           "x": 240,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#e6d9c0"
+            },
+            "s": {
+             "k": "saat",
+             "x": 240,
+             "y": 140,
+             "s": 2
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 135
+          },
+          "c": {
+           "k": "flkare",
+           "x": 400,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2.2,
+             "x": 240,
+             "y": 280,
+             "c": "#5b6b8c",
+             "yuz": "mutlu"
+            }
+           },
+           "kam": [
+            240,
+            130,
+            1
+           ],
+           "w": 135
+          }
+         },
+         "yeni": 1,
+         "t": "Ara plan",
+         "i": "cankurtaran"
+        },
+        {
+         "b": "Plan kısaldıkça nabız yükselir. Bugünkü aksiyon filminde bir plan ortalama **iki üç saniye**; 1940’larda on saniyeydi. Kavga sahnesini say, sonra yemek sahnesini.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "1940’lar",
+           "d": "≈ 10 sn",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 40,
+           "w": 70,
+           "t": "bugün, aksiyon",
+           "d": "≈ 2–3 sn",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1,
+         "t": "Tempo",
+         "i": "nefes"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kaba, ince, bitti",
+       "beats": [
+        {
+         "b": "**Kaba kurgu**: bütün planları sıraya diz, hiçbir şeyi güzelleştirme. Film hep çok uzun ve kötüdür; **herkesinki** öyledir. Panik yok.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 280,
+           "h": 110,
+           "t": "KABA KURGU\n12 dakika",
+           "c": "#f2ddd8",
+           "z1": 26
+          }
+         }
+        },
+        {
+         "b": "**İnce kurgu**: her planın başından ve sonundan kırp. Sonra sesini kapatıp izle: anlaşılıyor mu? Sonra gözünü kapatıp dinle. Bir gün **bekle**, yeniden izle.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 220,
+           "h": 110,
+           "t": "İNCE KURGU\n4 dakika",
+           "c": "#fff1cc",
+           "z1": 26
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "En son renk, müzik, yazı. Müziği baştan koyarsan **kötü kurguyu** saklar; filmin müziksiz de ayakta durmalı.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 180,
+           "h": 110,
+           "t": "BİTTİ\n3 dakika",
+           "c": "#dcefdf",
+           "z1": 26
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kurgu masasında",
+       "tur": [
+        {
+         "b": "Röportajdaki adam harika bir cümle kuruyor ama ortasında **öksürüyor**. Öksürüğü attın, görüntü sıçradı. En temiz çare?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 240,
+           "y": 250,
+           "c": "#5b6b8c",
+           "yuz": "saskin"
+          }
+         },
+         "o": [
+          "O anda ellerini göster",
+          "Cümleyi tümüyle çıkar",
+          "Ekranı bir an karart"
+         ],
+         "ex": "Ses kesintisiz akar, görüntü o anda **başka yerde**dir. Belgesellerin yarısı böyle ayakta durur.",
+         "no": [
+          "",
+          "En iyi cümleydi.",
+          "Kararma “zaman geçti” der."
+         ]
+        },
+        {
+         "b": "Sahne bitti ama hangi planın atılacağına karar veremiyorsun. Kurgucular ne yapar?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 140,
+           "w": 100,
+           "h": 70,
+           "t": "A",
+           "c": "#dfe6f2",
+           "z1": 30
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 100,
+           "h": 70,
+           "t": "B",
+           "c": "#dfe6f2",
+           "z1": 30
+          },
+          "c": {
+           "k": "kutu",
+           "x": 370,
+           "y": 140,
+           "w": 100,
+           "h": 70,
+           "t": "C",
+           "c": "#dfe6f2",
+           "z1": 30
+          }
+         },
+         "o": [
+          "Birini çıkarıp dener",
+          "Çekimi en pahalı olanı tutar",
+          "Üçünü birden filmde bırakır"
+         ],
+         "ex": "Bir plan çıkınca hikâye **aksamıyorsa** o plan zaten yoktu. Buna acımadan “sevdiğini öldürmek” derler.",
+         "no": [
+          "",
+          "Seyirci faturayı görmez.",
+          "Kaba kurgu böyle kalır."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hile",
+     "title": "Gözü kandırmak",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kare kare",
+       "beats": [
+        {
+         "b": "Film saniyede **24** duran resimdir. Gözün bunları hareket sanır. O hâlde iki kare arasında sahneyi değiştirirsen, **olmayan** bir hareket yaratırsın.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 400,
+           "h": 90,
+           "t": "",
+           "c": "#23262d"
+          },
+          "k0": {
+           "k": "kutu",
+           "x": 80,
+           "y": 130,
+           "w": 52,
+           "h": 60,
+           "t": "",
+           "c": "#f3ece0"
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 144,
+           "y": 130,
+           "w": 52,
+           "h": 60,
+           "t": "",
+           "c": "#f3ece0"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 208,
+           "y": 130,
+           "w": 52,
+           "h": 60,
+           "t": "",
+           "c": "#f3ece0"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 272,
+           "y": 130,
+           "w": 52,
+           "h": 60,
+           "t": "",
+           "c": "#f3ece0"
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 336,
+           "y": 130,
+           "w": 52,
+           "h": 60,
+           "t": "",
+           "c": "#f3ece0"
+          },
+          "k5": {
+           "k": "kutu",
+           "x": 400,
+           "y": 130,
+           "w": 52,
+           "h": 60,
+           "t": "",
+           "c": "#f3ece0"
+          },
+          "d0": {
+           "k": "daire",
+           "x": 62,
+           "y": 156.0,
+           "w": 8,
+           "c": "#c8372d"
+          },
+          "d1": {
+           "k": "daire",
+           "x": 132,
+           "y": 148.0,
+           "w": 8,
+           "c": "#c8372d"
+          },
+          "d2": {
+           "k": "daire",
+           "x": 202,
+           "y": 140.0,
+           "w": 8,
+           "c": "#c8372d"
+          },
+          "d3": {
+           "k": "daire",
+           "x": 272,
+           "y": 140.0,
+           "w": 8,
+           "c": "#c8372d"
+          },
+          "d4": {
+           "k": "daire",
+           "x": 342,
+           "y": 148.0,
+           "w": 8,
+           "c": "#c8372d"
+          },
+          "d5": {
+           "k": "daire",
+           "x": 412,
+           "y": 156.0,
+           "w": 8,
+           "c": "#c8372d"
+          }
+         }
+        },
+        {
+         "b": "**King Kong**, 1933. Kırk beş santimlik bir kukla. Animatör her karede kolunu birkaç milimetre oynattı: bir saniye için 24 kez. Kürkünün titremesi parmak izleridir; seyirci **öfke** sandı.",
+         "g": "fil-kong"
+        },
+        {
+         "b": "Düşen bir şeyin sırrı aralıklardadır. Top tepede **neredeyse durur**, yere doğru hızlanır. Kareleri tepede sık, yerde seyrek dizersen ağırlığı olur. Eşit dizersen balon gibi süzülür.",
+         "a": {
+          "a0": {
+           "k": "daire",
+           "x": 120,
+           "y": 50,
+           "w": 13,
+           "c": "#4f9a5a"
+          },
+          "a1": {
+           "k": "daire",
+           "x": 120,
+           "y": 58,
+           "w": 13,
+           "c": "#4f9a5a"
+          },
+          "a2": {
+           "k": "daire",
+           "x": 120,
+           "y": 82,
+           "w": 13,
+           "c": "#4f9a5a"
+          },
+          "a3": {
+           "k": "daire",
+           "x": 120,
+           "y": 125,
+           "w": 13,
+           "c": "#4f9a5a"
+          },
+          "a4": {
+           "k": "daire",
+           "x": 120,
+           "y": 200,
+           "w": 13,
+           "c": "#4f9a5a"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 120,
+           "y": 240,
+           "t": "düşüyor",
+           "z1": 20,
+           "c": "#2f7d43"
+          },
+          "b0": {
+           "k": "daire",
+           "x": 350,
+           "y": 50,
+           "w": 13,
+           "c": "#c8553d"
+          },
+          "b1": {
+           "k": "daire",
+           "x": 350,
+           "y": 87,
+           "w": 13,
+           "c": "#c8553d"
+          },
+          "b2": {
+           "k": "daire",
+           "x": 350,
+           "y": 125,
+           "w": 13,
+           "c": "#c8553d"
+          },
+          "b3": {
+           "k": "daire",
+           "x": 350,
+           "y": 163,
+           "w": 13,
+           "c": "#c8553d"
+          },
+          "b4": {
+           "k": "daire",
+           "x": 350,
+           "y": 200,
+           "w": 13,
+           "c": "#c8553d"
+          },
+          "u": {
+           "k": "yazi",
+           "x": 350,
+           "y": 240,
+           "t": "süzülüyor",
+           "z1": 20,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "flstop",
+       "h": "Topa ağırlık ver",
+       "b": "Dokuz kare. Topu her karede sürükle: 1. karede tepede, **5. karede yerde**, 9. karede yine yukarıda. Aralıklara dikkat et.",
+       "ex": "Bütün çizgi filmlerin ilk alıştırması budur. Evde: telefonu bir yere **sabitle**, masaya bir düğme koy, on iki fotoğraf çek, her birinde biraz oynat. Ücretsiz bir “stop motion” uygulaması ekler."
+      },
+      {
+       "t": "anlat",
+       "h": "Hile çantası",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "**Yeşil perde.** Bilgisayar yeşil olan her yeri siler, yerine istediğini koyar. Neden yeşil? İnsan **teninden** en uzak renk. Yeşil tişört giyen sunucu gövdesiz kalır.",
+         "g": "fil-yesil",
+         "t": "Yeşil perde",
+         "i": "renk silme"
+        },
+        {
+         "b": "**Metropolis**, 1927: gökdelenler masa boyu maket. Kameranın önüne yarısı kazınmış eğik bir **ayna** kondu; oyuncular, aynada görünen maketin içinde yürüyormuş gibi oldu.",
+         "a": {
+          "a": {
+           "k": "flkam",
+           "x": 70,
+           "y": 170,
+           "s": 0.7
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 210,
+           "y": 90,
+           "x2": 280,
+           "y2": 180,
+           "w": 6,
+           "c": "#8fb6d8"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 300,
+           "y": 200,
+           "t": "ayna",
+           "z1": 16,
+           "c": "#1d1d22"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 245,
+           "y": 40,
+           "w": 110,
+           "h": 46,
+           "t": "maket",
+           "c": "#c9ced6",
+           "z1": 20
+          },
+          "e": {
+           "k": "kisi",
+           "s": 1.0,
+           "x": 420,
+           "y": 190,
+           "c": "#b5483a"
+          },
+          "f": {
+           "k": "ok",
+           "x": 100,
+           "y": 130,
+           "x2": 230,
+           "y2": 130,
+           "c": "#b85a00"
+          },
+          "g": {
+           "k": "ok",
+           "x": 245,
+           "y": 125,
+           "x2": 245,
+           "y2": 68,
+           "c": "#b85a00"
+          },
+          "h": {
+           "k": "ok",
+           "x": 265,
+           "y": 130,
+           "x2": 390,
+           "y2": 130,
+           "c": "#b85a00",
+           "dash": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Maket ve ayna",
+         "i": "üstten bakış"
+        },
+        {
+         "b": "Biri kameraya yakın, öteki uzakta: aynı boydaki iki insandan biri **cüce** görünür. Yüzüklerin Efendisi’nde masa bile iki parçaydı. Pisa Kulesi’ni iten turist aynı hileyi yapar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 2.5,
+           "x": 170,
+           "y": 256,
+           "c": "#5b6b8c"
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.0,
+           "x": 310,
+           "y": 222,
+           "c": "#b5483a"
+          }
+         },
+         "yeni": 1,
+         "t": "Zoraki perspektif",
+         "i": "uzaklık"
+        },
+        {
+         "b": "**Prens Ahmed**, 1926. Lotte Reiniger siyah kartondan kesilmiş kuklaları ışıklı camın üstünde kare kare oynattı: üç yıl, 250 bin kare. Ayakta kalan **ilk uzun çizgi film** bir kadının makasından çıktı.",
+         "g": "fil-reiniger",
+         "t": "Gölge",
+         "i": "makasla"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Durdur, değiştir, başlat",
+       "beats": [
+        {
+         "b": "**Méliès’in** hilesi hâlâ telefonunda. Kamera **sabit**; kaydı durdur, arkadaşın çerçeveden çıksın, başlat. Kurguda uç uca ekle: yok oldu. Işık ve eşya hiç kıpırdamamalı.",
+         "g": "fil-melies"
+        },
+        {
+         "b": "Dört öğrenci, bir sokak, tek telefon: biri şapkasını havaya atar, kesersin, **başka biri** yakalar. Hile görünmez olduğunda değil, **hikâyeye** yaradığında iyidir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#9a948a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 232,
+           "z": -6,
+           "h": 130,
+           "w": 90,
+           "c": "#c9a98a"
+          },
+          "b2": {
+           "k": "bina",
+           "x": 190,
+           "y": 232,
+           "z": -6,
+           "h": 100,
+           "w": 80,
+           "c": "#a9b6c4"
+          },
+          "b3": {
+           "k": "bina",
+           "x": 410,
+           "y": 232,
+           "z": -6,
+           "h": 150,
+           "w": 100,
+           "c": "#b9c4a4"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.38,
+           "x": 240,
+           "y": 246,
+           "c": "#e07b00",
+           "el": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 270,
+           "y": 96,
+           "w": 36,
+           "h": 14,
+           "t": "",
+           "c": "#3a3230"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Nasıl yaptılar?",
+       "tur": [
+        {
+         "b": "Filmde bir adam duvarda yürüyor, saçı ve ceketi **aşağı sarkmıyor**. En eski, en ucuz yol?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 140,
+           "s": 1.2,
+           "r": 90,
+           "c": "#5b6b8c"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 60,
+           "y": 145,
+           "w": 40,
+           "h": 290,
+           "t": "",
+           "c": "#a8794f"
+          }
+         },
+         "o": [
+          "Oda ve kamera birlikte yan yatık",
+          "Adamı iple asmak",
+          "Bilgisayarda boyamak"
+         ],
+         "ex": "Yere “duvar” gibi boyalı bir dekor kur, adamı düz yürüt, **kamerayı yan çevir**. 1951’de bütün bir oda döndürüldü: dansçı tavanda dans etti.",
+         "no": [
+          "",
+          "İp olsa saç sarkardı.",
+          "Oluyor, ama ucuz değil."
+         ]
+        },
+        {
+         "b": "Yeşil perde önünde çektiğin arkadaşının saç kenarında **yeşil hale** var. Asıl suçlu kim?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#3fae5a"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.7,
+           "x": 240,
+           "y": 262,
+           "c": "#b5483a",
+           "kad": 1,
+           "uzun": 1
+          }
+         },
+         "o": [
+          "Perdeden sıçrayan ışık",
+          "Saçının uzunluğu",
+          "Kameranın markası"
+         ],
+         "ex": "Kişiyi perdeden **iki metre** uzaklaştır, perdeyi ayrı aydınlat, arkasından bir ışık ver. Üçüncü dersteki arka ışık burada da işe yarar.",
+         "no": [
+          "",
+          "Uzun saç zor ama suç perdede.",
+          "Işık düzelince telefon da yapar."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
-   "id": "u2",
-   "title": "Bölüm 2: Duygu",
-   "desc": "Işık ve ses.",
+   "id": "u3",
+   "title": "Bölüm 3: Duygu",
+   "desc": "Işık, renk, ses ve eşya.",
    "lessons": [
     {
      "id": "isik",
@@ -3599,6 +5595,593 @@
        "a": 0,
        "sh": 1,
        "ex": "Gölgede ışık **yumuşak** ve her yandan gelir. Gölge yoksa göğüs hizasında tutulan beyaz karton göz çukurunu doldurur. Güneşe dönen kişi gözünü kısar."
+      }
+     ]
+    },
+    {
+     "id": "renk",
+     "title": "Rengin sesi",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Günün renkleri",
+       "beats": [
+        {
+         "b": "**Altın saat**: güneş ufka yakınken, doğuştan sonra ve batıştan önceki yaklaşık bir saat. Işık yandan, sıcak ve yumuşak. Büyük yapımlar bu bir saat için bütün gün **bekler**.",
+         "g": "fil-altin"
+        },
+        {
+         "b": "Işığın rengi derece ile ölçülür: **Kelvin**. Mum 1.900, ampul 2.700, öğle güneşi 5.500, bulutlu gök 6.500. Sayı büyüdükçe ışık **mavileşir**; kulağa ters gelir.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 75,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "1.900 K\nmum",
+           "c": "#ffb45a",
+           "z1": 18,
+           "tc": "#1d1514"
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 185,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "2.700 K\nampul",
+           "c": "#ffd79a",
+           "z1": 18,
+           "tc": "#1d1514"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 295,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "5.500 K\ngüneş",
+           "c": "#fffaf0",
+           "z1": 18,
+           "tc": "#1d1514"
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 405,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "6.500 K\nbulut",
+           "c": "#cfe0f5",
+           "z1": 18,
+           "tc": "#1d1514"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Gözün bunu düzeltir: beyaz kâğıt mumda da beyazdır. Kamera düzeltemez, sen söylersin: **beyaz ayarı**. Otomatikte bırakırsan plan ortasında renk **kayar**. Kilitle.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#f2c88a"
+            },
+            "k": {
+             "k": "kutu",
+             "x": 240,
+             "y": 140,
+             "w": 160,
+             "h": 110,
+             "t": "",
+             "c": "#ffe2b0"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "kilitlenmemiş"
+          },
+          "b": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#e9e6e0"
+            },
+            "k": {
+             "k": "kutu",
+             "x": 240,
+             "y": 140,
+             "w": 160,
+             "h": 110,
+             "t": "",
+             "c": "#ffffff"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "beyaz ayarı doğru"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç düğme",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Sıcak (turuncu): ev, anı, yaz, güven. Soğuk (mavi): gece, hastane, yalnızlık, gelecek. Aynı oda, iki **duygu**.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 150,
+           "y": 130,
+           "w": 60,
+           "c": "#e8944a"
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 130,
+           "w": 60,
+           "c": "#5a86b8"
+          }
+         },
+         "yeni": 1,
+         "t": "Isı",
+         "i": "turuncu ↔ mavi"
+        },
+        {
+         "b": "Rengin gücü. Yükselt: çocukluk, reklam, Hint filmi. Kıs: savaş, yoksulluk, **umutsuzluk**. Sıfır: siyah beyaz.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 110,
+           "y": 130,
+           "w": 46,
+           "c": "#e0301e"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 130,
+           "w": 46,
+           "c": "#b5685e"
+          },
+          "c": {
+           "k": "daire",
+           "x": 370,
+           "y": 130,
+           "w": 46,
+           "c": "#8a8a8a"
+          }
+         },
+         "yeni": 1,
+         "t": "Doygunluk",
+         "i": "canlı ↔ solgun"
+        },
+        {
+         "b": "Açık ile koyu arasındaki fark. Yükselt: gerilim, güç. Düşür: **sis**, rüya, eski fotoğraf.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 80,
+           "h": 120,
+           "t": "",
+           "c": "#111111"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 190,
+           "y": 130,
+           "w": 80,
+           "h": 120,
+           "t": "",
+           "c": "#ffffff"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 310,
+           "y": 130,
+           "w": 80,
+           "h": 120,
+           "t": "",
+           "c": "#8a8a86"
+          },
+          "d": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 80,
+           "h": 120,
+           "t": "",
+           "c": "#b4b4ae"
+          }
+         },
+         "yeni": 1,
+         "t": "Karşıtlık",
+         "i": "sert ↔ yumuşak"
+        }
+       ]
+      },
+      {
+       "t": "flrenk",
+       "h": "Aynı plan, üç film",
+       "a": {
+        "zf": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#b9cfdd"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 226,
+         "z": -8,
+         "c": "#a89a80"
+        },
+        "b1": {
+         "k": "bina",
+         "x": 80,
+         "y": 226,
+         "z": -6,
+         "h": 120,
+         "w": 90,
+         "c": "#c9a07a"
+        },
+        "b2": {
+         "k": "bina",
+         "x": 400,
+         "y": 226,
+         "z": -6,
+         "h": 140,
+         "w": 90,
+         "c": "#8fa3b8"
+        },
+        "t": {
+         "k": "agac",
+         "x": 310,
+         "y": 232,
+         "s": 1.2
+        },
+        "k": {
+         "k": "kisi",
+         "s": 1.4,
+         "x": 200,
+         "y": 246,
+         "c": "#b5483a",
+         "kad": 1,
+         "uzun": 1,
+         "yuz": "duz"
+        },
+        "e": {
+         "k": "kutu",
+         "x": 245,
+         "y": 190,
+         "w": 26,
+         "h": 26,
+         "t": "",
+         "c": "#e0b030",
+         "cc": "#8a6a1a"
+        }
+       },
+       "tur": [
+        {
+         "b": "**Anı.** Kadın yıllar sonra çocukluğunun sokağında. Sıcak, biraz solgun, yumuşak: eski bir fotoğraf gibi.",
+         "isi": [
+          0.35,
+          0.8
+         ],
+         "doy": [
+          0.4,
+          0.85
+         ],
+         "kon": [
+          0.6,
+          0.92
+         ],
+         "ad": "Eski fotoğraf",
+         "ip": "Anı **sıcaktır** ama canlı değildir; gölgeleri de sert değildir.",
+         "ex": "Anıları neden sarı hatırlarız? Eski renkli kâğıtlar yıllar içinde **sarardı**; sinema bunu dil yaptı."
+        },
+        {
+         "b": "**Gerilim.** Aynı sokak, bu kez biri onu izliyor. Soğuk, renksiz, sert.",
+         "isi": [
+          -0.9,
+          -0.4
+         ],
+         "doy": [
+          0.2,
+          0.7
+         ],
+         "kon": [
+          1.2,
+          1.6
+         ],
+         "ad": "Biri izliyor",
+         "ip": "Üç karar: **buz gibi**, rengi çekilmiş, gölgesi derin.",
+         "ex": "Kırmızı ceket solunca kadın sokağın içinde **kayboldu**. Bir şeyi saklamak istiyorsan rengini al."
+        },
+        {
+         "b": "**Reklam.** Aynı kadın, elinde sarı kutu: meyve suyu. Canlı, taze, hafif sıcak.",
+         "isi": [
+          0.05,
+          0.45
+         ],
+         "doy": [
+          1.3,
+          1.9
+         ],
+         "kon": [
+          1.02,
+          1.35
+         ],
+         "ad": "Al beni",
+         "ip": "Kutu **bağırmalı**: doygunluğu yükselt; ısı ve karşıtlık yalnız hafifçe.",
+         "ex": "Fazlası ucuz durur: ten turuncuya döner. Renkçiler önce **ten rengini** kilitler, kalanını onun çevresinde oynatır."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Palet, çekimden önce",
+       "beats": [
+        {
+         "b": "Renk masada değil **dolapta** başlar. Filmine üç renk seç: duvar, giysi, eşya onlardan olsun. Dördüncü renk çıktığında seyirci ona bakar.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 60,
+           "h": 100,
+           "t": "",
+           "c": "#3a5a6a"
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 160,
+           "y": 130,
+           "w": 60,
+           "h": 100,
+           "t": "",
+           "c": "#8a9a8a"
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 230,
+           "y": 130,
+           "w": 60,
+           "h": 100,
+           "t": "",
+           "c": "#d9cdb8"
+          },
+          "s": {
+           "k": "kutu",
+           "x": 380,
+           "y": 130,
+           "w": 60,
+           "h": 100,
+           "t": "",
+           "c": "#c8372d"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 380,
+           "y": 215,
+           "t": "bak!",
+           "z1": 20,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Gri bir şehirde **kırmızı mont** giyen çocuk: tek renk, bütün hikâye. Bir filmin afişine bak; büyük olasılıkla iki renk göreceksin ve ikisi çemberde **karşılıklıdır**: turuncu ile mavi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#8a8f94"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#6b6f74"
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 236,
+           "n": 12,
+           "w": 34,
+           "c": "#5a5f64"
+          },
+          "c": {
+           "k": "kisi",
+           "x": 240,
+           "y": 250,
+           "s": 1.0,
+           "c": "#c8372d",
+           "kad": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Renkle anlat",
+       "tur": [
+        {
+         "b": "Filmin başında mutlu bir aile, sonunda dağılmış. **Tek söz** söylemeden rengi nasıl kullanırsın?",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#e8c490"
+            },
+            "a": {
+             "k": "kisi",
+             "s": 1.2,
+             "x": 180,
+             "y": 250,
+             "c": "#b5483a"
+            },
+            "b": {
+             "k": "kisi",
+             "s": 1.2,
+             "x": 280,
+             "y": 250,
+             "c": "#4f8a6a",
+             "kad": 1
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "ilk dakika"
+          },
+          "b": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#9aa6b0"
+            },
+            "a": {
+             "k": "kisi",
+             "s": 1.2,
+             "x": 180,
+             "y": 250,
+             "c": "#7a6a68",
+             "yuz": "uzgun"
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "son dakika"
+          }
+         },
+         "o": [
+          "Isı ve doygunluk yavaşça düşer",
+          "Son sahneyi birden maviye boyarım",
+          "Her sahneye başka renk veririm"
+         ],
+         "ex": "Seyirci değişimi **görmez, hisseder**. Yarım saate yayılan bir solma, sözden iyi çalışır.",
+         "no": [
+          "",
+          "Göze batar: “şimdi üzül”.",
+          "O zaman renk hiçbir şey söylemez."
+         ]
+        },
+        {
+         "b": "Evde akşam çekiyorsun: pencereden mavi ışık, tavanda sarı ampul. Yüzün yarısı mavi, yarısı turuncu. **En basit** çözüm?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "w": {
+           "k": "kutu",
+           "x": 90,
+           "y": 110,
+           "w": 90,
+           "h": 110,
+           "t": "",
+           "c": "#8fb6e0"
+          },
+          "l": {
+           "k": "daire",
+           "x": 330,
+           "y": 50,
+           "w": 22,
+           "c": "#ffd257"
+          },
+          "k": {
+           "k": "kisi",
+           "s": 1.4,
+           "x": 230,
+           "y": 250,
+           "c": "#5b6b8c"
+          }
+         },
+         "o": [
+          "Perdeyi çek ya da ampulü söndür",
+          "Kurguda düzelt",
+          "İkisini de sonuna kadar aç"
+         ],
+         "ex": "İki ayrı renkte ışık **karışmaz**; kurguda da ayrılmaz. Tek kaynağa in. Bilerek yapılırsa güzeldir: iki ışık, iki dünya.",
+         "no": [
+          "",
+          "Birini düzeltince öteki bozulur.",
+          "İkisi de güçlenir, dert aynı."
+         ]
+        }
+       ]
       }
      ]
     },
@@ -4097,14 +6680,1274 @@
        ]
       }
      ]
+    },
+    {
+     "id": "mekan",
+     "title": "Çerçevedeki her şey konuşur",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Boş oda yoktur",
+       "beats": [
+        {
+         "b": "Seyirci kişiyi görmeden **odasını** okur. Yatak dağınık mı, duvarda kimin fotoğrafı var, tabakta kaç günlük yemek? Bir cümle söyletmeden bir hayat anlatırsın.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 125,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "y": {
+             "k": "kutu",
+             "x": 160,
+             "y": 206,
+             "w": 150,
+             "h": 40,
+             "t": "",
+             "c": "#8fa3b8"
+            },
+            "b": {
+             "k": "kutu",
+             "x": 300,
+             "y": 70,
+             "w": 60,
+             "h": 50,
+             "t": "",
+             "c": "#fff"
+            },
+            "s": {
+             "k": "saat",
+             "x": 380,
+             "y": 70,
+             "s": 0.7
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "düzenli, yalnız"
+          },
+          "b": {
+           "k": "flkare",
+           "x": 355,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "y": {
+             "k": "kutu",
+             "x": 160,
+             "y": 206,
+             "w": 150,
+             "h": 40,
+             "t": "",
+             "c": "#b5685e",
+             "r": 3
+            },
+            "a": {
+             "k": "belge",
+             "x": 270,
+             "y": 220,
+             "r": 20,
+             "t": ""
+            },
+            "c": {
+             "k": "belge",
+             "x": 330,
+             "y": 226,
+             "r": -14,
+             "t": ""
+            },
+            "d": {
+             "k": "kutu",
+             "x": 390,
+             "y": 210,
+             "w": 24,
+             "h": 30,
+             "t": "",
+             "c": "#4f8a6a",
+             "r": 70
+            },
+            "e": {
+             "k": "kutu",
+             "x": 300,
+             "y": 70,
+             "w": 60,
+             "h": 50,
+             "t": "",
+             "c": "#fff",
+             "r": 12
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 190,
+           "t": "dün gece bir şey oldu"
+          }
+         }
+        },
+        {
+         "b": "Eşyayı yerleştiren kişiye **sanat yönetmeni** denir. İşinin yarısı koymak, yarısı **kaldırmaktır**: modem, priz, marka yazısı, çekim ekibinin su şişesi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 190,
+           "w": 50,
+           "h": 20,
+           "t": "modem",
+           "c": "#fff",
+           "z1": 13
+          },
+          "b": {
+           "k": "carpi",
+           "x": 110,
+           "y": 190,
+           "w": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 240,
+           "y": 200,
+           "w": 22,
+           "h": 44,
+           "t": "",
+           "c": "#8fd0f0"
+          },
+          "d": {
+           "k": "carpi",
+           "x": 240,
+           "y": 200,
+           "w": 18
+          },
+          "e": {
+           "k": "kutu",
+           "x": 370,
+           "y": 190,
+           "w": 70,
+           "h": 30,
+           "t": "MARKA",
+           "c": "#e0301e",
+           "tc": "#fff",
+           "z1": 14
+          },
+          "f": {
+           "k": "carpi",
+           "x": 370,
+           "y": 190,
+           "w": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "1950’lerde bir akşam",
+       "a": {
+        "zf": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#d9cdb8"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 226,
+         "z": -8,
+         "c": "#9a7a52"
+        },
+        "pn": {
+         "k": "kutu",
+         "x": 70,
+         "y": 96,
+         "w": 80,
+         "h": 100,
+         "t": "",
+         "c": "#2a3350",
+         "cc": "#7a5a3a"
+        },
+        "rd": {
+         "k": "kutu",
+         "x": 170,
+         "y": 170,
+         "w": 66,
+         "h": 44,
+         "t": "((  ))",
+         "c": "#7a4a2a",
+         "tc": "#f0d8a8",
+         "z1": 18
+        },
+        "ms": {
+         "k": "kutu",
+         "x": 260,
+         "y": 206,
+         "w": 300,
+         "h": 12,
+         "t": "",
+         "c": "#6b4a2a"
+        },
+        "tl": {
+         "k": "kutu",
+         "x": 250,
+         "y": 190,
+         "w": 14,
+         "h": 26,
+         "t": "",
+         "c": "#15171c"
+        },
+        "lm": {
+         "k": "daire",
+         "x": 330,
+         "y": 40,
+         "w": 20,
+         "c": "#ffd257"
+        },
+        "pr": {
+         "k": "kutu",
+         "x": 440,
+         "y": 190,
+         "w": 26,
+         "h": 26,
+         "t": "• •",
+         "c": "#fff",
+         "z1": 13
+        },
+        "sa": {
+         "k": "saat",
+         "x": 250,
+         "y": 60,
+         "s": 0.75,
+         "n": 9
+        },
+        "gz": {
+         "k": "gazete",
+         "x": 340,
+         "y": 178,
+         "s": 0.42
+        },
+        "k": {
+         "k": "kisi",
+         "x": 400,
+         "y": 246,
+         "s": 1.25,
+         "c": "#5b5648",
+         "sapka": "fotr",
+         "biyik": 1
+        }
+       },
+       "yer": {
+        "tl": [
+         250,
+         190,
+         "masadaki siyah şey"
+        ],
+        "pn": [
+         70,
+         96,
+         "pencere"
+        ],
+        "rd": [
+         170,
+         170,
+         "radyo"
+        ],
+        "sa": [
+         250,
+         60,
+         "saat"
+        ],
+        "lm": [
+         330,
+         40,
+         "lamba"
+        ],
+        "gz": [
+         340,
+         178,
+         "gazete"
+        ],
+        "pr": [
+         440,
+         190,
+         "duvardaki priz"
+        ]
+       },
+       "d": [
+        {
+         "b": "Film 1955’te geçiyor. Masada **o yıllarda olamayacak** bir şey unutulmuş. Hangisi?",
+         "hedef": "tl",
+         "ok": "Bir **telefon**, hem de cep telefonu. Set fotoğrafçısı bunu yakalarsa ertesi gün internettesin.",
+         "yan": {
+          "rd": "Radyo tam dönemine uygun.",
+          "gz": "Gazete olur; tarihi doğruysa."
+         }
+        },
+        {
+         "b": "Adam “gece yarısını geçti” diyor. Hangi eşya onu **yalancı** çıkarıyor?",
+         "hedef": "sa",
+         "ok": "Saat dokuzu gösteriyor. Sette saatin **pilini çıkar**, her sahneye göre elle ayarla.",
+         "yan": {
+          "pn": "Pencere karanlık: gece olduğu doğru."
+         }
+        },
+        {
+         "b": "Seyircinin gözü adama değil **en parlak** noktaya gidiyor. Neyi kısmalısın?",
+         "hedef": "lm",
+         "ok": "Göz önce **ışığa** gider, sonra yüze, sonra harekete. Lambayı kıs ya da adamı onun altına oturt.",
+         "yan": {
+          "pr": "Küçük ve sönük; ama yine de önüne bir sandalye koy."
+         }
+        }
+       ],
+       "ex": "Oyuncu gelmeden önce kamerayı kur ve ekranın **dört köşesini** tek tek gez. Hataların çoğu ortada değil, kenarda durur."
+      },
+      {
+       "t": "anlat",
+       "h": "Bir kasaba kurmak",
+       "beats": [
+        {
+         "b": "1946. Bu ana cadde **yok**: “Şahane Hayat” filmi için bir çiftliğe kuruldu. Yetmiş beş dükkân cephesi, dikilen yirmi meşe. Arkaları boş; kapıdan girsen **tarlaya** çıkarsın.",
+         "g": "fil-dekor"
+        },
+        {
+         "b": "Sen de aynısını yaparsın, yalnız küçüğünü: kameranın gördüğü **iki metreyi** kur, gerisi dağınık kalsın. Önce kamerayı koy, sonra dekoru; tersi iki kat iş.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 330,
+           "y": 150,
+           "w": 150,
+           "h": 130,
+           "t": "kurulan\niki metre",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "b": {
+           "k": "flkam",
+           "x": 110,
+           "y": 240
+          },
+          "c": {
+           "k": "ok",
+           "x": 170,
+           "y": 150,
+           "x2": 240,
+           "y2": 150,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Giysi, saç, eşya",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "İlk göründüğü anda kim olduğunu söyler: ütülü mü, bol mu, üç gündür aynı mı? Karakter değişirken **giysisi de** değişsin; seyirci adını koyamaz ama hisseder.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 150,
+           "y": 246,
+           "c": "#33353d",
+           "ceket": 1
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 330,
+           "y": 246,
+           "c": "#8a7a5a",
+           "yuz": "uzgun"
+          }
+         },
+         "yeni": 1,
+         "t": "Giysi",
+         "i": "kim bu?"
+        },
+        {
+         "b": "İnce çizgili gömlek kamerada **titrer** (moiré). Bembeyaz patlar, simsiyah çukur olur. Düz, orta tonlu giydir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.88,
+           "x": 240,
+           "y": 250,
+           "c": "#e9e9ee"
+          },
+          "c0": {
+           "k": "cizgi",
+           "x": 222,
+           "y": 140,
+           "x2": 222,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          },
+          "c1": {
+           "k": "cizgi",
+           "x": 228,
+           "y": 140,
+           "x2": 228,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          },
+          "c2": {
+           "k": "cizgi",
+           "x": 234,
+           "y": 140,
+           "x2": 234,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          },
+          "c3": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 140,
+           "x2": 240,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          },
+          "c4": {
+           "k": "cizgi",
+           "x": 246,
+           "y": 140,
+           "x2": 246,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          },
+          "c5": {
+           "k": "cizgi",
+           "x": 252,
+           "y": 140,
+           "x2": 252,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          },
+          "c6": {
+           "k": "cizgi",
+           "x": 258,
+           "y": 140,
+           "x2": 258,
+           "y2": 186,
+           "w": 2,
+           "c": "#4a4e5a",
+           "z": 4
+          }
+         },
+         "yeni": 1,
+         "t": "Desen",
+         "i": "kameranın sevmediği"
+        },
+        {
+         "b": "**Yumurcak**, 1921. Aynı kumaştan kesilmiş gibi duran iki yamalı giysi: serseri ile çocuk. Baba oğul olduklarını **söylemeye gerek yok**; afişteki sarılma yetiyor.",
+         "g": "fil-chaplin",
+         "t": "İkisi bir",
+         "i": "kumaşla akrabalık"
+        },
+        {
+         "b": "Oyuncunun eline bir iş ver: çay karıştırsın, düğme diksin, çakmakla oynasın. Söylemediği şeyi **eli** söyler. Karıştırmayı bıraktığı an, sahnenin dönüm noktasıdır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 200,
+           "y": 246,
+           "c": "#7a5a7a",
+           "kad": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 290,
+           "y": 200,
+           "w": 30,
+           "h": 26,
+           "t": "",
+           "c": "#fff"
+          }
+         },
+         "yeni": 1,
+         "t": "Elde bir şey",
+         "i": "oyuncunun dostu"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Az parayla",
+       "tur": [
+        {
+         "b": "Hastane sahnesi lazım, hastane izin vermiyor. Üç eşyayla **seyirciyi inandır**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#dfeaf0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#b9c9d0"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 200,
+           "y": 200,
+           "w": 180,
+           "h": 36,
+           "t": "",
+           "c": "#fff"
+          }
+         },
+         "o": [
+          "Çarşaf, serum, bip sesi",
+          "Bina tabelası, asansör, kantin",
+          "On figüran, sedye, ambulans"
+         ],
+         "ex": "Yakın planda bir **parça** bütünün yerini tutar. Kalanını kulak ve hayal tamamlar.",
+         "no": [
+          "",
+          "Hepsi bütün hastane ister.",
+          "Bütçen bitti."
+         ]
+        },
+        {
+         "b": "Annenin salonunda çekiyorsun; duvar bembeyaz ve oyuncu ona **yapışık**. Görüntü nüfus fotoğrafı gibi. İlk hareketin?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f6f4ef"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 240,
+           "y": 250,
+           "c": "#5b6b8c"
+          }
+         },
+         "o": [
+          "Kişiyi duvardan uzaklaştır",
+          "Duvarı koyu renge boya",
+          "Daha pahalı bir kamera kirala"
+         ],
+         "ex": "Arkada **derinlik** olsun: açık bir kapı, bir lamba, koridor. Derinlik bedavadır.",
+         "no": [
+          "",
+          "İzin alırsan ikinci adım.",
+          "Duvar aynı duvar."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
-   "id": "u3",
-   "title": "Bölüm 3: Set",
-   "desc": "Senaryodan bitmiş sahneye.",
+   "id": "u4",
+   "title": "Bölüm 4: Kâğıttan sete",
+   "desc": "Hikâye, senaryo, oyuncu ve ekip.",
    "lessons": [
+    {
+     "id": "hikaye",
+     "title": "Ama… bu yüzden…",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ve sonra, ve sonra",
+       "beats": [
+        {
+         "b": "Çocuk bir masal anlatır: “Kalktı, **ve sonra** yemek yedi, **ve sonra** okula gitti.” Hiçbir şey ötekine bağlı değil. Sıkılırsın.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 110,
+           "h": 60,
+           "t": "kalktı",
+           "c": "#fff",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 60,
+           "t": "yedi",
+           "c": "#fff",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 110,
+           "h": 60,
+           "t": "gitti",
+           "c": "#fff",
+           "z1": 18
+          },
+          "d": {
+           "k": "yazi",
+           "x": 165,
+           "y": 90,
+           "t": "ve sonra",
+           "z1": 16,
+           "c": "#b5302a"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 315,
+           "y": 90,
+           "t": "ve sonra",
+           "z1": 16,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "Şimdi araya “**ama**” ve “**bu yüzden**” koy: “Kalktı, **ama** ayakkabısının teki yoktu; **bu yüzden** okula terlikle gitti; **ama** o gün fotoğraf çekilecekti.” Artık bir hikâye var.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 110,
+           "h": 60,
+           "t": "kalktı",
+           "c": "#dcefdf",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 60,
+           "t": "teki yok",
+           "c": "#f2ddd8",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 110,
+           "h": 60,
+           "t": "terlikle",
+           "c": "#dcefdf",
+           "z1": 18
+          },
+          "d": {
+           "k": "yazi",
+           "x": 165,
+           "y": 90,
+           "t": "ama",
+           "z1": 19,
+           "c": "#b5302a"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 315,
+           "y": 90,
+           "t": "bu yüzden",
+           "z1": 17,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Bağı kur",
+       "tur": [
+        {
+         "b": "Zehra babasının doğum gününe pasta yapıyor. **Ama…**",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.2,
+           "x": 170,
+           "y": 246,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 310,
+           "y": 196,
+           "w": 80,
+           "h": 36,
+           "t": "",
+           "c": "#f4e2c0"
+          }
+         },
+         "o": [
+          "pasta fırında yanıyor",
+          "sonra bulaşıkları yıkıyor",
+          "babası pastayı çok seviyor"
+         ],
+         "ex": "“Ama” **isteğin önüne** bir şey koyar. Öteki ikisi olur, ama hiçbir şeyi değiştirmez.",
+         "no": [
+          "",
+          "Bu “ve sonra”dır.",
+          "Bu bir bilgi, engel değil."
+         ]
+        },
+        {
+         "b": "Pasta yandı. **Bu yüzden…** (Zehra ne istediğini unutmadı.)",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.2,
+           "x": 170,
+           "y": 246,
+           "c": "#b5483a",
+           "kad": 1,
+           "yuz": "uzgun"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 310,
+           "y": 196,
+           "w": 80,
+           "h": 36,
+           "t": "",
+           "c": "#2a2320"
+          }
+         },
+         "o": [
+          "yanığı kremayla kapatır",
+          "ağlar, akşam olur, ışıklar söner",
+          "o sırada içeri bir kedi girer"
+         ],
+         "ex": "“Bu yüzden” karakterin **kendi hareketidir**. Yandıysa ne yapar? Cevap onun kim olduğunu anlatır.",
+         "no": [
+          "",
+          "Olay biter, hikâye durur.",
+          "Tesadüf; ilk sahnede olur, ortada olmaz."
+         ]
+        },
+        {
+         "b": "Son: babası pastayı kesiyor, içi kapkara. En iyi **son** hangisi?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.2,
+           "x": 170,
+           "y": 246,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.2,
+           "x": 330,
+           "y": 246,
+           "c": "#5b6b8c",
+           "biyik": 1
+          },
+          "c": {
+           "k": "kutu",
+           "x": 250,
+           "y": 196,
+           "w": 60,
+           "h": 30,
+           "t": "",
+           "c": "#2a2320"
+          }
+         },
+         "o": [
+          "Baba yer: “Annenle ilk pastamız gibi”",
+          "Baba kızıp odadan çıkar, film orada biter",
+          "Kapı çalar, komşu pastacı yeni pasta getirir"
+         ],
+         "ex": "İyi son hem **beklenmedik** hem kaçınılmazdır. Bir şey değişti: pasta aynı pasta, ama anlamı başka.",
+         "no": [
+          "",
+          "Karar var, dönüşüm yok.",
+          "Dışarıdan gelen kurtarıcı hikâyeyi çalar."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç dakikanın iskeleti",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "İlk **on saniye**: bir soru uyandır. Elinde balıkla otobüs bekleyen gelin. Kim, niye? Cevabı sonra.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#9a948a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 232,
+           "z": -6,
+           "h": 130,
+           "w": 90,
+           "c": "#c9a98a"
+          },
+          "b2": {
+           "k": "bina",
+           "x": 190,
+           "y": 232,
+           "z": -6,
+           "h": 100,
+           "w": 80,
+           "c": "#a9b6c4"
+          },
+          "b3": {
+           "k": "bina",
+           "x": 410,
+           "y": 232,
+           "z": -6,
+           "h": 150,
+           "w": 100,
+           "c": "#b9c4a4"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 290,
+           "y": 250,
+           "c": "#ffffff",
+           "kad": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 196,
+           "w": 44,
+           "h": 14,
+           "t": "",
+           "c": "#8fa3b8",
+           "r": 20
+          }
+         },
+         "yeni": 1,
+         "t": "Kanca",
+         "i": "0.00–0.10"
+        },
+        {
+         "b": "Ne istiyor? Otobüse binmek. Ne engelliyor? Şoför balığı almıyor. Bir istek, **bir** engel. Üç dakikaya iki dert sığmaz.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 170,
+           "h": 90,
+           "t": "istek",
+           "c": "#dcefdf",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 170,
+           "h": 90,
+           "t": "engel",
+           "c": "#f2ddd8",
+           "z1": 26
+          }
+         },
+         "yeni": 1,
+         "t": "İstek ve engel",
+         "i": "0.10–0.45"
+        },
+        {
+         "b": "İlk çare tutmaz; ikinci çare işi **büyütür**. Her denemede kaybedeceği şey artsın.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 50,
+           "w": 70,
+           "t": "1. deneme",
+           "d": "",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 95,
+           "w": 70,
+           "t": "2. deneme",
+           "d": "",
+           "c": "#e0a030"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "3. deneme",
+           "d": "",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1,
+         "t": "Zorlaşma",
+         "i": "0.45–2.15"
+        },
+        {
+         "b": "Geri dönülmez bir seçim. Sonra tek bir görüntü: her şeyi söyleyen, **hiçbir şeyi açıklamayan**. Kes.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#9a948a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 232,
+           "z": -6,
+           "h": 130,
+           "w": 90,
+           "c": "#c9a98a"
+          },
+          "b2": {
+           "k": "bina",
+           "x": 190,
+           "y": 232,
+           "z": -6,
+           "h": 100,
+           "w": 80,
+           "c": "#a9b6c4"
+          },
+          "b3": {
+           "k": "bina",
+           "x": 410,
+           "y": 232,
+           "z": -6,
+           "h": 150,
+           "w": 100,
+           "c": "#b9c4a4"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 230,
+           "y": 250,
+           "c": "#ffffff",
+           "kad": 1
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 300,
+           "y": 250,
+           "c": "#5b6b8c",
+           "sapka": "kasket"
+          }
+         },
+         "yeni": 1,
+         "t": "Karar ve son",
+         "i": "2.15–3.00"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Duvardaki tüfek",
+       "beats": [
+        {
+         "b": "Oyun yazarı **Çehov**: “İlk sahnede duvarda tüfek varsa, son sahnede patlamalı.” Tersi daha önemli: son sahnede patlayacaksa, ilk sahnede **duvarda görünsün**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 90,
+           "w": 150,
+           "h": 12,
+           "t": "",
+           "c": "#4a3220",
+           "r": -6
+          },
+          "b": {
+           "k": "kutu",
+           "x": 180,
+           "y": 100,
+           "w": 40,
+           "h": 20,
+           "t": "",
+           "c": "#6b4a2a",
+           "r": -6
+          }
+         }
+        },
+        {
+         "b": "Buna **ekmek ve biçmek** denir. Zehra’nın annesinin eski mutfak defterini ilk dakikada göstermiş miydin? Göstermediysen son cümle havada kalır. Senaryoyu **sondan başa** bir kez daha oku.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 140,
+           "w": 190,
+           "h": 90,
+           "t": "ekilen:\nannenin defteri",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "b": {
+           "k": "ok",
+           "x": 222,
+           "y": 140,
+           "x2": 262,
+           "y2": 140
+          },
+          "c": {
+           "k": "kutu",
+           "x": 365,
+           "y": 140,
+           "w": 190,
+           "h": 90,
+           "t": "biçilen:\nson cümle",
+           "c": "#fff1cc",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Balıklı gelinin hikâyesi karıştı. Neden sonuç bağını izleyerek sırala.",
+       "items": [
+        "Gelin, elinde balıkla otobüs bekliyor",
+        "Şoför “balık binemez” diyor",
+        "Balığı duvağının altına saklıyor",
+        "Balık otobüste çırpınıyor",
+        "Yolcular balığa su döküyor",
+        "Gelin göle varıp balığı bırakıyor"
+       ],
+       "ex": "Her halka bir öncekinin **çocuğu**. Birini çıkarınca zincir kopuyorsa hikâyen sağlam. Sekiz plan, söz yok, bir öğleden sonra."
+      }
+     ]
+    },
     {
      "id": "senaryo",
      "title": "Kâğıttan sete",
@@ -4769,6 +8612,1980 @@
         }
        ],
        "ex": "Hollywood’da da sıra aynı; yalnız ekip iki yüz kişi."
+      }
+     ]
+    },
+    {
+     "id": "oyuncu",
+     "title": "Oyuncuya ne söylersin?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "“Daha üzgün ol”",
+       "beats": [
+        {
+         "b": "Dene: şu an **daha üzgün ol**. Yapamadın; yüzünü buruşturdun. Oyuncu da öyle yapar. Duygu emirle gelmez, bir şey **yaparken** gelir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 150,
+           "y": 246,
+           "c": "#5b6b8c",
+           "yuz": "saskin"
+          },
+          "b": {
+           "k": "balon",
+           "x": 330,
+           "y": 84,
+           "t": "Daha üzgün ol!"
+          }
+         }
+        },
+        {
+         "b": "O yüzden sıfat değil **eylem** ver. “Üzgün ol” yerine “onu gitmekten **vazgeçir**”. “Sinirli ol” yerine “sesini yükseltmeden **korkut**”. Ne yapacağını bilen oyuncunun yüzü kendiliğinden çalışır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 110,
+           "w": 170,
+           "h": 64,
+           "t": "üzgün",
+           "c": "#f2ddd8",
+           "z1": 24
+          },
+          "b": {
+           "k": "carpi",
+           "x": 130,
+           "y": 110,
+           "w": 22
+          },
+          "c": {
+           "k": "kutu",
+           "x": 350,
+           "y": 110,
+           "w": 170,
+           "h": 64,
+           "t": "vazgeçir",
+           "c": "#dcefdf",
+           "z1": 24
+          },
+          "d": {
+           "k": "kutu",
+           "x": 130,
+           "y": 200,
+           "w": 170,
+           "h": 64,
+           "t": "sinirli",
+           "c": "#f2ddd8",
+           "z1": 24
+          },
+          "e": {
+           "k": "carpi",
+           "x": 130,
+           "y": 200,
+           "w": 22
+          },
+          "f": {
+           "k": "kutu",
+           "x": 350,
+           "y": 200,
+           "w": 170,
+           "h": 64,
+           "t": "korkut",
+           "c": "#dcefdf",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Oynanır mı?",
+       "b": "Yönetmenin söylediği söz oyuncunun **yapabileceği** bir şey mi, yoksa bir sıfat mı?",
+       "bins": [
+        {
+         "k": "o",
+         "n": "Oynanır"
+        },
+        {
+         "k": "s",
+         "n": "Sıfat"
+        }
+       ],
+       "items": [
+        {
+         "i": "🚪",
+         "t": "“Onu kapıya kadar yürüt ama gitmesine izin verme”",
+         "a": "o",
+         "ex": "Bedenine iş verdin; gerilim kendi geldi.",
+         "no": "Ne yapacağını biliyor mu?"
+        },
+        {
+         "i": "😔",
+         "t": "“Biraz daha melankolik”",
+         "a": "s",
+         "ex": "Sonuç istedin, yolunu söylemedin.",
+         "no": "Melankoliyi nasıl yaparsın?"
+        },
+        {
+         "i": "🤫",
+         "t": "“Yan odada bebek uyuyor, uyandırma”",
+         "a": "o",
+         "ex": "**Durum** verdin: ses, adım, bakış hepsi değişir.",
+         "no": "Bedende bir şey değişti mi?"
+        },
+        {
+         "i": "⚡",
+         "t": "“Bu sahnede enerji eksik”",
+         "a": "s",
+         "ex": "Doğru olabilir ama işe yaramaz. “Otobüsün iki dakika sonra” de.",
+         "no": "Enerji nereye konur?"
+        },
+        {
+         "i": "🧥",
+         "t": "“Ceketini ver ama aldığını belli etme”",
+         "a": "o",
+         "ex": "El başka, göz başka şey söylüyor: işte **alt metin**.",
+         "no": "İki ayrı eylem var mı?"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Söylenen ve kastedilen",
+       "beats": [
+        {
+         "b": "“Çay koyayım mı?” Bu cümle “gitme” olabilir, “özür dilerim” olabilir, “konuyu değiştir” olabilir. Asıl anlama **alt metin** denir. Oyuncuya cümleyi değil, altındakini söyle.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 130,
+           "y": 246,
+           "c": "#7a5a7a",
+           "kad": 1
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 350,
+           "y": 246,
+           "c": "#5b6b8c"
+          },
+          "c": {
+           "k": "balon",
+           "x": 170,
+           "y": 54,
+           "t": "Çay koyayım mı?"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "(gitme)",
+           "z1": 22,
+           "c": "#b5302a"
+          }
+         }
+        },
+        {
+         "b": "İyi oyunun yarısı **dinlemektir**. Konuşanı değil, dinleyeni çek: haber onun yüzünde olur. Kurguda en çok işine yarayacak planlar bunlar.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 240,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2.3,
+             "x": 240,
+             "y": 280,
+             "c": "#7a5a7a",
+             "kad": 1,
+             "yuz": "saskin"
+            }
+           },
+           "kam": [
+            240,
+            130,
+            1
+           ],
+           "w": 300,
+           "t": "dinleyen"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "sohbet",
+       "h": "İlk provan",
+       "kisi": "Deniz",
+       "ne": "ilk kez kamera önünde; elleri titriyor",
+       "d": [
+        {
+         "m": [
+          "“Repliği ezberledim ama kamera açılınca her şeyi unutuyorum.”"
+         ],
+         "o": [
+          [
+           "Çayı doldururken söyle, gözün bardakta olsun",
+           "Elinin işi olunca sesi düzeldi. “Aa, oldu!”"
+          ],
+          [
+           "Rahat ol, doğal davran",
+           "“Rahat ol” denince herkes gerilir. Bir tekrar daha gitti."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "“Peki burada ona kızgın mıyım?”"
+         ],
+         "o": [
+          [
+           "Kızgınsın ama bugün onun doğum günü",
+           "Kaşları çatıldı, sonra gülümsedi. **İki şey** aynı anda. İşte sahne."
+          ],
+          [
+           "Evet, çok kızgın oyna",
+           "Bağırdı. Fazlaydı; o da biliyordu."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Üçüncü tekrar iyiydi. Deniz sana bakıyor: “Nasıldı?”"
+         ],
+         "o": [
+          [
+           "Bardağı masaya bırakışın harikaydı. Bir de daha yavaş dene",
+           "Neyin çalıştığını duydu, korkusu azaldı. Dördüncü tekrar **filme** girdi."
+          ],
+          [
+           "Olmadı, baştan",
+           "Omuzları düştü. Neyin olmadığını sormaya çekindi."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Amatörle çalışmak",
+       "beats": [
+        {
+         "b": "Annen, komşu, arkadaşın harika oynayabilir. Sırrı: **kendini** oynat. Balıkçıya balıkçı de. Kâğıttaki cümleyi değil, kendi ağzıyla söylemesini iste.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 170,
+           "y": 246,
+           "c": "#4a6a8a",
+           "sapka": "kasket",
+           "biyik": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 290,
+           "y": 220,
+           "w": 80,
+           "h": 30,
+           "t": "",
+           "c": "#8fa3b8"
+          }
+         }
+        },
+        {
+         "b": "Provayı da kaydet: en doğalı çoğu kez “**daha başlamadık**” sanılan tekrardır. Beş tekrardan sonra dur, ara ver. Ve teşekkür et; bir öğleden sonrasını sana verdi.",
+         "a": {
+          "a": {
+           "k": "fltahta",
+           "x": 240,
+           "y": 140,
+           "s": 1.5,
+           "t": "SAHNE 3"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Yönetmen koltuğu",
+       "tur": [
+        {
+         "b": "Oyuncun repliği hep aynı tonda, ezber gibi söylüyor. **En hızlı** ilaç?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.4,
+           "x": 240,
+           "y": 246,
+           "c": "#4f8a6a"
+          }
+         },
+         "o": [
+          "Fısıldayarak, sonra koşarken söylet",
+          "Daha yavaş okusun",
+          "Repliği kâğıttan okusun"
+         ],
+         "ex": "Ezber bir **şarkıdır**; ritmini bozunca anlamı geri gelir. Sonra normal söylet, artık yeni.",
+         "no": [
+          "",
+          "Aynı şarkı, ağır çekim.",
+          "Gözü kâğıtta kalır."
+         ]
+        },
+        {
+         "b": "Oyuncun gerçekten ağladı, ama kamera **çekmiyordu**. Ne yaparsın?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.3,
+           "x": 170,
+           "y": 246,
+           "c": "#7a5a7a",
+           "kad": 1,
+           "yuz": "uzgun"
+          },
+          "b": {
+           "k": "flkam",
+           "x": 360,
+           "y": 240
+          }
+         },
+         "o": [
+          "Teşekkür ederim, bir daha istemem",
+          "“Aynısını tekrar yap” derim",
+          "Gözüne soğan sürerim"
+         ],
+         "ex": "Aynısı gelmez. Başka bir **eylemle** başka bir yere git; belki ağlamamaya çalışırken daha iyi olur. Seyirci tutulan gözyaşına **daha çok** üzülür.",
+         "no": [
+          "",
+          "Taklit gelir.",
+          "Kırmızı göz gelir, sahne gelmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ekip",
+     "title": "Jenerikte kim ne yapar?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Neden iki yüz ad akıyor?",
+       "beats": [
+        {
+         "b": "Bir uzun filmde yüz ile bin arasında kişi çalışır. Ama işler **dört** soruya iner: ne anlatıyoruz, nasıl görünüyor, nasıl duyuluyor, **kim saatinde getiriyor**?",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 75,
+           "y": 130,
+           "w": 102,
+           "h": 70,
+           "t": "hikâye",
+           "c": "#dcefdf",
+           "z1": 17
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 185,
+           "y": 130,
+           "w": 102,
+           "h": 70,
+           "t": "görüntü",
+           "c": "#dfe6f2",
+           "z1": 17
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 295,
+           "y": 130,
+           "w": 102,
+           "h": 70,
+           "t": "ses",
+           "c": "#fff1cc",
+           "z1": 17
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 405,
+           "y": 130,
+           "w": 102,
+           "h": 70,
+           "t": "düzen",
+           "c": "#f2ddd8",
+           "z1": 17
+          }
+         }
+        },
+        {
+         "b": "Dört kişilik öğrenci ekibinde herkes üç şapka takar. Tek kural: **aynı anda** iki şapka takma. Yönetmen kamerayı tutarken oyuncuyu göremez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#9a948a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 232,
+           "z": -6,
+           "h": 130,
+           "w": 90,
+           "c": "#c9a98a"
+          },
+          "b2": {
+           "k": "bina",
+           "x": 190,
+           "y": 232,
+           "z": -6,
+           "h": 100,
+           "w": 80,
+           "c": "#a9b6c4"
+          },
+          "b3": {
+           "k": "bina",
+           "x": 410,
+           "y": 232,
+           "z": -6,
+           "h": 150,
+           "w": 100,
+           "c": "#b9c4a4"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 130,
+           "y": 250,
+           "c": "#b5483a"
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 210,
+           "y": 250,
+           "c": "#5b6b8c",
+           "kad": 1
+          },
+          "c": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 290,
+           "y": 250,
+           "c": "#4f8a6a"
+          },
+          "d": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 370,
+           "y": 250,
+           "c": "#c9a24a",
+           "kad": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Kime sorarsın?",
+       "b": "Sette bir dert çıktı. **Kimin** işi?",
+       "bins": [
+        {
+         "k": "y",
+         "n": "Yönetmen yardımcısı"
+        },
+        {
+         "k": "g",
+         "n": "Görüntü yönetmeni"
+        },
+        {
+         "k": "s",
+         "n": "Sesçi"
+        },
+        {
+         "k": "d",
+         "n": "Devamlılık"
+        }
+       ],
+       "items": [
+        {
+         "i": "⏰",
+         "t": "Saat 14 oldu, daha beş plan var",
+         "a": "y",
+         "ex": "Günün planını yapar, saati tutar, sessizlik ister: “**Kayıt!**”",
+         "no": "Saatin sahibi kim?"
+        },
+        {
+         "i": "🌤️",
+         "t": "Bulut geldi, yüz karardı",
+         "a": "g",
+         "ex": "Kamerayı, merceği ve **ışığı** o seçer. Kamerayı bizzat tutan kişi çoğu kez kameramandır.",
+         "no": "Işık kimin?"
+        },
+        {
+         "i": "🥛",
+         "t": "Bardak dolu muydu, yarım mıydı?",
+         "a": "d",
+         "ex": "Her tekrarın fotoğrafını çeker, **hangi elde** olduğunu yazar.",
+         "no": "Kimin defteri var?"
+        },
+        {
+         "i": "✈️",
+         "t": "Uçak geçiyor",
+         "a": "s",
+         "ex": "Kulaklığı takan tek kişi. O “bekle” derse yönetmen de **bekler**.",
+         "no": "Kim duydu?"
+        },
+        {
+         "i": "🔊",
+         "t": "Buzdolabı uğulduyor",
+         "a": "s",
+         "ex": "Fişi çeker. Unutmamak için **araba anahtarını** içine koyar: anahtarsız eve gidemezsin.",
+         "no": "Uğultuyu kim ayıklar?"
+        },
+        {
+         "i": "📋",
+         "t": "Figüranlar nerede, öğle yemeği kaçta?",
+         "a": "y",
+         "ex": "Çağrı kâğıdını (call sheet) akşamdan herkese yollar.",
+         "no": "Kâğıdı kim yazar?"
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Çekim günü, 09.00",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "09.10",
+         "b": "Park. Oyuncun yolda, güneş güzel, ekip hazır. Bekçi geldi: “**İzin** var mı?”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9db36a"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 130,
+           "y": 246,
+           "c": "#e07b00",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 340,
+           "y": 246,
+           "c": "#4a5a7a",
+           "sapka": "kasket",
+           "t": "bekçi"
+          }
+         },
+         "o": [
+          [
+           "Belediyeden aldığım kâğıdı gösteririm",
+           "“Kolay gelsin.” Bir hafta önce yarım saatini almıştı. Büyükşehirlerde bunun için **film ofisi** birimi var."
+          ],
+          [
+           "“Beş dakika sürmez abi” derim",
+           "Yirmi dakika tartıştınız, sokağın öbür ucuna gönderildiniz. Işık gitti."
+          ]
+         ]
+        },
+        {
+         "z": "11.30",
+         "b": "Yağmur. Dış sahnenin yarısı çekildi. Ekip sana bakıyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#8f9aa6"
+          },
+          "b": null
+         },
+         "o": [
+          [
+           "İç sahneye geçeriz; planım hazırdı",
+           "Yedek iç sahneye **yağmur planı** denir. Gün kurtuldu."
+          ],
+          [
+           "Bekleriz, belki durur",
+           "İki saat sonra durdu, asfalt ıslaktı: önceki planlarla tutmadı."
+          ]
+         ]
+        },
+        {
+         "z": "16.45",
+         "b": "Son plan. Işık yirmi dakika sonra bitecek. Ya **bir** zor planı on kez deneyeceksin ya da **üç** basit planı birer kez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f2c08a"
+          }
+         },
+         "o": [
+          [
+           "Üç basit plan",
+           "Kurguda sahne kapandı. Zor plan başka filme kaldı.",
+           "son",
+           "Bitmiş bir film"
+          ],
+          [
+           "Zor plan",
+           "Dokuzuncuda oldu! Ama sahneyi bağlayan geneli çekmedin; kurguda **kullanamadın**.",
+           "son",
+           "Güzel ama yalnız bir plan"
+          ]
+         ]
+        }
+       ],
+       "ex": "Yönetmenlik, gün boyu “hangisinden **vazgeçerim**?” sorusuna cevap vermektir.",
+       "kim": "bir öğrenci filminin yönetmeni"
+      },
+      {
+       "t": "anlat",
+       "h": "Sette görgü",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Uzun sopalı mikrofonu tutan **boom’cu**: kolları saatlerce havada, mikrofonu çerçevenin bir karış üstünde, gölgesi yok. Setin en az fark edilen, en çok gereken kişisi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 110,
+           "y": 246,
+           "c": "#33353d",
+           "el": 1
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 146,
+           "y": 110,
+           "x2": 310,
+           "y2": 50,
+           "w": 5,
+           "c": "#23262d"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 322,
+           "y": 46,
+           "w": 40,
+           "h": 16,
+           "t": "",
+           "c": "#5a5e68"
+          },
+          "d": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 330,
+           "y": 246,
+           "c": "#7a5a7a",
+           "kad": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Sopadaki kulak",
+         "i": "ses"
+        },
+        {
+         "b": "Yolda çekim izin ve gözcü ister. Kablo yere **bantlanır**. Yüksek yer, su, ateş, araç, silah gibi görünen her şey: profesyonel yoksa **yazma**. Hiçbir plan bir kişiye değmez.",
+         "a": {
+          "a": {
+           "k": "srlevha",
+           "x": 240,
+           "y": 110,
+           "tip": "tehlike",
+           "sm": "!",
+           "bo": 64
+          }
+         },
+         "yeni": 1,
+         "t": "Güvenlik",
+         "i": "birinci iş"
+        },
+        {
+         "b": "Bütçenin en iyi harcanan parası. Aç ekip saat üçte susar. Dostlarına para veremiyorsan **sıcak yemek** ver, adlarını doğru yaz.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 190,
+           "w": 70,
+           "h": 26,
+           "t": "",
+           "c": "#d9a45a"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 190,
+           "w": 70,
+           "h": 26,
+           "t": "",
+           "c": "#d9a45a"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 330,
+           "y": 190,
+           "w": 70,
+           "h": 26,
+           "t": "",
+           "c": "#d9a45a"
+          }
+         },
+         "yeni": 1,
+         "t": "Yemek",
+         "i": "altın kural"
+        },
+        {
+         "b": "Gün bitince kartı **iki yere** kopyala, sonra sil. Üçüncü kopya başka evde dursun. Çekilmiş ama kaybolmuş film, çekilmemişten acıdır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 140,
+           "w": 90,
+           "h": 80,
+           "t": "1",
+           "c": "#dfe6f2",
+           "z1": 36
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 90,
+           "h": 80,
+           "t": "2",
+           "c": "#dfe6f2",
+           "z1": 36
+          },
+          "c": {
+           "k": "kutu",
+           "x": 370,
+           "y": 140,
+           "w": 90,
+           "h": 80,
+           "t": "3",
+           "c": "#dcefdf",
+           "z1": 36
+          }
+         },
+         "yeni": 1,
+         "t": "Yedek",
+         "i": "üç kopya"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hesap",
+       "tur": [
+        {
+         "b": "Üç dakikalık filmin için on plan yazdın. Bir plan kurulum ve tekrarlarla ortalama **yirmi dakika**. Gün kaçta başlar, kaçta biter?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "10 × 20 dk = ?",
+           "z1": 40,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "09.00–14.00",
+          "09.00–10.00",
+          "09.00–12.20, tam vaktinde"
+         ],
+         "ex": "Hesap 3 saat 20 dakika; üstüne yemek, taşınma ve **bir aksilik** koy. Hep yarısı kadar daha sürer.",
+         "no": [
+          "",
+          "Bu, tek planın kurulumu.",
+          "Tuvalete bile kimse gitmedi demektir."
+         ]
+        },
+        {
+         "b": "Filmde sokaktaki bir yabancının yüzü **yakından, uzun** göründü. Gösterimden önce ne yaparsın?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#9a948a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 232,
+           "z": -6,
+           "h": 130,
+           "w": 90,
+           "c": "#c9a98a"
+          },
+          "b2": {
+           "k": "bina",
+           "x": 190,
+           "y": 232,
+           "z": -6,
+           "h": 100,
+           "w": 80,
+           "c": "#a9b6c4"
+          },
+          "b3": {
+           "k": "bina",
+           "x": 410,
+           "y": 232,
+           "z": -6,
+           "h": 150,
+           "w": 100,
+           "c": "#b9c4a4"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.5,
+           "x": 240,
+           "y": 250,
+           "c": "#7a6a5a",
+           "yuz": "duz"
+          }
+         },
+         "o": [
+          "İzin alırım ya da atarım",
+          "Hiçbir şey; sokak herkesindir",
+          "Adını öğrenip jeneriğe yazarım"
+         ],
+         "ex": "Kalabalığın parçası başka, **kişiyi seçip** göstermek başka. Tek sayfalık izin kâğıdı (muvafakatname) çantanda dursun.",
+         "no": [
+          "",
+          "Kişinin görüntüsü onun hakkıdır.",
+          "Adını izinsiz yazmak ikinci hatadır."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Bölüm 5: Kendi filmin",
+   "desc": "Belgesel, Yeşilçam, son sahne ve seyirci.",
+   "lessons": [
+    {
+     "id": "belgesel",
+     "title": "Gerçek insanla film",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kurmaca değil, ama kurgu",
+       "beats": [
+        {
+         "b": "**Kuzeyli Nanook**, 1922: ilk ünlü belgesel. İnuit avcı yönetmenin isteğiyle **eski usul** zıpkınla avlandı; oysa tüfeği vardı. İglonun yarısı ışık girsin diye açık yapıldı. Gerçek mi? Tartışma yüz yıldır sürüyor.",
+         "g": "fil-nanook"
+        },
+        {
+         "b": "Kamera koyduğun an seçim başlar: neyi çektin, neyi **attın**, hangi müziği koydun. Belgeselci yalan söylemediğini değil, **nereden baktığını** açık eder.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 320,
+           "h": 90,
+           "t": "seçmek = söylemek",
+           "c": "#fff1cc",
+           "z1": 28
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "En kolay başlangıç: tanıdığın birinin **işi**. Ayakkabı tamircisi, annenin turşusu, son okey masası. Elleri, sesi, bir derdi var. Beş dakika yeter.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 170,
+           "y": 246,
+           "c": "#6a5a4a",
+           "onluk": 1
+          },
+          "b": {
+           "k": "kutu",
+           "x": 290,
+           "y": 200,
+           "w": 90,
+           "h": 24,
+           "t": "",
+           "c": "#7a4a2a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Röportaj kurulumu",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Kişi rahat, ses temiz, göz **canlı** olsun. Beş dakikalık kurulum bütün filmi değiştirir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 330,
+           "y": 246,
+           "c": "#6a5a4a"
+          },
+          "b": {
+           "k": "flkam",
+           "x": 130,
+           "y": 240
+          }
+         }
+        },
+        {
+         "b": "Buzdolabı, yol, klima yok. Arkasında **işiyle ilgili** bir derinlik: tezgâh, raf. Pencere yanda.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "w": {
+           "k": "kutu",
+           "x": 70,
+           "y": 110,
+           "w": 80,
+           "h": 100,
+           "t": "",
+           "c": "#a9cfe6"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 280,
+           "y": 246,
+           "c": "#6a5a4a"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 420,
+           "y": 120,
+           "w": 80,
+           "h": 90,
+           "t": "",
+           "c": "#8a6a4a"
+          }
+         },
+         "yeni": 1,
+         "t": "Yer"
+        },
+        {
+         "b": "Merceğe değil **sana** baksın. Sen kameranın hemen yanında, göz hizasında otur. Çerçevede baktığı yönde boşluk bırak.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 240,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2,
+             "x": 170,
+             "y": 280,
+             "c": "#6a5a4a"
+            },
+            "o": {
+             "k": "ok",
+             "x": 260,
+             "y": 110,
+             "x2": 360,
+             "y2": 110
+            }
+           },
+           "kam": [
+            240,
+            140,
+            1
+           ],
+           "w": 300,
+           "t": "bana bakıyor"
+          }
+         },
+         "yeni": 1,
+         "t": "Bakış"
+        },
+        {
+         "b": "İkinci telefon göğüs cebinde ya da masada, bir karış ötede. **El çırp**. Otuz saniye oda sesi al.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.88,
+           "x": 240,
+           "y": 250,
+           "c": "#6a5a4a"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 256,
+           "y": 172,
+           "w": 12,
+           "h": 20,
+           "t": "",
+           "c": "#23262d",
+           "z": 4
+          }
+         },
+         "yeni": 1,
+         "t": "Mikrofon"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "sohbet",
+       "h": "Kunduracı Yusuf Usta ile",
+       "kisi": "Yusuf Usta",
+       "ne": "elli yıldır aynı dükkânda; az konuşur",
+       "d": [
+        {
+         "m": [
+          "Kamera açık. Usta sana bakıyor. İlk sorun?"
+         ],
+         "o": [
+          [
+           "İlk diktiğiniz ayakkabıyı anlatır mısınız?",
+           "“On iki yaşındaydım, ağabeyimin düğünüydü…” Dört dakika hiç kesmedin."
+          ],
+          [
+           "Bu işi seviyor musunuz?",
+           "“Severim.” Sustu. “Evet–hayır” sorusu **evet–hayır** getirir."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Usta anlatırken durdu, tezgâha baktı. Üç saniye oldu."
+         ],
+         "o": [
+          [
+           "Susarım, beklerim",
+           "“…Oğlum istemedi bu işi.” Filmin cümlesi **sessizlikten** çıktı."
+          ],
+          [
+           "Hemen yeni soru sorarım: Günde kaç çift?",
+           "“Üç beş.” O bakışın ne olduğunu hiç öğrenemedin."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Bitti. Usta: “Oğlanı anlattığım yeri koyma, olur mu?”"
+         ],
+         "o": [
+          [
+           "Olur; istersen filmi önce size izletirim",
+           "İzledi. “Koy,” dedi, “doğru olmuş.” Söz vermeseydin **kapı** kapanırdı."
+          ],
+          [
+           "En iyi yer orasıydı ama…",
+           "Haklısın, en iyisiydi. Ama o film artık **senin** değil, ondan alınmış bir film olurdu."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üstüne ne koyarsın?",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "**Eller, yüz, ikisi birlikte, omuz üstünden, uzaktan.** Hangi işi çekersen çek bu beşini al. Kurguda konuşmanın üstünü bunlarla örtersin.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 60,
+           "y": 130,
+           "w": 82,
+           "h": 60,
+           "t": "eller",
+           "c": "#dfe6f2",
+           "z1": 15
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 150,
+           "y": 130,
+           "w": 82,
+           "h": 60,
+           "t": "yüz",
+           "c": "#dfe6f2",
+           "z1": 15
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 82,
+           "h": 60,
+           "t": "ikisi",
+           "c": "#dfe6f2",
+           "z1": 15
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 330,
+           "y": 130,
+           "w": 82,
+           "h": 60,
+           "t": "omuz",
+           "c": "#dfe6f2",
+           "z1": 15
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 420,
+           "y": 130,
+           "w": 82,
+           "h": 60,
+           "t": "uzak",
+           "c": "#dfe6f2",
+           "z1": 15
+          }
+         },
+         "yeni": 1,
+         "t": "Bir işi beş plan",
+         "i": "5 plan"
+        },
+        {
+         "b": "Usta cevaba soruyla başlasın: “İlk diktiğim ayakkabı…” Böylece senin sesini **atarsın**, film onun olur. Çekimden önce rica et.",
+         "a": {
+          "a": {
+           "k": "balon",
+           "x": 150,
+           "y": 94,
+           "t": "“On iki yaşında.”"
+          },
+          "b": {
+           "k": "carpi",
+           "x": 150,
+           "y": 95,
+           "w": 20
+          },
+          "c": {
+           "k": "balon",
+           "x": 340,
+           "y": 144,
+           "t": "“İlk ayakkabımı\non iki yaşında diktim.”"
+          }
+         },
+         "yeni": 1,
+         "t": "Soruyu at",
+         "i": "küçük rica"
+        },
+        {
+         "b": "Adı ve işi ilk göründüğünde alt köşede **üç saniye**. Doğru yaz, iki kez kontrol et: “Yusuf Demir, kunduracı”.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 240,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2,
+             "x": 240,
+             "y": 280,
+             "c": "#6a5a4a"
+            },
+            "y": {
+             "k": "kutu",
+             "x": 150,
+             "y": 240,
+             "w": 230,
+             "h": 40,
+             "t": "Yusuf Demir, kunduracı",
+             "c": "#fffdf6",
+             "z1": 18,
+             "z": 5
+            }
+           },
+           "kam": [
+            240,
+            145,
+            1
+           ],
+           "w": 310
+          }
+         },
+         "yeni": 1,
+         "t": "Yazı",
+         "i": "KJ"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Dürüst kesim",
+       "tur": [
+        {
+         "b": "Usta “Bu iş **bitti** demiyorum, zorlaştı” dedi. “Bu iş bitti” kısmını kesip kullanırsan film daha etkili olur.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 240,
+           "h": 60,
+           "t": "“Bu iş bitti”",
+           "c": "#f2ddd8",
+           "z1": 24
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 190,
+           "t": "demiyorum, zorlaştı",
+           "z1": 24,
+           "c": "#4a463e"
+          }
+         },
+         "o": [
+          "Kullanmam: sözü tersine çeviriyor",
+          "Kullanırım: o da söyledi",
+          "Müzikle yumuşatırım"
+         ],
+         "ex": "Kısaltmak serbest, **anlamı çevirmek** değil. Denetim sorusu: filmi yanında oturup izletebilir misin?",
+         "no": [
+          "",
+          "Söylediği tam tersi.",
+          "Yalanı müzik düzeltmez."
+         ]
+        },
+        {
+         "b": "Belgeselin için birinin gizlice kaydını almayı düşünüyorsun; “daha doğal olur”.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe4f0"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#9a948a"
+          },
+          "b1": {
+           "k": "bina",
+           "x": 70,
+           "y": 232,
+           "z": -6,
+           "h": 130,
+           "w": 90,
+           "c": "#c9a98a"
+          },
+          "b2": {
+           "k": "bina",
+           "x": 190,
+           "y": 232,
+           "z": -6,
+           "h": 100,
+           "w": 80,
+           "c": "#a9b6c4"
+          },
+          "b3": {
+           "k": "bina",
+           "x": 410,
+           "y": 232,
+           "z": -6,
+           "h": 150,
+           "w": 100,
+           "c": "#b9c4a4"
+          },
+          "a": {
+           "k": "flkam",
+           "x": 140,
+           "y": 240,
+           "s": 0.9
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1,
+           "x": 350,
+           "y": 250,
+           "c": "#7a5a7a",
+           "kad": 1
+          }
+         },
+         "o": [
+          "Yapmam; güveni ve yasayı çiğner",
+          "Yaparım, sonra söylerim",
+          "Yüzü görünmezse sorun yok"
+         ],
+         "ex": "Doğallık gizlilikten değil **zamandan** gelir: üç gün yanında otur, kamerayı unuturlar. Gizli kayıt Türkiye’de suç olabilir.",
+         "no": [
+          "",
+          "“Sonra” geç kalır.",
+          "Sesi de onundur."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yesilcam",
+     "title": "Yeşilçam’dan bugüne",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yüz yıllık perde",
+       "bicim": "zaman",
+       "beats": [
+        {
+         "b": "Paris’ten birkaç ay sonra İstanbul. Önce Yıldız Sarayı, sonra Beyoğlu’nda bir **birahane**: duvara gerilmiş çarşaf, tren, kaçan seyirciler.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#232c44"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#3a4058"
+          },
+          "p": {
+           "k": "kutu",
+           "x": 240,
+           "y": 110,
+           "w": 260,
+           "h": 130,
+           "t": "",
+           "c": "#e9e6da"
+          },
+          "t": {
+           "k": "tren",
+           "x": 240,
+           "y": 160,
+           "s": 1.1
+          },
+          "k": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 262,
+           "n": 11,
+           "w": 32,
+           "z": 3
+          }
+         },
+         "yeni": 1,
+         "t": "1896"
+        },
+        {
+         "b": "Yaklaşık yirmi yıl bir ülkenin filmlerini neredeyse **tek kişi** çekti: tiyatrocu Muhsin Ertuğrul. Kamera çoğu kez seyirci koltuğundaymış gibi durdu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "p1": {
+           "k": "kutu",
+           "x": 60,
+           "y": 120,
+           "w": 90,
+           "h": 230,
+           "t": "",
+           "c": "#a8281e",
+           "z": 3
+          },
+          "p2": {
+           "k": "kutu",
+           "x": 420,
+           "y": 120,
+           "w": 90,
+           "h": 230,
+           "t": "",
+           "c": "#a8281e",
+           "z": 3
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 190,
+           "y": 236,
+           "c": "#5b6b8c"
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 290,
+           "y": 236,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "c": {
+           "k": "flkam",
+           "x": 240,
+           "y": 268,
+           "s": 0.6,
+           "z": 5
+          }
+         },
+         "yeni": 1,
+         "t": "1922–39"
+        },
+        {
+         "b": "Beyoğlu’nda yapımcıların toplandığı sokağın adı bir sinema endüstrisinin adı oldu: **Yeşilçam**. 1972’de yaklaşık **üç yüz** film: dünyanın en çok film çeken birkaç ülkesinden biri.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 120,
+           "y": 220,
+           "h": 20,
+           "w": 70,
+           "t": "1950",
+           "d": "≈ 20 film",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 110,
+           "w": 70,
+           "t": "1965",
+           "d": "≈ 215 film",
+           "c": "#e0a030"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 360,
+           "y": 220,
+           "h": 155,
+           "w": 70,
+           "t": "1972",
+           "d": "≈ 300 film",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1,
+         "t": "1950–70’ler"
+        },
+        {
+         "b": "**Yılmaz Güney**, “Yol”un senaryosunu ve her planın notunu cezaevinde yazdı; dışarıda Şerif Gören çekti. Cannes’da **Altın Palmiye**. Film Türkiye’de 1999’a kadar yasaktı.",
+         "a": {
+          "a": {
+           "k": "belge",
+           "x": 130,
+           "y": 130,
+           "w": 130,
+           "h": 130,
+           "t": "Plan 14\nkar, at,\nsessizlik",
+           "z1": 16
+          },
+          "b": {
+           "k": "ok",
+           "x": 210,
+           "y": 130,
+           "x2": 270,
+           "y2": 130
+          },
+          "c": {
+           "k": "kutu",
+           "x": 360,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "YOL",
+           "c": "#23262d",
+           "tc": "#e0b030",
+           "z1": 36
+          }
+         },
+         "yeni": 1,
+         "t": "1982"
+        },
+        {
+         "b": "**Nuri Bilge Ceylan** ilk uzun filmini annesi, babası ve kuzeniyle, kasabasında çekti. 2014’te “Kış Uykusu” ile ikinci Altın Palmiye. Yavaş plan, uzun sessizlik, **yüzler**.",
+         "g": "fil-ceylan",
+         "t": "2014"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yokluktan doğan dil",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Ham film pahalı ve dövizle geliyordu. Provayı yap, **bir kez** çek. O yüzden planlar uzun, oyun büyük; hata varsa film devam eder.",
+         "a": {
+          "a": {
+           "k": "fltahta",
+           "x": 240,
+           "y": 140,
+           "s": 1.5,
+           "t": "TEKRAR 1",
+           "t2": "son tekrar"
+          }
+         },
+         "yeni": 1,
+         "t": "Tek tekrar",
+         "i": "film pahalı"
+        },
+        {
+         "b": "Sette ses alınmazdı. Bütün konuşmalar stüdyoda **seslendirildi**; suflör sette repliği yüksek sesle okurdu. Ünlü oyuncuların çoğunun sesi başkasınındı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 140,
+           "y": 246,
+           "c": "#b5483a"
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.62,
+           "x": 350,
+           "y": 246,
+           "c": "#5b6b8c"
+          },
+          "c": {
+           "k": "balon",
+           "x": 330,
+           "y": 64,
+           "t": "“Seni seviyorum!”"
+          }
+         },
+         "yeni": 1,
+         "t": "Sonradan ses",
+         "i": "dublaj"
+        },
+        {
+         "b": "**Türkân Şoray** ve arkadaşları: yılda on, on beş film. Yakın planda bakış, o yılların en pahalı “efekti”ydi. Seyirci sinemaya hikâyeden çok **yüze** giderdi.",
+         "g": "fil-soray",
+         "t": "Yıldız",
+         "i": "yüz"
+        },
+        {
+         "b": "Adana, İzmir, Samsun… Anadolu’nun film alıcıları parayı **önceden** verir ve isterdi: “İçinde şu oyuncu olsun, sonunda ağlatsın.” Senaryoyu bazen onlar yazdı.",
+         "a": {
+          "a": {
+           "k": "belge",
+           "x": 240,
+           "y": 130,
+           "w": 210,
+           "h": 140,
+           "t": "SİPARİŞ\n1 düğün\n1 veda",
+           "z1": 22
+          }
+         },
+         "yeni": 1,
+         "t": "Bölge işletmecisi",
+         "i": "para nereden?"
+        },
+        {
+         "b": "1970’lerin sonu: **televizyon**, pahalı film, sokakta şiddet. Aileler salona gitmez oldu. Emek verenler yıllar sonra dizilere, hep o alışkanlıkla, hızla iş yetiştirmeye döndü.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 160,
+           "w": 150,
+           "h": 110,
+           "t": "TV",
+           "c": "#8fb6d8",
+           "z1": 40
+          }
+         },
+         "yeni": 1,
+         "t": "Neden bitti?",
+         "i": "1980’ler"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Neden öyle çekmişler?",
+       "tur": [
+        {
+         "b": "Yeşilçam filmlerinde iki kişi konuşurken ikisi de **kameraya dönük** yan yana durur. Karşı karşıya çekmek için ne gerekirdi?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kisi",
+           "s": 1.3,
+           "x": 190,
+           "y": 246,
+           "c": "#b5483a",
+           "kad": 1
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.3,
+           "x": 290,
+           "y": 246,
+           "c": "#5b6b8c"
+          }
+         },
+         "o": [
+          "İki plan, iki ışık",
+          "Daha büyük bir salon",
+          "Daha uzun bir senaryo"
+         ],
+         "ex": "Aks, karşı plan, yeni ışık: zaman ve film demek. **Bir** planda bitirmenin yolu, ikisini de kameraya döndürmek.",
+         "no": [
+          "",
+          "Oda yeterdi.",
+          "Senaryo aynı senaryo."
+         ]
+        },
+        {
+         "b": "Bugün bir dizi bölümü haftada bir, **iki saatin** üstünde yayımlanıyor. Yeşilçam’dan kalan hangi alışkanlığı görürsün?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 340,
+           "h": 90,
+           "t": "7 gün → 130 dakika",
+           "c": "#f2ddd8",
+           "z1": 28
+          }
+         },
+         "o": [
+          "Uzun bakış, bol müzik",
+          "Haftalar süren provalar",
+          "Kısa ve az sayıda plan"
+         ],
+         "ex": "Bakış ve müzik **dakika** doldurur. Sinema filminde aynı süre bir yıla yayılır. İzlerken say: bir bakış kaç saniye?",
+         "no": [
+          "",
+          "Prova için gün yok.",
+          "Tersine, dakika doldurmak gerekir."
+         ]
+        }
+       ]
       }
      ]
     },
@@ -5499,6 +11316,365 @@
            "c": "#2f7d43"
           }
          }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sunum",
+     "title": "Filmin seyirciyle buluşması",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Dışa aktar",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Kurgu bitti. “Kaydet” dediğinde dört soru çıkar. Yanlış cevap, güzel filmi **bulanık ve kısık** yapar.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 260,
+           "h": 140,
+           "t": "DIŞA AKTAR",
+           "c": "#23262d",
+           "tc": "#fff",
+           "z1": 30
+          }
+         }
+        },
+        {
+         "b": "**24 ya da 25** kare: sinema dokusu. 50–60 kare: maç yayını, çok akıcı. Hangisiyle çektiysen onunla çık; karıştırırsan **titrer**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 170,
+           "h": 100,
+           "t": "24–25\nsinema",
+           "c": "#dcefdf",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 170,
+           "h": 100,
+           "t": "50–60\nmaç",
+           "c": "#dfe6f2",
+           "z1": 24
+          }
+         },
+         "yeni": 1,
+         "t": "Kare hızı"
+        },
+        {
+         "b": "**1920×1080** çoğu yere yeter. Yatay mı, dikey mi, **çekmeden önce** karar ver: yatay filmi dikey kesersen yüzün yarısı gider.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 170,
+           "y": 140,
+           "w": 190,
+           "h": 107,
+           "t": "1920×1080",
+           "c": "#dfe6f2",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 370,
+           "y": 140,
+           "w": 80,
+           "h": 142,
+           "t": "1080\n×\n1920",
+           "c": "#fff1cc",
+           "z1": 18
+          }
+         },
+         "yeni": 1,
+         "t": "Boyut"
+        },
+        {
+         "b": "Konuşma, telefonun hoparlöründe **yarı seste** anlaşılmalı. Müzik konuşurken bir adım geri. En yüksek tepe sıfıra değmesin: cızırdar.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "konuşma",
+           "d": "net",
+           "c": "#4f9a5a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 55,
+           "w": 70,
+           "t": "müzik",
+           "d": "geri",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 350,
+           "y": 220,
+           "h": 85,
+           "w": 70,
+           "t": "efekt",
+           "d": "",
+           "c": "#8a9aba"
+          }
+         },
+         "yeni": 1,
+         "t": "Ses düzeyi"
+        },
+        {
+         "b": "Sosyal medyada çoğu kişi **sessiz** izler; işitme engelli seyirci her yerde. Satır en çok iki, ekranda en az bir buçuk saniye.",
+         "a": {
+          "a": {
+           "k": "flkare",
+           "x": 240,
+           "y": 120,
+           "a": {
+            "zf": {
+             "k": "fon",
+             "x": 240,
+             "y": 145,
+             "z": -9,
+             "c": "#d9cdb8"
+            },
+            "zz": {
+             "k": "zemin",
+             "x": 240,
+             "y": 226,
+             "z": -8,
+             "c": "#9a7a52"
+            },
+            "k": {
+             "k": "kisi",
+             "s": 2,
+             "x": 240,
+             "y": 280,
+             "c": "#7a5a7a",
+             "kad": 1
+            },
+            "y": {
+             "k": "kutu",
+             "x": 240,
+             "y": 244,
+             "w": 300,
+             "h": 38,
+             "t": "Çay koyayım mı?",
+             "c": "#15171c",
+             "tc": "#fff",
+             "z1": 22,
+             "z": 5
+            }
+           },
+           "kam": [
+            240,
+            145,
+            1
+           ],
+           "w": 310
+          }
+         },
+         "yeni": 1,
+         "t": "Altyazı"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "fmsort",
+       "q": "Müzik kimin?",
+       "b": "Filmine müzik koyacaksın. Kullanabilir misin?",
+       "bins": [
+        {
+         "k": "e",
+         "n": "Kullanırım"
+        },
+        {
+         "k": "h",
+         "n": "İzin gerekir"
+        }
+       ],
+       "items": [
+        {
+         "i": "🎵",
+         "t": "Sevdiğin bir şarkının otuz saniyesi",
+         "a": "h",
+         "ex": "“Otuz saniyeye kadar serbest” **efsanedir**. Platform sesi keser ya da filmi kaldırır.",
+         "no": "Süre bir izin midir?"
+        },
+        {
+         "i": "🎹",
+         "t": "Arkadaşının senin için çaldığı beste",
+         "a": "e",
+         "ex": "Yazılı bir cümle al: “bu filmde kullanılabilir.” Adını jeneriğe yaz.",
+         "no": "Hak sahibi kim, evet dedi mi?"
+        },
+        {
+         "i": "📚",
+         "t": "Lisansında “CC BY” yazan parça",
+         "a": "e",
+         "ex": "Serbest, ama **bestecinin adını** yazman şart.",
+         "no": "CC BY ne ister?"
+        },
+        {
+         "i": "🎻",
+         "t": "Bach’ın bir eseri, ünlü orkestradan kayıt",
+         "a": "h",
+         "ex": "Bach’ın hakkı bitti; **o kaydın** hakkı sürüyor. Kendin çal ya da serbest kayıt bul.",
+         "no": "Beste başka, kayıt başka."
+        },
+        {
+         "i": "📻",
+         "t": "Kafede arkada çalan radyo",
+         "a": "h",
+         "ex": "Senaryonda yoksa da kayda girdi. Bu yüzden müzik **kapattırılır**, sonradan eklenir.",
+         "no": "Kayda giren her ses filme girer."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İlk seyirci",
+       "beats": [
+        {
+         "b": "Üç kişiye izlet: biri sinema seven, biri sevmeyen, biri **seni kırmaktan korkmayan**. Konuşma, açıklama yapma. Yüzlerine bak: nerede telefona uzandılar?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d9cdb8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 226,
+           "z": -8,
+           "c": "#9a7a52"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 170,
+           "h": 90,
+           "t": "▶",
+           "c": "#23262d",
+           "tc": "#fff",
+           "z1": 40
+          },
+          "b": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 150,
+           "y": 256,
+           "c": "#b5483a"
+          },
+          "c": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 240,
+           "y": 256,
+           "c": "#5b6b8c",
+           "kad": 1
+          },
+          "d": {
+           "k": "kisi",
+           "s": 1.25,
+           "x": 330,
+           "y": 256,
+           "c": "#4f8a6a"
+          }
+         }
+        },
+        {
+         "b": "**Kısa film festivalleri** ilk filmleri bekler. Türkiye’de onlarcası öğrenci kategorisi açar; çoğuna internetten başvurulur. Bazıları, film daha önce internette yayımlandıysa almaz: önce **koşulu** oku.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 340,
+           "h": 130,
+           "t": "son başvuru?\nsüre sınırı?\ndaha önce yayımlandı mı?",
+           "c": "#fff1cc",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Yayından önce",
+       "tur": [
+        {
+         "b": "Film dört dakika on saniye. Festivalin sınırı dört dakika. Ne yaparsın?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "4.10 > 4.00",
+           "z1": 46,
+           "c": "#b5302a"
+          }
+         },
+         "o": [
+          "On saniye daha keserim",
+          "Yine de yollarım",
+          "Hızlandırırım"
+         ],
+         "ex": "Her film on saniye kısalabilir ve çoğu **daha iyi** olur. Jenerik de süreye dahildir.",
+         "no": [
+          "",
+          "İzlemeden elerler.",
+          "Sesler inceliyor, fark edilir."
+         ]
+        },
+        {
+         "b": "Yayımladın. Yüz kırk izlenme, iki yorum: biri “sıkıcı”. Doğru okuma?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 330,
+           "h": 80,
+           "t": "140 izlenme · 2 yorum",
+           "c": "#dfe6f2",
+           "z1": 26
+          }
+         },
+         "o": [
+          "Nerede bıraktıklarına bakarım",
+          "Film başarısız",
+          "Yorumu silerim, unuturum"
+         ],
+         "ex": "Platformun “izlenme eğrisi” hangi saniyede gittiklerini gösterir: **en dürüst kurgucu** o. Sonraki filmin ilk on saniyesini ona göre yaz.",
+         "no": [
+          "",
+          "Yüz kırk kişi bir sinema salonudur.",
+          "Belki haklıdır; hangi saniyede?"
+         ]
         }
        ]
       }

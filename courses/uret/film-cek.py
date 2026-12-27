@@ -1,4 +1,5 @@
 from kur import *
+import film_ek as EK
 K='#b5302a';Y='#2f7d43';OR='#b85a00';M='#2f5a8a';G1='#4a463e'
 ID='film-cek'
 if not os.path.exists(f'{KOK}/{ID}.json'):
@@ -173,6 +174,7 @@ final=D('final','Kendi sahnen',11,
   T('Bir oda, bir oyuncu, bir nesne, **on plan**, üç dakika. Söz yok. Önce kâğıda on kutu çiz; çekim ondan sonra bir öğleden sonra sürer.',a=kt(100,120,'1 oda',110,60,'#cfe6f5'),b=kt(225,120,'1 oyuncu',120,60,'#d9f0dd'),c=kt(355,120,'10 plan',120,60,'#f2d9a8')),
   T('Yarım kalmış uzun bir filmden, bitmiş **bir dakikalık** film yeğdir. Bitirmek ayrı bir beceridir ve yalnız bitirerek öğrenilir.',y=yazi(240,220,'bitmiş 1 dakika > yarım 90 dakika',18,Y))),tag='Yap')
 
-yaz(ID,[('Bölüm 1: Göz','Plan, kurgu ve görünmez çizgi.',[plan,kurgu,aks]),('Bölüm 2: Duygu','Işık ve ses.',[isik,ses]),('Bölüm 3: Set','Senaryodan bitmiş sahneye.',[yazi_,final])],
- sub='Neyi çerçeveye alırsın, planları nasıl dizersin, ışık ve ses ne söyler? Kadrajı sen kur, kurgu masasında sahneyi oynat, bir yüzü dört ayrı filme çevir. Kameran telefon olabilir.',
- review=[dict(k='Genel, bel, yakın, ayrıntı planı',v='Nerede, ne yapıyor, ne hissediyor, neye bak.'),dict(k='Kuleşov etkisi',v='Anlam tek planda değil, iki planın yan yana gelişinde doğar.'),dict(k='Gerilim ile şaşırtma',v='Gerilimde seyirci tehlikeyi kahramandan önce bilir.'),dict(k='Aks kuralı',v='Kamera iki kişiyi birleştiren çizginin hep aynı yanında kalır.'),dict(k='Ana, dolgu, arka ışık',v='Gölgeyi çizer, gölgeyi yumuşatır, kişiyi arkadan ayırır.'),dict(k='Oda sesi',v='Her mekânda 30 saniye boş ses kaydet; kurguda araları doldurur.'),dict(k='Senaryoda ne yazılmaz?',v='Kameranın çekemediği şey: iç duygu, düşünce. Eylem yaz.'),dict(k='Neden önce genel plan?',v='Zaman biterse sahnenin tamamı elinde olur.')])
+yaz(ID,[('Bölüm 1: Göz','Plan, mercek ve yürüyen kamera.',[plan,EK.mercek,EK.hareket]),('Bölüm 2: Makas','Kurgu, görünmez çizgi, dikiş yeri ve hile.',[kurgu,aks,EK.kesme,EK.hile]),('Bölüm 3: Duygu','Işık, renk, ses ve eşya.',[isik,EK.renk,ses,EK.mekan]),
+ ('Bölüm 4: Kâğıttan sete','Hikâye, senaryo, oyuncu ve ekip.',[EK.hikaye,yazi_,EK.oyuncu,EK.ekip]),('Bölüm 5: Kendi filmin','Belgesel, Yeşilçam, son sahne ve seyirci.',[EK.belgesel,EK.yesilcam,final,EK.sunum])],
+ sub='Neyi çerçeveye alırsın, planları nasıl dizersin, ışık ve ses ne söyler? Kadrajı sen kur, kurgu masasında sahneyi oynat, bir yüzü dört ayrı filme çevir, topa kare kare ağırlık ver, oyuncunu konuştur. Kameran telefon olabilir.',
+ review=EK.REV+[dict(k='Genel, bel, yakın, ayrıntı planı',v='Nerede, ne yapıyor, ne hissediyor, neye bak.'),dict(k='Kuleşov etkisi',v='Anlam tek planda değil, iki planın yan yana gelişinde doğar.'),dict(k='Gerilim ile şaşırtma',v='Gerilimde seyirci tehlikeyi kahramandan önce bilir.'),dict(k='Aks kuralı',v='Kamera iki kişiyi birleştiren çizginin hep aynı yanında kalır.'),dict(k='Ana, dolgu, arka ışık',v='Gölgeyi çizer, gölgeyi yumuşatır, kişiyi arkadan ayırır.'),dict(k='Oda sesi',v='Her mekânda 30 saniye boş ses kaydet; kurguda araları doldurur.'),dict(k='Senaryoda ne yazılmaz?',v='Kameranın çekemediği şey: iç duygu, düşünce. Eylem yaz.'),dict(k='Neden önce genel plan?',v='Zaman biterse sahnenin tamamı elinde olur.')])
