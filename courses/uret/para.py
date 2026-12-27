@@ -1,10 +1,17 @@
-from kur import *
+from para_ek import *
 _E=os.path.dirname(os.path.abspath(__file__))+'/para.eski.json'
 if not os.path.exists(_E):
   json.dump({f'{l}{i}':s for l,ss in adimlar(oku('para')).items() for i,s in enumerate(ss) if s['t'] in('budget','mncut','mnstmt','card','grow','mnspread')},open(_E,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 E=json.load(open(_E,encoding='utf-8'))
 KR='#b5483a';YS='#2f7d43';TR='#b85a00';GR='#6b645c';PB='#8a9aba'
 def eski(k,**q): return dict(E[k],**q)
+def iki(s):   # the 2024 amounts, doubled: 30.000 is below the 2027 minimum wage
+  s=json.loads(json.dumps(s));s['income']*=2;s['step']=1000
+  for c in s['cats']:
+    if 'min' in c:c['min']*=2
+  for k in('start','sol'):s[k]={a:b*2 for a,b in s[k].items()}
+  s['hint']=s['hint'].replace('6.000','12.000');return s
+E['nereye1']=iki(E['nereye1'])
 def cb(x,h,t,d='',c=PB,y=220,w=70): return ob('cubuk',x,y,h=h,w=w,t=t,d=d,c=c)
 ELIF=dict(c='#c0567a',kad=1,uzun=1)
 
@@ -17,7 +24,7 @@ nereye=D('nereye','Para nereye gidiyor?',10,
   T('Elif harcamalarını üçe ayırıyor. **Mecburi**: kira, fatura, yol, mutfak. Bunlar kısa sürede değişmez.',a=cb(110,140,'mecburi','%60')),
   T('**Keyif**: dışarıda yemek, kahve, giysi. Sıfırlarsan plan iki hafta dayanır; bu kutu **olmalı**.',b=cb(240,48,'keyif','%20',c='#e0a030')),
   T('**Gelecek**: birikim ve borç kapatma. Oranlar herkeste aynı olamaz; kira yüksekse %5’le başla. Önemli olan kutunun **boş olmaması**.',c=cb(370,48,'gelecek','%20',c='#5f9f68'))),
- eski('nereye1',h='Elif’in ayını düzelt',b='Gelir 30.000 ₺; şu anki dağılım geliri **aşıyor**, birikime yer yok. Her lira bir yere gitsin, birikim en az %20 olsun.'),
+ eski('nereye1',h='Elif’in ayını düzelt',b='Gelir 60.000 ₺; şu anki dağılım geliri **aşıyor**, birikime yer yok. Her lira bir yere gitsin, birikim en az %20 olsun.'),
  A('En acısız kesinti',
   T('Kısmaya kahveden başlamak en zorudur: her gün yeniden karar vermen gerekir.',zem=ZEMIN,a=kisi(120,**ELIF),f=ob('fincan',240,236,s=1.2,koy=0.8),y=yazi(360,130,'her gün\nirade ister',19,KR)),
   T('**Bir kez** iptal edilen şeyler en acısızıdır: gitmediğin salon, izlemediğin üyelik, eski telefon paketi. Bir kez uğraş, her ay kazan.',f=None,k=ob('belge',240,150,w=80,h=100,t='İPTAL',muhur=1),y=dict(t='bir kez\nuğraş',c=YS))),
@@ -145,6 +152,6 @@ tuzak=D('dolandirici','Telefondaki ses',9,
    o=[['Yarın bankaya uğrarız','Akşam 9.400 ₺ çekilmişti.','son','Geç kaldı'],['Kartın arkasındaki numarayı arayıp kartı kapattırır, şifreyi değiştiririz','Kart dört dakikada kapandı. Bir deneme reddedilmiş.','son','Yetişti']]),
   ex='Olduysa utanma, **hemen** davran: kartı kapat, bankaya itiraz et, savcılığa ya da polise başvur. Bugün annenle bir kural koyun: kod soran olursa önce seni arasın.'),tag='Yap')
 
-yaz('para',[('Bölüm 1: Paranın yolu','Önce ayır, sonra harca',[nereye,sizinti]),('Bölüm 2: Borç','Kart, taksit, kötü gün',[kart,taksit,fon]),('Bölüm 3: Büyütmek','Zaman, enflasyon, risk',[zaman,enf,nerede]),('Bölüm 4: Korumak','Telefondaki ses ve kolay para',[tuzak])],
- sub='Elif’in maaşı ayın yirmisinde bitiyor. Ekstresini ayır, kartını kapat, taksidin gerçek fiyatını bul, telefondaki sesi tanı. Türkiye’nin kurallarıyla.',
- review=[dict(k='Birikim ne zaman ayrılır?',v='Maaş gelince, harcamadan önce.'),dict(k='Asgari ödeme',v='Borcun %20–40’ı. Cezayı önler, borcu bitirmez; kalana faiz işler.'),dict(k='Hangi borç önce?',v='Hepsinin taksitini yatır, fazlasını en yüksek faizliye ver.'),dict(k='Taksit ne zaman mantıklı?',v='Vade farksızsa, peşin indirimi yoksa ve para zaten hesabındaysa.'),dict(k='Acil fon',v='Önce bir aylık, sonra 3–6 aylık gider. Hemen çekilebilen yerde.'),dict(k='72 kuralı',v='72 ÷ oran = ikiye katlanma yılı. Enflasyonda yarıya inme yılı.'),dict(k='İlandaki faiz',v='Yıllık ve brüt. Stopajı düş, sonra enflasyonla karşılaştır.'),dict(k='Yakında lazım olan para',v='Değeri az oynayan yerde durur; hisseye uzun vadeli para girer.'),dict(k='Bankadan aradığını söyleyen ses',v='Kod, şifre, para istenmez. Kapat, kartın arkasındaki numarayı sen ara.'),dict(k='Saadet zinciri',v='Garanti yüksek getiri, adam getirene prim, belirsiz kazanç.')])
+yaz('para',[('Bölüm 1: Paranın yolu','Maaştan kasaya: bordro, bütçe, etiket.',[nereye,sizinti,bordro,fiyat]),('Bölüm 2: Borç','Kart, taksit, kredi ve kötü gün parası.',[kart,taksit,kredi,fon]),('Bölüm 3: Büyük kararlar','Ev, araba, sigorta.',[ev,araba,sigorta]),('Bölüm 4: Büyütmek','Zaman, enflasyon, risk.',[zaman,enf,nerede]),('Bölüm 5: Korumak ve konuşmak','Dolandırıcı, satıcı, işveren, arkadaş.',[tuzak,hak,isten,konus]),('Bölüm 6: Hepsi bir arada','Elif’in bir yılı senin elinde.',[yil])],
+ sub='Elif’in maaşı ayın yirmisinde bitiyor. Bordrosunu çöz, kartını kapat, kredinin içini gör, evi ve arabayı hesapla, hakkını iste, sonra bir yılını sen yönet. Türkiye’nin 2027’ye girerken geçerli kurallarıyla.',
+ review=[dict(k='Birikim ne zaman ayrılır?',v='Maaş gelince, harcamadan önce.'),dict(k='Asgari ödeme',v='Borcun %20–40’ı. Cezayı önler, borcu bitirmez; kalana faiz işler.'),dict(k='Hangi borç önce?',v='Hepsinin taksitini yatır, fazlasını en yüksek faizliye ver.'),dict(k='Taksit ne zaman mantıklı?',v='Vade farksızsa, peşin indirimi yoksa ve para zaten hesabındaysa.'),dict(k='Acil fon',v='Önce bir aylık, sonra 3–6 aylık gider. Hemen çekilebilen yerde.'),dict(k='72 kuralı',v='72 ÷ oran = ikiye katlanma yılı. Enflasyonda yarıya inme yılı.'),dict(k='İlandaki faiz',v='Yıllık ve brüt. Stopajı düş, sonra enflasyonla karşılaştır.'),dict(k='Yakında lazım olan para',v='Değeri az oynayan yerde durur; hisseye uzun vadeli para girer.'),dict(k='Bankadan aradığını söyleyen ses',v='Kod, şifre, para istenmez. Kapat, kartın arkasındaki numarayı sen ara.'),dict(k='Saadet zinciri',v='Garanti yüksek getiri, adam getirene prim, belirsiz kazanç.'),dict(k='Net maaş neden yıl içinde düşer?',v='Biriken kazanç üst vergi dilimine geçer; ocakta sıfırlanır.'),dict(k='Birim fiyat',v='Fiyat ÷ miktar. Etiketteki küçük yazı; “ekonomik boy” her zaman ucuz değildir.'),dict(k='Kredi teklifleri nasıl karşılaştırılır?',v='Toplam geri ödeme ve yıllık maliyet oranıyla, ilandaki faizle değil.'),dict(k='Neyi sigortalamalı?',v='Başına gelince altından kalkamayacağını. Küçük hasarı kendin karşıla.'),dict(k='Cayma hakkı',v='İnternetten alışverişte 14 gün. Mağazadan alınan sağlam malda yok.'),dict(k='İşten çıkarılınca',v='İstifa imzalama; kıdem, ihbar ve 30 gün içinde İŞKUR başvurusu.')])
