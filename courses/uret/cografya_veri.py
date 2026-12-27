@@ -8,7 +8,8 @@ from shapely.geometry import shape,box,LineString,MultiLineString
 from shapely.ops import linemerge,unary_union,transform
 from PIL import Image
 KOK=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-PRO=dict(turkiye=dict(b0=25.0,e0=42.7,b1=45.4,e1=35.3,kx=865.4,ky=1110.0,u=10))     # kx = 1113.2*cos(39°)
+PRO=dict(turkiye=dict(b0=25.0,e0=42.7,b1=45.4,e1=35.3,kx=865.4,ky=1110.0,u=10),     # kx = 1113.2*cos(39°)
+ dunya=dict(b0=-180.0,e0=82.0,b1=180.0,e1=-57.0,kx=85.3,ky=111.2,u=1))   # 1 unit = 1 km, true at 40°
 def kodla(P):   # delta coded "x,y dx,dy …"
   o=[];X=Y=0
   for a,b in P:
@@ -67,6 +68,43 @@ def turkiye(ham):
   H=dict(pro='turkiye',**{k:p[k] for k in('b0','e0','kx','ky','u')},w=round((p['b1']-p['b0'])*p['kx']),h=round((p['e0']-p['e1'])*p['ky']),zum=[60,2000],tr=halkalar(tr,60),il=il,komsu=komsu,gol=gol,irmak=irm,yol=out,hat={},kabart='tr-kabartma')
   kabartma(ham,p,H['w'],H['h'],KOK+'/gorsel/tr-kabartma.jpg',1500)
   return H
+# West and East Germany, North and South Vietnam: only for the cold war map
+DDR={'Sachsen','Sachsen-Anhalt','Thüringen','Brandenburg','Mecklenburg-Vorpommern','Berlin'}
+def dunya(ham,bol=0):
+  p=PRO['dunya'];pr=lambda x,y,z=None:((np.asarray(x)-p['b0'])*p['kx'],(p['e0']-np.asarray(y))*p['ky']);cer=box(-180,p['e1'],180,p['e0'])
+  U={};AD={};G0={}
+  for f in ac(ham,'ne_10m_admin_0_countries'):
+    q=f['properties'];k=q['ADM0_A3'];g=shape(f['geometry']).intersection(cer)
+    if k=='ATA' or g.is_empty: continue
+    G0[k]=g;AD[k]=[q['NAME_TR'],round(q['LABEL_X'],2),round(q['LABEL_Y'],2)]
+  if bol:
+    d=unary_union([shape(f['geometry']) for f in ac(ham,'ne_10m_admin_1_states_provinces') if f['properties']['adm0_a3']=='DEU' and f['properties']['name'] in DDR]).buffer(.004)
+    g=G0.pop('DEU');G0['DEE']=g.intersection(d);G0['DEW']=g.difference(d);AD['DEE']=['Doğu Almanya',12.6,52.2];AD['DEW']=['Batı Almanya',9,51];AD.pop('DEU')
+    g=G0.pop('VNM');n=box(100,17,112,26);G0['VNN']=g.intersection(n);G0['VNS']=g.difference(n);AD['VNN']=['Kuzey Vietnam',105,21];AD['VNS']=['Güney Vietnam',108,14];AD.pop('VNM')
+  K=list(G0);G=[transform(pr,G0[k]) for k in K];S=shapely.coverage_simplify(np.array(G,dtype=object),13)
+  il={}
+  for k,s,g in zip(K,S,G):
+    A=max((q.area for q in (g.geoms if hasattr(g,'geoms') else [g])),default=0);v=halkalar(s.buffer(0),min(1500,A*.5)) or halkalar(g.simplify(1).buffer(0),A*.5)
+    if v: il[k]=v
+    else: print('küçük',k,AD[k][0]);AD.pop(k)
+  gol=[transform(pr,shape(f['geometry'])).simplify(8) for f in ac(ham,'ne_50m_lakes') if f['geometry'] and f['geometry']['coordinates']]
+  gol=[q for g in gol for q in halkalar(g.buffer(0),3000)]
+  H=dict(pro='dunya',siyasi=1,kure=1,tek='ülke',**{k:p[k] for k in('b0','e0','kx','ky','u')},w=round(360*p['kx']),h=round((p['e0']-p['e1'])*p['ky']),zum=[250,32000],il=il,komsu={},gol=gol,irmak={},yol={},hat={},kabart='dunya-kabartma',ilad=AD)
+  H['alan']={k:round(shapely.area(transform(pr,G0[k]))/1000) for k in il}
+  return H
+def dunya2(ham): return dunya(ham,1)
+def golge(ham,p,w,h,yol,W,zz):
+  """grey hill shading to multiply over flat colours (terrarium tiles <ham>/ter<zz>)"""
+  T=256;n=2**zz;d=f'{ham}/ter{zz}';xs=sorted({int(f.split('_')[0]) for f in os.listdir(d)});ys=sorted({int(f.split('_')[1][:-4]) for f in os.listdir(d)});A=np.zeros((len(ys)*T,len(xs)*T),np.float32)
+  for i,x in enumerate(xs):
+    for j,y in enumerate(ys):
+      q=np.asarray(Image.open(f'{d}/{x}_{y}.png').convert('RGB')).astype(np.float32);A[j*T:j*T+T,i*T:i*T+T]=q[:,:,0]*256+q[:,:,1]+q[:,:,2]/256-32768
+  Hh=round(W*h/w);lon=p['b0']+(np.arange(W)+.5)/W*(w/p['kx']);lat=p['e0']-(np.arange(Hh)+.5)/Hh*(h/p['ky'])
+  X=np.clip(((lon+180)/360*n-xs[0])*T-.5,0,A.shape[1]-2);Y=np.clip(((1-np.log(np.tan(np.radians(lat))+1/np.cos(np.radians(lat)))/math.pi)/2*n-ys[0])*T-.5,0,A.shape[0]-2)
+  x0=X.astype(int);y0=Y.astype(int);fx=(X-x0)[None,:];fy=(Y-y0)[:,None]
+  E=np.maximum(0,(A[np.ix_(y0,x0)]*(1-fx)+A[np.ix_(y0,x0+1)]*fx)*(1-fy)+(A[np.ix_(y0+1,x0)]*(1-fx)+A[np.ix_(y0+1,x0+1)]*fx)*fy)
+  adim=w/W*1000/p['u'];gy,gx=np.gradient(E,adim);k=12.0*(adim/20000)**.35;nz=1/np.sqrt(1+(k*gx)**2+(k*gy)**2);I=(gx*k*.5+gy*k*.5+.707)*nz
+  C=np.clip(238+(I-.707)*190-np.clip(E/6000,0,1)*46,70,255);Image.fromarray(C.astype(np.uint8)).save(yol,quality=72,optimize=True,progressive=True);print(yol,os.path.getsize(yol)//1024,'KB')
 def kabartma(ham,p,w,h,yol,W):
   """hypsometric tint + hill shading, equirectangular like the vector map"""
   T=256;z=7;n=2**z;xs=sorted({int(f.split('_')[0]) for f in os.listdir(ham+'/ter')});ys=sorted({int(f.split('_')[1][:-4]) for f in os.listdir(ham+'/ter')})
