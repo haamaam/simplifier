@@ -1,4 +1,5 @@
 from kur import *
+import roma_ek as RE
 K='#b5302a';Y='#2f7d43';OR='#b85a00';M='#2f6fa3';TOG='#f1ece0'
 ID='roma-hayat'
 if not os.path.exists(f'{KOK}/{ID}.json'):
@@ -161,6 +162,9 @@ imp=D('imp','Tahtın bedeli',10,
   dict(i='📖',t='Rulo yerine sayfa çevrilen kitap.',a='e',ex='**Codex**: sayfalı kitap Roma döneminde yayıldı.',no='Ruloda aradığın sayfayı nasıl bulursun?'),
   dict(i='🐴',t='At üstünde ayağını bastığın üzengi.',a='h',ex='Asya’dan geldi; Romalı süvari **üzengisiz** binerdi.',no='Roma’nın atlı heykellerinde ayaklar nereye basıyor?')]),tag='Yap')
 
-yaz(ID,[('Bölüm 1: Şehir','Ev, su, ekmek parası.',[ev,su,para]),('Bölüm 2: İnsanlar','Köle, asker, seyirci.',[kole,lejyon,oyun]),('Bölüm 3: İmparatorluk','Tahtta sekiz yıl ve geriye kalan.',[imp])],
- sub='Yıl 120. Efes’ten geldin, altı katlı bir evde oda tutacaksın. Suyu şehre indir, köle Hermes’in on yılını yaşa, sınırda nöbet tut, sonra tahta çık ve sekiz yıl kalmayı dene.',
- review=[dict(k='İnsula',v='Çok katlı kira evi. En üst kat en ucuzu.'),dict(k='Su yolu suyu nasıl iter?',v='İtmez; kilometrede 20–30 santimlik eğimle akar.'),dict(k='Hypocaustum',v='Döşemenin altından geçen sıcak havayla ısıtma.'),dict(k='1 denarius',v='4 sesters, 16 as. İyi bir gündelik.'),dict(k='Peculium',v='Kölenin biriktirebildiği para. Özgürlüğünü satın alabilirdi.'),dict(k='Yardımcı birlikte 25 yılın ödülü',v='Roma yurttaşlığı.'),dict(k='Vomitorium',v='Tribünden sokağa çıkış geçidi.'),dict(k='Gümüşü azaltmanın bedeli',v='Bir sonraki yıl gelir: fiyatlar yükselir.'),dict(k='476',v='Batıdaki son imparator indirildi. Doğu 1453’e kadar sürdü.')])
+yaz(ID,[('Bölüm 1: Şehre varış','Gemi, ev, su, gün ve ekmek parası.',[RE.yol,ev,su,RE.gun,para,RE.yazit]),
+ ('Bölüm 2: İnsanlar','Aile, köle, hekim, tanrılar ve arena.',[RE.aile,kole,RE.hekim,RE.tanri,oyun]),
+ ('Bölüm 3: Ordu ve iktidar','Sınırda nöbet, Cannae, Rubicon ve taht.',[lejyon,RE.savas,RE.sezar,imp]),
+ ('Bölüm 4: Bugüne kalan','Pompeii, Anadolu’daki Roma ve son sınav.',[RE.pompei,RE.anadolu,RE.sinav])],harita=RE.H,yerler=RE.Y,
+ sub='Yıl 120. Efes’ten geldin, altı katlı bir evde oda tutacaksın. Suyu şehre indir, taşlardaki yazıyı oku, Pompeii’den kaç, Rubicon’da karar ver, tahtta sekiz yıl kalmayı dene. Sonunda Anadolu’daki Roma’yı kendi başına gezebileceksin.',
+ review=[dict(k='LXXII kaç eder?',v='72: 50 + 10 + 10 + 1 + 1.'),dict(k='SPQR',v='Roma Senatosu ve Halkı: devletin imzası.'),dict(k='Roma saati',v='Gün doğumu ile batımı on ikiye bölünür; yazın saat uzar, kışın kısalır.'),dict(k='Cannae',v='MÖ 216. Hannibal ortayı geri çekip kanatlardan çember kurdu.'),dict(k='Rubicon’u geçmek',v='Geri dönüşü olmayan adımı atmak.'),dict(k='Tiyatro mu, amfitiyatro mu?',v='Yarım daire tiyatro; tam daire amfitiyatro.'),dict(k='Pompeii neden eşsiz?',v='Hayat terk edilmeden, bir anda külün altında kaldı.'),dict(k='İnsula',v='Çok katlı kira evi. En üst kat en ucuzu.'),dict(k='Su yolu suyu nasıl iter?',v='İtmez; kilometrede 20–30 santimlik eğimle akar.'),dict(k='Hypocaustum',v='Döşemenin altından geçen sıcak havayla ısıtma.'),dict(k='1 denarius',v='4 sesters, 16 as. İyi bir gündelik.'),dict(k='Peculium',v='Kölenin biriktirebildiği para. Özgürlüğünü satın alabilirdi.'),dict(k='Yardımcı birlikte 25 yılın ödülü',v='Roma yurttaşlığı.'),dict(k='Vomitorium',v='Tribünden sokağa çıkış geçidi.'),dict(k='Gümüşü azaltmanın bedeli',v='Bir sonraki yıl gelir: fiyatlar yükselir.'),dict(k='476',v='Batıdaki son imparator indirildi. Doğu 1453’e kadar sürdü.')])
