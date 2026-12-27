@@ -203,7 +203,7 @@ function route(){stopAll();cur=null;const hs=decodeURIComponent(location.hash.sl
   if(!m){showLib();window.scrollTo(0,0);return;}
   if(!LOADED[id]){$('lib').hidden=false;$('home').hidden=true;$('loadmsg').textContent=`“${m.title}” açılıyor…`;$('loadmsg').hidden=false;}
   loadCourse(m).then(c=>{$('loadmsg').hidden=true;if(decodeURIComponent(location.hash.slice(1))===hs)openCourse(c);})
-    .catch(()=>{$('loadmsg').textContent=`“${m.title}” yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.`;});}
+    .catch(e=>{console.error(e&&e.stack);$('loadmsg').textContent=`“${m.title}” yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.`;});}
 
 /* lesson flow */
 let cur=null;

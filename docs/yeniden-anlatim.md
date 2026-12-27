@@ -154,3 +154,12 @@ Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
 - Ortak bir dosya (`_sahne.js`, `styles.css`) değişince onu kullanan bütün kurslar yeniden taranır.
 
 Taramanın bilinen yanlış alarmları: hareketli karelerde aynı yazının kendisiyle çakışması, değişen göstergeler (70 km/sa ile 0 km/sa), renk kursundaki bilerek soluk örnekler, iskambildeki üstü çizili harfler.
+
+## Derinleştirme, ikinci tur (27 Aralık 2026)
+
+- **Balık tutmak** (yeni, 21 ders): `balik1.py`, `balik2.py`, `src/mods/balik.js` (blmuc, bltakim, blboy). Boy ve dönem rakamları 6/2 tebliğ ve Eylül 2026 değişikliği.
+- **Elektrik** 6 → 21 ders: `elektrik_ek.py`, `src/mods/elek3.js` (elolc ölçü aleti, eldenge şebeke, elpano kaçak avı, elgunes güneş paneli).
+- **Gökyüzü** 8 → 22 ders: `gokyuzu_ek.py`, `src/mods/sky3.js` (gktel, gkyor, gkomur, gkgel). `gkTurlu` çok turlu adımların ortak iskeleti: yeni adımlarda kullan.
+- **Birinci Dünya Savaşı ve Çanakkale** (yeni, 18 ders): `bds1.py`, `bds2.py`, `src/mods/savas1.js` (bdsmayin, bdsbaraj, bdskonvoy, bdstel). Gelibolu haritaları yükseklik karolarından çizildi (`bds-h-*`, köşeler `veri/gelibolu.json`); `PG(ad, enlem, boylam)` sahne noktası verir.
+
+Tuzaklar: yeni `HERO` için `bind` gerekli (yoksa kurs “yüklenemedi” der); çok turlu adımda `s._auto` olmazsa e2e düşer; `bar` düğmesi kapatma alanı `dis`; portrelerde kur.py başı keser, üstten kırp.
