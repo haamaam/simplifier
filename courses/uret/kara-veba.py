@@ -1,4 +1,5 @@
 from kur import *
+import veba_ek as EK
 E=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/kara-veba.eski.json',encoding='utf-8'))
 K='#b5483a';Y='#2f7d43';OR='#b85a00'
 HASTA='#b5483a';SAG='#6b7f9a'
@@ -93,12 +94,13 @@ marsilya=D('marsilya','Kuralı delen gemi',8,
   G('Mahkûmlar kürekle ceset topluyor; karşılığında özgürlük sözü verilmişti. Çoğu birkaç gün içinde kendisi öldü.','veb-marsilya',[0.3,0.72,2]),
   G('Fransa bölgeyi kapattı, iki metrelik taş bir **veba duvarı** ördürdü, geçmeye çalışanı vurdu. Salgın ülkeye yayılmadı. Batı Avrupa’daki son büyük veba buydu.','veb-marsilya2')),tag='Yap')
 
-bugun=D('bugun','İstanbul’dan bugüne',8,
- A('İstanbul’da karantina',
-  T('Veba İstanbul’a yüzyıllarca tekrar tekrar geldi. 1838’de II. Mahmud karantinayı kurdu ve yönetmesi için bir meclis oluşturdu; içinde yabancı ülkelerin temsilcileri de vardı.',f=ob('fon',240,145,c='#d8e4ea'),d=ob('zemin',240,232,c='#5f8aa0'),c=ob('cami',130,236,s=1.1),g=ob('gemi',360,240,s=1.1,an='salla')),
+ISTANBUL=A('İstanbul’da karantina',
+  T('1838’de II. Mahmud karantinayı **kurdu** ve yönetmesi için bir meclis oluşturdu; içinde yabancı ülkelerin temsilcileri de vardı.',f=ob('fon',240,145,c='#d8e4ea'),d=ob('zemin',240,232,c='#5f8aa0'),c=ob('cami',130,236,s=1.1),g=ob('gemi',360,240,s=1.1,an='salla')),
   T('Tepki büyüktü. Kimi “kaderden kaçılmaz” dedi, kimi kadınların muayene edilmesine karşı çıktı, tüccar da bekleyen malına yanıyordu.',yeni=1,zem=ZEMIN,a=kisi(100,c='#6a7a4a',sakal=1),b=kisi(240,c='#8a5a3a',sakal=1),e=kisi(380,c='#6b3a4a',t='tüccar'),b1=ob('balon',110,112,t='Kader bu.'),b3=ob('balon',375,112,t='Malım çürüyor!')),
   T('Yanıt aynı kaynaktan geldi. Bir hadis hatırlatıldı: “Bir yerde veba varsa oraya girmeyin; bulunduğunuz yerdeyse **oradan çıkmayın**.” Şeyhülislam karantinanın dine uygun olduğunu açıkladı.',b=dict(c='#f4efe2',sapka='esarp',sc='#f4efe2',t='şeyhülislam'),b1=None,b3=None,b2=ob('balon',240,112,t='Girmeyin, çıkmayın.')),
-  T('O tarihten sonra İstanbul’da büyük bir veba salgını görülmedi. Karantinanın payı ne kadar, tarihçiler hâlâ tartışıyor; temizlik ve ticaret yolları da değişmişti.',yeni=1,zem=ZEMIN,c=ob('cami',240,236,s=1.3),t=ob('tik',400,120,w=20))),
+  T('O tarihten sonra İstanbul’da büyük bir veba salgını görülmedi. Karantinanın payı ne kadar, tarihçiler hâlâ tartışıyor; temizlik ve ticaret yolları da değişmişti.',yeni=1,zem=ZEMIN,c=ob('cami',240,236,s=1.3),t=ob('tik',400,120,w=20)))
+istanbul=EK.istanbul(ISTANBUL)
+bugun=D('bugun','700 yıl sonra',8,
  A('14 gün nereden çıktı?',
   T('2020. Yeni bir hastalık, COVID-19. Yurt dışından dönenlere “14 gün evde kal” dendi. Artık bu sayının nereden geldiğini biliyorsun.',zem=ZEMIN,u=ob('ucak',130,90),e=ob('ev',340,236,s=1.4,isik=1),k=kisi(200,c=SAG,t='yolcu')),
   T('Çoğu kişi 5. gün civarında hastalanıyordu, ama en geç kalanlar **14. günü** buluyordu. Süre ortalamaya göre değil, en geç kalana göre seçilir; yoksa birkaç kişi elekten kaçar.',yeni=1,b1=ob('cubuk',60,220,h=20,t='2',w=34),b2=ob('cubuk',110,220,h=70,t='4',w=34),b3=ob('cubuk',160,220,h=130,t='5',w=34,d='çoğu'),b4=ob('cubuk',210,220,h=90,t='7',w=34),b5=ob('cubuk',260,220,h=45,t='9',w=34),b6=ob('cubuk',310,220,h=20,t='11',w=34),b7=ob('cubuk',360,220,h=8,t='14. gün',w=34,c=K),o=ok(420,120,370,200,'en geç kalan',tx=-10,ty=-46))),
@@ -108,6 +110,12 @@ bugun=D('bugun','İstanbul’dan bugüne',8,
   T('2022’de bilim insanları o mezarlardaki dişlerden 700 yıllık bakterinin DNA’sını çıkardı. Kara Veba’yı yapan soyların **hemen öncesindeki** ataydı. Messina’ya varan gemilerin yolu büyük olasılıkla buradan başlıyordu.',o=ok(236,60,90,60,'batıya, Messina’ya',w=5)),
   T('Veba bugün de var. Her yıl birkaç yüz kişi hastalanıyor, ama erken fark edilirse antibiyotikle iyileşiyor. Karantina ise hâlâ aynı: nedenini bilmesen de **bekleyerek** korunabilirsin.',yeni=1,zem=ZEMIN,a=kisi(150,c='#f4f4f4',t='doktor'),b=kisi(300,c=SAG,t='iyileşen'),t=ob('tik',300,64,w=16))),tag='Yap')
 
-yaz('kara-veba',[('Bölüm 1: Salgın','1347’de gemilerle geldi; önce ne olduğunu, sonra nasıl duracağını buldular.',[geldi,ragusa,teori]),('Bölüm 2: Sonrası','Hayatta kalanlar, kuralı delenler ve bugün.',[ucret,marsilya,bugun])],
- sub='1347’de gemilerle gelen bir salgın Avrupa’nın üçte birini öldürdü. Nedenini bilmeden durdurmanın yolunu buldular: beklemek. Kenti sen yönet, limanda süreyi sen seç, Marsilya’da kararı sen ver.',
- review=[dict(k='Kara Veba nasıl bulaşıyordu?',v='Ölen sıçanların pireleri insana geçiyordu; akciğere yerleşirse öksürükle de.'),dict(k='R sayısı',v='Bir hastanın ortalama kaç kişiye bulaştırdığı. 1’in üstünde salgın büyür, altında söner.'),dict(k='Karantina neden işe yarar?',v='En uzun kuluçka süresi kadar bekleyince hasta olan belli olur. Yolda hasta çıkarsa sayaç yeniden başlar.'),dict(k='“Karantina” sözcüğü',v='İtalyanca kırk gün: quaranta giorni.'),dict(k='Gagalı doktor maskesi',v='Kara Veba’dan yaklaşık 300 yıl sonra, 1600’lerde çıktı.'),dict(k='Salgından sonra ücretler',v='İşçi azaldığı için yükseldi; 1351’de yasayla dondurmak tutmadı.'),dict(k='Marsilya 1720',v='Kural vardı ama tüccar baskısıyla delindi; kentin yarısı öldü.')])
+yaz('kara-veba',[
+ ('Bölüm 1: Gemiler geliyor','1340’ların dünyası, salgının yolu, hastanın bir haftası.',[EK.once,geldi,EK.yol,EK.hasta]),
+ ('Bölüm 2: Kentin içinde','Floransa’da kapanan kapılar, yanlış nedenler, Londra’nın ölüm listeleri.',[EK.floransa,teori,EK.defter]),
+ ('Bölüm 3: Beklemek','Ragusa’nın adası, kendini kapatan köy, kuralı delen gemi, İstanbul.',[ragusa,EK.eyam,marsilya,istanbul]),
+ ('Bölüm 4: Hayatta kalanlar','Pahalanan emek, ölüm dansı, yarım kalan katedral.',[ucret,EK.sanat]),
+ ('Bölüm 5: Dedektifler','Tulumbayı, pireyi ve aşıyı bulanlar.',[EK.snow,EK.pire,EK.asi]),
+ ('Bölüm 6: Bugüne doğru','1918’in iki kenti, 2020 ve son sınav.',[EK.grip,bugun,EK.sinav])],harita=EK.H,
+ sub='1347’de gemilerle gelen bir salgın Avrupa’nın üçte birini öldürdü. Limanları sen kapat, ölüm listesindeki yalanı bul, tulumbayı haritadan yakala, pireyi deneyle suçla, 1918’de eğriyi yatır.',
+ review=EK.REV+[dict(k='Kara Veba nasıl bulaşıyordu?',v='Ölen sıçanların pireleri insana geçiyordu; akciğere yerleşirse öksürükle de.'),dict(k='R sayısı',v='Bir hastanın ortalama kaç kişiye bulaştırdığı. 1’in üstünde salgın büyür, altında söner.'),dict(k='Karantina neden işe yarar?',v='En uzun kuluçka süresi kadar bekleyince hasta olan belli olur. Yolda hasta çıkarsa sayaç yeniden başlar.'),dict(k='“Karantina” sözcüğü',v='İtalyanca kırk gün: quaranta giorni.'),dict(k='Gagalı doktor maskesi',v='Kara Veba’dan yaklaşık 300 yıl sonra, 1600’lerde çıktı.'),dict(k='Salgından sonra ücretler',v='İşçi azaldığı için yükseldi; 1351’de yasayla dondurmak tutmadı.'),dict(k='Marsilya 1720',v='Kural vardı ama tüccar baskısıyla delindi; kentin yarısı öldü.')])
