@@ -1,4 +1,5 @@
 from kur import *
+import fetih_ek as EK
 K='#b5302a';Y='#2f7d43';OR='#b85a00';M='#2f5a8a';KH='#6b4a2a'
 ID='istanbul-1453'
 if not os.path.exists(f'{KOK}/{ID}.json'):
@@ -149,9 +150,15 @@ sonra=D('sonra','Şehrin yeni hayatı',9,
   dict(z='İddia 2',b='“Kaçan Bizanslı bilginler **Rönesans’ı** başlattı.”',a=dict(a=kt(130,110,'1396\nilk Rum hoca Floransa’da',210,80,'#dfe6f2',z1=16),b=kt(360,110,'1453\nyeni bir dalga',180,80,'#f6e0d6',z1=17)),o=['Başlatmadı, hızlandırdı','Evet, onlarla başladı','Hayır, kimse kaçmadı'],ex='Floransa daha **1396’da** bir Bizanslı hocayı Yunanca öğretsin diye çağırmıştı. Fetih yeni bilginler ve kitaplar getirdi; ateş çoktan yanıyordu.',no=['','Yarım yüzyıl önce başlamıştı.','Argyropulos ve Laskaris gibi adlar İtalya’ya geçti.']),
   dict(z='İddia 3',b='“Büyük toplar, yüksek taş surların **devrini** kapattı.”',a=dict(s=sur(yik=0.7)),o=['Büyük ölçüde doğru','Yanlış, sur çok az hasar gördü','Yanlış, toplar yeni değildi'],ex='Toplar yeni değildi ama bu ölçüsü yeniydi. Sonraki yüzyılda kaleler **alçaldı, kalınlaştı** ve toprakla doldu. Tek başına topun yetmediğini, son sözü yine piyadenin söylediğini de unutma.',no=['','Surda dokuz büyük gedik açılmıştı.','Yeni olan ölçü ve süreydi.'])]),
  A('Bugün gez',
-  T('**Topkapı–Edirnekapı** arasındaki surlarda yürü: hendek yer yer bostan, iç sur 12 metre. Vatan Caddesi tam **Lykos vadisinden** geçer; durduğun yer 29 Mayıs’ın gediğidir.',s=seh(sec=0)),
+  T('**Topkapı–Edirnekapı** arasındaki surlarda yürü: hendek yer yer bostan, iç sur 12 metre. Vatan Caddesi tam **Lykos vadisinden** geçer.',s=seh(sec=0)),
   G('Zincirin halkalarını İstanbul Arkeoloji ve Deniz müzelerinde ararsın. Boğaz’dan geçerken Rumelihisarı’na bak: dört ayda yapılmış bir kale için fazla sağlam.','fet-hisar',[0.5,0.5,1.4])),tag='Yap')
 
-yaz(ID,[('Bölüm 1: Kuşatmadan önce','Bin yıllık sur ve 19 yaşında bir sultan.',[sehir,hazir]),('Bölüm 2: Elli üç gün','Toplar, gemiler, tüneller.',[top,gemi,yeralti]),('Bölüm 3: 29 Mayıs ve sonrası','Son gece, efsaneler ve yeni bir şehir.',[son,sonra])],
- sub='Bin yıldır alınamayan bir şehir, 7.000 savunucu ve 21 yaşında bir sultan. Surları sen paylaştır, topa nişan al, gemileri tepeden aşır, tünelleri dinle. Sonra efsaneyi kanıttan ayır.',
- review=[dict(k='Kara surlarının üç katı',v='Hendek, dış sur, 12 metrelik iç sur.'),dict(k='Boğazkesen neden yapıldı?',v='Karadeniz’den gelecek yardımı kesmek için; 1452’de dört ay kadar sürdü.'),dict(k='Toprak set neden dayandı?',v='Yumuşak toprak gülleyi yuttu; taş ise kırılıyordu.'),dict(k='Gemiler karadan inince ne değişti?',v='Savunanlar Haliç surlarına da asker ayırdı, her yer inceldi.'),dict(k='Kerkoporta kapısı',v='Yalnız Dukas yazar, orada değildi; tartışmalı.'),dict(k='Ulubatlı Hasan',v='Adı yaklaşık yüz yıl sonraki bir eklemede geçer; tarihçiler anlaşamıyor.'),dict(k='İstanbul adı',v='Rumca “şehre” sözünden; fetihten önce de vardı, 1930’da resmî oldu.')])
+GEZ=sonra['steps'].pop()['beats'][1:]
+yaz(ID,[
+ ('Bölüm 1: Bin yıllık bilmece','Şehir, surları, yirmi başarısız deneme ve masadaki sekiz kişi.',[sehir,EK.eski,EK.kimler]),
+ ('Bölüm 2: Hazırlık','Boğaz’daki kilit, ordunun midesi, yetişmeyen yardım.',[hazir,EK.hisar,EK.ikmal,EK.haber]),
+ ('Bölüm 3: Elli üç gün','Toplar, gemiler, tüneller ve surun içindeki hayat.',[top,gemi,yeralti,EK.iceride]),
+ ('Bölüm 4: 29 Mayıs','Son gece, efsaneler ve haziranın ilk haftası.',[son,EK.ertesi]),
+ ('Bölüm 5: Yeni başkent','Boş şehri doldurmak, dünyaya yayılan haber, surlarda yürüyüş, sınav.',[sonra,EK.kur_,EK.dunya,EK.yuru(GEZ),EK.sinav])],harita=EK.H,
+ sub='Bin yıldır alınamayan bir şehir, 7.000 savunucu ve 21 yaşında bir sultan. Surları paylaştır, topa nişan al, Boğaz’a kaleyi sen yerleştir, orduyu doyur, gemileri tepeden aşır; sonra boş şehri 1477’ye kadar doldur.',
+ review=EK.REV+[dict(k='Kara surlarının üç katı',v='Hendek, dış sur, 12 metrelik iç sur.'),dict(k='Boğazkesen neden yapıldı?',v='Karadeniz’den gelecek yardımı kesmek için; 1452’de dört ay kadar sürdü.'),dict(k='Toprak set neden dayandı?',v='Yumuşak toprak gülleyi yuttu; taş ise kırılıyordu.'),dict(k='Gemiler karadan inince ne değişti?',v='Savunanlar Haliç surlarına da asker ayırdı, her yer inceldi.'),dict(k='Kerkoporta kapısı',v='Yalnız Dukas yazar, orada değildi; tartışmalı.'),dict(k='Ulubatlı Hasan',v='Adı yaklaşık yüz yıl sonraki bir eklemede geçer; tarihçiler anlaşamıyor.'),dict(k='İstanbul adı',v='Rumca “şehre” sözünden; fetihten önce de vardı, 1930’da resmî oldu.')])

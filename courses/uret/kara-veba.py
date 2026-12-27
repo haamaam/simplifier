@@ -97,7 +97,7 @@ marsilya=D('marsilya','Kuralı delen gemi',8,
 ISTANBUL=A('İstanbul’da karantina',
   T('1838’de II. Mahmud karantinayı **kurdu** ve yönetmesi için bir meclis oluşturdu; içinde yabancı ülkelerin temsilcileri de vardı.',f=ob('fon',240,145,c='#d8e4ea'),d=ob('zemin',240,232,c='#5f8aa0'),c=ob('cami',130,236,s=1.1),g=ob('gemi',360,240,s=1.1,an='salla')),
   T('Tepki büyüktü. Kimi “kaderden kaçılmaz” dedi, kimi kadınların muayene edilmesine karşı çıktı, tüccar da bekleyen malına yanıyordu.',yeni=1,zem=ZEMIN,a=kisi(100,c='#6a7a4a',sakal=1),b=kisi(240,c='#8a5a3a',sakal=1),e=kisi(380,c='#6b3a4a',t='tüccar'),b1=ob('balon',110,112,t='Kader bu.'),b3=ob('balon',375,112,t='Malım çürüyor!')),
-  T('Yanıt aynı kaynaktan geldi. Bir hadis hatırlatıldı: “Bir yerde veba varsa oraya girmeyin; bulunduğunuz yerdeyse **oradan çıkmayın**.” Şeyhülislam karantinanın dine uygun olduğunu açıkladı.',b=dict(c='#f4efe2',sapka='esarp',sc='#f4efe2',t='şeyhülislam'),b1=None,b3=None,b2=ob('balon',240,112,t='Girmeyin, çıkmayın.')),
+  T('Yanıt aynı kaynaktan geldi. Bir hadis hatırlatıldı: “Bir yerde veba varsa oraya girmeyin; bulunduğunuz yerdeyse **oradan çıkmayın**.” Şeyhülislam karantinanın dine uygun olduğunu açıkladı.',b=dict(c='#f4efe2',sapka='sarik',sc='#f4efe2',t='şeyhülislam'),b1=None,b3=None,b2=ob('balon',240,112,t='Girmeyin, çıkmayın.')),
   T('O tarihten sonra İstanbul’da büyük bir veba salgını görülmedi. Karantinanın payı ne kadar, tarihçiler hâlâ tartışıyor; temizlik ve ticaret yolları da değişmişti.',yeni=1,zem=ZEMIN,c=ob('cami',240,236,s=1.3),t=ob('tik',400,120,w=20)))
 istanbul=EK.istanbul(ISTANBUL)
 bugun=D('bugun','700 yıl sonra',8,
