@@ -1,13 +1,49 @@
 {
  "id": "ev-tamiri",
  "title": "Evde tamirat",
- "sub": "Damlayan musluk, tıkanan gider, susmayan rezervuar, duvardan düşen raf. Önce arızayı bul, sonra tek parçayı onar. Duvara vurup dinle, rafı asıp bırak, düşerse nedenini gör.",
+ "sub": "Damlayan musluk, soğuk petek, yamuk kapak, düşen raf. Önce arızayı bul, sonra tek parçayı onar. Duvara vurup dinle, silikonu sabit elle çek, kombiye basınç ver, depremde devrilecek dolabı bağla.",
  "cat": "kultur",
  "icon": "🛠️",
  "theme": "mavi",
  "hero": "tamir",
  "flag": true,
  "review": [
+  {
+   "k": "PH mi, PZ mi?",
+   "v": "Artının arasında ince çizgi varsa PZ (mobilya). Yoksa PH."
+  },
+  {
+   "k": "Çivinin yüksekliği",
+   "v": "145 + çerçevenin yarı boyu − kanca payı."
+  },
+  {
+   "k": "Kapak yamuk",
+   "v": "Yan vidalardan yalnız birini çevir; ikisi birden kaydırır."
+  },
+  {
+   "k": "Silikonun sırrı",
+   "v": "Eskisini tamamen sök, kurut, tekneyi suyla doldurup çek."
+  },
+  {
+   "k": "Petek üstü soğuk",
+   "v": "Hava var: anahtarla al, sonra kombiyi 1,2–1,5 bara doldur."
+  },
+  {
+   "k": "Hepimizin başı ağrıyor",
+   "v": "Karbonmonoksit olabilir: cam, dışarı, 112."
+  },
+  {
+   "k": "Devrilir mi?",
+   "v": "Derinlik ÷ boy 0,5’in altındaysa duvara bağla."
+  },
+  {
+   "k": "Makine su boşaltmıyor",
+   "v": "Fişi çek, alt köşedeki pompa filtresini temizle."
+  },
+  {
+   "k": "Kombi eskidi, kim öder?",
+   "v": "Ev sahibi. Ufak bakım ve kırdığın senden. Hemen, yazılı bildir."
+  },
   {
    "k": "Su basınca sıra",
    "v": "Suyu kes, elektriği kes, kurula, sonra düşün."
@@ -52,8 +88,8 @@
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Su",
-   "desc": "Vana, musluk, gider, rezervuar.",
+   "title": "Bölüm 1: Başlamadan",
+   "desc": "Vana, alet çekmecesi, doğru uç.",
    "lessons": [
     {
      "id": "vana",
@@ -480,6 +516,208 @@
       }
      ]
     },
+    {
+     "id": "alet",
+     "title": "Çekmecede ne olsun?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "On alet, işlerin çoğu",
+       "beats": [
+        {
+         "b": "Yüz parçalık set alma: içinden on tanesini kullanırsın, gerisi yumuşak metal. Şunlar yeter: iki yıldız, bir düz tornavida, **alyan takımı**, pense, ayarlı anahtar, çekiç, metre, terazi, maket bıçağı, fener.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 90,
+           "w": 130,
+           "h": 70,
+           "t": "10 alet",
+           "c": "#dcefdf",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 90,
+           "w": 130,
+           "h": 70,
+           "t": "100 parça",
+           "c": "#f6d9cf",
+           "z1": 24
+          }
+         }
+        },
+        {
+         "b": "**Ayarlı anahtar** (kurbağacık) tek başına bir takım. Kural: ağzı somuna **boşluksuz** kapat ve gücü sabit çeneye ver. Boşlukla çevirirsen köşeleri yersin, sonra usta bile sökemez.",
+         "g": "tmr-anahtar"
+        },
+        {
+         "b": "**Alyan**: altıgen çubuk. Dolap, bisiklet, sandalye; paketin içinden hep bir tane çıkar. Kısa ucuyla sık, uzun ucuyla hızlı çevir.",
+         "g": "tmr-alyan"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yıldız sandığın iki ayrı şey",
+       "beats": [
+        {
+         "b": "Vidanın yalama olmasının bir numaralı nedeni güç değil, **yanlış uç**. “Yıldız” dediğimiz en az üç ayrı baş var.",
+         "g": "tmr-yildiz"
+        },
+        {
+         "b": "**PH**: düz bir artı. **PZ**: artının arasında dört **ince çizgi** daha. Mobilya vidalarının çoğu PZ’dir. PH uçla çevirirsen tutar gibi yapar, tam sıkarken dışarı atar.",
+         "a": {
+          "a": {
+           "k": "tmvidabas",
+           "x": 130,
+           "y": 130,
+           "tur": "ph",
+           "w": 58,
+           "t": "PH: çizgisiz"
+          },
+          "b": {
+           "k": "tmvidabas",
+           "x": 350,
+           "y": 130,
+           "tur": "pz",
+           "w": 58,
+           "t": "PZ: çizgili"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir de **Torx**: altı köşeli yıldız; elektronik, araba, yeni mobilya. Doğru uç başın içinde **kendi durur**: vidayı ucuna takıp ters çevir, düşmüyorsa doğru.",
+         "a": {
+          "a": {
+           "k": "tmvidabas",
+           "x": 130,
+           "y": 130,
+           "tur": "torx",
+           "w": 58,
+           "t": "Torx"
+          },
+          "b": {
+           "k": "tmvidabas",
+           "x": 350,
+           "y": 130,
+           "tur": "alyan",
+           "w": 58,
+           "t": "Alyan"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tmvida",
+       "h": "Hangi uç?",
+       "tur": [
+        {
+         "b": "Yeni aldığın dolabın kapak vidası. Artının arasında **ince çizgiler** görüyorsun.",
+         "bas": "pz",
+         "ex": "**PZ2**: mobilyada en sık görülen. Çekmecende tek uç duracaksa bu olsun."
+        },
+        {
+         "b": "Prizin kapağındaki vida. Düz bir artı, çizgi yok.",
+         "bas": "ph",
+         "ex": "**PH2**. Prizde önce **sigorta**, sonra tornavida."
+        },
+        {
+         "b": "Gözlük değil ama küçük: oyuncağın pil kapağı. Artı, ama **minik**.",
+         "bas": "phk",
+         "ex": "**PH1**. Biçim doğru, boy da doğru olmalı: büyük uç kanala girmez, küçük uç köşeleri yer."
+        },
+        {
+         "b": "Kahve makinesinin arkası. Altı kollu bir çiçek gibi.",
+         "bas": "torx",
+         "ex": "**Torx**. Bazılarının ortasında bir de çıkıntı olur: “burayı açma” demektir."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Vida inat ediyor",
+       "tur": [
+        {
+         "b": "Vidanın başı **yalama** olmuş, uç boşa dönüyor.",
+         "a": {
+          "a": {
+           "k": "tmvidabas",
+           "x": 240,
+           "y": 130,
+           "tur": "ph",
+           "w": 62,
+           "t": ""
+          }
+         },
+         "o": [
+          "Araya lastik koyar, bastırıp yavaş çeviririm",
+          "Daha hızlı ve güçlü çeviririm",
+          "Çekiçle vururum"
+         ],
+         "ex": "Kalın bir paket lastiğini başın üstüne ser, ucu bastır. Lastik boşluğu doldurur. Olmazsa **pense** ile başından tut.",
+         "no": [
+          "",
+          "Kalan köşeyi de yersin.",
+          "Vidayı değil duvarı söker."
+         ]
+        },
+        {
+         "b": "Paslı somun kıpırdamıyor. Elinde ayarlı anahtar var.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "tmr-anahtar",
+           "w": 170,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Pas sökücü sıkar, on dakika beklerim",
+          "Anahtarın sapına boru takıp yüklenirim",
+          "Isıtırım, çakmakla"
+         ],
+         "ex": "Sıvı dişe **sızsın** diye bekle. Sonra önce azıcık sık, sonra gevşet: pas kırılır.",
+         "no": [
+          "",
+          "Cıvata başından kopar.",
+          "Yanında conta, gaz, boya olabilir."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Su",
+   "desc": "Musluk, gider, rezervuar, silikon ve derz.",
+   "lessons": [
     {
      "id": "musluk",
      "title": "Damlayan musluk",
@@ -1292,13 +1530,288 @@
        "ex": "Musluklar kapalıyken dönen sayaç kaçağın **var** olduğunu, vana da **yerini** söyledi. Şimdi gıda boyası damlat: klape mi, taşma borusu mu, onu da görürsün."
       }
      ]
+    },
+    {
+     "id": "silikon",
+     "title": "Silikon ve derz",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Siyahlaşan çizgi",
+       "beats": [
+        {
+         "b": "Duş teknesinin, lavabonun, tezgâhın kenarındaki esnek beyaz çizgi: **silikon**. Su geçirmez, esner. Üç beş yılda ömrü biter: siyahlaşır, kenarından kalkar. Alt komşunun tavanı onunla başlar.",
+         "g": "tmr-silikon"
+        },
+        {
+         "b": "Üstüne yenisini **çekme**. Silikon hiçbir şeye, en çok da eski silikona yapışmaz. İşin yüzde sekseni sökmek, silmek, **kurutmak**; çekmek beş dakika.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "sök, sil, kurut",
+           "d": "%80",
+           "c": "#c98a3a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 40,
+           "w": 70,
+           "t": "çek",
+           "d": "%20",
+           "c": "#5fb36a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Banyo için “**sıhhi tesisat**” ya da “küf önleyici” yazanı, mutfak tezgâhı için “gıda” yazanı al. Boyanacak yere silikon değil **akrilik mastik**: silikonun üstü boya tutmaz.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 140,
+           "w": 150,
+           "h": 90,
+           "t": "banyo\nsilikon",
+           "c": "#dfe6f2",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 160,
+           "h": 90,
+           "t": "boyanacak\nakrilik",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Eskisini sök, hazırla",
+       "b": "Duş teknesinin kenarı siyah. Maket bıçağı, plastik kazıyıcı, alkol, bant. **Sırayla**.",
+       "a": {
+        "zf": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#efe6d6"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 240,
+         "z": -8,
+         "c": "#b89a72"
+        },
+        "y": {
+         "k": "yazi",
+         "x": 240,
+         "y": 130,
+         "t": "eski, siyah silikon",
+         "z1": 26,
+         "c": "#b5302a"
+        }
+       },
+       "is": [
+        {
+         "t": "İki kenarından bıçakla kes, şerit hâlinde çek",
+         "ok": "Uzun şeritler geldi.",
+         "a": {
+          "y": {
+           "t": "şeritler çıktı",
+           "c": "#4a463e"
+          }
+         }
+        },
+        {
+         "t": "Kalan artığı plastik kazıyıcıyla al",
+         "er": "Önce büyük parça.",
+         "ok": "Metal kazıyıcı akrilik tekneyi **çizerdi**.",
+         "a": {
+          "y": {
+           "t": "artık yok"
+          }
+         }
+        },
+        {
+         "t": "Alkolle sil, bir gece kuru bırak",
+         "er": "Artığın üstünden silmek boşuna.",
+         "ok": "Bu gece kimse duş almasın. Islak yere silikon **tutmaz**.",
+         "a": {
+          "y": {
+           "t": "kuru ve yağsız",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "t": "İki yanına kâğıt bant çek, 6 mm aralık bırak",
+         "er": "Islak yüzeyde bant da tutmaz.",
+         "ok": "Kenarlar cetvel gibi olacak.",
+         "a": {
+          "y": {
+           "t": "bant çekildi",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "t": "Tekneyi suyla doldur, sonra çek",
+         "er": "Önce hazırlığı bitir.",
+         "ok": "Su dolunca tekne bir iki milimetre **çöker**. Boşken çekilen silikon, ilk banyoda yırtılır.",
+         "a": {
+          "y": {
+           "t": "dolu tekne",
+           "c": "#2f5a8a"
+          }
+         }
+        }
+       ],
+       "ex": "Tekneyi doldurmayı çoğu usta bile atlar. Silikon kuruyana kadar, **24 saat**, su içinde kalsın."
+      },
+      {
+       "t": "tmsilikon",
+       "h": "Çizgiyi çek",
+       "b": "Sabit hız her şeydir. Baştan sona yaklaşık **altı saniye**.",
+       "ex": "Şimdi parmağını sabunlu suya batırıp tek seferde düzle, bandı silikon **ıslakken** çek, 24 saat suya değdirme."
+      },
+      {
+       "t": "anlat",
+       "h": "Fayansın arası",
+       "beats": [
+        {
+         "b": "Fayansların arasındaki çizgi **derz**: çimento. Kirlenir, dökülür. Dökülen yeri kazı, derz dolguyu yoğurt kıvamında yedir, lastik malayla **çapraz** sıyır, yirmi dakika sonra nemli süngerle sil.",
+         "g": "tmr-derz"
+        },
+        {
+         "b": "Yalnız kirliyse dökme: **karbonat hamuru** ve diş fırçası. Köşelerde (duvar–duvar, duvar–tekne) derz değil **silikon** olur: orası oynar, çimento çatlar.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 120,
+           "y": 140,
+           "w": 150,
+           "h": 90,
+           "t": "düz yüzey\nderz",
+           "c": "#efe8da",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 150,
+           "h": 90,
+           "t": "köşe\nsilikon",
+           "c": "#dfe6f2",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Küf ve kaçak",
+       "tur": [
+        {
+         "b": "Üç ay önce yenilenen silikon yine **siyah nokta** yaptı.",
+         "a": {
+          "a": {
+           "k": "tmcatlak",
+           "x": 240,
+           "y": 145,
+           "tur": "nem"
+          }
+         },
+         "o": [
+          "Banyo kurumuyor: fan ve kapı",
+          "Silikon sahteydi, daha pahalısını çekerim",
+          "Üstüne beyaz boya sürerim"
+         ],
+         "ex": "Küf suya değil **neme** yerleşir. Duştan sonra camı sil, fanı yarım saat çalıştır, kapıyı aralık bırak.",
+         "no": [
+          "",
+          "Hangisini çeksen aynı.",
+          "Boya silikonda durmaz."
+         ]
+        },
+        {
+         "b": "Fayansa vurunca biri **boş ses** veriyor ama çatlak yok.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 180,
+           "y": 140,
+           "w": 90,
+           "h": 90,
+           "t": "",
+           "c": "#eaf2f5",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 280,
+           "y": 140,
+           "w": 90,
+           "h": 90,
+           "t": "tok tok",
+           "c": "#eaf2f5",
+           "z1": 20
+          }
+         },
+         "o": [
+          "Yapışkanı bırakmış: izlerim, oynarsa sökerim",
+          "Hemen kırarım",
+          "Arkasında gizli bölme var"
+         ],
+         "ex": "Tek boş fayans yıllarca durabilir. Yanındakiler de boşsa ya da **kabarıyorsa** dökülecek demektir.",
+         "no": [
+          "",
+          "Yerine aynısını bulman zor.",
+          "Yalnız hava."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
-   "id": "u2",
-   "title": "Bölüm 2: Duvar",
-   "desc": "Asmak, çatlağı okumak, boyamak.",
+   "id": "u3",
+   "title": "Bölüm 3: Duvar",
+   "desc": "Asmak, ölçmek, delik kapatmak, boyamak.",
    "lessons": [
     {
      "id": "duvar",
@@ -1872,6 +2385,615 @@
      ]
     },
     {
+     "id": "tablo",
+     "title": "Ölç, işaretle, as",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir kez ölç, iki kez pişman ol",
+       "beats": [
+        {
+         "b": "**Su terazisi**: sıvının içindeki kabarcık hep en yukarı kaçar. İki çizginin ortasındaysa düz. Terazinin kendisi bozuk olabilir: aynı yerde **ters çevirip** bak; kabarcık aynı yerdeyse güven.",
+         "g": "tmr-terazi"
+        },
+        {
+         "b": "Evin zemini, tavanı, kapısı genelde düz **değildir**. Rafı teraziye göre asarsan tavana göre eğri görünebilir. Yakında uzun bir çizgi varsa (kapı üstü, süpürgelik) göz **ona** bakar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "cizgi",
+           "x": 60,
+           "y": 60,
+           "x2": 420,
+           "y2": 74,
+           "c": "#8a8172",
+           "w": 5
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 140,
+           "y": 150,
+           "x2": 340,
+           "y2": 150,
+           "c": "#8a6a42",
+           "w": 9
+          },
+          "c": {
+           "k": "yazi",
+           "x": 240,
+           "y": 190,
+           "t": "terazide düz, göze eğri",
+           "z1": 18,
+           "c": "#4a463e"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Göz hizası sayısı",
+       "beats": [
+        {
+         "b": "Müzelerin sırrı: resmin **ortası** yerden yaklaşık **145 cm**. Herkes fazla yükseğe asar. Koltuğun üstündeyse alt kenar, sırttan bir karış yukarıda dursun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 150,
+           "y": 150,
+           "x2": 430,
+           "y2": 150,
+           "c": "#2f7d43",
+           "w": 3,
+           "dash": 1
+          },
+          "c": {
+           "k": "kutu",
+           "x": 330,
+           "y": 150,
+           "w": 110,
+           "h": 80,
+           "t": "",
+           "c": "#9ac0d8",
+           "z1": 18
+          },
+          "d": {
+           "k": "yazi",
+           "x": 210,
+           "y": 142,
+           "t": "145",
+           "z1": 18,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Çivinin yeri çerçevenin üstü **değil**. Arkadaki tel, asılınca gerilip yukarı çıkar: teli parmağınla yukarı çek, tepeden kaç santim aşağıda? Bu **kanca payı**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 200,
+           "h": 150,
+           "t": "",
+           "c": "#e6d3b0",
+           "z1": 18
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 160,
+           "y": 130,
+           "x2": 240,
+           "y2": 100,
+           "c": "#6b6054",
+           "w": 3
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 100,
+           "x2": 320,
+           "y2": 130,
+           "c": "#6b6054",
+           "w": 3
+          },
+          "d": {
+           "k": "daire",
+           "x": 240,
+           "y": 100,
+           "w": 5,
+           "c": "#b5302a"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 300,
+           "y": 94,
+           "t": "↕ pay",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Hesap: göz hizası + çerçevenin **yarı boyu** − kanca payı. 145 + 30 − 8 = 167. Kâğıda bir kez yaz, bütün eve yeter.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "145 + yarı boy − pay",
+           "z1": 36,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tmtablo",
+       "h": "Çiviyi nereye?",
+       "tur": [
+        {
+         "b": "Kanepenin **ortasına** tek tablo: 80 × 60 cm. Tel, tepeden 8 cm aşağıda duruyor.",
+         "dv": 360,
+         "en": 80,
+         "boy": 60,
+         "ip": 8,
+         "n": 1,
+         "ar": 0,
+         "mer": 145,
+         "kol": [
+          60,
+          260
+         ],
+         "ex": "(60 + 260) ÷ 2 = **160**; 145 + 30 − 8 = **167**."
+        },
+        {
+         "b": "Boş duvara **üç** çerçeve, her biri 40 × 50. Araları 10 cm, hepsi duvarda ortalı. Pay 5 cm.",
+         "dv": 300,
+         "en": 40,
+         "boy": 50,
+         "ip": 5,
+         "n": 3,
+         "ar": 10,
+         "mer": 145,
+         "ex": "Toplam 140. (300 − 140) ÷ 2 = 80, ilk çerçevenin ortası **100**. 145 + 25 − 5 = **165**."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Son dokunuş",
+       "tur": [
+        {
+         "b": "Tablo her kapı çarpınca **eğriliyor**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 150,
+           "h": 100,
+           "t": "",
+           "c": "#9ac0d8",
+           "z1": 18
+          }
+         },
+         "o": [
+          "Alt köşelere hamur yapıştırıcı",
+          "Daha kalın ve uzun bir çivi çakarım",
+          "Her hafta düzeltirim"
+         ],
+         "ex": "İki çivi de çözer: tel iki noktaya oturur, dönemez.",
+         "no": [
+          "",
+          "Tek nokta yine döner.",
+          "Ömür boyu iş."
+         ]
+        },
+        {
+         "b": "Çivi yok, **kiradasın**, delik istemiyorsun. Çerçeve 1 kilo.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 150,
+           "h": 100,
+           "t": "1 kg",
+           "c": "#e0b070",
+           "z1": 26
+          }
+         },
+         "o": [
+          "Sökülebilen yapışkan şerit",
+          "Çift taraflı bant, bol bol",
+          "Sıcak silikonla duvara"
+         ],
+         "ex": "Paketteki **kiloya** bak, yarısını say. Duvarı alkolle sil, bir saat bekle. Sökerken şeridi **aşağı** çek.",
+         "no": [
+          "",
+          "Boyayı sıvayla birlikte söker.",
+          "İkisi de kopar."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "delik",
+     "title": "Duvardaki delik",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Büyüklüğe göre",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Hazır macun, parmağın ya da ıspatulayla bas, fazlasını sıyır. Kuruyunca hafif zımpara. Beş dakika.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 8,
+           "c": "#4a4038"
+          }
+         },
+         "yeni": 1,
+         "t": "Çivi deliği",
+         "i": "0–5 mm"
+        },
+        {
+         "b": "Dübel deliği: dübeli **çekip çıkar** (vidayı yarım sok, penseyle çek). Derinse iki kat macun: ilki kururken çöker, ikincisi düzler.",
+         "g": "tmr-macun",
+         "t": "Dübel deliği",
+         "i": "6–12 mm"
+        },
+        {
+         "b": "Alçıpanda kapı kolunun açtığı delik. Arkası boş, macun içeri düşer. **Yama filesi** ya da küçük bir alçıpan parçası gerekir.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 52,
+           "c": "#4a4038"
+          }
+         },
+         "yeni": 1,
+         "t": "Yumruk kadar",
+         "i": "5–15 cm"
+        },
+        {
+         "b": "Levha değişir. Köşesi ıslaksa ya da yumuşaksa delik sonuç, neden **su**; önce kaçağı bul.",
+         "a": {
+          "a": {
+           "k": "carpi",
+           "x": 240,
+           "y": 140,
+           "w": 50
+          }
+         },
+         "yeni": 1,
+         "t": "Kapıdan büyük",
+         "i": "dur"
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Kapı kolunun deliği",
+       "b": "Alçıpan duvarda avuç içi kadar delik. Elinde yapışkanlı yama filesi, macun, ıspatula, zımpara, boya. **Sırayla**.",
+       "a": {
+        "zf": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#efe6d6"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 240,
+         "z": -8,
+         "c": "#b89a72"
+        },
+        "d": {
+         "k": "daire",
+         "x": 240,
+         "y": 140,
+         "w": 46,
+         "c": "#3a332a"
+        },
+        "y": {
+         "k": "yazi",
+         "x": 240,
+         "y": 225,
+         "t": "delik",
+         "z1": 18,
+         "c": "#4a463e"
+        }
+       },
+       "is": [
+        {
+         "t": "Kenardaki kopuk kâğıdı kes, tozu sil",
+         "ok": "Kabarık kâğıt macunun altından yine çıkardı.",
+         "a": {
+          "y": {
+           "t": "temiz kenar"
+          }
+         }
+        },
+        {
+         "t": "Yama filesini ortalayıp yapıştır",
+         "er": "Tozlu yere file de yapışmaz.",
+         "ok": "File, macunun **iskeleti**.",
+         "a": {
+          "d": {
+           "c": "#cfc8b8"
+          },
+          "y": {
+           "t": "file"
+          }
+         }
+        },
+        {
+         "t": "İnce bir kat macun, filenin dışına taşır",
+         "er": "File yokken macun içeri düşer.",
+         "ok": "Kalın sürseydin çatlardı. İnce kat, geniş alan.",
+         "a": {
+          "d": {
+           "c": "#e6e0d2",
+           "w": 62
+          },
+          "y": {
+           "t": "1. kat"
+          }
+         }
+        },
+        {
+         "t": "Kuruyunca ikinci kat, daha geniş",
+         "er": "İlk kat ıslakken kazınır.",
+         "ok": "Kenarı **sıfıra** indir: tepsi değil, tepecik gibi.",
+         "a": {
+          "d": {
+           "c": "#efeae0",
+           "w": 80
+          },
+          "y": {
+           "t": "2. kat"
+          }
+         }
+        },
+        {
+         "t": "Zımpara, astar, boya",
+         "er": "Boya her izi gösterir; önce düzle.",
+         "ok": "Feneri duvara **yandan** tut: gölge varsa bir tur daha zımpara.",
+         "a": {
+          "d": {
+           "c": "#f2ede2",
+           "w": 80
+          },
+          "y": {
+           "t": "kayboldu",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ],
+       "ex": "Aynı delik bir daha açılmasın: kapının arkasına beş liralık bir **tampon**."
+      },
+      {
+       "t": "anlat",
+       "h": "Boya neden belli oluyor?",
+       "beats": [
+        {
+         "b": "Aynı renkle dokundun, yine de leke. Üç neden: eski boya **solmuş**, macunlu yer fazla emmiş, rulo yerine fırça kullanmışsın. Çare: astar, aynı rulo, ve gerekirse duvarı **köşeden köşeye** boyamak.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 300,
+           "h": 140,
+           "t": "",
+           "c": "#e8dfc8",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 250,
+           "y": 130,
+           "w": 70,
+           "h": 50,
+           "t": "",
+           "c": "#f0e8d2",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Boya kutusunun dibinden bir kavanoz ayır; üstüne oda, tarih, **renk kodu** yaz. Beş yıl sonra kendine teşekkür edersin.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 200,
+           "h": 110,
+           "t": "Salon\nN 402 · 2026",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Duvar okuması",
+       "tur": [
+        {
+         "b": "Ev sahibi çıkarken “bütün **çivi delikleri** için boya parası” istiyor. Üç yıl oturdun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 235,
+           "s": 1,
+           "c": "#6b7f9a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 235,
+           "s": 1,
+           "c": "#8a5a3a",
+           "t": "ev sahibi"
+          }
+         },
+         "o": [
+          "Delikleri kapatır, gerisini ödemem",
+          "Boyayı komple yaptırırım, sorun çıkmasın",
+          "Depozitoyu hiç istemem"
+         ],
+         "ex": "Kanun: kiracı **olağan kullanımdan** doğan eskimeden sorumlu değil. Girişteki fotoğraflar işini görür. Kiranın kimin cebinden çıktığını ileride ayrıca göreceğiz.",
+         "no": [
+          "",
+          "Üç yıllık boya zaten eskir.",
+          "Senin paran."
+         ]
+        },
+        {
+         "b": "Macunu sürdün, ertesi gün **çatladı**.",
+         "a": {
+          "a": {
+           "k": "tmcatlak",
+           "x": 240,
+           "y": 145,
+           "tur": "kil"
+          }
+         },
+         "o": [
+          "İnce katlarla yeniden sürerim",
+          "Macun bozuk çıkmış, yenisini alırım",
+          "Üstünü bantla kapatırım"
+         ],
+         "ex": "Macun kururken küçülür; kalın olan **kendini yırtar**. Bir kerede 3 milimetreyi geçme.",
+         "no": [
+          "",
+          "Büyük olasılıkla değil.",
+          "Bandın gölgesi görünür."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "boya",
      "title": "Çatlak, küf ve boya",
      "tag": "Yap",
@@ -2231,9 +3353,1933 @@
    ]
   },
   {
-   "id": "u3",
-   "title": "Bölüm 3: Sınır",
-   "desc": "Kendin mi, usta mı?",
+   "id": "u4",
+   "title": "Bölüm 4: Kapı, ısı, makine",
+   "desc": "Yamuk kapak, soğuk petek, görünmeyen gaz, beyaz eşya.",
+   "lessons": [
+    {
+     "id": "kapak",
+     "title": "Yamuk dolap kapağı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Üç vida, üç yön",
+       "beats": [
+        {
+         "b": "Mutfak kapağı sarkınca çoğu kişi “eskidi” der. Oysa her menteşede **ayar vidaları** var; iki dakikalık iş. Kapağı aç, menteşeye bak: önde bir, arkada bir, bazen üstte bir vida.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 140,
+           "w": 120,
+           "h": 190,
+           "t": "",
+           "c": "#f4efe4",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 300,
+           "y": 150,
+           "w": 120,
+           "h": 190,
+           "t": "",
+           "c": "#fbf7ee",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "**Yan vida** (öndeki) kapağı sağa sola iter. Yalnız üsttekini çevirirsen kapak **döner**; ikisini birden çevirirsen **kayar**. **Yükseklik** vidası kaldırır indirir. Arkadaki vida dolaptan uzaklığını ayarlar.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 140,
+           "w": 120,
+           "h": 80,
+           "t": "yan\n← →",
+           "c": "#dfe6f2",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 130,
+           "h": 80,
+           "t": "yükseklik\n↑ ↓",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "c": {
+           "k": "kutu",
+           "x": 395,
+           "y": 140,
+           "w": 130,
+           "h": 80,
+           "t": "derinlik\nileri geri",
+           "c": "#dcefdf",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tmmentese",
+       "h": "Kapağı düzelt",
+       "tur": [
+        {
+         "b": "Sağdaki kapağın **üstü** ortaya yaslanmış, altı iyi. Hangi vida?",
+         "u": -2,
+         "a": 0,
+         "y": 0,
+         "ex": "Yalnız **üst** menteşenin yan vidası. Çeyrek turla başla, bak, sonra bir çeyrek daha."
+        },
+        {
+         "b": "Kapak düz duruyor ama iki kapağın **arası açık**; bir de biraz alçak.",
+         "u": 2,
+         "a": 2,
+         "y": -1,
+         "ex": "İki yan vida aynı yöne, sonra yükseklik. **Önce düzlük, sonra yer.**"
+        },
+        {
+         "b": "Sarkmış kapak: üstü dışa, altı içe kaçmış, alçak.",
+         "u": 2,
+         "a": -1,
+         "y": -2,
+         "ex": "Üç ayar birden. Kapağın ağırlığı üst menteşeyi çeker; en çok **üst** vida gevşer."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kapının ve çekmecenin dili",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Menteşe vidası dönüyor ama tutmuyor. Deliğe tutkallı **kürdan** ya da kibrit çöpü doldur, kuruyunca kes, yeniden vidala.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "tmvidabas",
+           "x": 150,
+           "y": 130,
+           "tur": "pz",
+           "w": 44,
+           "t": ""
+          },
+          "b": {
+           "k": "yazi",
+           "x": 320,
+           "y": 140,
+           "t": "+ kürdan",
+           "z1": 28,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1,
+         "t": "Vida yuvası boşaldı",
+         "i": "dönüyor, tutmuyor"
+        },
+        {
+         "b": "Rayı sil, kırıntıyı al, kuru **mum** ya da silikon sprey sür. Yağ sürme: toz toplar, bir ayda macun olur.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 260,
+           "h": 40,
+           "t": "ray",
+           "c": "#c9ced6",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 180,
+           "w": 240,
+           "h": 50,
+           "t": "mum ✓   yağ ✗",
+           "c": "#fff1cc",
+           "z1": 20
+          }
+         },
+         "yeni": 1,
+         "t": "Çekmece takılıyor",
+         "i": "ray"
+        },
+        {
+         "b": "Nerede sürttüğünü bul: araya **kâğıt** gezdir, sıkıştığı yeri işaretle. Menteşeyi sıkmak çoğu zaman yeter. Yazın sürtüp kışın rahatlayan kapı **nemden** şişiyordur; sonbaharı bekle.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 200,
+           "t": "",
+           "c": "#b98b4a",
+           "z1": 18
+          }
+         },
+         "yeni": 1,
+         "t": "Kapı sürtüyor",
+         "i": "kâğıt testi"
+        },
+        {
+         "b": "Anahtara **kurşun kalem** sür, sok çıkar: grafit kuru yağdır. Sıvı yağ kilidi bir yıl sonra kilitler.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "grafit",
+           "z1": 44,
+           "c": "#4a463e"
+          }
+         },
+         "yeni": 1,
+         "t": "Kilit zor dönüyor",
+         "i": "kurşun kalem"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Elinle yokla",
+       "tur": [
+        {
+         "b": "Kapı **kendi kendine kapanıyor**. Kilit, menteşe sağlam.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 200,
+           "t": "",
+           "c": "#b98b4a",
+           "z1": 18
+          }
+         },
+         "o": [
+          "Menteşe pimine hafif eğim veririm",
+          "Alışırım, kapının altına terlik koyarım",
+          "Kapıyı rendelerim"
+         ],
+         "ex": "Üst menteşenin pimini çıkar, sert zeminde çekiçle **azıcık** eğ, geri tak: sürtünme kapıyı tutar.",
+         "no": [
+          "",
+          "Yer çekimi var.",
+          "Aralık büyür, sorun kalır."
+         ]
+        },
+        {
+         "b": "Kapağın üç menteşesi var; **ortadaki** kırıldı. Kapak hâlâ duruyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 130,
+           "h": 200,
+           "t": "",
+           "c": "#fbf7ee",
+           "z1": 18
+          }
+         },
+         "o": [
+          "Aynısını alır, onu değiştiririm",
+          "Bütün dolabı yenilerim",
+          "Öyle bırakırım, kalan iki tanesi yeter"
+         ],
+         "ex": "Eski menteşeyi yanında götür: yuva çapı genelde **35 mm**. Yük kalan ikisine binince onlar da gider.",
+         "no": [
+          "",
+          "Bir parça ucuz, dolap değil.",
+          "Bir yıl sonra kapak kucağında."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "petek",
+     "title": "Kalorifer ve soğuk oda",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Peteğe elini gezdir",
+       "beats": [
+        {
+         "b": "Petek, içinden sıcak su geçen metal bir kutu. Derdini **nerede soğuk olduğuyla** söyler. Elini üstten alta, girişten uca gezdir.",
+         "g": "tmr-petek"
+        },
+        {
+         "b": "**Üst soğuk, alt sıcak**: hava var, su oraya çıkamıyor. **Alt soğuk, üst sıcak**: dipte çamur birikmiş. **Hepsi soğuk**, ötekiler sıcak: vana kapalı ya da sıkışmış. **Bütün ev soğuk**: sorun kombide.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 75,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "üst\nsoğuk",
+           "c": "#a9cfe0",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 185,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "alt\nsoğuk",
+           "c": "#c9b48e",
+           "z1": 20
+          },
+          "c": {
+           "k": "kutu",
+           "x": 295,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "hepsi\nsoğuk",
+           "c": "#c9ced6",
+           "z1": 20
+          },
+          "d": {
+           "k": "kutu",
+           "x": 405,
+           "y": 120,
+           "w": 100,
+           "h": 80,
+           "t": "bütün\nev",
+           "c": "#f6d9cf",
+           "z1": 20
+          },
+          "e": {
+           "k": "yazi",
+           "x": 75,
+           "y": 190,
+           "t": "hava",
+           "z1": 18,
+           "c": "#b85a00"
+          },
+          "f": {
+           "k": "yazi",
+           "x": 185,
+           "y": 190,
+           "t": "çamur",
+           "z1": 18,
+           "c": "#b85a00"
+          },
+          "g": {
+           "k": "yazi",
+           "x": 295,
+           "y": 190,
+           "t": "vana",
+           "z1": 18,
+           "c": "#b85a00"
+          },
+          "h": {
+           "k": "yazi",
+           "x": 405,
+           "y": 190,
+           "t": "kombi",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Termostatik vana**: sayılar sıcaklık değil, hedef: 3 yaklaşık 20 derece. Oda ısınınca kendini kısar. 5’e getirmek odayı **daha hızlı** ısıtmaz, yalnız daha çok ısıtır. Yazın 5’te bırak, iğnesi sıkışmasın.",
+         "g": "tmr-termostat"
+        }
+       ]
+      },
+      {
+       "t": "tmkombi",
+       "h": "Hava al, basınç ver",
+       "b": "Peteğin üstü soğuk, kombinin göstergesi düşük. Önce petekteki **havayı** al, sonra kombiyi **1,2–1,5 bar** arasına doldur. Kombi kapalı, su ılık.",
+       "bas": 1.0,
+       "ex": "Sıra önemli: hava çıkınca basınç **düşer**, o yüzden doldurma sonda. Gösterge birkaç haftada bir düşüyorsa bir yerde **kaçak** var; doldurup durma."
+      },
+      {
+       "t": "anlat",
+       "h": "Isı nereden kaçıyor?",
+       "beats": [
+        {
+         "b": "Bir evin ısısı duvardan, pencereden, tavandan ve **aralıklardan** kaçar. En ucuzu aralıklar: mum alevini pencere kenarında gezdir; titrediği yere yapışkanlı **fitil**. On dakika, birkaç yüz lira.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "duvar",
+           "d": "",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 220,
+           "h": 100,
+           "w": 70,
+           "t": "pencere",
+           "d": "",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 220,
+           "h": 70,
+           "w": 70,
+           "t": "tavan",
+           "d": "",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 410,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "aralık",
+           "d": "ucuz!",
+           "c": "#5fb36a"
+          }
+         }
+        },
+        {
+         "b": "Plastik pencerenin kanadında yaz–kış ayarı vardır: kenarındaki **yuvarlak pimleri** alyanla çevir, kanat contaya daha sıkı basar. Kışın sık, yazın gevşet; conta ömrü uzar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 170,
+           "h": 190,
+           "t": "",
+           "c": "#dfe9ee",
+           "z1": 18
+          },
+          "b": {
+           "k": "daire",
+           "x": 326,
+           "y": 80,
+           "w": 9,
+           "c": "#8a919e"
+          },
+          "c": {
+           "k": "daire",
+           "x": 326,
+           "y": 130,
+           "w": 9,
+           "c": "#8a919e"
+          },
+          "d": {
+           "k": "daire",
+           "x": 326,
+           "y": 180,
+           "w": 9,
+           "c": "#8a919e"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Peteğin önüne koltuk, üstüne uzun perde koyma: odayı değil **camı** ısıtırsın. Peteğin arkasındaki dış duvara parlak yüzlü bir levha, soğuk evde işe yarar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 330,
+           "y": 170,
+           "w": 90,
+           "h": 110,
+           "t": "",
+           "c": "#f4f1ea",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 220,
+           "y": 190,
+           "w": 90,
+           "h": 70,
+           "t": "koltuk",
+           "c": "#7f9bb8",
+           "z1": 18
+          },
+          "c": {
+           "k": "carpi",
+           "x": 240,
+           "y": 80,
+           "w": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Oda ısınmıyor",
+       "tur": [
+        {
+         "b": "Bir petek buz, ötekiler sıcak. Termostatik vana **3’te**, hava da yok.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "tmr-termostat",
+           "w": 250,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Başlığı söker, iğneyi oynatırım",
+          "Kombinin sıcaklığını en yükseğe alırım",
+          "Peteği değiştiririm"
+         ],
+         "ex": "Yazın aynı yerde duran iğne **yapışır**. Başlık elle sökülür; altındaki pim basınca inip kalkmalı. Pense ile çekme, su fışkırır.",
+         "no": [
+          "",
+          "Öteki odalar hamam olur.",
+          "Beş dakikalık iş için."
+         ]
+        },
+        {
+         "b": "Kombi basıncı her **üç günde** 0,8’e düşüyor.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "pazartesi",
+           "d": "1,4",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 84,
+           "w": 70,
+           "t": "perşembe",
+           "d": "0,8",
+           "c": "#c8553d"
+          }
+         },
+         "o": [
+          "Kuru peçeteyle kaçağı ararım",
+          "Üç günde bir doldururum",
+          "2,5’e kadar doldururum, uzun süre gider"
+         ],
+         "ex": "Peçete ıslanan yeri gösterir. Bulamazsan **genleşme tankı** ya da kombi içi: servis.",
+         "no": [
+          "",
+          "Her yeni su, yeni kireç ve pas.",
+          "Isınınca 3’ü aşar, yere akar."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gaz",
+     "title": "Görünmeyen tehlike",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Gazın kokusu var, zehrin yok",
+       "beats": [
+        {
+         "b": "Doğalgaz kokusuzdur; koku **bilerek** eklenir. Duyarsan: elektrik düğmesine **dokunma** (açma da kapatma da kıvılcım yapar), telefon kullanma, vanayı kapat, pencereyi aç, çık, **187’yi dışarıdan** ara.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 90,
+           "w": 140,
+           "h": 60,
+           "t": "düğme ✗",
+           "c": "#f6d9cf",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 270,
+           "y": 90,
+           "w": 140,
+           "h": 60,
+           "t": "vana ✓",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "c": {
+           "k": "kutu",
+           "x": 400,
+           "y": 90,
+           "w": 110,
+           "h": 60,
+           "t": "cam ✓",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "d": {
+           "k": "kutu",
+           "x": 240,
+           "y": 180,
+           "w": 240,
+           "h": 64,
+           "t": "dışarıdan 187",
+           "c": "#fff1cc",
+           "z1": 26
+          }
+         }
+        },
+        {
+         "b": "**Karbonmonoksit** ise kokmaz, görünmez. Kötü yanan soba, tıkalı baca, kapalı yerde mangal üretir. Baş ağrısı, bulantı, uyku; “hepimiz üşüttük” sanılır. Dedektörü **yatak odasının yakınına** koy.",
+         "g": "tmr-karbon"
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Kış gecesi",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Saat 23.00",
+         "b": "Yayladaki evdesiniz. Lodos esiyor, soba yanıyor. Eşin “**başım çatlıyor**” diyor, çocuk da halsiz. Senin de miden bulanıyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#8a93b0"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "yuz": "uzgun",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 230,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a6a",
+           "kad": 1,
+           "uzun": 1,
+           "yuz": "uzgun",
+           "t": "eşin"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 180,
+           "w": 80,
+           "h": 110,
+           "t": "soba",
+           "c": "#4a4038",
+           "tc": "#fff",
+           "z1": 18
+          }
+         },
+         "o": [
+          [
+           "Pencereleri açar, herkesi dışarı çıkarırım",
+           "Üçü birden hasta olunca akla **CO** gelir. Lodos bacayı tersine çevirmiş."
+          ],
+          [
+           "Ağrı kesici verip yatırırım",
+           "Uyku, bu zehrin **istediği** şey. Şans eseri dedektör çaldı; hemen çıktınız."
+          ]
+         ]
+        },
+        {
+         "z": "Dışarıda",
+         "b": "Temiz havada biraz açıldınız. Çocuk hâlâ uykulu.",
+         "a": {
+          "c": null,
+          "d": {
+           "k": "ev",
+           "x": 390,
+           "y": 240,
+           "s": 1.2
+          }
+         },
+         "o": [
+          [
+           "112’yi ararım, “CO olabilir” derim",
+           "Ekip parmaktan ölçtü, hastanede **oksijen** verildi. “Açık hava yeter” demek yanıltır.",
+           "son",
+           "Doğru cümle"
+          ],
+          [
+           "Geçti, içeri dönelim",
+           "Baca aynı baca. Geri dönen, ikinci kez **daha çabuk** etkilenir.",
+           "son",
+           "Aynı oda"
+          ]
+         ]
+        }
+       ],
+       "ex": "Yılda bir **baca temizliği**, lodosta soba söndürmek, uyumadan ateşi bitirmek. Mangal, küçük jeneratör ve tüplü ısıtıcı kapalı yerde **asla**."
+      },
+      {
+       "t": "fmsort",
+       "q": "Sen mi, servis mi?",
+       "b": "Kombi ve ocakta sınır çizgisi. Kural: gaz ve baca **yetkilinin**.",
+       "bins": [
+        {
+         "k": "s",
+         "n": "Kendim"
+        },
+        {
+         "k": "u",
+         "n": "Yetkili"
+        }
+       ],
+       "items": [
+        {
+         "i": "🎚️",
+         "t": "Basınç göstergesine bakıp su eklemek",
+         "a": "s",
+         "ex": "Doldurma vanasını **kapatmayı** unutma.",
+         "no": "Gaza dokunuyor musun?"
+        },
+        {
+         "i": "🔥",
+         "t": "Kombinin alevi sarı ve titrek yanıyor",
+         "a": "u",
+         "ex": "Temiz yanma **mavidir**. Sarı alev CO demek; kapat, servis çağır.",
+         "no": "Alevin rengi ne söyler?"
+        },
+        {
+         "i": "🌬️",
+         "t": "Peteklerin havasını almak",
+         "a": "s",
+         "ex": "Altına bardak, eline bez.",
+         "no": "İçinden ne çıkar?"
+        },
+        {
+         "i": "🧰",
+         "t": "Ocağı taşırken gaz hortumunu değiştirmek",
+         "a": "u",
+         "ex": "Sızdırmazlık testi yetkilinin işi; sigorta da onu sorar.",
+         "no": "Yanlış yaparsan ne olur?"
+        },
+        {
+         "i": "🧽",
+         "t": "Ocak gözünün tıkanan deliklerini iğneyle açmak",
+         "a": "s",
+         "ex": "Soğukken, kürdanla değil **iğneyle**; kürdan kırılıp kalır.",
+         "no": "Gaz kapalı mı?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Sessiz işaretler",
+       "tur": [
+        {
+         "b": "Kombinin durduğu mutfakta pencereyi **bantla** kapattın, ısı kaçmasın diye. Bir de menfez vardı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 150,
+           "h": 80,
+           "t": "menfez",
+           "c": "#c9ced6",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Menfezi açık bırakırım: ateş hava ister",
+          "Onu da kapatırım, soğuk geliyor",
+          "Yarısını kapatırım, orta yol"
+         ],
+         "ex": "Hava bulamayan alev **CO** üretir. O delik yanlışlıkla yapılmadı.",
+         "no": [
+          "",
+          "En sık ölüm nedeni.",
+          "Yarım hava, yarım yanma."
+         ]
+        },
+        {
+         "b": "Dedektör gece yarısı **bir kez** bip dedi, sustu. On dakika sonra yine.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "tmr-karbon",
+           "w": 260,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Pili bitiyor: değiştiririm",
+          "Tehlike var, evden kaçarım",
+          "Bozuk, fişten çekerim"
+         ],
+         "ex": "Tek ve aralıklı bip **pil**, art arda dört bip **tehlike**. Kılavuzdaki iki sesi bir kez dinle.",
+         "no": [
+          "",
+          "Kaçmak zarar vermez ama sesin dilini öğren.",
+          "Susturulan bekçi."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "makine",
+     "title": "Beyaz eşya servisten önce",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Beş dakikalık bakışlar",
+       "beats": [
+        {
+         "b": "Servis çağrılarının önemli bölümü beş dakikalık işlerden: tıkalı **filtre**, kıvrılmış hortum, kapanmayan kapak, çocuk kilidi. Önce **fişi çek**, sonra şu sırayla bak: elektrik, su, yol, kapak.",
+         "g": "tmr-makine"
+        },
+        {
+         "b": "Çamaşır makinesi titreyip **yürüyorsa** ayakları teraziye al: köşesine bastır, oynayan ayağı çevir, kilit somununu sık. Yeni alındıysa: arkadaki **nakliye cıvataları** söküldü mü?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 150,
+           "w": 130,
+           "h": 160,
+           "t": "",
+           "c": "#f4f1ea",
+           "z1": 18
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 155,
+           "w": 42,
+           "c": "#8fb8cf"
+          },
+          "c": {
+           "k": "daire",
+           "x": 185,
+           "y": 234,
+           "w": 7,
+           "c": "#b5302a"
+          },
+          "d": {
+           "k": "daire",
+           "x": 295,
+           "y": 234,
+           "w": 7,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Buzdolabının kapağına bir **kâğıt para** sıkıştır, çek: kolayca çıkıyorsa conta tutmuyor, motor durmadan çalışır. Contayı ılık sabunlu suyla sil; çoğu yalnız kirli.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 200,
+           "y": 140,
+           "w": 130,
+           "h": 200,
+           "t": "",
+           "c": "#e8edf2",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 320,
+           "y": 140,
+           "w": 70,
+           "h": 40,
+           "t": "₺",
+           "c": "#a9cf9a",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Makine suyu boşaltmıyor",
+       "b": "Çamaşırlar suyun içinde, kapak kilitli. Alt köşede küçük bir kapak var: **pompa filtresi**. Tepsi, havlu, fener.",
+       "a": {
+        "zf": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#efe6d6"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 240,
+         "z": -8,
+         "c": "#b89a72"
+        },
+        "m": {
+         "k": "kutu",
+         "x": 240,
+         "y": 140,
+         "w": 140,
+         "h": 170,
+         "t": "",
+         "c": "#f4f1ea",
+         "z1": 18
+        },
+        "c": {
+         "k": "daire",
+         "x": 240,
+         "y": 140,
+         "w": 46,
+         "c": "#5f9ec4"
+        },
+        "y": {
+         "k": "yazi",
+         "x": 240,
+         "y": 250,
+         "t": "içi su dolu",
+         "z1": 18,
+         "c": "#4a463e"
+        }
+       },
+       "is": [
+        {
+         "t": "Fişi çek, su vanasını kapat",
+         "ok": "Su ile elektrik yan yana: ilk iş hep bu.",
+         "a": {
+          "y": {
+           "t": "fiş çekildi"
+          }
+         }
+        },
+        {
+         "t": "Alt kapağı aç, tepsiyi ve havluyu koy",
+         "er": "Fiş takılıyken elini içeri sokma.",
+         "ok": "Suyun **on litreye** yakını gelecek.",
+         "a": {
+          "y": {
+           "t": "tepsi hazır"
+          }
+         }
+        },
+        {
+         "t": "Yanındaki ince hortumu tepsiye boşalt",
+         "er": "Tepsi olmadan açarsan mutfak göl olur.",
+         "ok": "Bazılarında bu hortum yok; o zaman filtreyi **azar azar** gevşet.",
+         "a": {
+          "c": {
+           "c": "#c9ced6"
+          },
+          "y": {
+           "t": "su boşaldı"
+          }
+         }
+        },
+        {
+         "t": "Filtreyi sola çevirip çıkar, temizle",
+         "er": "İçi doluyken açma.",
+         "ok": "Bir bozuk para, iki toka, bir de çorap. **Suçlular**.",
+         "a": {
+          "y": {
+           "t": "toka, para, tüy"
+          }
+         }
+        },
+        {
+         "t": "Yuvaya fenerle bak, pervaneyi parmağınla çevir",
+         "er": "Filtre çıkmadan yuva görünmez.",
+         "ok": "Dönüyor. Dönmese arada bir şey sıkışmıştı.",
+         "a": {
+          "y": {
+           "t": "pervane dönüyor"
+          }
+         }
+        },
+        {
+         "t": "Filtreyi tam sık, boş programda dene",
+         "er": "Önce yuvayı temizle.",
+         "ok": "Yarım sıkılan filtre **damlatır**: ilk beş dakika başında dur.",
+         "a": {
+          "c": {
+           "c": "#8fb8cf"
+          },
+          "y": {
+           "t": "çalışıyor",
+           "c": "#2f7d43"
+          }
+         }
+        }
+       ],
+       "ex": "Bu filtreyi üç ayda bir temizle. Bulaşık makinesininki **ayda bir**: dibindeki süzgeç yağ tutar, bardaklar kumlu çıkar."
+      },
+      {
+       "t": "anlat",
+       "h": "Ses ve kodun anlamı",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Bardaklar **beyaz tozlu**: tuz bitmiş ya da su sertliği ayarı düşük. Sirkeyle silince çıkıyorsa kireç, çıkmıyorsa cam **aşınmış** (sıcak ve fazla deterjan).",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 90,
+           "t": "tuz + ayar",
+           "c": "#dfe6f2",
+           "z1": 28
+          }
+         },
+         "yeni": 1,
+         "t": "Bulaşıkta kireç",
+         "i": "beyaz bardak"
+        },
+        {
+         "b": "Tüy filtresi her seferde, **yoğuşturucu** ayda bir. Dolu tüy, hem para hem yangın riski.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 90,
+           "t": "tüy = yangın",
+           "c": "#f6d9cf",
+           "z1": 26
+          }
+         },
+         "yeni": 1,
+         "t": "Kurutma uzun sürüyor",
+         "i": "tüy"
+        },
+        {
+         "b": "Arkadaki delik tıkalı: erimiş buzun suyu dışarı değil **içeri** akar. İnce bir çubuk ve ılık su açar.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 90,
+           "t": "arka delik",
+           "c": "#dfe6f2",
+           "z1": 28
+          }
+         },
+         "yeni": 1,
+         "t": "Buzdolabı terliyor",
+         "i": "içeride su"
+        },
+        {
+         "b": "“E18”, “F05”… Kılavuz ya da marka + kod diye arama: çoğu “su almıyor” ya da “boşaltmıyor”. Servise kodu **söyle**; parçayla gelsinler.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "E 18",
+           "z1": 64,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1,
+         "t": "Ekrandaki harf",
+         "i": "hata kodu"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Servis geldi",
+       "tur": [
+        {
+         "b": "Servis: “**Kart yanmış**, yeni makinenin yarı fiyatı.” Makine sekiz yaşında.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 235,
+           "s": 1,
+           "c": "#6b7f9a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 235,
+           "s": 1,
+           "c": "#3b5a7a",
+           "sapka": "kasket",
+           "t": "servis"
+          }
+         },
+         "o": [
+          "İkinci bir fiyat almak isterim",
+          "Hemen yaptırırım, vakit kaybetmem",
+          "Makineyi atarım"
+         ],
+         "ex": "Değişen parçayı **isteme hakkın** var. Kural: yarı fiyatı geçen ve ömrünün yarısını bitirmiş alet için yenisini düşün.",
+         "no": [
+          "",
+          "Beş dakikalık telefon.",
+          "Belki de sigortası atmış bir karttır."
+         ]
+        },
+        {
+         "b": "Çamaşır makinesi **kokuyor**, çamaşır da.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "tmr-makine",
+           "w": 160,
+           "cer": 1
+          }
+         },
+         "o": [
+          "90 derecede boş çalıştırırım",
+          "Her yıkamada daha çok yumuşatıcı koyarım",
+          "Parfümlü deterjana geçerim"
+         ],
+         "ex": "Hep 30 derecede yıkanan makinede **bakteri tabakası** oluşur. Yumuşatıcı onu besler.",
+         "no": [
+          "",
+          "Yemeği vermiş olursun.",
+          "Kokuyu örter."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Bölüm 5: Ev güvende",
+   "desc": "Depreme hazırlık ve davetsiz misafirler.",
+   "lessons": [
+    {
+     "id": "deprem",
+     "title": "Evi sarsıntıya hazırla",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bina ayakta, eşya devrilir",
+       "beats": [
+        {
+         "b": "Orta şiddette bir depremde yaralanmaların çoğu yıkılan binadan değil, **devrilen eşyadan** olur. Bina için mühendis gerekir; dolap için bir matkap, dört vida, yarım saat.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 130,
+           "w": 70,
+           "h": 200,
+           "t": "dolap",
+           "c": "#c98a5a",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 205,
+           "w": 150,
+           "h": 50,
+           "t": "yatak",
+           "c": "#7f9bb8",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Devrilir mi? **Derinliğini boyuna böl.** Kitaplık 30 ÷ 200 = 0,15: ufak sarsıntıda gider. Komodin 40 ÷ 50 = 0,8: kalır. Kabaca **0,5’in altı** şüpheli.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 190,
+           "w": 36,
+           "t": "kitaplık",
+           "d": "0,15",
+           "c": "#c8553d"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 56,
+           "w": 66,
+           "t": "komodin",
+           "d": "0,8",
+           "c": "#5fb36a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bağlarken: **L demiri** ya da kayış, dolabın üstünden duvara. Vida dolabın **iskeletine** girsin, arkasındaki ince levhaya değil. Televizyona kayış, tabloya kapalı kanca; üst raflara ağır koyma.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 160,
+           "y": 140,
+           "w": 80,
+           "h": 190,
+           "t": "",
+           "c": "#c98a5a",
+           "z1": 18
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 120,
+           "y": 46,
+           "x2": 120,
+           "y2": 240,
+           "c": "#8a8172",
+           "w": 6
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 120,
+           "y": 60,
+           "x2": 170,
+           "y2": 46,
+           "c": "#2f7d43",
+           "w": 6
+          },
+          "d": {
+           "k": "yazi",
+           "x": 330,
+           "y": 80,
+           "t": "L demiri",
+           "z1": 24,
+           "c": "#2f7d43"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tmdevril",
+       "h": "Üç bağlantı, altı eşya",
+       "b": "Yatak odası. Elinde yalnız **üç** bağlantı takımı var. Yatağın üstüne ve kapının önüne hiçbir şey düşmesin.",
+       "n": 3,
+       "g": 0.5,
+       "es": [
+        {
+         "ad": "Kitaplık",
+         "w": 30,
+         "h": 190,
+         "x": 196,
+         "yer": "yatak",
+         "c": "#c98a5a"
+        },
+        {
+         "ad": "Gardırop",
+         "w": 58,
+         "h": 205,
+         "x": 366,
+         "yer": "yatak",
+         "c": "#a9794a",
+         "yon": -1
+        },
+        {
+         "ad": "Ayakkabılık",
+         "kisa": "ayakkabılık",
+         "w": 20,
+         "h": 110,
+         "x": 104,
+         "yer": "kapi",
+         "c": "#d8b98a",
+         "yon": -1
+        },
+        {
+         "ad": "Komodin",
+         "w": 42,
+         "h": 52,
+         "x": 162,
+         "yer": "yatak",
+         "c": "#8a6a42"
+        },
+        {
+         "ad": "Şifonyer",
+         "w": 48,
+         "h": 86,
+         "x": 412,
+         "yer": "bos",
+         "c": "#b98b5a"
+        },
+        {
+         "ad": "Boy aynası",
+         "kisa": "ayna",
+         "w": 8,
+         "h": 150,
+         "x": 450,
+         "yer": "bos",
+         "c": "#a9cfe6"
+        }
+       ],
+       "ex": "Kitaplık, gardırop, ayakkabılık. Ayna da devrilir ama **boş köşeye**; yine de camı koridorda kırılmasın, yarın onu da bağla. En ucuz önlem bedava olanı: yatağı dolabın **düşeceği yerden** çek."
+      },
+      {
+       "t": "anlat",
+       "h": "Çantada, duvarda, aklında",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Bir poşette **ayakkabı, fener, düdük**. Depremde gece kesiklerinin çoğu yerdeki camdan.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 360,
+           "h": 80,
+           "t": "ayakkabı + fener + düdük",
+           "c": "#fff1cc",
+           "z1": 22
+          }
+         },
+         "yeni": 1,
+         "t": "Yatağın altı",
+         "i": "poşet"
+        },
+        {
+         "b": "Gaz, su, elektrik: kapatılacak üç yer, evdeki **herkes** bilsin. Ama gaz kokusu yoksa ve hat sağlamsa kapatmak şart değil; açmayı yetkili yapar.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 140,
+           "w": 110,
+           "h": 70,
+           "t": "gaz",
+           "c": "#f6d9cf",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 110,
+           "h": 70,
+           "t": "su",
+           "c": "#dfe6f2",
+           "z1": 26
+          },
+          "c": {
+           "k": "kutu",
+           "x": 370,
+           "y": 140,
+           "w": 120,
+           "h": 70,
+           "t": "elektrik",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "yeni": 1,
+         "t": "Üç vana",
+         "i": "gaz su elektrik"
+        },
+        {
+         "b": "Kişi başı günde 3 litre su, ilaç, belge fotokopisi, nakit, powerbank, radyo. Yılda iki kez, **saat başı** yenile: 1 Mart ve 1 Eylül gibi.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "72 saat",
+           "z1": 56,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1,
+         "t": "Çanta",
+         "i": "72 saat"
+        },
+        {
+         "b": "Telefon hatları kilitlenir; **mesaj** ve internet geçer. Şehir dışından bir akraba “santral” olsun: herkes ona yazar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 240,
+           "n": 4
+          }
+         },
+         "yeni": 1,
+         "t": "Buluşma yeri",
+         "i": "kime yazacağız?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Sarsıntı başladı",
+       "tur": [
+        {
+         "b": "Üçüncü kattasın, oda sallanıyor. Yanında **sağlam bir masa** var, kapı beş adım.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 330,
+           "y": 190,
+           "w": 150,
+           "h": 70,
+           "t": "masa",
+           "c": "#a9794a",
+           "z1": 20
+          },
+          "b": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1,
+           "yuz": "saskin",
+           "c": "#6b7f9a",
+           "t": "sen"
+          }
+         },
+         "o": [
+          "Çöker, masanın altına girerim",
+          "Koşarak merdivenden inerim, dışarı çıkarım",
+          "Kapının kirişinde dururum"
+         ],
+         "ex": "Merdiven binanın **en zayıf** yeridir, kapı kasası bugünkü evlerde korumaz. Yürüyebildiğin sarsıntıda bile yere düşen cam seni bekler.",
+         "no": [
+          "",
+          "En çok yaralanan yer.",
+          "Eski kerpiç evlerden kalma öğüt."
+         ]
+        },
+        {
+         "b": "Sarsıntı bitti. Duvarda **kolondan** geçen eğik bir çatlak var, sıva dökülmüş.",
+         "a": {
+          "a": {
+           "k": "tmcatlak",
+           "x": 240,
+           "y": 145,
+           "tur": "kose"
+          }
+         },
+         "o": [
+          "Çıkar, hasar tespitini beklerim",
+          "Sıvayı kapatır, dikkatli otururum",
+          "Yalnız o odayı kullanmam"
+         ],
+         "ex": "Artçı, zayıflamış binayı ikinci kez dener. e-Devlet’ten **hasar tespit** başvurusu yapılır.",
+         "no": [
+          "",
+          "Bakamadığın şey düzelmez.",
+          "Kolon bütün katların."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "misafir",
+     "title": "Davetsiz misafirler",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kim, nereden, neden?",
+       "beats": [
+        {
+         "b": "Böcek ilacı en son iş. Önce üç soru: **ne yiyor, nereden içiyor, nereden giriyor?** Yemek, su, delik. Üçünden ikisini kapatırsan çoğu gider.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 100,
+           "y": 140,
+           "w": 120,
+           "h": 80,
+           "t": "yemek",
+           "c": "#f6d9cf",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 120,
+           "h": 80,
+           "t": "su",
+           "c": "#dfe6f2",
+           "z1": 26
+          },
+          "c": {
+           "k": "kutu",
+           "x": 380,
+           "y": 140,
+           "w": 120,
+           "h": 80,
+           "t": "delik",
+           "c": "#c9b48e",
+           "z1": 26
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dört yüz",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "**Alman hamamböceği**: açık kahve, 1,5 santim, mutfakta. Gündüz görüyorsan kalabalık. Sprey yayar; **jel yem** yuvaya taşınır. Apartmanda tek daire yetmez, bütün kolon.",
+         "g": "tmr-hamam",
+         "t": "Hamamböceği",
+         "i": "mutfak"
+        },
+        {
+         "b": "**Karınca**: iz bırakarak yürür. Sirkeli bezle **izi sil**, deliğe jel yem koy. Yürüyenleri öldürmek yuvaya dokunmaz.",
+         "g": "tmr-karinca",
+         "t": "Karınca",
+         "i": "sıra"
+        },
+        {
+         "b": "**Un güvesi**: mutfakta uçan küçük kelebek. Unu, bulguru, kuruyemişi aç: ağ gibi iplik varsa at. Dolabı süpür, sirkeyle sil, kalanı **kavanoza** al, bir hafta dondur.",
+         "g": "tmr-guve",
+         "t": "Güve",
+         "i": "kavanoz"
+        },
+        {
+         "b": "Kalem sığan delikten geçer. Deliği **çelik tel ve alçıyla** kapat; köpüğü kemirir. Dışkıyı süpürme: ıslat, sil, eldiven tak.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "sican",
+           "x": 240,
+           "y": 236,
+           "s": 1.4
+          }
+         },
+         "yeni": 1,
+         "t": "Fare",
+         "i": "kalem kadar delik"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hangisi, ne yapmalı?",
+       "tur": [
+        {
+         "b": "Gece mutfağın ışığını yaktın, tezgâhta **iki üç böcek** kaçıştı. Dairen temiz.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "tmr-hamam",
+           "w": 260,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Jel yem ve yönetime haber: bütün kolon",
+          "Sprey sıkıp kapıyı kapatırım",
+          "Temizim, bizden değildir, boş veririm"
+         ],
+         "ex": "Borular boyunca katlar arası gezerler. Spreyle dağılan, **komşuya** gidip döner.",
+         "no": [
+          "",
+          "Kaçan kurtulur.",
+          "Kimden olduğu önemli değil."
+         ]
+        },
+        {
+         "b": "Yatakta sabah **sıra hâlinde** kızarıklık, çarşafta küçük koyu noktalar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 190,
+           "w": 260,
+           "h": 70,
+           "t": "yatak",
+           "c": "#f4efe4",
+           "z1": 20
+          }
+         },
+         "o": [
+          "Tahtakurusu: 60 derece yıkar, uzman çağırırım",
+          "Sivrisinektir, kovucu sürerim",
+          "Yatağı sokağa atarım"
+         ],
+         "ex": "Dikişlere fenerle bak: elma çekirdeği kadar. Sokağa atılan yatak onları **mahalleye** dağıtır.",
+         "no": [
+          "",
+          "Sivrisinek sıra yapmaz, leke bırakmaz.",
+          "Çoğu komodinde ve duvar aralığında."
+         ]
+        },
+        {
+         "b": "Yazın sivrisinek. Balkonda **saksı altlıkları** var.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 180,
+           "w": 200,
+           "h": 50,
+           "t": "altlık: su",
+           "c": "#8cc8ea",
+           "z1": 20
+          }
+         },
+         "o": [
+          "Haftada bir suları dökerim",
+          "Her gece spreyle uyurum",
+          "Pencereyi hiç açmam"
+         ],
+         "ex": "Sivrisinek yumurtadan **bir haftada** çıkar. Bir bardak durgun su yeter. Sonra sineklik.",
+         "no": [
+          "",
+          "İlacı sen de solursun.",
+          "Temmuzda zor."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "title": "Bölüm 6: Sınır",
+   "desc": "Kendin mi, usta mı; kim öder; son sınav.",
    "lessons": [
     {
      "id": "sinir",
@@ -2544,6 +5590,555 @@
        "a": 0,
        "sh": 1,
        "ex": "Priz de önemli, ama ona dokunmak için bile önce **hangi sigortayı** kapatacağını bilmen gerekir. Kapı bekler; su ve elektrik beklemez."
+      }
+     ]
+    },
+    {
+     "id": "kira",
+     "title": "Kim öder: kiracı mı, ev sahibi mi?",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kanunun kısa cevabı",
+       "beats": [
+        {
+         "b": "Borçlar Kanunu’nun mantığı basit: evi **oturulabilir** tutmak ev sahibinin işi. Günlük temizlik ve **ufak bakım** kiracının. Bozan sensen, sen ödersin.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 200,
+           "h": 130,
+           "t": "ev sahibi\nkombi, tesisat,\nçatı, eskiyen",
+           "c": "#dfe6f2",
+           "z1": 19
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 200,
+           "h": 130,
+           "t": "kiracı\nampul, conta,\nfiltre, kırdığı",
+           "c": "#fff1cc",
+           "z1": 19
+          }
+         }
+        },
+        {
+         "b": "Arızayı **hemen ve yazılı** bildir: mesaj yeter. Bildirmezsen büyüyen zarardan sorumlu olursun. Makul sürede yapmazsa yaptırıp kiradan düşme hakkın doğabilir; büyük işte önce bir **avukata** sor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "balon",
+           "x": 150,
+           "y": 84,
+           "t": "Kombi arızalı,\nfotoğraf ekte."
+          },
+          "b": {
+           "k": "balon",
+           "x": 340,
+           "y": 164,
+           "t": "Gördüm."
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Fatura kime?",
+       "b": "Sözleşmede özel bir madde yok, bozan da yok.",
+       "bins": [
+        {
+         "k": "e",
+         "n": "Ev sahibi"
+        },
+        {
+         "k": "k",
+         "n": "Kiracı"
+        }
+       ],
+       "items": [
+        {
+         "i": "🔥",
+         "t": "On iki yıllık kombinin anakartı bitti",
+         "a": "e",
+         "ex": "Eskime, evin kendi derdi.",
+         "no": "Günlük bakım mı bu?"
+        },
+        {
+         "i": "💡",
+         "t": "Ampul yandı, musluk contası eskidi",
+         "a": "k",
+         "ex": "Ufak bakım.",
+         "no": "Kaç liralık iş?"
+        },
+        {
+         "i": "🪟",
+         "t": "Çocuğun topu camı kırdı",
+         "a": "k",
+         "ex": "Bozan öder.",
+         "no": "Kim yaptı?"
+        },
+        {
+         "i": "💧",
+         "t": "Duvarın içindeki boru patladı",
+         "a": "e",
+         "ex": "Ana tesisat. Ama suyu **kapatmak** ve haber vermek senin görevin.",
+         "no": "Oturulabilirlik kimin işi?"
+        },
+        {
+         "i": "🧹",
+         "t": "Kombinin yıllık bakımı",
+         "a": "k",
+         "ex": "Olağan kullanımın bakımı genelde kiracıya düşer; yetkili fişini sakla.",
+         "no": "Her yıl yapılan şey?"
+        },
+        {
+         "i": "🎨",
+         "t": "Beş yıl sonra solmuş duvar boyası",
+         "a": "e",
+         "ex": "Olağan eskime. “Boyalı teslim” maddesi tartışmalıdır, sözleşmeye bak.",
+         "no": "Eskiten kullanım mı, zaman mı?"
+        }
+       ]
+      },
+      {
+       "t": "sohbet",
+       "h": "Ev sahibiyle mesaj",
+       "kisi": "Nermin",
+       "ne": "ev sahibi; iyi niyetli ama “bakarız” demeyi sever",
+       "d": [
+        {
+         "m": [
+          "Merhaba, nasılsın? Aylar oldu görüşmedik :)"
+         ],
+         "o": [
+          [
+           "İyiyim. Kombi dünden beri çalışmıyor, videosu ekte",
+           "“Eyvah, bu soğukta. Hangi marka? Servisi arayayım.”"
+          ],
+          [
+           "Bu nasıl ev, donuyoruz!",
+           "“Önce bir sakin… Ne oldu?” Yarım saat gönül almakla geçti."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Servis “kart değişecek” demiş. Yarısını sen versen?"
+         ],
+         "o": [
+          [
+           "Kombi 12 yıllık; eskime bakımdan sayılmıyor",
+           "“Haklısın, ben sorayım dedim.”"
+          ],
+          [
+           "Olur, yarısı benden",
+           "Ödedin. Altı ay sonra aynı kart yine gitti, yine yarısı senden."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Ustayı **sen** çağırır mısın, ben şehir dışındayım. Parayı sonra hallederiz."
+         ],
+         "o": [
+          [
+           "Çağırırım; tutarı ve “kiradan düşülecek”i buraya yazar mısın?",
+           "“5.400 TL, ocak kirasından düş.” Ekran görüntüsünü sakladın."
+          ],
+          [
+           "Tamam, hallederiz",
+           "Ocakta kira tam istendi. “Hangi para?”"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Girerken, çıkarken",
+       "tur": [
+        {
+         "b": "Yeni eve giriyorsun, anahtar elinde, ev **boş**. İlk on dakika?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "ev",
+           "x": 240,
+           "y": 240,
+           "s": 1.8
+          }
+         },
+         "o": [
+          "Her odanın videosunu çeker, ev sahibine yollarım",
+          "Perde ölçüsü alırım",
+          "Hemen eşyaları taşırım"
+         ],
+         "ex": "Çizik, leke, çalışmayan priz: tarihli video, **depozitonun** sigortasıdır. Sayaçları da çek.",
+         "no": [
+          "",
+          "O da olur, videodan sonra.",
+          "Eşyanın arkası artık görünmez."
+         ]
+        },
+        {
+         "b": "Çıkıyorsun; duvara astığın **raflar** var.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "cizgi",
+           "x": 140,
+           "y": 110,
+           "x2": 340,
+           "y2": 110,
+           "c": "#8a6a42",
+           "w": 10
+          }
+         },
+         "o": [
+          "Söker, delikleri kapatırım",
+          "Bırakırım, hediye olsun",
+          "Söker, delikleri bırakırım"
+         ],
+         "ex": "Ya aldığın hâle getir ya da **yazılı** onay al. Macun yirmi dakika, depozito bir aylık kira.",
+         "no": [
+          "",
+          "Ev sahibi istemeyebilir.",
+          "Kesintinin bahanesi hazır."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Bir cumartesi, dokuz arıza",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "karar",
+       "h": "Yazlık açılıyor",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "09.00",
+         "b": "Altı aydır kapalı yazlık. Kapıyı açtın: **kanalizasyon** kokusu. İçerisi karanlık, sigorta kapalı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 235,
+           "s": 1.25,
+           "c": "#6b7f9a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "ev",
+           "x": 350,
+           "y": 240,
+           "s": 1.6
+          }
+         },
+         "o": [
+          [
+           "Bütün giderlere birer bardak su, camlar açık",
+           "Sifonlar kurumuştu. On dakikada koku kesildi."
+          ],
+          [
+           "Hemen gaz kaçağı diye 187’yi ararım",
+           "Ekip geldi, güldü: “Sifon.” Yine de aramakla **yanlış** yapmadın; emin değilsen ara."
+          ]
+         ]
+        },
+        {
+         "z": "10.00",
+         "b": "Suyu açtın. Banyodan **şırıl şırıl** ses geliyor. Mutfak musluğundan kahverengi su.",
+         "a": {
+          "b": {
+           "k": "tmrez",
+           "x": 350,
+           "y": 150,
+           "s": 0.7,
+           "h": 0.9,
+           "kac": 1
+          }
+         },
+         "o": [
+          [
+           "Önce sese bakar, suyu akmaya bırakırım",
+           "Rezervuarın klapesi kurumuş, kaçırıyor. Kahverengi su üç dakikada duruldu, süzgeci temizledin."
+          ],
+          [
+           "Kahverengi suyla bardak yıkarım",
+           "Pas ve kum perlatörü tıkadı; şimdi iki işin var."
+          ]
+         ]
+        },
+        {
+         "z": "14.00",
+         "b": "Komşu yardım istiyor: “Dolabım **sallanıyor**, bir vida atıver.” Duvar vurunca boş ötüyor, torun dolabın dibinde oynuyor.",
+         "a": {
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 80,
+           "h": 200,
+           "t": "dolap",
+           "c": "#c98a5a",
+           "z1": 18
+          }
+         },
+         "o": [
+          [
+           "Alçıpan dübeli ve L demiri alır, öyle bağlarım",
+           "Kelebek dübel, üstten iki nokta. Çekiştirdin, oynamadı.",
+           "son",
+           "Usta eli"
+          ],
+          [
+           "Elimdeki plastik dübelle bir vida",
+           "Akşam torun tutundu, vida **çıktı**. Dolap yavaş devrildi, kimse altında değildi.",
+           "son",
+           "Bir vida"
+          ]
+         ]
+        }
+       ],
+       "ex": "Üç işte de aynı alışkanlık: **önce arızayı bul**, sonra doğru parçayı seç, sonra dene."
+      },
+      {
+       "t": "fmsort",
+       "q": "Hangi malzeme?",
+       "b": "Çekmeceyi aç.",
+       "bins": [
+        {
+         "k": "s",
+         "n": "Silikon"
+        },
+        {
+         "k": "d",
+         "n": "Derz dolgu"
+        },
+        {
+         "k": "m",
+         "n": "Macun"
+        },
+        {
+         "k": "k",
+         "n": "Kürdan ve tutkal"
+        }
+       ],
+       "items": [
+        {
+         "i": "🚿",
+         "t": "Tekne ile duvarın köşesi",
+         "a": "s",
+         "ex": "Oynayan yer **esnek** ister.",
+         "no": "Orası kıpırdar mı?"
+        },
+        {
+         "i": "🧱",
+         "t": "İki fayansın arası",
+         "a": "d",
+         "ex": "Sabit yüzey, çimento.",
+         "no": "Kıpırdar mı?"
+        },
+        {
+         "i": "🖼️",
+         "t": "Eski dübel deliği",
+         "a": "m",
+         "ex": "İki ince kat.",
+         "no": "Boyanacak mı?"
+        },
+        {
+         "i": "🚪",
+         "t": "Dönen menteşe vidası",
+         "a": "k",
+         "ex": "Deliği **daralt**.",
+         "no": "Vida neden tutmuyor?"
+        },
+        {
+         "i": "🍽️",
+         "t": "Tezgâh ile eviye arası",
+         "a": "s",
+         "ex": "Gıdaya uygun olanı.",
+         "no": "Su değer mi?"
+        }
+       ]
+      },
+      {
+       "t": "tmtablo",
+       "h": "Son çivi",
+       "tur": [
+        {
+         "b": "Yemek masası duvardan **80 ile 240 cm** arasında. Üstüne iki çerçeve: 50 × 70, araları 10 cm. Pay 10 cm.",
+         "dv": 340,
+         "en": 50,
+         "boy": 70,
+         "ip": 10,
+         "n": 2,
+         "ar": 10,
+         "mer": 145,
+         "kol": [
+          80,
+          240
+         ],
+         "ex": "Orta 160, toplam 110, ilk çerçevenin ortası **130**. 145 + 35 − 10 = **170**."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Usta kafası",
+       "tur": [
+        {
+         "b": "Bir tamire başladın, yarısında **anlamadığın** bir parça çıktı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#efe6d6"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 235,
+           "s": 1,
+           "yuz": "saskin",
+           "c": "#6b7f9a"
+          }
+         },
+         "o": [
+          "Durur, fotoğrafını çeker, sorarım",
+          "Zorlarım, bir yere oturur",
+          "Toplar, çöpe atarım"
+         ],
+         "ex": "Her adımda **fotoğraf**: geri toplamanın haritası. Sökmeye başlamadan önce ilk kareyi çek.",
+         "no": [
+          "",
+          "Kırılan parça hep zorlanan parça.",
+          "Yarısı iyiydi."
+         ]
+        },
+        {
+         "b": "Üç arıza aynı gün: **damlayan musluk**, sallanan priz (hafif ısınıyor), gıcırdayan kapı. Sıra?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 100,
+           "y": 140,
+           "w": 120,
+           "h": 70,
+           "t": "damla",
+           "c": "#dfe6f2",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 140,
+           "h": 70,
+           "t": "ısınan priz",
+           "c": "#f6d9cf",
+           "z1": 20
+          },
+          "c": {
+           "k": "kutu",
+           "x": 385,
+           "y": 140,
+           "w": 120,
+           "h": 70,
+           "t": "gıcırtı",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Priz, musluk, kapı",
+          "Musluk, kapı, priz",
+          "Kapı, musluk, priz: kolaydan zora"
+         ],
+         "ex": "**Can, su, konfor.** Isınan prizin sigortasını kapat, elektrikçi çağır; sonra damla; en son ses.",
+         "no": [
+          "",
+          "Yangın beklemez.",
+          "Moral için iyi, ev için kötü."
+         ]
+        }
+       ]
       }
      ]
     }

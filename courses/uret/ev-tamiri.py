@@ -1,4 +1,5 @@
 from kur import *
+import tamir_ek as EK
 K='#b5302a';Y='#2f7d43';OR='#b85a00';M='#2f6fa3';G1='#4a463e'
 ID='ev-tamiri'
 if not os.path.exists(f'{KOK}/{ID}.json'):
@@ -166,6 +167,12 @@ sinir=D('sinir','Ne zaman dur?',8,
   ex='Bilmek yalnız kendin yapmak için değil, **ne istediğini söyleyebilmek** içindir.'),
  S('Yeni eve taşındın. İlk akşam yalnız yarım saatin var. Hangisini yaparsın?',['Vanayı ve sigortayı bulup bir kez denerim','Sallanan prizi hemen sıkılaştırırım','Gıcırdayan kapıları yağlarım'],'Priz de önemli, ama ona dokunmak için bile önce **hangi sigortayı** kapatacağını bilmen gerekir. Kapı bekler; su ve elektrik beklemez.'),tag='Yap')
 
-yaz(ID,[('Bölüm 1: Su','Vana, musluk, gider, rezervuar.',[vana,musluk,gider,rezervuar]),('Bölüm 2: Duvar','Asmak, çatlağı okumak, boyamak.',[duvar,boya]),('Bölüm 3: Sınır','Kendin mi, usta mı?',[sinir])],
- sub='Damlayan musluk, tıkanan gider, susmayan rezervuar, duvardan düşen raf. Önce arızayı bul, sonra tek parçayı onar. Duvara vurup dinle, rafı asıp bırak, düşerse nedenini gör.',
- review=[dict(k='Su basınca sıra',v='Suyu kes, elektriği kes, kurula, sonra düşün.'),dict(k='Musluk ağzından damlıyor',v='Kartuş aşınmış. Eskisini yanında götür.'),dict(k='Su cılız ve yana sıçrıyor',v='Perlatörü sirkede beklet.'),dict(k='Sifondaki su ne işe yarar?',v='Kanalizasyon kokusunu tutar. Kurursa bir bardak su dök.'),dict(k='Rezervuar kendi kendine doluyor',v='Klape kaçırıyor. Gıda boyasıyla dene.'),dict(k='Tozun rengi',v='Kırmızı tuğla, gri beton, beyaz pudra gazbeton.'),dict(k='Raf neden düşer?',v='Yük duvardan uzaklaştıkça üst vidayı daha çok çeker.'),dict(k='Kablo nereden geçer?',v='Priz ve düğmenin dik üstünden, altından ve yanından.'),dict(k='Çamaşır suyu ile tuz ruhu',v='Asla karıştırma: klor gazı.'),dict(k='Gaz kokusu',v='Düğmeye basma, pencereyi aç, çık, 187’yi ara.')])
+yaz(ID,[
+ ('Bölüm 1: Başlamadan','Vana, alet çekmecesi, doğru uç.',[vana,EK.alet]),
+ ('Bölüm 2: Su','Musluk, gider, rezervuar, silikon ve derz.',[musluk,gider,rezervuar,EK.silikon]),
+ ('Bölüm 3: Duvar','Asmak, ölçmek, delik kapatmak, boyamak.',[duvar,EK.tablo,EK.delik,boya]),
+ ('Bölüm 4: Kapı, ısı, makine','Yamuk kapak, soğuk petek, görünmeyen gaz, beyaz eşya.',[EK.kapak,EK.petek,EK.gaz,EK.makine]),
+ ('Bölüm 5: Ev güvende','Depreme hazırlık ve davetsiz misafirler.',[EK.deprem,EK.misafir]),
+ ('Bölüm 6: Sınır','Kendin mi, usta mı; kim öder; son sınav.',[sinir,EK.kira,EK.sinav])],
+ sub='Damlayan musluk, soğuk petek, yamuk kapak, düşen raf. Önce arızayı bul, sonra tek parçayı onar. Duvara vurup dinle, silikonu sabit elle çek, kombiye basınç ver, depremde devrilecek dolabı bağla.',
+ review=EK.REV+[dict(k='Su basınca sıra',v='Suyu kes, elektriği kes, kurula, sonra düşün.'),dict(k='Musluk ağzından damlıyor',v='Kartuş aşınmış. Eskisini yanında götür.'),dict(k='Su cılız ve yana sıçrıyor',v='Perlatörü sirkede beklet.'),dict(k='Sifondaki su ne işe yarar?',v='Kanalizasyon kokusunu tutar. Kurursa bir bardak su dök.'),dict(k='Rezervuar kendi kendine doluyor',v='Klape kaçırıyor. Gıda boyasıyla dene.'),dict(k='Tozun rengi',v='Kırmızı tuğla, gri beton, beyaz pudra gazbeton.'),dict(k='Raf neden düşer?',v='Yük duvardan uzaklaştıkça üst vidayı daha çok çeker.'),dict(k='Kablo nereden geçer?',v='Priz ve düğmenin dik üstünden, altından ve yanından.'),dict(k='Çamaşır suyu ile tuz ruhu',v='Asla karıştırma: klor gazı.'),dict(k='Gaz kokusu',v='Düğmeye basma, pencereyi aç, çık, 187’yi ara.')])
