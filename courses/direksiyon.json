@@ -1,13 +1,53 @@
 {
  "id": "direksiyon",
  "title": "Direksiyon başında",
- "sub": "Sürücü koltuğundan bak: tehlikenin işaretini yakala, kendi tepkinle fren yap, kör noktanı kapat. Yıllardır sürenlerin de gözden kaçırdığı şeyler.",
+ "sub": "Sürücü koltuğundan bak: tehlikenin işaretini yakala, yokuşta stop ettirmeden kalk, otoyolda boşluğu seç, sollamadan önce metreyi bil. Yıllardır sürenlerin de gözden kaçırdığı şeyler.",
  "cat": "arac",
  "icon": "🚗",
  "theme": "turuncu",
  "hero": "drive",
  "flag": true,
  "review": [
+  {
+   "k": "Direksiyonda eller",
+   "v": "Saatin 9 ile 3’ü; göğüsle direksiyon arası en az 25 cm."
+  },
+  {
+   "k": "Yokuşta kalkış",
+   "v": "Gaz, kavrama noktası, burun kalkınca el freni."
+  },
+  {
+   "k": "Uzun iniş",
+   "v": "Çıktığın viteste in: motor freni."
+  },
+  {
+   "k": "Otoyola katılım",
+   "v": "Bak, akış hızına çık, omuz, boşluğa kay. Şeritte durma."
+  },
+  {
+   "k": "Sollama için boş yol",
+   "v": "Kamyon için yaklaşık 360 m, payla 500."
+  },
+  {
+   "k": "Viraj",
+   "v": "Fren düzde, virajda sabit, çıkışta gaz."
+  },
+  {
+   "k": "Kamyonun aynasını görmüyorsan",
+   "v": "Şoför de seni görmüyor."
+  },
+  {
+   "k": "Mesaj okumak",
+   "v": "5 saniye: 90 km/sa hızda 125 metre kör."
+  },
+  {
+   "k": "Uyku bastırdı",
+   "v": "Dur, kahve iç, 20 dakika uyu."
+  },
+  {
+   "k": "Yaralısız kaza",
+   "v": "Fotoğraf, yolu aç, tutanak. Elden anlaşma yok."
+  },
   {
    "k": "Tehlikeyi erken görmek",
    "v": "10–15 saniye ileriye bak; öndekinin ötesindeki fren lambasını ara."
@@ -52,391 +92,244 @@
  "units": [
   {
    "id": "u1",
-   "title": "Bölüm 1: Göz ve mesafe",
-   "desc": "Tehlikeyi önceden gör, durabileceğin hızda git",
+   "title": "Bölüm 1: Koltuğa otur",
+   "desc": "Oturuş, debriyaj, ayna ve park.",
    "lessons": [
     {
-     "id": "tepki",
-     "title": "Tehlikeyi önceden gör",
+     "id": "koltuk",
+     "title": "Önce otur",
      "tag": "Yap",
-     "mins": 11,
+     "mins": 8,
      "steps": [
       {
        "t": "anlat",
-       "h": "Refleks değil, göz",
+       "h": "Koltuk, bir güvenlik parçasıdır",
        "beats": [
         {
-         "b": "Yıllardır süren biriyle yeni ehliyetli biri frene neredeyse **aynı hızla** basar. Aradaki fark ayakta değil gözde: tecrübeli olan nereye bakacağını bilir.",
+         "b": "Çoğu kişi rahat etmek için geriye yatar. O zaman kollar gerilir, fren pedalına **tam basamazsın**, kaza anında kemerin altından kayarsın. Üç dakikalık ayar, arabanın en ucuz güvenlik donanımı.",
          "a": {
-          "zem": {
-           "k": "zemin",
+          "o": {
+           "k": "srotur",
            "x": 240,
-           "y": 236,
-           "z": -5
-          },
-          "a": {
-           "k": "kisi",
-           "x": 130,
-           "y": 235,
-           "s": 1.25,
-           "c": "#3f6fa8",
-           "t": "20 yıllık"
-          },
-          "b": {
-           "k": "kisi",
-           "x": 350,
-           "y": 235,
-           "s": 1.25,
-           "c": "#8a5a7a",
-           "kad": 1,
-           "t": "yeni ehliyetli"
-          },
-          "y": {
-           "k": "yazi",
-           "x": 240,
-           "y": 60,
-           "t": "fren tepkisi: aynı",
-           "z1": 20,
-           "c": "#1d1d22"
+           "y": 130,
+           "iyi": 0,
+           "t": "yanlış: yatık"
           }
          }
         },
         {
-         "b": "Tehlike çoğu zaman **işaret verir**. Bu sokağa bak: park etmiş arabalar, bir minibüs. Hiçbir şey yok gibi. Ama minibüsün arkasını **göremiyorsun**.",
+         "b": "Doğrusu dik ve yakın. **Fren pedalına sonuna kadar** bastığında dizin hâlâ hafif bükük. Bileğini direksiyonun **tepesine** koyabiliyorsun, sırtın koltuktan ayrılmadan.",
          "a": {
-          "k": {
-           "k": "koltuk",
-           "x": 240,
-           "y": 145,
-           "sahne": "top",
-           "tt": 1
-          }
-         },
-         "yeni": 1
-        },
-        {
-         "b": "Bir top yuvarlandı. Top tek başına tehlike değil; ama arkasından **kim gelir**?",
-         "a": {
-          "k": {
-           "tt": 3.7
-          }
-         }
-        },
-        {
-         "b": "Topu görünce ayağını frene götüren, çocuk çıktığında çoktan yavaşlamıştır. Bekleyen ise çocuğu görünce basar. Şimdi bu işaretleri sen yakalayacaksın.",
-         "a": {
-          "k": {
-           "tt": 5.1
+          "o": {
+           "iyi": 1,
+           "t": "doğru: dik, yakın"
           }
          }
         }
        ]
-      },
-      {
-       "t": "tehlike",
-       "sahne": "yan",
-       "h": "Ana yoldasın",
-       "b": "Yol senin, hız 47. İzle."
-      },
-      {
-       "t": "tehlike",
-       "sahne": "kapi",
-       "h": "Dar sokak",
-       "b": "Sağda park etmiş arabalar. Biri ötekilerden farklı."
       },
       {
        "t": "anlat",
-       "h": "Göz nereye bakmalı?",
+       "h": "Beş ayar, bu sırayla",
+       "bicim": "adim",
        "beats": [
         {
-         "b": "Yeni sürücü kaputun önüne bakar. Tecrübeli olan **10–15 saniye** ilerisine. Araba da baktığın yere gider: çukura bakan çukura girer.",
+         "b": "Her ayar bir sonrakini etkiler; o yüzden sıra **önemli**. Direksiyondan başlarsan hepsini yeniden yaparsın.",
+         "a": {
+          "o": {
+           "k": "srotur",
+           "x": 240,
+           "y": 130,
+           "iyi": 1
+          }
+         }
+        },
+        {
+         "t": "Yükseklik",
+         "b": "Gözün ön camın **ortasında** olsun. Kısa boylular koltuğu yükseltmeyi unutur: kaputun önündeki dört metreyi görmezler.",
          "a": {
           "k": {
-           "k": "koltuk",
-           "x": 240,
-           "y": 145,
-           "sahne": "fren",
-           "tt": 1
-          },
-          "h": {
            "k": "halka",
-           "x": 240,
-           "y": 120,
-           "w": 34,
-           "c": "#ffd86b"
+           "x": 217,
+           "y": 68,
+           "w": 26,
+           "c": "#2f7d43"
           }
          }
         },
         {
-         "b": "Öndeki arabanın **ötesine** bak. Onun camından, yanından, virajda çizgilerin üstünden. İki araba önde yanan fren lambası sana bir iki saniye kazandırır.",
+         "t": "İleri geri",
+         "b": "Freni sonuna kadar it. Diz **bükük** kalmalı: düz bacak, çarpışmada kalçayı kırar.",
          "a": {
           "k": {
-           "tt": 3.6
-          },
-          "h": {
-           "x": 230,
-           "y": 118,
-           "w": 24
+           "x": 302,
+           "y": 184
           }
          }
         },
         {
-         "b": "Bu yüzden kamyonun ya da yüksek bir aracın dibinde gitmek zordur: önünü kapatır. **Geri dur**, önün açılsın.",
+         "t": "Sırt",
+         "b": "Kürek kemiklerin koltuğa değerken bileğin direksiyonun üstüne yetişsin. Göğsünle direksiyon arası en az **25 santim**: hava yastığı orada açılır.",
          "a": {
           "k": {
-           "k": "koltuk",
-           "x": 240,
-           "y": 145,
-           "on": 7
-          },
-          "y": {
-           "k": "yazi",
-           "x": 240,
-           "y": 60,
-           "t": "ilerisi görünmüyor",
-           "z1": 19,
-           "c": "#1d1d22"
+           "x": 310,
+           "y": 142
           }
-         },
-         "yeni": 1
+         }
+        },
+        {
+         "t": "Kafalık",
+         "b": "Üstü, başının **üstüyle** aynı hizada; arkana en çok bir yumruk. Boyun hizasında duran kafalık, arkadan çarpmada boynu kaldıraç gibi kırar.",
+         "a": {
+          "k": {
+           "x": 190,
+           "y": 62
+          }
+         }
+        },
+        {
+         "t": "Eller ve ayna",
+         "b": "Eller saatin **9 ile 3’ünde**, başparmaklar dışarıda. 10 ile 2 eski usul: hava yastığı kolları yüzüne fırlatır. En son aynalar.",
+         "a": {
+          "k": null
+         }
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "anlat",
+       "h": "Bir şerit ve bir torba",
+       "beats": [
+        {
+         "b": "Bu mankenler saatte 50 kilometreyle duvara gidiyor. **Kemersiz** ön yolcu, üçüncü kattan düşmüş gibi çarpar. Kemer ön koltukta ölümü **yarıya** indirir; arkada da şart: kemersiz arka yolcu öndekinin üstüne uçar.",
+         "g": "dir-dummy"
+        },
+        {
+         "b": "Hava yastığı saniyenin **otuzda birinde**, saatte 300 kilometreyle açılır. Kemersiz birine yardım etmez, **vurur**. Kemer kalça kemiğinde ve omuzda, düz. Hamilede karnın **altından** geçer.",
+         "g": "dir-hava"
+        },
+        {
+         "b": "**150 santimden kısa ve 36 kilodan hafif** çocuk, çocuk koltuğunda oturur. Bebek arkaya dönük. Kucakta tutulan 10 kiloluk bebek, 50’yle çarpınca 300 kilo çeker: kimse tutamaz.",
+         "g": "dir-cocuk"
         }
        ]
       },
       {
-       "t": "tehlike",
-       "sahne": "fren",
-       "h": "Otoyol, 90 km/sa",
-       "b": "Trafik akıyor. Uzağa bak."
-      },
-      {
-       "t": "tehlike",
-       "sahne": "otobus",
-       "h": "Durakta otobüs",
-       "b": "Sinyali yanıyor, sen yanından geçeceksin."
+       "t": "tani",
+       "h": "Kontak açmadan",
+       "tur": [
+        {
+         "b": "Taksiye bindin, arkadasın, yol beş dakika. Kemer?",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "iki",
+           "v": "-20,20,0,#f2c230|120,-20,180,#5b6b8c",
+           "ok": "",
+           "t": "taksi, beş dakika"
+          }
+         },
+         "o": [
+          "Takarım",
+          "Şehir içinde gerek yok",
+          "Arkada kemer işe yaramaz"
+         ],
+         "ex": "Kazaların çoğu eve **yakın**, kısa yollarda olur. Takmamanın cezası 2027’de yaklaşık 3.200 lira; asıl bedeli o değil.",
+         "no": [
+          "",
+          "50’yle duvar, üçüncü kat.",
+          "Arkadaki uçan ağırlık öndekini de öldürür."
+         ]
+        },
+        {
+         "b": "Arkadan çarptılar, araba az hasarlı ama **boynun** haftalarca ağrıdı. En olası sebep?",
+         "a": {
+          "o": {
+           "k": "srotur",
+           "x": 240,
+           "y": 130,
+           "iyi": 0
+          }
+         },
+         "o": [
+          "Kafalık aşağıdaydı",
+          "Kemer çok sıkıydı",
+          "Koltuk çok öndeydi"
+         ],
+         "ex": "Gövden koltukla ileri gider, başın geride kalır. Kafalık **boşluğu** kapatmak içindir, dinlenmek için değil.",
+         "no": [
+          "",
+          "Kemer önden çarpmada iş görür.",
+          "Arkadan çarpmada etkisi azdır."
+         ]
+        }
+       ]
       }
      ]
     },
     {
-     "id": "hiz",
-     "title": "Durabilir misin?",
+     "id": "kalkis",
+     "title": "Debriyaj: stop ettirmeden",
      "tag": "Yap",
-     "mins": 11,
+     "mins": 10,
      "steps": [
       {
        "t": "anlat",
-       "h": "İki parça",
+       "h": "Üçüncü pedal ne yapar?",
        "beats": [
         {
-         "b": "Durmak iki parçadır. Önce **tepki**: görürsün, anlarsın, ayağın frene gider. Bu sürede araba hiç yavaşlamaz.",
-         "a": {
-          "a": {
-           "k": "yolmesafe",
-           "x": 40,
-           "y": 120,
-           "uz": 425,
-           "k1": 6,
-           "tep": 0,
-           "p": 0,
-           "en": 40,
-           "enad": "40 m",
-           "t": "50 km/sa"
-          }
-         }
+         "b": "Motor hep döner, tekerler durur. İkisini birleştiren disk **debriyaj**. Pedala basınca ayrılırlar; bırakınca birbirine sürtüne sürtüne kenetlenirler. Otomatikte bu işi araba yapar.",
+         "g": "dir-vites"
         },
         {
-         "b": "Beklemediğin bir anda bu yaklaşık **1 saniye**. 50 km/sa hızda 14 metre: üç araba boyu, frene dokunmadan.",
+         "b": "Pedalın ortasında dar bir aralık var: **kavrama noktası**. Disk değmeye başlar, burun hafif kalkar, motorun sesi kalınlaşır. Kalkışın bütün ustalığı orada **bir saniye beklemektir**.",
          "a": {
           "a": {
-           "tep": 13.9,
-           "p": 13.9
-          }
-         }
-        },
-        {
-         "b": "Sonra **fren** başlar. Kuru yolda 12 metre daha. Toplam **26 metre**.",
-         "a": {
-          "a": {
-           "fr": 12.3,
-           "p": 26.2
-          }
-         }
-        },
-        {
-         "b": "Hız 70 olunca tepki 19, fren 24 metre: **43**. Hız yarıdan az arttı, frende gidilen yol **iki kat** oldu. Fren mesafesi hızın karesiyle büyür.",
-         "a": {
-          "b": {
-           "k": "yolmesafe",
-           "x": 40,
-           "y": 230,
-           "uz": 425,
-           "k1": 6,
-           "tep": 19.4,
-           "fr": 24.1,
-           "p": 43.5,
-           "en": 40,
-           "enad": "40 m",
-           "t": "70 km/sa"
-          }
-         }
-        }
-       ]
-      },
-      {
-       "t": "anlat",
-       "h": "26. metredeki çocuk",
-       "beats": [
-        {
-         "b": "Şimdi asıl soru. İki araba yan yana, biri **50**, öteki **70**. İkisi de aynı anda çocuğu görüyor ve frene basıyor.",
-         "a": {
-          "a": {
-           "k": "yolmesafe",
-           "x": 40,
-           "y": 100,
-           "uz": 425,
-           "k1": 9,
-           "p": 0,
-           "en": 26.4,
-           "enad": "çocuk",
-           "t": "50 km/sa"
+           "k": "kutu",
+           "x": 80,
+           "y": 130,
+           "w": 110,
+           "h": 80,
+           "t": "basılı\nayrı",
+           "c": "#dfe6f2",
+           "z1": 20
           },
           "b": {
-           "k": "yolmesafe",
-           "x": 40,
-           "y": 220,
-           "uz": 425,
-           "k1": 9,
-           "p": 0,
-           "en": 26.4,
-           "c": "#b5483a",
-           "t": "70 km/sa"
-          }
-         }
-        },
-        {
-         "b": "50’yle giden çocuğun önünde **durdu**. 70’le giden o noktaya hangi hızla varır? Çoğu kişi “20 ile” der.",
-         "a": {
-          "a": {
-           "p": 26,
-           "tep": 13.9,
-           "fr": 12.3
-          },
-          "b": {
-           "p": 26.4,
-           "tep": 19.4,
-           "fr": 7
-          }
-         }
-        },
-        {
-         "b": "Cevap **yaklaşık 60 km/sa**. Çünkü o daha yeni frene basmıştı. Kilometre saatindeki 20 fark, çocuğa 60 olarak çarpar.",
-         "a": {
-          "y": {
-           "k": "yazi",
-           "x": 340,
-           "y": 165,
-           "t": "≈ 60 km/sa ile çarpar",
-           "z1": 22,
-           "c": "#b5483a"
-          }
-         }
-        }
-       ]
-      },
-      {
-       "t": "frenle",
-       "h": "Kendi tepkinle dene",
-       "b": "Çocuk **22 metre** önünde, ne zaman çıkacağı belli değil. Hız seç, sür, FREN’e bas. Bu sokakta durabildiğin hızı bul.",
-       "d": 22,
-       "mu": 0.8,
-       "hiz": [
-        30,
-        40,
-        50,
-        60,
-        70
-       ],
-       "bas": 70,
-       "en": 40,
-       "ex": "Ama burada frene basmayı **bekliyordun**. Şaşırınca tepki 1 saniyeye çıkar: 50’yle giden o zaman bu çocuğa çarpar. Okul çevresinde 30 sınırı bu yüzden var."
-      },
-      {
-       "t": "frenle",
-       "h": "Yağmur yağıyor",
-       "b": "Aynı sokak, aynı 22 metre. Lastik ıslak asfaltı daha az tutuyor.",
-       "d": 22,
-       "mu": 0.45,
-       "hiz": [
-        30,
-        40,
-        50,
-        60
-       ],
-       "bas": 50,
-       "en": 30,
-       "ex": "Yağmurun **ilk 10–20 dakikası** en kaygan zamandır: asfalttaki yağ ve toz suyla karışır, sonra yıkanıp gider."
-      },
-      {
-       "t": "anlat",
-       "h": "İki saniye",
-       "beats": [
-        {
-         "b": "Öndeki arabayla arana kaç metre koymalısın? Metreyi göz tutturamaz. **Saniye** say: her hızda işe yarar.",
-         "a": {
-          "k": {
-           "k": "koltuk",
-           "x": 240,
-           "y": 145,
-           "on": 22,
-           "oto": 1,
-           "kmh": 90
-          }
-         }
-        },
-        {
-         "b": "Öndeki araba bir levhayı geçince “**bin bir, bin iki**” de. Sayman bitmeden levhaya vardıysan fazla yakınsın.",
-         "a": {
-          "y": {
-           "k": "yazi",
-           "x": 240,
-           "y": 60,
-           "t": "bin bir… bin iki…",
-           "z1": 22,
-           "c": "#1d1d22"
-          }
-         }
-        },
-        {
-         "b": "Kuru yolda en az **2 saniye**. Yağmurda **4**. Karda daha da fazla. Biri araya girerse kızma, yeniden aç: en çok birkaç saniye kaybedersin.",
-         "a": {
-          "a": {
-           "k": "cubuk",
-           "x": 110,
-           "y": 220,
-           "h": 60,
-           "w": 70,
-           "t": "kuru",
-           "d": "2 sn",
-           "c": "#8fae7a"
-          },
-          "b": {
-           "k": "cubuk",
-           "x": 240,
-           "y": 220,
-           "h": 120,
-           "w": 70,
-           "t": "yağmur",
-           "d": "4 sn",
-           "c": "#6fa8cc"
+           "k": "ok",
+           "x": 140,
+           "y": 130,
+           "x2": 170,
+           "y2": 130
           },
           "c": {
-           "k": "cubuk",
-           "x": 370,
-           "y": 220,
-           "h": 170,
-           "w": 70,
-           "t": "kar, buz",
-           "d": "6+ sn",
-           "c": "#aab4c8"
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 120,
+           "h": 80,
+           "t": "kavrıyor\nbekle",
+           "c": "#fff1cc",
+           "z1": 20
+          },
+          "d": {
+           "k": "ok",
+           "x": 306,
+           "y": 130,
+           "x2": 336,
+           "y2": 130
+          },
+          "e": {
+           "k": "kutu",
+           "x": 400,
+           "y": 130,
+           "w": 120,
+           "h": 80,
+           "t": "bırakıldı\ntek parça",
+           "c": "#dcefdf",
+           "z1": 20
           }
          },
          "yeni": 1
@@ -444,56 +337,153 @@
        ]
       },
       {
-       "t": "takip",
-       "h": "Mesafeyi ölç",
-       "b": "Öndeki araba levhayı geçince dokun, sen geçince bir daha.",
+       "t": "srdeb",
+       "h": "Kalk",
        "tur": [
         {
-         "z": "Kuru, 90 km/sa",
-         "v": 90,
-         "sn": 1,
-         "en": 2,
-         "ex": "1 saniye, 25 metre eder. Öndeki sert frene bassa ayağını kaldırana kadar tamponundasın."
+         "b": "Düz yol. Hafif **gaz** ver, debriyajı yavaşça kaydır. “Kavrıyor” yazınca bir an dur, sonra tamamla. Kırmızı direğe var.",
+         "egim": 0,
+         "ex": "Benzinli motor rölantide zayıftır: biraz gaz ister. Dizel çoğu zaman yalnız debriyajla yürür."
         },
         {
-         "z": "Kuru, 110 km/sa",
-         "v": 110,
-         "sn": 2.4,
-         "en": 2,
-         "ex": "2,4 saniye, 73 metre. Gözüne fazla uzak gelebilir; gerekli olan bu."
-        },
-        {
-         "z": "Yağmurlu, 90 km/sa",
-         "v": 90,
-         "sn": 2.2,
-         "en": 4,
-         "islak": 1,
-         "ex": "Kuruda yeterdi. Islak yolda fren neredeyse iki kat uzar, 4 saniye gerekir."
+         "b": "**Yokuş**, yüzde 10. El freni çekili. Önce gaz, sonra kavrama noktası; burun kalkınca el frenini indir. Geri kaçma.",
+         "egim": 10,
+         "ex": "Sınavda da hayatta da aynı: el freni **sen hazır olana kadar** tutar. Yeni arabalardaki yokuş desteği iki saniye bekler, sonra bırakır."
         }
        ]
       },
       {
-       "t": "mcq",
-       "q": "Otoyolda 110’la gidiyorsun, aran 2 saniye. Arkandaki dibine girdi, selektör yapıyor. Sağ şerit boş. En güvenlisi?",
-       "o": [
-        "Sinyal verip sağa geçer, onu önden gönderirim",
-        "Mesafeyi kapatır, hızlanırım",
-        "Frene hafifçe dokunup uyarırım",
-        "Aynı hızda kalır, ona bakmam"
-       ],
-       "a": 0,
-       "sh": 1,
-       "ex": "Dibindeki sürücüyü eğitemezsin; ondan kurtulmak en kısa yol. Frene dokunmak, onun tepki süresini senin tamponunda ölçmektir."
+       "t": "anlat",
+       "h": "Vitesle ilgili üç huy",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Hafif basılı duran ayak diski sürekli **kaydırır**. Kırmızı ışıkta da boşa al, ayağını çek. Baskı balata bir arabada 100 bin kilometre gider, ötekinde 30 bin.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 60,
+           "c": "#8a6a45"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 22,
+           "c": "#5b6270"
+          }
+         },
+         "yeni": 1,
+         "t": "Ayağını pedalda dinlendirme",
+         "i": "balatayı yakan"
+        },
+        {
+         "b": "Uzun inişte **düşük viteste** in: motor arabayı tutar, frenler serin kalır. Yalnız frenle inersen on dakikada kızar, pedal boşa gider. Kural: hangi viteste çıkıyorsan onda in.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "viraj",
+           "v": "-60,74,-14,#e8ebee,k|76,-10,-74,#f2b01e",
+           "ok": "",
+           "t": "iniş: 2. vites",
+           "duz": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Motor freni",
+         "i": "dağ yolunda"
+        },
+        {
+         "b": "Benzinlide 2.500, dizelde 2.000 devirde vites büyüt. Motor bağırmıyor, yakıt azalıyor. Ama altta **titriyorsa** çok erken büyütmüşsün.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 90,
+           "w": 70,
+           "t": "2.000 devir",
+           "d": "az",
+           "c": "#5fb36a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 160,
+           "w": 70,
+           "t": "4.000 devir",
+           "d": "çok",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1,
+         "t": "Erken büyüt",
+         "i": "yakıt"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Burnuna bir koku geldi",
+       "tur": [
+        {
+         "b": "Dik yokuşta trafik. Yarım saattir araba debriyajla **yarım basılı** tutuluyor. Yanık kokusu.",
+         "a": {
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 60,
+           "c": "#c8553d"
+          }
+         },
+         "o": [
+          "El frenini çeker, pedalı bırakırım",
+          "Daha çok gaz veririm",
+          "Kaloriferi kapatırım"
+         ],
+         "ex": "Disk sürtünmeden **300 dereceye** çıkıyor. Yokuşta arabayı debriyaj değil fren tutar. Beş dakika soğursa çoğu zaman kurtulur.",
+         "no": [
+          "",
+          "Daha çok sürtünme, daha çok ısı.",
+          "Koku oradan gelmiyor."
+         ]
+        },
+        {
+         "b": "Uludağ’dan iniyorsun. Fren pedalı **yumuşadı**, araba eskisi gibi durmuyor. Önünde dört viraj var.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "viraj",
+           "v": "-10,70,-24,#f2b01e,f",
+           "ok": "",
+           "t": "",
+           "duz": 1
+          }
+         },
+         "o": [
+          "Vites küçültür, cepte dururum",
+          "Pedala pompalar, hızlanırım",
+          "Kontağı kapatırım"
+         ],
+         "ex": "Kızgın balata tutmaz. Motorla yavaşla, ilk cebe gir, **yarım saat** soğut; su dökme, disk çatlar.",
+         "no": [
+          "",
+          "Pompalamak bir an yardım eder, hız kesmez.",
+          "Direksiyon ve fren desteği de gider."
+         ]
+        }
+       ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "Bölüm 2: Araba ve çevresi",
-   "desc": "Ayna ve park",
-   "lessons": [
+    },
     {
      "id": "ayna",
      "title": "Aynayı doğru kur",
@@ -941,13 +931,839 @@
        "ex": "Cep daraldıkça adımlar aynı kalır, sadece aralarındaki düz kısım kısalır. Sığmayacak gibi görünen yere bile tarif çoğu zaman sokar."
       }
      ]
+    },
+    {
+     "id": "dikpark",
+     "title": "AVM otoparkı: geri geri",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Neden geri geri?",
+       "beats": [
+        {
+         "b": "Burunla girmek kolaydır; ama çıkarken **geri** çıkarsın, iki yanındaki arabalar görüşünü kapatır, arkandan çocuk geçer. Geri girersen zor işi **boş yerde**, sen hazırken yaparsın.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "burunla gir\nkör çık",
+           "c": "#f6d9cf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "geri gir\ngörerek çık",
+           "c": "#dcefdf",
+           "z1": 22
+          }
+         }
+        },
+        {
+         "b": "Üstelik geri giderken dönen tekerler **arkada** kalır: araba dar yere daha keskin girer. Forklift de bu yüzden arkadan döner.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "otopark",
+           "v": "-85,-96,90,#7a8a5a|55,-96,90,#b5483a|30,20,-40,#f2b01e",
+           "ok": "4,2 -12,-40 -14,-76:#2f7d43",
+           "t": ""
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç bakışta",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Gözüne bir boşluk kestir. Boşluğun **iki araba ötesine** kadar düz git, arkanda yer kalsın.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "otopark",
+           "v": "-85,-96,90,#7a8a5a|55,-96,90,#b5483a|-150,20,0,#f2b01e",
+           "ok": "-100,20 20,20:#2f7d43",
+           "t": ""
+          }
+         }
+        },
+        {
+         "t": "Omuz hizası",
+         "b": "Omzun boşluğun **ilk çizgisini** geçip ikinciye gelince dur. Direksiyonu boşluğa doğru **tam** kır.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "otopark",
+           "v": "-85,-96,90,#7a8a5a|55,-96,90,#b5483a|44,20,0,#f2b01e",
+           "ok": "",
+           "t": ""
+          }
+         }
+        },
+        {
+         "t": "İki ayna",
+         "b": "Yavaşça geri. İki aynada da çizgiyi ara: birinde görünüp ötekinde yoksa o yana **yakınsın**. Aynalar aşağı baksın.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "otopark",
+           "v": "-85,-96,90,#7a8a5a|55,-96,90,#b5483a|6,-30,-66,#f2b01e",
+           "ok": "",
+           "t": ""
+          }
+         }
+        },
+        {
+         "t": "Düzelt",
+         "b": "Çizgiler aynalarda **paralel** olunca direksiyonu düzelt, geri devam et. Kapını açabileceğin kadar pay bırak.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "otopark",
+           "v": "-85,-96,90,#7a8a5a|55,-96,90,#b5483a|-15,-94,-90,#f2b01e",
+           "ok": "",
+           "t": ""
+          }
+         }
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "park",
+       "lvl": "dik",
+       "h": "Geri geri gir",
+       "b": "İki arabanın arasındaki yeşil yere **tamamen** gir, düz dur.",
+       "tip": "Önce boşluğu geç, sonra direksiyonu tam sağa kırıp geri gel.",
+       "hint": "Boşluğu bir araba boyu geç; geri gelirken burnun sola, arkan boşluğa dönsün.",
+       "sol": [
+        [
+         0,
+         1,
+         6.5
+        ],
+        [
+         1,
+         -1,
+         4.25
+        ],
+        [
+         0,
+         -1,
+         3
+        ]
+       ],
+       "ex": "Tutmadıysa ısrar etme: **ileri çık**, direksiyonu düzelt, yeniden gel. Usta da iki seferde girer; acemi sekiz seferde aynı açıda uğraşır."
+      },
+      {
+       "t": "tani",
+       "h": "Otoparkta",
+       "tur": [
+        {
+         "b": "Geri görüş kameran var. Ekranda her şey boş. Neden yine de **omzunun üstünden** bakmalısın?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 140,
+           "t": "boş",
+           "c": "#33353d",
+           "tc": "#fff",
+           "z1": 30
+          }
+         },
+         "o": [
+          "Kamera yandan geleni geç görür",
+          "Kamera hep bozuktur",
+          "Kanun yasaklıyor"
+         ],
+         "ex": "Kamera arkanı gösterir, **yandan** koşan çocuğu ekrana girince. Üstünde çamur da olabilir. Kamera, dikiz ve omuz: üçü.",
+         "no": [
+          "",
+          "Çoğu iyi çalışır.",
+          "Böyle bir yasa yok."
+         ]
+        },
+        {
+         "b": "Kimse yokken park etmiş bir arabanın **aynasını** kırdın. Görgü tanığı yok.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "otopark",
+           "v": "-85,-96,90,#7a8a5a|-15,-96,90,#5b6b8c|55,-96,90,#b5483a|40,-10,-60,#f2b01e",
+           "ok": "",
+           "t": ""
+          }
+         },
+         "o": [
+          "Not ve telefonumu bırakırım",
+          "Hemen giderim",
+          "Polis gelene kadar kaçarım"
+         ],
+         "ex": "Hasarlı kazada durup kimlik bırakmak **yasal zorunluluk**; otoparkların hepsinde kamera var. Trafik sigortan öder. Kaçan, birkaç bin liralık işi suça çevirir.",
+         "no": [
+          "",
+          "Kaza yerini terk ağır ceza ve puandır.",
+          "Saçma ama deneyen var."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Göz ve mesafe",
+   "desc": "Tehlikeyi önceden gör, durabileceğin hızda git.",
+   "lessons": [
+    {
+     "id": "tepki",
+     "title": "Tehlikeyi önceden gör",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Refleks değil, göz",
+       "beats": [
+        {
+         "b": "Yıllardır süren biriyle yeni ehliyetli biri frene neredeyse **aynı hızla** basar. Aradaki fark ayakta değil gözde: tecrübeli olan nereye bakacağını bilir.",
+         "a": {
+          "zem": {
+           "k": "zemin",
+           "x": 240,
+           "y": 236,
+           "z": -5
+          },
+          "a": {
+           "k": "kisi",
+           "x": 130,
+           "y": 235,
+           "s": 1.25,
+           "c": "#3f6fa8",
+           "t": "20 yıllık"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 350,
+           "y": 235,
+           "s": 1.25,
+           "c": "#8a5a7a",
+           "kad": 1,
+           "t": "yeni ehliyetli"
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "fren tepkisi: aynı",
+           "z1": 20,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Tehlike çoğu zaman **işaret verir**. Bu sokağa bak: park etmiş arabalar, bir minibüs. Hiçbir şey yok gibi. Ama minibüsün arkasını **göremiyorsun**.",
+         "a": {
+          "k": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 145,
+           "sahne": "top",
+           "tt": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir top yuvarlandı. Top tek başına tehlike değil; ama arkasından **kim gelir**?",
+         "a": {
+          "k": {
+           "tt": 3.7
+          }
+         }
+        },
+        {
+         "b": "Topu görünce ayağını frene götüren, çocuk çıktığında çoktan yavaşlamıştır. Bekleyen ise çocuğu görünce basar. Şimdi bu işaretleri sen yakalayacaksın.",
+         "a": {
+          "k": {
+           "tt": 5.1
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "tehlike",
+       "sahne": "yan",
+       "h": "Ana yoldasın",
+       "b": "Yol senin, hız 47. İzle."
+      },
+      {
+       "t": "tehlike",
+       "sahne": "kapi",
+       "h": "Dar sokak",
+       "b": "Sağda park etmiş arabalar. Biri ötekilerden farklı."
+      },
+      {
+       "t": "anlat",
+       "h": "Göz nereye bakmalı?",
+       "beats": [
+        {
+         "b": "Yeni sürücü kaputun önüne bakar. Tecrübeli olan **10–15 saniye** ilerisine. Araba da baktığın yere gider: çukura bakan çukura girer.",
+         "a": {
+          "k": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 145,
+           "sahne": "fren",
+           "tt": 1
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 120,
+           "w": 34,
+           "c": "#ffd86b"
+          }
+         }
+        },
+        {
+         "b": "Öndeki arabanın **ötesine** bak. Onun camından, yanından, virajda çizgilerin üstünden. İki araba önde yanan fren lambası sana bir iki saniye kazandırır.",
+         "a": {
+          "k": {
+           "tt": 3.6
+          },
+          "h": {
+           "x": 230,
+           "y": 118,
+           "w": 24
+          }
+         }
+        },
+        {
+         "b": "Bu yüzden kamyonun ya da yüksek bir aracın dibinde gitmek zordur: önünü kapatır. **Geri dur**, önün açılsın.",
+         "a": {
+          "k": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 145,
+           "on": 7
+          },
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "ilerisi görünmüyor",
+           "z1": 19,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tehlike",
+       "sahne": "fren",
+       "h": "Otoyol, 90 km/sa",
+       "b": "Trafik akıyor. Uzağa bak."
+      },
+      {
+       "t": "tehlike",
+       "sahne": "otobus",
+       "h": "Durakta otobüs",
+       "b": "Sinyali yanıyor, sen yanından geçeceksin."
+      }
+     ]
+    },
+    {
+     "id": "hiz",
+     "title": "Durabilir misin?",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İki parça",
+       "beats": [
+        {
+         "b": "Durmak iki parçadır. Önce **tepki**: görürsün, anlarsın, ayağın frene gider. Bu sürede araba hiç yavaşlamaz.",
+         "a": {
+          "a": {
+           "k": "yolmesafe",
+           "x": 40,
+           "y": 120,
+           "uz": 425,
+           "k1": 6,
+           "tep": 0,
+           "p": 0,
+           "en": 40,
+           "enad": "40 m",
+           "t": "50 km/sa"
+          }
+         }
+        },
+        {
+         "b": "Beklemediğin bir anda bu yaklaşık **1 saniye**. 50 km/sa hızda 14 metre: üç araba boyu, frene dokunmadan.",
+         "a": {
+          "a": {
+           "tep": 13.9,
+           "p": 13.9
+          }
+         }
+        },
+        {
+         "b": "Sonra **fren** başlar. Kuru yolda 12 metre daha. Toplam **26 metre**.",
+         "a": {
+          "a": {
+           "fr": 12.3,
+           "p": 26.2
+          }
+         }
+        },
+        {
+         "b": "Hız 70 olunca tepki 19, fren 24 metre: **43**. Hız yarıdan az arttı, frende gidilen yol **iki kat** oldu. Fren mesafesi hızın karesiyle büyür.",
+         "a": {
+          "b": {
+           "k": "yolmesafe",
+           "x": 40,
+           "y": 230,
+           "uz": 425,
+           "k1": 6,
+           "tep": 19.4,
+           "fr": 24.1,
+           "p": 43.5,
+           "en": 40,
+           "enad": "40 m",
+           "t": "70 km/sa"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "26. metredeki çocuk",
+       "beats": [
+        {
+         "b": "Şimdi asıl soru. İki araba yan yana, biri **50**, öteki **70**. İkisi de aynı anda çocuğu görüyor ve frene basıyor.",
+         "a": {
+          "a": {
+           "k": "yolmesafe",
+           "x": 40,
+           "y": 100,
+           "uz": 425,
+           "k1": 9,
+           "p": 0,
+           "en": 26.4,
+           "enad": "çocuk",
+           "t": "50 km/sa"
+          },
+          "b": {
+           "k": "yolmesafe",
+           "x": 40,
+           "y": 220,
+           "uz": 425,
+           "k1": 9,
+           "p": 0,
+           "en": 26.4,
+           "c": "#b5483a",
+           "t": "70 km/sa"
+          }
+         }
+        },
+        {
+         "b": "50’yle giden çocuğun önünde **durdu**. 70’le giden o noktaya hangi hızla varır? Çoğu kişi “20 ile” der.",
+         "a": {
+          "a": {
+           "p": 26,
+           "tep": 13.9,
+           "fr": 12.3
+          },
+          "b": {
+           "p": 26.4,
+           "tep": 19.4,
+           "fr": 7
+          }
+         }
+        },
+        {
+         "b": "Cevap **yaklaşık 60 km/sa**. Çünkü o daha yeni frene basmıştı. Kilometre saatindeki 20 fark, çocuğa 60 olarak çarpar.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 340,
+           "y": 165,
+           "t": "≈ 60 km/sa ile çarpar",
+           "z1": 22,
+           "c": "#b5483a"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "frenle",
+       "h": "Kendi tepkinle dene",
+       "b": "Çocuk **22 metre** önünde, ne zaman çıkacağı belli değil. Hız seç, sür, FREN’e bas. Bu sokakta durabildiğin hızı bul.",
+       "d": 22,
+       "mu": 0.8,
+       "hiz": [
+        30,
+        40,
+        50,
+        60,
+        70
+       ],
+       "bas": 70,
+       "en": 40,
+       "ex": "Ama burada frene basmayı **bekliyordun**. Şaşırınca tepki 1 saniyeye çıkar: 50’yle giden o zaman bu çocuğa çarpar. Okul çevresinde 30 sınırı bu yüzden var."
+      },
+      {
+       "t": "frenle",
+       "h": "Yağmur yağıyor",
+       "b": "Aynı sokak, aynı 22 metre. Lastik ıslak asfaltı daha az tutuyor.",
+       "d": 22,
+       "mu": 0.45,
+       "hiz": [
+        30,
+        40,
+        50,
+        60
+       ],
+       "bas": 50,
+       "en": 30,
+       "ex": "Yağmurun **ilk 10–20 dakikası** en kaygan zamandır: asfalttaki yağ ve toz suyla karışır, sonra yıkanıp gider."
+      },
+      {
+       "t": "anlat",
+       "h": "İki saniye",
+       "beats": [
+        {
+         "b": "Öndeki arabayla arana kaç metre koymalısın? Metreyi göz tutturamaz. **Saniye** say: her hızda işe yarar.",
+         "a": {
+          "k": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 145,
+           "on": 22,
+           "oto": 1,
+           "kmh": 90
+          }
+         }
+        },
+        {
+         "b": "Öndeki araba bir levhayı geçince “**bin bir, bin iki**” de. Sayman bitmeden levhaya vardıysan fazla yakınsın.",
+         "a": {
+          "y": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "bin bir… bin iki…",
+           "z1": 22,
+           "c": "#1d1d22"
+          }
+         }
+        },
+        {
+         "b": "Kuru yolda en az **2 saniye**. Yağmurda **4**. Karda daha da fazla. Biri araya girerse kızma, yeniden aç: en çok birkaç saniye kaybedersin.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "kuru",
+           "d": "2 sn",
+           "c": "#8fae7a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "yağmur",
+           "d": "4 sn",
+           "c": "#6fa8cc"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "kar, buz",
+           "d": "6+ sn",
+           "c": "#aab4c8"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "takip",
+       "h": "Mesafeyi ölç",
+       "b": "Öndeki araba levhayı geçince dokun, sen geçince bir daha.",
+       "tur": [
+        {
+         "z": "Kuru, 90 km/sa",
+         "v": 90,
+         "sn": 1,
+         "en": 2,
+         "ex": "1 saniye, 25 metre eder. Öndeki sert frene bassa ayağını kaldırana kadar tamponundasın."
+        },
+        {
+         "z": "Kuru, 110 km/sa",
+         "v": 110,
+         "sn": 2.4,
+         "en": 2,
+         "ex": "2,4 saniye, 73 metre. Gözüne fazla uzak gelebilir; gerekli olan bu."
+        },
+        {
+         "z": "Yağmurlu, 90 km/sa",
+         "v": 90,
+         "sn": 2.2,
+         "en": 4,
+         "islak": 1,
+         "ex": "Kuruda yeterdi. Islak yolda fren neredeyse iki kat uzar, 4 saniye gerekir."
+        }
+       ]
+      },
+      {
+       "t": "mcq",
+       "q": "Otoyolda 110’la gidiyorsun, aran 2 saniye. Arkandaki dibine girdi, selektör yapıyor. Sağ şerit boş. En güvenlisi?",
+       "o": [
+        "Sinyal verip sağa geçer, onu önden gönderirim",
+        "Mesafeyi kapatır, hızlanırım",
+        "Frene hafifçe dokunup uyarırım",
+        "Aynı hızda kalır, ona bakmam"
+       ],
+       "a": 0,
+       "sh": 1,
+       "ex": "Dibindeki sürücüyü eğitemezsin; ondan kurtulmak en kısa yol. Frene dokunmak, onun tepki süresini senin tamponunda ölçmektir."
+      }
+     ]
+    },
+    {
+     "id": "viraj",
+     "title": "Virajı dışarıda bitir",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Lastiğin bir bütçesi var",
+       "beats": [
+        {
+         "b": "Lastik yere bir avuç içi kadar değer, dört avuç: bütün araba. Bu avuçların tutabileceği toplam kuvvet **sınırlıdır**. Bunu fren için de harcarsın, dönmek için de; ama **ikisi birden** olunca bütçe biter.",
+         "g": "dir-viraj"
+        },
+        {
+         "b": "Bu yüzden: **düzken** fren, virajda sabit gaz, çıkışta hızlan. Virajın içinde “çok hızlıyım” deyip frene basmak, bütçeyi aşan son harcamadır: araba düz gider.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 85,
+           "y": 130,
+           "w": 120,
+           "h": 80,
+           "t": "düzde\nfren",
+           "c": "#f6d9cf",
+           "z1": 20
+          },
+          "b": {
+           "k": "ok",
+           "x": 150,
+           "y": 130,
+           "x2": 180,
+           "y2": 130
+          },
+          "c": {
+           "k": "kutu",
+           "x": 245,
+           "y": 130,
+           "w": 120,
+           "h": 80,
+           "t": "virajda\nsabit",
+           "c": "#fff1cc",
+           "z1": 20
+          },
+          "d": {
+           "k": "ok",
+           "x": 310,
+           "y": 130,
+           "x2": 340,
+           "y2": 130
+          },
+          "e": {
+           "k": "kutu",
+           "x": 405,
+           "y": 130,
+           "w": 120,
+           "h": 80,
+           "t": "çıkışta\ngaz",
+           "c": "#dcefdf",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Hız iki katına çıkarsa savrulma **dört katına** çıkar. 60’la rahat döndüğün virajı 80’le denemek, 20 fazla değil, neredeyse **iki kat** zorlamaktır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 85,
+           "w": 70,
+           "t": "60 km/sa",
+           "d": "0,31 g",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 152,
+           "w": 70,
+           "t": "80 km/sa",
+           "d": "0,56 g",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "srviraj",
+       "h": "Kaçla girersin?",
+       "tur": [
+        {
+         "b": "Kuru asfalt, orta viraj. Yana itişi **0,20–0,35 g** arasında tut: ne savrul, ne gereksiz yavaşla.",
+         "R": 90,
+         "mu": 0.8,
+         "lo": 48,
+         "hi": 62,
+         "ex": "0,3 g’de koltuk yanı seni tutar, çay bardakta kalır. Sınır 95’teydi ama **pay** bıraktın: kum, yağ, geyik."
+        },
+        {
+         "b": "Aynı viraj, ilk **yağmur**. Asfalttaki yağ ve toz sabun gibi oldu.",
+         "R": 90,
+         "mu": 0.42,
+         "lo": 40,
+         "hi": 56,
+         "ex": "Lastiğin sınırı yarıya indi: 69’da yoldan çıkardın. Yağmurun **ilk on dakikası** en kaygan zamandır; sonra yol yıkanır."
+        },
+        {
+         "b": "Dağ yolu, **keskin** dönüş, gölgede donmuş kar.",
+         "R": 30,
+         "mu": 0.2,
+         "kar": 1,
+         "lo": 20,
+         "hi": 26,
+         "ex": "Sınır 28. Kışın “bir şey olmaz” diyen 40’la girer ve bariyeri bulur. Girmeden **yürüme hızına** yakın in."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Virajın içinde",
+       "tur": [
+        {
+         "b": "Viraja hızlı girdin, araba **dışa** kayıyor. Direksiyonu daha çok kırınca hiçbir şey değişmiyor.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "viraj",
+           "v": "70,60,60,#f2b01e",
+           "ok": "78,82 104,124:#c8372d",
+           "t": ""
+          }
+         },
+         "o": [
+          "Gazı bırakır, biraz açarım",
+          "Direksiyonu sonuna kadar kırarım",
+          "El frenini çekerim"
+         ],
+         "ex": "Ön lastikler bütçeyi aştı. Kırmak daha çok ister; **açmak** yeniden tutundurur. Yön kaybı yarım metre, kazanç bütün araba.",
+         "no": [
+          "",
+          "Yan duran lastik kızaktır.",
+          "Arkayı da koparırsın."
+         ]
+        },
+        {
+         "b": "Dağ yolunda karşıdan gelen, virajı **keserek** senin şeridinden çıktı.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "viraj",
+           "v": "60,20,-62,#b5483a|-150,82,0,#f2b01e",
+           "ok": "34,66 20,84:#c8372d",
+           "t": "",
+           "duz": 1
+          }
+         },
+         "o": [
+          "Sağa yakın, yavaş girerim",
+          "Ben de keserim, yol kısalıyor",
+          "Ortadan giderim"
+         ],
+         "ex": "Görmediğin yerde karşıdaki **her zaman** hata yapıyormuş gibi gir. Korna çalmak burada hakkındır: dağ yolunun selamı.",
+         "no": [
+          "",
+          "İki kesen birbirini bulur.",
+          "Çizginin üstü kimsenin değil."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "u3",
    "title": "Bölüm 3: Başkalarıyla",
-   "desc": "Kavşak, dönel kavşak, siren",
+   "desc": "Kavşak, levha, siren ve kaportası olmayanlar.",
    "lessons": [
     {
      "id": "sagdan",
@@ -1520,13 +2336,1524 @@
        "ex": "Koridor en sol şerit ile onun yanındaki arasında açılır: soldaki sola, ortadaki ve sağdaki sağa. Emniyet şeridi ise zaten yardımın yolu."
       }
      ]
+    },
+    {
+     "id": "levha",
+     "title": "Şekli konuşan levhalar",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Okumadan anla",
+       "beats": [
+        {
+         "b": "Levhanın işi yarım saniyede anlaşılmaktır; o yüzden önce **şekil** konuşur. Üçgen: dikkat. Kırmızı yuvarlak: yapma. Mavi yuvarlak: yap. Dikdörtgen: bilgi.",
+         "a": {
+          "a": {
+           "k": "srlevha",
+           "x": 75,
+           "y": 110,
+           "tip": "tehlike",
+           "bo": 42,
+           "sm": "!",
+           "dir": 50,
+           "t": "dikkat",
+           "z1": 36
+          },
+          "b": {
+           "k": "srlevha",
+           "x": 185,
+           "y": 110,
+           "tip": "yasak",
+           "bo": 38,
+           "sm": "50",
+           "dir": 50,
+           "t": "yapma"
+          },
+          "c": {
+           "k": "srlevha",
+           "x": 295,
+           "y": 110,
+           "tip": "emir",
+           "bo": 38,
+           "sm": "↱",
+           "dir": 50,
+           "t": "yap",
+           "z1": 36
+          },
+          "d": {
+           "k": "srlevha",
+           "x": 405,
+           "y": 110,
+           "tip": "bilgi",
+           "bo": 36,
+           "sm": "P",
+           "dir": 50,
+           "t": "bilgi",
+           "z1": 38
+          }
+         }
+        },
+        {
+         "b": "İki levha **şekliyle tektir**: sekizgen DUR ve ters üçgen YOL VER. Kar kaplasa, arkadan görsen bile tanı diye. DUR’da tekerler **tamamen** durur; “yavaşladım” yetmez.",
+         "a": {
+          "a": {
+           "k": "srlevha",
+           "x": 150,
+           "y": 110,
+           "tip": "dur",
+           "t": "DUR"
+          },
+          "b": {
+           "k": "srlevha",
+           "x": 330,
+           "y": 110,
+           "tip": "yolver",
+           "t": "YOL VER"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Hangi aileden?",
+       "b": "Yazıyı değil, anlamı düşün.",
+       "bins": [
+        {
+         "k": "t",
+         "n": "Üçgen: dikkat"
+        },
+        {
+         "k": "y",
+         "n": "Kırmızı halka: yasak"
+        },
+        {
+         "k": "e",
+         "n": "Mavi yuvarlak: zorunlu"
+        }
+       ],
+       "items": [
+        {
+         "i": "🦌",
+         "t": "Yola geyik çıkabilir",
+         "a": "t",
+         "ex": "Uyarır; yavaşlamak sana kalmış. O levha **ölü geyik sayılıp** konur.",
+         "no": "Bir şey yasaklıyor mu?"
+        },
+        {
+         "i": "🚛",
+         "t": "Sollamak yok",
+         "a": "y",
+         "ex": "Levha **son** levhasına ya da kavşağa kadar geçerli.",
+         "no": "Bir hareketi durduruyor mu?"
+        },
+        {
+         "i": "⛓️",
+         "t": "Buradan sonra zincir tak",
+         "a": "e",
+         "ex": "Mavi yuvarlak, içinde zincirli teker. Kar başlayınca değil, **levhadan önceki cepte** tak.",
+         "no": "Yapmanı mı istiyor?"
+        },
+        {
+         "i": "🛝",
+         "t": "Okul geçidi",
+         "a": "t",
+         "ex": "Üçgen içinde iki çocuk. Hız sınırı değişmese de ayağın frende.",
+         "no": "Neye karşı uyarıyor?"
+        },
+        {
+         "i": "📏",
+         "t": "İki aracın arası en az 70 metre",
+         "a": "y",
+         "ex": "Tünellerde görürsün: yangın bir arabada kalsın diye.",
+         "no": "Daha azını yapabilir misin?"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Hız sınırları",
+       "beats": [
+        {
+         "b": "Levha yoksa otomobil için: şehir içi **50**, iki yönlü şehirlerarası **90**, bölünmüş yol **110**, otoyol **130**, bazı yap-işlet otoyollarında **140**. Levha varsa **levha** geçerli.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 60,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "şehir",
+           "d": "50",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 108,
+           "w": 70,
+           "t": "tek yol",
+           "d": "90",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 132,
+           "w": 70,
+           "t": "bölünmüş",
+           "d": "110",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 156,
+           "w": 70,
+           "t": "otoyol",
+           "d": "130",
+           "c": "#e0a030"
+          },
+          "e": {
+           "k": "cubuk",
+           "x": 420,
+           "y": 220,
+           "h": 168,
+           "w": 70,
+           "t": "bazıları",
+           "d": "140",
+           "c": "#c8553d"
+          }
+         }
+        },
+        {
+         "b": "**Ortalama hız koridoru**: girişte ve çıkışta plakan okunur, aradaki süre bölünür. Kameranın önünde fren yapıp sonra hızlanmak işe yaramaz. 20 kilometreyi 130 sınırında 9 dakikadan kısa sürede geçemezsin.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "20 km ÷ 130 = 9 dk 14 sn",
+           "z1": 27,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "2027’de kaça patlar?",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Yaklaşık **6.400 lira** ve ceza puanı. Eller serbest konuşmak yasak değil, ama dikkatini aynı kadar çalar.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "≈ 6.400 ₺",
+           "z1": 40,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1,
+         "t": "Telefon elde",
+         "i": "kırmızı ışıkla aynı"
+        },
+        {
+         "b": "Aşıma göre **2.500 ile 38.000 lira** arası. Şehir içinde basamaklar daha dik: 6 kilometre fazlası bile yazılır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 20,
+           "w": 70,
+           "t": "az aşım",
+           "d": "2.500",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "çok aşım",
+           "d": "38.000",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1,
+         "t": "Hız",
+         "i": "kademeli"
+        },
+        {
+         "b": "İlkinde yaklaşık **32 bin lira** ve ehliyet **altı ay** gider. Otomobilde sınır 0,50 promil; ticari araçta ve yeni sürücüde daha düşük. Üflememek daha pahalı.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "≈ 32.000 ₺ + 6 ay",
+           "z1": 32,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1,
+         "t": "Alkol",
+         "i": "ehliyet gider"
+        },
+        {
+         "b": "Bir yılda 100 ceza puanı dolarsa ehliyet **iki ay** alınır, eğitime gidersin. Para cezasını **erken** ödersen indirimli.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 130,
+           "w": 70,
+           "t": "puan",
+           "d": "100",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1,
+         "t": "100 puan",
+         "i": "görünmeyen sayaç"
+        }
+       ],
+       "b": "Rakamlar 2027 yeniden değerlemesiyle, yaklaşık. Her yıl başında değişir."
+      },
+      {
+       "t": "tani",
+       "h": "Levhasız sorular",
+       "tur": [
+        {
+         "b": "Kırmızı ışık yandı, **sağa** dönüş için ayrı bir ışık yok, yol boş. Dönebilir misin?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 60,
+           "h": 150,
+           "t": "",
+           "c": "#33353d"
+          },
+          "b": {
+           "k": "daire",
+           "x": 240,
+           "y": 92,
+           "w": 20,
+           "c": "#ff3b2f"
+          },
+          "c": {
+           "k": "daire",
+           "x": 240,
+           "y": 140,
+           "w": 20,
+           "c": "#5a4a20"
+          },
+          "d": {
+           "k": "daire",
+           "x": 240,
+           "y": 188,
+           "w": 20,
+           "c": "#1f4a2a"
+          }
+         },
+         "o": [
+          "Hayır, kırmızı herkes için",
+          "Evet, sağa serbest",
+          "Evet, yaya yoksa"
+         ],
+         "ex": "Amerika’da serbest, Türkiye’de **değil**. Yalnız yeşil ok ya da ayrı ada varsa. O sırada yayaya yeşil yanıyor.",
+         "no": [
+          "",
+          "Filmlerden kalan yanlış.",
+          "Yaya bir anda çıkar."
+         ]
+        },
+        {
+         "b": "Yaya geçidi, **ışık yok**. Kaldırımda bekleyen biri sana bakıyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe3f2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#5d636b"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 390,
+           "y": 226,
+           "s": 1,
+           "c": "#c0567a"
+          },
+          "z0": {
+           "k": "kutu",
+           "x": 90,
+           "y": 252,
+           "w": 28,
+           "h": 34,
+           "t": "",
+           "c": "#ffffff"
+          },
+          "z1": {
+           "k": "kutu",
+           "x": 140,
+           "y": 252,
+           "w": 28,
+           "h": 34,
+           "t": "",
+           "c": "#ffffff"
+          },
+          "z2": {
+           "k": "kutu",
+           "x": 190,
+           "y": 252,
+           "w": 28,
+           "h": 34,
+           "t": "",
+           "c": "#ffffff"
+          },
+          "z3": {
+           "k": "kutu",
+           "x": 240,
+           "y": 252,
+           "w": 28,
+           "h": 34,
+           "t": "",
+           "c": "#ffffff"
+          },
+          "z4": {
+           "k": "kutu",
+           "x": 290,
+           "y": 252,
+           "w": 28,
+           "h": 34,
+           "t": "",
+           "c": "#ffffff"
+          }
+         },
+         "o": [
+          "Durur, yol veririm",
+          "Hızlanır, geçerim",
+          "Selektör yapıp geçerim"
+         ],
+         "ex": "2018’den beri kanun açık: geçide **yaklaşan** yaya da öncelikli. Arkandakini uyarmak için frene erken, yumuşak bas.",
+         "no": [
+          "",
+          "Bir hayat, iki saniye.",
+          "Yayanın dilinde selektör yok."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "savunmasiz",
+     "title": "Kaportası olmayanlar",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kamyonun göremedikleri",
+       "beats": [
+        {
+         "b": "Kırmızı alanlar, şoförün **hiçbir aynada** göremediği yerler. Arkada otuz metre, sağ yanda iki şerit, burnun dibinde iki metre. Orada duran bir araba, hatta bir otobüs durağı dolusu insan kaybolur.",
+         "a": {
+          "k": {
+           "k": "srkamyon",
+           "x": 240,
+           "y": 145,
+           "kor": 1
+          }
+         }
+        },
+        {
+         "b": "Kural: **aynasını görmüyorsan** o da seni görmüyor. Yanında oyalanma: ya geç ya geride kal. Kamyon sağa dönmeden önce **sola açılır**; o boşluğa giren bisikletli en sık böyle ölür.",
+         "a": {
+          "k": {
+           "t": "aynasını görmüyorsan, yoksun"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Motosikletle neredesin?",
+       "a": {
+        "k": {
+         "k": "srkamyon",
+         "x": 240,
+         "y": 145,
+         "kor": 0
+        }
+       },
+       "yer": {
+        "sag": [
+         258,
+         205,
+         "sağ yanı"
+        ],
+        "dibi": [
+         90,
+         146,
+         "arkasında 5 metre"
+        ],
+        "on": [
+         352,
+         146,
+         "burnunun dibi"
+        ],
+        "sol": [
+         330,
+         85,
+         "sol ön çapraz"
+        ],
+        "uzak": [
+         30,
+         60,
+         "uzak sol arka"
+        ]
+       },
+       "d": [
+        {
+         "b": "Kamyon sağa sinyal verdi. **En tehlikeli** yer neresi?",
+         "hedef": "sag",
+         "ok": "Sağ yanı. Döndüğünde arka tekerler öndekilerden **daha içeriden** geçer; kaldırımla kamyon arasındaki boşluk kapanır.",
+         "yan": {
+          "dibi": "Kötü yer ama dönerken ezmez.",
+          "on": "Orada da görünmezsin; ama dönüşte ezen, yandır."
+         }
+        },
+        {
+         "b": "Şoförün seni **doğrudan camından** göreceği yer?",
+         "hedef": "sol",
+         "ok": "Sol ön çapraz: camın önünde, göz hizasında. Sollarken bu noktaya **çabuk** ulaş, orada kal ya da geç.",
+         "yan": {
+          "uzak": "Aynada küçücük bir noktasın."
+         }
+        },
+        {
+         "b": "Kırmızı ışıkta öne geçtin. Yeşil yanınca kamyon **üstüne** kalkabilir. Hangi yerdesin?",
+         "hedef": "on",
+         "ok": "Burnun dibinde iki metre kör. Bisikletliler öne geçince **üç metre** ileri çıkmalı; bazı kavşaklardaki öne çizilmiş kutu bunun içindir.",
+         "yan": {
+          "sag": "O dönüşün tuzağı; bu düz kalkış."
+         }
+        }
+       ],
+       "ex": "Bir kez kamyonun direksiyonuna oturan, hayatı boyunca yanında oyalanmaz."
+      },
+      {
+       "t": "anlat",
+       "h": "İki tekerin üç zayıflığı",
+       "beats": [
+        {
+         "b": "Motosiklet **dar** görünür: beyin dar şeyi uzakta ve yavaş sanır. “Birden çıktı” diyenlerin çoğu ona bakmış ama **görmemiştir**. Sola dönmeden iki kez bak; ikinci bakışta “motor var mı?” diye sor.",
+         "g": "dir-moto"
+        },
+        {
+         "b": "Bisikletliyi geçerken yan boşluk en az **1,5 metre**: çukurdan kaçarken yana atlar. Yer yoksa arkasında bekle. Kapını açmadan **sağ elinle** aç: gövden döner, omzunun üstünden bakmak zorunda kalırsın.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe3f2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#5d636b"
+          },
+          "a": {
+           "k": "ok",
+           "x": 150,
+           "y": 150,
+           "x2": 330,
+           "y2": 150,
+           "c": "#b85a00",
+           "iki": 1,
+           "t": "1,5 metre"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 110,
+           "y": 160,
+           "t": "🚲",
+           "z1": 34,
+           "c": "#1d1d22"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 380,
+           "y": 160,
+           "w": 80,
+           "h": 44,
+           "t": "",
+           "c": "#4a6fa5"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Bak ve gör",
+       "tur": [
+        {
+         "b": "Kavşakta sola döneceksin. Karşıdan bir motosiklet geliyor, “uzakta” gibi. Emin olmanın yolu?",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "on": 70,
+           "kmh": 0
+          }
+         },
+         "o": [
+          "Bir araba olsa geçer miydim diye sorarım",
+          "Farı küçükse geçerim",
+          "Hızlıca dönerim"
+         ],
+         "ex": "Beyin farın **büyüme hızından** uzaklık hesaplar; tek far **az büyür**, olduğundan yavaş sanırsın.",
+         "no": [
+          "",
+          "Küçük far, uzak değil dar demek.",
+          "Kazaların en sık biçimi bu."
+         ]
+        },
+        {
+         "b": "Dolmuş durakta. Önünden **yaşlı biri** karşıya çıktı, yolun ortasında dondu kaldı. Seni görünce ne yapabilir?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe3f2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#5d636b"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 226,
+           "s": 1,
+           "c": "#6a5a3a",
+           "sac": "#c9ced6",
+           "yuz": "saskin"
+          }
+         },
+         "o": [
+          "Geri dönebilir; dururum",
+          "Devam eder; arkasından geçerim",
+          "Yerinde kalır; yanından geçerim"
+         ],
+         "ex": "Yaşlılar ve çocuklar yön **değiştirir**. Tahmin etme, dur; göz göze gel, elinle değil **durarak** göster.",
+         "no": [
+          "",
+          "Arkası en kötü yer: geri döner.",
+          "Kalmayabilir."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "u4",
-   "title": "Bölüm 4: Zor anlar",
-   "desc": "Yağmur, buz, patlak lastik",
+   "title": "Bölüm 4: Şehir dışı",
+   "desc": "Katılım, sollama, uzun yol.",
+   "lessons": [
+    {
+     "id": "katilim",
+     "title": "Otoyola katılmak",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Hızlanma şeridi hızlanmak için",
+       "beats": [
+        {
+         "b": "En korkulan an. Çoğu acemi şeridin **başında yavaşlar**, sonuna gelince durur. Oysa 40’la 110’un arasına girmek, koşan kalabalığa emekleyerek girmektir.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "rampa",
+           "v": "-60,-14,0,#7a8a5a|80,-14,0,#5b6b8c|-170,-56,0,#8a8f96|150,-56,0,#b5483a|-30,29,0,#f2b01e,f",
+           "ok": "",
+           "t": "sen 40, onlar 110"
+          }
+         }
+        },
+        {
+         "b": "Sıra: rampada **bak** ve boşluk seç. Şeritte **gaz**: yanındaki akışın hızına çık. Sinyal, ayna, **omuz**. Boşluğa kay, hızını koru. Fren yok.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 75,
+           "y": 130,
+           "w": 90,
+           "h": 70,
+           "t": "bak",
+           "c": "#dfe6f2",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 185,
+           "y": 130,
+           "w": 90,
+           "h": 70,
+           "t": "gaz",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 295,
+           "y": 130,
+           "w": 90,
+           "h": 70,
+           "t": "omuz",
+           "c": "#f2d9a8",
+           "z1": 18
+          },
+          "d": {
+           "k": "kutu",
+           "x": 405,
+           "y": 130,
+           "w": 90,
+           "h": 70,
+           "t": "kay",
+           "c": "#dcefdf",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "srkatil",
+       "h": "Boşluğu seç",
+       "b": "Sağ şerit 90’la akıyor. Gazı basılı tut, yanındaki boşluğu ölç; önünde ve arkanda **bir saniye** varken geç.",
+       "ara": [
+        1.1,
+        1.0,
+        3.4,
+        1.2,
+        3.6,
+        1.1,
+        1.3
+       ],
+       "ex": "Boşluk sana gelmez, sen onun **yanına** gidersin: gerekirse gazı bir an bırakıp arkadaki boşluğu beklersin. Ama hız hep akış hızında."
+      },
+      {
+       "t": "anlat",
+       "h": "Şeritlerin anlamı",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Sollama için **ödünç** alınır. İşin bitince sağa dön. Solda oturan, arkasındakini sağdan sollamaya iter: kazanın tarifi.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "oto",
+           "v": "-110,28,0,#e8ebee,k|60,28,0,#f2b01e",
+           "ok": "-170,-10 -60,-12 20,14:#e0a030",
+           "t": ""
+          }
+         },
+         "yeni": 1,
+         "t": "Sol şerit bir yol değil",
+         "i": "sollama şeridi"
+        },
+        {
+         "b": "Yalnız arıza ve ambulans. Trafik durunca oradan gitmenin cezası 2027’de yaklaşık **25.600 lira**; asıl bedeli, ambulansın beklediği dakikadır.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "oto",
+           "v": "-150,-52,0,#7a8a5a,f|-60,-52,0,#5b6b8c,f|40,-52,0,#b5483a,f|-120,-12,0,#5b6b8c,f|-20,-12,0,#7a8a5a,f|90,-12,0,#8a8f96,f|-160,28,0,#b5483a,f|-50,28,0,#5b6b8c,f|60,28,0,#7a8a5a,f",
+           "ok": "-220,60 180,60:#2f7d43",
+           "t": "alttaki dar şerit boş"
+          }
+         },
+         "yeni": 1,
+         "t": "Emniyet şeridi",
+         "i": "ambulansın yolu"
+        },
+        {
+         "b": "**Bir sonraki** çıkış en çok on dakika. Taralı alanda durmak, geri gitmek otoyolda en ölümcül iki hareket. Navigasyon yeniden hesaplar; sen de hesapla.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "rampa",
+           "v": "-40,-14,0,#f2b01e",
+           "ok": "30,-14 180,-14:#2f7d43",
+           "t": "geri dönme, devam et"
+          }
+         },
+         "yeni": 1,
+         "t": "Çıkışı kaçırdın",
+         "i": "on dakika"
+        },
+        {
+         "b": "Uzun inişlerde sağda görürsün: **kaçış rampası**. Kum ya da çakıl dolu, yukarı eğimli. Freni patlayan kamyon oraya dalar, batar, durur. Önüne park etme.",
+         "g": "dir-rampa",
+         "t": "Kum dolu yan yol",
+         "i": "freni biten için"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "110’la giderken",
+       "tur": [
+        {
+         "b": "Önündeki rampadan biri **40’la** giriyor, tam sağına. Sol şerit boş.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "rampa",
+           "v": "-110,-14,0,#f2b01e|40,29,-8,#b5483a,f",
+           "ok": "",
+           "t": "sen 110, o 40"
+          }
+         },
+         "o": [
+          "Sola geçer, yer açarım",
+          "Korna çalar, hızımı korurum",
+          "Sert fren yaparım"
+         ],
+         "ex": "Hak senindi; ama **uzağa bakan** bunu on saniye önce görür ve sorunu yok eder. Fermuar gibi: bir sen, bir o.",
+         "no": [
+          "",
+          "Haklı ölenler var.",
+          "Arkandaki 2 saniyeyi bırakmamış olabilir."
+         ]
+        },
+        {
+         "b": "Trafik sıkıştı, iki şerit **bire** iniyor. Boşalan şeritten sona kadar gidip orada girmek kabalık mı?",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "fermuar",
+           "v": "-200,-27,0,#7a8a5a,f|-130,-27,0,#5b6b8c,f|-60,-27,0,#b5483a,f|20,-27,0,#8a8f96,f|140,-27,0,#7a8a5a|-90,20,0,#f2b01e,f",
+           "ok": "",
+           "t": ""
+          }
+         },
+         "o": [
+          "Hayır: sona kadar, sonra birer birer",
+          "Evet, hemen sıraya girilir",
+          "Emniyet şeridinden geçilir"
+         ],
+         "ex": "**Fermuar yöntemi**: iki şerit de dolu kullanılır, kuyruk yarıya iner, darboğazda bir oradan bir buradan. Erken sıraya giren, yolun yarısını boş bırakır.",
+         "no": [
+          "",
+          "Kuyruk iki kat uzar, arkadaki kavşağı tıkar.",
+          "Ambulans oradan gelecek."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sollama",
+     "title": "Sollamak: 360 metre",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir kamyonu geçmek",
+       "beats": [
+        {
+         "b": "İki yönlü yol. Sen 90, kamyon 70. Sollamak için 100’e çıkıyorsun. Fark saatte 30, yani saniyede 8 metre. Kamyonun arkasından önüne geçmek 56 metre: **yedi saniye**.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 110,
+           "t": "56 m ÷ 8 m/sn ≈ 7 sn",
+           "z1": 30,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Yedi saniyede sen 190 metre gidersin. Karşıdan 90’la gelen de 170 metre. Toplam **360 metre** boş yol gerek. Dört futbol sahası. Üstüne pay koy: **500**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 120,
+           "y": 220,
+           "h": 90,
+           "w": 70,
+           "t": "sen",
+           "d": "190 m",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "karşıdaki",
+           "d": "170 m",
+           "c": "#c8553d"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "gereken",
+           "d": "360 m",
+           "c": "#e0a030"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Gözün bu işte **kötüdür**: karşıdan gelenin uzaklığını az çok bilir, hızını bilmez. 400 metredeki araba, iki far büyüklüğünde bir noktadır; saniyeler içinde birden **şişer**.",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "on": 60,
+           "kmh": 90
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "srsolla",
+       "h": "Solla mı, bekle mi?",
+       "tur": [
+        {
+         "b": "Düz yol, kesik çizgi. Karşıdan bir araba geliyor, yaklaşık **250 metrede**.",
+         "d": 250,
+         "ev": 0,
+         "yan": "250 metre, gerekenin üçte ikisi. Sollamanın ortasında burun buruna gelirdiniz.",
+         "ex": "Beklemenin bedeli: yirmi saniye."
+        },
+        {
+         "b": "Karşıdaki araba **600 metrede**. Çizgi kesik, kavşak yok, arkandan sollayan yok.",
+         "d": 600,
+         "ev": 1,
+         "yan": "600 metre, payıyla yeter. Çok beklemek de arkanda kuyruk ve sabırsızlık yaratır.",
+         "ex": "Geçince hemen sağa kırma: kamyonu **iç dikizde** bütün olarak görünce dön."
+        },
+        {
+         "b": "Karşı boş görünüyor. Ama yol az ileride bir **tepeye** çıkıyor; ötesi görünmüyor.",
+         "d": 0,
+         "tepe": 1,
+         "ev": 0,
+         "yan": "Boş değil, **bilinmiyor**. Tepenin ardındaki araba üç saniyede karşında.",
+         "ex": "Görmediğin yol doludur: tepe, viraj, köprü, sis. Düz çizgi de bu yüzden çekilmiştir."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yarıda kaldıysan",
+       "beats": [
+        {
+         "b": "Kamyonun yanındasın, karşıdan geldi. İki yol var: gaz ya da **fren**. Kamyonun ortasını geçmediysen frene bas, arkasına dön; o da fren yapmayacaktır, boşluk hemen açılır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 200,
+           "h": 90,
+           "t": "ortayı geçmedin\nfren, geri dön",
+           "c": "#dfe6f2",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 200,
+           "h": 90,
+           "t": "geçtin\ngaz, bitir",
+           "c": "#fff1cc",
+           "z1": 20
+          }
+         }
+        },
+        {
+         "b": "Seni sollayan varsa sen de yardım et: **hızlanma**, sağa yanaş. Hızlanan sürücü, karşıdan gelenle birlikte üç arabayı aynı noktaya çağırır.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "iki",
+           "v": "-30,20,0,#f2b01e|10,-20,0,#5b6b8c|200,-20,180,#b5483a",
+           "ok": "",
+           "t": "sollanan: hızını sabit tut"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Köy yolunda",
+       "tur": [
+        {
+         "b": "Konvoyda beşinci sıradasın, öndeki dördü de kamyonun ardında. Yol 700 metre boş. Dördünü birden geçer misin?",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "iki",
+           "v": "190,20,0,#e8ebee,k|100,20,0,#7a8a5a|36,20,0,#5b6b8c|-28,20,0,#b5483a|-92,20,0,#8a8f96|-160,20,0,#f2b01e",
+           "ok": "",
+           "t": ""
+          }
+         },
+         "o": [
+          "Hayır: biri aynı anda çıkabilir",
+          "Evet, yol boş",
+          "Evet, selektör yaparsam"
+         ],
+         "ex": "Dört arabadan her biri **aynı boşluğa** bakıyor. Üstelik yol dört kat uzun gerekir. Sırayı bekle, öndekinden başlasın.",
+         "no": [
+          "",
+          "Boşluk hepinizin.",
+          "Selektörü görmeyen olur."
+         ]
+        },
+        {
+         "b": "Ege’de bir traktörü sollayacaksın. Sinyal yok, ama sürücü **sola bakıyor** ve yavaşladı. Solda bir tarla yolu var.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "iki",
+           "v": "70,20,0,#3f8a4a,tf|-120,20,0,#f2b01e",
+           "ok": "",
+           "t": "",
+           "yan": 110
+          }
+         },
+         "o": [
+          "Beklerim: sola dönebilir",
+          "Korna çalıp geçerim",
+          "Sağından geçerim"
+         ],
+         "ex": "Traktörün sinyali çoğu zaman bozuk, gürültüden kornayı duymaz. Yavaşlayan yavaş araç **dönecek** demektir.",
+         "no": [
+          "",
+          "Duymaz.",
+          "Emniyet şeridi çakıl; o da sağa kaçabilir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "uzunyol",
+     "title": "Uzun yola çıkmadan",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "fmsort",
+       "q": "Bir gece önce",
+       "b": "450 kilometre, dört kişi, sabah altı. Hangisi mutlaka?",
+       "bins": [
+        {
+         "k": "m",
+         "n": "Çıkmadan bak"
+        },
+        {
+         "k": "b",
+         "n": "Yolda da olur"
+        }
+       ],
+       "items": [
+        {
+         "i": "🛞",
+         "t": "Lastik havası, dört kişi ve bagajla",
+         "a": "m",
+         "ex": "**Yüklü** değeri kapının içindeki etikette ayrı yazar; genelde 0,3 bar fazla.",
+         "no": "Yük artınca lastik ne ister?"
+        },
+        {
+         "i": "🧴",
+         "t": "Cam suyu",
+         "a": "m",
+         "ex": "Güneşe karşı böcekli cam, sis gibidir. Kışın **antifrizli**; su donar, fıskiye çatlar.",
+         "no": "Cam kirlenince ne görürsün?"
+        },
+        {
+         "i": "🍫",
+         "t": "Atıştırmalık",
+         "a": "b",
+         "ex": "Her yer dolu. Ama ağır yemek uyutur; az az ye.",
+         "no": "Bulmak zor mu?"
+        },
+        {
+         "i": "🦺",
+         "t": "Reflektör, yelek, ilk yardım, stepne ya da tamir kiti",
+         "a": "m",
+         "ex": "Yeni arabaların çoğunda stepne **yok**, sprey var. Yan yırtığı onarmaz; bil ve yol yardımını kaydet.",
+         "no": "Gece lastiği patlayan arar mı?"
+        },
+        {
+         "i": "🎫",
+         "t": "HGS bakiyesi",
+         "a": "m",
+         "ex": "Yetersizse geçiş borç yazılır; **15 gün** içinde ödersen cezasız.",
+         "no": "Gişe var mı otoyolda?"
+        }
+       ]
+      },
+      {
+       "t": "sryakit",
+       "h": "Hız kaça mal oluyor?",
+       "tur": [
+        {
+         "b": "İstanbul–Ankara, **450 km**, 15 dakika mola. En geç **4 saat 30 dakikada** var, ama **en az yakıtla**.",
+         "km": 450,
+         "mola": 15,
+         "en": 4.5,
+         "ex": "106–108 yetti. 140’la gitseydin bir saat erken varır, **8 litre** fazla yakardın. Rüzgâr hızın karesiyle büyür."
+        },
+        {
+         "b": "Aynı yol, bu kez **iki mola**, toplam 40 dakika, beş saatte var.",
+         "km": 450,
+         "mola": 40,
+         "en": 5.0,
+         "ex": "104. Dinlenerek de yetişiliyor. Molayı “kayıp zaman” sayan, onu direksiyonda **uyuklayarak** öder."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kar ve sis",
+       "beats": [
+        {
+         "b": "Zinciri **evde bir kez** tak. İlk denemen gece, tipide, eldivensiz olmasın. Çekiş hangi tekerdeyse oraya: çoğu arabada **ön**. Zincirle en çok 50. Kar bitince çıkar: kuru asfalt zinciri de lastiği de yer.",
+         "g": "dir-zincir"
+        },
+        {
+         "b": "**Kış lastiği** soğukta yumuşak kalan hamurdur. Kar yağmasa da **7 derecenin altında** daha iyi tutar. Ticari araçlara 15 Kasım–15 Nisan arası zorunlu; otomobile değil, ama valilik isteyebilir.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "yaz lastiği, karda 50’den",
+           "d": "60 m",
+           "c": "#c8553d"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "kış lastiği",
+           "d": "32 m",
+           "c": "#5fb36a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Uzun köprüde **yan rüzgâr**: kulelerin arkasından çıkınca araba bir şerit kayabilir. İki elle tut, kamyonun yanında oyalanma. Işıklı levhadaki hız önerisi o andaki rüzgâra göredir.",
+         "g": "dir-kopru"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Yolda",
+       "tur": [
+        {
+         "b": "Navigasyon “2 dakika kısa” diye seni **dağ yoluna** sokmak istiyor. Akşam, ocak, hava bir derece.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "viraj",
+           "v": "-150,82,0,#f2b01e",
+           "ok": "",
+           "t": "dağ yolu: 2 dakika kısa"
+          }
+         },
+         "o": [
+          "Ana yolda kalırım",
+          "Kısa olanı seçerim",
+          "İkisi aynı, denerim"
+         ],
+         "ex": "Haritadaki süre **kuru yaz günü** içindir. Ana yol tuzlanır, köy yolu tuzlanmaz; telefon çekmeyebilir.",
+         "no": [
+          "",
+          "Her kış köy yolunda mahsur kalanların çoğu böyle başlar.",
+          "Risk aynı değil."
+         ]
+        },
+        {
+         "b": "Yağmurda silecek hızını sonuna getirdin, yine göremiyorsun.",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "isl": 1,
+           "sis": 1,
+           "on": 26,
+           "kmh": 80
+          }
+         },
+         "o": [
+          "Yavaşlar, cepte ya da tesiste beklerim",
+          "Dörtlüleri yakıp aynı hızla giderim",
+          "Öndekinin lambasına yapışırım"
+         ],
+         "ex": "Sağanak genelde **on beş dakika** sürer. Giderken dörtlü yakmak, sinyalini ve fren lambanı okunmaz eder: yalnız **durunca**.",
+         "no": [
+          "",
+          "Seni görenler ne yaptığını anlamaz.",
+          "O da göremiyor."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dikkat",
+     "title": "Telefon, uyku, alkol",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kör geçen metreler",
+       "beats": [
+        {
+         "b": "Bir mesajı okumak ortalama **beş saniye**. 90’la giderken bu **125 metre**: gözün kapalı bir futbol sahası. Kimse gözünü bağlayıp sürmez, ama çoğu kişi bunu yapar.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "iki",
+           "v": "-190,20,0,#f2b01e|190,20,0,#5b6b8c,f",
+           "ok": "-150,20 130,20:#c8372d",
+           "t": "5 saniye, 125 metre"
+          }
+         }
+        },
+        {
+         "b": "**Uyku** daha sinsi: haber vermez. Başın düşmez, gözün açık kalır, beyin üç saniye **kapanır**. Uzun, düz, boş yol; öğleden sonra ikiyle dört, gece ikiyle altı arası.",
+         "g": "dir-direk"
+        },
+        {
+         "b": "On yedi saat uyanık kalmış biri, **0,50 promil** alkollü gibi sürer; yirmi dört saat, 1 promil gibi. Bayram yollarındaki tek araçlı kazaların çoğu alkol değil, **uykudur**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 85,
+           "w": 70,
+           "t": "17 saat uyanık",
+           "d": "≈ 0,5 ‰",
+           "c": "#e0a030"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "24 saat",
+           "d": "≈ 1 ‰",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "İşe yarar mı?",
+       "b": "Direksiyonda uykun geldi. Hangisi gerçekten uyandırır?",
+       "bins": [
+        {
+         "k": "e",
+         "n": "İşe yarar"
+        },
+        {
+         "k": "h",
+         "n": "Kandırır"
+        }
+       ],
+       "items": [
+        {
+         "i": "🪟",
+         "t": "Camı açmak, müziği yükseltmek",
+         "a": "h",
+         "ex": "Beş on dakika sürer; sonra yine düşersin.",
+         "no": "Beyin dinlendi mi?"
+        },
+        {
+         "i": "😴",
+         "t": "Kahve içip hemen 20 dakika uyumak",
+         "a": "e",
+         "ex": "Kafein **yirmi dakikada** etki eder: tam uyanırken devreye girer. Araştırmalarda en iyi sonucu veren numara.",
+         "no": "Kahve ne zaman etki eder?"
+        },
+        {
+         "i": "💬",
+         "t": "Yanındakiyle konuşmak",
+         "a": "h",
+         "ex": "Yanındaki de uyur. Ama uyanık bir yolcu “göz kapağın düşüyor” diyebilir: **onu dinle**.",
+         "no": "Konuşmak uykuyu siler mi?"
+        },
+        {
+         "i": "🛑",
+         "t": "Şeritten bir kez çıktıysan durmak",
+         "a": "e",
+         "ex": "İlk kayış **son uyarıdır**. İkincisinde yol bitmiş olabilir.",
+         "no": "İkincisini bekler misin?"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bir kadeh ne yapar?",
+       "beats": [
+        {
+         "b": "Promil, kandaki binde alkol. 75 kiloluk biri için bir bardak bira yaklaşık **0,3**. Vücut saatte 0,15 yakar; kahve, duş, ayran bunu **hızlandırmaz**. Gece bire kadar içen, sabah sekizde hâlâ sınırda olabilir.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 80,
+           "y": 220,
+           "h": 100,
+           "w": 70,
+           "t": "01.00",
+           "d": "1,2",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 180,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "03.00",
+           "d": "0,9",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 280,
+           "y": 220,
+           "h": 56,
+           "w": 70,
+           "t": "05.00",
+           "d": "0,6",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 220,
+           "h": 22,
+           "w": 70,
+           "t": "08.00",
+           "d": "0,15",
+           "c": "#5fb36a"
+          }
+         }
+        },
+        {
+         "b": "İlk giden şey **cesaret freni**dir: “iyiyim” dersin. 0,50’de uzaklığı ve hızı yanlış ölçmeye başlarsın. 0,80’de kaza ihtimali yaklaşık **üç kat**.",
+         "a": {
+          "h": {
+           "k": "srsah",
+           "x": 240,
+           "y": 145,
+           "yol": "iki",
+           "v": "-60,8,-9,#f2b01e",
+           "ok": "-230,22 -170,12 -110,26 -84,14:#e0a030",
+           "t": "“iyiyim ben”"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Bayram dönüşü",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "02.40, Afyon civarı",
+         "b": "Sekiz saattir yoldasın. Son **on kilometreyi** hatırlamıyorsun. Eve iki saat kaldı, çocuklar arkada uyuyor.",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "g": 1,
+           "on": 0,
+           "oto": 1,
+           "kmh": 110
+          }
+         },
+         "o": [
+          [
+           "İlk dinlenme tesisinde yirmi dakika uyurum",
+           "Kapıları kilitledin, alarm kurdun. Kalkınca on dakika yürüdün. Eve yarım saat **geç** vardın."
+          ],
+          [
+           "Camı açar, devam ederim",
+           "Kırk kilometre sonra emniyet şeridinin **tırtıklı çizgisi** seni uyandırdı. Bu kez."
+          ]
+         ]
+        },
+        {
+         "z": "Düğün çıkışı",
+         "b": "Arkadaşın iki kadeh içmiş, anahtar elinde: “Köşe başı, beş dakika.” Yanında sen de varsın.",
+         "a": {
+          "z": null,
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e9e3d8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b3a184"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 240,
+           "s": 1.25,
+           "c": "#33353d",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 240,
+           "s": 1.25,
+           "c": "#5a4a6a",
+           "yuz": "mutlu",
+           "t": "arkadaşın"
+          }
+         },
+         "o": [
+          [
+           "Anahtarı alır, taksi çağırırım",
+           "“Abartma” dedi. Sabah teşekkür etti. Araba orada **bir gece** kaldı.",
+           "son",
+           "Dostluk budur"
+          ],
+          [
+           "Kısa yol, bir şey olmaz",
+           "Çoğu zaman olmaz. Olduğunda ise beş dakikalık yol **ömür** sürer; yanındaki de sorumludur.",
+           "son",
+           "Çoğu zaman"
+          ]
+         ]
+        }
+       ],
+       "ex": "Kural: **iki saatte bir** ya da iki yüz kilometrede bir, on beş dakika. Kamyonculara takograf bunu zorla yaptırır; sana kimse yaptırmaz."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Bölüm 5: Zor anlar",
+   "desc": "Yağmur, buz, patlak lastik, kaza ve son sınav.",
    "lessons": [
     {
      "id": "hava",
@@ -2061,6 +4388,487 @@
        "a": 0,
        "sh": 1,
        "ex": "Isınan hava genleşti; soğuyunca 2,2 civarına döner. Şimdi indirirsen sabah 1,9’la yola çıkarsın."
+      }
+     ]
+    },
+    {
+     "id": "kaza",
+     "title": "Kaza oldu",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İlk üç dakika",
+       "beats": [
+        {
+         "b": "Dur. Kontağı kapat, **dörtlüleri** yak. Kendini yokla, sonra yolcuları. Yelek, reflektör. Yaralı varsa **112**: yer, kaç kişi, bilinci açık mı, sıkışan var mı.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 95,
+           "w": 190,
+           "h": 60,
+           "t": "dörtlü, yelek",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 95,
+           "w": 190,
+           "h": 60,
+           "t": "reflektör",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 240,
+           "y": 185,
+           "w": 150,
+           "h": 70,
+           "t": "112",
+           "c": "#f6d9cf",
+           "z1": 36
+          }
+         }
+        },
+        {
+         "b": "Yaralıyı **kıpırdatma**; araba yanmıyorsa. Boynu düz tut, konuş, üstünü ört. Motosikletlinin **kaskını çıkarma**. Su verme. Kanıyorsa temiz bezle bastır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "kıpır-\ndatma",
+           "c": "#f6d9cf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "konuş",
+           "c": "#dcefdf",
+           "z1": 26
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "bastır",
+           "c": "#dcefdf",
+           "z1": 26
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Kavşakta çarpıştınız",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Kimse yaralı değil",
+         "b": "İki kaporta ezik, trafik tıkandı, korna sesleri. Karşıdaki iniyor, sinirli.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe3f2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#5d636b"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 226,
+           "s": 1.25,
+           "c": "#4a6a8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 226,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "yuz": "saskin"
+          }
+         },
+         "o": [
+          [
+           "Dört yandan fotoğraf çeker, arabaları kenara alırız",
+           "Genel görünüm, plakalar, çizgiler, temas yeri. Yaralı yoksa **yolu açmak** zaten kural."
+          ],
+          [
+           "Hiçbir şeye dokunmaz, polis bekleriz",
+           "Yaralı yoksa, ehliyet ve sigorta tamamsa polis **gelmez**. Bir saat tıkadınız."
+          ]
+         ]
+        },
+        {
+         "z": "Kâğıt işi",
+         "b": "Karşıdaki: “Kusur bende kardeşim, tutanağa gerek yok, **elden** hallederiz. İki bin vereyim.”",
+         "a": {},
+         "o": [
+          [
+           "Yine de tutanak tutarız",
+           "Telefondaki **Mobil Kaza Tutanağı** ile on dakika. Tamir 38 bin tuttu; sigortası ödedi.",
+           "son",
+           "On dakika, 38 bin"
+          ],
+          [
+           "Alır, giderim",
+           "Tampon altında 38 binlik radyatör varmış. Telefonu **kapalı**.",
+           "son",
+           "İki bin lira"
+          ]
+         ]
+        }
+       ],
+       "ex": "Tutanağa **ne olduğunu** yaz, kimin suçlu olduğunu değil. Kusuru sigorta belirler. İmzaladığın boş yer kalmasın."
+      },
+      {
+       "t": "anlat",
+       "h": "Polis ne zaman şart?",
+       "bicim": "soru",
+       "beats": [
+        {
+         "b": "Yaralı varsa, alkol kuşkusu varsa, birinin ehliyeti ya da trafik sigortası **yoksa**, kamu malına zarar verdiyseniz, taraflardan biri kaçtıysa ya da anlaşamıyorsanız: 112.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 330,
+           "h": 80,
+           "t": "yaralı · alkol · kaçan",
+           "c": "#f6d9cf",
+           "z1": 24
+          }
+         },
+         "yeni": 1,
+         "t": "Hangi durumda çağırırım?"
+        },
+        {
+         "b": "**Trafik** (zorunlu) sigortası, senin **karşıdakine** verdiğin zararı öder. Kendi arabanı **kasko** öder. Kusur sendeyse ve kaskon yoksa kendi tamirin cebinden.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "trafik\nkarşıya",
+           "c": "#dfe6f2",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "kasko\nsana",
+           "c": "#dcefdf",
+           "z1": 24
+          }
+         },
+         "yeni": 1,
+         "t": "Hangi sigorta öder?"
+        },
+        {
+         "b": "Tamir edilse de “kazalı” araba **ucuza** satılır. Kusurun yoksa aradaki farkı karşı tarafın sigortasından isteyebilirsin. İki yıl içinde **yazılı** başvur; parça ve kilometre hesaba girer.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "önce",
+           "d": "100",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 132,
+           "w": 70,
+           "t": "tamirli",
+           "d": "88",
+           "c": "#e0a030"
+          }
+         },
+         "yeni": 1,
+         "t": "Değer kaybı nedir?"
+        },
+        {
+         "b": "Kazadan on dakika sonra beliren “**avukatım, hiç uğraşma**” kartları. Vekâleti imzalarsan paranın yarısı gidebilir. Sigortaya kendin de başvurursun, ücretsiz.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#cfe3f2"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 232,
+           "z": -8,
+           "c": "#5d636b"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 226,
+           "s": 1.25,
+           "c": "#33353d",
+           "yuz": "mutlu"
+          },
+          "b": {
+           "k": "balon",
+           "x": 330,
+           "y": 64,
+           "t": "Hallederiz!"
+          }
+         },
+         "yeni": 1,
+         "t": "Aracı parasız çıkarana dikkat"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Son kontrol",
+       "tur": [
+        {
+         "b": "Gece, tenha yol. Biri arkandan **hafifçe** çarptı. Arabada üç kişi, inip yanına geliyorlar. İçin huzursuz.",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "g": 1,
+           "on": 0,
+           "kmh": 0
+          }
+         },
+         "o": [
+          "Kapılar kilitli, 112’yi arar, ışıklı yere giderim",
+          "Hemen inerim",
+          "Kontağı kapatır, beklerim"
+         ],
+         "ex": "“Çarp ve soy” eski bir numara. Camı iki parmak aç: “Karakolun önünde görüşelim.” Dürüst olan **gelir**. Bunu 112’ye söylemen, kaçmış sayılmanı önler.",
+         "no": [
+          "",
+          "İnmek geri alınamaz.",
+          "Kaçış yolunu kapatma."
+         ]
+        },
+        {
+         "b": "Kaza yaptın, iyi hissediyorsun. İki saat sonra **boynun** tutuldu, başın dönüyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e9e3d8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b3a184"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 240,
+           "s": 1,
+           "c": "#4a6a8a",
+           "yuz": "uzgun"
+          }
+         },
+         "o": [
+          "Acile gider, kazayı söylerim",
+          "Ağrı kesici alır, yatarım",
+          "Yarını beklerim"
+         ],
+         "ex": "Adrenalin ilk saatlerde ağrıyı **gizler**. Rapor hem sağlığın hem hakkın için gerekli.",
+         "no": [
+          "",
+          "Belirtiyi örtersin.",
+          "İç kanama beklemez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Direksiyon sınavı",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "tehlike",
+       "h": "Gece, kasaba çıkışı",
+       "b": "Farların 45 metre aydınlatıyor. Hızın 60. **İşareti** gördüğün an dokun.",
+       "sahne": "gece"
+      },
+      {
+       "t": "tehlike",
+       "h": "Yaya geçidi",
+       "b": "Sağ şeritteki minibüs **durmuş**. Sen sol şerittesin, yol boş gibi.",
+       "sahne": "gecit"
+      },
+      {
+       "t": "fmsort",
+       "q": "Doğru mu, yanlış mı?",
+       "b": "Kahvede duyulan altı cümle.",
+       "bins": [
+        {
+         "k": "d",
+         "n": "Doğru"
+        },
+        {
+         "k": "y",
+         "n": "Yanlış"
+        }
+       ],
+       "items": [
+        {
+         "i": "🤲",
+         "t": "Eller 10 ile 2’de durur",
+         "a": "y",
+         "ex": "Hava yastığından beri **9 ile 3**.",
+         "no": "Yastık nereden açılıyor?"
+        },
+        {
+         "i": "🚿",
+         "t": "Soğuk duş alkolü düşürür",
+         "a": "y",
+         "ex": "Saatte 0,15; ne yaparsan yap.",
+         "no": "Kim yakıyor: deri mi, karaciğer mi?"
+        },
+        {
+         "i": "🏔️",
+         "t": "Hangi viteste çıkıyorsan onda in",
+         "a": "d",
+         "ex": "Motor tutar, balata serin kalır.",
+         "no": "Kızgın balata ne yapıyordu?"
+        },
+        {
+         "i": "🔁",
+         "t": "Virajda frene basmak güvenlidir",
+         "a": "y",
+         "ex": "Bütçeyi iki işe bölersin. Fren **düzde**.",
+         "no": "Lastiğin kaç işi vardı?"
+        },
+        {
+         "i": "🌧️",
+         "t": "Yağmurun ilk on dakikası en kaygan zamandır",
+         "a": "d",
+         "ex": "Yağ ve toz henüz akmadı.",
+         "no": "Yolun üstünde ne birikmişti?"
+        },
+        {
+         "i": "⚡",
+         "t": "140 yerine 120 ile 60 kilometrede en çok beş dakika kaybedilir",
+         "a": "d",
+         "ex": "25,7 dakika yerine 30.",
+         "no": "60 ÷ 120 kaç saat?"
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Ehliyetin birinci ayı",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Cuma 18.30",
+         "b": "Yağmur başladı. İlk kez otoyola çıkacaksın. Rampadasın, sağ şerit dolu.",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "isl": 1,
+           "oto": 1,
+           "on": 40,
+           "kmh": 60
+          }
+         },
+         "o": [
+          [
+           "Gaz, boşluk, omuz, kay",
+           "90’la girdin. Arkandaki fren yapmadı bile: **iyi katılım** fark edilmez."
+          ],
+          [
+           "Şeridin sonunda durur, beklerim",
+           "Sıfırdan 90’a çıkacak yolun **kalmadı**. Yirmi dakika bekledin."
+          ]
+         ]
+        },
+        {
+         "z": "19.10",
+         "b": "Önün birden kırmızı lambalarla doldu, trafik duruyor. Arkandan hızlı gelen var.",
+         "a": {
+          "z": {
+           "k": "koltuk",
+           "x": 240,
+           "y": 125,
+           "isl": 1,
+           "oto": 1,
+           "on": 22,
+           "fren": 1,
+           "kmh": 40
+          }
+         },
+         "o": [
+          [
+           "Dörtlüleri yakar, kenara doğru boşluk bırakıp dururum",
+           "Arkadaki gördü. Sen de sola yanaşıp **yaşam koridoru** açtın; iki dakika sonra ambulans geçti.",
+           "son",
+           "Hepsi yerinde"
+          ],
+          [
+           "Öndekinin dibine kadar sokulurum",
+           "Arkadan vurulursan öndekine de **sen** vurursun.",
+           "son",
+           "Sandviç"
+          ]
+         ]
+        }
+       ],
+       "ex": "İyi sürücü, yolculuğu **sıkıcı** olandır. Ani hiçbir şey yapmaz, çünkü hepsini on saniye önce görmüştür."
       }
      ]
     }

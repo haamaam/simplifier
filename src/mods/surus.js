@@ -18,6 +18,8 @@ const SRK={
  otobus:(c,o,f)=>{const w=2.5*f,h=3*f;aR(c,-w/2,-h,w,h*0.92,w*0.05,o.c||'#c0392b');aR(c,-w*0.42,-h*0.86,w*0.84,h*0.34,2,'#2c3a48');aR(c,-w*0.4,-h*0.1,w*0.2,h*0.1,1,'#15171b');aR(c,w*0.2,-h*0.1,w*0.2,h*0.1,1,'#15171b');if(o.sinyal&&Math.sin(o.t*9)>0)aE(c,'#ffb02e',-w*0.42,-h*0.3,w*0.06);else aE(c,'#a86a1a',-w*0.42,-h*0.3,w*0.06);aE(c,'#8a1f1a',w*0.42,-h*0.3,w*0.06);},
  yaya:(c,o,f)=>{c.scale(f/72*(o.s||1),f/72*(o.s||1));ACT.kisi(c,{c:o.c||'#c0567a',adim:o.yuru?1:0,T:o.t*1.6,ten:'a',pc:'#33353d',sac:o.sac});},
  ayak:(c,o,f)=>{for(const s of [-1,1])aR(c,(s*0.11+Math.sin((o.t||0)*8)*0.04*s)*f-0.05*f,-0.24*f,0.1*f,0.24*f,1,'#33353d');},
+ golge:(c,o,f)=>{const g=Math.max(0,Math.min(1,(46-o.z)/20));if(g>0){c.globalAlpha=g*0.85;aR(c,-0.22*f,-1.45*f,0.44*f,0.8*f,0.1*f,'#20232b');aE(c,'#8a6f58',0,-1.6*f,0.13*f);aR(c,-0.17*f,-0.68*f,0.14*f,0.68*f,0,'#171a20');aR(c,0.03*f,-0.68*f,0.14*f,0.68*f,0,'#171a20');c.globalAlpha=1;}if(o.z<57){const p=0.6+0.4*Math.sin((o.t||0)*9);aE(c,`rgba(255,244,190,${p})`,-0.1*f,-0.12*f-Math.max(0,Math.sin((o.t||0)*6))*0.12*f,Math.max(3,0.07*f));aE(c,`rgba(255,244,190,${p})`,0.1*f,-0.12*f-Math.max(0,-Math.sin((o.t||0)*6))*0.12*f,Math.max(3,0.07*f));}},
+ zebra:(c,o,f)=>{for(let i=-5;i<4;i++){const e=500/Math.max(0.6,o.z+3),d=1.25*(e-f);aP(c,'#f4f6f8',[[i*f,0],[(i+0.55)*f,0],[(i+0.55)*e,d],[i*e,d]]);}},
  top:(c,o,f)=>{const r=0.14*f;aE(c,'#ff7a2e',0,-r-Math.abs(Math.sin(o.t*6))*0.25*f,r);},
  direk:(c,o,f)=>{aR(c,-0.05*f,-2.4*f,0.1*f,2.4*f,0,'#d5d9dd');aR(c,-0.35*f,-2.9*f,0.7*f,0.5*f,2,'#2f6fb0');},
  agac:(c,o,f)=>{aR(c,-0.12*f,-1.8*f,0.24*f,1.8*f,0,'#5a3d26');aE(c,'#4f8a43',0,-2.6*f,1.1*f);},
@@ -39,15 +41,19 @@ const SRS={
  kapi:{v:9,T:7.1,ip:2.4,son:4.8,o:{park:1},ad:'Kapı',hx:()=>2.9,z0:58,neden:'Ötekiler boştu; bunun **iç ışığı yanıyordu**, içinde bir baş vardı. Kapı her an açılabilir. Yavaşla ya da arada bir kapı boyu bırak.'},
  fren:{v:25,T:7.4,ip:3,son:4.7,o:{otoyol:1},ad:'Fren lambaları',hx:()=>-0.6,z0:null,neden:'Önündeki daha frene basmadı, ama **onun önündeki** bastı. Uzağa bakan sürücü bir iki saniye kazanır.'},
  otobus:{v:10,T:7,ip:1.9,son:4.7,o:{},ad:'Otobüsün önü',hx:t=>srC(-1,1.3,1.3-(t-4.9)*1.3),z0:64,neden:'Biri inip otobüsün **önüne** yürüdü ve gözden kayboldu. Büyük ihtimalle karşıya geçecek; o seni, sen onu göremiyorsun.'},
+ gece:{v:16.7,T:5.3,ip:1.4,son:3.2,o:{gece:1},ad:'Karanlıktaki yaya',hx:()=>2,z0:80,neden:'Önce yalnız **iki parıltı** gördün: ayakkabının yansıtıcısı. Koyu giyinen biri farda ancak 30 metrede belirir; 60’la durmaya 34 metre gerekir.'},
+ gecit:{v:11,T:6.6,ip:1.5,son:4.1,o:{park:1},ad:'Minibüsün önü',hx:()=>2,z0:62,neden:'Yaya geçidinde duran araç **birine yol veriyordur**. Önünü göremiyorsan geçitte sen de dur; altından ayaklar görünüyordu.'},
  yan:{v:13,T:6.3,ip:2.4,son:4.4,o:{},ad:'Yan yoldan çıkan araba',hx:t=>srC(-1,6,6.4-(t-2.4)*1.7),z0:74,neden:'Dur çizgisine gelen araba **yavaşlamıyordu**. Hakkın sende olsa da göz göze gelmediysen ayağın frende dursun.'}};
 function srEl(k,t){const s=SRS[k],S=s.v*t,z=q=>q-S,A=[];
   if(k==='top'){A.push({k:'araba',x:3,z:z(40),c:'#7a8a5a'},{k:'araba',x:3,z:z(47),c:'#4a6fa5'},{k:'minibus',x:3,z:z(56)},{k:'araba',x:3,z:z(68),c:'#b5483a'},{k:'on',x:-3.4,z:120-S-t*8});if(t>3.1)A.push({k:'top',x:srC(-4,3.4,3.4-(t-3.1)*2),z:z(62)});if(t>4.4)A.push({k:'yaya',x:srC(-1,3.2,3.2-(t-4.4)*1.6),z:z(61.5),s:0.62,yuru:1,c:'#e0a030'});}
   if(k==='kapi'){for(const [q,c] of [[30,'#7a8a5a'],[37,'#8a8f96'],[66,'#b5483a'],[73,'#5b6b8c']])A.push({k:'araba',x:3,z:z(q),c});A.push({k:'araba',x:2.9,z:z(58),c:'#4a6fa5',kafa:1,kapi:srC(0,1,(t-4.7)*1.6)});}
   if(k==='fren'){const g1=22-srC(0,20,(t-4.6))**2*2.4,g2=52-srC(0,20,(t-3))**2*2.6;A.push({k:'araba',x:0,z:Math.max(5,g1),c:'#5b6b8c',fren:t>4.6},{k:'minibus',x:-3.4,z:70+t*2},{k:'araba',x:-1.1,z:Math.max(g1+7,g2),c:'#b5483a',fren:t>3},{k:'araba',x:3.5,z:40+t*3,c:'#7a8a5a'});}
   if(k==='otobus'){A.push({k:'otobus',x:2.2,z:z(56),sinyal:1},{k:'durak',x:5.2,z:z(52)},{k:'on',x:-3.4,z:140-S-t*9,c:'#5b6b8c'});if(t>1.5&&t<=4.9)A.push({k:'yaya',x:Math.max(2.6,5.9-(t-1.5)*0.9),z:z(62),yuru:1,c:'#3f6fa8'});if(t>4.9)A.push({k:'yaya',x:srC(-1,1.3,1.3-(t-4.9)*1.3),z:z(63),yuru:1,c:'#3f6fa8'});}
+  if(k==='gece')A.push({k:'golge',x:2,z:z(80)},{k:'agac',x:6,z:z(50)},{k:'agac',x:-8,z:z(70)});
+  if(k==='gecit'){A.push({k:'zebra',x:0,z:z(63)},{k:'minibus',x:3.1,z:z(58)},{k:'on',x:-3.4,z:150-S-t*7,c:'#7a8a5a'});if(t<4.2)A.push({k:'ayak',x:2.7,z:z(60)-2.2});else A.push({k:'yaya',x:Math.max(-3,2.2-(t-4.2)*1.7),z:z(63),yuru:1,c:'#c0567a'});}
   if(k==='yan'){A.push({k:'yan',x:Math.max(-0.4,9-(t)*1.7),z:z(74),c:'#b5483a'},{k:'agac',x:5,z:z(60)},{k:'on',x:-3.4,z:150-S-t*9});}
   return A;}
-function srYer(k,t){const s=SRS[k];if(k==='fren'){const e=srEl(k,t)[2];return [e.x,e.z];}if(k==='yan')return [Math.max(-0.4,9-t*1.7),74-s.v*t];if(k==='kapi')return [2.6,58-s.v*t];if(k==='otobus')return [t<4.9?Math.max(2.6,5.9-(t-1.5)*0.9):1.3-(t-4.9)*1.3,62-s.v*t];return [t<4.4?3.4-(t-3.1)*2:3.2-(t-4.4)*1.6,62-s.v*t];}
+function srYer(k,t){const s=SRS[k];if(k==='gece')return [2,80-s.v*t];if(k==='gecit')return [t<4.2?2.6:2.2-(t-4.2)*1.7,61-s.v*t];if(k==='fren'){const e=srEl(k,t)[2];return [e.x,e.z];}if(k==='yan')return [Math.max(-0.4,9-t*1.7),74-s.v*t];if(k==='kapi')return [2.6,58-s.v*t];if(k==='otobus')return [t<4.9?Math.max(2.6,5.9-(t-1.5)*0.9):1.3-(t-4.9)*1.3,62-s.v*t];return [t<4.4?3.4-(t-3.1)*2:3.2-(t-4.4)*1.6,62-s.v*t];}
 /* stopping: v km/h, r reaction s, mu → metres travelled; impact speed (km/h) if an obstacle is d metres away */
 function srFren(v,r,mu,d){const m=v/3.6,a=mu*9.81,yol=m*r+m*m/(2*a),k=d-m*r;return {yol,vur:yol<=d?0:Math.sqrt(k<=0?m*m:m*m-2*a*k)*3.6};}
 /*SRCORE-END*/
