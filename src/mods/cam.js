@@ -393,7 +393,8 @@ const dialH=(id,lab,n,v)=>`<div class="dial"><label for="${id}">${lab}</label><i
 const meterH=id=>`<div class="meter" aria-hidden="true"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><i id="${id}"></i></div>`;
 const meterSet=(id,e)=>{const mt=$(id);if(!mt)return;const v=Math.max(-3.4,Math.min(3.4,e));mt.style.left=`calc(${(v+3.5)/7*100}% - 2px)`;mt.classList.toggle('off',Math.abs(e)>3.2);};
 
-const hi2=id=>{const c=$(id),x=c.getContext('2d');if(!c._hi){c._hi=1;c.width*=2;c.height*=2;}x.setTransform(2,0,0,2,0,0);return x;};
+/* maps of the whole world: thousands of points a frame made the graphics card drop the canvas, so those are drawn by the processor */
+const hi2=id=>{const c=$(id),x=C&&C.harita&&C.harita.karada?c.getContext('2d',{willReadFrequently:true}):c.getContext('2d');if(!c._hi){c._hi=1;c.width*=2;c.height*=2;}x.setTransform(2,0,0,2,0,0);return x;};
 /* half press: what the shutter button does */
 W.half={html:()=>`<div class="dofw"><canvas id="hbd" width="480" height="120" aria-label="Deklanşörün üç konumu"></canvas>${segBtns('hbm',['Dokun','Yarım bas','Tam bas'],0)}<p class="odt" id="hbt" aria-live="polite"></p><div class="lcd"><canvas id="hbp" width="${CW}" height="${CH}"></canvas></div></div>`,
  bind:()=>{let i=0;const go=()=>{const x=hi2('hbd'),y=[34,48,62][i];panelBg(x,480,120);
