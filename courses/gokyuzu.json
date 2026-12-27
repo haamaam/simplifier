@@ -1,13 +1,57 @@
 {
  "id": "gokyuzu",
  "title": "Gökyüzünü oku",
- "sub": "İstanbul ufkundan gerçek gökyüzü: Ay’ın saatini bil, pusulasız kuzeyi bul, Avcı’dan Sirius’a yürü, gezegeni yıldızdan ayır. Son durak: bu gecenin göğü.",
+ "sub": "İstanbul ufkundan gerçek gökyüzü. Pusulasız kuzeyi bul, gezegeni yıldızdan ayır, teleskoba doğru merceği tak, topu yörüngeye oturt, bir yıldızın ömrünü ağırlığından oku. Bu gecenin göğü de içinde.",
  "cat": "doga",
  "icon": "🌙",
  "theme": "lacivert",
  "hero": "sky",
  "flag": true,
  "review": [
+  {
+   "k": "Ay’ın lekeleri",
+   "v": "Donmuş lav ovaları. Işınlı parlak çukur: Tycho."
+  },
+  {
+   "k": "Büyük gelgit",
+   "v": "Yeni ay ve dolunayda: Güneş ile Ay aynı çizgide çeker."
+  },
+  {
+   "k": "Ramazan neden kayar?",
+   "v": "12 Ay turu 354 gün: yıldan 11 gün kısa."
+  },
+  {
+   "k": "Artık yıl kuralı",
+   "v": "4’e bölünür; 100’e bölünen değil, 400’e bölünen artık. 2100 değil."
+  },
+  {
+   "k": "Güneş saatinin çubuğu",
+   "v": "Kuzeye bakar, enlem kadar eğik durur."
+  },
+  {
+   "k": "Gezegen sırası",
+   "v": "Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün."
+  },
+  {
+   "k": "Teleskop büyütmesi",
+   "v": "Teleskobun odağı ÷ merceğin odağı. En çok çapın iki katı."
+  },
+  {
+   "k": "Yıldız fotoğrafı süresi",
+   "v": "500 ÷ odak uzunluğu, saniye."
+  },
+  {
+   "k": "Yörünge",
+   "v": "Sürekli düşmek ve ıskalamak. 400 km’de saniyede 7,7 km."
+  },
+  {
+   "k": "Ağır yıldızın ömrü",
+   "v": "Kısa: yakıtı çok, savurganlığı daha çok."
+  },
+  {
+   "k": "Mavi mi turuncu mu sıcak?",
+   "v": "Mavi beyaz daha sıcak."
+  },
   {
    "k": "Ay büyüyor mu?",
    "v": "Türkiye’den bakınca sağı aydınlıksa büyüyor, solu aydınlıksa küçülüyor."
@@ -57,7 +101,7 @@
   {
    "id": "u1",
    "title": "Bölüm 1: Ay",
-   "desc": "Neden değişir, ne zaman doğar",
+   "desc": "Neden değişir, ne zaman doğar, denizi nasıl çeker.",
    "lessons": [
     {
      "id": "ay",
@@ -552,13 +596,626 @@
        "hedef": "ay"
       }
      ]
+    },
+    {
+     "id": "ayyuz",
+     "title": "Ay’ın yüzündeki harita",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Lekeler ne?",
+       "beats": [
+        {
+         "b": "Dolunayda gördüğün koyu lekelere eskiler **deniz** demiş, adları da öyle kalmış. İçlerinde su yok: üç milyar yıl önce çukurlara dolup donmuş **lav ovaları**. Açık renkli yerler daha eski, dağlık ve delik deşik.",
+         "g": "gky-ay"
+        },
+        {
+         "b": "Her çukur bir **çarpmanın** izi. Dünya’ya da en az o kadar taş düştü; ama bizde yağmur, rüzgâr ve kayan kıtalar izleri sildi. Ay’da hava yok: bir ayak izi **milyonlarca yıl** durur.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 150,
+           "y": 150,
+           "w": 60,
+           "c": "#a9a493",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "daire",
+           "x": 130,
+           "y": 135,
+           "w": 13,
+           "c": "#8a8576"
+          },
+          "c": {
+           "k": "daire",
+           "x": 172,
+           "y": 168,
+           "w": 9,
+           "c": "#8a8576"
+          },
+          "d": {
+           "k": "daire",
+           "x": 150,
+           "y": 185,
+           "w": 6,
+           "c": "#8a8576"
+          },
+          "e": {
+           "k": "kure",
+           "x": 350,
+           "y": 150,
+           "w": 60,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 150,
+           "y": 238,
+           "t": "silinmez",
+           "z1": 18,
+           "c": "#b9c7e6"
+          },
+          "t2": {
+           "k": "yazi",
+           "x": 350,
+           "y": 238,
+           "t": "silinir",
+           "z1": 18,
+           "c": "#b9c7e6"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Bir tuhaflık: bize hep **aynı yüzünü** gösterir. Çünkü kendi çevresinde de Dünya çevresinde de **aynı sürede** döner. Dünya’nın çekimi onu milyarlarca yılda böyle yavaşlatıp kilitledi.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 30,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "Dünya",
+           "tc": "#ffffff"
+          },
+          "a0": {
+           "k": "kure",
+           "x": 110,
+           "y": 145,
+           "w": 16,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a1": {
+           "k": "kure",
+           "x": 240,
+           "y": 40,
+           "w": 16,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a2": {
+           "k": "kure",
+           "x": 370,
+           "y": 145,
+           "w": 16,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a3": {
+           "k": "kure",
+           "x": 240,
+           "y": 252,
+           "w": 16,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "n0": {
+           "k": "daire",
+           "x": 124,
+           "y": 145,
+           "w": 5,
+           "c": "#c8372d"
+          },
+          "n1": {
+           "k": "daire",
+           "x": 240,
+           "y": 54,
+           "w": 5,
+           "c": "#c8372d"
+          },
+          "n2": {
+           "k": "daire",
+           "x": 356,
+           "y": 145,
+           "w": 5,
+           "c": "#c8372d"
+          },
+          "n3": {
+           "k": "daire",
+           "x": 240,
+           "y": 238,
+           "w": 5,
+           "c": "#c8372d"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "dokun",
+       "h": "Ay’da yolunu bul",
+       "a": {
+        "fon": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#05070d"
+        },
+        "a": {
+         "k": "resim",
+         "x": 240,
+         "y": 145,
+         "n": "gky-ay",
+         "w": 305,
+         "cer": 0
+        }
+       },
+       "yer": {
+        "tycho": [
+         208,
+         218,
+         "Tycho"
+        ],
+        "sessiz": [
+         313,
+         140,
+         "Sessizlik Denizi"
+        ],
+        "kriz": [
+         354,
+         134,
+         "Bunalımlar Denizi"
+        ],
+        "yagmur": [
+         243,
+         58,
+         "Yağmurlar Denizi"
+        ],
+        "kopernik": [
+         215,
+         106,
+         "Kopernik"
+        ]
+       },
+       "d": [
+        {
+         "b": "En genç büyük çukur: **108 milyon** yıllık. Çarpmanın saçtığı açık renkli taşlar, buradan **ışın gibi** her yana uzanıyor.",
+         "hedef": "tycho",
+         "ok": "**Tycho**. Çapı 85 kilometre. Çıplak gözle bile parlak bir nokta gibi seçilir; dürbünle ışınları Ay’ın yarısını aşar.",
+         "yan": {
+          "kopernik": "Onun da ışını var ama daha kısa. Daha belirgin olanı ara."
+         }
+        },
+        {
+         "b": "Ötekilerden **kopuk**, kenarda tek başına duran küçük, yuvarlak leke.",
+         "hedef": "kriz",
+         "ok": "**Bunalımlar Denizi**. Küçük görünür ama Marmara Denizi’nin on beş katı. Yeni aydan üç gün sonra ilk o belirir.",
+         "yan": {
+          "sessiz": "O, komşularıyla birleşik."
+         }
+        },
+        {
+         "b": "20 Temmuz 1969: ilk insan ayağı. Kenardaki tek lekenin **hemen yanındaki** büyük düzlük.",
+         "hedef": "sessiz",
+         "ok": "**Sessizlik Denizi**. Düz olduğu için seçildi. Dürbünle iniş yeri görünmez: araç bu ölçekte bir bakterinin boyunda.",
+         "yan": {
+          "yagmur": "Oraya Apollo 15 indi, iki yıl sonra. Kenardaki lekeye komşu olanı ara."
+         }
+        }
+       ],
+       "ex": "Ay göğe her gece biraz **dönük** çıkar: doğarken başka, tepede başka durur. Tycho’yu bulunca gerisi yerine oturur."
+      },
+      {
+       "t": "anlat",
+       "h": "Orada bulunanlar",
+       "beats": [
+        {
+         "b": "1969 ile 1972 arasında **on iki** insan orada yürüdü. 382 kilo taş getirdiler. Taşların yaşı ve bileşimi, Ay’ın, genç Dünya’ya **Mars büyüklüğünde** bir cismin çarpmasıyla doğduğunu düşündürüyor.",
+         "g": "gky-ayak"
+        },
+        {
+         "b": "Elli üç yıl sonra, Nisan 2026’da **Artemis II** dört kişiyi Ay’ın çevresinden geçirip geri getirdi. İnmediler. Bu kare o yolculuktan: ufukta, bütün tanıdıklarınla birlikte **sen** varsın.",
+         "g": "gky-artemis"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Ay’a bakarken",
+       "tur": [
+        {
+         "b": "Dürbünle bakacaksın. Çukurların **gölgeli, derin** görünmesi için hangi gece?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "ay",
+           "x": 130,
+           "y": 140,
+           "gun": 7.4,
+           "w": 60,
+           "t": "yarım ay",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "ay",
+           "x": 350,
+           "y": 140,
+           "gun": 14.8,
+           "w": 60,
+           "t": "dolunay",
+           "tc": "#ffffff"
+          }
+         },
+         "o": [
+          "Yarım ay gecesi",
+          "Dolunayda, her yer aydınlıkken",
+          "Yeni ayda, gökyüzü en karanlıkken"
+         ],
+         "ex": "Aydınlıkla karanlığın **sınırına** bak: orada Güneş ufuktadır, bir taş bile kilometrelerce gölge atar. Dolunay ise öğle güneşi gibidir: dümdüz ve göz alıcı.",
+         "no": [
+          "",
+          "Gölge yok, derinlik de yok.",
+          "Yeni ay görünmez."
+         ]
+        },
+        {
+         "b": "“Ay’ın **karanlık yüzü**” sözü doğru mu? Bizden saklı olan yüz hep gecede mi?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "o": {
+           "k": "ok",
+           "x": 20,
+           "y": 60,
+           "x2": 120,
+           "y2": 60,
+           "c": "#ffd98a",
+           "t": "güneş ışığı"
+          },
+          "d": {
+           "k": "kure",
+           "x": 180,
+           "y": 160,
+           "w": 26,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "Dünya",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "kure",
+           "x": 360,
+           "y": 160,
+           "w": 40,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "golge": 1
+          }
+         },
+         "o": [
+          "Hayır, ona da güneş vurur",
+          "Evet, o yüz hiç ışık almaz",
+          "Evet, ama yalnız kış aylarında"
+         ],
+         "ex": "Yeni ayda, görmediğimiz yüz **tam gündüzdedir**. Doğru ad: **uzak yüz**. Orada neredeyse hiç deniz yok.",
+         "no": [
+          "",
+          "Orada da iki hafta gündüz, iki hafta gece olur.",
+          "Ay’da mevsim yok denecek kadar az."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gelgit",
+     "title": "Denizi çeken Ay",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Günde iki kez",
+       "beats": [
+        {
+         "b": "Fransa’nın Manş kıyısında sabah tekneler yüzer, öğleden sonra **çamurda yatar**. Deniz altı saatte on metre iner, sonra geri gelir. Günde iki kez. Balıkçı saatine değil, **çizelgeye** bakar.",
+         "a": {
+          "a": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#4d8fb0"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 54.0,
+           "z": -8,
+           "w": 500,
+           "h": 132,
+           "t": "",
+           "c": "#dcebf5",
+           "cc": "#9cc4dc"
+          },
+          "c": {
+           "k": "gemi",
+           "x": 240,
+           "y": 132,
+           "yelken": 0,
+           "s": 1.1
+          },
+          "o": {
+           "k": "ok",
+           "x": 420,
+           "y": 120,
+           "x2": 420,
+           "y2": 220,
+           "c": "#ffffff",
+           "tc": "#ffffff",
+           "iki": 1,
+           "tx": -44,
+           "t": "10 metre"
+          }
+         }
+        },
+        {
+         "b": "Ay, Dünya’nın **yakın yüzündeki** suyu ötekinden fazla çeker: orada kabarma olur. Uzak yüzde ise su, Dünya’nın kendisinden daha az çekildiği için **geride kalır**: orada da kabarma.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "g": {
+           "k": "gkgelc",
+           "x": 240,
+           "y": 150,
+           "gm": 0,
+           "kab": 24
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Dünya bu iki kabarmanın altında döner. Kıyın birinin altından geçer: deniz yükselir. Altı saat sonra aradan: alçalır. Ay da ilerlediği için çizelge her gün **50 dakika** kayar.",
+         "a": {
+          "g": {
+           "gm": 30
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "gkgel",
+       "h": "Hangi gün?",
+       "tur": [
+        {
+         "b": "Manş kıyısı. Çok uzağa çekilen denizin altında kalan **eski orman köklerini** görmek istiyorsun. Çekilme en **büyük** hangi gün?",
+         "ex": "Yeni ay ve dolunay: Güneş, Ay ve Dünya **aynı çizgide**, iki çekim birleşir. Buna büyük gelgit denir; ayda iki kez olur.",
+         "is": "buyuk"
+        },
+        {
+         "b": "Aynı kıyı. Çocukla sığ bir koyda **sakin** bir gün: su çok inip çıkmasın.",
+         "ex": "İlk ve son dördünde Güneş, Ay’ın işini **bozar**. Çekilme yarıdan aza iner.",
+         "is": "kucuk"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Peki bizde neden yok?",
+       "beats": [
+        {
+         "b": "Akdeniz, dar **Cebelitarık** kapısıyla okyanusa bağlı koca bir küvet. Altı saatte dolup boşalamaz. Bizim kıyılarda fark otuz santimi zor bulur; Karadeniz’de birkaç santim.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 8,
+           "w": 70,
+           "t": "Karadeniz",
+           "d": "5 cm",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 18,
+           "w": 70,
+           "t": "Ege",
+           "d": "30 cm",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 190,
+           "w": 70,
+           "t": "Kanada, Fundy",
+           "d": "16 m",
+           "c": "#4d8fb0"
+          }
+         }
+        },
+        {
+         "b": "Bizde denizi oynatan **rüzgâr ve basınçtır**. Lodos İstanbul’da suyu yarım metre kabartır, poyraz çeker. Çanakkale’de batı kıyısına çekilme görünce suçlu Ay değil, hava.",
+         "a": {
+          "a": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#4d8fb0"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 69.0,
+           "z": -8,
+           "w": 500,
+           "h": 162,
+           "t": "",
+           "c": "#dcebf5",
+           "cc": "#9cc4dc"
+          },
+          "o": {
+           "k": "ok",
+           "x": 80,
+           "y": 90,
+           "x2": 330,
+           "y2": 90,
+           "c": "#b85a00",
+           "w": 6,
+           "t": "lodos"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Çeken kim?",
+       "tur": [
+        {
+         "b": "Güneş Ay’dan 27 milyon kat **ağır**. Öyleyse gelgiti neden daha çok Ay yapıyor?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 110,
+           "y": 145,
+           "w": 70,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "Güneş: çok uzak",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 370,
+           "y": 145,
+           "w": 18,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "t": "Ay: çok yakın",
+           "tc": "#ffffff"
+          }
+         },
+         "o": [
+          "Yakın olan, iki yüzü daha farklı çeker",
+          "Ay suyu daha çok sever",
+          "Güneş yalnız havayı çeker"
+         ],
+         "ex": "Gelgiti çekimin kendisi değil, Dünya’nın iki yüzü arasındaki **farkı** yapar. Güneş 400 kat uzak: bu fark onda yarıdan az.",
+         "no": [
+          "",
+          "Çekim madde seçmez.",
+          "Her şeyi çeker, suyu da."
+         ]
+        },
+        {
+         "b": "Gelgit Dünya’yı bir fren gibi yavaşlatıyor; Ay da her yıl **3,8 santim** uzaklaşıyor. 400 milyon yıl önce bir gün kaç saatti?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "g": {
+           "k": "gkgelc",
+           "x": 240,
+           "y": 150,
+           "gm": 20,
+           "kab": 24
+          }
+         },
+         "o": [
+          "Yaklaşık 22",
+          "Yaklaşık 26",
+          "Tam 24"
+         ],
+         "ex": "O çağın mercan taşlarında yılda **400** günlük büyüme çizgisi sayılıyor. Ay’ın uzaklaştığını ise astronotların bıraktığı **aynaya** lazer tutup ölçüyoruz.",
+         "no": [
+          "",
+          "Yavaşlıyorsa eskiden daha hızlı dönüyordu.",
+          "O bugünün sayısı."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "u2",
    "title": "Bölüm 2: Güneş",
-   "desc": "Mevsimler ve tutulmalar",
+   "desc": "Mevsimler, tutulmalar, takvim ve güneş saati.",
    "lessons": [
     {
      "id": "mevsim",
@@ -1277,13 +1934,653 @@
        "ex": "Tam tutulma **şeridinde** ve yalnız Güneş tamamen örtülüyken çıplak gözle bakılır. Şerit Türkiye’den geçmiyorsa o an hiç gelmez."
       }
      ]
+    },
+    {
+     "id": "takvim",
+     "title": "Takvimi gökten okumak",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Üç saat, üç takvim",
+       "beats": [
+        {
+         "b": "Gökte üç saat var. **Gün**: Dünya’nın dönüşü. **Ay**: Ay’ın turu, 29,5 gün. **Yıl**: Güneş çevresindeki tur, 365 gün 5 saat 49 dakika. Sorun şu: hiçbiri ötekine **tam bölünmüyor**.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 90,
+           "y": 140,
+           "w": 30,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "gün",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "ay",
+           "x": 240,
+           "y": 140,
+           "gun": 5,
+           "w": 30,
+           "t": "ay",
+           "tc": "#ffffff"
+          },
+          "c": {
+           "k": "kure",
+           "x": 390,
+           "y": 140,
+           "w": 34,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "yıl",
+           "tc": "#ffffff"
+          }
+         }
+        },
+        {
+         "b": "**Ay takvimi**: 12 × 29,5 = **354 gün**. Hicri takvim böyledir; bir aya 29, ötekine 30 gün verir. Yıldan 11 gün kısa olduğu için Ramazan her yıl **11 gün öne** gelir, 33 yılda bütün mevsimleri dolaşır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "Güneş yılı",
+           "d": "365",
+           "c": "#e0a030"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 165,
+           "w": 70,
+           "t": "12 ay turu",
+           "d": "354",
+           "c": "#8a9aba"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Güneş takvimi**: 365 gün; artan altı saat dört yılda bir gün eder, **29 Şubat** olur. Ama altı saat değil, 5 saat 49 dakika: 11 dakikalık fazla, yüzyıllar içinde birikti.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 110,
+           "t": "5 sa 49 dk × 4 ≈ 1 gün − 45 dk",
+           "z1": 25,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kaybolan on gün",
+       "bicim": "zaman",
+       "beats": [
+        {
+         "t": "MÖ 46",
+         "b": "**Sezar**, karışan Roma takvimini düzeltir: 365 gün, dört yılda bir 366. Jülyen takvimi.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 100,
+           "t": "365 + ¼",
+           "c": "#fff1cc",
+           "z1": 34
+          }
+         }
+        },
+        {
+         "t": "1582",
+         "b": "Baharın başı 21 Mart’tan **11 Mart’a** kaymış. Papa Gregorius on günü siler: 4 Ekim’in ertesi günü **15 Ekim** olur.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 140,
+           "w": 170,
+           "h": 90,
+           "t": "4 Ekim",
+           "c": "#fff",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 140,
+           "w": 170,
+           "h": 90,
+           "t": "15 Ekim",
+           "c": "#fff",
+           "z1": 26
+          },
+          "o": {
+           "k": "ok",
+           "x": 215,
+           "y": 140,
+           "x2": 265,
+           "y2": 140
+          }
+         }
+        },
+        {
+         "t": "Yeni kural",
+         "b": "100’e bölünen yıllar artık değil, **400’e** bölünenler artık. 1900 değildi, 2000’di, 2100 olmayacak. Hata: üç bin yılda **bir gün**.",
+         "a": {
+          "o": null,
+          "b": null,
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 300,
+           "h": 100,
+           "t": "2000 ✓   2100 ✗",
+           "c": "#dcefdf",
+           "z1": 30
+          }
+         }
+        },
+        {
+         "t": "1 Ocak 1926",
+         "b": "Türkiye uluslararası takvime ve 24 saatlik güne geçer. Ondan önce işler hicri, vergi **rumi**, dış yazışmalar miladi takvimle yürürdü: aynı masada üç tarih.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 340,
+           "h": 90,
+           "t": "hicri · rumi · miladi",
+           "c": "#d5e6f2",
+           "z1": 26
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Hafta nereden geldi?",
+       "beats": [
+        {
+         "b": "Yedi gün, gökte **yer değiştiren yedi ışıktan**: Güneş, Ay, Mars, Merkür, Jüpiter, Venüs, Satürn. Batı dillerinde gün adları hâlâ onlarındır: Monday **Ay** günü, Sunday Güneş günü.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k0": {
+           "k": "kure",
+           "x": 50,
+           "y": 140,
+           "w": 24,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "Güneş",
+           "tc": "#ffffff"
+          },
+          "k1": {
+           "k": "kure",
+           "x": 113,
+           "y": 140,
+           "w": 17,
+           "c": "#d8d2bd",
+           "kara": 0,
+           "t": "Ay",
+           "tc": "#ffffff"
+          },
+          "k2": {
+           "k": "kure",
+           "x": 176,
+           "y": 140,
+           "w": 13,
+           "c": "#d9704a",
+           "kara": 0,
+           "t": "Mars",
+           "tc": "#ffffff"
+          },
+          "k3": {
+           "k": "kure",
+           "x": 239,
+           "y": 140,
+           "w": 9,
+           "c": "#a9a493",
+           "kara": 0,
+           "t": "Merkür",
+           "tc": "#ffffff"
+          },
+          "k4": {
+           "k": "kure",
+           "x": 302,
+           "y": 140,
+           "w": 20,
+           "c": "#e6c9a0",
+           "kara": 0,
+           "t": "Jüpiter",
+           "tc": "#ffffff"
+          },
+          "k5": {
+           "k": "kure",
+           "x": 365,
+           "y": 140,
+           "w": 14,
+           "c": "#f3ecd0",
+           "kara": 0,
+           "t": "Venüs",
+           "tc": "#ffffff"
+          },
+          "k6": {
+           "k": "kure",
+           "x": 428,
+           "y": 140,
+           "w": 17,
+           "c": "#e8d29a",
+           "kara": 0,
+           "t": "Satürn",
+           "tc": "#ffffff"
+          }
+         }
+        },
+        {
+         "b": "Nevruz, ekinoks, 21 Haziran, 21 Aralık: hepsi Dünya’nın yolundaki **dört köşe**. Takvim yokken köylü Ülker’e bakardı: sonbaharda akşam doğarsa ekim, baharda batarsa **hayvanı yaylaya çıkarma** vakti.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "g": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 26,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 100,
+           "c": "#5b6b8c"
+          },
+          "n0": {
+           "k": "kure",
+           "x": 140,
+           "y": 145,
+           "w": 10,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "21 Mart",
+           "tc": "#ffffff"
+          },
+          "n1": {
+           "k": "kure",
+           "x": 240,
+           "y": 46,
+           "w": 10,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "21 Haziran",
+           "tc": "#ffffff"
+          },
+          "n2": {
+           "k": "kure",
+           "x": 340,
+           "y": 145,
+           "w": 10,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "23 Eylül",
+           "tc": "#ffffff"
+          },
+          "n3": {
+           "k": "kure",
+           "x": 240,
+           "y": 240,
+           "w": 10,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "21 Aralık",
+           "tc": "#ffffff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Takvimci",
+       "tur": [
+        {
+         "b": "2027’de Ramazan **şubatın ilk haftasında** başlıyor. On yıl sonra, 2037’de kabaca ne zaman?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "10 yıl × 11 gün",
+           "z1": 32,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "Ekim ortası",
+          "Haziran başı",
+          "Yine şubat"
+         ],
+         "ex": "110 gün **öne**: şubattan geriye say, ekim ortası. Kışın oruç kısa, yazın uzun: 33 yılda herkes ikisini de yaşar.",
+         "no": [
+          "",
+          "Öne kayar, ileri değil.",
+          "Güneş takvimiyle bağlı değil."
+         ]
+        },
+        {
+         "b": "29 Şubat’ta doğan biri **2096’da** doğum günü kutladı. Sonraki gerçek doğum günü?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 220,
+           "h": 100,
+           "t": "29 Şubat",
+           "c": "#fff",
+           "z1": 32
+          }
+         },
+         "o": [
+          "2104",
+          "2100",
+          "2097"
+         ],
+         "ex": "2100, 100’e bölünür ama 400’e bölünmez: **artık yıl değil**. Sekiz yıl bekler. Bunu yaşayacak insanlar bugün hayatta.",
+         "no": [
+          "",
+          "Kural orada araya giriyor.",
+          "Dört yılda bir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "saat",
+     "title": "Güneş saati ve gerçek öğlen",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Saat duvarda, öğlen gökte",
+       "beats": [
+        {
+         "b": "1650’den bir duvar saati: pili, çarkı yok; sayıların üstünde bir **çubuğun gölgesi** gezer. Doğru yapılırsa bugün de birkaç dakikaya kadar doğrudur. Ama kolundaki saatle uyuşmaz. Hangisi yanlış?",
+         "g": "gky-gunessaati"
+        },
+        {
+         "b": "Hiçbiri. Dünya 24 saatte 360 derece döner: saatte **15 derece**, dört dakikada bir. Yani öğlen, doğudan batıya yürür: Iğdır’da Güneş tepedeyken Edirne’ye **bir saatten çok** var.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 60,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "o": {
+           "k": "ok",
+           "x": 330,
+           "y": 60,
+           "x2": 150,
+           "y2": 60,
+           "c": "#ffd98a",
+           "tc": "#ffd98a",
+           "t": "öğlen batıya yürür"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Her şehrin kendi öğlenini kullanması trenler gelince çöktü: 1884’te dünya **dilimlere** bölündü. Türkiye bütün yıl tek saat kullanır; bu saat Iğdır’ın üstünden geçen **45. boylama** göredir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "İstanbul\n13.04",
+           "c": "#d5e6f2",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "Iğdır\n12.04",
+           "c": "#f2d9a8",
+           "z1": 26
+          },
+          "c": {
+           "k": "yazi",
+           "x": 240,
+           "y": 225,
+           "t": "Güneş’in tepede olduğu an, kabaca",
+           "z1": 17,
+           "c": "#4a463e"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "isle",
+       "h": "Yarım saatte güneş saati",
+       "b": "Karton, kurşun kalem, iletki, düz ve güneşli bir yer. İşleri **sırayla** yap.",
+       "a": {
+        "z": {
+         "k": "fon",
+         "x": 240,
+         "y": 145,
+         "z": -9,
+         "c": "#dbe6ea"
+        },
+        "zz": {
+         "k": "zemin",
+         "x": 240,
+         "y": 240,
+         "z": -8,
+         "c": "#8fa36a"
+        },
+        "k": {
+         "k": "kutu",
+         "x": 240,
+         "y": 170,
+         "w": 220,
+         "h": 20,
+         "t": "",
+         "c": "#efe6cf"
+        }
+       },
+       "is": [
+        {
+         "t": "Kartonu düz zemine koy, su terazisi ya da bir bardak suyla ayarla",
+         "ok": "Eğik zeminde sabah ile akşam farklı ölçülür.",
+         "a": {
+          "k": {
+           "t": ""
+          }
+         }
+        },
+        {
+         "t": "Kuzeyi bul",
+         "er": "Önce düz bir zeminin olsun.",
+         "ok": "Gece Kutup Yıldızı’ndan ya da öğlen **en kısa gölgenin** yönünden. Pusula Türkiye’de 5–6 derece **doğuya** sapar.",
+         "a": {
+          "o": {
+           "k": "ok",
+           "x": 240,
+           "y": 140,
+           "x2": 240,
+           "y2": 60,
+           "c": "#b5302a",
+           "t": "kuzey"
+          }
+         }
+        },
+        {
+         "t": "Çubuğu kuzeye doğru, enlemin kadar eğik dik",
+         "er": "Çubuk kuzeye bakmalı; önce kuzeyi bul.",
+         "ok": "İstanbul’da **41**, Antalya’da 37 derece. Çubuk artık Kutup Yıldızı’na, yani Dünya’nın eksenine **paralel**.",
+         "a": {
+          "o": null,
+          "c": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 162,
+           "x2": 290,
+           "y2": 100,
+           "c": "#b8702e",
+           "w": 6
+          }
+         }
+        },
+        {
+         "t": "Her saat başı gölgenin ucunu işaretle",
+         "er": "Çubuk oynarsa bütün işaretler boşa gider: önce o sabitlenir.",
+         "ok": "Dokuz işaret. Yarın bakınca saati gösterir; çubuk eksene paralel olduğu için **bütün yıl** geçerli.",
+         "a": {
+          "k": null,
+          "c": null,
+          "g": {
+           "k": "gkgnom",
+           "x": 240,
+           "y": 140,
+           "sa": 15
+          }
+         }
+        }
+       ],
+       "ex": "Dimdik çubuk da gölge verir ama saat çizgileri **mevsimle kayar**. Eğim, bütün sırdır."
+      },
+      {
+       "t": "tani",
+       "h": "Gölgenin söylediği",
+       "tur": [
+        {
+         "b": "Güneş saatinde gölge **öğleden sonrayı** gösterecek. Çubuğun hangi yanına düşer?",
+         "a": {
+          "g": {
+           "k": "gkgnom",
+           "x": 240,
+           "y": 140,
+           "sa": 12
+          }
+         },
+         "o": [
+          "Doğuya",
+          "Batıya",
+          "Güneye"
+         ],
+         "ex": "Güneş batıya geçti, gölge **karşı tarafa**, doğuya düşer. Kuzey yarımkürede gölge soldan sağa yürür; ilk mekanik saatler onu taklit etti: **saat yönü** buradan gelir.",
+         "no": [
+          "",
+          "Orası sabahın yeri.",
+          "Türkiye’de gölge güneye hiç düşmez."
+         ]
+        },
+        {
+         "b": "Aynı tatilde iki arkadaş: biri **Edirne’de**, biri **Hakkâri’de**. Akşam telefonlaşıyorlar, saat 19.30. Hakkâri’de hava karanlık. Edirne’de?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "o": {
+           "k": "ok",
+           "x": 400,
+           "y": 70,
+           "x2": 90,
+           "y2": 70,
+           "c": "#b9c7e6",
+           "tc": "#b9c7e6",
+           "t": "gece batıya yürür"
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 160,
+           "w": 60,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          }
+         },
+         "o": [
+          "Hâlâ aydınlık",
+          "Daha da karanlık",
+          "Aynı karanlık"
+         ],
+         "ex": "Aralarında 18 derece: **72 dakika**. Aynı saati kullanırlar ama gökleri aynı değil.",
+         "no": [
+          "",
+          "Batıda gün daha geç biter.",
+          "Saat aynı, Güneş değil."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "u3",
    "title": "Bölüm 3: Gece",
-   "desc": "Kuzeyi, mevsim yıldızlarını ve gezegenleri bul",
+   "desc": "Kuzeyi, mevsim yıldızlarını, gezegenleri ve hikâyelerini bul.",
    "lessons": [
     {
      "id": "kutup",
@@ -2643,14 +3940,1992 @@
        ]
       }
      ]
+    },
+    {
+     "id": "hikaye",
+     "title": "Yıldızların adları nereden?",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Arapça bir gökyüzü",
+       "beats": [
+        {
+         "b": "**Altair**: uçan kartal. **Deneb**: kuyruk. **Betelgeuse**: Avcı’nın eli. **Aldebaran**: izleyen, çünkü Ülker’in ardından doğar. Adlar neden Arapça? Yunan bilgisi Bağdat’ta, Semerkant’ta **ölçülüp düzeltildi**.",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2026-08-10T22:30",
+           "az": 130,
+           "alt": 66,
+           "fov": 110,
+           "z": -8,
+           "l": "lyr cyg aql",
+           "isim": 1
+          }
+         }
+        },
+        {
+         "b": "**Uluğ Bey**, 1437, Semerkant: kırk metrelik bir taş yayla 1.018 yıldızın yerini ölçtü. Teleskop yoktu. Bir yılın uzunluğunu **bir dakika** yanılgıyla buldu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "halka",
+           "x": 240,
+           "y": 250,
+           "w": 170,
+           "c": "#c9a86a"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 110,
+           "y": 240,
+           "s": 1.25,
+           "c": "#2f7d43",
+           "sapka": "sarik"
+          },
+          "c": {
+           "k": "yazi",
+           "x": 270,
+           "y": 170,
+           "t": "1.018 yıldız",
+           "z1": 24,
+           "c": "#ffd98a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Aynı yıldızlar, başka masallar",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "t": "Demirkazık",
+         "i": "Türk halkları",
+         "b": "Kutup Yıldızı göğe çakılmış bir **kazık**. İki at, Akboz ve Gökboz, ona iple bağlı döner durur. Küçük Ayı’nın iki yıldızı.",
+         "yeni": 1,
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2027-03-20T21:00",
+           "az": 0,
+           "alt": 45,
+           "fov": 70,
+           "z": -8,
+           "l": "umi",
+           "isim": 1
+          }
+         }
+        },
+        {
+         "t": "Yedi kardeş, bir kepçe",
+         "i": "her halkta",
+         "b": "Büyük Ayı: Anadolu’da **Yedigir** ya da Yedikardeş, Çin’de memurun tartısı, Amerika’da kepçe. Ayı, Yunan’ın: kıskanılan bir kızın dönüştüğü hayvan.",
+         "yeni": 1,
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2027-04-15T21:30",
+           "az": 20,
+           "alt": 60,
+           "fov": 70,
+           "z": -8,
+           "l": "uma",
+           "isim": 1
+          }
+         }
+        },
+        {
+         "t": "Avcı ile Akrep",
+         "i": "asla bir arada",
+         "b": "Avcı “her hayvanı öldürürüm” diye övünür, onu bir akrep sokar. Tanrılar ikisini göğün **iki ucuna** koyar: Akrep doğarken Avcı batar. Kışın biri, yazın öteki.",
+         "yeni": 1,
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2026-07-10T22:30",
+           "az": 190,
+           "alt": 22,
+           "fov": 75,
+           "z": -8,
+           "l": "sco",
+           "isim": 1
+          }
+         }
+        },
+        {
+         "t": "Andromeda’nın ailesi",
+         "i": "sonbahar göğü",
+         "b": "Kraliçe kızını över, deniz tanrısı kızar, kız kayaya zincirlenir; **Kanatlı At** ile kahraman yetişir. Kraliçe, Andromeda, Kanatlı At gökte **yan yanadır**.",
+         "yeni": 1,
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2026-10-20T21:30",
+           "az": 80,
+           "alt": 62,
+           "fov": 100,
+           "z": -8,
+           "l": "cas and peg",
+           "isim": 1
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "gok",
+       "h": "Akrebin kalbi",
+       "b": "**Temmuz gecesi**, güney ufku. Akrep’in kalbi turuncu bir yıldızdır; adı “Mars’ın rakibi” demek. Ona dokun.",
+       "zmn": "2026-07-10T22:30",
+       "az": 185,
+       "alt": 22,
+       "ciz2": [
+        "sco"
+       ],
+       "ad2": 1,
+       "ip": "Güneyde, alçakta, en parlak turuncu nokta.",
+       "ex": "**Antares**. Güneş’in yerine konsaydı Mars’ı da içine alırdı.",
+       "hedef": "antares"
+      },
+      {
+       "t": "gok",
+       "h": "En uzak görebildiğin",
+       "b": "**Ekim gecesi**. Kanatlı At’ın karesinden, Andromeda’nın iki yıldızı boyunca yürü, sonra yukarı kıvrıl: sönük, puslu lekeye dokun.",
+       "zmn": "2026-10-20T21:30",
+       "az": 80,
+       "alt": 62,
+       "ciz": [
+        "peg",
+        "and",
+        "cas"
+       ],
+       "ip": "Andromeda çizgisinin ortasındaki yıldızdan yukarı, W’ye doğru.",
+       "ex": "Bu ışık yola çıktığında yeryüzünde **insan yoktu**. Karanlık bir yerde çıplak gözle görünür: 2,5 milyon ışık yılı.",
+       "hedef": "m31"
+      },
+      {
+       "t": "anlat",
+       "h": "Burçlar ve gökyüzü",
+       "beats": [
+        {
+         "b": "Güneş, bir yılda on iki değil **on üç** takımyıldızın önünden geçer. Yılancı’yı astroloji saymaz. Üstelik iki bin yılda gök **bir burç** kaydı: “Koç” gününde Güneş artık Balık’tadır.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 110,
+           "t": "12 değil 13",
+           "z1": 36,
+           "c": "#b85a00"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 170,
+           "t": "iki bin yılda bir burç kaydı",
+           "z1": 20,
+           "c": "#4a463e"
+          }
+         }
+        },
+        {
+         "b": "Kaymanın nedeni: Dünya’nın ekseni bir **topaç** gibi, 26.000 yılda bir tur yalpalar. Piramitler yapılırken kutbu başka yıldız gösteriyordu; 12.000 yıl sonra Vega gösterecek.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 190,
+           "w": 40,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 190,
+           "x2": 285,
+           "y2": 70,
+           "c": "#ffd98a",
+           "w": 4
+          },
+          "h": {
+           "k": "cizgi",
+           "x": 195,
+           "y": 70,
+           "x2": 285,
+           "y2": 70,
+           "c": "#b9c7e6",
+           "w": 2
+          },
+          "t": {
+           "k": "yazi",
+           "x": 320,
+           "y": 60,
+           "t": "Kutup Yıldızı",
+           "z1": 16,
+           "c": "#ffffff"
+          },
+          "u": {
+           "k": "yazi",
+           "x": 150,
+           "y": 60,
+           "t": "12.000 yıl sonra: Vega",
+           "z1": 16,
+           "c": "#ffffff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Gökten okumak",
+       "tur": [
+        {
+         "b": "Filmde aynı gece göğünde hem **Avcı** hem **Akrep** tepede parlıyor. Gökbilimci neden güler?",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2027-01-15T21:30",
+           "az": 165,
+           "alt": 36,
+           "fov": 75,
+           "z": -8,
+           "l": "ori",
+           "isim": 1
+          }
+         },
+         "o": [
+          "İkisi birlikte görünmez",
+          "Akrep yalnız çöllerden görünür",
+          "Avcı yalnız gündüz çıkar"
+         ],
+         "ex": "Göğün karşı uçlarındalar. Masal, gözlemi **ezberletiyor**: Akrep doğunca Avcı kaçar.",
+         "no": [
+          "",
+          "Türkiye’den de görünür, yazın.",
+          "Yazın gündüz göktedir ama göremezsin."
+         ]
+        },
+        {
+         "b": "Yeni bir yıldız atlasında adı **al-** ile başlayan yıldızlar: Aldebaran, Algol, Alnilam. “Al” ne?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 300,
+           "h": 90,
+           "t": "al-gol · al-nilam",
+           "c": "#fff1cc",
+           "z1": 30
+          }
+         },
+         "o": [
+          "Arapça bir ön ek",
+          "Yunanca yıldız sözcüğü",
+          "Yıldızı bulanın soyadı"
+         ],
+         "ex": "İngilizcedeki “the” gibi, belirli bir şeyi gösterir: **alkol**, **algoritma**. Algol: “gulyabani”; çünkü üç günde bir gözle görülür biçimde sönüp geri parlar.",
+         "no": [
+          "",
+          "Yunancası “aster”.",
+          "Yıldızlara soyadı verilmezdi."
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "u4",
-   "title": "Bölüm 4: Uzaklık",
-   "desc": "Topla susam arasında",
+   "title": "Bölüm 4: Bakmak",
+   "desc": "Sekiz dünya, dürbün, fotoğraf, gece planı.",
    "lessons": [
+    {
+     "id": "gezegenler",
+     "title": "Sekiz dünya",
+     "tag": "Öğren",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İki aile",
+       "beats": [
+        {
+         "b": "Güneş’e yakın dördü **kaya**: küçük, katı, basılabilir. Uzak dördü **dev**: gaz ve buz, basacak yer yok. Aralarında asteroit kuşağı: bir gezegen olamamış taşlar.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k0": {
+           "k": "kure",
+           "x": 24,
+           "y": 150,
+           "w": 5,
+           "c": "#a9a493",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k1": {
+           "k": "kure",
+           "x": 52,
+           "y": 150,
+           "w": 9,
+           "c": "#f3ecd0",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k2": {
+           "k": "kure",
+           "x": 84,
+           "y": 150,
+           "w": 10,
+           "c": "#3f7fc0",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k3": {
+           "k": "kure",
+           "x": 114,
+           "y": 150,
+           "w": 7,
+           "c": "#d9704a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k4": {
+           "k": "kure",
+           "x": 200,
+           "y": 150,
+           "w": 48,
+           "c": "#e6c9a0",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k5": {
+           "k": "kure",
+           "x": 300,
+           "y": 150,
+           "w": 40,
+           "c": "#e8d29a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k6": {
+           "k": "kure",
+           "x": 380,
+           "y": 150,
+           "w": 22,
+           "c": "#b9e0ea",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k7": {
+           "k": "kure",
+           "x": 440,
+           "y": 150,
+           "w": 21,
+           "c": "#7fb0e6",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 70,
+           "y": 215,
+           "t": "kaya",
+           "z1": 18,
+           "c": "#b9c7e6"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 320,
+           "y": 235,
+           "t": "dev",
+           "z1": 18,
+           "c": "#b9c7e6"
+          }
+         }
+        },
+        {
+         "b": "Sırayı akılda tutmak için: **M**erkür, **V**enüs, **D**ünya, **M**ars, **J**üpiter, **S**atürn, **U**ranüs, **N**eptün. “**M**erak **V**eren **D**ayım **M**arketten **J**ambon, **S**üt, **U**n, **N**ane aldı.”",
+         "a": {
+          "a": null,
+          "b": null
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Yedi komşu",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Bir günü **176 Dünya günü**. Gündüz 430, gece eksi 180 derece: ısıyı tutacak havası yok. Yılı yalnız 88 gün.",
+         "g": "gky-merkur",
+         "t": "Merkür",
+         "i": "bir günü iki yılı kadar"
+        },
+        {
+         "b": "En yakına gelen, **en sıcak** olan: 465 derece. Merkür’den uzak ama kalın karbondioksit havası ısıyı bırakmıyor. Havası denizde 900 metre derinlik kadar ezer. İnen araçlar iki saat dayandı.",
+         "g": "gky-venus",
+         "t": "Venüs",
+         "i": "sera etkisi neye benzer?"
+        },
+        {
+         "b": "Kurumuş ırmak yatakları, kutuplarda buz, 22 kilometrelik yanardağ. Bir günü 24 saat 37 dakika. Üstünde şu anda **tekerlekli robotlar** geziyor.",
+         "g": "gky-mars",
+         "t": "Mars",
+         "i": "bir zamanlar suluydu"
+        },
+        {
+         "b": "İçine 1.300 Dünya sığar. Kırmızı leke, en az yüz elli yıldır dönen, **Dünya’dan geniş** bir fırtına. Uydusu Europa’nın buzunun altında bizimkinden büyük bir okyanus olabilir.",
+         "g": "gky-jupiter",
+         "t": "Jüpiter",
+         "i": "ötekilerin toplamından ağır"
+        },
+        {
+         "b": "Halkaları 280.000 kilometre geniş, çoğu yerde **on, yirmi metre** kalın: tozdan eve kadar buz parçaları. Kendisi sudan hafif. Küçük bir teleskopla halka **görünür**; ilk gören kimse unutmaz.",
+         "g": "gky-saturn",
+         "t": "Satürn",
+         "i": "halkalı buz"
+        },
+        {
+         "b": "**Yan yatmış** döner, bir tekerlek gibi. Her kutbunda 42 yıl gündüz, 42 yıl gece. Çok eski bir çarpma onu devirmiş olabilir.",
+         "g": "gky-uranus",
+         "t": "Uranüs",
+         "i": "devrilmiş"
+        },
+        {
+         "b": "Görülmeden **hesapla bulundu**: Uranüs yolundan sapıyordu, onu çeken neydi? 1846’da kâğıttaki noktaya bakıldı, oradaydı. Rüzgârı saatte 2.000 kilometreyi geçer.",
+         "g": "gky-neptun",
+         "t": "Neptün",
+         "i": "kalemle bulunan"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dokuzuncuya ne oldu?",
+       "beats": [
+        {
+         "b": "**Plüton** 1930’da bulundu, 2006’da listeden çıktı. Çünkü benzerleri bulundu ve kural netleşti: gezegen, yolunu **temizlemiş** olmalı. Plüton’un yolu kalabalık. 2015’te yanından geçen araç üstünde dev bir **kalp** gördü.",
+         "g": "gky-pluto"
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Hangi gezegendesin?",
+       "b": "Pencereden bakıp anlayacaksın.",
+       "bins": [
+        {
+         "k": "v",
+         "n": "Venüs"
+        },
+        {
+         "k": "m",
+         "n": "Mars"
+        },
+        {
+         "k": "s",
+         "n": "Satürn’ün uydusu"
+        }
+       ],
+       "items": [
+        {
+         "i": "🌅",
+         "t": "Gün batımı mavi, gökyüzü tozlu pembe. Ağırlığın üçte bire inmiş",
+         "a": "m",
+         "ex": "İnce tozlu hava ışığı bizdekinin tersine saçar: gökyüzü pembe, batan Güneş’in çevresi mavi.",
+         "no": "Hangi gezegenin tozu paslı?"
+        },
+        {
+         "i": "♨️",
+         "t": "Bulutlar sarı, hava çorba gibi, kurşun eriyor",
+         "a": "v",
+         "ex": "465 derece ve asit bulutları. **En yakın** komşumuz, en kötü tatil.",
+         "no": "Kurşun kaç derecede erir?"
+        },
+        {
+         "i": "💍",
+         "t": "Gökyüzünün yarısını kaplayan ince, parlak bir çizgi var",
+         "a": "s",
+         "ex": "Halkaya **yandan** bakıyorsun: çok ince olduğu için çizgi gibi görünür.",
+         "no": "Kimin çizgisi bu?"
+        },
+        {
+         "i": "🏔️",
+         "t": "Everest’in iki buçuk katı bir dağ, ama yamacı o kadar yatık ki dağda olduğunu anlamıyorsun",
+         "a": "m",
+         "ex": "Olympus Dağı. Eteği Türkiye’nin **üçte birinden** geniş.",
+         "no": "En yüksek yanardağ kimdeydi?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Mantığıyla",
+       "tur": [
+        {
+         "b": "Yeni bir gezegen keşfettin: yıldızına **çok yakın** ve hiç havası yok. Gecesi nasıl?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 90,
+           "y": 145,
+           "w": 60,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 300,
+           "y": 145,
+           "w": 30,
+           "c": "#a9a493",
+           "kara": 0,
+           "golge": 1
+          }
+         },
+         "o": [
+          "Dondurucu",
+          "Gündüz kadar sıcak",
+          "Ilık"
+         ],
+         "ex": "Merkür gibi. Isıyı tutan **uzaklık değil havadır**. Venüs’ün gecesi gündüzü kadar sıcak, Ay’ın gecesi eksi 170.",
+         "no": [
+          "",
+          "Havası olsaydı doğruydu.",
+          "Arayı bulan şey, hava ve denizdir."
+         ]
+        },
+        {
+         "b": "İki gezegende aynı anda doğum günü. Biri Merkür’de, biri Neptün’de, ikisi de Dünya hesabıyla **60 yaşında**. Yerel yıla göre?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "g": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 20,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "h1": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 40,
+           "c": "#a9a493"
+          },
+          "h2": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 125,
+           "c": "#7fb0e6"
+          },
+          "m": {
+           "k": "kure",
+           "x": 280,
+           "y": 145,
+           "w": 6,
+           "c": "#a9a493",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "n": {
+           "k": "kure",
+           "x": 115,
+           "y": 145,
+           "w": 11,
+           "c": "#7fb0e6",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 300,
+           "y": 175,
+           "t": "Merkür: 88 gün",
+           "z1": 15,
+           "c": "#ffffff"
+          },
+          "t2": {
+           "k": "yazi",
+           "x": 110,
+           "y": 185,
+           "t": "Neptün: 165 yıl",
+           "z1": 15,
+           "c": "#ffffff"
+          }
+         },
+         "o": [
+          "Merkür’deki 249, Neptün’deki daha 1 değil",
+          "İkisi de 60",
+          "Neptün’deki daha yaşlı"
+         ],
+         "ex": "Neptün’ün yılı **165** Dünya yılı. Bulunduğu 1846’dan beri Güneş’i yalnız bir kez dolandı.",
+         "no": [
+          "",
+          "Yılın tanımı gezegene göre değişir.",
+          "Uzaktaki yavaş döner."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "durbun",
+     "title": "Dürbün ve teleskop",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Önce dürbün",
+       "beats": [
+        {
+         "b": "Çoğu insanın ilk teleskobu dolapta çürür. Önce **dürbün**: 7×50 ya da 10×50. İlk sayı **büyütme**, ikincisi öndeki camın **çapı**, milimetre. Büyük cam çok ışık toplar; geceleyin asıl iş budur.",
+         "g": "gky-durbun"
+        },
+        {
+         "b": "Gözbebeğin karanlıkta 7 milimetre açılır. 50 milimetrelik cam onun **elli katı** ışık toplar: Jüpiter’in dört uydusu, Ay’ın çukurları, Ülker’in onlarca yıldızı.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "daire",
+           "x": 130,
+           "y": 140,
+           "w": 10,
+           "c": "#b9c7e6"
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 140,
+           "w": 74,
+           "c": "#b9c7e6"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 130,
+           "y": 190,
+           "t": "göz, 7 mm",
+           "z1": 17,
+           "c": "#ffffff"
+          },
+          "t2": {
+           "k": "yazi",
+           "x": 330,
+           "y": 240,
+           "t": "dürbün, 50 mm",
+           "z1": 17,
+           "c": "#ffffff"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Ülker**. Çıplak gözle altı yedi nokta, dürbünde bir avuç elmas. Şehirden bile güzel: dürbünün ilk hedefi olsun. Dirseğini bir yere daya; 10 kat büyütme, **titremeyi** de on kat büyütür.",
+         "g": "gky-ulker"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Teleskop: üç sayı",
+       "beats": [
+        {
+         "b": "Üstünde **130/900** yazar. 130: aynanın çapı, milimetre. 900: **odak uzunluğu**. Kutudaki “525 kat büyütür!” yazısı ise bir uyarıdır: iyi teleskobun kutusunda çap yazar.",
+         "g": "gky-teleskop"
+        },
+        {
+         "b": "Büyütme = teleskobun odağı ÷ **göz merceğinin** odağı. 900 ÷ 25 = 36 kat. Merceği değiştirince büyütme değişir: **küçük sayı, büyük büyütme**.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "900 ÷ 25 = ×36",
+           "z1": 30,
+           "c": "#b85a00"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 175,
+           "t": "900 ÷ 10 = ×90",
+           "z1": 30,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Sınır: çapın **iki katı**. 130 milimetreyle en çok 260. Üstü boş büyütmedir: resim irileşir, bulanır, kararır. Büyütme arttıkça **gördüğün alan** da daralır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 130,
+           "w": 70,
+           "t": "sınır",
+           "d": "×260",
+           "c": "#5fb36a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 190,
+           "w": 70,
+           "t": "kutudaki söz",
+           "d": "×525",
+           "c": "#c8553d"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gktel",
+       "h": "Doğru merceği tak",
+       "tur": [
+        {
+         "b": "**Satürn**. Halkasını ayrı görmek için en az 100 kat gerek; sınırı da aşma. (Çizimde görüntü dört kat yakınlaştırıldı.)",
+         "foto": "gky-saturn",
+         "ad": "Satürn",
+         "aci": 0.0125,
+         "kat": 4,
+         "min": 100,
+         "D": 130,
+         "F": 900,
+         "ep": [
+          25,
+          10,
+          6,
+          3
+         ],
+         "ex": "×150. Gerçekte bir **mercimek** kadar görünür, ama halkası keskin. Kimse o ilk bakışı unutmaz."
+        },
+        {
+         "b": "**Ay’ın tamamı**, olabildiğince büyük. Ay gökte yarım derece yer tutar.",
+         "foto": "gky-ay",
+         "ad": "Ay",
+         "aci": 0.52,
+         "min": 60,
+         "D": 130,
+         "F": 900,
+         "ep": [
+          25,
+          10,
+          6,
+          3
+         ],
+         "ex": "×90’da Ay, alanı **tam doldurur**. Göz kamaştırır; bir süre gece görüşünü yitirirsin."
+        },
+        {
+         "b": "**Orion Bulutsusu**: Avcı’nın kılıcında, yıldızların doğduğu gaz bulutu. Bir derece geniş ve **sönük**.",
+         "foto": "gky-orion",
+         "ad": "Orion Bulutsusu",
+         "aci": 1.0,
+         "min": 35,
+         "D": 130,
+         "F": 900,
+         "ep": [
+          32,
+          20,
+          10,
+          6
+         ],
+         "ex": "Sönük ve geniş şeyde **az** büyütme kazanır: ışık küçük alanda toplanır. Gözünle renkleri göremezsin; bu pembe, saatlerce toplanan ışıktır. Sen **gümüşi** bir pus görürsün."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Almadan önce",
+       "tur": [
+        {
+         "b": "Aynı para: **A** 70 mm çap, “450 kat”, ince ayaklı. **B** 150 mm çap, tahta kutulu, elle çevrilen Dobson.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "A\n70 mm, ×450",
+           "c": "#f6d9cf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "B\n150 mm, ×300",
+           "c": "#dcefdf",
+           "z1": 22
+          }
+         },
+         "o": [
+          "B",
+          "A, daha çok büyütüyor",
+          "Fark etmez, ikisi de aynı göğe bakar"
+         ],
+         "ex": "B dört kattan çok ışık toplar. A’nın gerçek sınırı **140**. Sallanan ayak ise her şeyi bozar. Kural: önce çap, sonra ayak, **en son** büyütme.",
+         "no": [
+          "",
+          "450 kat orada yalnız kutuda.",
+          "Topladıkları ışık çok farklı."
+         ]
+        },
+        {
+         "b": "Teleskobu sıcak odadan balkona çıkardın. Jüpiter **kaynıyor**, dalgalanıyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 120,
+           "w": 30,
+           "c": "#e6c9a0"
+          },
+          "b": {
+           "k": "halka",
+           "x": 240,
+           "y": 120,
+           "w": 42,
+           "c": "#8a7a55"
+          }
+         },
+         "o": [
+          "Soğumasını beklerim",
+          "Daha büyük büyütme takarım",
+          "Aynayı bezle silerim"
+         ],
+         "ex": "Yarım saat yeter. Ayna havadan sıcak: üstünde hava titreşir, yazın asfaltın üstü gibi. Komşunun **bacasının** üstünden bakma. Aynayı da silme: çizilir.",
+         "no": [
+          "",
+          "Titremeyi de büyütürsün.",
+          "Toz neredeyse zararsız, çizik kalıcı."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foto",
+     "title": "Gökyüzünün fotoğrafı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Telefonla olur mu?",
+       "beats": [
+        {
+         "b": "Olur. Üç şey ister: **kımıldamayan** telefon, uzun **pozlama** (ışığın toplandığı süre) ve karanlık. Taşa yasla, zamanlayıcıyı kur, “gece” ya da “profesyonel” kipini aç.",
+         "g": "gky-goktasi"
+        },
+        {
+         "b": "Ama Dünya dönüyor: süre uzarsa yıldız **çizgi** olur. Sınır: **500 ÷ odak**. Telefonun geniş merceği 26 milimetreye denk: 500 ÷ 26 ≈ 19 saniye. Yakınlaştırırsan süre kısalır.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "500 ÷ 26 ≈ 19 saniye",
+           "z1": 30,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çizgiyi **isteyerek** de yapabilirsin: bir saat boyunca yüzlerce kare çek, üst üste koy. Ortadaki kımıldamayan nokta kim? Kutup Yıldızı. (Bu kare güney yarımküreden: orada merkezde parlak yıldız **yok**.)",
+         "g": "gky-izler"
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Ne kadar süre?",
+       "b": "Üç ayaklı sehpa var. Deklanşör ne kadar açık kalsın?",
+       "bins": [
+        {
+         "k": "k",
+         "n": "Saniyenin yüzde biri"
+        },
+        {
+         "k": "o",
+         "n": "10–20 saniye"
+        },
+        {
+         "k": "u",
+         "n": "Bir saat, parça parça"
+        }
+       ],
+       "items": [
+        {
+         "i": "🌕",
+         "t": "Dolunayın yüzü",
+         "a": "k",
+         "ex": "Ay, güneşli bir **taş**: gündüz gibi çekilir. Uzun süre verirsen beyaz bir top olur. En sık hata bu.",
+         "no": "Ay’ın üstü gece mi, gündüz mü?"
+        },
+        {
+         "i": "🌌",
+         "t": "Samanyolu, karanlık yaylada",
+         "a": "o",
+         "ex": "Yıldızlar nokta kalsın, sönük ışık toplansın. Ayarı (ISO) 1600–3200 yap.",
+         "no": "500 kuralını hatırla."
+        },
+        {
+         "i": "🌠",
+         "t": "Kutup çevresinde yıldız izleri",
+         "a": "u",
+         "ex": "Tek uzun poz yerine yüzlerce kısa kare: bir uçak ya da araba farı yalnız **bir** kareyi bozar.",
+         "no": "Çizgi olması için ne gerek?"
+        },
+        {
+         "i": "🛰️",
+         "t": "Uzay istasyonunun geçişi",
+         "a": "o",
+         "ex": "Boydan boya bir **çizgi** çizer. Kadrajı geniş tut, geçişten iki saniye önce başlat.",
+         "no": "İstasyon kaç dakikada geçiyordu?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kare neden bozuk?",
+       "tur": [
+        {
+         "b": "Ay’ı çektin: **bembeyaz, parlak bir top**. Lekeler yok.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "daire",
+           "x": 240,
+           "y": 120,
+           "w": 50,
+           "c": "#ffffff"
+          }
+         },
+         "o": [
+          "Ay’a dokunup kısarım",
+          "Gece kipini açar, beklerim",
+          "Flaş kullanırım"
+         ],
+         "ex": "Telefon karanlık göğe göre ayarladı. Ay’a dokununca parlaklık ona göre ölçülür; güneş simgesini **aşağı** çek.",
+         "no": [
+          "",
+          "Işığı daha da toplar, daha beyaz olur.",
+          "Flaşın 384.000 kilometreyi bulmaz."
+         ]
+        },
+        {
+         "b": "Samanyolu karende yıldızlar kısa **virgüller** gibi, ama yerdeki çadır net.",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2026-08-10T23:00",
+           "az": 190,
+           "alt": 40,
+           "fov": 80,
+           "z": -8
+          }
+         },
+         "o": [
+          "Pozlama uzun",
+          "Sehpa sallanmış",
+          "Odak ayarı bozuk"
+         ],
+         "ex": "Gök döndü. Sallansaydı çadır da çizilirdi. Süreyi yarıya indir, ISO’yu iki katına çıkar: aynı ışık, **nokta** yıldız.",
+         "no": [
+          "",
+          "O zaman çadır da net olmazdı.",
+          "Bozuk odakta yıldız yuvarlak leke olur."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gece",
+     "title": "Gece planı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Karanlığı bulmak",
+       "beats": [
+        {
+         "b": "Gözleminin düşmanı bulut değil, **sokak lambası**. Şehirden 60–80 kilometre uzakta, önünde dağ olan bir vadi yeter. Işık kirliliği haritalarında mavi ve gri yerlere bak: Toroslar, Doğu Anadolu, Kazdağı.",
+         "g": "gky-isikkirli"
+        },
+        {
+         "b": "Göğün ne kadar karanlık olduğunu Küçük Ayı söyler. Yedi yıldızının **hepsini** sayabiliyorsan orası çok iyi. Yalnız üçünü görüyorsan şehirdesin.",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2027-03-20T21:30",
+           "az": 5,
+           "alt": 40,
+           "fov": 60,
+           "z": -8,
+           "l": "umi",
+           "isim": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Tarih: **yeni aya** yakın hafta sonu. Dolunay, bütün sönük şeyleri siler. Meteor gecesine dolunay denk geldiyse yarıdan azını görürsün.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "ay",
+           "x": 130,
+           "y": 140,
+           "gun": 0.6,
+           "w": 46,
+           "t": "git",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "ay",
+           "x": 350,
+           "y": 140,
+           "gun": 14.8,
+           "w": 46,
+           "t": "bekle",
+           "tc": "#ffffff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Çantaya girsin mi?",
+       "b": "Ağustos, yayla, meteor gecesi. Saat 23–03 arası.",
+       "bins": [
+        {
+         "k": "e",
+         "n": "Alırım"
+        },
+        {
+         "k": "h",
+         "n": "Bırakırım"
+        }
+       ],
+       "items": [
+        {
+         "i": "🧥",
+         "t": "Kışlık mont ve uyku tulumu",
+         "a": "e",
+         "ex": "Ağustosta bile yaylada gece 5 derece. Kımıldamadan yatmak insanı **çok** üşütür.",
+         "no": "Dört saat yerde yatacaksın."
+        },
+        {
+         "i": "🔭",
+         "t": "Teleskop",
+         "a": "h",
+         "ex": "Meteor için **zararlı**: göğün binde birini görürsün. En iyi alet çıplak göz ve şezlong.",
+         "no": "Nereden çıkacağını biliyor musun?"
+        },
+        {
+         "i": "🔦",
+         "t": "Kırmızı bantla kaplı el feneri",
+         "a": "e",
+         "ex": "Kırmızı ışık gece görüşünü bozmaz.",
+         "no": "Alışman kaç dakika sürüyordu?"
+        },
+        {
+         "i": "📱",
+         "t": "Telefonum, tam parlaklıkta, yıldız uygulamasıyla",
+         "a": "h",
+         "ex": "Bir bakış, yirmi dakikalık alışmayı **siler**. Alacaksan ekranı kırmızıya çevir.",
+         "no": "Beyaz ekran göze ne yapıyor?"
+        }
+       ]
+      },
+      {
+       "t": "gok",
+       "h": "Meteorların kapısı",
+       "b": "**12 Ağustos 2027**, 23.30, kuzeydoğu. Perseidler, W’nin altındaki kahramanın yıldızından saçılır gibi görünür: **Mirfak**. Ona dokun.",
+       "zmn": "2027-08-12T23:30",
+       "az": 35,
+       "alt": 38,
+       "ciz": [
+        "cas"
+       ],
+       "ip": "W’nin altına, ufka doğru in; orada tek başına parlak.",
+       "ex": "Kapıya **bakma**: meteorlar oradan yelpaze gibi açılır; en uzun izler kapıdan uzakta olur. Tepeye bak. O gece Ay ilk dördünü geçmiş: gece yarısından sonra batınca gök kararır.",
+       "hedef": "mirfak"
+      },
+      {
+       "t": "karar",
+       "h": "Yayla gecesi",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "23.10, vardınız",
+         "b": "Üç araba, on kişi. Çocuklar “hani yıldız?” diyor. Herkes telefonuna bakıyor, bir arabanın farı açık.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 240,
+           "s": 1.25,
+           "c": "#4a6a8a"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 220,
+           "y": 240,
+           "s": 1.25,
+           "c": "#8a5a4a",
+           "boy": "cocuk"
+          },
+          "c": {
+           "k": "araba",
+           "x": 380,
+           "y": 240,
+           "s": 0.8
+          }
+         },
+         "o": [
+          [
+           "Farları söndürür, “20 dakika telefon yok” derim",
+           "On beşinci dakikada bir çocuk “**bulut mu o?**” dedi. Samanyolu’ydu."
+          ],
+          [
+           "Uygulamayı açıp tek tek gösteririm",
+           "Ekran parlak, gök siyah. Yarım saat sonra herkes üşüdü."
+          ]
+         ]
+        },
+        {
+         "z": "01.30",
+         "b": "Kırk meteor saydınız. Aşağıdaki köpekler havlıyor; araba yolunun çukurunda bir **genç**, telefonunu arıyor.",
+         "a": {
+          "c": null
+         },
+         "o": [
+          [
+           "Kırmızı fenerle iner, birlikte ararım",
+           "Buldunuz. Dönüşte herkes çöpünü de topladı: karanlık yerler, temiz kalırsa **açık** kalır.",
+           "son",
+           "Bir gece, on kişi"
+          ],
+          [
+           "Farları yakarım, daha çabuk olur",
+           "Buldunuz ama on kişinin gözü yirmi dakika geri gitti.",
+           "son",
+           "Çabuk ama pahalı"
+          ]
+         ]
+        }
+       ],
+       "ex": "TÜBİTAK her yaz ücretsiz bir **gözlem şenliği** düzenler; yeri değişir (2025 Erzurum, 2026 Afyonkarahisar), başvuru baharda, kurayla."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Bölüm 5: Uzay",
+   "desc": "Yörünge, uzay çağı, uzaklık, yıldızların ömrü, gökadalar.",
+   "lessons": [
+    {
+     "id": "uydu",
+     "title": "Düşmeden düşmek",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Newton’un topu",
+       "beats": [
+        {
+         "b": "1687. **Newton** hayal kurar: çok yüksek bir dağdan top at. Hızlı atarsan uzağa düşer. Daha hızlı: daha uzağa. Dünya yuvarlak; peki o kadar hızlı atarsan ki yer, top düştükçe **aynı ölçüde aşağı kıvrılsa**?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 230,
+           "w": 90,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "ok",
+           "x": 240,
+           "y": 130,
+           "x2": 330,
+           "y2": 170,
+           "c": "#ffd98a"
+          },
+          "b": {
+           "k": "ok",
+           "x": 240,
+           "y": 130,
+           "x2": 380,
+           "y2": 230,
+           "c": "#ffd98a"
+          }
+         }
+        },
+        {
+         "b": "Top düşmeye devam eder ama yere **hiç varamaz**. Yörünge budur: sürekli düşmek ve ıskalamak. Astronotlar yerçekimi olmadığı için değil, istasyonla **birlikte düştükleri** için yüzer.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 70,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 100,
+           "c": "#ffd98a"
+          },
+          "i": {
+           "k": "daire",
+           "x": 311,
+           "y": 74,
+           "w": 7,
+           "c": "#ffffff"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gkyor",
+       "h": "Topu sen fırlat",
+       "tur": [
+        {
+         "b": "400 kilometre yukarıdasın, uzay istasyonunun yüksekliği. Topu öyle bir hızla at ki **yuvarlak** bir yörüngede kalsın.",
+         "ex": "Saniyede 7,7 kilometre: İstanbul’dan Ankara’ya **bir dakikadan az**. Bir tur 92 dakika; istasyondakiler günde 16 gün doğumu görür.",
+         "is": "daire"
+        },
+        {
+         "b": "Şimdi yolun öbür ucu **36.000 kilometreye** değsin: televizyon uydularının yeri. Yeşil kesikli çizgiye bak.",
+         "ex": "Roketler böyle yapar: önce oval yörünge, uçta bir itiş daha, yuvarlak olur. O yükseklikte bir tur **24 saat**: uydu gökte **duruyor** gibi görünür.",
+         "is": "uzak"
+        },
+        {
+         "b": "Topu Dünya’dan **sonsuza dek** kurtar.",
+         "ex": "Kaçış hızı: 400 kilometreden 10,85, yerden 11,2 kilometre/saniye. Ay’a, Mars’a gitmenin **bilet fiyatı** budur.",
+         "is": "kac"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üstünden geçenler",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "400 kilometre. Bir futbol sahası büyüklüğünde, 2000’den beri **hiç boş kalmadı**. Güneş batımından sonraki bir saat içinde, batıdan doğuya, sessiz ve titremeden geçer. Geçiş saatini uygulamalar söyler.",
+         "g": "gky-iss",
+         "t": "Uzay istasyonu",
+         "i": "çıplak gözle"
+        },
+        {
+         "b": "20.200 kilometre, otuzdan çok uydu. Her biri “saat şu, ben buradayım” der. Telefonun **dört uydunun** sinyal gecikmesini karşılaştırıp yerini bulur. Sana hiçbir şey sormazlar; yalnız dinlersin.",
+         "g": "gky-uydu",
+         "t": "GPS",
+         "i": "yerini söyleyen saatler"
+        },
+        {
+         "b": "36.000 kilometrede, ekvatorun üstünde, 42 derece doğu. Yerinde durduğu için çanağı **bir kez** ayarlarsın. Türkiye’de bütün çanaklar **güneye** bakar: pusulasız kaldıysan çatılara bak.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "ev",
+           "x": 150,
+           "y": 240,
+           "s": 1.3
+          },
+          "b": {
+           "k": "daire",
+           "x": 208,
+           "y": 160,
+           "w": 16,
+           "c": "#c9ced6"
+          },
+          "o": {
+           "k": "ok",
+           "x": 222,
+           "y": 152,
+           "x2": 400,
+           "y2": 70,
+           "c": "#ffd98a",
+           "tc": "#ffd98a",
+           "ty": -26,
+           "t": "güney"
+          }
+         },
+         "yeni": 1,
+         "t": "Türksat",
+         "i": "kımıldamayan"
+        },
+        {
+         "b": "Binlerce internet uydusu 550 kilometrede. Kırsala internet getirdi; gökbilimcilerin karelerine de **çizgi** çekti. Ömrü dolanlar düşüp yanar: yavaş, parçalanan kayan yıldız.",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2026-08-10T22:30",
+           "az": 300,
+           "alt": 45,
+           "fov": 80,
+           "z": -8
+          },
+          "u0": {
+           "k": "daire",
+           "x": 90,
+           "y": 190,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u1": {
+           "k": "daire",
+           "x": 116,
+           "y": 178,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u2": {
+           "k": "daire",
+           "x": 142,
+           "y": 166,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u3": {
+           "k": "daire",
+           "x": 168,
+           "y": 154,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u4": {
+           "k": "daire",
+           "x": 194,
+           "y": 142,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u5": {
+           "k": "daire",
+           "x": 220,
+           "y": 130,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u6": {
+           "k": "daire",
+           "x": 246,
+           "y": 118,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u7": {
+           "k": "daire",
+           "x": 272,
+           "y": 106,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u8": {
+           "k": "daire",
+           "x": 298,
+           "y": 94,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u9": {
+           "k": "daire",
+           "x": 324,
+           "y": 82,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u10": {
+           "k": "daire",
+           "x": 350,
+           "y": 70,
+           "w": 2.4,
+           "c": "#ffffff"
+          },
+          "u11": {
+           "k": "daire",
+           "x": 376,
+           "y": 58,
+           "w": 2.4,
+           "c": "#ffffff"
+          }
+         },
+         "yeni": 1,
+         "t": "Uydu sürüleri",
+         "i": "tren gibi dizili"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Yörüngeden sorular",
+       "tur": [
+        {
+         "b": "İstasyondaki astronot dışarıda **anahtarını bıraktı**. Anahtar nereye gider?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 330,
+           "w": 190,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 80,
+           "w": 130,
+           "h": 44,
+           "t": "istasyon",
+           "c": "#c9ced6",
+           "z1": 18
+          },
+          "b": {
+           "k": "daire",
+           "x": 330,
+           "y": 84,
+           "w": 5,
+           "c": "#ffd98a"
+          }
+         },
+         "o": [
+          "Yanında kalır",
+          "Hemen yere düşer",
+          "Uzayın derinine fırlar"
+         ],
+         "ex": "Anahtar da saatte 28.000 kilometreyle gidiyordu; bırakınca **değişmez**. 2008’de bir alet çantası böyle kaçtı, dokuz ay döndü, sonra yandı.",
+         "no": [
+          "",
+          "Yan hızı kaybolmadı ki düşsün.",
+          "Onu iten bir şey yok."
+         ]
+        },
+        {
+         "b": "Uydu alçalınca çok ince havaya sürtünüyor. Yavaşlıyor ama **turu kısalıyor**, yani daha hızlı dolanıyor. Nasıl olur?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 60,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "h": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 84,
+           "c": "#ffd98a"
+          },
+          "i": {
+           "k": "halka",
+           "x": 240,
+           "y": 145,
+           "w": 120,
+           "c": "#5b6b8c"
+          }
+         },
+         "o": [
+          "Düştükçe hızlanır",
+          "Bir ölçüm hatası var",
+          "İnce hava onu ileri iter"
+         ],
+         "ex": "Alçak yörünge daha hızlıdır. Yokuş aşağı bisiklet gibi: fren tutar, yokuş hızlandırır. İstasyon da bu yüzden ayda bir **yükseltilir**.",
+         "no": [
+          "",
+          "Hesap da gözlem de böyle.",
+          "Hava geri iter."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "uzaycag",
+     "title": "Yukarı çıkanlar",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Altmış dokuz yılda",
+       "bicim": "zaman",
+       "beats": [
+        {
+         "b": "4 Ekim 1957. **Sputnik**: basketbol topundan büyük, dört antenli bir küre. Yaptığı tek şey “bip bip” demek. Bütün dünya radyodan dinledi; yarış başladı.",
+         "g": "gky-sputnik",
+         "t": "1957"
+        },
+        {
+         "b": "12 Nisan 1961. **Yuri Gagarin**, 27 yaşında, marangoz bir babanın oğlu. 108 dakikada Dünya’yı dolandı, paraşütle bir tarlaya indi. Onu ilk gören, patates eken bir kadın ve torunuydu.",
+         "g": "gky-gagarin",
+         "t": "1961"
+        },
+        {
+         "b": "24 Aralık 1968. **Apollo 8** Ay’ın çevresinde. Pencerede beklenmedik bir şey: Dünya **doğuyor**. “Ay’ı keşfetmeye gittik, Dünya’yı keşfettik” dediler. Çevre hareketinin simgesi oldu.",
+         "g": "gky-dunyadogusu",
+         "t": "1968"
+        },
+        {
+         "b": "1977. İki **Voyager** yola çıkar: dört yıllık iş için. Hâlâ konuşuyorlar. 2026’nın sonunda birincisi yaklaşık **bir ışık günü** uzakta: “nasılsın” desen cevap iki günde gelir. İçinde altın bir plak: 55 dilde selam, biri Türkçe.",
+         "g": "gky-voyager",
+         "t": "1977"
+        },
+        {
+         "b": "25 Aralık 2021. **James Webb**: altı buçuk metrelik altın kaplı ayna, katlanıp fırlatıldı, uzayda açıldı. Isıyı görür: tozun arkasını ve evrenin **ilk gökadalarını**. 1,5 milyon kilometre uzakta; tamire gidilemez.",
+         "g": "gky-webb",
+         "t": "2021"
+        },
+        {
+         "b": "19 Ocak. **Alper Gezeravcı**, uzaya çıkan ilk Türkiye vatandaşı. Uzay istasyonunda iki haftayı aşkın kaldı, on üç deney yaptı: bitki, kas hücresi, alev.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "d": {
+           "k": "kure",
+           "x": 240,
+           "y": 330,
+           "w": 190,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 90,
+           "w": 220,
+           "h": 60,
+           "t": "istasyon, 400 km",
+           "c": "#c9ced6",
+           "z1": 20
+          }
+         },
+         "yeni": 1,
+         "t": "2024"
+        },
+        {
+         "b": "Nisan 2026. **Artemis II**: elli üç yıl sonra ilk kez insanlar Ay’a kadar gidip döndü. Dört kişi, on gün.",
+         "g": "gky-artemis",
+         "t": "2026"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Neden bu kadar pahalı?",
+       "beats": [
+        {
+         "b": "Bir roketin **onda dokuzu yakıttır**. Çünkü yakıtı kaldırmak için de yakıt gerekir. Yükün payı yüzde üç, dört: bir kamyonun, bir çanta taşımak için kendini yakması gibi.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "yakıt",
+           "d": "%90",
+           "c": "#c8553d"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 250,
+           "y": 220,
+           "h": 14,
+           "w": 70,
+           "t": "gövde",
+           "d": "%6",
+           "c": "#8a8f96"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 360,
+           "y": 220,
+           "h": 7,
+           "w": 70,
+           "t": "yük",
+           "d": "%4",
+           "c": "#5fb36a"
+          }
+         }
+        },
+        {
+         "b": "2015’te bir roketin ilk katı ilk kez **geri dönüp ayaklarının üstüne** indi. Uçağı her seferden sonra çöpe atmayı bırakmak gibi: fiyat birkaç kat düştü, uydu sayısı patladı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 160,
+           "w": 26,
+           "h": 130,
+           "t": "",
+           "c": "#e6e9ee"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 227,
+           "y": 222,
+           "x2": 205,
+           "y2": 244,
+           "c": "#c9ced6",
+           "w": 5
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 253,
+           "y": 222,
+           "x2": 275,
+           "y2": 244,
+           "c": "#c9ced6",
+           "w": 5
+          },
+          "o": {
+           "k": "ok",
+           "x": 330,
+           "y": 60,
+           "x2": 330,
+           "y2": 200,
+           "c": "#ffd98a",
+           "tc": "#ffd98a",
+           "tx": 62,
+           "t": "geri iniyor"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Uzayda günlük hayat",
+       "tur": [
+        {
+         "b": "Astronot altı ay sonra döndü. **Yürümekte zorlanıyor**. Neden?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 240,
+           "s": 1,
+           "c": "#e07a2a",
+           "yuz": "uzgun"
+          }
+         },
+         "o": [
+          "Kas ve kemik yük taşımayınca eridi",
+          "Uzayda oksijen az",
+          "Çok uyudu"
+         ],
+         "ex": "Ayda yüzde bir kemik gider. Bu yüzden her gün **iki saat** spor yaparlar, lastiklerle koşu bandına bağlanarak.",
+         "no": [
+          "",
+          "İçerideki hava deniz seviyesindekiyle aynı.",
+          "Uykuları genelde kısadır."
+         ]
+        },
+        {
+         "b": "Mars’taki robota “dur, uçurum var!” diyeceksin. Sinyal **12 dakikada** gidiyor.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 90,
+           "y": 145,
+           "w": 30,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "Dünya",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 390,
+           "y": 145,
+           "w": 20,
+           "c": "#d9704a",
+           "kara": 0,
+           "t": "Mars",
+           "tc": "#ffffff"
+          },
+          "o": {
+           "k": "ok",
+           "x": 130,
+           "y": 130,
+           "x2": 360,
+           "y2": 130,
+           "c": "#ffd98a",
+           "tc": "#ffd98a",
+           "t": "12 dakika"
+          }
+         },
+         "o": [
+          "Robot kendi karar vermeli",
+          "Daha güçlü anten kurarım",
+          "Daha erken uyanırım"
+         ],
+         "ex": "Işıktan hızlı mesaj yok. O yüzden robotlar taşı **kendileri görüp** dolanır; insan yalnız “şu tepeye git” der.",
+         "no": [
+          "",
+          "Anten sinyali güçlendirir, hızlandırmaz.",
+          "Gecikme yine 12 dakika."
+         ]
+        }
+       ]
+      }
+     ]
+    },
     {
      "id": "olcek",
      "title": "Ne kadar uzak?",
@@ -2906,6 +6181,979 @@
        "a": 0,
        "sh": 1,
        "ex": "Radyo dalgası da ışık hızıyla gider: soru 1,3 saniyede varır, cevap 1,3 saniyede döner. Apollo kayıtlarında her sorudan sonra duyulan **sessizlik** budur."
+      }
+     ]
+    },
+    {
+     "id": "omur",
+     "title": "Bir yıldızın ömrü",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Doğum",
+       "beats": [
+        {
+         "b": "**Orion Bulutsusu**: Avcı’nın kılıcındaki puslu nokta. İçinde şu anda yüzlerce yıldız doğuyor. Gaz kendi ağırlığıyla çöker, sıkışır, ısınır.",
+         "g": "gky-orion"
+        },
+        {
+         "b": "Merkez **on milyon dereceyi** geçince hidrojen helyuma dönüşmeye başlar. Kaybolan azıcık madde ışık olur. Yıldız artık bir **denge**: ağırlık içeri iter, ışık dışarı.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 60,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "i0": {
+           "k": "ok",
+           "x": 110,
+           "y": 145,
+           "x2": 170,
+           "y2": 145,
+           "c": "#b9c7e6"
+          },
+          "i1": {
+           "k": "ok",
+           "x": 370,
+           "y": 145,
+           "x2": 310,
+           "y2": 145,
+           "c": "#b9c7e6"
+          },
+          "t1": {
+           "k": "yazi",
+           "x": 110,
+           "y": 120,
+           "t": "ağırlık",
+           "z1": 17,
+           "c": "#ffffff"
+          },
+          "t2": {
+           "k": "yazi",
+           "x": 240,
+           "y": 232,
+           "t": "ışık dışarı iter",
+           "z1": 17,
+           "c": "#ffd98a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Güneş 4,6 milyar yaşında, **yarı yolda**. Her saniye dört milyon ton hafifler; buna rağmen beş milyar yıl daha yeter.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 85,
+           "w": 70,
+           "t": "yaşı",
+           "d": "4,6 milyar",
+           "c": "#e0a030"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 95,
+           "w": 70,
+           "t": "kalanı",
+           "d": "5 milyar",
+           "c": "#5fb36a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gkomur",
+       "h": "Yıldızın ağırlığını seç",
+       "tur": [
+        {
+         "b": "Dünya’da düşünen canlı **4,5 milyar yılda** çıktı. Yıldızın en az o kadar yansın ama **olabildiğince ağır** olsun.",
+         "lo": 1.12,
+         "hi": 1.31,
+         "az": "Yeterince yaşar, ama daha ağırı da yeterdi. Ömrü 4,5 milyar yıla yaklaştır.",
+         "cok": "Bu yıldız, canlılar daha **tek hücreliyken** söner. Hafiflet.",
+         "ex": "Biraz ağırlaşınca ömür **hızla** kısalıyor. Ağır yıldızın yakıtı çok ama savurganlığı daha çok."
+        },
+        {
+         "b": "Patlasın ve geriye 20 kilometrelik **nötron yıldızı** bıraksın.",
+         "lo": 8,
+         "hi": 20,
+         "az": "Bu, sessizce söner: geriye beyaz cüce kalır.",
+         "cok": "Bu kadarı nötron yıldızında durmaz, **kara deliğe** çöker.",
+         "ex": "Bir çay kaşığı nötron yıldızı, **bir dağ** kadar ağırdır."
+        },
+        {
+         "b": "En sönük, en kırmızı, en **uzun ömürlü** cins: evrendeki yıldızların dörtte üçü böyle. Ömrü yüz milyar yılı aşsın.",
+         "lo": 0.12,
+         "hi": 0.44,
+         "az": "Daha hafifi yıldız olamaz, içi tutuşmaz.",
+         "cok": "Hâlâ fazla parlak. Cimri olmalı.",
+         "ex": "**Kırmızı cüce**. Evren 13,8 milyar yaşında: bugüne kadar **hiçbiri** yaşlılıktan ölmedi. En yakın komşumuz Proxima böyledir ve çıplak gözle görünmez."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Ölüm",
+       "beats": [
+        {
+         "b": "Güneş’in sonu: şişer, Merkür’ü ve Venüs’ü yutar, **kırmızı dev** olur. Sonra dış katlarını üfler; ortada Dünya büyüklüğünde, sönen bir kor kalır: **beyaz cüce**.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 120,
+           "y": 145,
+           "w": 26,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "bugün",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 270,
+           "y": 145,
+           "w": 76,
+           "c": "#ff8a5a",
+           "kara": 0,
+           "t": "kırmızı dev",
+           "tc": "#ffffff"
+          },
+          "c": {
+           "k": "kure",
+           "x": 420,
+           "y": 145,
+           "w": 6,
+           "c": "#e8f0ff",
+           "kara": 0,
+           "t": "beyaz cüce",
+           "tc": "#ffffff"
+          }
+         }
+        },
+        {
+         "b": "Ağır olanlar **patlar**: süpernova. 1054’te Çinliler gündüz görünen bir yıldız yazdı; yirmi üç gün sürdü. Yerinde bugün bu bulut var: **Yengeç Bulutsusu**. Ortasında saniyede otuz kez dönen bir nötron yıldızı.",
+         "g": "gky-yengec"
+        },
+        {
+         "b": "En ağırların çöküşünü hiçbir şey durduramaz: **kara delik**, ışığın bile çıkamadığı yer. 2019’da bir tanesinin çevresindeki kızgın gazın resmi çekildi. Bunun ağırlığı **altı buçuk milyar Güneş**.",
+         "g": "gky-karadelik"
+        },
+        {
+         "b": "Kanındaki **demir**, dişindeki kalsiyum, soluduğun oksijen: hepsi bir yıldızın içinde pişti ve patlayınca saçıldı. Güneş ikinci ya da üçüncü kuşaktır; sen de.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 240,
+           "s": 1.25,
+           "c": "#4a6a8a",
+           "yuz": "mutlu"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 60,
+           "t": "yıldız tozu",
+           "z1": 26,
+           "c": "#ffd98a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Renkten oku",
+       "tur": [
+        {
+         "b": "Avcı’da **Betelgeuse** turuncu, **Rigel** mavi. İkisi de dev. Hangisi **daha serin**?",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2027-01-15T21:30",
+           "az": 165,
+           "alt": 40,
+           "fov": 60,
+           "z": -8,
+           "l": "ori",
+           "isim": 1
+          }
+         },
+         "o": [
+          "Betelgeuse",
+          "Rigel",
+          "İkisi aynı"
+         ],
+         "ex": "Demirci gibi düşün: önce kızıl, sonra sarı, en sıcakta **mavi beyaz**. Betelgeuse yarın da patlayabilir, yüz bin yıl sonra da. Patlarsa yarım ay kadar parlar, bize zararı olmaz.",
+         "no": [
+          "",
+          "Mavi 12.000 derece dolayında.",
+          "Renkleri farklıysa sıcaklıkları da."
+         ]
+        },
+        {
+         "b": "“Kara delik her şeyi **emer**; Güneş kara deliğe dönüşse Dünya’yı yutar” diyor arkadaşın.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 150,
+           "y": 145,
+           "w": 8,
+           "c": "#000000",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "h": {
+           "k": "halka",
+           "x": 150,
+           "y": 145,
+           "w": 14,
+           "c": "#ff9a5a"
+          },
+          "b": {
+           "k": "kure",
+           "x": 360,
+           "y": 145,
+           "w": 14,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "Dünya",
+           "tc": "#ffffff"
+          },
+          "c": {
+           "k": "halka",
+           "x": 150,
+           "y": 145,
+           "w": 210,
+           "c": "#3a4a6a"
+          }
+         },
+         "o": [
+          "Dünya aynı yolda dönmeye devam eder",
+          "Dünya bir yılda içine düşer",
+          "Dünya uzaya fırlar"
+         ],
+         "ex": "Ağırlık aynı, uzaklık aynı: **çekim aynı**. Yalnız kararır ve donardık. Güneş zaten bunun için çok hafif.",
+         "no": [
+          "",
+          "Çekim bir süpürge değil.",
+          "Çekim azalmadı ki."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gokada",
+     "title": "Samanyolu ve ötesi",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Şehrimiz",
+       "beats": [
+        {
+         "b": "Yaz gecesi, karanlık bir yer: gökyüzünü bölen o bant **Samanyolu**. Yassı bir tepside yüz milyarlarca yıldız; biz tepsinin **içindeyiz**, kenardan bakıyoruz. Koyu yarıklar boşluk değil, toz.",
+         "g": "gky-samanyolu"
+        },
+        {
+         "b": "Dışarıdan baksaydın buna benzerdi. Bir uçtan ötekine **100.000 ışık yılı**. Güneş merkezden 26.000 ışık yılı uzakta, bir kolun kenarında. Bir turu 230 milyon yıl: son turun başında **ilk dinozorlar** vardı.",
+         "g": "gky-galaxy"
+        },
+        {
+         "b": "En yakın büyük komşu **Andromeda**: 2,5 milyon ışık yılı. Bize yaklaşıyor. Birkaç milyar yıl sonra birleşebiliriz; son hesaplara göre ihtimal **yarı yarıya**. Yıldızlar çarpışmaz: araları çok boş.",
+         "g": "gky-andromeda"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Uzağı nasıl ölçüyorlar?",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Metre götüremezsin. Gökbilimciler bir **merdiven** kurar: her basamak bir sonrakini ölçer.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "dört basamak",
+           "z1": 30,
+           "c": "#ffd98a"
+          }
+         }
+        },
+        {
+         "b": "Yakındaki gezegenlere radyo dalgası yolla, dönüşünü ölç. Güneş sistemi böyle **metresine** kadar biliniyor.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 90,
+           "y": 145,
+           "w": 26,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "Dünya",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 390,
+           "y": 145,
+           "w": 18,
+           "c": "#f3ecd0",
+           "kara": 0,
+           "t": "Venüs",
+           "tc": "#ffffff"
+          },
+          "o": {
+           "k": "ok",
+           "x": 126,
+           "y": 132,
+           "x2": 362,
+           "y2": 132,
+           "c": "#ffd98a",
+           "tc": "#ffd98a",
+           "iki": 1,
+           "t": "gidiş dönüş"
+          }
+         },
+         "yeni": 1,
+         "t": "Radar"
+        },
+        {
+         "b": "Parmağına bir sol, bir sağ gözünle bak: yer değiştirir. Dünya ocakta ve temmuzda yolunun **iki ucundadır**: yakın yıldızlar kayar. Ne kadar az kayarsa o kadar uzak.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "g": {
+           "k": "kure",
+           "x": 90,
+           "y": 145,
+           "w": 14,
+           "c": "#ffd98a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "a": {
+           "k": "kure",
+           "x": 90,
+           "y": 60,
+           "w": 9,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "ocak",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 90,
+           "y": 230,
+           "w": 9,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "temmuz",
+           "tc": "#ffffff"
+          },
+          "y": {
+           "k": "kure",
+           "x": 330,
+           "y": 145,
+           "w": 7,
+           "c": "#ffffff",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 90,
+           "y": 60,
+           "x2": 460,
+           "y2": 195,
+           "c": "#b9c7e6",
+           "w": 2
+          },
+          "d": {
+           "k": "cizgi",
+           "x": 90,
+           "y": 230,
+           "x2": 460,
+           "y2": 95,
+           "c": "#b9c7e6",
+           "w": 2
+          }
+         },
+         "yeni": 1,
+         "t": "Parmak kayması"
+        },
+        {
+         "b": "Bazı yıldızlar nabız gibi parlar; nabzı yavaş olan **gerçekte daha parlaktır**. 1912’de **Henrietta Leavitt** buldu. Gerçek parlaklığı bilince sönüklükten uzaklığı çıkarırsın.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 130,
+           "y": 145,
+           "w": 26,
+           "c": "#ffe9a8",
+           "kara": 0,
+           "t": "yakın",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 350,
+           "y": 145,
+           "w": 9,
+           "c": "#ffe9a8",
+           "kara": 0,
+           "t": "uzak",
+           "tc": "#ffffff"
+          }
+         },
+         "yeni": 1,
+         "t": "Bilinen ampul"
+        },
+        {
+         "b": "Uzak gökadaların ışığı **kırmızıya** kayar: uzay gererken dalgayı da uzatır. Ne kadar kırmızı, o kadar uzak. 1929, Hubble: **evren genişliyor**.",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "k0": {
+           "k": "kure",
+           "x": 70,
+           "y": 145,
+           "w": 18.0,
+           "c": "#cfe0ff",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k1": {
+           "k": "kure",
+           "x": 155,
+           "y": 145,
+           "w": 15.6,
+           "c": "#ffe9c0",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k2": {
+           "k": "kure",
+           "x": 240,
+           "y": 145,
+           "w": 13.2,
+           "c": "#ffc890",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k3": {
+           "k": "kure",
+           "x": 325,
+           "y": 145,
+           "w": 10.8,
+           "c": "#ff9a5a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "k4": {
+           "k": "kure",
+           "x": 410,
+           "y": 145,
+           "w": 8.4,
+           "c": "#e2583a",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "t": {
+           "k": "yazi",
+           "x": 240,
+           "y": 220,
+           "t": "uzaklaştıkça kırmızı",
+           "z1": 18,
+           "c": "#ff9a8a"
+          }
+         },
+         "yeni": 1,
+         "t": "Kızaran ışık"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "anlat",
+       "h": "Boş görünen nokta",
+       "beats": [
+        {
+         "b": "Hubble göğün **bomboş** bir noktasına, dolunayın onda birinden küçük bir yere, on bir gün baktı. Çıkan bu: her leke bir yıldız değil, bir **gökada**. On bin tane. En uzağının ışığı 13 milyar yıldır yolda.",
+         "g": "gky-hubble"
+        },
+        {
+         "b": "Bütün göğe yayarsan **yüz milyarlarca** gökada eder. Evrenin merkezi yok: her yerden bakan, ötekilerin kendisinden uzaklaştığını görür, kabaran hamurdaki **üzümler** gibi.",
+         "a": {
+          "u0": {
+           "k": "daire",
+           "x": 130,
+           "y": 90,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u1": {
+           "k": "daire",
+           "x": 204,
+           "y": 90,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u2": {
+           "k": "daire",
+           "x": 278,
+           "y": 90,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u3": {
+           "k": "daire",
+           "x": 352,
+           "y": 90,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u4": {
+           "k": "daire",
+           "x": 130,
+           "y": 152,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u5": {
+           "k": "daire",
+           "x": 204,
+           "y": 152,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u6": {
+           "k": "daire",
+           "x": 278,
+           "y": 152,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u7": {
+           "k": "daire",
+           "x": 352,
+           "y": 152,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u8": {
+           "k": "daire",
+           "x": 130,
+           "y": 214,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u9": {
+           "k": "daire",
+           "x": 204,
+           "y": 214,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u10": {
+           "k": "daire",
+           "x": 278,
+           "y": 214,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "u11": {
+           "k": "daire",
+           "x": 352,
+           "y": 214,
+           "w": 9,
+           "c": "#5a3a2a"
+          },
+          "h": {
+           "k": "kutu",
+           "x": 240,
+           "y": 152,
+           "z": -3,
+           "w": 330,
+           "h": 220,
+           "t": "",
+           "c": "#ecd3a2"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Ölçek",
+       "tur": [
+        {
+         "b": "Bir yıldızın ocak ve temmuz fotoğrafları **birebir aynı**; hiç kaymamış. Ne anlarsın?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 150,
+           "y": 145,
+           "w": 8,
+           "c": "#ffffff",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 330,
+           "y": 145,
+           "w": 8,
+           "c": "#ffffff",
+           "kara": 0,
+           "t": "",
+           "tc": "#ffffff"
+          }
+         },
+         "o": [
+          "Çok uzakta: kayma ölçülemiyor",
+          "Çok yakında",
+          "Dünya dönmemiş"
+         ],
+         "ex": "Kayma azaldıkça uzaklık artar. Gaia uydusu, Ay’daki bir **madeni parayı** seçecek kadar küçük kaymaları ölçtü: iki milyara yakın yıldız.",
+         "no": [
+          "",
+          "Yakın olan en çok kayar.",
+          "Dünya altı ayda yolunun öbür ucuna geçti."
+         ]
+        },
+        {
+         "b": "Teleskopla 5 milyar ışık yılı uzakta bir gökada gördün. Orada biri **aynı anda** bize bakıyor. Dünya’yı nasıl görür?",
+         "a": {
+          "fon": {
+           "k": "uzay",
+           "x": 240,
+           "y": 145,
+           "z": -9
+          },
+          "a": {
+           "k": "kure",
+           "x": 90,
+           "y": 145,
+           "w": 20,
+           "c": "#3f7fc0",
+           "kara": 1,
+           "t": "biz",
+           "tc": "#ffffff"
+          },
+          "b": {
+           "k": "kure",
+           "x": 390,
+           "y": 145,
+           "w": 16,
+           "c": "#ffc890",
+           "kara": 0,
+           "t": "onlar",
+           "tc": "#ffffff"
+          },
+          "o": {
+           "k": "ok",
+           "x": 125,
+           "y": 130,
+           "x2": 360,
+           "y2": 130,
+           "c": "#ffd98a",
+           "tc": "#ffd98a",
+           "t": "5 milyar yıl"
+          }
+         },
+         "o": [
+          "Dünya daha yok",
+          "Dinozorlarla",
+          "Bugünkü hâliyle"
+         ],
+         "ex": "Bizden 5 milyar yıl önce çıkan ışığı görüyor; Dünya **4,5 milyar** yaşında. Bakmak hep geçmişe bakmaktır, karşılıklı olsa bile.",
+         "no": [
+          "",
+          "O, 100 milyon ışık yılı uzaktan bakan için.",
+          "Işık daha yolda."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Gökyüzü sınavı",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "gok",
+       "h": "Bir",
+       "b": "**Nisan gecesi**. Kepçenin sapını kıvrımı boyunca uzat; vardığın turuncu yıldıza dokun.",
+       "zmn": "2027-04-15T22:30",
+       "az": 72,
+       "alt": 60,
+       "fov": 100,
+       "ip": "Sapın son iki yıldızının çizdiği yayı doğuya doğru sürdür.",
+       "ciz2": [
+        "uma",
+        "boo"
+       ],
+       "goster": [
+        [
+         "alkaid",
+         "arcturus",
+         1
+        ]
+       ],
+       "ex": "**Arcturus**, “ayının bekçisi”. Göğün dördüncü parlağı.",
+       "hedef": "arcturus"
+      },
+      {
+       "t": "gok",
+       "h": "İki",
+       "b": "**Aralık akşamı**, çizgi yok. Avcı’nın kemerini sağa yukarı uzat, turuncuyu geç, **küçük yıldız öbeğine** var.",
+       "zmn": "2026-12-28T20:30",
+       "az": 135,
+       "alt": 52,
+       "ip": "Aldebaran’ı geç, aynı yönde devam et: minik, sık bir kepçe.",
+       "ciz2": [
+        "ori",
+        "tau"
+       ],
+       "goster": [
+        [
+         "alnitak",
+         "alcyone",
+         1
+        ]
+       ],
+       "ex": "**Ülker**. Çoban takviminin saati.",
+       "hedef": "alcyone"
+      },
+      {
+       "t": "fmsort",
+       "q": "Doğru mu, efsane mi?",
+       "b": "Bir kısmını artık açıklayabilirsin.",
+       "bins": [
+        {
+         "k": "d",
+         "n": "Doğru"
+        },
+        {
+         "k": "e",
+         "n": "Efsane"
+        }
+       ],
+       "items": [
+        {
+         "i": "🌞",
+         "t": "Yazın Dünya Güneş’e daha yakındır",
+         "a": "e",
+         "ex": "Temmuzda en **uzaktayız**. Yazı eğiklik yapar.",
+         "no": "Ocakta neredeydik?"
+        },
+        {
+         "i": "👨‍🚀",
+         "t": "İstasyonda yerçekimi neredeyse yoktur",
+         "a": "e",
+         "ex": "Buradakinin onda dokuzu. Birlikte **düşüyorlar**.",
+         "no": "Newton’un topu ne yapıyordu?"
+        },
+        {
+         "i": "🌗",
+         "t": "Yarım ayda dürbünle daha çok ayrıntı görülür",
+         "a": "d",
+         "ex": "Gölge sınırında dağlar kabarır.",
+         "no": "Gölge ne zaman uzun?"
+        },
+        {
+         "i": "🌠",
+         "t": "Kayan yıldız, düşen bir yıldızdır",
+         "a": "e",
+         "ex": "Kum tanesi kadar taş, yüz kilometre yukarıda yanar.",
+         "no": "Yıldız düşse Dünya kalır mıydı?"
+        },
+        {
+         "i": "🔭",
+         "t": "Teleskopta en önemli sayı çaptır",
+         "a": "d",
+         "ex": "Işık toplar ve büyütmenin **sınırını** koyar.",
+         "no": "Kutudaki 525 kat neydi?"
+        },
+        {
+         "i": "🩸",
+         "t": "Kanımızdaki demir yıldızlarda oluştu",
+         "a": "d",
+         "ex": "Patlayan yıldızların mirası.",
+         "no": "Yengeç Bulutsusu ne saçtı?"
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Yolunu kaybettin",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Kasım, 22.00, dağ yolu",
+         "b": "Telefonun şarjı yok, sis dağıldı, gök açık. Köy **kuzeyde**. Kepçe ağaçların arkasında.",
+         "a": {
+          "g": {
+           "k": "gokkare",
+           "x": 240,
+           "y": 145,
+           "n": "2026-11-20T22:00",
+           "az": 0,
+           "alt": 56,
+           "fov": 100,
+           "z": -8,
+           "l": "cas",
+           "isim": 1
+          }
+         },
+         "o": [
+          [
+           "W’yi bulur, ortadaki ucundan aşağı inerim",
+           "Kutup Yıldızı. Tam altına bir **ağaç** seçtin, ona yürüdün."
+          ],
+          [
+           "En parlak yıldıza doğru giderim",
+           "En parlak yıldız Sirius: gece boyunca **yer değiştirir**, güneydoğudan doğar. Ters yön."
+          ]
+         ]
+        },
+        {
+         "z": "Saat olmadan",
+         "b": "Ay **yarım**, solu aydınlık, doğu ufkundan yeni çıktı. Saat kabaca kaç?",
+         "a": {
+          "g": null,
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#1a2238"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#30384e"
+          },
+          "a": {
+           "k": "ay",
+           "x": 240,
+           "y": 150,
+           "gun": 22,
+           "w": 40
+          }
+         },
+         "o": [
+          [
+           "Gece yarısı dolayı",
+           "Solu aydınlık yarım ay **son dördün**: gece yarısı doğar. Köye bir saat var, vaktin de.",
+           "son",
+           "Göğü okudun"
+          ],
+          [
+           "Akşam yedi",
+           "O, dolunayın saati olurdu.",
+           "son",
+           "Beş saat şaştın"
+          ]
+         ]
+        }
+       ],
+       "ex": "Pusula, saat, takvim, harita: hepsi yukarıdaydı. Bu gece bir dakika **pencereye** çık."
       }
      ]
     }
