@@ -1,4 +1,5 @@
 from kur import *
+import buhran_ek as EK
 E=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/buyuk-buhran.eski.json',encoding='utf-8'))
 R='#b5483a';Y='#2f7d43';O='#b85a00'
 
@@ -112,6 +113,6 @@ turkiye=D('turkiye','Türkiye ve bugün',8,
   T('**Birikimin** sigorta sınırını aşıyorsa böl. Yüksek faiz veren ama güvencesi olmayan yere dikkat.',b=ob('kutu',240,140,w=380,h=54,t='2 · Param güvence altında mı?')),
   T('**Kenarda birkaç aylık gider** tut. 1929’da insanları yıkan düşüşün kendisi değil, düşüşün dibinde satmak zorunda kalmaktı.',c=ob('kutu',240,220,w=380,h=54,t='3 · Beklemeye gücüm var mı?'))),tag='Yap')
 
-yaz('buyuk-buhran',[('Bölüm 1: Çöküş','Borçla şişen borsa, sağlam bankaların batışı, dört kişiden biri işsiz.',[borsa,banka,hayat]),('Bölüm 2: Çıkış','Altın prangası, bir radyo konuşması, Türkiye ve bugün.',[altin,yeni,turkiye])],
- sub='Boyacının bile hisse önerdiği bir yaz, ardından on yıllık çöküş. Borçla hisse al, banka kuyruğunda karar ver, merkez bankasını yönet; bugünkü paran için ne değişti, gör.',
- review=[dict(k='Kaldıraç',v='Borçla yatırım kazancı da kaybı da katlar; düşüşte en kötü fiyattan zorla satılırsın.'),dict(k='Banka koşusu',v='Banka paranı başkasına borç verir. Herkes aynı gün isterse sağlam banka da batar.'),dict(k='Merkez bankasının işi',v='Sıkışan sağlam bankaya nakit vermek. 1930–33’te yapılmadı, 9.000 banka battı.'),dict(k='Deflasyon',v='Fiyatlar düşünce borç ağırlaşır ve herkes alışverişi erteler.'),dict(k='Altını bırakmak',v='İngiltere 1931, ABD 1933, Fransa 1936. Önce bırakan önce toparlandı.'),dict(k='Mevduat sigortası',v='Geç kalanın kaybetmesini önler; koşmanın nedenini ortadan kaldırır. Sınırı banka başınadır.')])
+yaz('buyuk-buhran',[('Bölüm 1: Çöküş','Taksitli refah, borçla şişen borsa, sağlam bankaların batışı.',[EK.yirmiler,borsa,banka,EK.zincir]),('Bölüm 2: Dibe vuranlar','Çorba kuyruğu, teneke mahalleler, ölçülemeyen felaket.',[hayat,EK.evde,EK.olcmek]),('Bölüm 3: Dünya','Altın prangası, gümrük duvarları, Viyana’dan Tokyo’ya.',[altin,EK.gumruk,EK.avrupa]),('Bölüm 4: Çıkış','Radyo konuşması, yüz günde on beş yasa, kaçış yılları.',[yeni,EK.newdeal,EK.kultur]),('Bölüm 5: Biz ve bugün','Türkiye’nin 1930’ları, kim yaptı tartışması, telefondaki kuyruk.',[turkiye,EK.turk2,EK.neden,EK.bugun,EK.sinav])],
+ sub='Boyacının bile hisse önerdiği bir yaz, ardından on yıllık çöküş. Borçla hisse al, banka kuyruğunda karar ver, 1930’da bir ülkenin dümenine geç, komşunla gümrük oyna; bugünkü paran için ne değişti, gör.',
+ review=EK.REV+[dict(k='Kaldıraç',v='Borçla yatırım kazancı da kaybı da katlar; düşüşte en kötü fiyattan zorla satılırsın.'),dict(k='Banka koşusu',v='Banka paranı başkasına borç verir. Herkes aynı gün isterse sağlam banka da batar.'),dict(k='Merkez bankasının işi',v='Sıkışan sağlam bankaya nakit vermek. 1930–33’te yapılmadı, 9.000 banka battı.'),dict(k='Deflasyon',v='Fiyatlar düşünce borç ağırlaşır ve herkes alışverişi erteler.'),dict(k='Altını bırakmak',v='İngiltere 1931, ABD 1933, Fransa 1936. Önce bırakan önce toparlandı.'),dict(k='Mevduat sigortası',v='Geç kalanın kaybetmesini önler; koşmanın nedenini ortadan kaldırır. Sınırı banka başınadır.')])
