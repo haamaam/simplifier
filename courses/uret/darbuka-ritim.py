@@ -1,4 +1,5 @@
 from kur import *
+import darbuka_ek as EK
 ID='darbuka-ritim'
 TR='#b85a00';YS='#2f7d43';GR='#6b645c'
 def Y(x,y,t,z=19,c=TR,**k): return yazi(x,y,t,z,c,**k)
@@ -104,6 +105,7 @@ sahne=D('sahne','Bir şarkıya eşlik et',9,
  cal('Eşlik: Said','Aynı ezgi, başka bir hava. Ortadaki çift düm’ü **göstere göstere** vur.',SAI,96,n=8,mel=HIC,tik=0,sus=[5,6],need=0.7),
  cal('Final: dolu Maksum','İki el, üç yer, sekiz ölçü. Kutular kapalı.','DTkTDkTk',84,ben=['D','T','k'],n=8,mel=HIC,tik=0,gizli=1,need=0.6,ex='Artık bir masada, bir tencerede, bir darbukada: bildiğin her ezgiye **zemin** olabilirsin.'),tag='Yap')
 
-yaz(ID,[('İlk vuruş','Düm, tek ve Maksum',[ses,maksum]),('Kulak ve el','Üç kardeş, öbür el',[uclu,ka]),('Tuhaf sayılar','3 + 3 + 2 ve dokuz sekizlik',[malfuf,dokuz]),('Sahne','Bir ezgiye eşlik',[sahne])],
- sub='Çizimdeki deriye vur: orta düm, kenar tek. Maksum, Baladi, Said, Malfuf ve dokuz sekizliği kulağından tanı, sonunda bir ezgiye baştan sona eşlik et.',
- review=[dict(k='Düm ve tek',v='Orta, düz parmak, elini hemen çek: düm. Kenar, parmak ucu: tek. Öbür elin hafif teki: ka.'),dict(k='Maksum',v='Düm tek · tek düm · tek · (Osmanlı müziğinde adı Düyek.)'),dict(k='Baladi ve Said',v='Baladi’de çift düm başta, Said’de ortada.'),dict(k='Malfuf',v='3 + 3 + 2: bir düm, iki tek. Küba’da tresillo.'),dict(k='Dokuz sekizlik',v='2 + 2 + 2 + 3: kısa kısa kısa uzun.'),dict(k='Eşlik',v='Önce ezginin kaça sayıldığını dinle. Ezgi konuşurken az çal, susunca sen konuş.')])
+yaz(ID,[('İlk vuruş','Çalgı, tutuş, düm, tek ve Maksum',[ses,EK.govde,EK.tutus,maksum]),('Kulak ve el','Üç kardeş, öbür el, şak ve yuvarlama',[uclu,ka,EK.sak,EK.yuvar]),('Tuhaf sayılar','3 + 3 + 2, dokuz, usuller ve yedi',[malfuf,dokuz,EK.usul,EK.yedi]),
+ ('Birlikte','Akraba çalgılar, soru–cevap ve geçişler',[EK.aile,EK.cevap,EK.gecis]),('Sahne','Eşlik, bir düğün gecesi ve ev',[sahne,EK.dugun,EK.basla])],
+ sub='Çizimdeki deriye vur: orta düm, kenar tek. Deriyi kulakla akort et, Maksum’dan dokuz sekizliğe ritimleri tanı, ustaya aynı cümleyle cevap ver, bir düğün gecesini baştan sona çal.',
+ review=EK.REV+[dict(k='Düm ve tek',v='Orta, düz parmak, elini hemen çek: düm. Kenar, parmak ucu: tek. Öbür elin hafif teki: ka.'),dict(k='Maksum',v='Düm tek · tek düm · tek · (Osmanlı müziğinde adı Düyek.)'),dict(k='Baladi ve Said',v='Baladi’de çift düm başta, Said’de ortada.'),dict(k='Malfuf',v='3 + 3 + 2: bir düm, iki tek. Küba’da tresillo.'),dict(k='Dokuz sekizlik',v='2 + 2 + 2 + 3: kısa kısa kısa uzun.'),dict(k='Eşlik',v='Önce ezginin kaça sayıldığını dinle. Ezgi konuşurken az çal, susunca sen konuş.')])
