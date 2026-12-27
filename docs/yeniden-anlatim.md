@@ -161,5 +161,23 @@ Taramanın bilinen yanlış alarmları: hareketli karelerde aynı yazının kend
 - **Elektrik** 6 → 21 ders: `elektrik_ek.py`, `src/mods/elek3.js` (elolc ölçü aleti, eldenge şebeke, elpano kaçak avı, elgunes güneş paneli).
 - **Gökyüzü** 8 → 22 ders: `gokyuzu_ek.py`, `src/mods/sky3.js` (gktel, gkyor, gkomur, gkgel). `gkTurlu` çok turlu adımların ortak iskeleti: yeni adımlarda kullan.
 - **Birinci Dünya Savaşı ve Çanakkale** (yeni, 18 ders): `bds1.py`, `bds2.py`, `src/mods/savas1.js` (bdsmayin, bdsbaraj, bdskonvoy, bdstel). Gelibolu haritaları yükseklik karolarından çizildi (`bds-h-*`, köşeler `veri/gelibolu.json`); `PG(ad, enlem, boylam)` sahne noktası verir.
+- **Direksiyon başında** (8 → 20 ders): `direksiyon_ek.py`, `src/mods/surus2.js` (srdeb, srkatil, srsolla, srviraj, sryakit).
+- **1929 Büyük Buhran** (6 → 18 ders): `buhran_ek.py`, `src/mods/buhran2.js` (bhhalka, bhyonet, bhgumruk, bhsepet).
+- **Gitar** (yeni, 22 ders): `gitar1.py, gitar2.py`, `src/mods/gitar.js` (gtakort, gtduy, gtayar, gttuner, gttab, gtnota, gtvurus, gtkapo, gtsayac, gtsarki, gtdogac).
+- **Kara Veba ve karantina** (6 → 19 ders): `veba_ek.py`, `src/mods/veba2.js` (vbyol, vbdefter, vbdeney, vbsnow, vbasi, vbegri).
+- **İstanbul 1453** (7 → 18 ders): `fetih_ek.py`, `src/mods/fetih2.js` (fhhisar, fhikmal, fhkur).
+- **Dünya haritası** (yeni, 24 ders): `dunya1.py, dunya2.py`, `src/mods/dunya.js` (dhboy, dhsaat, dhucus, dhgemi, dhkomsu).
+- **Evde tamirat** (7 → 19 ders): `tamir_ek.py`, `src/mods/tamir2.js` (tmvida, tmtablo, tmmentese, tmsilikon, tmkombi, tmdevril).
+- **Arabanı tanı** (7 → 18 ders): `bakim_ek.py`, `src/mods/bakim2.js` (abtakvim, abfren, abantifriz, abfar, abboya, abmasraf).
+- **İkinci Dünya Savaşı** (yeni, 21 ders; aynı adlı eski kısa kursun yerine geçti): `ikd1.py, ikd2.py`, `src/mods/savas2.js` (ikradar, ikenigma, ikwald, ikhava, ikkiskac, ikpasifik).
+- **Savaş sonrası Almanya** (8 → 19 ders): `almanya_ek.py`, `src/mods/almanya2.js` (alarama, albutce, alyirtik, albalon, alkur).
+- **Film nasıl çekilir?** (7 → 19 ders): `film_ek.py`, `src/mods/film2.js` (flmercek, fltakip, flkesme, flstop, flrenk).
+- **Darbuka** (7 → 18 ders): `darbuka_ek.py`, `src/mods/muzik3.js` (dbakort, dbyuvar, dbcevap).
+- **Piyano ve kulak** (11 → 21 ders): `piyano_ek.py`, `src/mods/piano3.js` (pydokun, pypedal, pyfa, pyzemin).
+- **Elektronik müzik ve DJ’lik** (7 → 17 ders): `elektronik_ek.py`, `src/mods/dj2.js` (djbas, djmiks, djduzen, djdilim).
+
+Kullanıcının dokuz kursluk son listesi 27 Aralık’ta bitti. Derinleştirilmeyecekler (kullanıcının seçimi): tavla, Çernobil, mimari, drift, ekmek, yelkenli, parfüm, sabun, hafıza, renk, müzik grubu.
+
+Yükleme sırası: `src/mods` alfabetik birleşir. Bir dosya, kendinden sonra gelen dosyadaki `const` tabloya en üst düzeyde dokunursa bütün sayfa boş kalır; doğrulayıcı bunu görmez, yalnız tarayıcı görür. İşlev içinden kullanmak serbesttir.
 
 Tuzaklar: yeni `HERO` için `bind` gerekli (yoksa kurs “yüklenemedi” der); çok turlu adımda `s._auto` olmazsa e2e düşer; `bar` düğmesi kapatma alanı `dis`; portrelerde kur.py başı keser, üstten kırp.
