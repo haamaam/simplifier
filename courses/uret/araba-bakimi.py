@@ -1,4 +1,5 @@
 from kur import *
+import bakim_ek as EK
 K='#c0392b';Y='#2f7d43';OR='#b85a00';M='#2f6fa3'
 ID='araba-bakimi'
 if not os.path.exists(f'{KOK}/{ID}.json'):
@@ -150,6 +151,11 @@ usta=D('usta','Ustayla konuşmak',8,
   T('Gece bir duvara yanaş: kısa far, uzun far, sinyaller, fren lambası. Duvardaki yansıma tek başına bakmana yeter.',yeni=1,g=ob('fon',240,145,z=-9,c='#2c3346'),zem=dict(ZEMIN,c='#444c60'),d=ob('kutu',430,150,w=60,h=180,c='#6d7486',cc='#6d7486',t='duvar',tc='#ffffff'),a=ob('araba',200,236,ters=1),l1=ob('daire',392,204,w=22,c='#fff2b0',o=0.7))),
  S('120 bin kilometrede bir araba. Satıcı “triger kayışı geçen yıl değişti” diyor. Hangisi seni ikna eder?',['Plaka, kilometre ve “triger seti” yazan fatura','“Genel bakım” yazan bir kredi kartı fişi','Ustanın telefonda “ben değiştirdim” demesi'],'Belgesi olmayan bakım, yapılmamış bakımdır: pazarlıkta triger parasını **düş**. Motorda kayış değil zincir varsa bunu da önce öğren.'),tag='Yap')
 
-yaz(ID,[('Bölüm 1: Tanış','Kaputun altı, yağ ve gösterge ışıkları.',[kaput,yag,isik]),('Bölüm 2: Yolda kaldın','Boş akü ve patlak lastik.',[aku,teker]),('Bölüm 3: Sorunu bul','Sesten arıza bulma ve usta ile konuşma.',[ses,usta])],
- sub='Kaputu aç, yağı ölç, yanan ışığın ne dediğini anla. Boş aküyü canlandır, lastik değiştir, sesten arızayı bul ve ustayla ne konuşacağını bil.',
- review=[dict(k='Yağ düzeyi nasıl ölçülür?',v='Düz yerde, motor durduktan birkaç dakika sonra. Çubuğu çek, sil, geri sok, yeniden çek; MIN ile MAX arasında olmalı.'),dict(k='Kırmızı yağdanlık yandı',v='Yağ basıncı yok. Güvenli yerde dur, motoru hemen kapat.'),dict(k='Akü ışığı yolda yandı',v='Araba şarj olmuyor. Elektrik yiyenleri kapat, motoru durdurmadan servise git.'),dict(k='Takviyede son siyah maşa nereye?',v='Boş akünün eksisine değil, uzaktaki boyasız metale.'),dict(k='Bijonlar ne zaman gevşetilir?',v='Araba krikoya kalkmadan önce, teker yerdeyken.'),dict(k='Motor hararet yaptı',v='Dur, motoru kapat, en az yarım saat bekle. Sıcakken kapağı açma.'),dict(k='Dönerken tak tak sesi',v='Aks kafası. Frende ciyaklama balata, hızla artan uğultu bilya, dururken ciyaklama kayıştır.')])
+yaz(ID,[
+ ('Bölüm 1: Tanış','Kaputun altı, yağ, gösterge ışıkları, bakım takvimi.',[kaput,yag,isik,EK.takvim]),
+ ('Bölüm 2: Dur, soğu, gör','Fren, soğutma suyu, farlar.',[EK.fren,EK.sogutma,EK.far]),
+ ('Bölüm 3: Yolda kaldın','Boş akü, patlak lastik, kış ve zincir.',[aku,teker,EK.kis]),
+ ('Bölüm 4: Sorunu bul','Sesler, vites, sigorta kutusu, boya.',[ses,EK.vites,EK.sigorta,EK.kaporta]),
+ ('Bölüm 5: Para ve pazarlık','Usta, ikinci el, bir arabanın gerçek fiyatı, sınav.',[usta,EK.ikinciel,EK.masraf,EK.sinav])],
+ sub='Kaputu aç, yağı ölç, ışıkları oku. Dağdan frenleri yakmadan in, antifrizi hesapla, farları duvarda ayarla, mikronmetreyle ikinci el arabanın geçmişini ortaya çıkar.',
+ review=EK.REV+[dict(k='Yağ düzeyi nasıl ölçülür?',v='Düz yerde, motor durduktan birkaç dakika sonra. Çubuğu çek, sil, geri sok, yeniden çek; MIN ile MAX arasında olmalı.'),dict(k='Kırmızı yağdanlık yandı',v='Yağ basıncı yok. Güvenli yerde dur, motoru hemen kapat.'),dict(k='Akü ışığı yolda yandı',v='Araba şarj olmuyor. Elektrik yiyenleri kapat, motoru durdurmadan servise git.'),dict(k='Takviyede son siyah maşa nereye?',v='Boş akünün eksisine değil, uzaktaki boyasız metale.'),dict(k='Bijonlar ne zaman gevşetilir?',v='Araba krikoya kalkmadan önce, teker yerdeyken.'),dict(k='Motor hararet yaptı',v='Dur, motoru kapat, en az yarım saat bekle. Sıcakken kapağı açma.'),dict(k='Dönerken tak tak sesi',v='Aks kafası. Frende ciyaklama balata, hızla artan uğultu bilya, dururken ciyaklama kayıştır.')])
