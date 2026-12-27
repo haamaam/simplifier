@@ -1,52 +1,4605 @@
 {
-  "id": "gitar",
-  "title": "Gitar: ilk akorlar",
-  "sub": "Teller, perdeler ve ilk dört akor.",
-  "cat": "muzik",
-  "icon": "🎸",
-  "theme": "kahve",
-  "hero": "none",
-  "review": [
-    {"k": "E A D G B e", "v": "Kalından inceye: Mi La Re Sol Si Mi."},
-    {"k": "Em", "v": "022000: iki parmak, altı tel."},
-    {"k": "Am → C", "v": "Yalnızca yüzük parmağı yer değiştirir."},
-    {"k": "G", "v": "320003: kalın ve ince Mi’de 3. perde."}
-  ],
-  "units": [
+ "id": "gitar",
+ "title": "Gitar",
+ "sub": "Akort etmekten ilk doğaçlamana. Akorları sapa sen yerleştir, sesini duy; deseni zamanında vur, tabdan ezgi çal, telefonun mikrofonuyla kendi gitarını akort et. Gitarın yoksa da çalışır.",
+ "cat": "muzik",
+ "icon": "🎸",
+ "theme": "turuncu",
+ "hero": "gitar",
+ "flag": true,
+ "review": [
+  {
+   "k": "Teller, kalından inceye",
+   "v": "Mi La Re Sol Si Mi (E A D G B E)."
+  },
+  {
+   "k": "Nereye basılır?",
+   "v": "Metal çubuğun hemen arkasına, parmak ucuyla dik."
+  },
+  {
+   "k": "İki ses dalgalanıyorsa",
+   "v": "Akortsuz; dalga durunca aynı ses."
+  },
+  {
+   "k": "Tabda en üst çizgi",
+   "v": "En ince Mi teli. Sayı perde, 0 boş."
+  },
+  {
+   "k": "Em ile E farkı",
+   "v": "Tek parmak: Sol teli 1. perde. Minör gölgeli, majör aydınlık."
+  },
+  {
+   "k": "Am → C çıpası",
+   "v": "İşaret (Si 1) ve orta (Re 2) kalkmaz."
+  },
+  {
+   "k": "Sağ kol",
+   "v": "Hiç durmaz: sayılar aşağı, “ve”ler yukarı."
+  },
+  {
+   "k": "Evrensel desen",
+   "v": "↓ · ↓ ↑ · ↑ ↓ ↑"
+  },
+  {
+   "k": "1–5–6m–4, Sol’de",
+   "v": "G – D – Em – C"
+  },
+  {
+   "k": "Kapo 2, G şekli",
+   "v": "A duyulur."
+  },
+  {
+   "k": "Parmak adları, sağ el",
+   "v": "p kalın teller; i Sol, m Si, a ince Mi."
+  },
+  {
+   "k": "F çıkmıyorsa",
+   "v": "Fmaj7 çal; bareyi 5. perdede çalış."
+  },
+  {
+   "k": "Solo tıkanınca",
+   "v": "Şarkının ezgisini çal; arada sus."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Eline al",
+   "desc": "Hangi gitar, oturuş, akort, ilk temiz ses ve tab.",
+   "lessons": [
     {
-      "id": "u1",
-      "title": "Bölüm 1: İlk akorlar",
-      "desc": "Telleri tanı, akor şeması oku, dört akoru çal ve geçiş yap.",
-      "lessons": [
-        {"id": "teller", "title": "Teller ve perdeler", "tag": "Öğren", "mins": 3, "steps": [
-          {"t": "info", "h": "Perde nedir?", "b": "Sapı enine bölen metal çubuklara **perde teli**, aralarındaki bölmelere **perde** denir. “2. perde” baştan ikinci bölme demektir. Parmağını bölmenin içinde, perde telinin hemen gerisine bas; tel doğru uzunlukta titreşir ve ses temiz çıkar."},
-          {"t": "info", "h": "Gitarın telleri", "b": "Gitarın altı teli vardır: kalından inceye **Mi, La, Re, Sol, Si, Mi**. Akor şemasında bu teller soldan sağa, kalın Mi’den ince Mi’ye gider. Üstteki ○ açık telin çalındığını, × o telin çalınmadığını gösterir; noktalar parmağın bastığı yeri, noktadaki sayı da parmak numarasını söyler.", "w": "fretboard", "chord": "000000", "name": "Açık teller"},
-          {"t": "cards", "h": "Parmak numaraları", "cards": [
-            {"f": "1", "b": "İşaret parmağı"},
-            {"f": "2", "b": "Orta parmak"},
-            {"f": "3", "b": "Yüzük parmağı"},
-            {"f": "4", "b": "Serçe parmağı"}
-          ]},
-          {"t": "order", "q": "Telleri inceden kalına doğru sırala.", "items": ["İnce Mi (e)", "Si (B)", "Sol (G)", "Re (D)", "La (A)", "Kalın Mi (E)"], "ex": "Sıra ince Mi’den başlar ve kalın Mi’de biter. Kalından inceye giden sıranın tersidir."},
-          {"t": "mcq", "q": "Bu şemada hangi tel çalınmaz?", "o": ["La (A)", "Sol (G)", "Kalın Mi (E)", "Si (B)"], "a": 2, "ex": "Kalın Mi’nin üstünde × var; o tel çalınmaz, diğer beş tel çalınır.", "chord": "x02210"}
-        ]},
-        {"id": "em", "title": "Mi minör (Em)", "tag": "Yap", "mins": 3, "steps": [
-          {"t": "info", "h": "Mi minör (Em)", "b": "Em’de altı telin hepsi çalınır; parmakların basmadığı teller açık olarak çalar. Şemaya bak ve parmakların yerini oradan oku. Ses vızıldıyorsa parmağını perdeye biraz yaklaştır ve parmak ucuyla bas; komşu tele değmesin.", "w": "fretboard", "chord": "022000", "fingers": "023000", "name": "Em"},
-          {"t": "mcq", "q": "Em şemasında Re teline hangi parmak basar?", "o": ["İşaret (1)", "Orta (2)", "Serçe (4)", "Yüzük (3)"], "a": 3, "ex": "Re telinin üstündeki 3, yüzük parmağıdır.", "chord": "022000", "fingers": "023000"},
-          {"t": "mission", "h": "Gerçek gitarla Em", "b": "Gitarını al ve Em akorunu bas. Telleri tek tek çalıp temiz mi diye dinle; sonra yavaş vuruşlarla 1 dakika boyunca sürdür.", "list": ["Em’i bas", "Telleri tek tek çal ve dinle", "Yavaş vuruşlarla 1 dakika çal"], "tip": "Vızıltı olursa parmağını perdeye biraz daha yaklaştır.", "timer": 60}
-        ]},
-        {"id": "am-c", "title": "La minör ve Do majör", "tag": "Öğren", "mins": 3, "steps": [
-          {"t": "info", "h": "La minör (Am)", "b": "Am, La minörün kısaltmasıdır. Kalın Mi çalınmaz; üstündeki × o telin atlandığını gösterir. Geri kalan beş tel çalınır ve parmakların yerini şemadan oku.", "w": "fretboard", "chord": "x02210", "fingers": "x02310", "name": "Am"},
-          {"t": "info", "h": "Do majör (C)", "b": "C, Do majör akorudur. Burada da kalın Mi çalınmaz ve üstündeki × bunu gösterir. Geri kalan beş tel çalınır; parmakların yerini şemadan oku.", "w": "fretboard", "chord": "x32010", "fingers": "x32010", "name": "C"},
-          {"t": "mcq", "q": "Bu şema hangi akora ait?", "o": ["Am", "C", "Em", "G"], "a": 2, "ex": "Altı tel de çalınıyor ve yalnızca La ile Re tellerinin 2. perdesine basılıyor: bu Em.", "chord": "022000", "fingers": "023000"},
-          {"t": "mcq", "q": "Am’den C’ye geçerken hangi parmak yer değiştirir?", "o": ["İşaret (1)", "Yüzük (3)", "Orta (2)", "Serçe (4)"], "a": 1, "ex": "Am’de yüzük parmağı Sol telinin 2. perdesinde, C’de La telinin 3. perdesinde durur. Diğer parmaklar yerinde kalır."}
-        ]},
-        {"id": "g-gecis", "title": "Sol majör ve geçişler", "tag": "Yap", "mins": 3, "steps": [
-          {"t": "info", "h": "Sol majör (G)", "b": "G, Sol majör akorudur ve altı telin hepsi çalınır. Parmaklar sapın üç perdesi içinde kalır; yerlerini şemadan oku.", "w": "fretboard", "chord": "320003", "fingers": "210003", "name": "G"},
-          {"t": "mcq", "q": "G şemasında kalın Mi teline hangi parmak basar?", "o": ["Orta (2)", "İşaret (1)", "Serçe (4)", "Yüzük (3)"], "a": 0, "ex": "Kalın Mi’nin üstündeki 2, orta parmaktır.", "chord": "320003", "fingers": "210003"},
-          {"t": "mission", "h": "Gerçek gitarla G – Em – C – Am", "b": "Gitarında G, Em, C, Am döngüsünü çal. Her akor 4 vuruş sürsün ve 2 dakika boyunca geçişleri bozmadan sürdür.", "list": ["G, Em, C, Am sırasıyla çal", "Her akor 4 vuruş sürsün", "2 dakika boyunca durmadan sürdür"], "tip": "Geçişi tempoya yetiştiremiyorsan tempoyu düşür, durma.", "timer": 120}
-        ]}
-      ]
+     "id": "sec",
+     "title": "Hangi gitar?",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Üç aile",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "**Naylon tel**, geniş sap, yumuşak ses. Parmak acıtmaz; ilk hafta için en merhametlisi. Sapı geniş olduğu için küçük ellerde uzanmak zor gelebilir. Flamenko ve klasik müzik bunun evi.",
+         "g": "git-klasik",
+         "t": "Klasik",
+         "i": "naylon tel"
+        },
+        {
+         "b": "**Çelik tel**, dar sap, gür ses. Kamp ateşi ve şarkı eşliği. İlk iki hafta parmak uçları sızlar, sonra nasırlaşır. Penayla çalmaya en uygunu.",
+         "g": "git-akustik",
+         "t": "Akustik",
+         "i": "çelik tel"
+        },
+        {
+         "b": "Teli ince, sapı dar: basması **en kolay** olan. Kendi sesi fısıltı gibidir; asıl ses amfiden ya da kulaklıktan gelir. Gece çalabilirsin. Bedeli: bir de amfi ya da ses kartı gerekir.",
+         "g": "git-elektro",
+         "t": "Elektro",
+         "i": "amfi ister"
+        },
+        {
+         "b": "Dört telli küçük kuzen. Kolaydır, neşelidir, ama akorları **farklıdır**: öğrendiğini gitara doğrudan taşıyamazsın. Gitar istiyorsan gitarla başla.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "gitar\n6 tel",
+           "c": "#fff1cc",
+           "z1": 26
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "ukulele\n4 tel",
+           "c": "#dfe6f2",
+           "z1": 26
+          }
+         },
+         "yeni": 1,
+         "t": "Ukulele değil mi?",
+         "i": "küçük kuzen"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Hangi müziği dinliyorsan",
+       "beats": [
+        {
+         "b": "Kural basit: **çalmak istediğin** müziğin gitarını al. Metal seven birine klasik gitar almak, basketbol sevene tenis raketi almaktır. Sevmediğin sesi günde yarım saat çalamazsın.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "ne dinliyorsun?",
+           "z1": 34,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "**Boy** önemli: 4/4 yetişkin, 3/4 yaklaşık 9–12 yaş, 1/2 daha küçük. **Solaksan** önce normal gitarı dene: iki el de zor iş yapıyor. Rahat edemezsen solak gitar al; ters çevirip çalmak ayrı bir hayattır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 120,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "4/4",
+           "d": "yetişkin",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 140,
+           "w": 70,
+           "t": "3/4",
+           "d": "9–12 yaş",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 360,
+           "y": 220,
+           "h": 112,
+           "w": 70,
+           "t": "1/2",
+           "d": "6–9 yaş",
+           "c": "#8a9aba"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "İkinci el pazarında",
+       "b": "İlandaki gitara bakıyorsun. Hangisi seni kaçırmalı?",
+       "bins": [
+        {
+         "k": "k",
+         "n": "Kaçır"
+        },
+        {
+         "k": "p",
+         "n": "Pazarlık sebebi"
+        }
+       ],
+       "items": [
+        {
+         "i": "🪵",
+         "t": "Sapı yandan bakınca yay gibi, teller on ikinci perdede bir santim yukarıda",
+         "a": "k",
+         "ex": "Basmak için **iki kat** güç ister. Çoğu acemi “yeteneğim yok” deyip bırakır; suç gitarın.",
+         "no": "Tel perdeye ne kadar uzak?"
+        },
+        {
+         "i": "🧵",
+         "t": "Teller kararmış, paslı",
+         "a": "p",
+         "ex": "Yeni takım tel ucuzdur, on beş dakikalık iş. Kararan tel **ölü** duyulur.",
+         "no": "Değiştirilebilir mi?"
+        },
+        {
+         "i": "🔩",
+         "t": "Köprü gövdeden kalkmaya başlamış, altına kâğıt giriyor",
+         "a": "k",
+         "ex": "Tellerin toplam çekişi **70 kilo**. Kalkan köprü bir gün fırlar.",
+         "no": "Hangi parça yükü taşıyor?"
+        },
+        {
+         "i": "🩹",
+         "t": "Gövdesinde çizikler, küçük vuruklar",
+         "a": "p",
+         "ex": "Ses değişmez. Çizik, fiyatı düşüren **bedava** indirimdir.",
+         "no": "Ses neyden gelir?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Dükkânda",
+       "tur": [
+        {
+         "b": "Satıcı: “Öğrenci gitarı bu, nasılsa bırakırsın, **en ucuzunu** al.” Teller yüksek, akort tutmuyor.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "vur": "esik"
+          }
+         },
+         "o": [
+          "Kolay basılanı alırım",
+          "En ucuzunu alırım, nasılsa acemiyim",
+          "En pahalısını alırım, teşvik olur"
+         ],
+         "ex": "Kötü gitarla başlamak **ağır çekimde** vazgeçmektir. Ortası yeter; ayarını (tel yüksekliği) ustaya yaptır.",
+         "no": [
+          "",
+          "Acemi, kötü gitarı ustadan daha zor çalar.",
+          "Pahalı gitar çalışmaz, sen çalışırsın."
+         ]
+        },
+        {
+         "b": "Apartmanda oturuyorsun, akşam 11’den sonra vaktin oluyor. Rock seviyorsun.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "23.00",
+           "z1": 44,
+           "c": "#4a463e"
+          }
+         },
+         "o": [
+          "Elektro ve kulaklık",
+          "Akustik, yavaş çalarım",
+          "Bateri"
+         ],
+         "ex": "Elektro gitarın kendi sesi bir **fısıltı**. Küçük kulaklık amfisi ya da telefon uygulaması gecelerini açar.",
+         "no": [
+          "",
+          "Akustik fısıldamaz; duvar komşun uyanır.",
+          "Komşunla tanışırsın."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "parca",
+     "title": "Kucağına al",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Gitarın haritası",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Parçaların adını bilmek, tarifleri okuyabilmektir. Hepsi **insan bedeninden**: kafa, boyun, gövde.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik"
+          }
+         }
+        },
+        {
+         "t": "Kafa ve burgular",
+         "b": "Her telin bir burgusu var. Teli **gerersen** ses incelir (tizleşir), gevşetirsen kalınlaşır (pesleşir).",
+         "a": {
+          "g": {
+           "vur": "burgu"
+          }
+         }
+        },
+        {
+         "t": "Üst eşik",
+         "b": "Kafayla sapın arasındaki beyaz çubuk. Tel oradan başlar: **boş tel** dediğimiz, eşikten köprüye kadar serbest titreyen teldir.",
+         "a": {
+          "g": {
+           "vur": "esik"
+          }
+         }
+        },
+        {
+         "t": "Perdeler",
+         "b": "Sap boyunca metal çubuklar. İki çubuk arasındaki aralığın adı da **perde**: “ikinci perde”, eşikten sonraki ikinci aralıktır.",
+         "a": {
+          "g": {
+           "vur": "perde"
+          }
+         }
+        },
+        {
+         "t": "Gövde ve delik",
+         "b": "Telin sesi tek başına cılızdır. Kapak tahtası titrer, içerideki hava **pompalanır**, ses delikten çıkar.",
+         "a": {
+          "g": {
+           "vur": "delik"
+          }
+         }
+        },
+        {
+         "t": "Köprü",
+         "b": "Tellerin öbür ucu. Titreşimi kapağa buradan geçirir; bütün çekişi de o taşır.",
+         "a": {
+          "g": {
+           "vur": "kopru"
+          }
+         }
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "anlat",
+       "h": "Oturuş",
+       "beats": [
+        {
+         "b": "Gövdenin beli **sağ bacağının** üstünde (sağ elini kullanıyorsan), sap hafif yukarı bakar. Sırtın dik, omuzların düşük. Gitarı **elinle değil kolunun ağırlığıyla** tutarsın: sol elin sapı taşımaz, serbesttir.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "t": "sap hafif yukarı"
+          }
+         }
+        },
+        {
+         "b": "Sol başparmak sapın **arkasında**, orta parmağının karşısında. Bilek dışarı kırılmaz. Ellerini sıkıyorsan üç dakikada yorulursun: gereken güç, bir **mandalı** açacak kadardır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "başparmak\narkada",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "bilek kırık",
+           "c": "#f6d9cf",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Pena mı, parmak mı?",
+       "beats": [
+        {
+         "b": "**Pena** ucu parlak, gür ve nettir; şarkı eşliğinde kolaydır. Kalınlığı milimetreyle yazar: 0,60 esnek, yeni başlayana; 1,0 sert, solo için. Üç tane al: ikisi kaybolacak.",
+         "g": "git-pena"
+        },
+        {
+         "b": "Penayı işaret parmağının **yan yüzü** ile başparmağın arasında tut; ucu yalnız **yarım santim** çıksın. Kuş tutar gibi: uçmasın ama ölmesin. Parmakla çalmaya on dördüncü derste geleceğiz.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "yarım santim",
+           "z1": 34,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Aynaya bak",
+       "tur": [
+        {
+         "b": "On dakika çaldın, sol **bileğin** ağrıyor. Parmak uçlarının sızlaması normal; bilek ağrısı?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "parmak ucu\nnormal",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "bilek\ndeğil",
+           "c": "#f6d9cf",
+           "z1": 22
+          }
+         },
+         "o": [
+          "Durup duruşu düzeltmelisin",
+          "Normal, bir haftada kendi geçer",
+          "Daha çok sıkmalıyım"
+         ],
+         "ex": "Bilek ağrısı **duruş** hatasıdır: sap aşağıda ya da başparmak yanda. Ağrıyla çalmak tendonu iltihaplandırır, haftalar kaybettirir.",
+         "no": [
+          "",
+          "Geçmez, büyür.",
+          "Ağrıyı yapan zaten sıkmak."
+         ]
+        },
+        {
+         "b": "Arkadaşın gitarı **düz yatırıp** perdeleri görerek çalıyor. Kısa vadede kolay. Uzun vadede?",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik"
+          }
+         },
+         "o": [
+          "Bileği fazla bükülür",
+          "Parmaklarını görür, daha iyi çalar",
+          "Ses güzelleşir"
+         ],
+         "ex": "Yan çizgideki noktalara bak: 3, 5, 7, 9, 12. Onlar **senin** için konmuştur.",
+         "no": [
+          "",
+          "Sahnedeki kimse sapına bakmaz.",
+          "Ses değişmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "akort",
+     "title": "Altı tel, tek kulak",
+     "tag": "Yap",
+     "mins": 12,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Tellerin adı",
+       "beats": [
+        {
+         "b": "En kalından en inceye: **Mi, La, Re, Sol, Si, Mi**. Kitaplarda harfle yazar: E A D G B E. Sayıyla söylerken **inceden** sayılır: birinci tel en ince, altıncı en kalın.",
+         "a": {
+          "s": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 130,
+           "v": "6,0,6|5,0,5|4,0,4|3,0,3|2,0,2|1,0,1"
+          }
+         }
+        },
+        {
+         "b": "Aklında tut: **Mi**nik **La**le **Re**nkli **Sol**ar, **Si**nirli **Mi**? Saçma olması iyi; saçma şey unutulmaz.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 30,
+           "t": "Mi La Re Sol Si Mi",
+           "z1": 26,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Her tel bir öncekinden **beş perde** tizdir. Yani kalın Mi’nin beşinci perdesi, boş La ile **aynı** ses. Yalnız Sol’den Si’ye **dört** perde. Akordu bu eşitliklerle kurarsın.",
+         "a": {
+          "s": {
+           "v": "6,5,La|5,0,La|5,5,Re|4,0,Re|4,5,Sol|3,0,Sol|3,4,Si|2,0,Si|2,5,Mi|1,0,Mi"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dalga: iki sesin kavgası",
+       "beats": [
+        {
+         "b": "Neredeyse aynı iki sesi birlikte çalarsan ses **vuu-vuu** diye dalgalanır. Saniyede üç dalga, üç hertz fark demektir. Yaklaştıkça dalga yavaşlar; tam oturunca **durur**. Kulağının kesin bir aleti var.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "vuu… vuu… vuu",
+           "z1": 38,
+           "c": "#b85a00"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "gtayar",
+       "h": "Dalgayı durdur",
+       "tur": [
+        {
+         "b": "La teli **gevşemiş**. İkisini birlikte çal, dalgayı dinle, burguyu çevir, yeniden çal. Dalga durana kadar.",
+         "tel": 5,
+         "sap": -38,
+         "ex": "Teli hep **aşağıdan yukarı** gererek bitir: fazla gerdiysen biraz gevşet, yeniden çık. Yoksa burgudaki boşluk telin akordunu bozar."
+        },
+        {
+         "b": "Sol teli. Bu kez **fazla gergin** ve çok yakın: yavaş bir dalga.",
+         "tel": 3,
+         "sap": 17,
+         "ex": "Sol, akordu en çabuk bozulan teldir. Çalmaya başlamadan her gün **bir dakika** akort: bozuk gitarla çalışmak kulağını yanlış eğitir."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Alet de var",
+       "beats": [
+        {
+         "b": "Akort aleti ya da telefon uygulaması: teli çalarsın, iğne **ortaya** gelene kadar çevirirsin. Sahnede kafaya takılan mandal tipi, gürültüde bile titreşimi okur. Şimdi bu telefonu öyle kullanalım.",
+         "g": "git-tuner"
+        }
+       ]
+      },
+      {
+       "t": "gttuner",
+       "h": "Kendi gitarını akort et",
+       "b": "Gitarın yanındaysa mikrofonu aç, telleri **kalından inceye** tek tek çal. Yanında değilse geçebilirsin; istediğin zaman dönersin."
+      },
+      {
+       "t": "tani",
+       "h": "Bir şey yanlış",
+       "tur": [
+        {
+         "b": "Akort ettin, çaldın, **iki dakikada** bozuldu. Tellerin **dün** takıldı.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "vur": "tel"
+          }
+         },
+         "o": [
+          "Yeni tel esner, normal",
+          "Gitar bozuk",
+          "Burgular yanlış yöne sarılmış"
+         ],
+         "ex": "Yeni teli takınca parmağınla hafifçe **çekiştir**, akort et, yine çekiştir. Üç turda oturur.",
+         "no": [
+          "",
+          "Her yeni telde olur.",
+          "O zaman hiç akort olmazdı."
+         ]
+        },
+        {
+         "b": "Uygulama ince Mi teline “Mi” diyor ama tel **çok gergin**, kopacak gibi. Ne olmuş olabilir?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "Mi, ama hangi Mi?",
+           "z1": 30,
+           "c": "#b5302a"
+          }
+         },
+         "o": [
+          "Bir oktav yukarıdasın",
+          "Uygulama bozuk, silip yenisini kurarım",
+          "Tel ters takılı"
+         ],
+         "ex": "Nota adları on iki basamakta bir **tekrar eder**. Doğru ince Mi: 330 hertz. Emin değilsen beşinci perdedeki Si ile karşılaştır.",
+         "no": [
+          "",
+          "Adı doğru, yeri yanlış.",
+          "Ters takılsa da ses verir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ilkses",
+     "title": "İlk temiz ses",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Nereye basmalı?",
+       "beats": [
+        {
+         "b": "Parmak ucunla, **dik** bas; tırnağın kısa olsun. Yer: perde aralığının ortası değil, metal çubuğun **hemen arkası**. Üstüne değil, dibine.",
+         "g": "git-perde"
+        },
+        {
+         "b": "Çubuğun dibinde **az güç** yeter, ses temizdir.",
+         "a": {
+          "p": {
+           "k": "gtparmak",
+           "x": 240,
+           "y": 130,
+           "yer": 0.05,
+           "ses": "♪",
+           "c": "#2f7d43",
+           "t": "çubuğun dibi: temiz"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Geride kaldıkça telin çubuğa değmesi için daha çok bastırman gerekir. Bastıramayınca tel çubuğun üstünde **cızırdar**.",
+         "a": {
+          "p": {
+           "yer": 0.9,
+           "ses": "bzz",
+           "c": "#c8372d",
+           "t": "geride: cızırtı"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "gtduy",
+       "h": "Neyi duydun?",
+       "tur": [
+        {
+         "b": "Bir akorun altı teli tek tek çalındı. Hepsi temiz mi?",
+         "cal": [
+          "h:022000"
+         ],
+         "o": [
+          "Hepsi temiz",
+          "Biri boğuk",
+          "İkisi boğuk"
+         ],
+         "ex": "Altı telin altısı da **çınladı**. Akor çalışırken her gün bir kez böyle tek tek dinle.",
+         "no": [
+          "",
+          "Kesik bir “tık” duydun mu? Duymadın.",
+          ""
+         ]
+        },
+        {
+         "b": "Aynı akor, bu kez bir parmak yanlış duruyor.",
+         "cal": [
+          "h:022z00"
+         ],
+         "o": [
+          "Dördüncü çalınan boğuk",
+          "İlk çalınan boğuk",
+          "Hepsi temiz"
+         ],
+         "ex": "Sol teli sustu: yandaki parmağın **karnı** ona değiyor. Parmağını dikleştir.",
+         "no": [
+          "",
+          "Kalın tel çınladı.",
+          "Bir yerde ses birden kesildi."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dört parmağın adı",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "İşaret **1**, orta **2**, yüzük **3**, serçe **4**. Akor resimlerindeki sayılar bunlar. Başparmak sayılmaz.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "1  2  3  4",
+           "z1": 54,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1,
+         "t": "Sol el: sayı",
+         "i": "1 2 3 4"
+        },
+        {
+         "b": "Başparmak **p**, işaret **i**, orta **m**, yüzük **a**. İspanyolcadan: pulgar, índice, medio, anular.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "p  i  m  a",
+           "z1": 54,
+           "c": "#2f5a8a"
+          }
+         },
+         "yeni": 1,
+         "t": "Sağ el: harf",
+         "i": "p i m a"
+        },
+        {
+         "b": "Günlük ısınma: 1., 2., 3., 4. perdeye sırayla 1-2-3-4 parmakla bas; altı telde gez. Yavaş, **sessiz** ve parmakları kaldırmadan. Üç dakika.",
+         "a": {
+          "s": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,1,1|6,2,2|6,3,3|6,4,4|5,1,1|5,2,2|5,3,3|5,4,4"
+          }
+         },
+         "yeni": 1,
+         "t": "Örümcek",
+         "i": "ısınma"
+        }
+       ]
+      },
+      {
+       "t": "gttab",
+       "h": "Örümcek",
+       "tur": [
+        {
+         "b": "Üstteki altı çizgi altı tel; **en üstteki** çizgi en ince tel. Sayı, perde. Sarı olana aşağıdaki sapta dokun.",
+         "tab": "6,1 6,2 6,3 6,4 5,1 5,2 5,3 5,4",
+         "bpm": 110,
+         "son": 5,
+         "ex": "Gerçek gitarda: her parmak kendi perdesinin **dibine**. Hız değil, eşit ses. Haftaya metronomla."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Cızırtı dedektifi",
+       "tur": [
+        {
+         "b": "**Tek bir** perdede, hangi parmakla bassan cızırdıyor. Öteki perdeler temiz.",
+         "a": {
+          "p": {
+           "k": "gtparmak",
+           "x": 240,
+           "y": 130,
+           "yer": 0.05,
+           "ses": "bzz",
+           "c": "#c8372d"
+          }
+         },
+         "o": [
+          "Orada bir çubuk yüksek",
+          "Parmağın zayıf, daha çok sıkmalısın",
+          "Tel ince"
+         ],
+         "ex": "Perde tesviyesi: yarım saatlik, ucuz bir iş. Her yerde cızırdıyorsa **teller fazla alçak**; yalnız sende cızırdıyorsa teknik.",
+         "no": [
+          "",
+          "Öyle olsa her yerde olurdu.",
+          "Her telde olmazdı."
+         ]
+        },
+        {
+         "b": "Parmak uçların yanıyor, ikinci hafta. Arkadaşın “kanayana kadar çal” diyor.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "günde 15 dk",
+           "d": "7 gün",
+           "c": "#5fb36a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "haftada 2 saat",
+           "d": "1 gün",
+           "c": "#c8553d"
+          }
+         },
+         "o": [
+          "Az ama her gün çalarım",
+          "Hafta sonu iki saat çalarım",
+          "Nasır olana dek hiç çalmam"
+         ],
+         "ex": "Nasır, **sık ve kısa** baskıyla oluşur; su toplarsa başa dönersin. On beş dakika, her gün. Üç dört haftada acı biter.",
+         "no": [
+          "",
+          "Biri deriyi soyar, sonra bir hafta çalamazsın.",
+          "Çalmadan nasır olmaz."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tab",
+     "title": "Nota bilmeden okumak",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Tab: parmak haritası",
+       "beats": [
+        {
+         "b": "Tab, “hangi nota?” demez; “**nereye** bas?” der. Altı çizgi altı tel. **En üstteki** çizgi en ince Mi: gitarı kucağına alıp aşağı baktığın gibi. Sayı perde, 0 boş tel.",
+         "a": {
+          "t": {
+           "k": "gttabc",
+           "x": 240,
+           "y": 130,
+           "v": "1,0 1,1 1,3 2,1 2,3",
+           "t": "soldan sağa oku"
+          }
+         }
+        },
+        {
+         "b": "Alt alta sayılar **birlikte** çalınır: akor. Tabın zayıf yanı süreyi çoğu kez yazmaması: şarkıyı **bilmen** gerekir. İnternetteki tabların bir kısmı da yanlıştır; kulağın hakem.",
+         "a": {
+          "t": {
+           "t": "sağdaki sütun: aynı anda",
+           "dik": "320003"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Akor resmi",
+       "beats": [
+        {
+         "b": "Akor resmi ise gitarı **karşına** koyar: dik çizgiler teller, solda en kalın Mi. Yatay çizgiler perdeler. Nokta parmağın yeri, içindeki sayı **hangi** parmak.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "x32010",
+           "par": "032010",
+           "t": "Do majör"
+          }
+         }
+        },
+        {
+         "b": "Üstteki **○** boş çal, **✕** çalma demek. Do majörde kalın Mi susar. Resmi okuyabiliyorsan dünyadaki bütün akorları basabilirsin; kaslar sonra gelir.",
+         "a": {
+          "s": {
+           "yan": 0
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "gttab",
+       "h": "İlk ezgin",
+       "tur": [
+        {
+         "b": "**Neşeye Övgü**, Beethoven, 1824. İki tel, beş ses. Tabı izleyip saptan çal.",
+         "tab": "1,0 1,0 1,1 1,3 1,3 1,1 1,0 2,3 2,1 2,1 2,3 1,0 1,0,1.5 2,3,0.5 2,3,2",
+         "bpm": 120,
+         "son": 5,
+         "ex": "Avrupa’nın marşını çaldın. Beethoven bestelediğinde **sağırdı**; ilk seslendirilişte arkasını dönüp alkışı görmesi için onu çevirdiler."
+        },
+        {
+         "b": "Bunun adını söylemiyorum. Çal, **tanı**.",
+         "tab": "3,0,0.75 3,0,0.25 3,2 3,0 2,1 2,0,2 3,0,0.75 3,0,0.25 3,2 3,0 2,3 2,1,2",
+         "bpm": 110,
+         "son": 5,
+         "ex": "**İyi ki doğdun**. 1893’te iki kız kardeşin yazdığı bir “günaydın” şarkısı. Bir şirket yıllarca telif topladı; mahkeme 2015’te “hakkı yok” dedi. Artık herkesin."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hangi yazı?",
+       "tur": [
+        {
+         "b": "Tabda tek bir sütunda aşağıdan yukarı **3-2-0-0-0-3** yazıyor. Ne demek?",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "320003",
+           "par": "210003"
+          }
+         },
+         "o": [
+          "Altı teli birlikte çal: Sol majör",
+          "Altı notayı yukarıdan aşağı sırayla çal",
+          "Üçüncü perdede altı kez çal"
+         ],
+         "ex": "Akor resminin yan yatmışı. İki yazı aynı şeyi söyler; hangisi hoşuna giderse.",
+         "no": [
+          "",
+          "Sırayla olsa yan yana yazılırdı.",
+          "Her sayı ayrı telde."
+         ]
+        },
+        {
+         "b": "İnternette buldun: tab doğru görünüyor, ama çalınca şarkı **başka tonda**, solistle uyuşmuyor.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "kayıt ≠ tab ?",
+           "z1": 34,
+           "c": "#b5302a"
+          }
+         },
+         "o": [
+          "Kapo takılı olabilir",
+          "Gitarın o şarkıya uygun değil",
+          "Solist yanlış"
+         ],
+         "ex": "Sayfanın başındaki notu oku: “**Capo 2**”, “half-step down”. Hendrix ve birçok rock grubu yarım ses aşağı akort eder.",
+         "no": [
+          "",
+          "Kendi içinde uyumluysa gitar tamam.",
+          "Olabilir ama önce kapoya bak."
+         ]
+        }
+       ]
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: İlk şarkıların",
+   "desc": "Sekiz akor, geçiş, sağ elin motoru.",
+   "lessons": [
+    {
+     "id": "minor",
+     "title": "İki parmak, bir akor",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Akor nedir?",
+       "beats": [
+        {
+         "b": "Aynı anda çınlayan, birbirine **yakışan** en az üç nota. Şarkıların çoğu üç dört akordan ibaret. İlk akorun iki parmaklık: **Mi minör**.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "022000",
+           "par": "023000",
+           "t": "Em"
+          }
+         }
+        },
+        {
+         "b": "Tek parmak ekle, işaret parmağı Sol telinin birinci perdesine: **Mi majör**. Yalnız bir ses yarım basamak yükseldi, hava **aydınlandı**. Majörle minörün bütün farkı o tek ses.",
+         "a": {
+          "s": {
+           "sekil": "022100",
+           "par": "023100",
+           "yan": 3,
+           "t": "E"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "gtduy",
+       "h": "Aydınlık mı, gölgeli mi?",
+       "tur": [
+        {
+         "b": "Bir akor. Hangi hava?",
+         "cal": [
+          "a:022000"
+         ],
+         "o": [
+          "Minör: gölgeli",
+          "Majör: aydınlık"
+         ],
+         "ex": "**Mi minör**. “Hüzünlü” derler ama her minör şarkı ağlatmaz; çok oynak halay da minördür.",
+         "no": [
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "b": "Şimdi bu.",
+         "cal": [
+          "a:022100"
+         ],
+         "o": [
+          "Majör: aydınlık",
+          "Minör: gölgeli"
+         ],
+         "ex": "**Mi majör**. Sol telindeki tek parmak bütün havayı değiştirdi.",
+         "no": [
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "b": "Başka bir akor, başka bir yer.",
+         "cal": [
+          "a:x02210"
+         ],
+         "o": [
+          "Minör: gölgeli",
+          "Majör: aydınlık"
+         ],
+         "ex": "**La minör**. Köke değil, içindeki üçlüye kulak ver.",
+         "no": [
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "b": "İki akor arka arkaya. Hangi **sırayla**?",
+         "cal": [
+          "a:x32010",
+          "a:x02210"
+         ],
+         "o": [
+          "Önce majör, sonra minör",
+          "Önce minör, sonra majör",
+          "İkisi de majör"
+         ],
+         "ex": "**Do majör**, ardından La minör. İkisi iki notayı paylaşır, o yüzden kardeş gibi duyulurlar.",
+         "no": [
+          "",
+          "Tersine.",
+          "İkincisi karardı."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "gtakort",
+       "h": "Parmakları yerleştir",
+       "tur": [
+        {
+         "ad": "Mi minör (Em)",
+         "sekil": "022000",
+         "par": "023000",
+         "b": "İki parmak yan yana, ikinci perde: La ve Re telleri. Ötekiler **boş**.",
+         "ex": "Altı telin altısı da çınlar: hangi teli çalsan doğru. O yüzden ilk akor bu."
+        },
+        {
+         "ad": "Mi majör (E)",
+         "sekil": "022100",
+         "par": "023100",
+         "b": "Em’den bir parmak fazla. Sol teli, **birinci** perde.",
+         "ex": "Bu şekli unutma: ileride bütün sap boyunca **kaydıracağız**."
+        },
+        {
+         "ad": "La minör (Am)",
+         "sekil": "x02210",
+         "par": "002310",
+         "b": "Mi majörün aynı şekli, bütün parmaklar **bir tel aşağı** (ince tele doğru) kaymış. Kalın Mi susar.",
+         "ex": "E ile Am arasında elin **şekli değişmez**, yalnız yer değiştirir. İlk geçişin bu olacak."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Bir tel sustu",
+       "tur": [
+        {
+         "b": "Am basıyorsun, **ince Mi** boğuk.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "x02210",
+           "par": "002310",
+           "yan": 5
+          }
+         },
+         "o": [
+          "Parmağının ucu ona değiyor",
+          "Tel kopmuş",
+          "Penayı yanlış açıyla tutuyorsun"
+         ],
+         "ex": "Parmağı **dikleştir**, avucunu saptan biraz uzaklaştır. Susan tel çoğu kez basılan değil, **komşusudur**.",
+         "no": [
+          "",
+          "Boş çalınca çınlıyorsa sağlam.",
+          "Ötekiler çınladı."
+         ]
+        },
+        {
+         "b": "Mi minör, Mi majör, La minör. Şu şarkıda üçü de var ama **sıkılıyorsun**: hep aynı üç akor.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "Em  E  Am",
+           "z1": 40,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "Doğal, ritim değişmeli",
+          "Daha çok akor ezberlemeliyim",
+          "Gitar bana göre değil"
+         ],
+         "ex": "On akorla tek ritim çalan sıkıcıdır; iki akorla **on ritim** çalan grup kurar.",
+         "no": [
+          "",
+          "Gelecek, ama sorun akor sayısı değil.",
+          "Üçüncü haftadasın."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "acik",
+     "title": "Beş altın akor",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kamp ateşinin beşlisi",
+       "beats": [
+        {
+         "b": "**Do, La, Sol, Mi, Re**: C A G E D. Boş telleri çınlatan, sapın başındaki beş majör. İngilizcede bu harfler “caged”, yani kafes yazar. Binlerce şarkı bu kafesin içinde.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "C  A  G  E  D",
+           "z1": 50,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Üçü kolay, ikisi inatçı: **Sol** elini açtırır, **Do** ise üç parmağı merdiven yapar. İlk hafta çirkin duyulmaları normaldir; tel tel çalıp dinle, bozuk olanı düzelt.",
+         "a": {
+          "a": {
+           "k": "gtsema",
+           "x": 125,
+           "y": 130,
+           "sekil": "320003",
+           "par": "210003",
+           "o": 0.62,
+           "t": "G"
+          },
+          "b": {
+           "k": "gtsema",
+           "x": 355,
+           "y": 130,
+           "sekil": "x32010",
+           "par": "032010",
+           "o": 0.62,
+           "t": "C"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtakort",
+       "h": "Beşliyi kur",
+       "tur": [
+        {
+         "ad": "Sol majör (G)",
+         "sekil": "320003",
+         "par": "210003",
+         "b": "Üç köşe: **kalın Mi 3**, La 2, ince Mi 3. Aradakiler boş.",
+         "ex": "Dolgun ve geniş: altı telin hepsi çalınır."
+        },
+        {
+         "ad": "Do majör (C)",
+         "sekil": "x32010",
+         "par": "032010",
+         "b": "Merdiven: La 3, Re 2, Si 1. Sol ve ince Mi boş. Kalın Mi **susar**.",
+         "ex": "Yüzük parmağının ucu kalın Mi’ye hafifçe değsin: hem basar hem **susturur**."
+        },
+        {
+         "ad": "Re majör (D)",
+         "sekil": "xx0232",
+         "par": "000132",
+         "b": "Yalnız dört tel. Küçük bir **üçgen**: Sol 2, Si 3, ince Mi 2. Re boş; La ve kalın Mi susar.",
+         "ex": "En parlak akor. Kalın tele vurursan çamurlaşır; penayı Re’den başlat."
+        },
+        {
+         "ad": "La majör (A)",
+         "sekil": "x02220",
+         "par": "001230",
+         "b": "İkinci perdede üç parmak **yan yana**: Re, Sol, Si. Kalın Mi susar.",
+         "ex": "Sıkışıyorsa tek parmağı yatırıp üç teli birden basan da var; ince Mi susarsa dert etme."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Akor değil, sayfa",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "A yerine **A7**, E yerine **E7**: bir parmak kaldır. Ses “sonra?” diye sorar, bir yere gitmek ister. Blues’un tuzu.",
+         "a": {
+          "a": {
+           "k": "gtsema",
+           "x": 125,
+           "y": 130,
+           "sekil": "020100",
+           "par": "020100",
+           "o": 0.62,
+           "t": "E7"
+          },
+          "b": {
+           "k": "gtsema",
+           "x": 355,
+           "y": 130,
+           "sekil": "x02020",
+           "par": "002030",
+           "o": 0.62,
+           "t": "A7"
+          }
+         },
+         "yeni": 1,
+         "t": "Yedili",
+         "i": "bir parmak eksik"
+        },
+        {
+         "b": "C Do, D Re, E Mi, F Fa, G Sol, A La, B Si. Küçük **m** minör: Am, La minör. “Bm7” gördüğünde korkma; önce **Bm** çal, yedilisini sonra eklersin.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 400,
+           "h": 110,
+           "t": "C Do · D Re · E Mi\nF Fa · G Sol · A La · B Si",
+           "c": "#fffdf6",
+           "z1": 22
+          }
+         },
+         "yeni": 1,
+         "t": "Harfler",
+         "i": "sözlük"
+        },
+        {
+         "b": "D’nin üçgeni, bir köşesi **bir perde** içeri. Halk türkülerinin ve filmlerin karanlık kapısı.",
+         "a": {
+          "a": {
+           "k": "gtsema",
+           "x": 125,
+           "y": 130,
+           "sekil": "xx0232",
+           "par": "000132",
+           "o": 0.62,
+           "t": "D"
+          },
+          "b": {
+           "k": "gtsema",
+           "x": 355,
+           "y": 130,
+           "sekil": "xx0231",
+           "par": "000231",
+           "o": 0.62,
+           "t": "Dm"
+          }
+         },
+         "yeni": 1,
+         "t": "Re minör",
+         "i": "Dm"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kulak ve göz",
+       "tur": [
+        {
+         "b": "Do basıyorsun; altı teli de çaldın ve alttan **uğultulu**, çamurlu bir ses geldi.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "x32010",
+           "par": "032010",
+           "yan": 0
+          }
+         },
+         "o": [
+          "Kalın Mi’yi de çalmışım",
+          "Akoru yanlış biliyorum galiba",
+          "Gitar akortsuz"
+         ],
+         "ex": "O tel akorda yok değil; ama en altta olunca Do’nun **zeminini** değiştirir. ✕ işareti boşuna konmaz.",
+         "no": [
+          "",
+          "Parmaklar doğru.",
+          "Öteki akorlar temizdi."
+         ]
+        },
+        {
+         "b": "Şarkı sayfasında **Cadd9** yazıyor, bilmiyorsun. Grup iki dakika sonra çalacak.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "Cadd9",
+           "z1": 52,
+           "c": "#b5302a"
+          }
+         },
+         "o": [
+          "Düz C çalarım",
+          "O bölümde susarım",
+          "Başka şarkı isterim"
+         ],
+         "ex": "Akorun **soyadı** renktir, adı temel. C çalarsan şarkı yürür; kimse durmaz.",
+         "no": [
+          "",
+          "İki ölçülük delik herkesin duyduğu tek şey olur.",
+          "Bir harf yüzünden mi?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gecis",
+     "title": "Akorlar arası yolculuk",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Zor olan akor değil, geçiş",
+       "beats": [
+        {
+         "b": "Akoru durarak basmak kolay. Şarkı ise **beklemez**: bir vuruşta öteki akorda olmalısın. Çalışmanın çoğu bu bir saniyeye gider.",
+         "a": {
+          "a": {
+           "k": "gtsema",
+           "x": 125,
+           "y": 130,
+           "sekil": "x02210",
+           "par": "002310",
+           "o": 0.62,
+           "t": "Am"
+          },
+          "b": {
+           "k": "ok",
+           "x": 205,
+           "y": 130,
+           "x2": 275,
+           "y2": 130
+          },
+          "c": {
+           "k": "gtsema",
+           "x": 355,
+           "y": 130,
+           "sekil": "x32010",
+           "par": "032010",
+           "o": 0.62,
+           "t": "C"
+          }
+         }
+        },
+        {
+         "b": "İlk numara: **çıpa**. Am’den C’ye geçerken iki parmak **hiç kalkmaz**: Si 1 ve Re 2. Yalnız yüzük parmağı zıplar. Her geçişte önce “kim kalıyor?” diye bak.",
+         "a": {
+          "a": {
+           "yan": 4
+          },
+          "c": {
+           "yan": 1
+          }
+         }
+        },
+        {
+         "b": "İkinci numara: **birlikte kalk, birlikte in**. Parmakları tek tek dizmek alışkanlık olursa hızlanamazsın. Havada şekli kur, bütün olarak bırak. Üçüncüsü: elin geç kalsa bile sağ elin **durmasın**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "tek tek\nyavaş",
+           "c": "#f6d9cf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "hep birlikte\nhızlı",
+           "c": "#dcefdf",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Çıpa var mı?",
+       "b": "Geçişte yerinde kalan bir parmak var mı?",
+       "bins": [
+        {
+         "k": "v",
+         "n": "Çıpa var"
+        },
+        {
+         "k": "y",
+         "n": "Yok, hepsi kalkar"
+        }
+       ],
+       "items": [
+        {
+         "i": "🎸",
+         "t": "Am → C",
+         "a": "v",
+         "ex": "İki çıpa: işaret (Si 1) ve orta (Re 2).",
+         "no": "Si telinin birinci perdesine ikisinde de bakıyor musun?"
+        },
+        {
+         "i": "🎸",
+         "t": "E → Am",
+         "a": "y",
+         "ex": "Kalan yok ama **şekil aynı**: el bir tel kayar. O da bir tür çıpa.",
+         "no": "Aynı telde aynı perde var mı?"
+        },
+        {
+         "i": "🎸",
+         "t": "D → Dm",
+         "a": "v",
+         "ex": "Sol 2 yerinde. Değişen yalnız ince Mi.",
+         "no": "Üçgenin hangi köşesi kıpırdadı?"
+        },
+        {
+         "i": "🎸",
+         "t": "G → D",
+         "a": "y",
+         "ex": "En zor yaygın geçiş. Yüzük parmağı ince Mi 3’ten **Si 3’e**, yandaki tele iner: onu kılavuz yap.",
+         "no": "Aynı telde aynı perde var mı?"
+        }
+       ]
+      },
+      {
+       "t": "gtsayac",
+       "h": "Bir dakikada kaç geçiş?",
+       "b": "Gitarını al. Am bas, C’ye geç, bir kez çal: **bir**. Geri dön: **iki**. Her geçişte aşağıdaki düğmeye ayağınla ya da sağ elinle dokun; ya da yanındaki saysın.",
+       "a": [
+        "Am",
+        "x02210",
+        "002310"
+       ],
+       "c": [
+        "C",
+        "x32010",
+        "032010"
+       ]
+      },
+      {
+       "t": "gtsayac",
+       "h": "İnatçı ikili",
+       "b": "Bu kez **G ile D**. İlk gün on geçiş iyidir. Otuza varınca bu ikiliyle yüzlerce şarkı açılır.",
+       "a": [
+        "G",
+        "320003",
+        "210003"
+       ],
+       "c": [
+        "D",
+        "xx0232",
+        "000132"
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Takıldığın yer",
+       "tur": [
+        {
+         "b": "Şarkının bütününü çalıyorsun, hep **G’den D’ye** geçerken duruyorsun. Yarım saatin var.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 20,
+           "w": 70,
+           "t": "baştan sona",
+           "d": "6 geçiş",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "yalnız G–D",
+           "d": "300 geçiş",
+           "c": "#5fb36a"
+          }
+         },
+         "o": [
+          "G–D’yi on dakika döndürürüm",
+          "Şarkıyı baştan sona on kez çalarım",
+          "O yeri atlarım"
+         ],
+         "ex": "Baştan sona çalmak **bildiğini** çalışmaktır. Zor iki akoru ayır, yavaşlat, döndür; sonra şarkıya geri koy.",
+         "no": [
+          "",
+          "Bir saatte altı kez zorlanırsın.",
+          "Yarın yine orada."
+         ]
+        },
+        {
+         "b": "Sahnede geçişi kaçırdın: sol elin geç kaldı.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "el havada!",
+           "z1": 34,
+           "c": "#b5302a"
+          }
+         },
+         "o": [
+          "Sağ elim vurmaya devam eder",
+          "Durur, akoru bulur, devam ederim",
+          "Baştan alırım"
+         ],
+         "ex": "Boş tellere bir vuruş **fark edilmez**; duran ritmi herkes duyar. Dansçı ayağını şaşırınca müziği durdurmaz.",
+         "no": [
+          "",
+          "Bir saniyelik sessizlik uçurumdur.",
+          "Grup çoktan ilerledi."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vurus",
+     "title": "Sağ el: motor",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kol hiç durmaz",
+       "beats": [
+        {
+         "b": "İyi ritmin sırrı: kolun bir **sarkaç** gibi sürekli aşağı yukarı sallanır. Bazen tellere değer, bazen boşa geçer. “1 ve 2 ve 3 ve 4 ve”: sayılar **aşağı**, “ve”ler **yukarı**.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "1 ve 2 ve 3 ve 4 ve",
+           "z1": 32,
+           "c": "#4a463e"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "↓ ↑ ↓ ↑ ↓ ↑ ↓ ↑",
+           "z1": 36,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Bilekten, sanki elinden **su silkeler** gibi. Dirsekten vurursan yarım saatte omzun tutulur. Yukarı vuruşta üç dört ince tel yeter; hepsini tırmalamana gerek yok.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "dirsek\nyorar",
+           "c": "#f6d9cf",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "bilek\nakar",
+           "c": "#dcefdf",
+           "z1": 24
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtvurus",
+       "h": "Deseni çal",
+       "tur": [
+        {
+         "b": "Dört vuruş, hep aşağı. Önce **Dinle**, sonra dört tıktan sonra **↓** düğmesine zamanında vur.",
+         "kal": "D-D-D-D-",
+         "bpm": 70,
+         "akor": "022000",
+         "ex": "Punk’ın ve kamp ateşinin ortak temeli. Yukarı ok yok ama kolun yine de boşa **yukarı** kalktı."
+        },
+        {
+         "b": "Araya yukarılar giriyor: aşağı, aşağı-yukarı, aşağı, aşağı-yukarı.",
+         "kal": "D-DUD-DU",
+         "bpm": 65,
+         "akor": "320003",
+         "ex": "“1, 2-ve, 3, 4-ve”. Ayağınla sayılara vur; yukarılar ayağın **havadayken** gelir."
+        },
+        {
+         "b": "**Evrensel desen**. Üçüncü vuruş boş geçer: kol iner ama tele değmez. aşağı, aşağı-yukarı, … yukarı-aşağı-yukarı.",
+         "kal": "D-DU-UDU",
+         "bpm": 60,
+         "akor": "x32010",
+         "ex": "Dünyadaki şarkıların şaşırtıcı bir kısmı bu desenle çalınır. O **boşluk**, deseni dans ettiren şeydir."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Aynı akor, üç şarkı",
+       "beats": [
+        {
+         "b": "**Vurgu** her şeyi değiştirir. Ağırlığı 2 ve 4’e koy: rock, pop. Her “ve”ye kısa ve kesik koy: reggae. 1’e koy, gerisini fısılda: marş.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 80,
+           "y": 220,
+           "h": 50,
+           "w": 70,
+           "t": "1",
+           "d": "",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 180,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "2",
+           "d": "vurgu",
+           "c": "#c8553d"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 280,
+           "y": 220,
+           "h": 50,
+           "w": 70,
+           "t": "3",
+           "d": "",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 380,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "4",
+           "d": "vurgu",
+           "c": "#c8553d"
+          }
+         }
+        },
+        {
+         "b": "**9/8** bizim topraklardan: 2+2+2+3. “Bir-iki, bir-iki, bir-iki, bir-iki-üç.” Roman havası, zeybek. Batılı gitarcı sayarken kaybolur, sen dinleyerek büyüdün. Kolun sarkaç kalır, son grup bir adım uzar.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "2 + 2 + 2 + 3",
+           "z1": 44,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Ritim doktoru",
+       "tur": [
+        {
+         "b": "Metronomla çalınca **hep önde** gidiyorsun, tek başına fark etmiyorsun. En iyi ilaç?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "tık … tık … tık",
+           "z1": 34,
+           "c": "#4a463e"
+          }
+         },
+         "o": [
+          "Metronomu yavaşlatırım",
+          "Metronomu kapatır, içimden sayarım",
+          "Daha hızlı çalarım"
+         ],
+         "ex": "Tam üstüne vurursan tıkın sesini **duymazsın**. 60’ta silebilen, 120’de de siler.",
+         "no": [
+          "",
+          "Aynayı örtmek yüzünü güzelleştirmez.",
+          "Hatanı hızlandırırsın."
+         ]
+        },
+        {
+         "b": "Yukarı vuruşlarda penan tellere **takılıyor**.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "vur": "tel"
+          }
+         },
+         "o": [
+          "Penayı gevşek tutarım",
+          "Penayı sıkar, bastırırım",
+          "Yukarı vurmam"
+         ],
+         "ex": "Penanın ucu **yarım santimden** çok çıkmış ya da fazla dik. Yukarıda üç tel yeter.",
+         "no": [
+          "",
+          "Sıktıkça takılır.",
+          "O zaman desenin yarısı gider."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sarki",
+     "title": "İlk şarkıların",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Şarkı sayfası nasıl okunur?",
+       "beats": [
+        {
+         "b": "Sözün **üstünde** duran harf, o hecede geçilen akordur. Harf yoksa aynı akor sürer. Çoğu şarkı iki parçadır: kıta ve nakarat; her birinin akor dizisi baştan sona **döner**.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 380,
+           "h": 110,
+           "t": "Am                E\n… kâtibim …",
+           "c": "#fffdf6",
+           "z1": 26
+          }
+         }
+        },
+        {
+         "b": "Çalışma sırası: 1) yalnız akor değişimleri, vuruş başına **tek** aşağı. 2) desen. 3) mırıldan. 4) söyle. Söylerken elin şaşarsa üçüncü adıma dön; iki işi birden yapmak ayrı bir **kastır**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 220,
+           "h": 45,
+           "w": 70,
+           "t": "1",
+           "d": "geçiş",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 190,
+           "y": 220,
+           "h": 85,
+           "w": 70,
+           "t": "2",
+           "d": "desen",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 290,
+           "y": 220,
+           "h": 125,
+           "w": 70,
+           "t": "3",
+           "d": "mırıldan",
+           "c": "#8a9aba"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 390,
+           "y": 220,
+           "h": 165,
+           "w": 70,
+           "t": "4",
+           "d": "söyle",
+           "c": "#5fb36a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtsarki",
+       "h": "İki akorla başla",
+       "b": "Yalnız **Em** ve **D**. Gitarın varsa birlikte çal, yoksa ellerinle taklit et: ne zaman değişeceğini hisset.",
+       "bpm": 70,
+       "kal": "D-D-D-D-",
+       "soz": "Büyük resim şimdiki akor, sağdaki **sıradaki**. Noktalar vuruş sayısı.",
+       "akor": [
+        [
+         "Em",
+         "022000",
+         8,
+         "023000"
+        ],
+        [
+         "D",
+         "xx0232",
+         8,
+         "000132"
+        ]
+       ]
+      },
+      {
+       "t": "gtsarki",
+       "h": "Üsküdar’a gider iken",
+       "b": "Kâtibim: İstanbul’un türküsü. Balkanlardan Bengal’e **on ülke** kendi türküsü sanır. Üç akor: Am, E, Dm.",
+       "bpm": 76,
+       "kal": "D-DUD-DU",
+       "soz": "Önce mırıldan, akorların söze nasıl **oturduğunu** duy. Sonra “Gitar sende” yap.",
+       "akor": [
+        [
+         "Am",
+         "x02210",
+         8,
+         "002310"
+        ],
+        [
+         "E",
+         "022100",
+         4,
+         "023100"
+        ],
+        [
+         "Am",
+         "x02210",
+         4,
+         "002310"
+        ],
+        [
+         "Dm",
+         "xx0231",
+         4,
+         "000231"
+        ],
+        [
+         "Am",
+         "x02210",
+         4,
+         "002310"
+        ],
+        [
+         "E",
+         "022100",
+         4,
+         "023100"
+        ],
+        [
+         "Am",
+         "x02210",
+         4,
+         "002310"
+        ]
+       ]
+      },
+      {
+       "t": "gtsarki",
+       "h": "Dört akorlu makine",
+       "b": "**G – D – Em – C**. Son elli yılın yüzlerce pop şarkısı bu dört akorun üstünde yürür. Çalarken aklına gelen bir şarkıyı söyle; büyük ihtimalle uyar.",
+       "bpm": 84,
+       "kal": "D-DU-UDU",
+       "soz": "Bu dizinin neden bu kadar sevildiğini on ikinci derste açacağız.",
+       "akor": [
+        [
+         "G",
+         "320003",
+         4,
+         "210003"
+        ],
+        [
+         "D",
+         "xx0232",
+         4,
+         "000132"
+        ],
+        [
+         "Em",
+         "022000",
+         4,
+         "023000"
+        ],
+        [
+         "C",
+         "x32010",
+         4,
+         "032010"
+        ]
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Çalarken",
+       "tur": [
+        {
+         "b": "Şarkıyı çalabiliyorsun ama **söylemeye** başlayınca elin duruyor.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "el + ses",
+           "z1": 40,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "Sözü önce ritimle konuşurum",
+          "Daha yüksek söylerim",
+          "İkisini birden baştan sona denerim"
+         ],
+         "ex": "Önce eli **uykuda** çalacak hâle getir, sonra sözü konuş, sonra ezgiye çık. Bob Dylan da böyle başladı.",
+         "no": [
+          "",
+          "Sorun ses değil, dikkat.",
+          "Her defasında aynı yerde durursun."
+         ]
+        },
+        {
+         "b": "Şarkı sana **tiz** geliyor, nakaratta sesin çatlıyor.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "git-kapo",
+           "w": 210,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Şarkının tonunu değiştiririm",
+          "Bağırırım",
+          "O şarkıyı bırakır, başkasını seçerim"
+         ],
+         "ex": "Şarkının tonu kutsal değildir; **sana** göre ayarlanır. Bu aletin adı kapo; az sonra.",
+         "no": [
+          "",
+          "Ertesi gün sesin kısılır.",
+          "Yarım saat sonra söylüyor olacaksın."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Müziği anlamak",
+   "desc": "Sapın alfabesi, dört akorun sırrı, kapo.",
+   "lessons": [
+    {
+     "id": "nota",
+     "title": "Sapın alfabesi",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "On iki basamak",
+       "beats": [
+        {
+         "b": "Müzikte yalnız **on iki** nota var, sonra başa döner. Her perde bir basamak. Do, Do♯, Re, Re♯, Mi, Fa, Fa♯, Sol, Sol♯, La, La♯, Si… yine Do. **♯** (diyez): bir basamak tiz.",
+         "a": {
+          "s": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "2,1,Do|2,2,Do♯|2,3,Re|2,4,Re♯|2,5,Mi|2,6,Fa|2,7,Fa♯|2,8,Sol",
+           "son": 8
+          }
+         }
+        },
+        {
+         "b": "Tek tuzak: **Mi ile Fa**, **Si ile Do** arasında diyez yok; yan yanalar. Piyanoda siyah tuşun olmadığı iki yer. Bunu bilirsen boş telden başlayıp her perdeyi **sayarak** bulursun.",
+         "a": {
+          "s": {
+           "v": "1,0,Mi,#2f7d43|1,1,Fa,#2f7d43|1,2,Fa♯|1,3,Sol|2,0,Si,#2f7d43|2,1,Do,#2f7d43|2,2,Do♯|2,3,Re"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Neden öğreneyim?",
+       "beats": [
+        {
+         "b": "Çünkü akorların adı, en kalın çalınan telin **notasıdır**. Kalın Mi’nin üçüncü perdesi Sol: Sol majör oradan başlar. Kalın iki teli ezberleyen, sapın **yarısını** okur.",
+         "a": {
+          "s": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,0,Mi|6,1,Fa|6,3,Sol|6,5,La|5,0,La|5,2,Si|5,3,Do|5,5,Re"
+          }
+         }
+        },
+        {
+         "b": "On ikinci perdede her tel kendine **döner**: aynı ad, bir oktav tiz. Telin tam yarısıdır orası. Yarıya bölmek sesi bir oktav yükseltir: bunu Pisagor da tek telli bir aletle ölçmüştü.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 50,
+           "y": 140,
+           "x2": 430,
+           "y2": 140,
+           "c": "#c9a24a",
+           "w": 5
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 240,
+           "y": 110,
+           "x2": 240,
+           "y2": 170,
+           "c": "#c8372d",
+           "w": 4
+          },
+          "c": {
+           "k": "yazi",
+           "x": 145,
+           "y": 115,
+           "t": "yarısı",
+           "z1": 18,
+           "c": "#4a463e"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 335,
+           "y": 115,
+           "t": "yarısı",
+           "z1": 18,
+           "c": "#4a463e"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 240,
+           "y": 205,
+           "t": "12. perde: bir oktav",
+           "z1": 22,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtnota",
+       "h": "Hepsini bul",
+       "tur": [
+        {
+         "b": "İlk beş perdede **Do** kaç yerde? Boş tellerden sayarak hepsini bul: La telinde ve Si telinde başla.",
+         "nota": 0,
+         "ex": "Aynı Do, farklı yerlerde farklı **renk** taşır: kalın telde koyu, ince telde parlak. Usta, notayı seçtiği gibi **yerini** de seçer."
+        },
+        {
+         "b": "Şimdi **Sol**. Biri zaten boş duruyor.",
+         "nota": 7,
+         "ex": "Dört yerde: iki Mi’nin üçüncü perdesi, Re’nin beşinci perdesi ve boş Sol. İki Mi teli aynı adları taşır: birini öğren, **ikisini** bil."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Say ve bul",
+       "tur": [
+        {
+         "b": "La telinin **ikinci** perdesi Si. **Üçüncüsü** ne?",
+         "a": {
+          "s": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "5,0,La|5,2,Si|5,3,?,#c8372d"
+          }
+         },
+         "o": [
+          "Do",
+          "Si♯, yani siyah tuş",
+          "Do♯"
+         ],
+         "ex": "Si ile Do arası yalnız **bir** perde. Do majörün yüzük parmağı tam orada.",
+         "no": [
+          "",
+          "O iki notanın arasında boşluk yok.",
+          "Bir fazla saydın."
+         ]
+        },
+        {
+         "b": "Basçı “**La’dan** giriyoruz” dedi. Kalın Mi telinde nereye bakarsın?",
+         "a": {
+          "s": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,0,Mi|6,5,?,#c8372d"
+          }
+         },
+         "o": [
+          "Beşinci perde",
+          "Üçüncü perde",
+          "İkinci perde"
+         ],
+         "ex": "Sapın yanındaki **ikinci nokta**. Akort ederken de oraya basmıştın: boş La ile aynıydı.",
+         "no": [
+          "",
+          "O Sol.",
+          "O Fa♯."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dort",
+     "title": "Dört akorun sırrı",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ev, yol, gerilim",
+       "beats": [
+        {
+         "b": "Bir tonun yedi notası, yedi akoru var. Sol majörde: G, Am, Bm, C, D, Em… Birincisi **ev**: şarkı orada dinlenir. Beşincisi **gerilim**: eve dönmek ister. Dördüncüsü **gezinti**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 70,
+           "y": 220,
+           "h": 70,
+           "w": 58,
+           "t": "1",
+           "d": "G  ev",
+           "c": "#5fb36a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 170,
+           "y": 220,
+           "h": 120,
+           "w": 58,
+           "t": "4",
+           "d": "C  gezinti",
+           "c": "#e0a030"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 290,
+           "y": 220,
+           "h": 170,
+           "w": 58,
+           "t": "5",
+           "d": "D  gerilim",
+           "c": "#c8553d"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 400,
+           "y": 220,
+           "h": 95,
+           "w": 58,
+           "t": "6m",
+           "d": "Em  gölge",
+           "c": "#8a9aba"
+          }
+         }
+        },
+        {
+         "b": "Akorlara harf yerine **sayı** ver: 1-5-6-4. Sol’de G-D-Em-C, Do’da C-G-Am-F. Şarkı aynı, yalnız **yüksekliği** değişti. Nashville’de stüdyo müzisyenleri notayı hâlâ böyle, sayıyla yazar.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 90,
+           "w": 330,
+           "h": 64,
+           "t": "1 – 5 – 6m – 4",
+           "c": "#fff1cc",
+           "z1": 28
+          },
+          "b": {
+           "k": "kutu",
+           "x": 125,
+           "y": 190,
+           "w": 210,
+           "h": 60,
+           "t": "G  D  Em  C",
+           "c": "#dcefdf",
+           "z1": 20
+          },
+          "c": {
+           "k": "kutu",
+           "x": 355,
+           "y": 190,
+           "w": 210,
+           "h": 60,
+           "t": "C  G  Am  F",
+           "c": "#dfe6f2",
+           "z1": 20
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtduy",
+       "h": "Eve döndü mü?",
+       "tur": [
+        {
+         "b": "Dört akor. Sonunda **dinlendi mi**, asılı mı kaldı?",
+         "cal": [
+          "a:320003",
+          "a:x32010",
+          "a:xx0232",
+          "a:320003"
+         ],
+         "o": [
+          "Dinlendi: eve geldi",
+          "Asılı kaldı"
+         ],
+         "ex": "G – C – D – **G**: gerilimden eve. Binlerce şarkının son saniyesi.",
+         "no": [
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "b": "Şimdi bunu dinle.",
+         "cal": [
+          "a:320003",
+          "a:x32010",
+          "a:xx0232"
+         ],
+         "o": [
+          "Asılı kaldı",
+          "Dinlendi: eve geldi"
+         ],
+         "ex": "**D**’de bıraktım. İçinden “ee?” dedin; kulağın kuralı çoktan biliyormuş.",
+         "no": [
+          "",
+          "",
+          ""
+         ]
+        },
+        {
+         "b": "Sonu beklenmedik.",
+         "cal": [
+          "a:320003",
+          "a:x32010",
+          "a:xx0232",
+          "a:022000"
+         ],
+         "o": [
+          "Eve değil, gölgeye döndü",
+          "Eve döndü",
+          "Asılı kaldı"
+         ],
+         "ex": "D’den G beklerken **Em** geldi. Adı aldatıcı bitiş: filmlerde “bitti” derken yeni sahne açar.",
+         "no": [
+          "",
+          "Son akor aydınlık değildi.",
+          "Duruldu, ama başka bir odada."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "gtakort",
+       "h": "Bir minör daha",
+       "tur": [
+        {
+         "ad": "Re minör (Dm)",
+         "sekil": "xx0231",
+         "par": "000231",
+         "b": "D’nin üçgeni: ince Mi’de parmak **birinci** perdeye iner, Si 3 ve Sol 2 kalır. İki kalın tel yine susar.",
+         "ex": "Am, Dm, E: türkülerin üç ayaklı sehpası."
+        },
+        {
+         "ad": "Si yedili (B7)",
+         "sekil": "x21202",
+         "par": "021304",
+         "b": "Dört parmak birden: La 2, Re 1, Sol 2, ince Mi 2. Si boş, kalın Mi **susar**.",
+         "ex": "Mi’ye dönen gerilim. E – A7 – **B7**: blues’un üç akoru cebinde."
+        }
+       ]
+      },
+      {
+       "t": "gtsarki",
+       "h": "On iki ölçü blues",
+       "b": "1912’den beri aynı on iki ölçü: **E7** ev, **A7** gezinti, **B7** gerilim. Rock’n’roll bunun hızlısı.",
+       "bpm": 80,
+       "kal": "D-DUD-DU",
+       "soz": "B7 gelince “bitiyor” hissini bekle: on iki ölçü biter, çember **yeniden** başlar.",
+       "akor": [
+        [
+         "E7",
+         "020100",
+         16,
+         "020100"
+        ],
+        [
+         "A7",
+         "x02020",
+         8,
+         "002030"
+        ],
+        [
+         "E7",
+         "020100",
+         8,
+         "020100"
+        ],
+        [
+         "B7",
+         "x21202",
+         4,
+         "021304"
+        ],
+        [
+         "A7",
+         "x02020",
+         4,
+         "002030"
+        ],
+        [
+         "E7",
+         "020100",
+         8,
+         "020100"
+        ]
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Sayılarla düşün",
+       "tur": [
+        {
+         "b": "Şarkı C’de: **C – G – Am – F**. Solist “bir ses yukarı” dedi, D’ye. Sırayı sayıya çevir: 1-5-6-4. D’de ne olur?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 400,
+           "h": 70,
+           "t": "1 – 5 – 6m – 4  →  D’de ?",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "o": [
+          "D – A – Bm – G",
+          "D – G – Am – C",
+          "E – B – C♯m – A"
+         ],
+         "ex": "D’den say: 1 D, 4 G, 5 A, 6 Bm. **Bm** bareli akor; on beşinci derste.",
+         "no": [
+          "",
+          "Yalnız ilk harfi değiştirdin.",
+          "O bir ses daha yukarısı."
+         ]
+        },
+        {
+         "b": "Dört akorlu dizinin yüzlerce şarkıda aynı olması **çalıntı** mı?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "1 – 5 – 6 – 4",
+           "z1": 46,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "Hayır, ortak maldır",
+          "Evet, hepsi",
+          "Yalnız ilk şarkı çok ünlüyse"
+         ],
+         "ex": "Korunan şey **ezgi** ve sözdür. Akor dizisi, dilin grameri gibi: herkes aynı kalıpla farklı şey söyler.",
+         "no": [
+          "",
+          "O zaman blues diye bir tür olmazdı.",
+          "Ün, hakkı değiştirmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kapo",
+     "title": "Kapo: taşınabilir eşik",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bir mandal, yeni bir ton",
+       "beats": [
+        {
+         "b": "**Kapo** sapa takılan bir kıskaç: bütün telleri aynı perdeden basar, yani eşiği **ileri taşır**. Sen bildiğin akorları basarsın, ses yükselir. “Hile” diyenlere aldırma; ustaların çantasında da var.",
+         "g": "git-kapo"
+        },
+        {
+         "b": "Her perde bir basamak. İkinci perdeye kapo tak, **G** şeklini bas: duyulan **A**. Şekil elinde aynı, kulağa gelen iki basamak tiz.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "elin\nG",
+           "c": "#dcefdf",
+           "z1": 26
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "+ 2 perde",
+           "z1": 22,
+           "c": "#b85a00"
+          },
+          "c": {
+           "k": "kutu",
+           "x": 370,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "duyulan\nA",
+           "c": "#fff1cc",
+           "z1": 26
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtkapo",
+       "h": "Zor şarkıyı kolaylaştır",
+       "tur": [
+        {
+         "b": "Şarkı **A – E – F♯m – D**. F♯m bareli, zor. Kapoyu kaydır: elinle bastıklarının **hepsi** açık (yeşil) akor olsun.",
+         "ses": [
+          "A",
+          "E",
+          "F#m",
+          "D"
+         ],
+         "ex": "G – D – Em – C: dört akorlu makine. Kapo 2, bin şarkının gizli ayarıdır."
+        },
+        {
+         "b": "**B – F♯ – G♯m – E**. Dördü de zor görünüyor.",
+         "ses": [
+          "B",
+          "F#",
+          "G#m",
+          "E"
+         ],
+         "ex": "Dördüncü perdede yine aynı dört şekil. Zor ton yok; **yanlış yerdeki kapo** var."
+        },
+        {
+         "b": "**Fm – D♯ – C♯**. Karanlık bir film müziği.",
+         "ses": [
+          "Fm",
+          "D#",
+          "C#"
+         ],
+         "ex": "Bir perde yeter: Em – D – C."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kapoyla",
+       "tur": [
+        {
+         "b": "Kapoyu taktın, akorlar **falsolu** duyuluyor.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "git-kapo",
+           "w": 220,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Çubuğun dibine alırım",
+          "Daha çok sıkarım",
+          "Kapo bozuk, yenisini alırım"
+         ],
+         "ex": "Parmak gibi: perdenin ortasına değil çubuğun **hemen arkasına**. Fazla sıkı kapo telleri çeker, sesi tizleştirir.",
+         "no": [
+          "",
+          "Sıktıkça falso artar.",
+          "Yeri değiştirince düzelir."
+         ]
+        },
+        {
+         "b": "İki gitarcısınız. Biri açık **G** çalıyor. Öteki kapo 7 ile **C** şekli basıyor. Ne olur?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 160,
+           "h": 90,
+           "t": "kapo yok\nG",
+           "c": "#dcefdf",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 160,
+           "h": 90,
+           "t": "kapo 7\nC şekli",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Aynı akor, biri koyu biri parlak",
+          "İki farklı ton, kavga",
+          "Biri ötekinin sesini tamamen susturur"
+         ],
+         "ex": "C + 7 basamak = **G**. Kayıtlarda gitarların o “geniş” duyulması çoğu kez bu numaradır.",
+         "no": [
+          "",
+          "Say: Do’dan yedi basamak yukarı.",
+          "Farklı bölgelerdeler, yer açarlar."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Bölüm 4: Parmaklar",
+   "desc": "Arpej, bare, pentatonik, süsler.",
+   "lessons": [
+    {
+     "id": "arpej",
+     "title": "Parmakla çalmak",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Her parmağın bir teli var",
+       "beats": [
+        {
+         "b": "**Francisco Tárrega**, 1800’lerin sonu: bugünkü klasik oturuşun ve parmak tekniğinin babası. Küçükken gözünü zedelemişti; babası “kör olursa müzikle geçinsin” diye derse verdi.",
+         "g": "git-tarrega"
+        },
+        {
+         "b": "Kural: **p** (başparmak) üç kalın tel: 6, 5, 4. **i** Sol, **m** Si, **a** ince Mi. Elin teller üzerinde asılı durur; parmaklar avuca doğru, **küçük** hareketle çeker.",
+         "a": {
+          "a": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,0,p,#5b6b8c|5,0,p,#5b6b8c|4,0,p,#5b6b8c|3,0,i|2,0,m|1,0,a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Akorun seslerini sırayla çalmaya **arpej** denir; “arp gibi”. Sol el akoru tutar, sağ el damla damla döker. Aynı üç akor, bambaşka bir şarkı.",
+         "a": {
+          "t": {
+           "k": "gttabc",
+           "x": 240,
+           "y": 130,
+           "v": "5,3 4,2 3,0 2,1 1,0 2,1 3,0 4,2",
+           "t": "Do: p p i m a m i p"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gttab",
+       "h": "Damla damla",
+       "tur": [
+        {
+         "b": "Sol elin **Am** tutuyor. Sağ el: p i m a m i. Tabı izle.",
+         "tab": "5,0 3,2 2,1 1,0 2,1 3,2 5,0 3,2 2,1 1,0 2,1 3,2",
+         "bpm": 150,
+         "son": 5,
+         "ex": "Altı vuruşluk salıncak. Başparmağı biraz **daha gür** çal: bas sesi yürüyüşü taşır."
+        },
+        {
+         "b": "**Yükselen Güneşin Evi**: sahibi bilinmeyen bir Amerikan türküsü. Am’den Do’ya, Re’ye.",
+         "tab": "5,0 4,2 3,2 2,1 1,0 2,1 5,3 4,2 3,0 2,1 1,0 2,1 4,0 3,2 2,3 1,2 2,3 3,2",
+         "bpm": 170,
+         "son": 5,
+         "ex": "1964’te bir İngiliz grubu bu arpejle listelerin başına oturdu. Düzenlemede yalnız **orgcunun** adı yazıldı; telifi de o aldı."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Serbest el",
+       "beats": [
+        {
+         "b": "Tırnak mı, parmak ucu mu? Klasikçiler sağ elde **bir iki milimetre** tırnak bırakır: ses parlar. Çelik tel tırnağı yer; etle çalmak daha yumuşak. İkisi de doğru, sesini seç.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "tırnak\nparlak",
+           "c": "#fff1cc",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 170,
+           "h": 90,
+           "t": "et\nyumuşak",
+           "c": "#f2d9a8",
+           "z1": 24
+          }
+         }
+        },
+        {
+         "b": "Başparmak bir **davulcu** gibi dört vuruşu taşırken öteki parmaklar ezgiyi çalarsa tek gitar iki kişi olur. Adı Travis stili. Yavaş başla: önce başparmak tek başına **on dakika**, düşünmeden yürüsün.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 110,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "p\ndavul",
+           "c": "#dfe6f2",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 270,
+           "y": 130,
+           "w": 150,
+           "h": 90,
+           "t": "i m a\nezgi",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "c": {
+           "k": "kutu",
+           "x": 410,
+           "y": 130,
+           "w": 90,
+           "h": 90,
+           "t": "= 2",
+           "c": "#dcefdf",
+           "z1": 26
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Sağ el",
+       "tur": [
+        {
+         "b": "Arpej çalarken elin telden tele **zıplıyor**, sık sık yanlış tel.",
+         "a": {
+          "a": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,0,p,#5b6b8c|3,0,i|2,0,m|1,0,a"
+          }
+         },
+         "o": [
+          "Parmaklar telinde beklesin",
+          "Hepsini başparmakla çalarım",
+          "Ele bakarak çalarım"
+         ],
+         "ex": "Parmaklar çalmadan önce tellerin üstünde **hazır** durur: bir daktilo gibi. Zıplayan el, yerini bulmaya çalışan eldir.",
+         "no": [
+          "",
+          "Hız sınırın yarıya iner.",
+          "Bakmak ilk gün olur; sonra göz sol ele gerek."
+         ]
+        },
+        {
+         "b": "Sessiz bir şarkıda solist fısıldıyor. **Pena** mı, parmak mı?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "fısıltı",
+           "z1": 40,
+           "c": "#4a463e"
+          }
+         },
+         "o": [
+          "Parmak, ses yumuşar",
+          "Sert pena, sesi bastırsın",
+          "Hiç çalmam"
+         ],
+         "ex": "Eşlik, solistin **altında** yürür. Aynı akoru arpejle çalınca söze boşluk kalır.",
+         "no": [
+          "",
+          "Sözü kimse duymaz.",
+          "Bazen o da doğru cevaptır!"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bare",
+     "title": "Fa duvarı",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Herkesin takıldığı yer",
+       "beats": [
+        {
+         "b": "**Bare**: işaret parmağı altı teli birden yatırarak basar; parmağın **kapo** olur. Gitarı bırakanların önemli bölümü burada, Fa majörde bırakır. Oysa mesele güç değil, **açı**.",
+         "g": "git-bare"
+        },
+        {
+         "b": "Neden zor? Fa birinci perdede: eşiğin dibinde tel en **gergin** yerindedir. Aynı şekli beşinci perdede bas, yarı güçle çıkar. Önce orada öğren, sonra yavaş yavaş aşağı in.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "1. perde",
+           "d": "zor",
+           "c": "#c8553d"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 250,
+           "y": 220,
+           "h": 110,
+           "w": 70,
+           "t": "3. perde",
+           "d": "orta",
+           "c": "#e0a030"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 70,
+           "w": 70,
+           "t": "5. perde",
+           "d": "kolay",
+           "c": "#5fb36a"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Üç numara: işaret parmağını düz değil, hafif **yan** yatır (kemik tarafı). Güç koldan gelsin, başparmaktan değil. Temiz basman gereken yalnız kalın Mi ve **iki ince** tel; ortayı öteki parmaklar basıyor.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "133211",
+           "par": "134211",
+           "t": "F"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gtakort",
+       "h": "Dolambaçlı yol, sonra kapı",
+       "tur": [
+        {
+         "ad": "Kolay Fa (Fmaj7)",
+         "sekil": "xx3210",
+         "par": "003210",
+         "b": "Bare yok: ince Mi **boş**, Si 1, Sol 2, Re 3; iki kalın tel susar. Çoğu şarkıda F’nin yerine geçer.",
+         "ex": "Adı “Fa majör yedi”. Biraz düşlü duyulur; kimse “yanlış” demez."
+        },
+        {
+         "ad": "Fa majör (F)",
+         "sekil": "133211",
+         "par": "134211",
+         "b": "Bütün kapı: birinci perdede **altı tel**, üstüne Mi majörün şekli. Kalın Mi 1, La 3, Re 3, Sol 2, Si 1, ince Mi 1.",
+         "ex": "Bak: altındaki şekil **E**. İşaret parmağın eşik oldu, Mi’yi bir perde taşıdın."
+        },
+        {
+         "ad": "Si minör (Bm)",
+         "sekil": "x24432",
+         "par": "013421",
+         "b": "Bu kez **Am** şekli, ikinci perdede: La 2, Re 4, Sol 4, Si 3, ince Mi 2. Kalın Mi susar.",
+         "ex": "Am’nin eşiğini iki perde taşıdın: La + 2 = **Si** minör."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "İki şekil, yirmi dört akor",
+       "beats": [
+        {
+         "b": "E şekli: kökü **kalın Mi** telinde. Üçüncü perdede Sol, beşincide La, yedincide Si majör. Am şekli: kökü **La** telinde. Sapın alfabesini öğrenmenin ödülü bu.",
+         "a": {
+          "a": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,1,F|6,3,G|6,5,A|6,7,B|6,8,C|5,3,Cm,#2f76a8|5,5,Dm,#2f76a8|5,7,Em,#2f76a8",
+           "son": 8
+          }
+         }
+        },
+        {
+         "b": "Elektro gitarda çoğu kez yalnız **iki kalın tel** yeter: kök ve beşlisi. Adı **power akor**, yazısı G5. Ne majör ne minör; bozuk sesle gür. Rock’ın duvarı bundan örülür.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "355xxx",
+           "par": "134000",
+           "t": "G5: güç akoru"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Duvarın önünde",
+       "tur": [
+        {
+         "b": "Üç haftadır F çıkmıyor, şarkıların hepsinde F var, canın **sıkıldı**.",
+         "a": {
+          "s": {
+           "k": "gtsema",
+           "x": 240,
+           "y": 140,
+           "sekil": "133211",
+           "par": "134211"
+          }
+         },
+         "o": [
+          "Fmaj7 ile çalmayı sürdürürüm",
+          "F çıkana dek hiç şarkı çalmam",
+          "Gitarı bırakırım"
+         ],
+         "ex": "Bare kası **altı sekiz haftada** gelir. O arada müzik durmasın; müzik durursa kas da gelmez.",
+         "no": [
+          "",
+          "En çok böyle bırakılır.",
+          "Duvarın öbür yanında yirmi dört akor var."
+         ]
+        },
+        {
+         "b": "Bare basınca **avuç içi**, başparmağın dibi ağrıyor.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "başparmakla\nsıkmak",
+           "c": "#f6d9cf",
+           "z1": 20
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 180,
+           "h": 90,
+           "t": "kolun ağırlığıyla\nçekmek",
+           "c": "#dcefdf",
+           "z1": 18
+          }
+         },
+         "o": [
+          "Kolumla geriye çekerim",
+          "Dişimi sıkar, devam ederim",
+          "El egzersiz yayı alırım"
+         ],
+         "ex": "Dene: başparmağını sapa **değdirmeden** bare bas. Çıkıyorsa doğru yoldasın; güç kolun ağırlığından.",
+         "no": [
+          "",
+          "Kiriş ağrısı haftalar sürer.",
+          "Güç eksik değil, yanlış yerde."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "penta",
+     "title": "Beş notayla doğaçlama",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yanlış nota yok",
+       "beats": [
+        {
+         "b": "Yedi notadan “kavgacı” ikisini at: kalan beşi, **pentatonik**. Çin’de, Afrika’da, İskoçya’da, Anadolu’da ayrı ayrı bulunmuş. Bu beşini hangi sırayla çalarsan çal, akorun üstünde **uyar**.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "La  Do  Re  Mi  Sol",
+           "z1": 32,
+           "c": "#b85a00"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "La minör pentatonik",
+           "z1": 20,
+           "c": "#4a463e"
+          }
+         }
+        },
+        {
+         "b": "Gitarda bir **kutu**: beşinci perdede işaret parmağın, her telde iki nota. 1. parmak 5. perde, 3. parmak 7., 4. parmak 8. Kırmızılar **La**: ev.",
+         "a": {
+          "a": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,5,La|6,8,Do,#2f76a8|5,5,Re,#2f76a8|5,7,Mi,#2f76a8|4,5,Sol,#2f76a8|4,7,La|3,5,Do,#2f76a8|3,7,Re,#2f76a8|2,5,Mi,#2f76a8|2,8,Sol,#2f76a8|1,5,La|1,8,Do,#2f76a8",
+           "son": 8
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "gttab",
+       "h": "Kutunun içinde",
+       "tur": [
+        {
+         "b": "Kutuyu **yukarı** çık. Her telde iki nota.",
+         "tab": "6,5 6,8 5,5 5,7 4,5 4,7 3,5 3,7 2,5 2,8 1,5 1,8",
+         "bpm": 150,
+         "son": 8,
+         "ex": "Günde beş kez çık in. Bir hafta sonra parmakların kendi bulur."
+        },
+        {
+         "b": "Küçük bir **soru cevap**: ilk yarı sorar, ikinci yarı eve döner.",
+         "tab": "3,5 3,7 2,5 3,7 3,5,2 3,7 3,5 4,7,3",
+         "bpm": 130,
+         "son": 8,
+         "ex": "Konuştun: “geliyor musun?” … “geldim.” İyi solo hızlı parmak değil, **cümle** kurmaktır."
+        }
+       ]
+      },
+      {
+       "t": "gtdogac",
+       "h": "Şimdi sen",
+       "b": "Eşliği başlat, ışıklı notalardan **istediğini** çal. Acele etme: bir cümle, bir nefes. Kırmızı La’da dinlen.",
+       "akor": [
+        [
+         "Am",
+         "x02210",
+         4
+        ],
+        [
+         "G",
+         "320003",
+         4
+        ],
+        [
+         "F",
+         "133211",
+         4
+        ],
+        [
+         "E",
+         "022100",
+         4
+        ]
+       ],
+       "bpm": 84,
+       "kal": "D-DUD-DU",
+       "son": 8,
+       "kok": 9,
+       "kutu": "6,5 6,8 5,5 5,7 4,5 4,7 3,5 3,7 2,5 2,8 1,5 1,8"
+      },
+      {
+       "t": "anlat",
+       "h": "Neden bazen “olmuyor”?",
+       "beats": [
+        {
+         "b": "En sık hata: **durmamak**. Şarkıcı nefes alır; parmak almaz. Kuralı koy: dört nota çal, dört nota **sus**. İkincisi: hep kutunun başından başlamak. Ortadan gir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 125,
+           "y": 130,
+           "w": 190,
+           "h": 80,
+           "t": "dıgıdıgıdıgı",
+           "c": "#f6d9cf",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 355,
+           "y": 130,
+           "w": 190,
+           "h": 80,
+           "t": "cümle … nefes",
+           "c": "#dcefdf",
+           "z1": 22
+          }
+         }
+        },
+        {
+         "b": "Türküler çoğu kez pentatonik değildir: **perdeler arasında** sesler vardır, bağlamanın fazladan perdeleri onlar için. Gitarda o sesleri **teli gererek** ya da perdesiz sapla bulursun.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "git-ogur",
+           "w": 260,
+           "cer": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Solo sırası sende",
+       "tur": [
+        {
+         "b": "Grup sekiz ölçü solo verdi. **Heyecandan** her şeyi ilk iki ölçüde çaldın, altı ölçü kaldı.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "6 ölçü daha…",
+           "z1": 34,
+           "c": "#b5302a"
+          }
+         },
+         "o": [
+          "Tek bir notayı uzatırım",
+          "Aynısını daha hızlı çalarım",
+          "Durur, gülümserim"
+         ],
+         "ex": "B.B. King bir notayla salonu ayağa kaldırırdı. Şüphedeysen şarkının **ezgisini** çal: herkes onu biliyor.",
+         "no": [
+          "",
+          "Hız, söyleyecek sözün kalmayınca bağırmaktır.",
+          "İki ölçü olur; altı ölçü uzun."
+         ]
+        },
+        {
+         "b": "Şarkı **Em**. Am kutusunu biliyorsun, beşinci perdede. Nereye kaydırırsın?",
+         "a": {
+          "a": {
+           "k": "gtsap",
+           "x": 240,
+           "y": 140,
+           "v": "6,5,La|6,0,Mi,#2f76a8",
+           "son": 8
+          }
+         },
+         "o": [
+          "On ikinci perdeye",
+          "Yedinci perdeye, iki nokta öteye",
+          "Üçüncü perdeye"
+         ],
+         "ex": "Kutunun evi kalın Mi telindeki kök. Mi: boş tel ve **on ikinci** perde. Şekil aynı, yer başka.",
+         "no": [
+          "",
+          "O Si minör olurdu.",
+          "O Sol minör."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "teknik",
+     "title": "Sol elin süsleri",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Beş küçük hareket",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Notayı çal, sonra başka parmağı telin üstüne **çekiç** gibi indir: pena vurmadan ikinci ses. Tabda h: 5h7.",
+         "a": {
+          "t": {
+           "k": "gttabc",
+           "x": 240,
+           "y": 130,
+           "v": "3,5 3,7",
+           "t": "5 h 7"
+          }
+         },
+         "yeni": 1,
+         "t": "Çekiçleme",
+         "i": "hammer-on"
+        },
+        {
+         "b": "Tersi: parmağı kaldırırken teli hafifçe **aşağı çek**. Tabda p: 7p5. İkisi birlikte, tek pena vuruşuyla dört nota demektir.",
+         "a": {
+          "t": {
+           "k": "gttabc",
+           "x": 240,
+           "y": 130,
+           "v": "3,7 3,5",
+           "t": "7 p 5"
+          }
+         },
+         "yeni": 1,
+         "t": "Çekme",
+         "i": "pull-off"
+        },
+        {
+         "b": "Parmağı kaldırmadan **kaydır**: ses akar. Tabda eğik çizgi: 5/7. Parmağa cam ya da metal boru takarsan perdeler ortadan kalkar: slayt gitar. Boru telin **tam çubuğun üstünde** durur, basmaz.",
+         "g": "git-slayt",
+         "t": "Kaydırma",
+         "i": "slide"
+        },
+        {
+         "b": "Teli yukarı **it**: tel gerilir, ses tizleşir, ağlar. Üç parmakla it, bilekten çevir. Hedef notayı önce duy, sonra ona **kadar** ger; yarısı falso.",
+         "a": {
+          "a": {
+           "k": "cizgi",
+           "x": 60,
+           "y": 170,
+           "x2": 200,
+           "y2": 170,
+           "c": "#c9a24a",
+           "w": 5
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 200,
+           "y": 170,
+           "x2": 280,
+           "y2": 110,
+           "c": "#c9a24a",
+           "w": 5
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 280,
+           "y": 110,
+           "x2": 420,
+           "y2": 170,
+           "c": "#c9a24a",
+           "w": 5
+          }
+         },
+         "yeni": 1,
+         "t": "Germe",
+         "i": "bend"
+        },
+        {
+         "b": "Sağ elinin kenarını köprünün **üstüne** koy: teller tok, kısa çıkar. Rock’ta “çuka çuka”, sessiz çalışmanın da yolu.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "vur": "kopru"
+          }
+         },
+         "yeni": 1,
+         "t": "Boğma",
+         "i": "palm mute"
+        }
+       ]
+      },
+      {
+       "t": "gtduy",
+       "h": "Hangisi?",
+       "tur": [
+        {
+         "b": "Bir nota, sonra ses **aktı**, durmadan yükseldi.",
+         "cal": [
+          "s:3,5,7,kay"
+         ],
+         "o": [
+          "Kaydırma",
+          "Çekiçleme",
+          "Boğma"
+         ],
+         "ex": "Arada bütün sesleri duydun: **kaydırma**.",
+         "no": [
+          "",
+          "Çekiçlemede ses birden sıçrar.",
+          "Boğmada ses kısalır."
+         ]
+        },
+        {
+         "b": "Bu kez ikinci ses **birden** geldi, pena yoktu.",
+         "cal": [
+          "s:3,5,7,cek"
+         ],
+         "o": [
+          "Çekiçleme",
+          "Kaydırma",
+          "Germe"
+         ],
+         "ex": "**Çekiçleme**: iki ayrı basamak.",
+         "no": [
+          "",
+          "Akmadı, sıçradı.",
+          "Geri inmedi."
+         ]
+        },
+        {
+         "b": "Ses yükseldi, orada kaldı, sonra **geri indi**.",
+         "cal": [
+          "s:2,8,10,ger"
+         ],
+         "o": [
+          "Germe",
+          "Kaydırma",
+          "Çekiçleme"
+         ],
+         "ex": "**Germe**: insan sesine en çok benzeyen hareket. Gitarı “ağlatan” o.",
+         "no": [
+          "",
+          "Geri inişi duydun mu?",
+          "İkinci basamak değil, bir eğri."
+         ]
+        },
+        {
+         "b": "Kısa, tok, sıra sıra.",
+         "cal": [
+          "m:6,0 6,0 5,2 6,0 6,0 5,3 6,0 5,2"
+         ],
+         "o": [
+          "Boğma",
+          "Germe",
+          "Çekiçleme"
+         ],
+         "ex": "**Boğma**: tel çalıyor ama çınlamıyor.",
+         "no": [
+          "",
+          "Ses eğilmedi.",
+          "Her notada pena vardı."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Titreşim: imza",
+       "beats": [
+        {
+         "b": "**Vibrato**: basılı parmağı hafifçe sallamak. Uzun notayı canlı tutar. Her gitarcının vibratosu **parmak izi** gibidir: kimi dar ve hızlı, kimi geniş ve ağır. Bir notadan tanınan gitarcı, bununla tanınır.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "~~~~~~~",
+           "z1": 60,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Süsün kuralı baharatınki: **az**. Her notayı geren solo, her kelimeyi bağıran konuşmacıdır. Bir cümlede bir süs; en önemli heceye.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "bir cümle, bir süs",
+           "z1": 30,
+           "c": "#4a463e"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Uygula",
+       "tur": [
+        {
+         "b": "Bir tam ses gerdin, ama **falsolu**: hedefe varmıyor.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "vardığın",
+           "d": "biraz pes",
+           "c": "#c8553d"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "hedef",
+           "d": "",
+           "c": "#5fb36a"
+          }
+         },
+         "o": [
+          "Önce hedef notayı dinlerim",
+          "Daha hızlı ve sert gererim",
+          "Teli gevşetirim"
+         ],
+         "ex": "7’yi gerip 9’un sesine çıkacaksan önce **9’a bas**, kulağına koy. Germek kas değil, kulak işidir.",
+         "no": [
+          "",
+          "Hızlı falso, yine falso.",
+          "O zaman bütün gitar bozulur."
+         ]
+        },
+        {
+         "b": "Çekiçleme sesin **çok cılız**.",
+         "a": {
+          "p": {
+           "k": "gtparmak",
+           "x": 240,
+           "y": 130,
+           "yer": 0.1
+          }
+         },
+         "o": [
+          "Hızla ve dik inerim",
+          "Daha çok bastırırım",
+          "Penayı sert vururum"
+         ],
+         "ex": "Güç değil **hız**: çekiç küçük ama çabuktur.",
+         "no": [
+          "",
+          "Yavaş basmak telin titreşimini söndürür.",
+          "İkinci ses penadan değil, parmaktan gelecek."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Bölüm 5: Gitarcı olmak",
+   "desc": "Elektro, ustalar, bakım, çalışma düzeni, sahne.",
+   "lessons": [
+    {
+     "id": "elektro",
+     "title": "Fişe takınca",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Mıknatıslı kulak",
+       "beats": [
+        {
+         "b": "**Manyetik**: çevresine binlerce tur bakır sarılmış mıknatıslar. Üstünde titreyen **çelik** tel, telde küçük bir akım doğurur. Köprüye yakın olan parlak, sapa yakın olan yuvarlak duyulur. Naylon telle çalışmaz.",
+         "g": "git-manyetik"
+        },
+        {
+         "b": "O cılız akımı **amfi** büyütür. Tarihteki en güzel kaza: amfiyi fazla açınca ses **bozuldu**, tırnaklandı, uzadı. 1950’lerde bazıları hoparlörünü jiletle yardı. Bozuk ses bir türün adı oldu.",
+         "g": "git-amfi"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Ayağının altındaki kutular",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Dalganın tepesini **keser**: ses kalınlaşır, uzar. Bozuk sesle dolu akor çamurlaşır; o yüzden iki telli güç akoru kullanılır.",
+         "a": {
+          "a": {
+           "k": "eldalga",
+           "x": 130,
+           "y": 130,
+           "s": 0.7,
+           "tip": "ac",
+           "t": "temiz"
+          },
+          "b": {
+           "k": "eldalga",
+           "x": 355,
+           "y": 130,
+           "s": 0.7,
+           "tip": "ac",
+           "kes": 4,
+           "c": "#c8553d",
+           "t": "tepesi kesik"
+          }
+         },
+         "yeni": 1,
+         "t": "Sürüş (overdrive, distortion)",
+         "i": "tırnaklı ses"
+        },
+        {
+         "b": "Çaldığını saniyenin yarısı sonra **geri söyler**. Tek gitar iki kişi olur. Süreyi şarkının hızına ayarla, yoksa kavga eder.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "la  la  la",
+           "z1": 44,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1,
+         "t": "Yankı (delay)",
+         "i": "geri söyleyen"
+        },
+        {
+         "b": "Banyoda söylüyormuşsun gibi: ses bir **mekâna** yerleşir. En sessiz ama en çok kullanılan efekt.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "((( ♪ )))",
+           "z1": 50,
+           "c": "#2f5a8a"
+          }
+         },
+         "yeni": 1,
+         "t": "Oda (reverb)",
+         "i": "mekân"
+        },
+        {
+         "b": "Ayağınla sallanan pedal: sesin parlaklığını açıp kapar; gitar **konuşur**.",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "git-pedal",
+           "w": 300,
+           "cer": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Vah",
+         "i": "vah vah"
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Sıra önemli",
+       "b": "Gitardan amfiye kutular bu sırayla dizilir. Şunlar **başa** mı, **sona** mı?",
+       "bins": [
+        {
+         "k": "b",
+         "n": "Başa"
+        },
+        {
+         "k": "s",
+         "n": "Sona"
+        }
+       ],
+       "items": [
+        {
+         "i": "🎚️",
+         "t": "Akort aleti",
+         "a": "b",
+         "ex": "Temiz sinyal ister. Üstelik basınca gitarı **susturur**: şarkı arasında sessiz akort.",
+         "no": "Hangisi temiz ses ister?"
+        },
+        {
+         "i": "🔥",
+         "t": "Sürüş",
+         "a": "b",
+         "ex": "Yankıdan **önce**: önce sesi kur, sonra çoğalt.",
+         "no": "Yankıyı bozarsan ne olur?"
+        },
+        {
+         "i": "🏔️",
+         "t": "Oda (reverb)",
+         "a": "s",
+         "ex": "Oda en dıştadır: hiç kimse odayı **bozmaz**.",
+         "no": "Gerçekte ses en son nerede çınlar?"
+        },
+        {
+         "i": "🗣️",
+         "t": "Yankı (delay)",
+         "a": "s",
+         "ex": "Odadan hemen önce. Sürüşün önüne koyarsan yankılar **çamura** döner.",
+         "no": "Yankıların temiz mi olsun?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kablo takılı",
+       "tur": [
+        {
+         "b": "Evde çalarken harika duyulan ses, provada davulun yanında **kayboldu**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "evde orta sesler",
+           "d": "az",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "provada gereken",
+           "d": "çok",
+           "c": "#e0a030"
+          }
+         },
+         "o": [
+          "Orta sesleri açarım",
+          "Bozukluğu sonuna açarım",
+          "Bası açarım"
+         ],
+         "ex": "Gitarın evi **orta** seslerdir. Tek başına güzel duyulan “oyuk” ses, grupta bas ile zilin arasında ezilir.",
+         "no": [
+          "",
+          "Daha çok bozuk, daha az net.",
+          "O bölge basçının."
+         ]
+        },
+        {
+         "b": "Amfiden sürekli **vızıltı** geliyor; tellere **dokununca** azalıyor.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "elektro",
+           "vur": "delik"
+          }
+         },
+         "o": [
+          "Çoğu kez olağan bir şey",
+          "Gitar elektrik kaçırıyor, atarım",
+          "Hoparlör patlak"
+         ],
+         "ex": "Tek bobin, çevredeki elektriği de **duyar**. Çift bobinliler (humbucker) bunu birbirine karşı sarılıp susturur. Dokununca **karıncalanıyorsan** ise dur: prizin toprağına baktır.",
+         "no": [
+          "",
+          "Karıncalanma yoksa tehlike yok.",
+          "Patlak hoparlör cızırdar, vızıldamaz."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "usta",
+     "title": "Altı telin yolculuğu",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Uddan sahneye",
+       "bicim": "zaman",
+       "beats": [
+        {
+         "b": "Kısa saplı, perdesiz, yarım armut gövdeli. Araplarla 8. yüzyılda **Endülüs’e** girdi. “Lavta” ve İngilizce “lute” sözcükleri **el-ud**’dan gelir.",
+         "g": "git-ud",
+         "t": "Ud"
+        },
+        {
+         "b": "1500’ler İspanya’sı. **Vihuela**: gitar gibi yassı, uda benzer akortlu. Gitar o sırada dört çift telli, sokak çalgısıydı; soylular vihuelayı severdi. Sokak kazandı.",
+         "g": "git-vihuela",
+         "t": "1500’ler"
+        },
+        {
+         "b": "Marangoz **Antonio de Torres** gövdeyi büyüttü, kapağı inceltti. Sesi kapağın verdiğini göstermek için yanları **mukavvadan** bir gitar yaptı: güzel çalıyordu. Bugünkü klasik gitar onun kalıbı.",
+         "g": "git-torres",
+         "t": "1850’ler"
+        },
+        {
+         "b": "Paris. 18 yaşında karavanı yandı, sol elinin iki parmağı **kullanılmaz** oldu. Doktorlar gitarı bırak dedi. İki parmakla sololarını yeniden kurdu ve Avrupa cazını yarattı: **Django Reinhardt**.",
+         "g": "git-django",
+         "t": "1930’lar"
+        },
+        {
+         "b": "Kilisede ilahi söyleyen bir kadın, elinde elektro gitar, 1945’te listelere girdi. **Sister Rosetta Tharpe**: Elvis de, Chuck Berry de onu dinleyerek büyüdü. Rock’n’roll’un ninesi.",
+         "g": "git-tharpe",
+         "t": "1945"
+        },
+        {
+         "b": "**Jimi Hendrix**, solak; sağlak gitarı **ters çevirip** çaldı. Nota okumazdı. Ünlü olduğu yalnız **dört yıl** sürdü; gitarcılar o dört yılı hâlâ çözmeye çalışıyor.",
+         "g": "git-hendrix",
+         "t": "1967"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Bizim taraf",
+       "beats": [
+        {
+         "b": "**Anadolu rock**: 1960’larda Altın Mikrofon yarışması “türküyü Batı çalgısıyla çal” dedi. Cem Karaca, Moğollar, Erkin Koray, Selda. **Barış Manço** bağlamayla elektro gitarı aynı sahneye koydu. Bugün dünya DJ’leri o plakları arıyor.",
+         "g": "git-manco"
+        },
+        {
+         "b": "**Erkan Oğur**, 1976: gitarın perdelerini söktü. Türkülerin perdeler arasındaki seslerini **perdesiz** klasik gitarla çaldı; çalgıyı dünyaya tanıtanlardan oldu. Bu fotoğrafta elinde kopuz.",
+         "g": "git-ogur"
+        }
+       ]
+      },
+      {
+       "t": "gttab",
+       "h": "Bir riff yaz tarihe",
+       "tur": [
+        {
+         "b": "Dört notayla akılda kalan bir **riff** (dönen kısa ezgi). Bunu ben uydurdum; ünlü olması senin elinde.",
+         "tab": "6,0 6,3 5,0,2 6,0 6,3 5,1 5,0,2 6,0 6,3 5,0 6,3 6,0,2",
+         "bpm": 150,
+         "son": 5,
+         "ex": "Riff’in sırrı **tekrar** ve boşluk. Telefonuna kaydet: kendi dört notanı bul, bir hafta boyunca değiştirme."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hikâyeden pay",
+       "tur": [
+        {
+         "b": "Django iki parmakla, Hendrix ters gitarla, Oğur perdesiz. **Ortak** olan ne?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 100,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "2 parmak",
+           "c": "#fff1cc",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 110,
+           "h": 70,
+           "t": "ters",
+           "c": "#dfe6f2",
+           "z1": 18
+          },
+          "c": {
+           "k": "kutu",
+           "x": 385,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "perdesiz",
+           "c": "#dcefdf",
+           "z1": 18
+          }
+         },
+         "o": [
+          "Engelden kendi seslerini kurdular",
+          "Hepsi konservatuvarlıydı",
+          "Hepsi çok pahalı gitarlar kullandı"
+         ],
+         "ex": "“Benim parmaklarım kısa” diyorsan: kısa parmakla **senin** sesin çıkacak.",
+         "no": [
+          "",
+          "Hiçbiri değildi, Oğur dışında.",
+          "Django’nunki ödünçtü."
+         ]
+        },
+        {
+         "b": "Bir plakta “gitar” sesi var ama perdeler arasında **kayıyor**, bağlama gibi. Hangi ihtimaller?",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 140,
+           "n": "git-slayt",
+           "w": 260,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Slayt, germe ya da perdesiz gitar",
+          "Yanlış akort",
+          "Kayıt eskimiş, plak yavaş dönüyor"
+         ],
+         "ex": "Üçü de aynı kapıyı açar: **iki basamağın arasını**. Batı piyanosunda olmayan odaları.",
+         "no": [
+          "",
+          "Bütün şarkı boyunca aynı yere kaymazdı.",
+          "Diğer çalgılar temiz."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bakim",
+     "title": "Tel değiştirmek ve bakım",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "isle",
+       "h": "Telleri değiştir",
+       "b": "Çelik telli akustik gitar. Yeni takım, tel sarma kolu, kargaburnu. **Sırayla**.",
+       "a": {
+        "g": {
+         "k": "gtgitar",
+         "x": 240,
+         "y": 140,
+         "tip": "akustik",
+         "vur": "tel"
+        },
+        "y": {
+         "k": "yazi",
+         "x": 240,
+         "y": 250,
+         "t": "eski, kararmış teller",
+         "z1": 18,
+         "c": "#4a463e"
+        }
+       },
+       "is": [
+        {
+         "t": "Teli burgudan iyice gevşet",
+         "ok": "Tel yumuşadı. Gergin teli kesmek **kamçıdır**: gözüne gelir, sap da birden boşalır.",
+         "a": {
+          "y": {
+           "t": "gevşek"
+          }
+         }
+        },
+        {
+         "t": "Köprüdeki pimi çıkar, teli al",
+         "er": "Gergin telin pimi çıkmaz; zorlarsan kırılır.",
+         "ok": "Kargaburnuyla dik çektin, pim çıktı.",
+         "a": {
+          "g": {
+           "vur": "kopru"
+          },
+          "y": {
+           "t": "pim çıktı"
+          }
+         }
+        },
+        {
+         "t": "Sapı kuru bezle sil",
+         "er": "Eski tel üstündeyken perdelerin arası temizlenmez.",
+         "ok": "Yılda bir iki kez koyu ağaç sapa **bir damla** limon yağı da sürülür. Verniklilere değil.",
+         "a": {
+          "g": {
+           "vur": "sap"
+          },
+          "y": {
+           "t": "temiz sap"
+          }
+         }
+        },
+        {
+         "t": "Yeni telin halkasını deliğe koy, pimi bastır, teli yukarı çek",
+         "er": "Önce eskisi çıkmalı, sap silinmeli.",
+         "ok": "Halka kapağın altına **dayandı**. Çekmezsen gererken pim fırlar.",
+         "a": {
+          "g": {
+           "vur": "kopru"
+          },
+          "y": {
+           "t": "pim oturdu"
+          }
+         }
+        },
+        {
+         "t": "Burguda iki üç tur bırak, sar",
+         "er": "Köprü tarafı tutmadan burguyu çevirirsen boşa döner.",
+         "ok": "Az tur kayar, çok tur esner: **iki üç** tur, aşağı doğru.",
+         "a": {
+          "g": {
+           "vur": "burgu"
+          },
+          "y": {
+           "t": "2–3 tur"
+          }
+         }
+        },
+        {
+         "t": "Akort et, çekiştir, yeniden akort et",
+         "er": "Tel sarılmadan akort tutmaz.",
+         "ok": "Üçüncü turda oturdu. Fazla uçları **kes**: açıkta kalan uç parmak deler.",
+         "a": {
+          "g": {
+           "vur": "tel"
+          },
+          "y": {
+           "t": "yeni ses!"
+          }
+         }
+        }
+       ],
+       "ex": "Naylon telde köprüde pim yok, **düğüm** var: fotoğraf çekip aynısını at. Çelik teli klasik gitara asla takma: çekişi köprüyü söker."
+      },
+      {
+       "t": "anlat",
+       "h": "Ağaç nefes alır",
+       "beats": [
+        {
+         "b": "Gitarın düşmanı **kuruluk**: kışın kalorifer yanında kapak çatlar, perdelerin ucu elini tırmalar. En iyisi %45–55 nem. Kılıfında dursun; petekten, güneşli camdan, araba bagajından uzak.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "%20",
+           "d": "çatlar",
+           "c": "#c8553d"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 130,
+           "w": 70,
+           "t": "%50",
+           "d": "mutlu",
+           "c": "#5fb36a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "%80",
+           "d": "şişer",
+           "c": "#4d8fb0"
+          }
+         }
+        },
+        {
+         "b": "Sarımlı kalın teller kirle **ağırlaşır**, ses matlaşır. Çaldıktan sonra kuru bezle bir kez sil: teller iki kat uzun yaşar. Haftada her gün çalan iki üç ayda bir, az çalan altı ayda bir değiştirir.",
+         "g": "git-tel"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Atölyede",
+       "tur": [
+        {
+         "b": "Yazın bütün gün **arabada** kaldı. Akşam köprünün arkası hafifçe kabarmış.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "vur": "kopru"
+          }
+         },
+         "o": [
+          "Gevşetir, ustaya götürürüm",
+          "Üstüne ağırlık koyarım",
+          "Çalmaya devam ederim, kendi iner"
+         ],
+         "ex": "70 dereceye çıkan bagajda **tutkal** yumuşar. Telleri gevşetmek yükü alır; usta yeniden yapıştırır.",
+         "no": [
+          "",
+          "Ağırlık kapağı da çökertir.",
+          "Bir gece fırlayabilir."
+         ]
+        },
+        {
+         "b": "Teller yıldan yıla **yükseldi**, basmak zorlaştı. Bir arkadaş “sapın içindeki demiri çevir” dedi.",
+         "a": {
+          "g": {
+           "k": "gtgitar",
+           "x": 240,
+           "y": 140,
+           "tip": "akustik",
+           "vur": "sap"
+          }
+         },
+         "o": [
+          "Ustaya götürürüm",
+          "Kendim çeviririm, tam tur",
+          "İnce tel takarım, geçer"
+         ],
+         "ex": "**Sap demiri** (truss rod) sapın eğrisini ayarlar. Fazlası sapı kırar. Bak, öğren; ilkini ustanın yanında yap.",
+         "no": [
+          "",
+          "Bir tur, bir gitar.",
+          "Biraz rahatlatır, eğriyi düzeltmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "calis",
+     "title": "Günde on beş dakika",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Az, sık, amaçlı",
+       "beats": [
+        {
+         "b": "Haftada bir üç saat değil, **her gün on beş dakika**. Beyin öğrendiğini uykuda yerleştirir: yedi gece, bir geceden iyidir. Gitarı kılıfta değil **sehpada**, gözünün önünde tut: en büyük engel fermuardır.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "haftada 1 × 105 dk",
+           "d": "1 gece",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "7 × 15 dk",
+           "d": "7 gece",
+           "c": "#5fb36a"
+          }
+         }
+        },
+        {
+         "b": "Dağılım: 1 dk akort, 3 dk örümcek, 5 dk **tek** zor yer, 5 dk şarkı, 1 dk serbest. “Tek zor yer” bölümü seni ilerletir; “şarkı” bölümü seni **ertesi güne** getirir. İkisinden de vazgeçme.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 70,
+           "y": 220,
+           "h": 20,
+           "w": 54,
+           "t": "akort",
+           "d": "1",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 160,
+           "y": 220,
+           "h": 60,
+           "w": 54,
+           "t": "ısınma",
+           "d": "3",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 250,
+           "y": 220,
+           "h": 120,
+           "w": 54,
+           "t": "zor yer",
+           "d": "5",
+           "c": "#c8553d"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 340,
+           "y": 220,
+           "h": 120,
+           "w": 54,
+           "t": "şarkı",
+           "d": "5",
+           "c": "#5fb36a"
+          },
+          "e": {
+           "k": "cubuk",
+           "x": 430,
+           "y": 220,
+           "h": 20,
+           "w": 54,
+           "t": "serbest",
+           "d": "1",
+           "c": "#8a9aba"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Üçüncü ay",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Pazar akşamı",
+         "b": "İki haftadır **ilerlemiyorsun** gibi. Aynı üç şarkı, aynı takılmalar. Kılıfın fermuarı kapalı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e9e3d8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b3a184"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 240,
+           "s": 1.25,
+           "c": "#4a6a8a",
+           "yuz": "uzgun",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 340,
+           "y": 160,
+           "w": 110,
+           "h": 130,
+           "t": "kılıf",
+           "c": "#33353d",
+           "z1": 20,
+           "tc": "#fff"
+          }
+         },
+         "o": [
+          [
+           "İlk haftadan kalan kaydı dinlerim",
+           "“Bu **ben** miydim?” Duramadan gülümsedin. İlerleme aynada değil, kayıtta görünür."
+          ],
+          [
+           "Yeni gitar bakarım",
+           "İlanlarda iki saat geçti. Gitar değişse de **sağ elin** aynı kalacak."
+          ]
+         ]
+        },
+        {
+         "z": "Doğum günü masası",
+         "b": "Arkadaşın gitarı uzattı: “Çalsana!” Üç şarkı biliyorsun, ellerin **titriyor**.",
+         "a": {
+          "b": null,
+          "k": {
+           "k": "kalabalik",
+           "x": 340,
+           "y": 240,
+           "n": 5,
+           "w": 26
+          }
+         },
+         "o": [
+          [
+           "En kolayını, yavaş, iki kıta çalarım",
+           "Kimse Am’deki cızırtıyı duymadı. İkinci nakaratta **söylediler**. O gece yarım yıllık çalışmaya bedel.",
+           "son",
+           "İlk konser"
+          ],
+          [
+           "“Daha hazır değilim”",
+           "Bir yıl sonra da öyle hissedeceksin. Hazır olmak, **çalarak** olur.",
+           "son",
+           "Gelecek sefer"
+          ]
+         ]
+        }
+       ],
+       "ex": "Titreyen ele çare: ilk şarkı, **uykunda** çalabildiğin olsun. Ve yavaş başla; heyecan zaten hızlandıracak."
+      },
+      {
+       "t": "anlat",
+       "h": "Yolun haritası",
+       "beats": [
+        {
+         "b": "**Üç ay**: altı akor, iki ritim, beş şarkı. **Altı ay**: bare, kapo, arpej. **Bir yıl**: pentatonik, bir grupla prova. Bu yalnız bir ortalama; on dört yaşındaki komşunla **yarışma**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 110,
+           "y": 220,
+           "h": 60,
+           "w": 70,
+           "t": "3 ay",
+           "d": "5 şarkı",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 115,
+           "w": 70,
+           "t": "6 ay",
+           "d": "bare",
+           "c": "#8a9aba"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 370,
+           "y": 220,
+           "h": 170,
+           "w": 70,
+           "t": "1 yıl",
+           "d": "grup",
+           "c": "#5fb36a"
+          }
+         }
+        },
+        {
+         "b": "Öğretmen şart mı? Değil; ama **ilk ay** iki üç ders, yanlış duruşu yıllarca taşımaktan kurtarır. Sonra kendi başına gidersin, takılınca bir ders daha.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 300,
+           "h": 80,
+           "t": "ilk ay: 2–3 ders",
+           "c": "#fff1cc",
+           "z1": 28
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Plan yap",
+       "tur": [
+        {
+         "b": "Yalnız **on dakikan** var, dört işten birini seçeceksin. Yarın akşam Am–F geçişli bir şarkı çalacaksın.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "10 dakika",
+           "z1": 44,
+           "c": "#b85a00"
+          }
+         },
+         "o": [
+          "Am–F geçişini döndürürüm",
+          "Bütün şarkıyı üç kez çalarım",
+          "Yeni bir şarkıya başlarım"
+         ],
+         "ex": "On dakika = yüz elli geçiş. Şarkının **%5’ini** çalıştın ama takılan %5’ini.",
+         "no": [
+          "",
+          "Geçişi on iki kez denemiş olursun.",
+          "Yarın iki yarım şarkın olur."
+         ]
+        },
+        {
+         "b": "Metronomda 80’de kusursuz çalıyorsun, 90’da **dağılıyor**.",
+         "a": {
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 130,
+           "w": 70,
+           "t": "80",
+           "d": "temiz",
+           "c": "#5fb36a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "90",
+           "d": "dağınık",
+           "c": "#c8553d"
+          }
+         },
+         "o": [
+          "Üçer üçer çıkarım",
+          "90’da ısrar ederim",
+          "80’de kalırım, yeter"
+         ],
+         "ex": "El **küçük** adımı fark etmez. Bir de hile: 100’ü dene, dağıl, sonra 90’a dön; yavaş gelecek.",
+         "no": [
+          "",
+          "Dağınıklığı ezberlersin.",
+          "Dinleyen de sıkılır, sen de."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinav",
+     "title": "Sahne sırası sende",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "gtakort",
+       "h": "Resme bakmadan",
+       "tur": [
+        {
+         "ad": "La minör (Am)",
+         "sekil": "x02210",
+         "par": "002310",
+         "b": "Yalnız adını veriyorum. Kalın Mi **susar**.",
+         "ex": "İlk haftadan."
+        },
+        {
+         "ad": "Sol majör (G)",
+         "sekil": "320003",
+         "par": "210003",
+         "b": "Sıradaki. Altı tel de çalınır.",
+         "ex": "Üç köşe."
+        },
+        {
+         "ad": "Re majör (D)",
+         "sekil": "xx0232",
+         "par": "000132",
+         "b": "Son. Yalnız dört ince tel.",
+         "ex": "Üçgen."
+        }
+       ]
+      },
+      {
+       "t": "gtduy",
+       "h": "Kulak sınavı",
+       "tur": [
+        {
+         "b": "Dört akor. Sonunda ne oldu?",
+         "cal": [
+          "a:x32010",
+          "a:133211",
+          "a:320003",
+          "a:x32010"
+         ],
+         "o": [
+          "Eve döndü",
+          "Asılı kaldı",
+          "Gölgeye döndü"
+         ],
+         "ex": "C – F – G – **C**. 1-4-5-1: gerilimden eve.",
+         "no": [
+          "",
+          "Son akor ilkiyle aynıydı.",
+          "Son akor majördü."
+         ]
+        },
+        {
+         "b": "Akor tel tel çalınıyor. Hangisi **sustu**?",
+         "cal": [
+          "h:x3z010"
+         ],
+         "o": [
+          "Re teli",
+          "La teli",
+          "Hepsi temiz"
+         ],
+         "ex": "Orta parmak yatık kalmış: **Re** sustu. Do majörde en sık olan budur.",
+         "no": [
+          "",
+          "İlk duyduğun La teliydi ve temizdi.",
+          "İkinci ses “tık” dedi."
+         ]
+        },
+        {
+         "b": "Son: hangi süs?",
+         "cal": [
+          "s:1,5,8,ger"
+         ],
+         "o": [
+          "Germe",
+          "Boğma",
+          "Çekiçleme"
+         ],
+         "ex": "**Germe**, hem de bir buçuk ses.",
+         "no": [
+          "",
+          "Çınladı.",
+          "Akarak yükseldi."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "gtvurus",
+       "h": "Evrensel desen, gerçek hızda",
+       "tur": [
+        {
+         "b": "Deseni artık biliyorsun. Bu kez **75**. İstersen hızı düşür.",
+         "kal": "D-DU-UDU",
+         "bpm": 75,
+         "akor": "320003",
+         "ex": "Buna dört akor ekle: işte konser."
+        }
+       ]
+      },
+      {
+       "t": "gtsarki",
+       "h": "Son şarkı",
+       "b": "**Em – C – G – D**. Eşliği başlat, “Gitar sende”ye bas, kendi gitarınla ya da mırıldanarak bitir. Bu, senin sahnen.",
+       "bpm": 84,
+       "kal": "D-DU-UDU",
+       "soz": "Takılırsan durma: bir sonraki akorda **yetiş**.",
+       "akor": [
+        [
+         "Em",
+         "022000",
+         4,
+         "023000"
+        ],
+        [
+         "C",
+         "x32010",
+         4,
+         "032010"
+        ],
+        [
+         "G",
+         "320003",
+         4,
+         "210003"
+        ],
+        [
+         "D",
+         "xx0232",
+         4,
+         "000132"
+        ]
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Doğru mu, efsane mi?",
+       "b": "Altı cümle.",
+       "bins": [
+        {
+         "k": "d",
+         "n": "Doğru"
+        },
+        {
+         "k": "e",
+         "n": "Efsane"
+        }
+       ],
+       "items": [
+        {
+         "i": "👐",
+         "t": "Kısa parmakla gitar çalınmaz",
+         "a": "e",
+         "ex": "Django iki parmakla çaldı. Gereken **açı**, uzunluk değil.",
+         "no": "Kim iki parmakla çalıyordu?"
+        },
+        {
+         "i": "🎼",
+         "t": "Nota bilmeden iyi gitarcı olunur",
+         "a": "d",
+         "ex": "Tab, akor resmi ve kulak yeter. Nota bilmek ise kapı **açar**.",
+         "no": "Hendrix okuyor muydu?"
+        },
+        {
+         "i": "📅",
+         "t": "Haftada bir uzun çalışmak, her gün kısa çalışmaya denktir",
+         "a": "e",
+         "ex": "Uyku öğretir: yedi gece.",
+         "no": "Beyin ne zaman yerleştirir?"
+        },
+        {
+         "i": "🔧",
+         "t": "Yeni tel takılınca akort çabuk bozulur",
+         "a": "d",
+         "ex": "Esniyor. Çekiştir, akort et, tekrar.",
+         "no": "İki günlük teli hatırla."
+        },
+        {
+         "i": "🎸",
+         "t": "Kapo kullanmak acemiliktir",
+         "a": "e",
+         "ex": "Şarkıyı sese uydurur, gitara yeni **renk** verir.",
+         "no": "İki gitar aynı akoru nasıl farklı çaldı?"
+        },
+        {
+         "i": "😖",
+         "t": "Bilek ağrısı normaldir, alışılır",
+         "a": "e",
+         "ex": "Parmak ucu sızlar; bilek **ağrımaz**. Dur, duruşu düzelt.",
+         "no": "Hangi ağrı normaldi?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
