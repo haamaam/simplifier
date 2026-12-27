@@ -75,6 +75,13 @@ Biçim konudan çıkar; art arda iki ders aynı biçimde başlamaz.
 - Yer ve yön: `isgez`, `iskoy`, `isyol` (kursta `harita` ve `yerler` gerekir).
 - İşlem, alet: yaptırılır (`isle`, kendi modülü).
 
+## Harita ve derinleştirme (27 Aralık 2026)
+- **Soğuk Savaş** 7 → 20 ders; **Osmanlı'nın son yüzyılı** yeni, 19 ders. İkisi de siyasi harita kullanır.
+- Hazır harita verileri `courses/uret/veri/`: `turkiye` (iller), `dunya` (bugünkü ülkeler), `dunya2` (iki Almanya, iki Vietnam), `eski` (eski sınırlar için parçalar; `eski_veri.py`). Araçlar `osmanli_ortak.py` içinde: `harita(bolge)`, `yerkur`, `M`, `ZZ`, `gez`, `ilk`.
+- Bir yılın devletleri `bolge` ile (parça listesi), tek sayfalık renk `boya='KOD:#renk …'` ile, ok ve cephe `oklar`, `cizgi` ile, renk açıklaması `lej` ya da `lejek` ile yazılır.
+- `ghcephe`: zaman kaydırıcılı cephe haritası. `$TEMP/geo/cep.py` bütün karelerini tek resimde gösterir; cephe her zaman böyle gözle denetlenir.
+- Uzun dosya (kurs metni) Windows kabuğundan geçmez, Write aracıyla yazılır.
+
 ## Yeni kurs yazma akışı
 1. `docs/karne/<id>.md` ve kursun JSON'u okunur; iyi alıştırmalar `courses/uret/<id>.eski.json` içine alınır.
 2. Görseller: Wikimedia kategorilerinden (arama servisi yavaş), curl ile; lisans ve kaynak `kaynak.json` içinde. Görselin ne olduğu gözle doğrulanır (22 Ara'da iki görsel sanılandan başka çıktı).
