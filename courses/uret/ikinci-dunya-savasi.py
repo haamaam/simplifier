@@ -1,0 +1,12 @@
+from ikd2 import *
+ID='ikinci-dunya-savasi'
+if not os.path.exists(f'{KOK}/{ID}.json'):
+  open(f'{KOK}/{ID}.json','w',encoding='utf-8').write(json.dumps(dict(id=ID,title='İkinci Dünya Savaşı',sub='',cat='kultur',icon='🌍',theme='lacivert',hero='ikds',flag=True,review=[],units=[]),ensure_ascii=False))
+yaz(ID,[
+ ('Bölüm 1: Savaşın ilk yılı','Münih’ten Londra’nın gökyüzüne.',[yol,eylul,fransa,britanya]),
+ ('Bölüm 2: Savaş dünyaya yayılıyor','Moskova önü, şifre köşkü, Pasifik ve çöl.',[barbarossa,enigma,pasifik,midway,afrika,stalingrad]),
+ ('Bölüm 3: Cephenin arkası','Soykırım, bombalanan şehirler ve Türkiye.',[soykirim,geri,turkiye]),
+ ('Bölüm 4: Geri dönüş','Normandiya’dan Berlin’e, adadan adaya.',[dgunu,dogudan,adalar,atom]),
+ ('Bölüm 5: Geriye kalan','Yeni sınırlar, yeni bilim, eski efsaneler.',[yalta,bilim,sayilar,sinav])],harita=H,yerler=Y,pas=json.load(open(f'{KOK}/uret/veri/pasifik.json')),
+ sub='Münih’teki masadan Hiroşima’ya altı yıl. 1940’ta radar masasının başına otur, Enigma’nın kusurunu kullan, zırhı doğru yere koy, çıkarma gününü seç, Pasifik’te adadan adaya atla.',
+ review=[dict(k='Münih, Eylül 1938',v='Südet bölgesi Almanya’ya verildi; Çekoslovakya masada yoktu.'),dict(k='23 Ağustos 1939',v='Hitler–Stalin anlaşması ve Doğu Avrupa’yı bölen gizli ek.'),dict(k='1 Eylül 1939',v='Almanya Polonya’ya saldırdı; savaş başladı.'),dict(k='Dunkirk',v='338 bin asker denizden kurtarıldı, silahlar kumsalda kaldı.'),dict(k='Radar masası',v='Radar, gözcü ve telefon: haber dört dakikada pilota ulaşıyordu.'),dict(k='Barbarossa',v='22 Haziran 1941: Almanya’nın Sovyetler Birliği’ne saldırısı.'),dict(k='Enigma’nın kusuru',v='Bir harf asla kendisine dönüşmez; tahmin edilen kelimenin yeri böyle bulunur.'),dict(k='Midway, Haziran 1942',v='Dört Japon uçak gemisi battı; “AF’de su yok” mesajı hedefi ele verdi.'),dict(k='Stalingrad',v='Kıskaç, zayıf Rumen kanatlarını yardı; yaklaşık 300 bin kişi kuşatıldı.'),dict(k='Holokost',v='Altı milyon Yahudi öldürüldü: Avrupa’daki her üç Yahudi’den ikisi.'),dict(k='Hayatta kalan yanılgısı',v='Abraham Wald: dönmeyen uçaklar listede yoktu; zırh deliksiz yerlere gider.'),dict(k='6 Haziran 1944',v='Normandiya çıkarması. Dolunay, alçak su ve sakin hava aynı güne denk gelmeliydi.'),dict(k='Türkiye 1939–45',v='Savaşa girmedi; ekmek karnesi, krom, Varlık Vergisi. 23 Şubat 1945’te savaş ilanı.'),dict(k='2 Eylül 1945',v='Japonya’nın teslimi, Missouri zırhlısı.')])
