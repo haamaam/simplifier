@@ -1,4 +1,5 @@
 from kur import *
+import elektronik_ek as EK
 K='#b5302a';Y='#2f7d43';OR='#b85a00';M='#2f6fa3'
 ID='elektronik-dj'
 if not os.path.exists(f'{KOK}/{ID}.json'):
@@ -139,6 +140,7 @@ basla=D('basla','Kendi odandan başla',8,
    o=[['Hakları gözeten bir platforma koyar, liste yazarım','Bir yapımcı adını listede görüp teşekkür etti, yeni parçasını yolladı.','son','Çevre'],['“Hepsi benim” diye koyarım','Kayıt iki günde kaldırıldı. Küçük çevrede adın böyle duyuldu.','son','Kısa yol']])),
  S('Prova odası 94 desibel: güvenli süre bir saat. 6 desibel kesen ucuz bir tıpa taktın. Süren ne olur?',['Dört saat','İki saat','Altı saat'],'6 desibel, iki kere üç eder. Süre iki kez ikiye katlanır: 1 saat, 2 saat, **4 saat**.'))
 
-yaz(ID,[('Bölüm 1: Ses ve ritim','Dalga, filtre, on altı kutu, üç şehir.',[ses,adim,dogus]),('Bölüm 2: Kabin','Hızı eşle, cümleyi bekle, bası değiştir.',[esle,gecis,pist]),('Bölüm 3: Başla','Ekipman, kulak, ilk kayıt.',[basla])],
- sub='Bir sesi sıfırdan kur, on altı kutuya bir house kalıbı diz, iki plağı kulakla aynı vuruşa oturt, canlı bir geçiş yap ve beş saatlik geceyi planla. Kulaklık önerilir.',
- review=[dict(k='Sinüs, testere, kare',v='Yuvarlak ve derin; dolu ve vızıltılı; içi boş.'),dict(k='Filtre açılınca',v='Tizler gelir, ses yaklaşıyormuş gibi olur.'),dict(k='Four on the floor',v='Her vuruşta bas davul: 1, 5, 9 ve 13. kutular.'),dict(k='Break',v='Şarkının yalnız davul kalan yeri. Hip-hop onu uzatarak doğdu.'),dict(k='House adını nereden aldı?',v='Chicago’daki Warehouse kulübünden.'),dict(k='Fark zamanla artıyorsa',v='Hızlar farklı. Aralık sabitse yalnız faz kaymış.'),dict(k='Bir cümle',v='8 ölçü, 32 vuruş. Yeni parça ilk vuruşta girer.'),dict(k='Bas değiş tokuşu',v='Yeni parça bası kapalı girer; cümle başında baslar aynı anda değişir.'),dict(k='100 dB’de güvenli süre',v='15 dakika. Her 3 dB’de yarıya iner.')])
+yaz(ID,[('Bölüm 1: Ses ve ritim','Dalga, filtre, on altı kutu.',[ses,EK.kokler,adim,dogus]),('Bölüm 2: Üretmek','Bas, dilim, miks, düzen.',[EK.bas,EK.ornek,EK.miks,EK.duzen]),('Bölüm 3: Kabin','Hızı eşle, cümleyi bekle, numaranı seç, kabloyu tanı.',[esle,gecis,EK.dub,EK.kablo,pist]),
+ ('Bölüm 4: Kendi işin','Türkiye’nin devreleri, ilk kayıt, ilk parça.',[EK.turkiye,basla,EK.parca,EK.sinav])],
+ sub='Bir sesi sıfırdan kur, on altı kutuya bir house kalıbı diz, iki plağı kulakla aynı vuruşa oturt, canlı bir geçiş yap ve beş saatlik geceyi planla. Bas yaz, karışmış bir davul kaydını onar, miks yap, ilk parçanın iskeletini kur. Kulaklık önerilir.',
+ review=EK.REV+[dict(k='Sinüs, testere, kare',v='Yuvarlak ve derin; dolu ve vızıltılı; içi boş.'),dict(k='Filtre açılınca',v='Tizler gelir, ses yaklaşıyormuş gibi olur.'),dict(k='Four on the floor',v='Her vuruşta bas davul: 1, 5, 9 ve 13. kutular.'),dict(k='Break',v='Şarkının yalnız davul kalan yeri. Hip-hop onu uzatarak doğdu.'),dict(k='House adını nereden aldı?',v='Chicago’daki Warehouse kulübünden.'),dict(k='Fark zamanla artıyorsa',v='Hızlar farklı. Aralık sabitse yalnız faz kaymış.'),dict(k='Bir cümle',v='8 ölçü, 32 vuruş. Yeni parça ilk vuruşta girer.'),dict(k='Bas değiş tokuşu',v='Yeni parça bası kapalı girer; cümle başında baslar aynı anda değişir.'),dict(k='100 dB’de güvenli süre',v='15 dakika. Her 3 dB’de yarıya iner.')])

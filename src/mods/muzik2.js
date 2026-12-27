@@ -18,7 +18,7 @@ const mzNot=s=>String(s).trim().split(/\s+/).filter(Boolean).map(q=>{const [a,d]
 const mzAlkis=(t,d,v)=>{for(const e of [0,0.011,0.024])nz(t+e,1100,(v||1)*0.5,e>0.02?0.14:0.03,d);};
 const MZS={kk:(t,d,v)=>osc(t,'sine',150,42,v||1,0.4,d),sn:(t,d,v)=>{nz(t,1800,0.7*(v||1),0.2,d);osc(t,'triangle',220,160,0.45*(v||1),0.12,d);},hh:(t,d,v)=>nz(t,7500,0.22*(v||1),0.05,d),oh:(t,d,v)=>nz(t,6500,0.3*(v||1),0.32,d),al:mzAlkis,cr:(t,d,v)=>nz(t,4200,0.4*(v||1),1.3,d),to:(t,d,v)=>osc(t,'sine',190,95,0.8*(v||1),0.3,d),gh:(t,d,v)=>nz(t,1800,0.16*(v||1),0.09,d),
  D:(t,d,v)=>drDum(t,d,v),T:(t,d,v)=>drTek(t,d,v),k:(t,d,v)=>drTek(t,d,(v||1)*0.5),tk:(t,d,v)=>osc(t,'square',1050,0,0.14*(v||1),0.05,d)};
-const MZAD={kk:'Bas',sn:'Trampet',hh:'Hi-hat',oh:'Açık hi-hat',al:'Alkış',cr:'Crash',to:'Tom',gh:'Hayalet',D:'Düm',T:'Tek',k:'Ka'},MZRENK={kk:'#d8433b',sn:'#2f76a8',hh:'#a67a08',oh:'#d9791e',al:'#8a5ab0',cr:'#2f8f6a',to:'#7a5a3a',gh:'#4f86ab',D:'#8a4a22',T:'#b87610',k:'#a98238'};
+const MZAD={kk:'Bas',sn:'Trampet',hh:'Hi-hat',oh:'Açık hi-hat',al:'Alkış',cr:'Crash',to:'Tom',gh:'Hayalet',D:'Düm',T:'Tek',k:'Ka'},MZRENK={bs:'#6a4fb0',kk:'#d8433b',sn:'#2f76a8',hh:'#a67a08',oh:'#d9791e',al:'#8a5ab0',cr:'#2f8f6a',to:'#7a5a3a',gh:'#4f86ab',D:'#8a4a22',T:'#b87610',k:'#a98238'};
 const mzD=(d)=>({D:[...d].map(c=>c==='D'?'x':'.').join(''),T:[...d].map(c=>c==='T'?'x':'.').join(''),k:[...d].map(c=>c==='k'?'x':'.').join(''),...(d.includes('S')?{S:[...d].map(c=>c==='S'?'x':'.').join('')}:{})});
 const mzSat=q=>q.d?mzD(q.d):q.v,mzUz=q=>q.d?q.d.length:Math.max(...Object.values(q.v).map(r=>r.length));
 /* time of step i inside a bar, with swing on the off steps */
