@@ -1,13 +1,45 @@
 {
  "id": "piyano",
  "title": "Piyano ve kulak",
- "sub": "Düşen notalarla nabzın üstünde çal, duyduğunu kulaktan bul, sol eli ekle. Sonunda Für Elise’in girişi ve kendi doğaçlaman.",
+ "sub": "Düşen notalarla nabzın üstünde çal, duyduğunu kulaktan bul, sol eli ekle. Tuşa fısılda ya da gürle, pedalı kulağınla değiştir, şarkılara akor bul, blues çal; Bach, Joplin, Beethoven ve Satie’den birer cümle senin olsun.",
  "cat": "muzik",
  "icon": "🎹",
  "theme": "lacivert",
  "hero": "piano",
  "flag": true,
  "review": [
+  {
+   "k": "Gürlük nereden gelir?",
+   "v": "Tuşun ne hızla indiğinden; bastırmak sonradan bir şey değiştirmez."
+  },
+  {
+   "k": "Pedal değiştirme",
+   "v": "Yeni akora bastığın an ayağı kaldır, hemen yeniden bas."
+  },
+  {
+   "k": "Ezgiye akor bulmak",
+   "v": "Uzun ve vuruş başındaki notalar hangi akorun içindeyse o."
+  },
+  {
+   "k": "Alberti",
+   "v": "Pes, tiz, orta, tiz: çözülmüş akor."
+  },
+  {
+   "k": "On iki ölçü blues",
+   "v": "4 Do, 2 Fa, 2 Do, Sol, Fa, Do ve başa atan Sol; hepsi yedili."
+  },
+  {
+   "k": "Fa anahtarı",
+   "v": "İki noktanın arasındaki çizgi Fa. Sol elin kâğıdı."
+  },
+  {
+   "k": "Senkop",
+   "v": "Vurgunun beklenen yerden yanına kayması: ragtime."
+  },
+  {
+   "k": "Zor bir yer",
+   "v": "Tek ölçü, yarı hız, sonra önüne arkasına bağla; yanlışla bitirme."
+  },
   {
    "k": "Do nerede?",
    "v": "İkili siyah grubun hemen solunda. Fa, üçlü grubun solunda."
@@ -41,7 +73,7 @@
   {
    "id": "u1",
    "title": "İlk şarkı",
-   "desc": "Harita, nabız, beş parmak",
+   "desc": "Harita, nabız, beş parmak, dokunuş",
    "lessons": [
     {
      "id": "harita",
@@ -356,17 +388,7 @@
        "beats": [
         {
          "b": "1824, Viyana. Beethoven artık **hiç duymuyor**. Dokuzuncu Senfoni bitince alkışı fark etmez; bir şarkıcı onu seyirciye döndürür. O gecenin ezgisi beş parmağa sığar.",
-         "a": {
-          "k": {
-           "k": "kisi",
-           "x": 240,
-           "y": 235,
-           "s": 1.75,
-           "c": "#2f2a33",
-           "sac": "#8a8478",
-           "ceket": 1
-          }
-         }
+         "g": "pyn-beethoven"
         },
         {
          "b": "İlk cümleyi dinle. **Re**’de biter. Kulağın “ee, sonra?” der.",
@@ -496,6 +518,374 @@
        ],
        "need": 0.65,
        "ex": "Dokuzuncu Senfoni’nin ana ezgisini baştan sona çaldın. Gerçek bir piyanoda da parmaklar ve sıra **aynı**."
+      }
+     ]
+    },
+    {
+     "id": "dokunus",
+     "title": "Dokunuş ve pedal",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Aynı nota, yirmi ses",
+       "beats": [
+        {
+         "b": "Piyanonun adı “hafif ve güçlü” demekti. Ses gürlüğü tuşa **ne kadar bastırdığından** değil, tuşun **ne hızla** indiğinden gelir. Çekiç tele fırlatılır; sonra bıraksan da bastırsan da ses aynıdır.",
+         "a": {
+          "k": {
+           "k": "cekic",
+           "x": 240,
+           "y": 130,
+           "canli": 1,
+           "ad": 1
+          }
+         }
+        },
+        {
+         "b": "Kâğıtta harflerle yazılır: **p** hafif (piano), **f** gür (forte), **mf** orta. Açılan çatal gittikçe gürleş, kapanan çatal gittikçe hafifle demektir.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 75,
+           "y": 90,
+           "w": 90,
+           "h": 70,
+           "t": "pp",
+           "c": "#dfe6f2",
+           "z1": 34
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 185,
+           "y": 90,
+           "w": 90,
+           "h": 70,
+           "t": "p",
+           "c": "#dfe6f2",
+           "z1": 34
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 295,
+           "y": 90,
+           "w": 90,
+           "h": 70,
+           "t": "mf",
+           "c": "#fff1cc",
+           "z1": 34
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 405,
+           "y": 90,
+           "w": 90,
+           "h": 70,
+           "t": "f",
+           "c": "#f2ddd8",
+           "z1": 34
+          },
+          "a": {
+           "k": "cizgi",
+           "x": 100,
+           "y": 200,
+           "x2": 230,
+           "y2": 180,
+           "w": 4,
+           "c": "#4a463e"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 100,
+           "y": 200,
+           "x2": 230,
+           "y2": 220,
+           "w": 4,
+           "c": "#4a463e"
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 260,
+           "y": 180,
+           "x2": 390,
+           "y2": 200,
+           "w": 4,
+           "c": "#4a463e"
+          },
+          "d": {
+           "k": "cizgi",
+           "x": 260,
+           "y": 220,
+           "x2": 390,
+           "y2": 200,
+           "w": 4,
+           "c": "#4a463e"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Aynı ezgiyi iki kez dinle. Notalar da hız da aynı. Birinde bir **makine**, ötekinde nefes alan biri çalıyor gibi. Fark yalnız gürlükte.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 170,
+           "h": 12,
+           "t": "",
+           "c": "#8a9aba"
+          },
+          "b": {
+           "k": "cizgi",
+           "x": 270,
+           "y": 180,
+           "x2": 350,
+           "y2": 90,
+           "w": 8,
+           "c": "#c8553d"
+          },
+          "c": {
+           "k": "cizgi",
+           "x": 350,
+           "y": 90,
+           "x2": 430,
+           "y2": 180,
+           "w": 8,
+           "c": "#c8553d"
+          },
+          "d": {
+           "k": "yazi",
+           "x": 130,
+           "y": 190,
+           "t": "düz",
+           "z1": 18,
+           "c": "#1d1d22"
+          },
+          "e": {
+           "k": "yazi",
+           "x": 350,
+           "y": 220,
+           "t": "dalga",
+           "z1": 18,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pydokun",
+       "h": "Tuşun üstü fısıltı, altı gök gürültüsü",
+       "tur": [
+        {
+         "tip": "dag",
+         "n": "C4 D4 E4 F4 G4 F4 E4 D4",
+         "b": "Her dokunuş sıradaki notayı çalar. Hafif başla, **beşinci** notaya kadar gürleş, sonra yavaş yavaş in: bir tepe.",
+         "ex": "Çoğu cümle böyledir: **tepeye** çıkar, iner. Bir şarkı söylerken de sesin kendiliğinden bunu yapar."
+        },
+        {
+         "tip": "yanki",
+         "n": "G4 E4 F4 D4 G4 E4 F4 D4",
+         "b": "Dört nota söyle, sonra aynı dört notayı **uzaktan** yankı gibi ver.",
+         "ex": "Beethoven bunu severdi: birden **hafif**. Salon öne eğilir."
+        },
+        {
+         "tip": "vals",
+         "n": "C4 E4 G4 B3 D4 G4 C4 E4 G4",
+         "b": "Vals: **BİR** iki üç, **BİR** iki üç. Her üçlünün ilk notası öne çıksın.",
+         "ex": "Dans ettiren hız değil, **bir**’in ağırlığı."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sağ ayak",
+       "beats": [
+        {
+         "b": "Tuşu bırakınca bir keçe tele iner, ses kesilir. **Sağ pedal** bütün keçeleri kaldırır: elini çeksen de ses **sürer**, öteki teller de hafifçe katılır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 120,
+           "w": 300,
+           "h": 10,
+           "t": "",
+           "c": "#8a8f96"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 90,
+           "w": 80,
+           "h": 26,
+           "t": "keçe",
+           "c": "#b5685e",
+           "tc": "#fff",
+           "z1": 17
+          },
+          "c": {
+           "k": "ok",
+           "x": 330,
+           "y": 90,
+           "x2": 330,
+           "y2": 50,
+           "c": "#b85a00",
+           "w": 5
+          },
+          "d": {
+           "k": "kutu",
+           "x": 240,
+           "y": 220,
+           "w": 110,
+           "h": 20,
+           "t": "pedal",
+           "c": "#c9a24a",
+           "z1": 16
+          }
+         }
+        },
+        {
+         "b": "Ama sürüp giden ses, bir sonraki akora da **bulaşır**. Çözüm: yeni akora bastığın an ayağını **kaldır**, hemen yeniden **bas**. El iner, ayak kalkar. Tahterevalli.",
+         "ses": [
+          {
+           "s": "C4+E4+G4:2 F4+A4+C5:2 G4+B4+D5:2 C4+E4+G4:3",
+           "bpm": 80,
+           "ad": "temiz"
+          },
+          {
+           "s": "C4+E4+G4:2 C4+E4+G4+F4+A4+C5:2 C4+E4+G4+F4+A4+C5+B4+D5:2 C4+E4+G4+F4+B4+D5:3",
+           "bpm": 80,
+           "ad": "bulaşmış"
+          }
+         ],
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 110,
+           "w": 160,
+           "h": 70,
+           "t": "el iner",
+           "c": "#dfe6f2",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 110,
+           "w": 160,
+           "h": 70,
+           "t": "ayak kalkar",
+           "c": "#f2ddd8",
+           "z1": 24
+          },
+          "c": {
+           "k": "ok",
+           "x": 222,
+           "y": 110,
+           "x2": 258,
+           "y2": 110,
+           "iki": 1
+          },
+          "d": {
+           "k": "yazi",
+           "x": 240,
+           "y": 200,
+           "t": "…ve hemen geri basar",
+           "z1": 20,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pypedal",
+       "h": "Ayağını duy",
+       "b": "Akorları ben çalıyorum, pedal **sende**. Basılı tut; her yeni akor kırmızı çizgiye geldiğinde **kaldır ve hemen bas**.",
+       "ak": [
+        "C3+G3+E4",
+        "A2+E3+C4",
+        "F2+C3+A3",
+        "G2+D3+B3",
+        "C3+G3+E4",
+        "A2+E3+C4",
+        "F2+C3+A3",
+        "C3+G3+E4"
+       ],
+       "ad": [
+        "Do",
+        "Lam",
+        "Fa",
+        "Sol",
+        "Do",
+        "Lam",
+        "Fa",
+        "Do"
+       ],
+       "ex": "Piyanistler pedalı ayağıyla değil **kulağıyla** değiştirir. Bulanıklık duyduğun an ayağın zaten kalkmış olacak."
+      },
+      {
+       "t": "tani",
+       "h": "Kulağın karar versin",
+       "tur": [
+        {
+         "b": "Hızlı, zıplayan bir marş çalıyorsun. Pedal?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "♪  ♪  ♪  ♪",
+           "z1": 46,
+           "c": "#1d1d22"
+          }
+         },
+         "o": [
+          "Hiç basmam ya da çok az",
+          "Baştan sona basılı tutarım",
+          "Yalnız sol pedalı basarım"
+         ],
+         "ex": "Kısa ve ayrık notalara **staccato** denir; pedal onları birbirine yapıştırır.",
+         "no": [
+          "",
+          "Marş çorbaya döner.",
+          "Sol pedal yalnız sesi kısar."
+         ]
+        },
+        {
+         "b": "Ezgin zeminin altında **kayboluyor**. Aynı parmaklarla ne yaparsın?",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "C5",
+           "w": 440,
+           "h": 120,
+           "yak": "G4",
+           "yak2": "C3 E3 G3"
+          }
+         },
+         "o": [
+          "Sol eli hafifletirim",
+          "Sağ elle daha hızlı çalarım",
+          "Ezgiyi atlarım"
+         ],
+         "ex": "Gürlüğü artırmak yerine **ötekini** kıs. İyi sol el, duyulmadan duyulan eldir.",
+         "no": [
+          "",
+          "Tempo dağılır.",
+          "Şarkı gider."
+         ]
+        }
+       ]
       }
      ]
     }
@@ -805,14 +1195,7 @@
        "ex": "Mi ile Fa arasında siyah tuş **yok**; o yüzden Mi’den Sol’e yalnız üç adım. Beyaz olması majör yapmaz, **saymak** gerekir."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "u3",
-   "title": "İki el",
-   "desc": "Sol el, dört akor, akıcı geçiş",
-   "lessons": [
+    },
     {
      "id": "solel",
      "title": "Sol el giriyor",
@@ -1034,6 +1417,330 @@
       }
      ]
     },
+    {
+     "id": "zemin",
+     "title": "Şarkıya akor bul",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Ezgi sana ne istediğini söyler",
+       "beats": [
+        {
+         "b": "Bir ezgin var, akorları yok. Her ölçüye bak: **uzun** kalan ve **vuruşun başındaki** notalar hangi akorun içinde? O akoru koy.",
+         "ses": {
+          "s": "E4:1 E4:1 E4:2",
+          "bpm": 110,
+          "bas": "C3+E3+G3:4"
+         },
+         "a": {
+          "a": {
+           "k": "porte",
+           "x": 240,
+           "y": 110,
+           "n": "E4:1 E4:1 E4:2",
+           "w": 300,
+           "ad": 1
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 230,
+           "t": "Mi, Mi, Mi → Do akoru (Do Mi Sol)",
+           "z1": 20,
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Akorun dışındaki kısa notalar **geçiş** notasıdır; takma kafana. Bir de son: şarkı neredeyse her zaman **ev** akorunda biter, ondan önce çoğu kez **Sol** gelir.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 100,
+           "y": 130,
+           "w": 90,
+           "h": 70,
+           "t": "…",
+           "c": "#fff",
+           "z1": 18
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "Sol",
+           "c": "#fff1cc",
+           "z1": 26
+          },
+          "c": {
+           "k": "kutu",
+           "x": 380,
+           "y": 130,
+           "w": 130,
+           "h": 70,
+           "t": "Do: ev",
+           "c": "#dcefdf",
+           "z1": 24
+          },
+          "d": {
+           "k": "ok",
+           "x": 150,
+           "y": 130,
+           "x2": 172,
+           "y2": 130
+          },
+          "e": {
+           "k": "ok",
+           "x": 308,
+           "y": 130,
+           "x2": 312,
+           "y2": 130
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pyzemin",
+       "h": "Kış şarkısı",
+       "b": "1857’den bir kızak şarkısı. Sekiz ölçü, üç akor. Önce ezgiyi dinle, sonra her ölçünün **altına** bir akor koy.",
+       "bpm": 138,
+       "ak": {
+        "Do": "C3+E3+G3",
+        "Fa": "C3+F3+A3",
+        "Sol": "B2+D3+G3"
+       },
+       "ol": [
+        {
+         "n": "E4:1 E4:1 E4:2",
+         "uy": [
+          "Do"
+         ]
+        },
+        {
+         "n": "E4:1 E4:1 E4:2",
+         "uy": [
+          "Do"
+         ]
+        },
+        {
+         "n": "E4:1 G4:1 C4:1.5 D4:0.5",
+         "uy": [
+          "Do"
+         ]
+        },
+        {
+         "n": "E4:4",
+         "uy": [
+          "Do"
+         ]
+        },
+        {
+         "n": "F4:1 F4:1 F4:1.5 F4:0.5",
+         "uy": [
+          "Fa"
+         ]
+        },
+        {
+         "n": "F4:1 E4:1 E4:1 E4:1",
+         "uy": [
+          "Do"
+         ]
+        },
+        {
+         "n": "E4:1 D4:1 D4:1 E4:1",
+         "uy": [
+          "Sol"
+         ]
+        },
+        {
+         "n": "D4:2 G4:2",
+         "uy": [
+          "Sol"
+         ]
+        }
+       ],
+       "ex": "“Jingle Bells”. Şarkı Sol’de **askıda** kaldı: ikinci yarısı eve dönecek. Radyoda duyduğun şarkıların akorunu çıkarmak tam olarak bu iş."
+      },
+      {
+       "t": "mzsec",
+       "h": "Zemin kıpırdayınca",
+       "tur": [
+        {
+         "q": "Aynı ezgi, **iki ayrı** zemin. İkisi de “doğru”. Hangisi daha hüzünlü?",
+         "o": [
+          "İkinci",
+          "Birinci"
+         ],
+         "ex": "Ezgi hiç değişmedi. Altına **La minör, Mi minör** girdi; aynı cümle iç çekti.",
+         "iki": [
+          {
+           "s": "E5:2 D5:1 C5:1 B4:4",
+           "bpm": 90,
+           "bas": "C3+E3+G3:4 B2+D3+G3:4",
+           "ad": "birinci"
+          },
+          {
+           "s": "E5:2 D5:1 C5:1 B4:4",
+           "bpm": 90,
+           "bas": "C3+E3+A3:4 B2+E3+G3:4",
+           "ad": "ikinci"
+          }
+         ]
+        },
+        {
+         "q": "Bu ezginin son ölçüsü. Hangi zemin **bitirdi**?",
+         "o": [
+          "İkinci",
+          "Birinci"
+         ],
+         "ex": "Birincisi kapıyı aralık bıraktı: La minörde kalan cümle **bitmemiş** gibi. Buna yanıltıcı kadans denir.",
+         "iki": [
+          {
+           "s": "D4:1 E4:1 D4:1 B3:1 C4:4",
+           "bpm": 110,
+           "bas": "B2+D3+G3:4 C3+E3+A3:4",
+           "ad": "birinci"
+          },
+          {
+           "s": "D4:1 E4:1 D4:1 B3:1 C4:4",
+           "bpm": 110,
+           "bas": "B2+D3+G3:4 C3+E3+G3:4",
+           "ad": "ikinci"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "pyzemin",
+       "h": "Karanlık oda",
+       "b": "Bu ezginin evi **La**: minör bir oda. Dört akordan seç.",
+       "bpm": 96,
+       "ak": {
+        "Lam": "C3+E3+A3",
+        "Rem": "D3+F3+A3",
+        "Mim": "B2+E3+G3",
+        "Sol": "B2+D3+G3"
+       },
+       "ol": [
+        {
+         "n": "A4:1 C5:1 E5:2",
+         "uy": [
+          "Lam"
+         ]
+        },
+        {
+         "n": "D5:1 F5:1 D5:2",
+         "uy": [
+          "Rem"
+         ]
+        },
+        {
+         "n": "E5:1 D5:1 B4:2",
+         "uy": [
+          "Mim",
+          "Sol"
+         ]
+        },
+        {
+         "n": "C5:1 B4:1 A4:2",
+         "uy": [
+          "Lam"
+         ]
+        }
+       ],
+       "ex": "Üçüncü ölçüde **iki** doğru vardı: Mi minör ve Sol. İki müzisyen aynı şarkıyı farklı çalar, ikisi de haklı olabilir."
+      },
+      {
+       "t": "tani",
+       "h": "Yolda",
+       "tur": [
+        {
+         "b": "Bir şarkının sözleri ve akorları internette. Çaldın, bir yer **ekşi**. İlk ne denersin?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 140,
+           "w": 340,
+           "h": 80,
+           "t": "Do   Sol   Fa ?   Do",
+           "c": "#fff1cc",
+           "z1": 26
+          }
+         },
+         "o": [
+          "Uzun notasına bakarım",
+          "Bütün şarkıyı kaydırırım",
+          "Aynısını daha yavaş çalarım"
+         ],
+         "ex": "İnternetteki akorlar yanılır. Uzun nota akorun içinde değilse **kulağın haklıdır**.",
+         "no": [
+          "",
+          "Bir yer yanlış, hepsi değil.",
+          "Ekşi, yavaş da ekşidir."
+         ]
+        },
+        {
+         "b": "Arkadaşın ince sesli; şarkı Do’dan ona **pes** geliyor. Ne yaparsın?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 180,
+           "h": 80,
+           "t": "Do Fa Sol",
+           "c": "#dfe6f2",
+           "z1": 24
+          },
+          "b": {
+           "k": "ok",
+           "x": 225,
+           "y": 140,
+           "x2": 262,
+           "y2": 140
+          },
+          "c": {
+           "k": "kutu",
+           "x": 360,
+           "y": 140,
+           "w": 180,
+           "h": 80,
+           "t": "Fa La# Do",
+           "c": "#dcefdf",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Bütün akorları aynı kadar kaydırırım",
+          "Yalnız ezgiyi inceltip akorları bırakırım",
+          "Başka bir şarkı seçerim"
+         ],
+         "ex": "Do Fa Sol → Fa Si bemol Do: aralar **aynı**, oda başka. Üç şarkıda bir böyle gerekir; en çok kullanacağın beceri.",
+         "no": [
+          "",
+          "Zemin ile ezgi kopar.",
+          "Şarkının suçu yok."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "İki el",
+   "desc": "Dört akor, sol elin kumaşları, blues",
+   "lessons": [
     {
      "id": "dortakor",
      "title": "Dört akor, yüzlerce şarkı",
@@ -1259,13 +1966,630 @@
        "sik": 3
       }
      ]
+    },
+    {
+     "id": "dokuma",
+     "title": "Sol elin kumaşları",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Aynı akor, dört kumaş",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Üç nota **birden**. Sağlam, düz, ilahi gibi. Başlangıç için en kolay; çok uzarsa ağırlaşır.",
+         "ses": {
+          "s": "C3+E3+G3:2 C3+E3+G3:2 C3+F3+A3:2 C3+E3+G3:2",
+          "bpm": 96
+         },
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "C4",
+           "w": 400,
+           "h": 120,
+           "yak": "C3 E3 G3",
+           "ad": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Blok",
+         "i": "üst üste"
+        },
+        {
+         "b": "Pes, tiz, orta, tiz: akor **çözülür**, su gibi akar. Mozart’ın sonatlarının yarısının altında bu var. Domenico Alberti’nin adını taşır.",
+         "ses": {
+          "s": "C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5",
+          "bpm": 84
+         },
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "C4",
+           "w": 400,
+           "h": 120,
+           "parmak": "C3=5 E3=3 G3=1",
+           "ad": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Alberti",
+         "i": "1 – 5 – 3 – 5"
+        },
+        {
+         "b": "Bir: tek **pes** nota. İki, üç: hafif akor. **Bum** çak çak. Elin her ölçüde aşağı inip kalkar.",
+         "ses": {
+          "s": "C3:1 E3+G3+C4:1 E3+G3+C4:1 G2:1 F3+G3+B3:1 F3+G3+B3:1 C3:1 E3+G3+C4:1 E3+G3+C4:1",
+          "bpm": 130
+         },
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "C4",
+           "w": 400,
+           "h": 120,
+           "yak": "C3",
+           "yak2": "E3 G3 C4",
+           "ad": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Vals",
+         "i": "bum çak çak"
+        },
+        {
+         "b": "Akor **açılır** ve bütün klavyeye yayılır; pedal hepsini birbirine bağlar. Film müziğinin yağmuru.",
+         "ses": {
+          "s": "C3:0.5 G3:0.5 C4:0.5 E4:0.5 G4:0.5 E4:0.5 C4:0.5 G3:0.5 A2:0.5 E3:0.5 A3:0.5 C4:0.5 E4:0.5 C4:0.5 A3:0.5 E3:0.5",
+          "bpm": 92
+         },
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "E5",
+           "w": 450,
+           "h": 110,
+           "yak": "C3 G3 C4 E4 G4 C5"
+          }
+         },
+         "yeni": 1,
+         "t": "Arpej",
+         "i": "kırık akor"
+        }
+       ],
+       "b": "Akor aynı akor. Nasıl **dokuduğun** şarkının giysisini değiştirir."
+      },
+      {
+       "t": "mzsec",
+       "h": "Kumaşı tanı",
+       "tur": [
+        {
+         "q": "Sol elde ne var?",
+         "o": [
+          "Blok akor",
+          "Alberti",
+          "Vals"
+         ],
+         "ex": "Üç nota hep **birlikte** indi.",
+         "ses": {
+          "s": "C5:1 C5:1 G5:1 G5:1 A5:1 A5:1 G5:2 F5:1 F5:1 E5:1 E5:1 D5:1 D5:1 C5:2",
+          "bpm": 104,
+          "bas": "C3+E3+G3:4 C3+F3+A3:2 C3+E3+G3:2 C3+F3+A3:2 C3+E3+G3:2 B2+D3+G3:2 C3+E3+G3:2"
+         }
+        },
+        {
+         "q": "Aynı şarkı.",
+         "o": [
+          "Alberti",
+          "Blok akor",
+          "Arpej, uzun pedalla"
+         ],
+         "ex": "Kıpır kıpır, eşit: pes, tiz, orta, tiz. Şarkı birden **klasik** oldu.",
+         "ses": {
+          "s": "C5:1 C5:1 G5:1 G5:1 A5:1 A5:1 G5:2 F5:1 F5:1 E5:1 E5:1 D5:1 D5:1 C5:2",
+          "bpm": 104,
+          "bas": "C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 A3:0.5 F3:0.5 A3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 A3:0.5 F3:0.5 A3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 B2:0.5 G3:0.5 D3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5"
+         }
+        },
+        {
+         "q": "Üçe sayılıyor.",
+         "o": [
+          "Vals",
+          "Alberti",
+          "Blok akor"
+         ],
+         "ex": "**Bum** çak çak.",
+         "ses": {
+          "s": "G4:3 E4:2 C4:1 D4:3 E4:3",
+          "bpm": 150,
+          "bas": "C3:1 E3+G3+C4:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 E3+G3+C4:1 G2:1 F3+G3+B3:1 F3+G3+B3:1 C3:1 E3+G3+C4:1 E3+G3+C4:1"
+         }
+        }
+       ]
+      },
+      {
+       "t": "pyakis",
+       "h": "Alberti dokuması",
+       "b": "Bu kez **sol el** sensin: yavaş ve hafif. Ezgiyi ben çalıyorum. Kalıp hep aynı: pes, tiz, orta, tiz.",
+       "nota": "C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 A3:0.5 F3:0.5 A3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 A3:0.5 F3:0.5 A3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 B2:0.5 G3:0.5 D3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5",
+       "ust": "C5:1 C5:1 G5:1 G5:1 A5:1 A5:1 G5:2 F5:1 F5:1 E5:1 E5:1 D5:1 D5:1 C5:2",
+       "bpm": 58,
+       "alan": [
+        "B2",
+        "A3"
+       ],
+       "need": 0.6,
+       "sik": 1.6,
+       "ex": "Parmakların kendi kendine dönmeye başladıysa, aklın ezgiye **bakabilir**. Sol elin işi unutulmak."
+      },
+      {
+       "t": "pyakis",
+       "h": "Çak çak",
+       "b": "Vals: **bir**’i ben çalıyorum, **iki** ve **üç** sende. “Bir” gelince elini kaldır.",
+       "pad": [
+        [
+         "Do",
+         "E3+G3+C4"
+        ],
+        [
+         "Fa",
+         "F3+A3+C4"
+        ],
+        [
+         "Sol",
+         "F3+G3+B3"
+        ]
+       ],
+       "nota": "-:1 -:1 1:1 1:1 -:1 1:1 1:1 -:1 2:1 2:1 -:1 1:1 1:1 -:1 1:1 1:1 -:1 1:1 1:1 -:1 3:1 3:1",
+       "es": "-:1 C3:3 C3:3 F2:3 C3:3 C3:3 C3:3 G2:3",
+       "ust": "G4:1 C5:2 E5:0.5 C5:0.5 E5:2 D5:1 C5:2 A4:1 G4:2 G4:1 C5:2 E5:0.5 C5:0.5 E5:2 D5:1 G5:3",
+       "bpm": 96,
+       "say": 3,
+       "giris": 1,
+       "sik": 2.2,
+       "need": 0.65,
+       "ex": "1779’dan bir ilahi: **Amazing Grace**. Üçe sayınca her şey sallanır."
+      },
+      {
+       "t": "tani",
+       "h": "Hangi giysi?",
+       "tur": [
+        {
+         "b": "Bebek uyutacaksın; ezgi yavaş ve kısa. Sol elde?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "ninni",
+           "z1": 44,
+           "c": "#2f5a8a"
+          }
+         },
+         "o": [
+          "Hafif, yavaş arpej",
+          "Blok, gür akorlar",
+          "Hızlı Alberti"
+         ],
+         "ex": "Açılan akor **beşik** gibi gider gelir. Pedal, hafif dokunuş.",
+         "no": [
+          "",
+          "Bebek uyanır.",
+          "Kıpır kıpır, uyutmaz."
+         ]
+        },
+        {
+         "b": "Aynı şarkının ikinci kıtası geldi. Dinleyen sıkılmasın istiyorsun, akorlar **aynı** kalacak.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 160,
+           "h": 90,
+           "t": "1. kıta\nblok",
+           "c": "#dfe6f2",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 160,
+           "h": 90,
+           "t": "2. kıta\n?",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         },
+         "o": [
+          "Sol elin kumaşını değiştiririm",
+          "Tempoyu iki katına çıkarırım",
+          "Akorları rastgele değiştiririm"
+         ],
+         "ex": "Aynı söz, yeni **giysi**. Pop şarkılarının ikinci kıtasında hep bir çalgı eklenir; sen tek kişisin, kumaşı değiştir.",
+         "no": [
+          "",
+          "Şarkı başka şarkı olur.",
+          "Ezgi zeminini kaybeder."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "blues",
+     "title": "Dördüncü nota ve blues",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Akora bir kat daha",
+       "beats": [
+        {
+         "b": "Bir bas, bir atla… bir kez **daha** atla: dört nota. Do Mi Sol **Si**: yumuşak, akşamüstü. Do Mi Sol **Si bemol**: gergin, bir yere gitmek istiyor. Adları **yedili** akor.",
+         "ses": [
+          {
+           "s": "C4+E4+G4:3",
+           "bpm": 80,
+           "ad": "üçlü"
+          },
+          {
+           "s": "C4+E4+G4+B4:3",
+           "bpm": 80,
+           "ad": "Si ile"
+          },
+          {
+           "s": "C4+E4+G4+A#4:3",
+           "bpm": 80,
+           "ad": "Si bemol ile"
+          }
+         ],
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C4",
+           "hi": "C5",
+           "w": 420,
+           "h": 130,
+           "yak": "C4 E4 G4 B4"
+          }
+         }
+        },
+        {
+         "b": "Cazın en çok kurduğu cümle üç akorluktur: Re minör 7, Sol 7, Do. “Uzaktayım, yoldayım, **evdeyim**.” Yüzlerce şarkı bu üçünü zincir gibi dizer.",
+         "ses": {
+          "s": "D4+F4+A4+C5:2 D4+F4+G4+B4:2 C4+E4+G4+B4:4",
+          "bpm": 84
+         },
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 90,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "Re m7\nuzak",
+           "c": "#dfe6f2",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "Sol 7\nyol",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "c": {
+           "k": "kutu",
+           "x": 390,
+           "y": 130,
+           "w": 130,
+           "h": 90,
+           "t": "Do\nev",
+           "c": "#dcefdf",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Yedilinin rengi",
+       "tur": [
+        {
+         "q": "Bu akor nerede? Evde mi, **yolda** mı?",
+         "o": [
+          "Yolda: çözülmek istiyor",
+          "Evde: dinleniyor"
+         ],
+         "ex": "Sol 7. İçindeki **Si ile Fa** birbirini iter; biri Do’ya, öteki Mi’ye kaçmak ister.",
+         "ses": {
+          "s": "G3+B3+D4+F4:4",
+          "bpm": 80
+         }
+        },
+        {
+         "q": "Bu?",
+         "o": [
+          "Evde, ama dalgın",
+          "Yolda: çözülmek istiyor"
+         ],
+         "ex": "Do majör yedili. Kafe müziğinin **bütün** akşamı bu akorda geçer.",
+         "ses": {
+          "s": "C4+E4+G4+B4:4",
+          "bpm": 80
+         }
+        },
+        {
+         "q": "Üç akor. Son akor **eve** vardı mı?",
+         "o": [
+          "Hayır, yolda kaldı",
+          "Evet"
+         ],
+         "ex": "Sol 7’de **durdu**. Omzunda bir el gibi: “eee?”",
+         "ses": {
+          "s": "D4+F4+A4+C5:2 D4+F4+G4+B4:2 D4+F4+G4+B4:3",
+          "bpm": 84
+         }
+        }
+       ]
+      },
+      {
+       "t": "pyakis",
+       "h": "Uzak, yol, ev",
+       "b": "Üç yedili akor. Elin neredeyse **hiç** kıpırdamıyor: her geçişte bir iki parmak yarım adım iner.",
+       "pad": [
+        [
+         "Rem7",
+         "D3+F3+C4"
+        ],
+        [
+         "Sol7",
+         "D3+F3+B3"
+        ],
+        [
+         "Do",
+         "C3+E3+B3"
+        ]
+       ],
+       "nota": "1:4 2:4 3:8 1:4 2:4 3:8",
+       "ust": "F5:1 E5:0.5 D5:0.5 A4:2 B4:1 D5:0.5 F5:0.5 A5:2 G5:3 E5:1 D5:1 C5:3 F5:1 E5:0.5 D5:0.5 A4:2 B4:1 D5:0.5 F5:0.5 A5:2 G5:3 E5:1 D5:1 C5:3",
+       "bpm": 96,
+       "sik": 3,
+       "ex": "Bu üçlüyü on iki tondan çalabilen biri, caz kitabının **yarısını** çalar."
+      },
+      {
+       "t": "anlat",
+       "h": "On iki ölçülük ev",
+       "beats": [
+        {
+         "b": "1912: **W. C. Handy**, Mississippi’de bir istasyonda duyduğu ezgiyi kâğıda geçirdi ve bastı. Pamuk tarlasının, demiryolunun şarkısı artık bir **kalıptı**: blues.",
+         "g": "pyn-blues"
+        },
+        {
+         "b": "Kalıp hep aynı on iki ölçü: dört **Do**, iki **Fa**, iki Do, bir **Sol**, bir Fa, bir Do ve başa atan bir Sol. Hepsi yedili. Rock and roll’un, cazın, bir sürü pop şarkısının iskeleti.",
+         "a": {
+          "k0": {
+           "k": "kutu",
+           "x": 75,
+           "y": 70,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k1": {
+           "k": "kutu",
+           "x": 185,
+           "y": 70,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k2": {
+           "k": "kutu",
+           "x": 295,
+           "y": 70,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k3": {
+           "k": "kutu",
+           "x": 405,
+           "y": 70,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k4": {
+           "k": "kutu",
+           "x": 75,
+           "y": 145,
+           "w": 98,
+           "h": 60,
+           "t": "Fa",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "k5": {
+           "k": "kutu",
+           "x": 185,
+           "y": 145,
+           "w": 98,
+           "h": 60,
+           "t": "Fa",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "k6": {
+           "k": "kutu",
+           "x": 295,
+           "y": 145,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k7": {
+           "k": "kutu",
+           "x": 405,
+           "y": 145,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k8": {
+           "k": "kutu",
+           "x": 75,
+           "y": 220,
+           "w": 98,
+           "h": 60,
+           "t": "Sol",
+           "c": "#f2ddd8",
+           "z1": 22
+          },
+          "k9": {
+           "k": "kutu",
+           "x": 185,
+           "y": 220,
+           "w": 98,
+           "h": 60,
+           "t": "Fa",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "k10": {
+           "k": "kutu",
+           "x": 295,
+           "y": 220,
+           "w": 98,
+           "h": 60,
+           "t": "Do",
+           "c": "#dcefdf",
+           "z1": 22
+          },
+          "k11": {
+           "k": "kutu",
+           "x": 405,
+           "y": 220,
+           "w": 98,
+           "h": 60,
+           "t": "Sol",
+           "c": "#f2ddd8",
+           "z1": 22
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Üstündeki ezgi **mavi notalardan** kurulur: Mi bemol, Sol bemol, Si bemol. Majör zemine sürten minör notalar. O sürtünme ağlamakla gülmek arası bir yerdir.",
+         "ses": {
+          "s": "C5:0.5 D#5:0.5 F5:0.5 F#5:0.5 G5:1 A#5:1 G5:0.5 F5:0.5 D#5:0.5 C5:2",
+          "bpm": 120
+         },
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C5",
+           "hi": "C6",
+           "w": 420,
+           "h": 130,
+           "yak": "C5 F5 G5 C6",
+           "yak2": "D#5 F#5 A#5"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pyakis",
+       "h": "On iki ölçü",
+       "b": "Akor değişimlerini sen tut. Ne zaman Fa’ya, ne zaman Sol’e gidileceğini **duymaya** başla.",
+       "pad": [
+        [
+         "Do7",
+         "C3+E3+A#3"
+        ],
+        [
+         "Fa7",
+         "C3+D#3+A3"
+        ],
+        [
+         "Sol7",
+         "B2+F3+G3"
+        ]
+       ],
+       "nota": "1:4 1:4 1:4 1:4 2:4 2:4 1:4 1:4 3:4 2:4 1:4 3:4",
+       "ust": "C5:1 D#5:0.5 E5:0.5 G5:1 A5:1 C5:1 D#5:0.5 E5:0.5 G5:1 A5:1 C5:1 D#5:0.5 E5:0.5 G5:1 A5:1 C5:1 D#5:0.5 E5:0.5 G5:1 A5:1 F5:1 G#5:0.5 A5:0.5 C6:1 D6:1 F5:1 G#5:0.5 A5:0.5 C6:1 D6:1 C5:1 D#5:0.5 E5:0.5 G5:1 A5:1 C5:1 D#5:0.5 E5:0.5 G5:1 A5:1 G5:1 A#5:0.5 B5:0.5 D6:1 F6:1 F5:1 G#5:0.5 A5:0.5 C6:1 D6:1 C5:1 D#5:0.5 E5:0.5 G5:1 E5:1 G5:1 F5:1 D5:1 B4:1",
+       "bpm": 116,
+       "sik": 3,
+       "ex": "Bu on iki ölçüyü bilen, dünyanın herhangi bir yerinde tanımadığı insanlarla **hemen** çalabilir. “Do’dan blues” demek yeter."
+      },
+      {
+       "t": "pydoga",
+       "h": "Mavi notalarla konuş",
+       "b": "Yalnız sarı tuşlar. Üç notalık bir cümle söyle, **tekrar et**, sonra cevap ver. Mavi blues böyle konuşur.",
+       "es": "C3+E3+A#3:4 F2+A2+D#3:4 C3+E3+A#3:4 G2+B2+F3:4",
+       "v": {
+        "kk": "x...x...",
+        "sn": "..x...x.",
+        "hh": "x.xxx.xx"
+       },
+       "sub": 2,
+       "bpm": 100,
+       "yak": "C5 D#5 F5 F#5 G5 A#5 C6",
+       "lo": "C5",
+       "hi": "C6",
+       "tekrar": 3,
+       "enaz": 12,
+       "ex": "Yanlış nota yoktu; yalnız **acele** vardı. Bir dahaki sefere yarısı kadar çal."
+      }
+     ]
     }
    ]
   },
   {
    "id": "u4",
    "title": "Kâğıt ve merdiven",
-   "desc": "Nota okumak, gam, siyah tuşlar",
+   "desc": "İki porte, gam, Bach ve ragtime",
    "lessons": [
     {
      "id": "nota",
@@ -1480,6 +2804,165 @@
      ]
     },
     {
+     "id": "fa",
+     "title": "Sol elin kâğıdı",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İkinci porte",
+       "beats": [
+        {
+         "b": "Piyano notası iki katlıdır. Üst kat **sol anahtarı**, sağ el. Alt kat **fa anahtarı**, sol el. İkisinin tam arasında, ek çizgide, **orta Do** oturur: iki kat ona bir merdivenle bağlanır.",
+         "a": {
+          "a": {
+           "k": "porte",
+           "x": 240,
+           "y": 80,
+           "n": "C4 E4 G4",
+           "w": 360,
+           "gap": 12
+          },
+          "b": {
+           "k": "kutu",
+           "x": 240,
+           "y": 215,
+           "w": 300,
+           "h": 60,
+           "t": "fa anahtarı: sol el",
+           "c": "#dfe6f2",
+           "z1": 22
+          },
+          "c": {
+           "k": "yazi",
+           "x": 240,
+           "y": 160,
+           "t": "orta Do",
+           "z1": 18,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Fa anahtarının iki **noktası** bir çizgiyi arasına alır: orası **Fa**. Sol anahtarı “burası Sol” diyordu; bu “burası Fa” der. Gerisi yine çizgi, ara, çizgi.",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "F2",
+           "hi": "C4",
+           "w": 450,
+           "h": 120,
+           "yak": "F3",
+           "ad": 1
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Çapaların üç tane: alttan ikinci **aradaki** Do (kalın), noktaların arasındaki **Fa**, üstteki ek çizgide **orta Do**. Bilmediğin notayı en yakın çapadan say.",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "F2",
+           "hi": "C4",
+           "w": 450,
+           "h": 120,
+           "yak": "C3 F3 C4",
+           "ad": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pyfa",
+       "h": "Çapadan say",
+       "b": "Tuş adları açık. Önce **Fa**’yı bul, sonra say.",
+       "pool": "C3 D3 E3 F3 G3 A3 B3 C4",
+       "alan": [
+        "C3",
+        "C4"
+       ],
+       "n": 8,
+       "need": 6,
+       "ad": 1,
+       "ex": "Sol anahtarında gördüğün yerler burada **iki nota** kaymış gibidir. Karıştırırsan noktalara bak."
+      },
+      {
+       "t": "pyfa",
+       "h": "Adlar kapalı",
+       "b": "Aralık genişledi, adlar kapandı. Acele yok.",
+       "pool": "G2 A2 B2 C3 D3 E3 F3 G3 A3 B3 C4",
+       "alan": [
+        "F2",
+        "C4"
+       ],
+       "n": 10,
+       "need": 7,
+       "ex": "Günde on nota, iki hafta. Sonra okumazsın, **görürsün**."
+      },
+      {
+       "t": "tani",
+       "h": "Kâğıda bakınca",
+       "tur": [
+        {
+         "b": "İki elin de notası var. İlk kez açtığın bir parçada **ilk** ne yaparsın?",
+         "a": {
+          "a": {
+           "k": "porte",
+           "x": 240,
+           "y": 100,
+           "n": "E4:1 G4:1 C5:2 B4:1 G4:1 E4:2",
+           "w": 420
+          }
+         },
+         "o": [
+          "Baştan sona göz gezdiririm",
+          "Hemen iki elle çalarım",
+          "Yalnız başını ezberlerim"
+         ],
+         "ex": "Nerede tekrar var, nerede en **zor** yer, nerede el atlıyor? Bir dakikalık bakış bir saat kazandırır.",
+         "no": [
+          "",
+          "İlk zor yerde takılırsın.",
+          "Ortası sürpriz olur."
+         ]
+        },
+        {
+         "b": "Yaşlı bir piyanist nota okurken **çaldığı** yere bakmıyor. Nereye bakıyor?",
+         "a": {
+          "a": {
+           "k": "porte",
+           "x": 240,
+           "y": 100,
+           "n": "C4 D4 E4 F4 G4 A4 B4 C5",
+           "w": 420,
+           "hl": "4"
+          }
+         },
+         "o": [
+          "Bir iki ölçü ileriye",
+          "Ellerine",
+          "Sayfanın sonuna"
+         ],
+         "ex": "Göz hep **önden** gider; el gözün bir an önce gördüğünü çalar. Araba kullanmak gibi: kaputa değil yola bakarsın.",
+         "no": [
+          "",
+          "Eller yolu bilir.",
+          "Oraya daha var."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "gam",
      "title": "Neden siyah tuş var?",
      "tag": "Yap",
@@ -1617,13 +3100,388 @@
        "ex": "Bu geçiş, bir oktavı aşan **her** ezginin anahtarı."
       }
      ]
+    },
+    {
+     "id": "bach",
+     "title": "Anna Magdalena’nın defteri",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Evdeki okul",
+       "beats": [
+        {
+         "b": "1725, Leipzig. **Bach** eşi Anna Magdalena’ya boş bir defter hediye etti. Aile yıllarca içine sevdiği parçaları yazdı: danslar, şarkılar, alıştırmalar. Bugün bütün piyano öğrencileri o defterden çalar.",
+         "g": "pyn-defter"
+        },
+        {
+         "b": "En ünlüsü bir **menuet**, üçe sayılan ağırbaşlı bir dans. Yüzyıllarca Bach’ın sanıldı. 1970’lerde anlaşıldı ki Dresdenli orgcu **Christian Petzold** yazmış. Defterde adı yoktu; kimse sormamıştı.",
+         "g": "pyn-bach"
+        },
+        {
+         "b": "Bu müzikte sol el **zemin değil**, ikinci bir şarkıcı. Sağ el söylerken sol el de kendi cümlesini kurar. İki kişinin sohbeti; adı **kontrpuan**.",
+         "ses": [
+          {
+           "s": "D5:1 G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:1 G4:1 G4:1 E5:1 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5:1 G4:1 G4:1 C5:1 D5:0.5 C5:0.5 B4:0.5 A4:0.5 B4:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:1 G4:0.5 A4:0.5 B4:0.5 G4:0.5 A4:3",
+           "bpm": 116,
+           "ad": "sağ el"
+          },
+          {
+           "s": "G3:3 B3:3 C4:3 B3:3 A3:3 G3:3 D4:1 B3:1 G3:1 D3:3",
+           "bpm": 116,
+           "ad": "sol el"
+          },
+          {
+           "s": "D5:1 G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:1 G4:1 G4:1 E5:1 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5:1 G4:1 G4:1 C5:1 D5:0.5 C5:0.5 B4:0.5 A4:0.5 B4:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:1 G4:0.5 A4:0.5 B4:0.5 G4:0.5 A4:3",
+           "bpm": 116,
+           "bas": "G3+B3:2 A3:1 B3:3 C4:3 B3:3 A3:3 G3:3 D4:1 B3:1 G3:1 D3:2 D3:1",
+           "ad": "ikisi"
+          }
+         ],
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 100,
+           "w": 160,
+           "h": 80,
+           "t": "sağ el:\nezgi",
+           "c": "#dfe6f2",
+           "z1": 22
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 190,
+           "w": 160,
+           "h": 80,
+           "t": "sol el:\nbaşka ezgi",
+           "c": "#fff1cc",
+           "z1": 22
+          },
+          "c": {
+           "k": "ok",
+           "x": 200,
+           "y": 140,
+           "x2": 290,
+           "y2": 160,
+           "iki": 1
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pyakis",
+       "h": "Menuet, ilk cümle",
+       "b": "Sekiz ölçü, üçe say. **İkili** notalar “ta-ka”: eşit ve hafif. Önce **Beklesin**, sonra **Yavaş**.",
+       "nota": "D5:1 G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:1 G4:1 G4:1 E5:1 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5:1 G4:1 G4:1 C5:1 D5:0.5 C5:0.5 B4:0.5 A4:0.5 B4:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:1 G4:0.5 A4:0.5 B4:0.5 G4:0.5 A4:3",
+       "es": "G3+B3:2 A3:1 B3:3 C4:3 B3:3 A3:3 G3:3 D4:1 B3:1 G3:1 D3:2 D3:1",
+       "bpm": 92,
+       "alan": [
+        "F4",
+        "G5"
+       ],
+       "say": 3,
+       "sik": 1.8,
+       "need": 0.62,
+       "ex": "Sol Majör Menuet. Üç yüz yıl önce bir mutfakta çocukların çaldığı parçayı çaldın."
+      },
+      {
+       "t": "mzsec",
+       "h": "İki ses",
+       "tur": [
+        {
+         "q": "Sağ ve sol el aynı anda ne yapıyor?",
+         "o": [
+          "Zıt yönlere gidiyor",
+          "Aynı yöne gidiyor"
+         ],
+         "ex": "Biri çıkarken öteki **iniyor**: kapı gibi açılıyor. Kontrpuanın en sevdiği hareket.",
+         "ses": {
+          "s": "C4:1 D4:1 E4:1 F4:1 G4:2",
+          "bpm": 100,
+          "bas": "G3:1 F3:1 E3:1 D3:1 C3:2"
+         }
+        },
+        {
+         "q": "Bu?",
+         "o": [
+          "Aynı yöne gidiyor",
+          "Zıt yönlere gidiyor"
+         ],
+         "ex": "**Kol kola** yürüyorlar. Güzel, ama tek kişi gibi duyulur.",
+         "ses": {
+          "s": "C4:1 D4:1 E4:1 F4:1 G4:2",
+          "bpm": 100,
+          "bas": "A2:1 B2:1 C3:1 D3:1 E3:2"
+         }
+        },
+        {
+         "q": "İkinci ses birincinin söylediğini **geriden** tekrar ediyor.",
+         "o": [
+          "Kanon",
+          "Zıt hareket",
+          "Alberti"
+         ],
+         "ex": "“Yakup Usta”yı sınıfta böyle söylemiştin: **kanon**. İkinci grup dört vuruş sonra girer.",
+         "ses": {
+          "s": "C4:1 D4:1 E4:1 C4:1 E4:1 F4:1 G4:2 E4:1 F4:1 G4:2",
+          "bpm": 116,
+          "bas": "-:4 C3:1 D3:1 E3:1 C3:1 E3:1 F3:1 G3:2"
+         }
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Bach’la çalışmak",
+       "tur": [
+        {
+         "b": "Bach’ın kâğıtlarında çoğu yerde “gür, hafif, hızlı” **yazmaz**. Neden?",
+         "a": {
+          "a": {
+           "k": "resim",
+           "x": 240,
+           "y": 145,
+           "n": "pyn-bach",
+           "w": 170,
+           "cer": 1
+          }
+         },
+         "o": [
+          "Çalanın bildiği varsayılırdı",
+          "Kâğıt pahalıydı",
+          "Müzik düz çalınırdı"
+         ],
+         "ex": "Dans adını görünce tempoyu, cümleyi görünce nefesi **bilirlerdi**. Bugün iki piyanist aynı kâğıttan iki ayrı dünya çıkarır.",
+         "no": [
+          "",
+          "Pahalıydı ama sebep bu değil.",
+          "Tersine, bol süslenirdi."
+         ]
+        },
+        {
+         "b": "İki eli birlikte çalamıyorsun; ayrı ayrı kusursuz. Sıradaki adım?",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "C5",
+           "w": 440,
+           "h": 120,
+           "yak": "D5 B4",
+           "yak2": "G3 B3"
+          }
+         },
+         "o": [
+          "Tek ölçü, yarı hızda, iki el",
+          "Baştan sona, tam hızda",
+          "Bir hafta daha ayrı ayrı"
+         ],
+         "ex": "Beyin iki işi **küçük lokmada** birleştirir. Bir ölçü oturunca ikinciyi ekle, sonra ikisini bağla.",
+         "no": [
+          "",
+          "Hata ezberlenir.",
+          "Ayrı ayrı iyi olmak, birlikte olmayı öğretmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rag",
+     "title": "Kayan vurgu: ragtime",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yırtık zaman",
+       "beats": [
+        {
+         "b": "**Scott Joplin**, 1902. Sol el marş gibi dümdüz yürür: bas, akor, bas, akor. Sağ el ise vuruşun **üstüne basmaz**, yanına basar. Zaman “yırtılmış” gibi olur: “ragged time”.",
+         "g": "pyn-joplin"
+        },
+        {
+         "b": "Vurgunun beklenen yerden kaymasına **senkop** denir. Kulağın “şimdi!” dediği yerde boşluk, hemen ardından nota. Ayağın sol elle yürür, omzun sağ elle oynar.",
+         "ses": [
+          {
+           "s": "E4:1 G4:1 E4:1 G4:1 E4:1 G4:1 C5:2",
+           "bpm": 116,
+           "bas": "C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:2",
+           "ad": "düz"
+          },
+          {
+           "s": "E4:0.5 G4:1 E4:0.5 G4:1 E4:0.5 G4:1 E4:0.5 G4:1 C5:2",
+           "bpm": 116,
+           "bas": "C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:2",
+           "ad": "senkoplu"
+          }
+         ],
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 100,
+           "t": "bir   iki   bir   iki",
+           "z1": 26,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 170,
+           "t": "·  ●   ·  ●   ·  ●   ·  ●",
+           "z1": 28,
+           "c": "#b5302a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "mzsec",
+       "h": "Kaydı mı?",
+       "tur": [
+        {
+         "q": "Ayağınla vur. Ezgi vuruşun **üstünde** mi, arasında mı?",
+         "o": [
+          "Üstünde: düz",
+          "Arasında: senkop"
+         ],
+         "ex": "Marş: her nota bir **adım**.",
+         "ses": {
+          "s": "C4:1 E4:1 G4:1 E4:1 C5:2",
+          "bpm": 110,
+          "bas": "C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:2"
+         }
+        },
+        {
+         "q": "Bu?",
+         "o": [
+          "Arasında: senkop",
+          "Üstünde: düz"
+         ],
+         "ex": "İlk nota yarım kısa; ondan sonra her şey yarım adım **kaydı**.",
+         "ses": {
+          "s": "C4:0.5 E4:1 G4:1 E4:1 C5:2.5",
+          "bpm": 110,
+          "bas": "C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:2"
+         }
+        },
+        {
+         "q": "Hangisi seni **oynattı**?",
+         "o": [
+          "İkinci",
+          "Birinci"
+         ],
+         "ex": "Aynı notalar. Oynatan nota değil, **yeri**.",
+         "iki": [
+          {
+           "s": "G4:1 G4:1 A4:1 G4:1 E4:2 G4:2",
+           "bpm": 110,
+           "bas": "C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1",
+           "ad": "birinci"
+          },
+          {
+           "s": "G4:0.5 G4:1 A4:1 G4:0.5 E4:1.5 G4:3.5",
+           "bpm": 110,
+           "bas": "C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 C3:1 E3+G3+C4:1",
+           "ad": "ikinci"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "pyakis",
+       "h": "The Entertainer",
+       "b": "İki kısa nota ile girilir. **Do**’lar vuruşun arasına düşüyor; sayma, sol eli dinle ve ona **yaslan**.",
+       "nota": "D4:0.5 D#4:0.5 E4:0.5 C5:1 E4:0.5 C5:1 E4:0.5 C5:3 C5:0.5 D5:0.5 D#5:0.5 E5:0.5 C5:0.5 D5:0.5 E5:1 B4:0.5 D5:1 C5:2",
+       "es": "-:1 C3:1 E3+G3+C4:1 G2:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 G2:1 E3+G3+C4:1 C3:1 E3+G3+C4:1 G2:1 F3+G3+B3:1 C3:2",
+       "bpm": 84,
+       "alan": [
+        "C4",
+        "E5"
+       ],
+       "giris": 1,
+       "say": 4,
+       "sik": 1.6,
+       "need": 0.6,
+       "ex": "1902’de basıldı; 1973’te bir filmle geri döndü ve dünyayı yeniden sardı. Joplin’in notu hep aynıydı: “Ragtime’ı **hızlı çalmayın**.”"
+      },
+      {
+       "t": "anlat",
+       "h": "Sallanmak",
+       "beats": [
+        {
+         "b": "Joplin’in torunları ikili notaları eşit çalmadı: birincisi **uzun**, ikincisi kısa. “Daa-ba daa-ba.” Adı **swing**. Kâğıtta aynı yazılır, elde başka çıkar.",
+         "ses": [
+          {
+           "s": "C4:0.5 E4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:1",
+           "bpm": 108,
+           "ad": "düz"
+          },
+          {
+           "s": "C4:0.67 E4:0.33 G4:0.67 E4:0.33 C4:0.67 E4:0.33 G4:1",
+           "bpm": 108,
+           "ad": "swing"
+          }
+         ],
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 130,
+           "y": 140,
+           "w": 180,
+           "h": 80,
+           "t": "ta-ta ta-ta",
+           "c": "#dfe6f2",
+           "z1": 24
+          },
+          "b": {
+           "k": "kutu",
+           "x": 350,
+           "y": 140,
+           "w": 190,
+           "h": 80,
+           "t": "daa-ba daa-ba",
+           "c": "#fff1cc",
+           "z1": 24
+          }
+         }
+        },
+        {
+         "b": "Hepsi aynı sorudan doğdu: **beklenen yere basmazsam ne olur?** Reggaeton’un trampeti, caz davulu, oryantal ritmin aradaki teki… cevapların hepsi dans ettirir.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "beklenen yer  →  yanı",
+           "z1": 30,
+           "c": "#b85a00"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "u5",
    "title": "Uzaklara",
-   "desc": "Makam, Beethoven, kendi müziğin",
+   "desc": "Makam, Beethoven, Satie ve kendi çalışman",
    "lessons": [
     {
      "id": "makam",
@@ -1944,6 +3802,610 @@
        "tekrar": 3,
        "enaz": 12,
        "ex": "Bir önceki turda çaldığın üç notayı ikinci turda **yeniden** çalarsan dinleyen “şarkı” duyar. Müzik, tekrar edilen fikirdir."
+      }
+     ]
+    },
+    {
+     "id": "satie",
+     "title": "Az nota, çok oda",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Paris, 1888",
+       "beats": [
+        {
+         "b": "**Erik Satie** yirmi iki yaşında, kafelerde piyano çalıyor. Virtüözlerin parmak yarışı yaptığı bir çağda üç küçük parça yazdı: **Gymnopédie**. Neredeyse hiçbir şey olmuyor; kimse kıpırdamak istemiyor.",
+         "g": "pyn-satie"
+        },
+        {
+         "b": "Sol el iki akor arasında ağır ağır sallanıyor: Sol, Re, Sol, Re. İkisinde de **yedinci** nota var; hiçbiri tam eve varmıyor. Ezgi geç geliyor ve acele etmiyor.",
+         "ses": {
+          "s": "G2:1 B3+D4+F#4:2 D2:1 A3+C#4+F#4:2 G2:1 B3+D4+F#4:2 D2:1 A3+C#4+F#4:2 G2:1 B3+D4+F#4:2 D2:1 A3+C#4+F#4:2",
+          "bpm": 66,
+          "ad": "yalnız sol el"
+         },
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "G2",
+           "hi": "F4",
+           "w": 450,
+           "h": 110,
+           "yak": "G2 B3 D4",
+           "yak2": "D3 A3"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Zor olan notalar değil: **boşluğu** doldurmamak. Sayarken içinden konuş, elini kucağına indir, bekle. Sessizlik de senin çaldığın bir şey.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "·          ·          ·",
+           "z1": 40,
+           "c": "#4a463e"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "pyakis",
+       "h": "Gymnopédie No. 1",
+       "b": "İki ölçü **bekle**; sol el odayı kursun. Üçe say. Tuşlara yumuşak dokun, sanki uyuyan biri var.",
+       "nota": "-:7 F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:3",
+       "es": "G2:1 B3+D4+F#4:2 D2:1 A3+C#4+F#4:2 G2:1 B3+D4+F#4:2 D2:1 A3+C#4+F#4:2 G2:1 B3+D4+F#4:2 D2:1 A3+C#4+F#4:2",
+       "bpm": 66,
+       "alan": [
+        "A4",
+        "A5"
+       ],
+       "say": 3,
+       "sik": 1.5,
+       "need": 0.65,
+       "ex": "Dokuz nota çaldın ve oda değişti. Satie buna “**mobilya müziği**” fikriyle devam etti: dinlemek için değil, içinde yaşamak için."
+      },
+      {
+       "t": "mzsec",
+       "h": "Oda hangisi?",
+       "tur": [
+        {
+         "q": "Hangisi daha çok **yer** bırakıyor?",
+         "o": [
+          "İkinci",
+          "Birinci"
+         ],
+         "ex": "Aynı zemin. Birinci anlatıyor, ikinci **düşünüyor**. İkisi de gerekir.",
+         "iki": [
+          {
+           "s": "E5:0.5 D5:0.5 C5:0.5 D5:0.5 E5:0.5 G5:0.5 E5:0.5 C5:0.5 A4:0.5 C5:0.5 D5:0.5 E5:0.5 C5:2",
+           "bpm": 92,
+           "bas": "A2+E3:4 F2+C3:4",
+           "ad": "birinci"
+          },
+          {
+           "s": "E5:2 -:1 C5:1 A4:4",
+           "bpm": 92,
+           "bas": "A2+E3:4 F2+C3:4",
+           "ad": "ikinci"
+          }
+         ]
+        },
+        {
+         "q": "Aynı akor, iki açılış. Hangisi **geniş** bir salonda gibi?",
+         "o": [
+          "İkinci",
+          "Birinci"
+         ],
+         "ex": "Notalar **uzaklaşınca** oda büyür. Sol eli aşağı, sağ eli yukarı al; araya hava girsin.",
+         "iki": [
+          {
+           "s": "C4+E4+G4+B4:4",
+           "bpm": 70,
+           "ad": "birinci"
+          },
+          {
+           "s": "C2+G2+E4+B4:4",
+           "bpm": 70,
+           "ad": "ikinci"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "pydoga",
+       "h": "Sessizlikle doğaçla",
+       "b": "Satie’nin iki akoru dönüyor. Kural: çaldığın kadar **sus**. On beş notadan azı yeter.",
+       "es": "G2+D3+B3:3 D2+A2+F#3:3",
+       "v": {
+        "kk": "......",
+        "hh": "......"
+       },
+       "sub": 2,
+       "bpm": 66,
+       "yak": "A4 B4 C#5 D5 F#5 A5",
+       "lo": "A4",
+       "hi": "A5",
+       "tekrar": 2,
+       "enaz": 6,
+       "ex": "Uzun bir günün sonunda ışığı kapat, bunu gerçek bir piyanoda yap. Kimseye çalma."
+      }
+     ]
+    },
+    {
+     "id": "ic",
+     "title": "Kutunun içi",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "On iki bin parça",
+       "beats": [
+        {
+         "b": "**Cristofori’nin** piyanolarından üçü hâlâ duruyor. 1700’de yaptığı şey teli çekmek değil **vurmaktı**; ve vurduktan sonra çekici geri kaçıran bir kilit. O kilit olmasa çekiç tele yapışır, ses ölürdü.",
+         "g": "pyn-cristofori"
+        },
+        {
+         "b": "Dedesi **klavsen**: tuşa basınca bir kuş tüyü teli çeker. Ne kadar hızlı bassan ses aynı. Barok müziğin pırıltısı ondan; gürleşme yerine nota **çoğaltırlardı**.",
+         "g": "pyn-klavsen"
+        },
+        {
+         "b": "Bugünkü piyanoda yaklaşık 230 tel var. Her biri bir insan ağırlığıyla çekilir; toplamı **yirmi ton**: üç fil. O yüzden içinde dökme demir bir çerçeve durur ve piyano taşıyan **beş kişi** olur.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "20 ton",
+           "z1": 56,
+           "c": "#b5302a"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "230 tel, bir demir çerçeve",
+           "z1": 22,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Kim ne iş yapar?",
+       "b": "Tuşa bastın. Zincirdeki parçalar sırayla çalışıyor. Hangisi ne için?",
+       "bins": [
+        {
+         "k": "v",
+         "n": "Sesi başlatır"
+        },
+        {
+         "k": "b",
+         "n": "Sesi büyütür"
+        },
+        {
+         "k": "k",
+         "n": "Sesi keser ya da uzatır"
+        }
+       ],
+       "items": [
+        {
+         "i": "🔨",
+         "t": "Keçe kaplı çekiç",
+         "a": "v",
+         "ex": "Tele vurup **geri kaçar**. Yıllarla sertleşir; akortçu iğneleyip yumuşatır.",
+         "no": "Klavsende tüy vardı, burada?"
+        },
+        {
+         "i": "🌲",
+         "t": "Ladin göğüs tahtası",
+         "a": "b",
+         "ex": "Telin sesi tek başına cılızdır; altındaki **bir santimlik** ladin tahta onu odaya yayar.",
+         "no": "Gitarın kapağı ne yapar?"
+        },
+        {
+         "i": "🧣",
+         "t": "Damper: teldeki keçe",
+         "a": "k",
+         "ex": "Tuş kalkınca iner, ses **susar**. En tiz on beş yirmi notada yoktur.",
+         "no": "Pedal neyi kaldırıyordu?"
+        },
+        {
+         "i": "🦶",
+         "t": "Sağ pedal",
+         "a": "k",
+         "ex": "Bütün keçeleri **birden** kaldırır.",
+         "no": "Ayağını kaldırınca ne oluyordu?"
+        },
+        {
+         "i": "🪵",
+         "t": "Köprü",
+         "a": "b",
+         "ex": "Telin titreşimini tahtaya **geçirir**; iki metrelik telin bütün enerjisi o küçük çıtadan akar.",
+         "no": "Tel ile tahta nerede buluşur?"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Hangisini almalı?",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "**Konsol (dik) piyano**: teller ayakta. Eve sığar. Ses arkadan çıkar; duvara yapıştırma. Yılda bir **akort** ister; resimde akortçu iş başında.",
+         "g": "pyn-dik",
+         "t": "Dik",
+         "i": "akustik"
+        },
+        {
+         "b": "**Kuyruklu**: teller yatık, çekiç yerçekimiyle döner; hızlı tekrar bundan. Üç metrelik olanı bir **araba** fiyatına.",
+         "g": "pyn-steinway",
+         "t": "Kuyruklu",
+         "i": "sahne"
+        },
+        {
+         "b": "Kulaklıkla gece yarısı çalarsın, akort istemez. Şart: **88 tuş** ve “ağırlıklı” (çekiç mekanizmalı) klavye. Yaylı, hafif tuşlu org parmağını piyanoya hazırlamaz.",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C3",
+           "hi": "B4",
+           "w": 440,
+           "h": 120
+          }
+         },
+         "yeni": 1,
+         "t": "Dijital",
+         "i": "başlangıç"
+        },
+        {
+         "b": "Ucuz piyano pahalı olabilir: çatlak göğüs tahtası, dönen akort burgusu. Almadan önce bir **akortçuya** baktır; bir saatlik ücreti seni yıllardan kurtarır.",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 240,
+           "y": 130,
+           "w": 360,
+           "h": 80,
+           "t": "önce akortçu, sonra nakliye",
+           "c": "#fff1cc",
+           "z1": 22
+          }
+         },
+         "yeni": 1,
+         "t": "İkinci el",
+         "i": "dikkat"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kendi kendine çalan",
+       "beats": [
+        {
+         "b": "1900’lerde salonların gözdesi **pianola**: delikli kâğıt rulo döner, delikten geçen hava tuşu indirir. Rulolar sayesinde yüz yıl önceki ustaların **dokunuşu** bugün yeniden çalınabiliyor.",
+         "g": "pyn-pianola"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Evdeki piyano",
+       "tur": [
+        {
+         "b": "Kışın kaloriferin yanındaki piyano **düşüyor**: akort bozuluyor. Suçlu ne?",
+         "a": {
+          "a": {
+           "k": "kutu",
+           "x": 150,
+           "y": 170,
+           "w": 120,
+           "h": 110,
+           "t": "piyano",
+           "c": "#3a2a1c",
+           "tc": "#fff"
+          },
+          "b": {
+           "k": "kutu",
+           "x": 330,
+           "y": 180,
+           "w": 90,
+           "h": 80,
+           "t": "kalorifer",
+           "c": "#e9e6e0",
+           "z1": 16
+          }
+         },
+         "o": [
+          "Kuruyan hava",
+          "Çok çalınması",
+          "Işık"
+         ],
+         "ex": "Ahşap nem alıp verdikçe şişer, büzülür; teller gevşer. İç duvara koy, odayı **%45 nem** dolayında tut.",
+         "no": [
+          "",
+          "Çalmak iyi gelir.",
+          "Güneş cilayı soldurur, asıl dert kuru hava."
+         ]
+        },
+        {
+         "b": "Ucuz, küçük bir org ile kiralık bir dijital piyano arasında kaldın. Altı ay deneyeceksin.",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C4",
+           "hi": "C5",
+           "w": 300,
+           "h": 110
+          }
+         },
+         "o": [
+          "Kiralık, ağırlıklı tuşlu olan",
+          "Küçük org, taşınır",
+          "İkisini de beklerim"
+         ],
+         "ex": "Parmak **ağırlığı** öğrenir. Altı ay yaylı tuşta çalan, piyanoya oturunca sesi çıkmıyor sanır.",
+         "no": [
+          "",
+          "Şarkıyı öğrenirsin, dokunuşu değil.",
+          "Beklemek de alışkanlık olur."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "calis",
+     "title": "Nasıl çalışılır?",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "karar",
+       "h": "Bir haftan var",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Pazartesi",
+         "b": "Pazar günü arkadaşlarına **Für Elise**’in girişini çalacaksın. Yirmi dakikan var. Nasıl kullanırsın?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#e9e3d8"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 246,
+           "z": -8,
+           "c": "#b3a184"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 120,
+           "y": 242,
+           "s": 1.5,
+           "c": "#7a5a7a",
+           "kad": 1,
+           "uzun": 1,
+           "t": "sen"
+          },
+          "k": {
+           "k": "klavye",
+           "x": 330,
+           "y": 150,
+           "lo": "C4",
+           "hi": "C5",
+           "w": 240,
+           "h": 80
+          }
+         },
+         "o": [
+          [
+           "Takıldığım iki ölçüyü yavaşça tekrarlarım",
+           "On dakikada o iki ölçü **çözüldü**. Gerisi zaten akıyordu."
+          ],
+          [
+           "Baştan sona beş kez çalarım",
+           "Beş kez aynı yerde takıldın. Parmakların **takılmayı** ezberledi."
+          ]
+         ]
+        },
+        {
+         "z": "Çarşamba",
+         "b": "Zor yer yavaşta tamam. Hızda dağılıyor.",
+         "a": {},
+         "o": [
+          [
+           "Metronomu her gün azıcık artırırım",
+           "60, 63, 66… Fark ettirmeden **yetiştin**."
+          ],
+          [
+           "Hızlı hızlı denerim, belki tutar",
+           "On denemede bir tuttu. Pazar günü o bir **gelmeyebilir**."
+          ]
+         ]
+        },
+        {
+         "z": "Cumartesi akşamı",
+         "b": "Hazırsın. Bir saat daha var. Ne yaparsın?",
+         "a": {},
+         "o": [
+          [
+           "Birine çalarım, yanlışta durmadan",
+           "Annen dinledi. Bir yerde şaştın, **devam ettin**; fark etmedi.",
+           "son",
+           "Sahne provası yaptın"
+          ],
+          [
+           "Yeni bir parçaya başlarım",
+           "Beynin iki parçayı karıştırdı. Pazar sabahı girişte **duraksadın**.",
+           "son",
+           "Zamansız heves"
+          ]
+         ]
+        }
+       ],
+       "ex": "Çalışmak ile çalmak **ayrı** iştir. Biri durur, bozar, tekrar eder. Öteki hiç durmaz.",
+       "kim": "Defne, altı aylık piyano öğrencisi"
+      },
+      {
+       "t": "anlat",
+       "h": "Yirmi dakikanın içi",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Her gün yirmi dakika, haftada bir üç saatten **iyidir**. Tuğla gibi: her gece bir sıra örülür.",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "5 + 10 + 5",
+           "z1": 52,
+           "c": "#b85a00"
+          }
+         }
+        },
+        {
+         "b": "Bir gam, yavaş, **eşit**. Bugünkü parçanın tonunda. Sonra gözünü kapat, aynı gam.",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C4",
+           "hi": "C5",
+           "w": 420,
+           "h": 120,
+           "parmak": "C4=1 D4=2 E4=3 F4=1 G4=2 A4=3 B4=4 C5=5"
+          }
+         },
+         "yeni": 1,
+         "t": "5: ısın"
+        },
+        {
+         "b": "Bugün **tek** bir zor yer. Dört ölçüden kısa. Ayrı ayrı eller, sonra birlikte, sonra önüne arkasına bağla.",
+         "a": {
+          "a": {
+           "k": "porte",
+           "x": 240,
+           "y": 100,
+           "n": "C5 B4 A4 G4 F4 E4 D4 C4",
+           "w": 420,
+           "hl": "2 3 4"
+          }
+         },
+         "yeni": 1,
+         "t": "10: bir düğüm"
+        },
+        {
+         "b": "Bildiğin bir şeyi **durmadan** çal ya da kulaktan bir ezgi ara. Kapağı gülümseyerek kapat; yarın dönmek istersin.",
+         "a": {
+          "a": {
+           "k": "kalabalik",
+           "x": 240,
+           "y": 230,
+           "n": 6
+          }
+         },
+         "yeni": 1,
+         "t": "5: keyif"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "pyduy",
+       "h": "Kulak kahvaltısı",
+       "b": "Isınma: iki nota duy, ikincisini bul. Bütün oktav açık.",
+       "set": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        12
+       ],
+       "n": 6,
+       "ex": "Her çalışmaya bununla başla: bir dakika sürer, on yılda **kulak** yapar."
+      },
+      {
+       "t": "tani",
+       "h": "Öğretmen ne derdi?",
+       "tur": [
+        {
+         "b": "Bir yeri yedi kez doğru, sekizincide yanlış çaldın ve kapattın. Beynin gece **hangisini** saklar?",
+         "a": {
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 140,
+           "t": "✓✓✓✓✓✓✓ ✗",
+           "z1": 40,
+           "c": "#1d1d22"
+          }
+         },
+         "o": [
+          "En çok sonuncuyu",
+          "Yalnız doğruları",
+          "Hiçbirini"
+         ],
+         "ex": "Son tekrar **iz** bırakır. Yanlışla bitirme: yavaşla, bir kez doğru çal, **öyle** kapat.",
+         "no": [
+          "",
+          "Keşke; beyin ayırmaz.",
+          "Uyku tam da bunun için."
+         ]
+        },
+        {
+         "b": "Üç aydır aynı parça. Güzel çalıyorsun, sıkıldın. Ne yapmalı?",
+         "a": {
+          "k": {
+           "k": "klavye",
+           "x": 240,
+           "y": 80,
+           "lo": "C4",
+           "hi": "C5",
+           "w": 420,
+           "h": 120
+          }
+         },
+         "o": [
+          "Dinlendirip yenisine geçmek",
+          "Kusursuz olana dek sürdürmek",
+          "Piyanoyu bırakmak"
+         ],
+         "ex": "Dinlenen parça bir ay sonra **daha iyi** gelir. Üç parça elde tut: biri yeni, biri olgun, biri eski dost.",
+         "no": [
+          "",
+          "Kusursuzluk sıkıntıyla gelmez.",
+          "Sıkılan sen değilsin, parça."
+         ]
+        }
+       ]
       }
      ]
     }

@@ -1,4 +1,5 @@
 from kur import *
+import piyano_ek as EK
 ID='piyano'
 _E=os.path.dirname(os.path.abspath(__file__))+f'/{ID}.eski.json'
 if not os.path.exists(_E): json.dump({f'{l}{i}':s for l,ss in adimlar(oku(ID)).items() for i,s in enumerate(ss) if s['t'] in('keys','ear','staff','chord')},open(_E,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
@@ -49,7 +50,7 @@ nabiz=D('nabiz','İlk şarkı',9,
 
 nese=D('nese','Neşeye Övgü',10,
  A('Soru cümlesi, cevap cümlesi',
-  T('1824, Viyana. Beethoven artık **hiç duymuyor**. Dokuzuncu Senfoni bitince alkışı fark etmez; bir şarkıcı onu seyirciye döndürür. O gecenin ezgisi beş parmağa sığar.',k=kisi(240,235,c='#2f2a33',sac='#8a8478',ceket=1,s=1.4)),
+  G('1824, Viyana. Beethoven artık **hiç duymuyor**. Dokuzuncu Senfoni bitince alkışı fark etmez; bir şarkıcı onu seyirciye döndürür. O gecenin ezgisi beş parmağa sığar.','pyn-beethoven'),
   T('İlk cümleyi dinle. **Re**’de biter. Kulağın “ee, sonra?” der.',yeni=1,ses=P(NA1,132),k=KL(80,lo='C4',hi='G4',w=380,h=140,ad=1,yak='D4')),
   T('İkincisi neredeyse aynı ama **Do**’da biter. Soru cevaplanır. Bu “ev” notasına **tonik** denir; şarkıların çoğu ona dönerek biter.',ses=P(NA2,132),k=dict(yak='C4'))),
  dict(t='mzsec',h='Bitti mi, sürüyor mu?',tur=[
@@ -157,6 +158,7 @@ elise=D('elise','Für Elise',10,
   T('Birazdan bir eşlik başlayacak. Yalnız **sarı** tuşlara bas. Az nota çal, **boşluk** bırak, hoşuna giden üç notayı **tekrar et**.')),
  dict(t='pydoga',h='Doğaçla',b='Doğrusu yok. Bir cümle söyle, sus, cevap ver.',es='A2+C3+E3:4 F2+A2+C3:4 C3+E3+G3:4 G2+B2+D3:4',v=dict(kk='x...x...',sn='..x...x.',hh='xxxxxxxx'),sub=2,bpm=92,yak='A4 C5 D5 E5 G5 A5',lo='A4',hi='A5',tekrar=3,enaz=12,ex='Bir önceki turda çaldığın üç notayı ikinci turda **yeniden** çalarsan dinleyen “şarkı” duyar. Müzik, tekrar edilen fikirdir.'),tag='Yap')
 
-yaz(ID,[('İlk şarkı','Harita, nabız, beş parmak',[harita,nabiz,nese]),('Kulak ve akor','Duyduğunu bulmak, üç notayla zemin',[kulak,akor]),('İki el','Sol el, dört akor, akıcı geçiş',[solel,dort]),('Kâğıt ve merdiven','Nota okumak, gam, siyah tuşlar',[nota,gam]),('Uzaklara','Makam, Beethoven, kendi müziğin',[makam,elise])],
- sub='Düşen notalarla nabzın üstünde çal, duyduğunu kulaktan bul, sol eli ekle. Sonunda Für Elise’in girişi ve kendi doğaçlaman.',
- review=[dict(k='Do nerede?',v='İkili siyah grubun hemen solunda. Fa, üçlü grubun solunda.'),dict(k='Majör ve minör',v='Kökten 4 + 3 yarım ses majör, 3 + 4 minör.'),dict(k='Ev notası',v='Ezginin dönüp dinlendiği nota: tonik.'),dict(k='Üç temel akor',v='Do ev, Fa gezinti, Sol eve dönmek ister. Ezginin notası hangi akorun içindeyse o uyar.'),dict(k='Çevirme',v='Aynı üç nota, başka sıra. El zıplamasın diye en yakını seçilir.'),dict(k='Majör gam',v='Tam, tam, yarım, tam, tam, tam, yarım.'),dict(k='Porte çapaları',v='Sol anahtarı ikinci çizgiye dolanır: Sol. Orta Do altta ek çizgide.')])
+yaz(ID,[('İlk şarkı','Harita, nabız, beş parmak, dokunuş',[harita,nabiz,nese,EK.dokunus]),('Kulak ve akor','Duyduğunu bulmak, üç notayla zemin',[kulak,akor,solel,EK.zemin]),('İki el','Dört akor, sol elin kumaşları, blues',[dort,EK.dokuma,EK.blues]),
+ ('Kâğıt ve merdiven','İki porte, gam, Bach ve ragtime',[nota,EK.fa,gam,EK.bach,EK.rag]),('Uzaklara','Makam, Beethoven, Satie ve kendi çalışman',[makam,elise,EK.satie,EK.ic,EK.calis])],
+ sub='Düşen notalarla nabzın üstünde çal, duyduğunu kulaktan bul, sol eli ekle. Tuşa fısılda ya da gürle, pedalı kulağınla değiştir, şarkılara akor bul, blues çal; Bach, Joplin, Beethoven ve Satie’den birer cümle senin olsun.',
+ review=EK.REV+[dict(k='Do nerede?',v='İkili siyah grubun hemen solunda. Fa, üçlü grubun solunda.'),dict(k='Majör ve minör',v='Kökten 4 + 3 yarım ses majör, 3 + 4 minör.'),dict(k='Ev notası',v='Ezginin dönüp dinlendiği nota: tonik.'),dict(k='Üç temel akor',v='Do ev, Fa gezinti, Sol eve dönmek ister. Ezginin notası hangi akorun içindeyse o uyar.'),dict(k='Çevirme',v='Aynı üç nota, başka sıra. El zıplamasın diye en yakını seçilir.'),dict(k='Majör gam',v='Tam, tam, yarım, tam, tam, tam, yarım.'),dict(k='Porte çapaları',v='Sol anahtarı ikinci çizgiye dolanır: Sol. Orta Do altta ek çizgide.')])
