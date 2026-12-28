@@ -181,3 +181,10 @@ Kullanıcının dokuz kursluk son listesi 27 Aralık’ta bitti. Derinleştirilm
 Yükleme sırası: `src/mods` alfabetik birleşir. Bir dosya, kendinden sonra gelen dosyadaki `const` tabloya en üst düzeyde dokunursa bütün sayfa boş kalır; doğrulayıcı bunu görmez, yalnız tarayıcı görür. İşlev içinden kullanmak serbesttir.
 
 Tuzaklar: yeni `HERO` için `bind` gerekli (yoksa kurs “yüklenemedi” der); çok turlu adımda `s._auto` olmazsa e2e düşer; `bar` düğmesi kapatma alanı `dis`; portrelerde kur.py başı keser, üstten kırp.
+
+## Yeni kurslar (28 Aralık 2026)
+
+- **Moğollar ve İpek Yolu** (23 ders): `mogol1.py, mogol2.py, mogollar.py`, harita `mog_veri.py`, `src/mods/mogol.js` (mggoc, mgat, mgricat, mgyam, mgman, mggel, mgkervan). Haritadaki 1200’ler sınırları yaklaşıktır; `kes()` kadrajı harita kenarında tutar.
+- **Çizim yapmak** (23 ders): `cizim-yapmak.py`, `src/mods/cizim.js` (rzcizgi, rzkopya, rzgoz, rzufuk, rzkutu, rzton, rzisik, rztara, rzyuz, rzdefter). Kutu iki kaçış noktasıyla çizilir; tek kaçışlı hâli ufkun üstünde yanlış görünüyordu.
+- **İnsan vücudu** (22 ders): `insan-vucudu.py`, `src/mods/vucut.js` (vuyer, vukalp, vunabiz, vutans, vunefes, vukan, vuseker, vuantikor, vutepki, vukor, vuduy, vubel, vukahve, vutahlil). Tarama ve aşı bilgileri Aralık 2026 tarihlidir, yılda bir bakılmalı.
+- **Sihirbazlık** (19 ders): `sihirbazlik.py`, `src/mods/sihir.js` (hobyirmi, hobsutun, hobanahtar, hobsayi, hobdizi, hobikili, hobgoril, hobfark, hobbakis, hobkara, hobbarnum, hobaci, hobset). Bul karayıda ikinci paralı elden sonra kazanmak yoktur; bilerek öyle.
