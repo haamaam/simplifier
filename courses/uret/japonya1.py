@@ -86,7 +86,7 @@ def gez(h,b,en,boy,km,yer,av=None,**k):
   return r
 def ilk(h,en,boy,km,*t,**k): return dict(t='ghil',h=h,en=en,boy=boy,km=km,tur=[dict(zip(('il','b','ex'),q)) for q in t],**k)
 BAH=dict(zf=ob('fon',240,145,z=-9,c='#e6eed9'),zz=ob('zemin',240,238,z=-8,c='#a9bd85'))
-DEN=dict(zf=ob('fon',240,145,z=-9,c='#dbe7ee'),zz=ob('kutu',240,262,z=-8,w=500,h=70,t='',c='#6f9fbd',cc='#6f9fbd'))
+DEN=dict(zf=ob('fon',240,145,z=-9,c='#dbe7ee'),zz=ob('kutu',240,235,z=-8,w=500,h=50,t='',c='#6f9fbd',cc='#6f9fbd'),zq=ob('zemin',240,246,z=-7,c='#b9a983'))
 TAT=dict(zf=ob('fon',240,145,z=-9,c='#efe6cf'),zz=ob('zemin',240,240,z=-8,c='#c9b276'))
 SEH=dict(zf=ob('fon',240,145,z=-9,c='#dfe5ea'),zz=ob('zemin',240,240,z=-8,c='#a9adb2'))
 KGT=dict(zf=ob('fon',240,145,z=-9,c='#f3ead6'))
@@ -123,9 +123,9 @@ samuray=D('samuray','Samuray kimdi?',9,
   ZZ('Hep kılıçla mı savaşırlardı?','Hayır. Önce yay, sonra **mızrak**, 1543’ten sonra tüfek. Kılıç, yakında kalınca çekilen son silahtı; barış yıllarında **simgeye** dönüştü.',**BAH,a=sam(130,yay=1,kilic=0),b=sam(240,mizrak=1,c='#2f4a6a'),c=sam(350,tufek=1,c='#5a6a3a')),
   ZZ('Ölümüne sadık mıydılar?','İç savaş yıllarında taraf değiştirmek **sıradandı**. Sadakat öğüdü en çok, savaşın olmadığı yüzyıllarda yazıldı: ihtiyaç duyulan şey öğütlenir.',**TAT,a=sam(170),b=ob('ok',220,170,x2=290,y2=170,w=5,iki=1),c=sam(340,c='#2f4a6a')),
   ZZ('Kadınlar?','Samuray ailesinin kadını **naginata** (uzun saplı kılıç) öğrenir, bey seferdeyken kaleyi yönetirdi. 1868’de Aizu’da kadınlardan bir birlik kendi isteğiyle savaştı.',**TAT,a=dict(kisi(200,240,kad=1,c='#7a3a5a',uzun=1,sac='#1d1d22')),b=ob('cizgi',232,240,x2=232,y2=110,c='#6b4a2a',w=5),c=ob('cizgi',232,110,x2=246,y2=78,c='#b9c4cc',w=9)),
-  ZZ('Ninja var mıydı?','Casus vardı, adı **şinobi**. Kara tulum ise tiyatrodan: sahnede dekor taşıyan “görünmez” işçinin kıyafeti.',**TAT,a=ob('ninja',240,238))),
+  ZZ('Ninja var mıydı?','Casus vardı, adı **şinobi**. Kara tulum ise tiyatrodan: sahnede dekor taşıyan “görünmez” işçinin kıyafeti.',**TAT,a=kisi(190,240,c='#1d1d22',pc='#1d1d22',sapka='esarp',sc='#1d1d22',yuz='duz',t='sahnede'),b=koy(300,t='gerçekte'))),
  A('Yüz yıl savaş',
-  M('1467’de iki aile şogunluk için savaştı, Kyoto yandı. Merkez çöktü; her kale kendi başına kaldı. Bu döneme **Sengoku**, “savaşan ülkeler” çağı denir. Yüz elli kadar bey, birbirine karşı.',35.4,135.8,1300,goster='kyoto',bolge='yakin dis tok',boladi=0),
+  M('1467’de iki aile şogunluk için savaştı, Kyoto yandı. Merkez çöktü; her kale kendi başına kaldı. Bu döneme **Sengoku**, “savaşan ülkeler” çağı denir. Yüz elli kadar bey, birbirine karşı.',35.4,135.8,1300,goster='kyoto edo osaka nagaz hagi kago kana sendai',bolge='jap',boladi=0),
   T('Bir köylünün oğlu genel komutan, bir yağ satıcısı bey olabiliyordu. “**Aşağıdaki yukarıdakini devirir**” diye bir söz çıktı. Tam o sırada güneyden bir gemi geldi.',yeni=1,**DEN,a=ob('gemi',240,232,s=1.3))),
  tani('Kimin gücü var?',
   q3('1500’lerdesin. Ülkede **bir imparator, bir şogun, yüz elli bey** var. Pirincini kim toplar?',dict(**TAT,a=dict(bey(110,c='#e8e2d0'),t='imparator'),b=sam(240,t='şogun'),c=sam(370,c='#2f4a6a',t='bey')),['En yakın kaledeki bey','Kyoto’daki imparator','Merkezdeki şogun'],'Unvan yukarıda, **kale** aşağıda. Ülkeyi birleştirmek isteyen, kaleleri tek tek almak zorunda.',['','Onun ambarı boşalmış durumda.','1467’den sonra sözü kendi kapısında biter.']),
@@ -166,7 +166,7 @@ uclu=D('uclu','Üç adam, bir kuş',10,
   dict(z='Öğle',b='Kobayakawa **15 bin** adamıyla tepede kımıldamıyor. İki taraf da ona işaret yakıyor.',a=dict(m=None,**BAH,a=sam(130),b=ob('dag',360,238,s=1.2),c=yazi(360,90,'?',50,K)),
    o=[['Onun tepesine ateş açtırırım','Genç bey irkildi ve kararını verdi: yamaçtan **eski dostlarının** üstüne indi. İki saat sonra savaş bitmişti.','son','Tarihte olan'],['Elçi yollar, rica ederim','Elçi yolda; düşman da elçi yollamış. Kararsız adama **soru** değil, baskı karar verdirir.','son','Akşama kadar beklenen elçi']]),
   ex='Tepeye ateş açtırdığı anlatılır; tarihçiler ayrıntıda anlaşamıyor. Sonuç belli: savaş meydanından önce **mektuplarda** kazanıldı.'),
- A('Yedi yüz mektup değil, bir harita',
+ A('Kazananın haritası',
   M('Ieyasu 1603’te şogun oldu. Kazananlara toprağı **uzaklığa göre** dağıttı: eski dostlar yolların üstüne, sonradan boyun eğenler (**dış beyler**) uçlara. Haritayı iyi oku; 268 yıl sonra yine lazım olacak.',35.6,135.8,1500,bolge='tok yakin dis',lej='tok yakin dis',boladi=0,goster='edo kyoto seki')),
  tani('Kimi nereye?',
   q3('Sen Ieyasu’sun. Savaşta karşına geçmiş, hâlâ zengin bir bey var: **Satsuma**. Nereye koyarsın?',dict(**MA_(35.6,135.8,1500,bolge='tok yakin dis',boladi=0,goster='edo')),['Edo’ya en uzak uçta bırakırım','Edo’nun hemen yanına alırım','Kyoto’ya, imparatorun yanına'],'Güneybatı ucu: ordusunun gelmesi haftalar sürer. Ama uzaktaki bey **gözden de uzaktır**; gemi yapar, silah alır…',['','Yatak odanın yanına düşman koymazsın.','İmparatorla birleşirse işin biter.']),
@@ -240,7 +240,7 @@ pirinc=D('pirinc','Pirinçle ödenen maaş',9,
   dict(n=1000,on=60,gider=46,b='Bu yıl hava kötü gidebilir: hasat **yüzde 70’te** kalırsa söz verdiğin çuvalı bile çıkaramazsın. Kışa **46 bin** gerek.',hal=[dict(ad='Bol hasat',f=35,u=1),dict(ad='Olağan',f=60,u=1),dict(ad='Kıtlık',f=90,u=.7)],ex='Yarı yarıya. Çok satarsan **kıtlıkta** eksik çuvalı pahalıdan alıp teslim edersin; az satarsan bollukta batarsın.')]),
  A('Bayrakla borsa',
   T('Fiyatı ilk öğrenen kazanır. Tüccarlar tepelere adam dikti; dürbünle bakıp **bayrakla** aktardılar. Osaka fiyatı 40 kilometre ötedeki Kyoto’ya **birkaç dakikada**, Hiroşima’ya yarım saatte vardı.',**BAH,a=ob('dag',110,238,s=1),b=koy(110,150,s=.7,el=1),c=ob('dag',370,238,s=1),d=koy(370,150,s=.7,el=1),e=ob('ok',160,110,x2=320,y2=110,w=4,c=K)),
-  T('Fiyatı çizerken gün içi en yüksek ve en düşüğü bir **mumla** göstermek de Japon pirinç tüccarlarına bağlanır. Bugün borsa ekranlarındaki **mum grafik** onların çizimi.',yeni=1,**KGT,**{f'k{i}':ob('cubuk',90+i*50,210-h-12,h=w,w=22,c=c) for i,(h,w,c) in enumerate([(20,40,Yy),(45,30,Yy),(50,44,K),(30,36,K),(48,60,Yy),(84,34,Yy),(96,40,K)])})),
+  T('Fiyatı çizerken gün içi en yüksek ve en düşüğü bir **mumla** göstermek de Japon pirinç tüccarlarına bağlanır. Bugün borsa ekranlarındaki **mum grafik** onların çizimi.',yeni=1,**KGT,**{f'k{i}':ob('cubuk',90+i*50,210-h-12,h=w,w=22,c=c) for i,(h,w,c) in enumerate([(20,40,Yy),(45,30,Yy),(50,44,K),(30,36,K),(48,60,Yy),(84,34,Yy),(96,40,K)])},**{f'm{i}':ob('cizgi',90+i*50,210-h-w-24,x2=90+i*50,y2=210-h,c='#4a463e',w=2.5,z=-1) for i,(h,w) in enumerate([(20,40),(45,30),(50,44),(30,36),(48,60),(84,34),(96,40)])})),
  tani('Pirinç ve güç',
   q3('Şogun fiyatı **yükseltmek** istiyor, çünkü samurayın maaşı pirinç. Kim ayaklanır?',dict(**SEH,a=ob('kalabalik',240,238,n=14)),['Şehirde pirinci satın alan halk','Pirinci satan samuray','Ambardaki tüccar'],'1787’de Edo ve Osaka’da pirinççi dükkânları basıldı. Aynı fiyat birine maaş, öbürüne **ekmek**.',['','Eline daha çok gümüş geçer.','Elindeki mal değerlendi.']),
   q3('200 yıllık barışın sonunda beyliklerin çoğu **borçlu**. Bu neyi hazırlar?',dict(**TAT,a=sam(150,s=.95),b=ob('belge',260,160,w=60,h=76,t='borç',z1=14),c=ob('belge',330,160,w=60,h=76,t='borç',z1=14)),['Düzene bağlılığın zayıflamasını','Yeni bir fetih çağını','Tüccarın samuray olmasını'],'Aç samuray, onu aç bırakan düzeni **savunmaz**. Birkaç ders sonra devrimi bu alt rütbeli samuraylar yapacak.',['','Ordunun ayakkabısı bile yok.','Bazısı unvan satın aldı, ama düzeni bu yıkmadı.'])),tag='Yap')
@@ -297,7 +297,7 @@ kara=D('kara','Kara gemiler',10,
    o=[['İki limanı açar, zaman kazanırım','Kanagava Antlaşması: savaş yok, ticaret henüz yok. Kazanılan yıllarda **top dökümü** ve donanma okulu.','son','Tarihte olan'],['Topları ateşlerim','Çin’in yaşadığı: limanlar yanar, antlaşma **daha ağır** olur.','son','Çin’in yolu']]),
   ex='Abe zayıf değildi; **eli** zayıftı. Oynadığı kart zamandı.'),
  A('Eşit olmayan imza',
-  T('1858’de asıl ticaret antlaşmaları geldi. İki madde yaraladı: suç işleyen yabancıyı **kendi konsolosu** yargılayacak ve Japonya kendi **gümrük vergisini** belirleyemeyecek.',**TAT,a=ob('belge',150,145,w=110,h=140,t='1. yabancıya\nkendi mahkemesi',z1=13),b=ob('belge',330,145,w=110,h=140,t='2. gümrük\nyabancıyla',z1=13)),
+  T('1858’de asıl ticaret antlaşmaları geldi. İki madde yaraladı: suç işleyen yabancıyı **kendi konsolosu** yargılayacak ve Japonya kendi **gümrük vergisini** belirleyemeyecek.',**TAT,a=ob('belge',150,145,w=150,h=150,t='1. yabancıya\nkendi mahkemesi',z1=15),b=ob('belge',330,145,w=150,h=150,t='2. gümrük\nyabancıyla',z1=15)),
   T('İçerisi karıştı. Yabancı, altını gümüşle Japonya’da **üçte bir** fiyatına alıyordu; altın kaçtı, fiyatlar fırladı. Kılıçlılar yabancılara saldırdı. Bir slogan yayıldı: “**İmparatoru yücelt, barbarı kov**.”',yeni=1,**TAT,a=sam(150),b=bat(330),c=ob('ok',190,165,x2=290,y2=165,w=5,c=K))),
  fms('Dejima’dan okunan haber','1840’larda Edo bunları biliyordu. Hangi sonucu çıkarırdın?',[('d','Donanma lazım'),('z','Zaman kazan'),('i','İçeriyi düzelt')],
   ('🚢','Buharlı gemi rüzgâr beklemiyor','d','Kıyı toplarının arkasında bekleyen bir ülke, **seçme** hakkını kaybeder.','Kim nereye gidebilir?'),
