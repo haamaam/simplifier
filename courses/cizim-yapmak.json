@@ -407,74 +407,113 @@
       },
       {
        "t": "anlat",
-       "h": "Kalemi yazar gibi tutma",
+       "h": "Eline kalem al, dene",
+       "bicim": "adim",
        "beats": [
         {
-         "b": "Yazarken kalemi ucundan sıkarsın, yalnız **parmaklar** oynar. Küçük harf için iyi, uzun çizgi için kötü: çizgi hep yay yapar.",
+         "b": "Bir kâğıt ve bir kalem al. Üç adımda **iki ayrı tutuşu** deneyeceksin. Yazı tutuşu harf için iyidir, uzun çizgi için değil.",
          "a": {
           "a": {
-           "k": "belge",
-           "x": 240,
+           "k": "rztutus",
+           "x": 250,
            "y": 150,
-           "w": 260,
-           "h": 170
-          },
-          "b": {
-           "k": "cizgi",
-           "x": 200,
-           "y": 170,
-           "x2": 270,
-           "y2": 90,
-           "c": "#e0a030",
-           "w": 11
-          },
-          "c": {
-           "k": "daire",
-           "x": 207,
-           "y": 162,
-           "w": 15,
-           "c": "#e2ad88"
+           "mod": "yaz"
           }
          }
         },
         {
-         "b": "Kalemi **ortasından**, gevşek tut; kâğıda yan yatsın. Uzun çizgide **omuz** oynar, orta boyda dirsek, yalnız ince ayrıntıda parmak.",
-         "a": {
-          "c": {
-           "k": "daire",
-           "x": 238,
-           "y": 126,
-           "w": 15,
-           "c": "#e2ad88"
-          }
-         }
-        },
-        {
-         "b": "Kâğıdı dik tut ya da altına kitap koy. Masaya yatık kâğıda **eğik** bakarsın; çizdiğin her şey uzar, kalkınca şaşırırsın.",
+         "b": "Parmakların uca çok yakın: **3 santim** kadar. Kâğıda soldan sağa, sayfa boyu bir çizgi çek.",
          "a": {
           "a": {
-           "k": "kisi",
-           "x": 120,
-           "y": 240,
-           "s": 1.25
-          },
-          "b": {
-           "k": "cizgi",
-           "x": 220,
-           "y": 236,
-           "x2": 340,
-           "y2": 130,
-           "c": "#8a5a36",
-           "w": 8
-          },
-          "c": {
-           "k": "cizgi",
+           "k": "rztutus",
+           "x": 250,
+           "y": 150,
+           "mod": "yaz"
+          }
+         },
+         "yeni": 1,
+         "t": "Yazar gibi tut"
+        },
+        {
+         "b": "Parmaklarını uçtan **8 santim** geriye al. Kalemi kâğıda doğru yatır. Sıkma: biri çekse elinden kaysın.",
+         "a": {
+          "a": {
+           "k": "rztutus",
+           "x": 250,
+           "y": 150,
+           "mod": "ciz"
+          }
+         },
+         "yeni": 1,
+         "t": "Geriye kay"
+        },
+        {
+         "b": "Bu kez parmaklarını **oynatma**; kolunu kaydır. İki çizgini karşılaştır: ilki kesik kesik yaydır, ikincisi daha açık renkli ama tek hareket.",
+         "a": {
+          "a": {
+           "k": "rzcizgi2",
            "x": 240,
-           "y": 206,
-           "x2": 316,
-           "y2": 138,
-           "c": "#fffdf7",
-           "w": 14
+           "y": 145
+          }
+         },
+         "yeni": 1,
+         "t": "Aynı çizgiyi yine çek"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "rzkol",
+       "h": "Çizgiyi hangi eklem çeker?",
+       "b": "Kendi koluna **yukarıdan** bakıyorsun. Dört ekleme sırayla dokun: hangisi ne kadar uzun çizgi çekiyor?",
+       "tur": [
+        {
+         "b": "Bir portrede **göz kapağının** ince kıvrımı. Hangi eklem?",
+         "e": [
+          "parmak"
+         ],
+         "ex": "Küçük ve dikkatli iş **parmağındır**. Yazı tutuşuna da yalnız burada dönersin."
+        },
+        {
+         "b": "Büyük bir kâğıtta, boydan boya **ufuk çizgisi**. Hangi eklem?",
+         "e": [
+          "omuz"
+         ],
+         "ex": "**Omuzdan** çek: parmak ve bilek kilitli, bütün kol birlikte. Elini masadan hafifçe kaldır."
+        },
+        {
+         "b": "Portrenin **baş yuvarlağı**, bir tabak kadar. Hangi eklem?",
+         "e": [
+          "dirsek",
+          "omuz"
+         ],
+         "ex": "**Dirsek** ya da omuz. Bilekle denersen yuvarlak küçülür ve yamulur."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kâğıt nasıl dursun?",
+       "beats": [
+        {
+         "b": "Kâğıt masada yatıksa üst kenarı gözünden uzaktadır ve sana **kısa** görünür. Farkında olmadan uzatırsın: çizdiğin daire, kâğıdı kaldırınca **yumurta** çıkar.",
+         "a": {
+          "a": {
+           "k": "rzegim",
+           "x": 230,
+           "y": 145,
+           "mod": "yatik"
+          }
+         }
+        },
+        {
+         "b": "Çaresi: altına kalın bir kitap koy. Kâğıt gözüne dik bakınca iki ucu eşit uzakta olur, daire **daire** kalır. Şimdi yap: bir daire çiz, kâğıdı kaldır, karşıdan bak.",
+         "a": {
+          "a": {
+           "k": "rzegim",
+           "x": 230,
+           "y": 145,
+           "mod": "dik"
           }
          },
          "yeni": 1
@@ -535,7 +574,7 @@
        "h": "Kâğıtta",
        "beats": [
         {
-         "b": "**Ton merdiveni.** Beş kutu çiz. İlkini boş bırak, sonuncuyu kalemin en koyusuyla doldur, aradaki üçünü eşit adımlarla koyult. 12. derste lazım olacak; sakla.",
+         "b": "**Ton merdiveni.** Beş kutu çiz. İlkini boş bırak, sonuncuyu kalemin en koyusuyla doldur, aradaki üçünü eşit adımlarla koyult. Tarama dersinde lazım olacak; sakla.",
          "a": {
           "k0": {
            "k": "kutu",

@@ -123,6 +123,17 @@ yollar=D('yollar','E-5, TEM, Basın Ekspres',9,
  S('Haritaya bakmadan söyle: bir yer “E-5 kenarında, metrobüs durağına yakın” diye anlatılıyor. Hangisi olabilir?',['Mecidiyeköy','Bebek','Kuzguncuk'],'Bebek ve Kuzguncuk Boğaz kıyısındadır; ikisine de E-5 değil **sahil yolu** gider.'),
  S('Cuma 18.00, Levent’ten Ataşehir’e arabayla döneceksin. Hangi yoldan gidersin?',['TEM’den 2. köprü','Sahil yolundan Avrasya Tüneli','Basın Ekspres’ten Mahmutbey'],'Levent’in arkasından TEM’e çıkılır, 2. köprüden sonra Ümraniye ve Ataşehir gelir. O saatte **yavaş** gider; metro bölümünde bunun çaresi var.'),tag='Öğren')
 
+# yürüyüş haritaları: OpenStreetMap'ten $TEMP/geo/yurk/rota2.py ile çıkarıldı (metre, ilk durak sıfır noktası)
+import json as _j,os as _o,math as _m
+_YU={}
+def _yu(ad):
+  if ad not in _YU:_YU[ad]=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),f'yuruyus-{ad}.json'),encoding='utf-8'))
+  return _YU[ad]
+def yuru_xy(ad,la,lo):
+  a,b=_yu(ad)['o'];return [round((lo-b)*111320*_m.cos(_m.radians(a))),round((a-la)*111320)]
+def yuru_hr(ad,*yazi):
+  h=_yu(ad);return {**{k:h[k] for k in('yol','su','yapi','bac')},'ad':[[t,*yuru_xy(ad,la,lo),*r] for t,la,lo,*r in yazi]}
+
 # ═════════ 2. Eski merkez
 yarimada=D('yarimada','Eski şehir',9,
  gez('Yarımadada bir gün','Üç büyük imparatorluğun başkenti, yürüyerek gezilecek kadar küçük. Önce **Sultanahmet** çevresini, sonra çarşıları aç.',41.0118,28.9700,4.2,'sultanahmet ayasofya yerebatan topkapi gulhane sirkeci eminonu misircarsisi kapalicarsi beyazit suleymaniye laleli',
@@ -130,12 +141,26 @@ yarimada=D('yarimada','Eski şehir',9,
    ('Günlerden **pazar**. Kuyumcu bakacaktın, kapılar kapalı. Hangi çarşının önündesin?','kapalicarsi','Pazar günü kapalı. Mısır Çarşısı ise açıktır.','Beyazıt Meydanı’nın arkası.'),
    ('Üniversite öğrencisi arkadaşınla okulun **büyük kapısında** buluşacaksın.','beyazit','İstanbul Üniversitesi’nin kapısı meydana bakar.'),
    ('Taksim yönünden Marmaray’la geldin. Yukarıda, Paris’ten gelen ünlü trenin (**Orient Express**) son durağı olan eski gar var.','sirkeci','Marmaray’ın Avrupa kıyısındaki son durağı. Sonra denizin altına girer.')],enaz=9,sur=1),
- B('oku','Kapalıçarşı’dan iskeleye',
-  M('Beyazıt’tan Kapalıçarşı’ya gir, öbür kapısından çık: karşına bir yokuş çıkar. Buradan denize kadar **on beş dakika** yürüyeceksin ve bütün yol pazar olacak.',41.0135,28.9695,1.9,goster='beyazit kapalicarsi misircarsisi eminonu'),
-  dict(t='Mahmutpaşa Yokuşu',b='Turist azalır, sesler yükselir. Gelinlik, sünnet kıyafeti, perde, çeyiz. İstanbul’da düğünü olan hemen herkesin yolu bir kez **buradan** geçer. Fiyatlar AVM’dekinden düşük, kalabalık ondan fazladır.'),
-  dict(t='Tahtakale',b='Yokuşun sonunda ne satıldığını saymak zorlaşır: tartı, oyuncak, ip, baharat kavanozu, parti süsü. Burası **toptancıdır**; bir düzine alan esnafla aynı tezgâhtan sen de bir tane alırsın. Mahalledeki dükkânın malı büyük ölçüde buradan çıkar.'),
-  dict(t='Mısır Çarşısı ve kahve kokusu',g='ist-x-baharat',b='Kokuyu önce alırsın. Çarşının yan kapısındaki kuyruk **Kurukahveci Mehmet Efendi’nin**. Yanındaki açık sokakta peynir, pastırma, çiçek, hatta sülük satılır. Çarşının içinde lokum ve baharat; dışındakiler biraz daha ucuz.'),
-  dict(t='Rıhtım',g='ist-x-olta',b='Alt geçitten çıkınca deniz. Sallanan teknelerde balık ızgarada, yanında kırmızı turşu suyu. Önünde Galata Köprüsü: üstünde olta tutanlar, **altında lokantalar**. Karşı kıyı Karaköy.')),
+ dict(t='isyuru',h='Kapalıçarşı’dan iskeleye',b='Beyazıt’tan denize kadar yürüyeceksin. Harita gerçek sokak haritası; **mavi nokta sensin**, numaralar durduğun yerler. Yol ayrımlarında yönü sen seçeceksin.',
+  hr=yuru_hr('kapalicarsi',('Kapalıçarşı',41.0107,28.9682),('Mısır Çarşısı',41.01695,28.9710),('Haliç',41.0188,28.9705,'#2f6f93')),
+  dur=[
+   dict(t='Beyazıt Meydanı',g='ist-beyazit',bk=yuru_xy('kapalicarsi',41.0110,28.9643),b='Üniversitenin büyük kapısının önündesin. Kapı arkanda kalacak, meydanı güneydoğuya geçeceksin. Meydan yüksekte: buradan denize kadar yol hep **aşağı** iner.'),
+   dict(t='Kapalıçarşı, Beyazıt Kapısı',g='ist-y-kapi',b='Kemerin üstünde çarşının adı yazar. Yirmiden fazla kapıdan biri bu. İçeri girince güneş kaybolur, tavan boyalı kemer olur ve sesler **yankılanır**.'),
+   dict(t='Kalpakçılar Caddesi',g='ist-kapalicarsi',b='Çarşının en geniş sokağı; iki yanı kuyumcu. Çarşı aslında üstü örtülü altmış kadar sokaktır, sokakların adı eski esnaftan kalmadır: kalpakçı, fesçi, terlikçi.',
+    sap=dict(s='Amacın deniz. Deniz **kuzeyde**; haritada K oku yukarıyı gösteriyor. Hangi yöne?',o=[['Sola, Mahmutpaşa Kapısı’na',37,'Kuzeye çıkan kapı bu. Ara sokaklardan yüz elli metre, sonra gün ışığı.'],['Dümdüz, Nuruosmaniye Kapısı’na',98,'Orası doğuya, Cağaloğlu ve Sultanahmet’e açılır. Denizden uzaklaşmazsın ama yolun uzar.'],['Geri, Beyazıt’a',278,'Oradan geldin.']])),
+   dict(t='Mahmutpaşa Kapısı',b='Çarşıdan çıktın, hava birden açıldı. Az önce vitrin ve halı vardı; burada askıda **düğün, sünnet ve çeyiz**. Turist azalır, alışverişe gelen İstanbullu çoğalır.'),
+   dict(t='Mahmutpaşa Yokuşu',g='ist-y-mahmut',b='Sokak araca kapalı, insana dar. Tenteler gökyüzünü örter. Gelinlik, perde, çocuk kıyafeti: düğünü olan hemen herkes bir kez **buradan** geçer. Fiyat AVM’den düşük, kalabalık ondan fazladır. Yokuş aşağı sürüklenirsin.'),
+   dict(t='Sultanhamam',g='ist-y-sultan',b='Yokuş bitti, sokaklar yelpaze gibi açıldı. Top top kumaş ve giyim toptancısı. Hamallar yük taşır; “**yol ver**” sesini duyunca kenara çekil.',
+    sap=dict(s='Kalabalık dümdüz Mısır Çarşısı’na akıyor. Sen önce toptancıların **Tahtakale’sini** göreceksin; o, haritada çarşının **batısında**, yani solda. Nereye?',o=[['Sola, batıya',297,'Vasıf Çınar’dan Sabuncuhanı Sokağı’na, oradan Tahtakale Caddesi’ne.'],['Sağa, doğuya',85,'O yol seni Sirkeci’ye ve garın önüne götürür.'],['Geri, yukarı',185,'Mahmutpaşa’yı yeniden tırmanırsın.']])),
+   dict(t='Tahtakale',g='ist-y-tahta',b='Dükkânların arkasındaki taş duvarlar eski **hanlar**. Tartı, oyuncak, ip, kavanoz, parti süsü: mahalledeki dükkânın malı buradan gider. Çoğu toptancıdır ama tek tane de satar. Almadan önce “perakende var mı?” diye sor.'),
+   dict(t='Rüstem Paşa Camii',g='ist-y-cini',bk=yuru_xy('kapalicarsi',41.0177,28.96845),b='Dükkânların arasında dar bir merdiven var, kaçırmak kolay. Çıkınca kendini dükkânların **üstündeki** bir avluda bulursun. İçerisi baştan aşağı mavi ve kırmızı çiniyle kaplı.',
+    sap=dict(s='Burnuna kavrulmuş **kahve** kokusu geliyor. Kahveci, Mısır Çarşısı’nın köşesinde; çarşı haritada **güneydoğuda**. Hangi yöne?',o=[['Hasırcılar’dan güneydoğuya',128,'Hasırcılar Caddesi boyunca iki yüz metre. Sepetçi, baharatçı, bakırcı yan yana.'],['Caddenin öbür ucuna, kuzeybatıya',306,'Unkapanı yönü. Çarşıdan uzaklaşırsın.'],['Güneye, geldiğin sokağa',205,'Tahtakale’ye geri çıkarsın.']])),
+   dict(t='Kurukahveci’nin köşesi',g='ist-y-kahve',b='Kokunun kaynağı: **Kurukahveci Mehmet Efendi**, 1871’den beri. Kuyruk uzun görünür ama hızlı yürür; paket hazırdır. Hemen yanındaki kapıdan Mısır Çarşısı’na girilir.'),
+   dict(t='Mısır Çarşısı',g='ist-y-misir',b='Çarşı **L harfi** biçimindedir; tam köşesindesin. Baharat, lokum, kuruyemiş. Adı, 1660’larda Mısır’dan gelen vergiyle yapılmasından kalma. Tartmadan önce kilo fiyatını sor.'),
+   dict(t='Yeni Cami önü',g='ist-y-guvercin',b='Kapıdan çıkınca meydan: güvercinler, yem satanlar, merdivende oturanlar. Adı “yeni” ama 1660’lardan kalma.',
+    sap=dict(s='Denizin kokusu geliyor ama arada geniş bir cadde ve tramvay var. Rıhtıma nasıl?',o=[['Kuzeye, yaya geçişine',320,'Caddenin altından ya da ışıktan geçince rıhtım. Köprü sağında kalır.'],['Doğuya, Sirkeci’ye',110,'Gar ve Gülhane o yanda.'],['Geri, çarşıya',215,'Oradan yeni çıktın.']])),
+   dict(t='Rıhtım',g='ist-y-tekne',b='Deniz. Sallanan teknelerde balık ızgarada, yanında kırmızı turşu suyu. Sağında **Galata Köprüsü**: üstünde oltacılar, altında lokantalar. Karşı kıyı Karaköy.')],
+  son='Yukarıda üniversite, aşağıda deniz; arada kapalı çarşı, çeyizciler, toptancılar, kahve ve baharat. Haritada geriye bak: hep **aşağı ve kuzeye** yürüdün.'),
  soh('Kapalıçarşı’da pazarlık','Esnaf','Bir dükkânın önünde, elinde bakır cezve',
   (['Buyurun, el işi. 1.200 lira.'],('Çok güzelmiş. Son ne olur?','Size 1.000 yapayım.','Pazarlık ayıp değil, **beklenen** bir şeydir. Beğendiğini söyleyerek başlamak ortamı yumuşatır.',1),('Bu cezve bunu etmez.','Etmezse almayın efendim.','Malı kötüleyince konuşma biter. Fiyatı sor, malı **kırma**.',0)),
   (['Çay söyleyeyim, oturun.'],('Teşekkürler, bir çay içerim.','Nerelisiniz, İstanbul’da mı oturuyorsunuz?','Çay **ikramdır**; içtin diye almak zorunda değilsin.',1),('Yok, sağ olun, bakıp çıkacağım.','Estağfurullah, bakmak bedava.','Kibarca geri çevirmek de olur.',1)),
@@ -183,12 +208,25 @@ istiklal=D('istiklal','İstiklal’i yürü',9,
  koy('Beyoğlu, yazısız',41.0310,28.980,3.4,0.35,dict(yer='galatakulesi',ex='Haliç’e yakın, caddenin güney ucunun altı.'),dict(yer='cicek',b='**Çiçek Pasajı** nerede?',ex='İstiklal’in ortası, Galatasaray’ın yanı.'),dict(yer='galataport',ex='Sahil, Karaköy’ün doğusu.'),dict(yer='cihangir',ex='Taksim ile deniz arası.'),cad='istiklal'),tag='Yap')
 
 halic=D('halic','Haliç kıyısı',7,
- B('oku','Fener’den Eyüp’e, bir kıyı boyunca',
-  M('Eminönü’nden T5 tramvayına bin. Deniz sağında, yeşil bir kıyı şeridi boyunca gidersin. İlk üç kilometrede eski İstanbul’un **kendi mahalleleri** sıralanır.',41.036,28.95,6.5,goster='eminonu fener balat eyup pierreloti koc',hat='T5'),
-  dict(t='Fener',g='ist-fener',b='Tepede kırmızı tuğlalı, şatoya benzeyen bir yapı görürsün. Ziyaretçiler saray sanır; **okuldur**, Rum lisesi. Aşağıda, kıyıya yakın sokakta Rum Ortodoks Patrikhanesi var. Sokaklar o kadar diktir ki bazılarının yerine merdiven yapılmıştır.'),
-  dict(t='Balat',g='ist-x-merdiven',b='Beş dakika sonra renkler başlar. Dar, uzun, **cumbalı** evler; camdan cama çamaşır ipi. Yüz yıl önce Yahudi, Rum ve Ermeni aileler yaşıyordu; sonra Anadolu’dan gelenler yerleşti. Şimdi kahveler ve eskici dükkânları açılıyor. Hafta içi sabah gel; hafta sonu fotoğraf kuyruğu olur.'),
-  dict(t='Karşı kıyı: Hasköy ve Sütlüce',b='Haliç uzun süre **tersaneydi**. Karşıda gördüğün eski atölyelerden biri Rahmi Koç Müzesi oldu: tren, uçak, denizaltı. Biraz ilerisinde Türkiye’nin küçültülmüş yapılarının dizildiği Miniatürk.'),
-  dict(t='Eyüpsultan ve tepe',g='ist-pierreloti',b='Tramvay burada boşalır. Büyük cami, türbe, oyuncakçı ve lokumcular. Buradan **teleferik** kalkar; üç dakikada Pierre Loti Tepesi’ndesin. Haliç ayağının altında kıvrılıp denize gider. Kursun başındaki haritayı buradan çıplak gözle görürsün.')),
+ dict(t='isyuru',h='Fener’den Balat’a',b='Eminönü’nden T5 tramvayına bindin, **Fener** durağında indin. Deniz arkanda, tepe önünde. İki eski mahalleyi yürüyerek geçeceksin.',
+  hr=yuru_hr('fener-balat',('Fener',41.0293,28.9511),('Balat',41.0327,28.9471),('Haliç',41.0318,28.9512,'#2f6f93')),
+  dur=[
+   dict(t='Fener kıyısı',b='Kıyıda tramvay ve park, hemen arkasında taş evler. Bir sokak içeri girince trafiğin sesi kesilir. Burası yüzyıllarca **Rum mahallesiydi**.'),
+   dict(t='Patrikhane',g='ist-y-patrik',bk=yuru_xy('fener-balat',41.02912,28.95180),b='Dışarıdan sade bir duvar ve kapı. İçeride **Ortodoks dünyasının** en saygın kilise merkezi ve altın yaldızlı Aya Yorgi Kilisesi var. Ziyarete açıktır; omuz ve diz kapalı olsun.'),
+   dict(t='Yol ayrımı',b='Dümdüz gidersen Balat çarşısına varırsın. Ama başını kaldır: çatıların üstünde kırmızı bir kule var.',
+    sap=dict(s='Kırmızı kuleye çıkacaksın. Kule **tepede**, deniz ise kuzeydoğuda. O zaman hangi sokak?',o=[['Yokuş yukarı, güneybatıya',219,'Denize sırtını dönünce tepeye çıkarsın. Bu şehirde kural budur.'],['Dümdüz, kuzeybatıya',325,'Vodina Caddesi: düz ve kolay, ama kuleye çıkmaz. Dönüşte oradan geleceksin.'],['Denize doğru',50,'Aşağı inersin.']])),
+   dict(t='Kırmızı okul',g='ist-y-lise',b='Ziyaretçiler saray ya da kilise sanır; **okuldur**: Fener Rum Lisesi. Bugünkü yapı 1881’den. Yokuş o kadar dik ki binanın altını görerek yaklaşırsın.'),
+   dict(t='Kiremit Caddesi',g='ist-y-evler',b='Fotoğraflarda gördüğün renkli sıra burası. Evler dar ve yüksek; üst katlar **cumbayla** sokağa taşar. İçlerinde insanlar oturuyor: kapı önünde uzun uzun poz verme, sesini alçalt.',
+    sap=dict(s='Şimdi Balat’a ineceksin. Balat haritada **kuzeyde**, denize daha yakın. Hangi yöne?',o=[['Yokuş aşağı, kuzeye',0,'Aşağı iniş seni Çorbacı Çeşmesi Sokağı’na, oradan Balat’a götürür.'],['Yokuş yukarı, güneye',182,'Çarşamba’ya çıkarsın.']])),
+   dict(t='Merdivenli Yokuş',g='ist-y-merdiven',b='Sokak o kadar dik ki yerine **merdiven** yapılmış. Yan yana duran bu evler onarıldı. Biraz tırman, sonra geri dön: aşağıda çatılar, arkasında Haliç.'),
+   dict(t='Balat çarşısı',g='ist-y-vodina',bk=yuru_xy('fener-balat',41.0329,28.9457),b='Turşucu, eskici, yeni açılmış kahveler. Balat eskiden **Yahudi mahallesiydi**; iki sokak ötedeki Ahrida Sinagogu 15. yüzyıldan. Pazar ve cumartesi kalabalıktır, hafta içi sabah sakindir.'),
+   dict(t='Balat durağı',b='Kıyıya indin, tramvay burada. Güneye bakarsan kıyıda **demirden** yapılmış beyaz bir kilise görürsün: parçaları Viyana’da döküldü, gemiyle geldi, burada vidalandı.')],
+  son='Bir tepe, iki mahalle. Önce Rumların Fener’i, sonra Yahudilerin Balat’ı. 1950’lerden sonra buralara daha çok Anadolu’dan gelenler yerleşti.'),
+ dict(t='isyol',h='Tramvayla Eyüp’e',b='Balat’tan yine T5’e bindin. **Haliç sağında**, surlar solunda. Haliç daraldıkça sessizleşir.',arac='metro',km=2.6,ileri='Sonraki durak',semt=11,yol=[[28.9465,41.0337],[28.9437,41.0372],[28.9418,41.0400],[28.9400,41.0428],[28.9385,41.0452],[28.9360,41.0476],[28.9345,41.0498],[28.9335,41.0535]],
+  dur=[dict(yer='balat',b='Kapılar kapandı. Pencerenin sağ tarafına geç; deniz o yanda.',sag='Haliç'),
+   dict(k=[28.9405,41.0420],t='Köprünün altı',yan=['koc','miniaturk'],b='Üstünden **E-5 ve metrobüs** geçiyor. Karşı kıyı uzun süre tersaneydi. Eski atölyelerden biri Rahmi Koç Müzesi oldu; daha ileride yapıların küçüklerinin dizildiği Miniatürk var.',sag='Hasköy, Rahmi Koç Müzesi'),
+   dict(yer='eyup',b='Tramvay burada boşalır. Büyük cami ve türbe; çevresinde oyuncakçı, lokumcu, güvercin. Teleferiğe beş dakika yürürsün.'),
+   dict(yer='pierreloti',b='**Teleferikle** üç dakikada tepedesin. Haliç ayağının altında kıvrılıp denize gidiyor. Bugün yürüdüğün iki mahalle sağ kıyıda, ileride.')]),
  gez('Haliç’in iki kıyısı','Güney kıyısı Fatih, kuzey kıyısı Beyoğlu, en dip Eyüpsultan.',41.042,28.947,6.4,'fener balat eyup pierreloti koc miniaturk',
   [('On yaşındaki yeğenin **denizaltının içine** girmek istiyor.','koc','Karşı kıyıda, Hasköy. Haliç vapuru iskelesine yanaşır.','Haliç’in kuzey kıyısı.'),
    ('Akşamüstü, Haliç’i **yukarıdan** görerek çay içeceksin.','pierreloti','Eyüp’ten teleferik; inişte mezarlığın içinden yürüyenler de olur.'),
