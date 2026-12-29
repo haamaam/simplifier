@@ -1,0 +1,183 @@
+"""Demircilik ve bıçak, ikinci yarı: ağız, bıçak yapımı, sap, bileme, desenli çelik, tarih, yasa, başlangıç."""
+from dem1 import *
+def ces(tip,**k): return dict(a=ob('dvcesit',240,145,tip=tip,**k))
+BOS=dict(zf=None,zz=None,b=None)
+
+# ───────── 9
+anatomi=D('anatomi','Bıçağı parmağınla oku',7,
+ B('adim','Mutfaktan bir bıçak getir',
+  T('Şimdi mutfağa git, en çok kullandığın bıçağı al. Tezgâha koy, **ağzı senden öteye** baksın. Parçalarını birlikte bulacağız.',**bic(7)),
+  ZZ('Ağız ve sırt','İnce kenar **ağız**, kalın kenar **sırt**. Parmağını sırtta gezdir: sapa yakın kalın, uca doğru inceliyorsa iyi dövülmüş ya da iyi taşlanmış.',**bic(7,isaret='60,-84,sırt,60,-28|60,92,ağız,60,32')),
+  ZZ('Yanak','Sırtla ağız arasındaki yüz. Işığa tut: ağza doğru daralan parlak şerit varsa, son açı orada başlar. Oraya **son ağız** denir.',**bic(7,isaret='60,-84,yanak,70,-6|60,92,son ağız,90,27')),
+  ZZ('Kuyruk','Çeliğin sapın içindeki parçası. Sap boyunca uzanıyorsa **tam kuyruk**; perçinlerin arasından kenarda çelik görürsün.',**bic(4,isaret='-100,-84,kuyruk,-100,-20')),
+  ZZ('Denge','Bıçağı sapla ağzın birleştiği yerde **parmağının üstüne** yatır. Öne devrilen doğramayı kolaylaştırır, arkaya devrilen ince işte rahattır.',**bic(7,isaret='-28,96,parmak,-28,28')),giris=1),
+ B('kartlar','İş, biçimi seçer',
+  ZZ('Şef bıçağı','Geniş yüz parmaklarına siper olur. Ağzı hafif **kavisli**: ucu tahtada kalır, bıçak sallanarak doğrar.',i='doğrama',**ces('sef')),
+  ZZ('Kasap bıçağı','Bursa’nın ünlü işi. Uzun ağız eti **tek çekişte** ayırır; testere gibi gidip gelirsen et parçalanır.',i='et',**ces('kasap')),
+  ZZ('Balta','Kalın kama. Kesmez, **yarar**. Ağzı geniş açılı, arkası ağırdır.',i='odun',**kes(28,3.2,**{'is':'odun'})),
+  ZZ('Tırtıklı ekmek bıçağı','Her diş küçük bir uçtur, sert kabuğu **delip** girer. Düz taşta bilenmez.',i='ekmek',**ces('ekmek'))),
+ tani('Parmağını nereye koyarsın?',
+  q3('Bıçağın dengesini arıyorsun.',bic(7),['Sapla ağzın birleştiği yer','Ağzın tam orta noktasının altı','Sapın en arkadaki ucu'],'Çoğu şef bıçağı **orada** dengelenir. Dene, düşerse biraz öne al.',['','Keskin tarafa parmak koyma.','Oradan tutunca öne devrilir.']),
+  q3('Birine bıçak uzatıyorsun.',bic(7),['Tezgâha koyarım, o alır','Ucundan tutup uzatırım','Havada fırlatıp veririm'],'Usta dükkânda da böyle yapar: **elden ele bıçak geçmez**, masadan geçer.',['','O zaman kesilen sen olursun.','Düşen bıçak yakalanmaz, ayak çekilir.'])))
+
+# ───────── 10
+agizd=D('agiz','Kesmek ne demek?',9,
+ A('Bir kama, iki sayı',
+  T('Domatesin kabuğuna bastırıyorsun, kayıyor. Bastırdıkça eziliyor. Suç kolunda değil: ağzın **ucu yuvarlanmış**.',**kes(34,2.6,**{'is':'domates'})),
+  T('Bütün keskin aletler bir **kamadır**. Birinci sayı açı: son ağzın bir yanı ile ortası arası. Mutfakta 15–20 derece, baltada 25–30.',yeni=1,**kes(17,.8,'açı')),
+  T('İkinci sayı **kalınlık**: son ağzın hemen arkası. İnce olan havuçtan kayar geçer. Kalın olan havucu ikiye çatlatır.',yeni=1,**kes(17,3.2,'ağız arkası kalın')),
+  T('Çelik kavgası çok yapılır ama önce **biçim** gelir. Sıradan çelikten ince bir bıçak, pahalı çelikten kalın bir bıçaktan iyi doğrar.',yeni=1,a=kt(130,145,'önce\nbiçim',170,100,'#dcefdf',z1=26),b=kt(350,145,'sonra\nçelik',170,100,'#fff1cc',z1=26))),
+ dict(t='dvagiz',h='Ağzı işe göre taşla',b='Açı ve kalınlık',tur=[
+  dict(b='**Domates bıçağı.** Kabuğu ezmeden girecek, dilim kâğıt gibi düşecek. İnce açı, ince arka.',**{'is':'domates'},aci=[12,18],kal=[.2,.7],ex='İnce ağız kabukta **tutunur**. Kemiğe vurursan ucu kopar; her bıçağın işi ayrı.'),
+  dict(b='**Yarma baltası.** Meşe kütüğü yarılacak. Ağız dönmesin, arkası odunu açsın.',**{'is':'odun'},aci=[25,32],kal=[1.8,3],ex='Burada kalınlık **işe yarar**: odunu ağız değil, arkasındaki kama ayırır.'),
+  dict(b='**Kamp bıçağı.** Hem ip kesecek hem tahta yontacak. İkisinin ortası.',**{'is':'odun'},aci=[19,24],kal=[.6,1.4],ex='Her işi yapan bıçak hiçbirini **en iyi** yapmaz. Ama çantada bir tane yer varsa odur.')]),
+ tani('Sorun nerede?',
+  q3('Bıçak telefon faturasını jilet gibi kesiyor ama havuçta **sıkışıyor**, havuç çatlıyor.',kes(15,3.2),['Ağzın arkası kalın','Ağzın en ucu körelmiş','Çelik yumuşak'],'Uç keskin; kâğıt bunu gösterdi. Bıçağın yanağı **inceltilmeli**, bu taşta uzun bir iş.',['','Kör olsa kâğıdı da yırtardı.','Yumuşak çelik çabuk körelir, sıkışmaz.']),
+  q3('Yeni bilenen bıçak iki günde **diş diş** oldu. Sen onunla tavuk kemiği kırıyorsun.',kes(12,.4),['Açı bu işe çok dar','Açı bu işe çok geniş','Yağlamadın'],'İnce ağız kemikte kopar. Ya **satır** kullan ya açıyı büyüt.',['','Geniş ağız ezilir, dişlenmez.','Yağ pası önler, kırığı değil.'])),tag='Yap')
+
+# ───────── 11
+yapim=D('yapim','Lamadan bıçağa',9,
+ A('Kâğıtla başla',
+  T('Bugün sıra senin bıçağında. Usta kalemi uzattı: “Önce **kâğıda çiz**, kartondan kes, elinde tut. Kartonda silgi var, çelikte yok.”',**ODA,a=kisi(140,246,t='sen'),b=kisi(340,246,t='Kâmil Usta',**USTA)),
+  T('İlk bıçak küçük olsun: ağız **on santim** kadar, sap avucun kadar. Uzun bıçak yağda eğilir, uzun bıçak zor taşlanır.',yeni=1,**bic(4),b=ob('ok',238,86,x2=442,y2=86,iki=1,c=K,z=5),c=yazi(340,72,'10 cm'))),
+ B('adim','Sekiz durakta bıçak',
+  ZZ('Lama','Dört beş milim kalın, üç parmak enli **karbonlu çelik**. Ucunu turuncuya getir.',i='başlangıç',**bic(0)),
+  ZZ('Ucu ver','Köşeyi örsün kenarında döv, metal uca toplansın. Uç, ağız tarafında değil **sırt tarafında** çıkar; ağız dövülünce kendiliğinden kalkacak.',i='döv',**bic(1)),
+  ZZ('Ağzı incelt','Ağız boyunca döv. O kenar uzar, bıçak **yukarı kıvrılır**. Usta buna baştan pay bırakır. Bir yüzde kaç vuruş, öbüründe de o kadar.',i='döv',**bic(2)),
+  ZZ('Kes, del, dinlendir','Fazlasını taşla, kuyruğa sapın üç deliğini **şimdi** del. Sertleşince matkap girmez. Sonra üç kez kızdırıp havada soğut.',i='soğuk iş',**bic(3)),
+  ZZ('Yanakları taşla','Eğeyle ya da bantla ağza doğru incelt. Ağız sıfıra inmesin: **madeni para kalınlığı** kalsın. Daha incesi yağda çatlar.',i='taş',**bic(4)),
+  ZZ('Yağa ver','Mıknatıs bırakınca biraz daha, sonra ılık yağa. Çıkınca **eğe** sür: kayıyorsa oldu.',i='sertleştir',a=ob('dvdal',240,145)),
+  ZZ('Menevişle','Aynı gün, 200 derecelik fırına. İki saat, soğut, bir **iki saat daha**. Yüzü saman rengi olur.',i='fırın',**bic(6)),
+  ZZ('Sap, son ağız','Sapı yapıştır, perçinle, biçimle. **En son** bilenir: keskin bıçakla sap yapan elini keser.',i='bitiş',**bic(7))),
+ karar('Bıçak yağdan çıktı',
+  dict(b='Bıçak hafif **sağa eğik** çıktı. Hâlâ eli yakacak kadar sıcak.',a=bic(5),o=[['Eldivenle, sıcakken iki tahta arasında düzeltirim','İlk **bir iki dakika** çelik henüz tam kilitlenmemiştir. Düzeldi.'],['Soğusun, çekiçle düzeltirim','Usta elini tuttu: “Şimdi o **cam**.” Menevişten sonra, mengenede yavaşça düzelttiniz.']]),
+  dict(b='Saat akşam yedi. Fırın iki kez iki saat ister. “Menevişi **yarın** yapsam?”',a=bic(5),o=[['Bu akşam en az birinci turu yaparım','Menevişsiz çelik içten gergindir; kendi kendine **gece çatladığı** olur. İkinciyi sabaha bıraktın.'],['Masaya koyar, yarın gelirim','Sabah bıçak yerindeydi ama ustanın yüzü asıktı: “Şanslıymışsın. Benim rafta **tık** diye ayrılanı var.”']]),
+  dict(b='Taş motorunda ağzı inceltiyorsun. Ucunda bir **mavi leke** belirdi.',a=bic(4),o=[['Durur, o yerin gerisine kadar taşlarım','Orası 300 dereceyi görmüş, **yumuşamış**. Mavi gidene kadar geri taşladın, bıçak iki milim kısaldı.'],['Zımparayla mavisini silerim','Renk gitti, yumuşaklık **kaldı**. Bir hafta sonra hep aynı yerden köreldiğini gördün, o zaman taşladın.']]),
+  ex='Sertleşmiş çeliği taşlarken eldivensiz tut ve sık sık **suya batır**: parmağın yanıyorsa bıçak da ısınıyordur.'),tag='Yap')
+
+# ───────── 12
+sapd=D('sap','Eline oturan sap',7,
+ A('Ağız keser, sap yorar',
+  T('Kötü sap iki dakikada belli olmaz. Yarım kilo soğan doğra: avucunda **sıcak bir nokta** varsa sapın köşesi oradadır.',**sap(3)),
+  T('Ağaç sert ve sıkı olsun: **ceviz, zeytin, şimşir, gürgen**. Kurumuş olacak; yaş ağaç bir yıl sonra çeker, çelik kenardan taşar.',yeni=1,**{f'k{i}':ob('kutu',75+i*110,145,w=100,h=90,t=t,c=c,tc='#fff' if i==0 else '#1d1d22',z1=17) for i,(t,c) in enumerate([('ceviz','#6b452b'),('zeytin','#c9a25a'),('şimşir','#e2cf94'),('gürgen','#dcc7a6')])}),
+  T('Türkiye’de boynuz ve kemik saplar da eski iştir. **Koku yapar** taşlarken; maske takılır. Ağaç tozu da ciğer için kötüdür, aynı maske.',yeni=1,**bic(7))),
+ B('adim','Sapı tak',
+  ZZ('İki yanak','Aynı ağaçtan iki parça kes. Kuyruğun deliklerinden **işaretle**, del. Damarları iki yanda birbirine benzesin.',**sap(0)),
+  ZZ('Yapıştır','Kuyruğu zımparayla **çiz**, alkolle sil. İki bileşenli epoksi sür. Parlak ve yağlı yüzeye yapıştırıcı tutmaz.',**sap(1)),
+  ZZ('Pimler ve mengene','Pirinç pimleri geçir, üç mengeneyle sık. Taşan yapıştırıcıyı **kurumadan** sil. Bir gün bekle.',**sap(2)),
+  ZZ('Avucuna göre','Törpüyle köşeleri yuvarla. Ağzı **bantla sar**, sapı tut, gözünü kapat. Rahatsız eden yeri kalemle işaretle, oradan al.',**sap(3)),
+  ZZ('Yağla','İnce zımpara, sonra **keten yağı**. Dikkat: keten yağlı bez buruşuk bırakılırsa kendi kendine **tutuşur**. Aç, dışarıda düz serip kurut.',**bic(7))),
+ tani('Hangi sap?',
+  q3('Komşun balık temizliyor, eli hep ıslak.',bic(7),['Pürüzlü, ortası şişkin','Cilalı ve dümdüz yuvarlak','İnce ve çok kısa'],'Islak elde **cila kayar**. Ortadaki şişkinlik bıçağın elde dönmesini ve kaymasını önler.',['','Yuvarlak sap elde döner, ağız nereye bakıyor bilemezsin.','Avucu doldurmayan sap daha çok sıktırır.']),
+  q3('Bir yıl sonra sapın kenarından **çelik taştı**, tırnağa takılıyor.',bic(7),['Ağaç kuruyup çekti','Çelik genleşip büyüdü','Pim gevşeyip düştü'],'Yaş ağaç kullanılmış. Çeliği ağaçla **bir hizaya** zımparalarsın, geçer.',['','Çelik oda sıcaklığında gözle görülecek kadar değişmez.','Pim düşse sap oynardı.'])),tag='Yap')
+
+# ───────── 13
+bile=D('bile','Kendi bıçağını bile',12,
+ A('Dükkâna gerek yok',
+  T('Bu ders evde yapılır. Gereken: kör bir mutfak bıçağı, **bin numara** su taşı, altına ıslak bez. Taş hırdavatçıda ve internette bulunur.',**tas(17,1)),
+  T('Numara büyüdükçe taş **incelir**. 400 kaba: kırık ve çok kör ağız. 1000 her günkü iş. 3000 ve üstü parlatır. Tek taş alacaksan bin.',yeni=1,a=cb(110,160,'400','kaba','#6d7278',y=230),b=cb(240,100,'1000','her gün','#c06a4a',y=230),c=cb(370,50,'3000','parlatma','#cbb87e',y=230)),
+  F('Kör ağız aşınmış, yuvarlak bir tepedir. Taş iki yandan yiyerek o tepeyi yeniden **çizgiye** indirir. Yaptığın iş bu kadar.','bileme')),
+ B('adim','Şimdi yap',
+  T('Taşı kabarcık çıkmayana dek suda beklet (**on dakika**; üstünde “suya koyma” yazıyorsa yalnız ıslat). Bezi tezgâha ser, taşı koy. Kaymıyor mu?',**tas(17,1,dur=1)),
+  ZZ('Açıyı bul','Bıçağı taşa dik koy: 90 derece. Yarısı 45, onun yarısı 22. **Biraz daha yatır**: 17 civarı. Sırtın altına üst üste iki üç madeni para sığar.',**tas(17,1,dur=1)),
+  ZZ('Tut','Bir elin sapta. Öbür elin iki parmağı yanakta, **ağza yakın ama ağzın üstünde değil**. Bastırdığın yer taşın yediği yerdir.',**tas(17,1)),
+  ZZ('Sür','Açıyı bozmadan it ve çek. Hafif bas, çekerken gevşet. Topuktan uca doğru **yavaş yavaş** kay. Uçta sapı biraz kaldır, ağız taştan ayrılmasın.',**tas(17,1)),
+  ZZ('Çapağı ara','Parmağını sırttan ağza doğru, **dışarı** kaydır; ağız boyunca asla. Öbür yanda ince bir pürüz mü var? O çapak. Topuktan uca her yerde olsun.',**cap(1,70,'çapak öbür yana kıvrılır')),
+  ZZ('Çevir','Öbür yüzü, çapak **bu yana** geçene dek sür. Sonra baskıyı azaltarak bir o yan, bir bu yan: beş, üç, bir.',**cap(-1,80,'çevirdin: çapak öte yana geçti')),
+  ZZ('Çapağı al','Eski bir **deri kemere** ya da kot kumaşa, ağız geride kalacak biçimde çek. On kez o yan, on kez bu yan. İleri itme, deriyi kesersin.',**tas(15,3)),
+  ZZ('Sına','Gazete kâğıdını bir ucundan tut, ağzı üstüne koy, **çek**. Takılan yerde çapak ya da körlük kalmıştır. Domates kabuğu da iyi yargıçtır.',**cap(0,100,'temiz ağız')),giris=1),
+ dict(t='dvbile',h='Kör bıçağı kurtar',b='Bu bıçağın ağzı **17 derece**. Kabadan inceye git, her taşta iki yanı da sür, sonra domateste dene.',aci=17,ex='Açı sabit, çapak iki yanda, taşlar sırayla, **son iş kayış**. Evde de sırası bu.'),
+ B('soru','Evde herkesin yaptığı',
+  ZZ('Çelik çubuk (masat) biler mi?','Çoğunlukla hayır: yatan ağzı **doğrultur**. Her doğramadan önce üç dört hafif çekiş iyi gelir. Doğrulttuğu hâlde kesmiyorsa taş zamanı.',**cap(1,85,'masat bunu doğrultur')),
+  ZZ('Çekmeli bileyiciler?','İşe yarar ama açıyı kendi seçer ve çok **çelik yer**. Ucuz bıçağa olur; sevdiğin bıçağa taş.',**kes(20,1.6)),
+  ZZ('Ne sıklıkla?','Evde, masatla bakılan bıçak birkaç ayda bir taş ister. Daha önemlisi: **cam ve mermer** üstünde kesme, bulaşık makinesine atma, çekmecede çıplak bırakma.',a=kt(130,145,'tahta ya da\nplastik',180,90,'#dcefdf',z1=20),b=kt(350,145,'cam\nmermer\ntabak',180,110,'#f6d9cf',z1=20))),
+ tani('Taş başında',
+  q3('Yarım saat sürdün, çapak **hiç** çıkmıyor.',tas(9,1),['Çok yatık tutuyorum','Taşım bu iş için fazla kaba','Bıçak zaten fazla keskin'],'Taş yanağa değiyor, ağza ulaşmıyor. Ağza **keçeli kalem** sür, iki çekiş yap: boya nerede kaldıysa taş oraya değmiyor.',['','Kaba taş daha çabuk çapak çıkarırdı.','Keskin olsa başlamazdın.']),
+  q3('Kâğıdı iyi kesiyor, ertesi gün yine kör.',cap(1,85),['Çapağı almamıştım','Taşım gereğinden inceydi','Kâğıt ağzı köreltti'],'Dün kesen şey ağız değil, sallanan **çapaktı**; kırılıp gitti. Kayış ya da çok hafif son sürüşler.',['','İnce taş ağzı daha çok dayandırır.','Bir kâğıt bunu yapmaz.'])),tag='Yap')
+
+# ───────── 14
+sam_=D('desen','Desenli çelik: üç ayrı hikâye',9,
+ A('Dalga dalga bıçaklar',
+  T('Vitrinde su gibi dalgalı bir bıçak. Etikette “Şam çeliği”. Bu ad altında **birbirinden farklı** üç iş satılır; ikisi gerçek, biri baskı.',**sam(30,bic=1,desen='burgu')),
+  T('**Birincisi: katlı çelik.** Biri koyu, biri açık kalan iki çelik üst üste konur, ocakta parlak sarıya getirilir, çekiçle **kaynar**: ikisi tek parça olur.',yeni=1,**sam(8,kor=1)),
+  T('Uzat, ortadan katla, yine kaynat. Kat sayısı her seferinde **iki katı**: 8, 16, 32, 64.',yeni=1,**sam(64,'64 kat')),
+  T('Düz bırakırsan çizgi. Çubuğu burarsan **yıldız**. Yüzüne oyuk açıp düzlersen **merdiven**. Sonunda asit, iki çeliği farklı karartır ve desen çıkar.',yeni=1,**sam(32,'burulmuş',desen='burgu')),
+  F('**İkincisi: pota çeliği.** Hindistan ve İran’da demir, kömürle kapalı kapta **eritilirdi**. Kat yok; desen, soğurken içinde oluşan sert taneciklerden gelir. Asıl eski “Şam” budur.','sam'),
+  T('**Üçüncüsü** ucuz bıçakta lazerle basılmış desen. Sırtına ve ağzına bak: gerçek desen **kenardan da** devam eder. Zımpara değince silinen, baskıdır.',yeni=1,**sam(30,'sırtına bak',bic=1))),
+ B('zaman','Kılıcın gezisi',
+  F('Osmanlı yatağanının ağzı **içe** kıvrılır, uca doğru döner. Çekerek keser. Birçoğu burulmuş katlı çeliktendir.','yatagan','16.–19. yüzyıl','yatağan'),
+  F('Japon kılıcında sırt çamurla kalın sıvanır, ağız ince. Suda ağız **çabuk**, sırt yavaş soğur: sert ağız, yumuşak sırt. Kavis de o anda oluşur.','katana','Orta Çağ’dan bugüne','katana'),
+  ZZ('1970’ler','Pota çeliğinin tarifi 19. yüzyılda unutulmuştu. Amerika’da **William Moran** 1973’te katlı çelik bıçaklarını sergiledi, katlı işin ustaları yeniden çoğaldı.',i='geri dönüş',**sam(32,desen='merdiven'))),
+ tani('Söylenti mi?',
+  q3('“Katana bin kez katlanır, o yüzden her şeyi keser.”',sam(64),['On kez kadar, çeliği temizlemek için','Doğru, bin kez katlanır, sırrı da budur','Hiç katlanmaz, tek parça dövülür'],'On katlama zaten **bin kat** demek (2×2×2…). Eski çelik kirli ve düzensizdi; katlamak onu eşitlerdi. Bugünün çeliğine gerekmez.',['','Bin katlama, sayılamayacak kadar kat eder.','Katlanır, ama sihir için değil.']),
+  q3('Desenli bıçak, aynı biçimli düz bıçaktan daha mı keskin?',sam(30,bic=1,desen='merdiven'),['Desenden ötürü değil','Evet, desen testere gibi keser','Evet, katlar ağzı bileyerek açılır'],'Keskinliği **açı, incelik ve su verme** belirler. Desen güzelliktir ve emektir; bunun için de alınır.',['','Desen yüzeyde, dişi yok.','Kat kendini bilemez.'])))
+
+# ───────── 15
+tarih=D('tarih','Gökten düşen demir',9,
+ B('zaman','Beş bin yıl',
+  ZZ('En başta','İnsan demiri ocaktan önce **gökte** buldu. Yere düşen bazı göktaşları neredeyse saf demir ve nikeldir; eritmek gerekmez, döversin.',i='göktaşı',a=ob('fon',240,145,z=-9,c='#1a2238'),b=ob('daire',330,80,w=14,c='#ffb84a'),c=ob('ok',300,102,x2=170,y2=205,c='#ffca5a')),
+  ZZ('MÖ 2500 dolayı','Çorum’daki **Alacahöyük** mezarlarında altın saplı bir demir hançer bulundu. Demir o gün altından **değerliydi**. Çözümlemeler göktaşı demirini gösteriyor.',i='Alacahöyük',**ces('alaca',t='altın sap, demir ağız')),
+  F('Mısır’ın genç kralı Tutankhamun’un yanına bir demir hançer konmuştu. 2016’da ışınla ölçüldü: yüzde on kadar **nikel** var, göktaşına uyuyor. Üç bin yıldır neredeyse passız.','tut','MÖ 1323 dolayı','Mısır'),
+  ZZ('MÖ 13. yüzyıl','Hitit kralı bir başka krala yazdı: “İyi demir şu an depomda **yok**, demir yapmak için kötü zaman.” Yanında bir hançer ağzı gönderdi. Mektup Boğazköy’de bulundu.',i='Hattuşa',a=ob('belge',240,145,w=280,h=190,t='“iyi demir\nşu an\ndepomda yok”',z1=22)),
+  ZZ('MÖ 1200 sonrası','Cevher **odun kömürüyle** fırınlandı; süngerimsi bir kütle çıktı, dövülerek cürufu akıtıldı. Bakır ve kalaydan bol olduğu için demir köylünün de eline geçti: saban, balta, çivi.',i='demir çağı',**ors(**{'is':'cek','isi':1150})),
+  F('Topkapı’daki yatağanlar. Sarayın ustaları altın kakma yaptı, askerinkini ise **çarşının bıçakçıları** dövdü.','topkapi','16. yüzyıl','Osmanlı'),
+  F('Buharlı çekiç, sonra çelik fabrikası. Köy demircisinin yaptığı çivi artık **kilosuyla** satılıyordu. Demirci nalbant oldu, kaynakçı oldu, bir kısmı bıçakta kaldı.','pres','19. yüzyıl','fabrika')),
+ B('kartlar','Türkiye’de bıçağın adresi',
+  ZZ('Bursa','Osmanlı’dan beri bıçakçı şehri; 93 Harbi’nden sonra gelen göçmen ustalar çoğalttı. **Bursa bıçağı** coğrafi işaretli. Kasap ve mutfak bıçağı, ucu kavisli.',i='mutfak, kasap',**ces('kasap')),
+  ZZ('Yatağan (Denizli)','Serinhisar’ın kasabası. Kılıcın adını buradan aldığı **anlatılır**. Bugün de sokak sokak bıçak atölyesi vardır.',i='kasaba',**ces('yatagan',bg='#dfe6d8')),
+  ZZ('Sürmene (Trabzon)','Karadeniz’in bıçağı; coğrafi işaretli. İnce uzun ağız, **boynuz ya da ağaç sap**. Fındık bahçesinde ve teknede iş görür.',i='Karadeniz',**ces('surmene',bg='#d5e4ec'))),
+ tani('Neden öyle?',
+  q3('Tutankhamun’un hançerinin göktaşı olduğunu nereden anladılar?',dict(a=cb(150,100,'hançer','nikel ~%11','#b98a42',y=220),b=cb(330,15,'cevher demiri','nikel çok az','#8a9aba',y=220,w=90)),['İçindeki nikelden','Üstündeki yazıdan','Rengindeki sarılıktan'],'Dünyadaki cevherden çıkan demirde bu kadar nikel **olmaz**. Işınla, hançere dokunmadan ölçüldü.',['','Hançerde böyle bir yazı yok.','Sarılık sapındaki altından.']),
+  q3('Demir tunçtan **daha iyi** olduğu için mi yayıldı?',dict(a=kt(130,145,'tunç:\nbakır + kalay',190,90,'#e9c58a',z1=20),b=kt(350,145,'demir:\ncevheri her yerde',190,90,'#c3cad2',z1=20)),['Asıl neden cevherin bolluğu','Evet, ilk demir çok daha sertti','Tunç yasaklandığı için'],'İlk demir iyi tunçtan **yumuşaktı**. Kalay uzaktan gelirdi, demir cevheri yakındaydı. Üstünlük, karbon ve su verme öğrenilince geldi.',['','Karbonsuz demir tunçtan yumuşaktır.','Böyle bir yasak bilinmiyor.'])))
+
+# ───────── 16
+yasa=D('yasa','Cebindeki bıçak',7,
+ A('Dükkânın kapısında',
+  T('Bıçağın bitti. Kınına koydun, tam cebine atacaktın, usta kapıda durdurdu: “O **mutfağın** bıçağı. Sokakta işi yok.”',**ODA,a=kisi(140,246,t='sen'),b=kisi(340,246,t='Kâmil Usta',**USTA)),
+  T('**6136 sayılı yasa** bazı bıçakları baştan yasaklar: kama, hançer, sustalı, pala gibi saldırı için yapılmış olanları **yapmak, satmak, taşımak** suçtur.',yeni=1,a=kt(240,145,'kama · hançer\nsustalı · pala',300,110,'#f6d9cf',z1=26)),
+  T('Mutfak, meslek, tarım, spor bıçakları bunun dışındadır; ama yalnız **işi için**. Halk arasında dolaşan “şu kadar santim serbest” diye bir sınır yasada yazmaz.',yeni=1,a=kt(240,145,'mutfak · bağ bahçe\nmeslek · av, kamp',300,110,'#dcefdf',z1=24)),
+  T('Yani ağzın boyu değil, **nerede ve ne için** taşıdığın sorulur. 18 yaşından küçüğe bıçak satmak da yeni düzenlemeyle yasaklandı.',yeni=1,a=kt(120,145,'ne bıçağı?',140,70,z1=20),b=kt(270,145,'nerede?',120,70,z1=20),c=kt(400,145,'ne için?',120,70,z1=20))),
+ karar('Üç yolculuk',
+  dict(b='Cumartesi arkadaşında yemek yapacaksın, **yeni bıçağını** götürmek istiyorsun.',a=ces('sef'),o=[['Kınında, beze sarılı, sebzelerin yanında çantaya','Mutfak bıçağı mutfağa gidiyor; **belli**. Bezi de tezgâha serdin.'],['Kemerime takarım, güzel duruyor','Vapurda iki kişi yer değiştirdi, güvenlik yanına geldi. Bıçağı çantaya koyup **açıkladın**; keyfin kaçtı.']]),
+  dict(b='Usta’nın bir müşterisi: “Bana iki yanı da keskin, **hançer** gibi bir şey yap, süs için.”',a=dict(**ODA,a=kisi(140,246,t='müşteri'),b=kisi(340,246,t='sen')),o=[['“Yapamayız” der, mutfak ve kamp bıçaklarını gösteririm','Müşteri bir **şef bıçağı** ısmarladı. Usta uzaktan başını salladı.'],['Önce ustaya sorarım','Usta: “Süs de olsa **izinsiz olmaz**. Nasıl yapıldığını müzede görürüz.”']]),
+  dict(b='Memlekete **uçakla** gidiyorsun, babana bıçak hediye.',a=dict(BOS,a=ob('kutu',240,145,w=200,h=110,t='valiz',c='#3f5f7a',tc='#fff',z1=26)),o=[['Sıkıca sarar, bagaja veririm','Kabine giremez, **bagajda** gider. Ağzını kartonla kapattın; valizi açan eli de düşündün.'],['El çantasına koyarım, kutusunda nasılsa','Güvenlikte alıkondu. Geri dönüp valize koymak için **sıraya** yeniden girdin.']]),
+  ex='Bu sayfa genel bilgidir. Satmaya ya da taşımaya niyetliysen güncel yasa metnine bak ya da bir **avukata** sor.'),
+ tani('Taşınır mı?',
+  q3('Bağ evinde budama yapıyorsun, belinde **bağ bıçağı**.',dict(**KIR,a=kisi(240,240,t='sen')),['Olur, işin başındasın','Olmaz, bıçak her yerde yasak','Yalnız kısaysa olur'],'Tarım bıçağı, tarlada, iş sırasında. Akşam kahveye giderken **evde bırak**.',['','Yasa iş bıçaklarını ayırır.','Santim sınırı yazmıyor.']),
+  q3('İnternette “koleksiyon” diye satılan **sustalı**.',dict(a=kt(240,145,'sustalı\n“yalnız koleksiyon”',280,100,'#f6d9cf',z1=22)),['Almam, türü baştan yasak','Alırım, evde dursun','Alırım, yalnız gündüz taşırım'],'Satıcının yazdığı etiket yasayı **değiştirmez**.',['','Satın almak da başını ağrıtır.','Saatin bir önemi yok.'])))
+
+# ───────── 17
+basla=D('basla','Kendi ateşin',8,
+ A('Nereden başlanır?',
+  T('Usta tezgâhı siliyordu. “Hafta sonu bana gelmek kolay. **Kendi yerini** nasıl kurarsın, onu söyle.” İyi haber: ilk basamağın ateşi bile yok.',**ODA,a=kisi(140,246,t='sen'),b=kisi(340,246,t='Kâmil Usta',**USTA)),
+  T('Demircilik dört basamakta öğrenilir; her basamak kendi başına da **eğlencelidir**. Sıradakine, öncekini on kez yapınca geç.',yeni=1,a=cb(80,50,'1','bile',y=230),b=cb(190,95,'2','sap tak',y=230),c=cb(300,140,'3','ateşsiz bıçak',y=230,w=80),d=cb(410,185,'4','ocak',y=230))),
+ B('adim','Dört basamak',
+  ZZ('Bilemek','Bir su taşı, bir kemer. Önce kendi mutfağın, sonra **komşularınki**. On bıçak sonra elin açıyı bulur.',i='bu akşam',**tas(17,1)),
+  ZZ('Sap değiştirmek','Bitpazarından sapı çürük eski bir bıçak. Pası sil, yeni sap tak. Zımpara, matkap, **epoksi** yeter.',i='bir hafta sonu',**sap(2)),
+  ZZ('Ateşsiz bıçak','Bıçak çeliği lamasını testereyle kes, eğeyle incelt. Su vermeyi bir **ustaya** ya da ısıl işlem yapan atölyeye bırak. Birçok iyi bıçakçı hep böyle çalışır.',i='bir ay',**bic(4)),
+  ZZ('Ocak','Bir demircinin yanında ya da kursta **en az birkaç gün** çalışmadan kendi ocağını yakma. Açık hava, yangın tüpü, yanında biri.',i='sonra',**ocak(g=.6,isi=1000))),
+ B('soru','Pratik sorular',
+  ZZ('Örs pahalı, ne yapayım?','Bir parça **tren rayı** ya da yere sağlam oturan kalın çelik blok, başlangıçta iş görür. Döküm “örs” alma; yüzü çöker, kenarı kırılır.',**ors(isi=20,**{'is':'bos'})),
+  ZZ('Apartmanda olur mu?','Bileme ve sap olur. Çekiç ve ateş **olmaz**: ses, duman, yangın. Sanayi sitesinde bir köşe ya da ortak atölye ara.',a=kt(130,145,'evde\nbile, sap tak',190,100,'#dcefdf',z1=20),b=kt(350,145,'atölyede\nateş, çekiç',190,100,'#fff1cc',z1=20)),
+  ZZ('Usta nasıl bulunur?','Halk eğitim merkezlerine sor, bıçakçı çarşılarını gez. Dükkâna **iş saatinin sonunda** git, bir şey satın al ya da biletmeye bırak, izleyip izleyemeyeceğini sor.',**ODA,a=kisi(140,246,t='sen'),b=kisi(340,246,t='usta',**USTA)),
+  ZZ('Ne kadar vakit ister?','İlk kanca bir gün. Gösterilecek ilk bıçak **birkaç ay** hafta sonu. Sonrası ömür; Kâmil Usta hâlâ “bu sefer oldu galiba” diyor.',**kan(5))),
+ soh('Çırak adayı','Demirci Hatice','Sanayi sitesinde, akşam altıya on var',
+  (['Kapatıyorum, buyur?'],('Merhaba, şu bıçağı biletmek istiyorum. Yarın alsam?','Bırak bakayım. Güzel bıçakmış, **körelmiş** yazık.','İş getiren hoş karşılanır; konuşma kendiliğinden açılır.',1),('Bana demirciliği öğretir misin?','Şimdi mi? Kapatıyorum dedim ya.','İstek güzel, zamanı kötü. Önce tanış.',0)),
+  (['Merakın var galiba, gözün ocakta.'],('Evet. Cumartesi kenarda durup izlesem, süpürürüm de.','Süpürge şurada. **Sekizde** ol, naylon giyme.','Yük olmadan yer istemek kapı açar.',1),('Evet, bir deneyeyim mi hemen?','Ateş söndü kardeşim. Hem gözlüğün nerede?','Usta önce **dikkatine** bakar.',0)),
+  (['Neden bıçak öğrenmek istiyorsun?'],('Elimle, yıllarca kullanılacak bir şey yapmak istiyorum.','O zaman önce **kanca** yaparsın. Elli tane.','Ustayla aynı dili konuştun: sabır.',1),('Videolarda çok havalı duruyor.','Videoda taşlanan **kırk saat** görünmüyor.','Dürüstsün, ama işin çoğu zımparadır.',0))))
+
+# ───────── 18
+gun=D('gun','Tek başına bir gün',10,
+ karar('Usta düğünde, dükkân sende',
+  dict(b='Sabah sekiz. Ocağı yakacaksın. Dışarısı eksi iki, **kapı kapalı**, sıcacık.',a=ocak(g=.4,isi=700),o=[['Kapıyı aralar, bacanın çektiğine bakarım','Bir parça gazeteyi bacaya tuttun, duman **yukarı** gitti. Şimdi yak.'],['Önce ısınsın, sonra açarım','On dakikada başın ağırlaştı. Karbonmonoksiti **bildiğin** için hemen dışarı çıktın, kapıyı ardına dek açtın.']]),
+  dict(b='İlk müşteri: bir çiftçi, elinde ağzı **ezilmiş** kazma. “Öğlene yetişir mi?”',a=dict(**ODA,a=kisi(140,246,t='çiftçi',c='#6b7350'),b=kisi(340,246,t='sen')),o=[['Isıtır, ağzı yeniden uzatırım','Turuncuda ağız **uzadı**, metal zaten oradaydı. Ezik düzeldi.'],['Ezik yeri taşlayıp atarım','Oldu, ama kazma üç santim **kısaldı**. Çiftçi baktı: “Bir dahaki yıl kaşık olur bu.”']]),
+  dict(b='Ağız biçimini aldı. Çiftçinin toprağı **taşlı**. Su verdin; meneviş ne renk olsun?',a=dict(BOS,**renk(men=1)),o=[['Mora yakın: darbe yiyecek','Taşa çarpınca **çentik atmaz**, körelirse eğeyle düzelir.'],['Açık saman: çok sert olsun','Çiftçi akşam geri geldi: köşesi **kopmuş**. Yeniden ısıtıp bu kez mora getirdin.']]),
+  dict(b='Bir genç geldi: “Şu galvaniz borudan bana **kılıç** yapar mısın? Tiyatro için.”',a=dict(BOS,a=kt(240,145,'galvaniz boru',260,80,'#c3cad2',z1=24)),o=[['Tahtadan yapmasını öneririm, borusunu geri veririm','Tiyatroya **tahta** ve gümüş boya hem hafif hem güvenli. Çocuk sevindi.'],['Boruyu ocağa sokmadan, soğukken ezerim','Duman yok, iyi düşündün. Ama kenarı **jilet gibi** kaldı; sahneye verilmez, eğeyle yarım saat uğraştın.']]),
+  dict(b='Akşam. Yağ kabı ağzı açık, ocakta **kor** var. Üşümüşsün, yorgunsun.',a=dict(BOS,**ocak(g=.1,isi=600)),o=[['Yağı kapatır, koru dağıtıp sönene dek beklerim','Yirmi dakika süpürge. Kor **karardı**, kapıyı öyle kilitledin.'],['Kilitler çıkarım, nasılsa söner','Köşede içine bir kurt düştü, geri döndün. Kor hâlâ kızıldı. Bekledin. **Bir daha** yapmazsın.']]),
+  ex='Gün boyu aldığın kararların çoğu çekiçle değil: hava, renk, malzeme, **kapanış**.'),
+ tani('Ustanın sınavı',
+  q3('Usta eline iki bıçak verdi. Biri yere düşünce **ikiye bölünmüş**, öbürü iki günde körelmiş. Çelikleri aynı.',dict(a=kt(130,145,'1\nkırıldı',150,90,z1=22),b=kt(350,145,'2\nköreldi',150,90,z1=22)),['Birincide meneviş az, öbüründe çok','Birincide karbon daha az, ikincide daha çok','İkisi de yağ yerine suya girmiş'],'Aynı çelik, iki uç: hiç geri verilmemiş sertlik **kırılır**, fazla geri verilmişi **yatar**.',['','Çelikleri aynı dendi.','Suya giren çoğu zaman orada çatlardı.']),
+  q3('Bir müşteri: “Bu bıçak **kesmiyor**, çeliği kötü.” Ağzı parmakla yokluyorsun: yuvarlak.',cap(0,10),['Bilerim, sonra konuşuruz','Yeni çelikten bıçak satarım','Yeniden su veririm'],'Körlük çeliğin suçu değil, **zamanın** izi. Beş dakikalık taş, müşteriyi on yıl bağlar.',['','Belki hiç gerekmiyor.','Ağız sertse su verme durduk yerde bozulur.']),
+  q3('Çırak çubuğu koyu kırmızıda dövüyor, **tık** diye ince bir ses geldi.',ors(**{'is':'cek','isi':700}),['Durdurur, çatlağı ararım','Daha sert vurmasını söylerim','Hemen yağa verdiririm'],'Soğuk vuruş içeriden yarar. Çatlağı bul, oradan **kes**, kalanıyla kısa bir şey yap.',['','Daha çok yarılır.','Çatlak yağda iyice açılır.'])),
+ B('oku','Kapanış',
+  F('Usta kapıdan girdi, kazmayı gördü, sana baktı. “Olmuş” dedi. Bu kelimeyi **az** söyler. Kancan evde, bıçağın mutfakta. Bu akşam bir taş ıslat: sıradaki bıçak komşunun.','usta')),tag='Yap')
