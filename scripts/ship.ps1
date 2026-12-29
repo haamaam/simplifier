@@ -10,7 +10,7 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 git add -A
 # The repository is public: stop if a staged file contains this computer's user name (home paths leak it).
 $leak = git grep --cached -l -i -I -F $env:USERNAME; if ($leak) { 'ISIM SIZINTISI:'; $leak; exit 1 }
-git commit -q -m "$Message`n`nCo-Authored-By: Claude Code <noreply@anthropic.com>"
+git commit -q -m "$Message`n`nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 git push -q origin main 2>&1 | Out-Null
 git log --oneline -1
 # Pushed is not published: wait for the Pages run of this commit, retry once, and say so if it still fails.
