@@ -1,0 +1,5465 @@
+{
+ "id": "ev-kiralamak-almak",
+ "title": "Ev kiralamak ve almak",
+ "sub": "Kira mı, kredi mi: başa baş noktasını bul. Boş evde altı kusuru yakala, güneşi pusulayla seç, sözleşmenin geçersiz maddelerini ayır, tapuyu oku. Sonunda üç evi yan yana koyan kontrol listesi.",
+ "cat": "kultur",
+ "icon": "🔑",
+ "theme": "yesil",
+ "hero": "evara",
+ "flag": true,
+ "review": [
+  {
+   "k": "Net alan",
+   "v": "Üstünde yürüdüğün alan; fiyatı buna böl."
+  },
+  {
+   "k": "Depozito",
+   "v": "Konutta en çok üç aylık kira."
+  },
+  {
+   "k": "Kira artışı",
+   "v": "Tüketici fiyatlarının on iki aylık ortalamasını geçemez."
+  },
+  {
+   "k": "Çıkmak için",
+   "v": "Süre bitmeden en az 15 gün önce yazılı bildirim."
+  },
+  {
+   "k": "“Süren doldu”",
+   "v": "Ev sahibi için tek başına çıkarma sebebi değildir."
+  },
+  {
+   "k": "Tahliye taahhütnamesi",
+   "v": "Tarihli tahliye sözü; boş tarihle imzalanmaz."
+  },
+  {
+   "k": "Güney cephe",
+   "v": "Kış güneşini alır, yazın korunması kolaydır."
+  },
+  {
+   "k": "Kat irtifakı",
+   "v": "İnşaat aşaması tapusu; eski binada nedenini sor."
+  },
+  {
+   "k": "Yumuşak kat",
+   "v": "Üst katlardan zayıf, çoğu kez dükkânlı zemin kat."
+  },
+  {
+   "k": "Ekspertiz değeri",
+   "v": "Bankanın kredi payını hesapladığı değer."
+  },
+  {
+   "k": "DASK",
+   "v": "Zorunlu deprem sigortası; binayı üst sınıra kadar öder."
+  },
+  {
+   "k": "Projeden satış",
+   "v": "14 gün cezasız cayma; teslim en çok 48 ay."
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "Bölüm 1: Karar",
+   "desc": "Kira mı, almak mı; gerçek aylık bedel.",
+   "lessons": [
+    {
+     "id": "karar",
+     "title": "Kira mı, satın almak mı?",
+     "tag": "Öğren",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "“Kira çöpe giden para” mı?",
+       "beats": [
+        {
+         "b": "Bu kursta ev arayan **sensin**. İlk soru hangi ev değil, hangi yol. Kirada para gider; ama satın alanın da geri gelmeyen parası var: **faiz, harç, tamir**, bir de peşinatın başka yerde kazanacağı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 125,
+           "y": 140,
+           "b": "Kiracı",
+           "l": "-Kira\n+Peşinat bankada",
+           "w": 200
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 355,
+           "y": 140,
+           "b": "Ev alan",
+           "l": "-Faiz, harç, tamir\n+Evin değeri",
+           "w": 210
+          }
+         }
+        },
+        {
+         "b": "O yüzden karşılaştırma “kira mı taksit mi” değildir. Şudur: **on yıl sonra** kimin elinde ne kalır? Kiracı, taksitle kiranın farkını biriktirirse yarış başlar; harcarsa yarış yoktur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 130,
+           "y": 238,
+           "s": 1.25,
+           "c": "#c8573a",
+           "t": "kiracı"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 340,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f7d43",
+           "t": "ev alan"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sonucu üç şey belirler",
+       "beats": [
+        {
+         "b": "**Oturacağın süre.** Alırken ve satarken harç, komisyon, taşınma ödenir. Bu masraf iki yıla bölünürse ağır, on yıla bölünürse hafiftir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 140,
+           "w": 70,
+           "t": "2 yıl",
+           "d": "yıllık masraf",
+           "c": "#c8573a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 34,
+           "w": 70,
+           "t": "10 yıl",
+           "d": "yıllık masraf",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "**Kredi faizi.** Faiz aylık söylenir ama her ay birikir. Ayda yüzde 2,7, yılda yaklaşık **yüzde 38** eder.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "1,027 × 1,027 × … 12 kez",
+           "z1": 24,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "yılda yaklaşık %38",
+           "z1": 26,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "**Evin ve paranın artış hızı.** Kimse geleceği bilmez. Ama “ev yılda en az şu kadar artarsa kârlıyım” diye bir **sınır** hesaplanabilir. Şimdi onu bulacaksın.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "evkkira",
+       "h": "Başa baş noktasını bul",
+       "tur": [
+        {
+         "P": 5000,
+         "R": 27,
+         "D": 2000,
+         "faiz": 2.7,
+         "gek": 25,
+         "get": 28,
+         "g": null,
+         "ara": "g",
+         "ar": [
+          23,
+          26
+         ],
+         "b": "Kredili alım, 10 yıl. Kira yılda %25, birikim yılda %28 artıyor. Ev yılda **en az** ne kadar değerlenirse alan öne geçer?",
+         "ex": "Yüzde 24–25 dolayı. Ev bundan **yavaş** artarsa kiracı önde. Faiz inerse bu sınır da iner. Sayılar örnektir; kararın, senin rakamlarınla çıkar."
+        },
+        {
+         "P": 5000,
+         "R": 27,
+         "D": 2000,
+         "faiz": 2.7,
+         "gek": 25,
+         "get": 28,
+         "g": 26,
+         "ara": "yil",
+         "ar": [
+          5,
+          7
+         ],
+         "b": "Şimdi ev yılda %26 artsın. **Kaç yıl** oturursan almak kirada kalmayı yakalar?",
+         "ex": "Altıncı yıl. İki yıl sonra başka şehre gidebilecek biri için aynı ev **yanlış** seçimdir. Süreni bilmiyorsan kirala."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kime ne önerirsin?",
+       "tur": [
+        {
+         "b": "Yeni işe başladı, iki yıl içinde **tayin** olabilir. Peşinatı hazır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "öğretmen"
+          }
+         },
+         "o": [
+          "Şimdilik kirala",
+          "Hemen al, kiradan kurtul",
+          "Al, gidince boş kalsın"
+         ],
+         "ex": "Harç, komisyon ve taşınma iki yılda kendini **ödeyemez**. Peşinat bu arada çalışabilir.",
+         "no": [
+          "",
+          "İki yılda alım satım masrafı kârı yer.",
+          "Boş ev aidat, vergi ve bakım ister."
+         ]
+        },
+        {
+         "b": "Üç çocuklu aile, okul değişsin istemiyor, en az **on yıl** kalacak. Taksit kiradan biraz fazla.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 260,
+           "y": 238,
+           "s": 1,
+           "c": "#b5643a",
+           "kad": 1
+          },
+          "c": {
+           "k": "kisi",
+           "x": 350,
+           "y": 238,
+           "s": 1.4,
+           "boy": "cocuk",
+           "c": "#c88a20"
+          }
+         },
+         "o": [
+          "Almak onlar için mantıklı olabilir",
+          "Kirada kalmak her durumda daha kârlıdır, beklesinler",
+          "İkisi aynı şey"
+         ],
+         "ex": "Uzun süre masrafı eritir; taşınmamanın **parayla ölçülmeyen** değeri de var. Yine de taksit gelirin rahat bir payı olmalı.",
+         "no": [
+          "",
+          "“Her durumda” diye bir cevap yok.",
+          "Süre her şeyi değiştirir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "butce",
+     "title": "Gerçek aylık bedel",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kira, kiranın hepsi değil",
+       "beats": [
+        {
+         "b": "İlanda 27 bin yazar. Eve her ay çıkacak para başka: **aidat** (binanın ortak gideri), ısınma, elektrik, su, internet, yol. Aynı kiradaki iki ev arasında ayda binlerce lira fark olur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Aylık bedel",
+           "l": "?Kira 27.000\n-Aidat 3.500\n-Isınma (kış) 4.000\n-Yol 3.000"
+          }
+         }
+        },
+        {
+         "b": "Sık kullanılan sınır: konuta giden **toplam** para, eline geçen gelirin üçte birini geçmesin. Büyük şehirde zor; yarıyı geçince ilk beklenmedik masraf borç olur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 130,
+           "y": 220,
+           "h": 50,
+           "w": 70,
+           "t": "üçte bir",
+           "d": "rahat",
+           "c": "#2f7d43"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 240,
+           "y": 220,
+           "h": 75,
+           "w": 70,
+           "t": "yarı",
+           "d": "dar",
+           "c": "#c8a05a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 350,
+           "y": 220,
+           "h": 105,
+           "w": 70,
+           "t": "üçte iki",
+           "d": "tehlikeli",
+           "c": "#c8573a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Taşınma günü çıkan para",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Zarar için güvence. Kanuna göre **en çok üç aylık kira**. İki taraf onay vermeden çekilemeyen bir vadeli hesaba yatırılması gerekir; uygulamada çoğu kişi elden ister.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Güvence",
+           "l": "+En çok 3 aylık kira\n+Vadeli hesapta\n-Elden, makbuzsuz"
+          }
+         },
+         "yeni": 1,
+         "t": "Depozito",
+         "i": "en çok 3 kira"
+        },
+        {
+         "b": "Kiralamada toplam ücret **bir aylık kira ve KDV’sini** geçemez. Aksi yazılmadıysa ev sahibi ile kiracı yarı yarıya öder. Yetki belgesini sor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Hizmet bedeli",
+           "l": "?En çok 1 kira + KDV\n+Yarısı ev sahibinden"
+          }
+         },
+         "yeni": 1,
+         "t": "Emlakçı",
+         "i": "tavanı var"
+        },
+        {
+         "b": "Elektrik, su, gaz güvence bedelleri. Yeni abonelikte **DASK** (zorunlu deprem sigortası) poliçesi istenir; onu ev sahibi yaptırır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Abonelik",
+           "l": "?Kira sözleşmesi\n?DASK poliçesi\n?Sayaç numarası"
+          }
+         },
+         "yeni": 1,
+         "t": "Abonelik ve sigorta",
+         "i": "ilk hafta"
+        },
+        {
+         "b": "Kat, asansör, mesafe fiyatı belirler. Perde ölçüsü, avize, küçük tamir… **Bir kira** kadar pay ayır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 185,
+           "t": "🚚",
+           "z1": 100,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1,
+         "t": "Nakliye ve ilk alışveriş",
+         "i": "unutulan"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hangi ev ucuz?",
+       "tur": [
+        {
+         "b": "**A:** kira 25 bin, aidat 6 bin, işe iki vasıta. **B:** kira 29 bin, aidat 1.500, işe yürüyerek.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 125,
+           "y": 140,
+           "b": "A evi",
+           "l": "?Kira 25.000\n?Aidat 6.000\n?Yol 3.500",
+           "w": 190
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 355,
+           "y": 140,
+           "b": "B evi",
+           "l": "?Kira 29.000\n?Aidat 1.500\n?Yol 0",
+           "w": 190
+          }
+         },
+         "o": [
+          "B evi",
+          "A evi, çünkü kirası dört bin lira daha az",
+          "İkisi eşit"
+         ],
+         "ex": "A **34.500**, B **30.500**. Üstelik yolda geçen saatler hesapta yok.",
+         "no": [
+          "",
+          "Kira tek satır; altındakileri de topla.",
+          "Dört bin lira fark var."
+         ]
+        },
+        {
+         "b": "Ev sahibi **beş kira** depozito istiyor: “Benim kuralım böyle.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#7a5a3a",
+           "t": "ev sahibi"
+          }
+         },
+         "o": [
+          "Üç kirayla sınırlı, onu söylerim",
+          "Evi kaçırmamak için kabul eder, sonra geri isterim",
+          "Kapora veririm"
+         ],
+         "ex": "Konutta güvence üç aylık kirayı **aşamaz**. Kanunu baştan bilmeyen ya da takmayan biriyle yıllarca oturacağını da düşün.",
+         "no": [
+          "",
+          "Geri istemek, vermemekten zordur.",
+          "Sorunu yalnız erteler."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "Bölüm 2: Evi seçmek",
+   "desc": "İlanı çöz, evi muayene et, güneşi hesapla.",
+   "lessons": [
+    {
+     "id": "ilan",
+     "title": "İlan okumak ve elemek",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "İlandaki sayılar",
+       "bicim": "soru",
+       "beats": [
+        {
+         "b": "**Net**: üstünde yürüdüğün alan. **Brüt**: duvarlar, balkon, bazen merdiven payı da içinde. 110 brüt bir ev 85 net çıkabilir. Hep neti sor, fiyatı ona böl.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": ""
+          }
+         },
+         "yeni": 1,
+         "t": "Brüt mü, net mi?"
+        },
+        {
+         "b": "Oda sayısını söyler, **biçimini** söylemez. Yatağın sığmadığı dar uzun oda da “bir”dir. Planı ya da ölçüyü iste.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "yatak"
+          }
+         },
+         "yeni": 1,
+         "t": "“2+1” ne söylemez?"
+        },
+        {
+         "b": "Çoğu kez **zemin** ya da yarı bodrum. Nem, ışık ve güvenlik sorusu demek. Kötü olmak zorunda değil; fiyatı buna göre olmalı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "isik": 1
+          }
+         },
+         "yeni": 1,
+         "t": "“Yüksek giriş”, “bahçe katı”?"
+        },
+        {
+         "b": "Mutfak dolabının içi, banyonun tavanı, pencerenin **karşısı**. Olmayan fotoğraf, sorulacak ilk sorudur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "İlan",
+           "l": "+Salon, 9 fotoğraf\n-Banyo: yok\n-Manzara: yok"
+          }
+         },
+         "yeni": 1,
+         "t": "Fotoğrafta ne yok?"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sahte ilan nasıl görünür?",
+       "beats": [
+        {
+         "b": "Fiyat benzerlerinden çok düşük. Satıcı “şehir dışındayım, anahtarı kargoyla yollarım” der, **kapora** ister. Fotoğrafı görsel aramada başka şehirde çıkar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Mesaj",
+           "l": "-“Yurt dışındayım”\n-“5 bin kapora yolla”\n-“Çok arayan var”"
+          }
+         }
+        },
+        {
+         "b": "Kural: evi **görmeden**, sahibini tapudan ya da yetki belgesinden doğrulamadan para yok. Kapora verirsen kâğıda yaz: hangi ev, ne kadar, vazgeçilirse ne olacak.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Kapora kâğıdı",
+           "l": "+Adres, tutar, tarih\n+İade koşulu\n+Ad, kimlik, imza"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "sohbet",
+       "h": "Telefonda beş dakika",
+       "kisi": "Emlakçı",
+       "ne": "İlan: 95 m², 27 bin, “masrafsız, merkezî”.",
+       "d": [
+        {
+         "m": [
+          "Buyurun, daire hâlâ boş. Bugün görmezseniz gider."
+         ],
+         "o": [
+          [
+           "Net alan kaç, aidat ne kadar, ısınma nasıl?",
+           "Net 76. Aidat 4 bin, kombi var.",
+           1,
+           "Üç soru, üç gerçek: 95 değil **76** metrekare, kira değil 31 bin."
+          ],
+          [
+           "Hemen geliyorum!",
+           "Tamam, bekliyorum.",
+           0,
+           "Yolda bir saat; öğrenebileceğin şey telefondaydı."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Önceki kiracı iki yıl oturdu."
+         ],
+         "o": [
+          [
+           "Neden çıktı?",
+           "Şey… üst kattan ses geliyordu biraz.",
+           1,
+           "En değerli soru. Şimdi eve **akşam** gitmen gerektiğini biliyorsun."
+          ],
+          [
+           "Peki, ev sahibi nasıl biri?",
+           "Çok iyi insandır.",
+           0,
+           "Kimse “kötüdür” demez. Olayı sor, sıfatı değil."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Yarın öğlen gösterelim mi?"
+         ],
+         "o": [
+          [
+           "Öğlen geleyim, akşam sekizde bir daha uğrayacağım.",
+           "Olur, kapıcıya söylerim.",
+           1,
+           "Gündüz **ışığı**, akşam **sesi** ve otoparkı görürsün."
+          ],
+          [
+           "Akşam işten sonra on dakika bakarım.",
+           "Olur.",
+           0,
+           "Karanlıkta nem, ışık ve manzara görünmez."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Gidilir mi?",
+       "tur": [
+        {
+         "b": "90 brüt, 2+1, 24 bin. 80 net, 2+1, 26 bin. Birincinin neti **66**. Metrekaresi hangisinin ucuz?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 125,
+           "y": 140,
+           "b": "1",
+           "l": "?66 net\n?24.000 TL",
+           "w": 180
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 355,
+           "y": 140,
+           "b": "2",
+           "l": "?80 net\n?26.000 TL",
+           "w": 180
+          }
+         },
+         "o": [
+          "İkinci",
+          "Birinci, çünkü toplam kirası daha düşük",
+          "Aynı"
+         ],
+         "ex": "24.000 ÷ 66 = **364**, 26.000 ÷ 80 = **325** lira. Kira düşük, metrekare pahalı.",
+         "no": [
+          "",
+          "Toplam kira az ama aldığın yer de az.",
+          "Arada kırk lira var."
+         ]
+        },
+        {
+         "b": "Güzel ev, uygun fiyat. Sahibi yurt dışında; “kapora yatır, **sözleşmeyi** e-postayla atarım” diyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Teklif",
+           "l": "?Güzel ev\n?Uygun fiyat\n?Kapora"
+          }
+         },
+         "o": [
+          "Para yollamam",
+          "Küçük bir kapora yollar, evi ayırtırım",
+          "Pazarlık ederim"
+         ],
+         "ex": "Gerçek ev sahibinin **vekili** vardır: evi açar, kimliğini gösterir. Bunlar yoksa ev de yok say.",
+         "no": [
+          "",
+          "Küçük kapora, dolandırıcının asıl işidir.",
+          "Olmayan evin indirimi olmaz."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gezi",
+     "title": "Evi muayene etmek",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "On beş dakikalık fark",
+       "beats": [
+        {
+         "b": "Çoğu kişi eve beş dakika bakar, salonu beğenir, çıkar. Pahalı kusurlar **suda, duvarda, prizde ve seste** saklanır. Yanına telefonunun feneri, bir priz ölçer ve bir bardak yeter.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": ""
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Dört aletle dolaş",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Alet dediğin: **elin, gözün, küçük bir ölçer ve sessizlik**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": ""
+          }
+         }
+        },
+        {
+         "b": "Mutfak ve banyo aynı anda. **Basınç** düşüyor mu? Sıcak su kaç saniyede geldi? Lavabo boşalırken guruldama, gider sorunudur. Sifonu da çek.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "banyo"
+          }
+         },
+         "yeni": 1,
+         "t": "Musluğu aç"
+        },
+        {
+         "b": "Köşeler, dolabın arkası, pencere altı, banyonun tavanı. **Yeni boyanmış tek köşe** nemi saklayabilir; elle dokun, soğuk ve yumuşaksa ıslaktır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "yatak"
+          }
+         },
+         "yeni": 1,
+         "t": "Yakından bak"
+        },
+        {
+         "b": "Ucuz priz ölçer ışıkla söyler: **toprak** var mı? Toprak hattı, kaçağı yere akıtan güvenlik telidir. Mutfak ve banyoda yoksa ciddidir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "mutfak"
+          }
+         },
+         "yeni": 1,
+         "t": "Prizi ölç"
+        },
+        {
+         "b": "Pencere kapalı, bir dakika konuşma. Yol, asansör, üst kat, kalorifer borusu. **Çift cam** yolu keser ama üst katı kesmez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "salon"
+          }
+         },
+         "yeni": 1,
+         "t": "Sus ve dinle"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "evkgez",
+       "h": "Sen bak: altı kusur",
+       "b": "Aleti seç, yere dokun. **14 hamlen** var, altı kusur saklı. Her yere her aletle bakacak vaktin yok.",
+       "hamle": 14,
+       "yer": [
+        [
+         "Pencere",
+         "salon",
+         {
+          "kulak": [
+           "Cadde sesi kapalı camda da duyuluyor; fitil sertleşmiş.",
+           1
+          ],
+          "goz": [
+           "Çift cam, buğu yok.",
+           0
+          ]
+         }
+        ],
+        [
+         "Dolap arkası",
+         "yatak",
+         {
+          "goz": [
+           "Dış duvarın köşesinde siyah **küf**, üstü yeni boyanmış.",
+           1
+          ],
+          "kulak": [
+           "Sessiz.",
+           0
+          ]
+         }
+        ],
+        [
+         "Lavabo",
+         "mutfak",
+         {
+          "su": [
+           "Basınç iyi, gider hızlı.",
+           0
+          ],
+          "goz": [
+           "Dolabın tabanı temiz.",
+           0
+          ]
+         }
+        ],
+        [
+         "Priz",
+         "mutfak",
+         {
+          "priz": [
+           "**Toprak yok**.",
+           1
+          ],
+          "goz": [
+           "Priz sağlam görünüyor.",
+           0
+          ]
+         }
+        ],
+        [
+         "Duş",
+         "banyo",
+         {
+          "su": [
+           "Lavabo açılınca duş **ip gibi** akıyor.",
+           1
+          ],
+          "goz": [
+           "Fayans araları temiz.",
+           0
+          ]
+         }
+        ],
+        [
+         "Tavan",
+         "banyo",
+         {
+          "goz": [
+           "Sarı, halka halka leke: üst kattan **su** inmiş.",
+           1
+          ],
+          "kulak": [
+           "Üst katın suyu duyuluyor.",
+           0
+          ]
+         }
+        ],
+        [
+         "Kombi",
+         "antre",
+         {
+          "su": [
+           "Sıcak su on saniyede geldi.",
+           0
+          ],
+          "goz": [
+           "Son bakım etiketi **dört yıllık**.",
+           1
+          ]
+         }
+        ]
+       ],
+       "ex": "Kusurların hiçbiri tek başına “tutma” demez. Küf ve su lekesi **önce onarılsın**; priz ve kombi sözleşmeye yazılsın. Listeni ev sahibine göster, fiyatı konuş."
+      },
+      {
+       "t": "tani",
+       "h": "Gördün, ne yaparsın?",
+       "tur": [
+        {
+         "b": "Yatak odasında tek köşe **taze boyalı**, duvar soğuk ve yumuşak. Emlakçı “yeni boyadık” diyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "yatak"
+          }
+         },
+         "o": [
+          "Nemin nedenini sorar, onarım isterim",
+          "Boyalı olması iyi, evin bakımlı olduğunu gösterir",
+          "Üstüne dolap koyarım"
+         ],
+         "ex": "Boya nemi **üç ay** saklar. Dışarıdan su mu geliyor, içeride yoğuşma mı? Cevabı yoksa kışın küfle oturacaksın.",
+         "no": [
+          "",
+          "Bakım yapan bütün odayı boyar.",
+          "Dolabın arkası daha çok küflenir."
+         ]
+        },
+        {
+         "b": "Ev güzel, yalnız mutfakta priz **topraksız**. Ne istersin?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "mutfak"
+          }
+         },
+         "o": [
+          "Taşınmadan elektrikçi onarsın",
+          "Çoklu priz kullanırım, sorun çözülür",
+          "Vazgeçerim"
+         ],
+         "ex": "Onarımı belli bir iş; sözleşmeye tarihle yazılır. Su ile elektrik aynı yerdeyken **ertelenmez**.",
+         "no": [
+          "",
+          "Çoklu priz toprak üretmez.",
+          "Belli ve ucuz kusur için evi eleme."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gunes",
+     "title": "Güneş hangi odaya girer?",
+     "tag": "Yap",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Pusula, avizeden önemli",
+       "beats": [
+        {
+         "b": "Güneş doğudan doğar, öğlen **güneyde** olur, batıdan batar. Kuzey cephe kışın hiç doğrudan güneş görmez. Telefonunun pusulasını pencereden dışarı tut: evin faturasını okuyorsun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "evkpus",
+           "x": 240,
+           "y": 125,
+           "yon": 180,
+           "t": "turuncu taraf: ön cephe, güneye bakıyor"
+          }
+         }
+        },
+        {
+         "b": "Kışın öğle güneşi alçaktır (İstanbul’da **26 derece**): odanın dibine kadar girer, ısıtır. Yazın tepededir (72 derece): güney penceresinin üstündeki küçük bir çıkıntı onu keser.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 48,
+           "w": 70,
+           "t": "26°",
+           "d": "aralık öğle",
+           "c": "#4a7fb5"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 330,
+           "y": 220,
+           "h": 132,
+           "w": 70,
+           "t": "72°",
+           "d": "haziran öğle",
+           "c": "#e0662c"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Yazın asıl yakan **batı**: akşamüstü güneş alçalır, pencereden dümdüz girer, akşam yatana kadar duvar sıcak kalır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "evkpus",
+           "x": 240,
+           "y": 125,
+           "yon": 270,
+           "t": "ön cephe batıya bakıyor"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "evkgunes",
+       "h": "Daireyi seç",
+       "tur": [
+        {
+         "b": "Aynı plan, farklı yönlerde bloklar. İstenen: **kışın** 10–15 arası salona güneş girsin, **yazın** 14–19 arası yatak odası gölgede kalsın.",
+         "sart": [
+          [
+           "on",
+           12,
+           10,
+           15,
+           "var"
+          ],
+          [
+           "arka",
+           6,
+           14,
+           19,
+           "yok"
+          ]
+         ],
+         "ex": "Ön cephe güney ile güneybatı arası. Türkiye’de “**güney cephe**” ilanının pahalı olması bundan."
+        },
+        {
+         "b": "Erken kalkan biri: **haziranda** 6–10 arası yatak odası (arka) aydınlansın, 15–19 arası salon güneş alsın.",
+         "sart": [
+          [
+           "arka",
+           6,
+           6,
+           10,
+           "var"
+          ],
+          [
+           "on",
+           6,
+           15,
+           19,
+           "var"
+          ]
+         ],
+         "ex": "Arka doğuya, ön batıya. Bedeli: yazın akşamüstü salon **ısınır**; dış panjur ya da tente sor."
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kat da bir yön",
+       "beats": [
+        {
+         "b": "**En üst kat**: yazın çatıdan ısınır, kışın oradan kaybeder; çatı akıtırsa ilk sen bilirsin. **Zemin**: nem, ışık, güvenlik. **Ara kat**: altı üstü ısıtılan ev, en düşük fatura.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "isik": 3
+          }
+         }
+        },
+        {
+         "b": "Isı yalıtımı (**mantolama**) ve enerji sınıfını sor. Enerji kimlik belgesi A’dan G’ye gider; satarken ve kiralarken bulunması gerekir. Satın alırken krediyi de etkileyecek.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Enerji kimlik belgesi",
+           "l": "+A, B: iyi\n?C, D: orta\n-E, F, G: fatura kabarır"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Faturayı oku",
+       "tur": [
+        {
+         "b": "Aynı bina, aynı kira. Biri **ara kat güney**, öbürü **en üst kat kuzey**. Kışın faturası hangisinde yüksek?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5
+          }
+         },
+         "o": [
+          "En üst kat kuzey",
+          "Ara kat güney, çünkü pencerelerinden ısı kaçar",
+          "Fark olmaz"
+         ],
+         "ex": "Güneşten yardım yok, tavandan kayıp var. Geçen ocak **faturasını** iste: tahminin yerine belge.",
+         "no": [
+          "",
+          "Kış güneşi ona bedava ısı verir.",
+          "Aynı binada fark ikiye katlanabilir."
+         ]
+        },
+        {
+         "b": "Evi temmuzda öğlen geziyorsun, salon serin ve hoş. Hangi soruyu **unutmamalısın**?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "salon"
+          }
+         },
+         "o": [
+          "Akşam altıda güneş nerede?",
+          "Salonun boyası kaç yılda bir yenileniyor?",
+          "Klima hangi marka?"
+         ],
+         "ex": "Öğlen serin olan batı salonu, akşamüstü **fırındır**. Pusulaya bak, cevabı gezmeden bilirsin.",
+         "no": [
+          "",
+          "Boya serinliği açıklamaz.",
+          "Marka, güneşi kesmez."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "Bölüm 3: Kiracı olmak",
+   "desc": "Sözleşme, anahtar, onarım, çıkış.",
+   "lessons": [
+    {
+     "id": "sozlesme",
+     "title": "Kira sözleşmesi: imzadan önce",
+     "tag": "Öğren",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kanun senin yanında duruyor",
+       "beats": [
+        {
+         "b": "Konut kirasında kanun kiracıyı korur: bazı maddeler sözleşmeye yazılsa bile **geçersizdir**. Yine de baştan doğru yazmak, sonradan haklı çıkmaktan ucuzdur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 130,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "belge",
+           "x": 330,
+           "y": 150,
+           "w": 120,
+           "h": 150,
+           "t": "sözleşme",
+           "z1": 18
+          }
+         }
+        },
+        {
+         "b": "Bu bölüm genel bilgidir, avukat yerine geçmez. Kurallar Aralık 2026’daki **Borçlar Kanunu**’ndan. Dava açmadan önce kira anlaşmazlıklarında **arabulucuya** gitmek zorunludur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Sıra",
+           "l": "+Konuş\n+Yazılı bildir\n?Arabulucu\n-Dava"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sözleşmenin omurgası",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "İmzalayan, **tapudaki sahip** ya da vekâleti olan kişi mi? Tapu kaydının güncel örneğini iste.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tapu ve kimlik",
+           "l": "+Ad aynı\n+Vekâlet varsa noterden"
+          }
+         },
+         "yeni": 1,
+         "t": "Karşındaki kim?",
+         "i": "ilk bakış"
+        },
+        {
+         "b": "Yenilenen dönemde artış, tüketici fiyat endeksinin **on iki aylık ortalamasını** geçemez. Aralık 2026’da bu sınır %31,13. Beş yıl dolunca iki taraf da mahkemeden yeni bedel isteyebilir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Aralık 2026",
+           "l": "?Kira 27.000\n+En çok 35.405"
+          }
+         },
+         "yeni": 1,
+         "t": "Artış",
+         "i": "tavanı var"
+        },
+        {
+         "b": "Bankadan, **açıklamasında ay ve adres** yazarak. Elden ödediğin kiranın kanıtı yoktur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Havale açıklaması",
+           "l": "+Aralık 2026 kirası\n+Çınar Sk. 4/7"
+          }
+         },
+         "yeni": 1,
+         "t": "Ödeme",
+         "i": "kanıt bırak"
+        },
+        {
+         "b": "Teslim tutanağı, demirbaş listesi, onarılacakların **tarihi**. “Sonra hallederiz” sözleşmede yoktur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Ek 1",
+           "l": "+Mutfak prizi: 10 Ocak\n+Kombi bakımı: 10 Ocak"
+          }
+         },
+         "yeni": 1,
+         "t": "Ekler",
+         "i": "söz değil yazı"
+        }
+       ]
+      },
+      {
+       "t": "fmsort",
+       "q": "Bu madde geçer mi?",
+       "b": "Konut kira sözleşmesinden cümleler. Kanuna göre ne olur?",
+       "bins": [
+        {
+         "k": "g",
+         "n": "Geçerli"
+        },
+        {
+         "k": "z",
+         "n": "Geçersiz"
+        }
+       ],
+       "items": [
+        {
+         "i": "⏰",
+         "t": "“Kira bir gün gecikirse iki kira ceza ödenir.”",
+         "a": "z",
+         "ex": "Gecikme için **ceza koşulu** konutta geçersizdir. Yasal faiz istenebilir.",
+         "no": "Kira dışında ek ödeme yüklenebilir mi?"
+        },
+        {
+         "i": "📈",
+         "t": "“Kira her yıl %50 artar.”",
+         "a": "z",
+         "ex": "Sınırı aşan bölüm işlemez; artış **endeks ortalamasıyla** kalır.",
+         "no": "Artışın tavanı neydi?"
+        },
+        {
+         "i": "🐈",
+         "t": "“Evde sigara içilmez, kiracı kabul eder.”",
+         "a": "g",
+         "ex": "Kullanımla ilgili, makul bir koşul. **İmzalamadan** önce düşün.",
+         "no": "Ek para ya da artışla ilgisi var mı?"
+        },
+        {
+         "i": "💰",
+         "t": "“Bir ay ödenmezse yılın bütün kirası istenir.”",
+         "a": "z",
+         "ex": "Sonraki kiraları **birden** istenir yapan madde konutta geçersizdir.",
+         "no": "İleriki aylar şimdiden borç olur mu?"
+        },
+        {
+         "i": "🔧",
+         "t": "“Musluk contası, ampul gibi küçük bakım kiracıya aittir.”",
+         "a": "g",
+         "ex": "Kanun da **olağan bakım** ve temizliği kiracıya yükler.",
+         "no": "Küçük mü, büyük mü bir iş?"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Boş tarihli kâğıt",
+       "beats": [
+        {
+         "b": "**Tahliye taahhütnamesi**: “şu gün çıkacağım” diyen imzalı kâğıt. O gün çıkmazsan ev sahibi bir ay içinde icraya ya da mahkemeye gidebilir. Çoğu kez sözleşmeyle birlikte, **tarihsiz** istenir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Taahhütname",
+           "l": "-Tahliye tarihi: ______\n-Düzenleme tarihi: ______"
+          }
+         }
+        },
+        {
+         "b": "Kanun, bu sözün evin **tesliminden sonra** verilmiş olmasını arar. Boş tarihli kâğıt sonradan doldurulursa bunu kanıtlamak sana düşer. İmzalamamak en kolayı; istiyorlarsa nedenini konuş.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a5a3a",
+           "t": "ev sahibi"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kalem elinde",
+       "tur": [
+        {
+         "b": "Ev sahibi: “Kirayı **elden** ver, uğraşmayalım.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#7a5a3a"
+          }
+         },
+         "o": [
+          "Bankadan yatırırım",
+          "Elden veririm, imzalı makbuz istemek ayıp olur",
+          "Altı ayda bir toplu veririm"
+         ],
+         "ex": "Bir gün “kira ödenmedi” denirse banka kaydı **tek satırda** biter. Konutta belli tutarın üstündeki kiranın bankadan ödenmesi vergi kuralıdır da.",
+         "no": [
+          "",
+          "Kanıt istemek ayıp değil.",
+          "Hem kanıtsız hem risk büyük."
+         ]
+        },
+        {
+         "b": "Her şey güzel; imza sırasında “şu **boş kâğıdı** da imzala, usulen” dendi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Usulen",
+           "l": "-Tarih: ______\n-Tarih: ______"
+          }
+         },
+         "o": [
+          "Boş tarihe imza atmam",
+          "Usulense imzalarım, herkes imzalıyor",
+          "Tarihsiz imzalar, sonra unuturum"
+         ],
+         "ex": "Usulen imzalanan kâğıt, usulen **doldurulur**. Ev sahibinin gerçek kaygısını sor: belki kefil ya da güvence yeter.",
+         "no": [
+          "",
+          "Herkesin imzalaması seni korumaz.",
+          "Unutan sen olursun, o değil."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "teslim",
+     "title": "Anahtar günü",
+     "tag": "Yap",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Eşya girmeden bir saat",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Çıkarken “bunu sen kırdın” sözünü bugün önlersin. Ev **boşken** yap.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": ""
+          }
+         }
+        },
+        {
+         "b": "Kapıdan başla, tek çekimde bütün odalar. Çizikleri, lekeleri **sesli** say. Aynı gün kendine e-postayla yolla: tarihi kalır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "antre"
+          }
+         },
+         "yeni": 1,
+         "t": "Video çek"
+        },
+        {
+         "b": "Elektrik, su, gaz: sayaç numarası ve son sayı, **fotoğrafıyla**. Eski borç sana kalmasın.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Sayaçlar",
+           "l": "+Elektrik 48.211\n+Su 1.093\n+Gaz 7.540"
+          }
+         },
+         "yeni": 1,
+         "t": "Sayaçları yaz"
+        },
+        {
+         "b": "Demirbaşlar, kusurlar, anahtar sayısı. İki kopya, iki imza. **Kombi, ocak, klima** çalışıyor mu, yaz.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Teslim tutanağı",
+           "l": "+3 anahtar, 1 kumanda\n?Parkede 2 çizik\n?Banyo tavanı lekeli"
+          }
+         },
+         "yeni": 1,
+         "t": "Tutanağı imzala"
+        },
+        {
+         "b": "Eski kiracılarda kaç kopya var bilinmez. **Silindir** değiştirmek beş dakika; eskisini sakla, çıkarken geri tak.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          }
+         },
+         "yeni": 1,
+         "t": "Kilidi değiştir"
+        },
+        {
+         "b": "Taşındıktan sonra **yirmi iş günü** içinde adres bildirimi: nüfus müdürlüğü ya da e-Devlet.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "İlk ay",
+           "l": "+Adres bildirimi\n+Abonelikler\n?DASK poliçesi"
+          }
+         },
+         "yeni": 1,
+         "t": "Adresini taşı"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "tani",
+       "h": "Yıllar sonra",
+       "tur": [
+        {
+         "b": "Çıkarken ev sahibi salondaki parke çiziği için depozitodan kesmek istiyor. Elinde **giriş videosu** var.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "salon"
+          }
+         },
+         "o": [
+          "Videodaki çiziği gösteririm",
+          "Yarısını ödeyip kavgayı bitirmek isterim",
+          "Videoyu silerim"
+         ],
+         "ex": "Evi **aldığın gibi** geri verirsin; ilk günün kaydı bu cümlenin kanıtıdır.",
+         "no": [
+          "",
+          "Ödemen gerekmeyeni ödeme.",
+          "En iyi kanıtın o."
+         ]
+        },
+        {
+         "b": "Dört yıl oturdun, duvarlar **soldu**, kapı kolu gevşedi. Bedeli kimin?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": ""
+          }
+         },
+         "o": [
+          "Ev sahibinin",
+          "Tümü kiracının, çünkü evi o kullandı",
+          "Yarı yarıya"
+         ],
+         "ex": "Kiracı, olağan kullanmanın yaptığı **eskimeden** sorumlu değildir. Duvara açtığın kocaman delik başka.",
+         "no": [
+          "",
+          "Normal yaşamanın bedelini kira ödüyor.",
+          "Kanunda böyle bir bölüşme yok."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "otur",
+     "title": "İçinde yaşarken",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bozuldu: kim yaptırır?",
+       "beats": [
+        {
+         "b": "Basit sınır: **küçük ve gündelik** olan kiracının, evin kendisi ve büyük tesisat ev sahibinin. Ampul sende; su borusu, kombi arızası, çatı onda.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 125,
+           "y": 140,
+           "b": "Kiracı",
+           "l": "+Ampul, conta\n+Temizlik\n+Kendi kırdığı",
+           "w": 200
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 355,
+           "y": 140,
+           "b": "Ev sahibi",
+           "l": "+Boru, çatı\n+Kombi arızası\n+Dış cephe",
+           "w": 200
+          }
+         }
+        },
+        {
+         "b": "Büyük arızayı **gecikmeden, yazılı** bildir. Bildirmezsen büyüyen zarardan sen sorumlu olabilirsin. Makul bir süre ver.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Mesaj",
+           "l": "+Tarih, fotoğraf\n+“Boru sızdırıyor”\n+“10 gün içinde lütfen”"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "Süre geçti, onarılmadı: kanun, işi **onun hesabına** yaptırıp kiradan düşmeye izin verir. Fatura ve yazışma olmadan bunu yapma; ağır durumda sözleşmeyi de bitirebilirsin.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "belge",
+           "x": 330,
+           "y": 150,
+           "w": 110,
+           "h": 140,
+           "t": "fatura",
+           "z1": 18
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "karar",
+       "h": "Kombi sustu",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Ocak, dışarısı 2 derece",
+         "b": "Kombi arıza verdi, ev **soğuk**. Ev sahibi telefonu açmadı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen",
+           "yuz": "uzgun"
+          }
+         },
+         "o": [
+          [
+           "Arıza kodunu ve fotoğrafı yazılı yollarım",
+           "Akşam cevap geldi: “Bakacağım.” Elinde tarihli bir **bildirim** var."
+          ],
+          [
+           "Kızar, kirayı keserim",
+           "Kira **ödenmemiş** sayıldı; haklıyken borçlu duruma düştün."
+          ]
+         ]
+        },
+        {
+         "z": "Üç gün sonra",
+         "b": "Hâlâ gelen yok. Servis “parça **3.800 lira**, bugün takarım” diyor.",
+         "a": {},
+         "o": [
+          [
+           "Yazıyla son kez sorar, faturayı alıp yaptırırım",
+           "Fatura ve yazışmayla kiradan **düştün**. Ev sahibi itiraz edemedi.",
+           "son",
+           "Kâğıtlı çözüm"
+          ],
+          [
+           "Yaptırırım, faturasız, sonra söylerim",
+           "“Kim dedi yaptır diye?” Ortada **kâğıt** yok, para sende kaldı.",
+           "son",
+           "Söz uçtu"
+          ]
+         ]
+        }
+       ],
+       "ex": "Isınma gibi temel bir şeyde “makul süre” günlerle ölçülür, haftalarla değil. Sırayı bozma: **bildir, süre ver, belgele**.",
+       "kim": "Kiracı"
+      },
+      {
+       "t": "fmsort",
+       "q": "Kimin cebinden?",
+       "b": "Evde bir şey bozuldu. Masraf kimin?",
+       "bins": [
+        {
+         "k": "k",
+         "n": "Kiracı"
+        },
+        {
+         "k": "e",
+         "n": "Ev sahibi"
+        }
+       ],
+       "items": [
+        {
+         "i": "💡",
+         "t": "Koridorun ampulü patladı",
+         "a": "k",
+         "ex": "Gündelik bakım.",
+         "no": "Büyük mü, küçük mü?"
+        },
+        {
+         "i": "🚿",
+         "t": "Duvarın içindeki boru sızdırıyor",
+         "a": "e",
+         "ex": "Tesisat evin **parçasıdır**.",
+         "no": "Evle birlikte mi geldi?"
+        },
+        {
+         "i": "🌧️",
+         "t": "Çatı akıtıyor",
+         "a": "e",
+         "ex": "Önce ev sahibi, sonra bina yönetimi: çatı **ortak** alandır.",
+         "no": "Kaç dairenin üstünü örtüyor?"
+        },
+        {
+         "i": "🍳",
+         "t": "Misafirin çocuğu ocağın camını kırdı",
+         "a": "k",
+         "ex": "Olağan eskime değil, **kaza**; senin konuğun.",
+         "no": "Kendiliğinden mi oldu?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Ocak ayında zam",
+       "tur": [
+        {
+         "b": "Kira 27.000. Yenileme Aralık 2026. Ev sahibi **40.000** istiyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Hesap",
+           "l": "?27.000 × 1,3113\n?= 35.405"
+          }
+         },
+         "o": [
+          "35.405’ten fazlasını ödemek zorunda değilim",
+          "40.000, çünkü çevredeki kiralar o kadar oldu",
+          "Hiç artış olmaz"
+         ],
+         "ex": "Beş yıl dolmadıysa sınır **endekstir**; çevredeki kira o hesaba girmez. Beş yıldan sonra emsale bakılabilir.",
+         "no": [
+          "",
+          "Emsal, beşinci yıldan sonra devreye girer.",
+          "Sözleşmede artış varsa sınır kadar istenir."
+         ]
+        },
+        {
+         "b": "İki kez üst üste kirayı geç yatırdın, ikisinde de **yazılı ihtar** geldi. Neden ciddi?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Aynı kira yılı",
+           "l": "-1. ihtar: mart\n-2. ihtar: ağustos"
+          }
+         },
+         "o": [
+          "Çıkarılma sebebi olabilir",
+          "Yalnızca gecikme faizi ödersin, başka sonucu olmaz",
+          "Kira iki katına çıkar"
+         ],
+         "ex": "Aynı kira yılında **iki haklı ihtar**, yıl sonunda dava hakkı verir. Otomatik ödeme talimatı bu derdi bitirir.",
+         "no": [
+          "",
+          "Faizden ötesi var.",
+          "Ceza koşulu konutta geçersizdi."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cikis",
+     "title": "Çıkmak ve çıkarılmak",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Sözleşme nasıl biter?",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Süre bitmeden **en az 15 gün** önce yazılı bildir. Bildirmezsen aynı koşullarla bir yıl uzar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Bildirim",
+           "l": "+Yazılı\n+Bitişten 15 gün önce"
+          }
+         },
+         "yeni": 1,
+         "t": "Sen çıkmak istersen",
+         "i": "15 gün"
+        },
+        {
+         "b": "Borcun hemen bitmez: ev **makul bir sürede** yeniden kiralanana kadar sürer. Yerine kabul edilebilir bir kiracı bulursan kurtulursun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#5a7a4a",
+           "t": "yeni kiracı"
+          }
+         },
+         "yeni": 1,
+         "t": "Süre ortasında çıkarsan",
+         "i": "erken çıkış"
+        },
+        {
+         "b": "Yetmez. Ev sahibi yalnız **süre bitti** diye çıkaramaz. On yıllık uzama dolduktan sonra, üç ay önceden bildirerek sebepsiz bitirebilir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Süre bitti",
+           "l": "-Tek başına sebep değil\n?10 yıl uzama sonrası: evet"
+          }
+         },
+         "yeni": 1,
+         "t": "“Süren doldu, çık”",
+         "i": "sık yanılgı"
+        },
+        {
+         "b": "Kendisi, eşi, çocuğu, anne babası için **zorunlu** ihtiyaç; büyük onarım. Dava ister. Çıkardıktan sonra evi üç yıl başkasına kiralayamaz; kiralarsa en az bir yıllık kira tazminat.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "İhtiyaç davası",
+           "l": "?Gerçek ve zorunlu\n+3 yıl başkasına yok"
+          }
+         },
+         "yeni": 1,
+         "t": "Gerçekten ihtiyacı varsa",
+         "i": "ihtiyaç"
+        },
+        {
+         "b": "Sözleşmen yeni sahiple **sürer**. Onun ihtiyacı varsa bir ayda yazılı bildirir, dava için altı ay bekler.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 150,
+           "y": 238,
+           "kat": 4
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 350,
+           "y": 130,
+           "b": "Satıldı",
+           "l": "+Sözleşme sürer",
+           "w": 190
+          }
+         },
+         "yeni": 1,
+         "t": "Ev satılırsa",
+         "i": "yeni sahip"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Depozitonun dönüşü",
+       "beats": [
+        {
+         "b": "Çıkışta evi birlikte gez, eksikleri **o gün** yazdır. Ev sahibi eksiği hemen yazılı bildirmezse, ilk bakışta görülebilecek şeyler için sonradan senden isteyemez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": ""
+          }
+         }
+        },
+        {
+         "b": "Depozito bankadaysa ve ev sahibi **üç ay** içinde dava ya da takip açtığını bildirmezse banka, istersen parayı sana verir. Kanunun istediği hesabın değeri burada.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Çıkıştan sonra",
+           "l": "+Son sayaçlar\n+Anahtar tutanağı\n+3 ay: güvence serbest"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kapıda bir kâğıt",
+       "tur": [
+        {
+         "b": "Ev sahibi: “Sözleşme bir yıllıktı, **doldu**. Ay sonunda çıkıyorsun.” İkinci yıldasın.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#7a5a3a"
+          }
+         },
+         "o": [
+          "Süre dolması yetmez; otururum",
+          "Ay sonuna kadar çıkmak zorundayım",
+          "Yeni ve iki katı bir sözleşme imzalarım"
+         ],
+         "ex": "Bildirim yapmadığın için sözleşme **uzadı**. Kibarca yaz: “Kanuni bir sebep varsa bildirin.” Kiranı aksatma.",
+         "no": [
+          "",
+          "Süre bitimi kiracının hakkıdır, ev sahibinin değil.",
+          "Korkuyla imza atma."
+         ]
+        },
+        {
+         "b": "“Oğlum evleniyor” diye çıkardı. Dört ay sonra ev ilanda, **iki katı kirayla**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "İlan",
+           "l": "?Aynı ev\n?Kira iki katı"
+          }
+         },
+         "o": [
+          "Tazminat isteyebilirim",
+          "Artık çıktığım için hiçbir hakkım kalmadı",
+          "Eve geri girerim"
+         ],
+         "ex": "İhtiyaçla boşaltılan ev haklı bir neden olmadan **üç yıl** başkasına kiralanamaz. Tazminat en az son yılın kirası kadar. İlanın görüntüsünü sakla.",
+         "no": [
+          "",
+          "Hak, çıkışla bitmiyor.",
+          "Kendi başına girmek suç olur."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "Bölüm 4: Satın almak",
+   "desc": "Fiyat, bina, tapu, kredi, masraf, imza, proje.",
+   "lessons": [
+    {
+     "id": "fiyat",
+     "title": "Bu ev kaç eder?",
+     "tag": "Öğren",
+     "mins": 9,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Sahibinin istediği, evin değeri değil",
+       "beats": [
+        {
+         "b": "İlandaki sayı bir **istek**tir. Değeri bulmanın yolu: aynı mahallede, benzer yaşta, benzer katta **satılmış** evler. Emlakçıya “kaça ilanda” değil “kaça **kapandı**” diye sor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Aynı sokak, net 85 m²",
+           "l": "?İlan: 5.400.000\n?İlan: 5.250.000\n+Satılan: 4.850.000",
+           "w": 290
+          }
+         }
+        },
+        {
+         "b": "Hepsini **net metrekareye** böl, ortasını al. Sonra düzelt: asansör yok, en üst kat, kuzey cephe… Her biri aşağı çeker; balkon, manzara, otopark yukarı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "4.850.000 ÷ 85",
+           "z1": 26,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "≈ 57.000 TL / m²",
+           "z1": 26,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        },
+        {
+         "b": "İkinci terazi **kira**: evin fiyatını yıllık kirasına böl. Çıkan sayı, evin kaç yılda kendini ödediğidir. Mahallenin ortalamasından çok yüksekse fiyat şişkindir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 130,
+           "t": "4.850.000 ÷ (12 × 27.000)",
+           "z1": 24,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 180,
+           "t": "≈ 15 yıl",
+           "z1": 28,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Fiyatı kıran, fiyatı tutan",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Tayin, miras, yeni ev almış… **Acelesi** olan için kesin alıcı, yüksek fiyattan değerlidir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a5a3a",
+           "t": "satıcı"
+          }
+         },
+         "yeni": 1,
+         "t": "Satıcı neden satıyor?",
+         "i": "sor"
+        },
+        {
+         "b": "İki ay duran ev, piyasanın “**pahalı**” demesidir. Fiyat geçmişine bak.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Fiyat geçmişi",
+           "l": "?Eylül: 5.600.000\n?Kasım: 5.400.000\n+Aralık: 5.250.000"
+          }
+         },
+         "yeni": 1,
+         "t": "İlan kaç gündür duruyor?",
+         "i": "süre"
+        },
+        {
+         "b": "“Pahalı” deme. “Doğrama değişecek, iki teklif aldım: 180 bin” de. Rakam **kaynağıyla** konuşur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Yapılacaklar",
+           "l": "?Doğrama: 180 bin\n?Tesisat: 90 bin"
+          }
+         },
+         "yeni": 1,
+         "t": "Belgeli eksik",
+         "i": "pazarlık"
+        },
+        {
+         "b": "Kredi ön onayı ve peşinatı hazır olan alıcı **bugün** alır. Bu, indirimin en güçlü sebebidir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Cebinde",
+           "l": "+Kredi ön onayı\n+Peşinat hazır"
+          }
+         },
+         "yeni": 1,
+         "t": "Hazır olmak",
+         "i": "koz"
+        }
+       ]
+      },
+      {
+       "t": "sohbet",
+       "h": "Masada",
+       "kisi": "Satıcı",
+       "ne": "85 m², 5.250.000 istiyor. Satılan benzerler 4,85 milyon dolayında; doğrama ve tesisat 270 bin tutacak.",
+       "d": [
+        {
+         "m": [
+          "Beğendiniz mi? Fiyat son."
+         ],
+         "o": [
+          [
+           "Beğendim. Aynı sokakta geçen ay kapanan iki satışı getirdim, bakalım mı?",
+           "Hangileriymiş?",
+           1,
+           "Evi övdün, sonra **emsali** koydun. Kavga değil, hesap."
+          ],
+          [
+           "Bu eve dört buçuk bile çok.",
+           "O zaman almayın.",
+           0,
+           "Dayanaksız kırdın; listeyi gösterme şansın da gitti."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Onlar eskiydi, benimki bakımlı."
+         ],
+         "o": [
+          [
+           "Doğrama ve tesisat için iki teklif aldım: 270 bin.",
+           "Pencereler… doğru, eskidi.",
+           1,
+           "Eksiği **belgeyle** söyleyince itiraz kısalır."
+          ],
+          [
+           "Bakımlı dediğiniz bu mu?",
+           "Ne demek istiyorsunuz?",
+           0,
+           "Alay, satıcıyı savunmaya geçirir."
+          ]
+         ]
+        },
+        {
+         "m": [
+          "Beş yüz bin aşağı inemem ama."
+         ],
+         "o": [
+          [
+           "4.900.000 olursa kredim hazır, bu hafta tapuya gidelim.",
+           "4.950. Tamam.",
+           1,
+           "Net rakam ve **tarih**. Belirsizliğin bitmesi satıcı için de değerli."
+          ],
+          [
+           "Bir düşüneyim, haber veririm.",
+           "Siz bilirsiniz.",
+           0,
+           "Düşünmek serbest; ama anlaşma sıcakken **bir sonraki adım** söylenir."
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Terazi",
+       "tur": [
+        {
+         "b": "6 milyonluk ev, aylık kirası **20 bin**. Aynı mahallede benzerleri 15–16 yılda kendini ödüyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "6.000.000 ÷ 240.000",
+           "z1": 28,
+           "c": "#1d1d22"
+          }
+         },
+         "o": [
+          "Pahalı: 25 yıl ediyor",
+          "Ucuz, çünkü kirası da düşükmüş",
+          "Uygun: 15 yıl"
+         ],
+         "ex": "Kira, evin **gerçek kullanım** değerini gösterir. Fark varsa nedenini sor: imar beklentisi mi, yalnız istek mi?",
+         "no": [
+          "",
+          "Düşük kira fiyatı ucuz yapmaz.",
+          "Bölmeyi yeniden yap."
+         ]
+        },
+        {
+         "b": "Komşu ev “7 milyona **ilanda**” diye seninkine 6,8 istiyorlar.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Kanıt",
+           "l": "?Komşu ilan: 7 milyon\n?Satış: yok"
+          }
+         },
+         "o": [
+          "Satılmış örnek isterim",
+          "Yedi istenen yerde 6,8 indirimli sayılır",
+          "İlanı ucuz bulurum"
+         ],
+         "ex": "Satılmayan ilan, **istek**tir. Yüz kişi yüksek istese de değer, birinin ödediğidir.",
+         "no": [
+          "",
+          "Yüksek istekten indirim, indirim değildir.",
+          "Karşılaştıracak satış yok."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yapi",
+     "title": "Binanın iskeleti",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Yıl bir ipucu, garanti değil",
+       "beats": [
+        {
+         "b": "Türkiye’de deprem kuralları 1998’de sıkılaştı; 1999 depreminden sonra bağımsız **yapı denetimi** başladı (2001’de bazı illerde, 2011’de her yerde). 2019’da yeni yönetmelik geldi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 220,
+           "h": 45,
+           "w": 70,
+           "t": "1998 öncesi",
+           "d": "incele",
+           "c": "#c8573a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 220,
+           "h": 80,
+           "w": 70,
+           "t": "1998–2010",
+           "d": "sor",
+           "c": "#c8a05a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 220,
+           "h": 115,
+           "w": 70,
+           "t": "2011 sonrası",
+           "d": "denetimli",
+           "c": "#6a9a6a"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 420,
+           "y": 220,
+           "h": 140,
+           "w": 70,
+           "t": "2019 sonrası",
+           "d": "yeni kural",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Ama 2015 binasında duvar yıkılmış, 1985 binası güçlendirilmiş olabilir. Üç şey birlikte bakılır: **zemin, tasarım, sonradan ne yapıldığı**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 130,
+           "y": 238,
+           "kat": 5
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 350,
+           "y": 130,
+           "b": "Üç soru",
+           "l": "?Zemin ne?\n?Kim denetledi?\n?Sonra ne değişti?",
+           "w": 200
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sokaktan görülenler",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Alt kat camlı ve yüksek, üst katlar duvar dolu. Depremde yük o **yumuşak kata** biner. Tek başına “alma” demez; projeyi mühendise sordur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "dukkan": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Dükkânlı zemin",
+         "i": "yumuşak kat"
+        },
+        {
+         "b": "Dükkân genişlesin diye kolon kesilmiş ya da inceltilmiş. En **ağır** kusur. Zemin kattaki kolonları üst katla karşılaştır, projeyle doğrulat.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "dukkan": 1,
+           "kolon": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Eksilen kolon",
+         "i": "vazgeçme sebebi"
+        },
+        {
+         "b": "Birinci kattan sonra bina dışarı taşıyor. Yükü taşıyan kirişler kesintiye uğramış olabilir; eski yapıda **soru işareti**.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "cikma": 1
+          }
+         },
+         "yeni": 1,
+         "t": "Çıkma",
+         "i": "sor"
+        },
+        {
+         "b": "İn ve bak: su, pas kusan beton, açığa çıkmış **demir**. Binanın en dürüst odası burasıdır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Bodrum",
+           "l": "-Paslı demir\n-Dökülen beton\n?Rutubet"
+          }
+         },
+         "yeni": 1,
+         "t": "Bodrumda",
+         "i": "mutlaka in"
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Belgeyle doğrula",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "Göz eler, **mühendis** karar verir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5
+          }
+         }
+        },
+        {
+         "b": "AFAD’ın deprem tehlike haritasına e-Devlet’le girilir; adresinin **sarsıntı** beklentisini gösterir. Zemin etüdü belediyede, proje dosyasındadır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "AFAD haritası",
+           "l": "?Yer ivmesi\n?Zemin sınıfı"
+          }
+         },
+         "yeni": 1,
+         "t": "Yerini sor"
+        },
+        {
+         "b": "Tapudaki **beyanlar** bölümünde yazar. Kaydın **olmaması**, binanın sağlam olduğunu göstermez: çoğu bina hiç incelenmemiştir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tapu, beyanlar",
+           "l": "-Riskli yapı\n?Boşsa: incelenmemiş olabilir",
+           "w": 280
+          }
+         },
+         "yeni": 1,
+         "t": "Riskli yapı kaydı"
+        },
+        {
+         "b": "Belediyede ya da yönetimde proje. Evin **bugünkü hâli** projeyle aynı mı? Kapatılmış balkon, eklenmiş kat sorun olur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "evkplan",
+           "x": 240,
+           "y": 140,
+           "sec": "balkon"
+          }
+         },
+         "yeni": 1,
+         "t": "Proje ve iskân"
+        },
+        {
+         "b": "Karot: kolondan alınan beton parçası. Tek başına yetmez; demir, zemin ve projeyle birlikte **deprem performansı** hesaplanır. Bütün bina için kat maliklerinin kararı gerekir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "İnşaat mühendisi",
+           "l": "+Beton\n+Demir\n+Zemin\n+Hesap"
+          }
+         },
+         "yeni": 1,
+         "t": "Karot ve rapor"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "fmsort",
+       "q": "Sokaktan bir bakış",
+       "b": "Gördüğün şeye ne dersin?",
+       "bins": [
+        {
+         "k": "m",
+         "n": "Mühendise sor"
+        },
+        {
+         "k": "v",
+         "n": "Vazgeç"
+        },
+        {
+         "k": "g",
+         "n": "Önemsiz"
+        }
+       ],
+       "items": [
+        {
+         "i": "🏪",
+         "t": "Zemin kat kuyumcu, camlı, tavanı yüksek",
+         "a": "m",
+         "ex": "Yumuşak kat olabilir; **proje** söyler.",
+         "no": "Alt kat üsttekilere benziyor mu?"
+        },
+        {
+         "i": "🪚",
+         "t": "Market açılırken iki kolon “inceltilmiş”",
+         "a": "v",
+         "ex": "Taşıyıcı **azaltılmış**. Tadilatın izni ve hesabı yoksa oturulmaz da.",
+         "no": "Yükü ne taşıyor?"
+        },
+        {
+         "i": "🖌️",
+         "t": "Dış boyası solmuş",
+         "a": "g",
+         "ex": "Boya taşımaz. Yalnız pazarlık.",
+         "no": "İskelet mi, giysi mi?"
+        },
+        {
+         "i": "🧱",
+         "t": "Bodrumda kolonun demiri görünüyor, pas kusuyor",
+         "a": "m",
+         "ex": "Paslanan demir şişer, betonu **patlatır**. Ne kadar ilerlediği ölçülür.",
+         "no": "Demiri ne korurdu?"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Kayıt temiz",
+       "tur": [
+        {
+         "b": "Satıcı: “Riskli yapı kaydı **yok**, bina sağlam.” Yapı 1987.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "dukkan": 1
+          }
+         },
+         "o": [
+          "Kayıt yok, inceleme de yok olabilir",
+          "Devlet kaydında yoksa bina sağlamdır",
+          "Yıla bakmak yersiz"
+         ],
+         "ex": "Riskli yapı kaydı **başvuru** olursa düşer. Sorulacak soru: bu bina hiç incelendi mi, raporu nerede?",
+         "no": [
+          "",
+          "Kayıt, incelenenleri listeler.",
+          "Yıl tek başına yetmez ama ilk ipucudur."
+         ]
+        },
+        {
+         "b": "2014 binası, yapı denetimli. Altındaki kafe geçen yıl **duvarı ve bir kolonu** kaldırmış.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 240,
+           "y": 238,
+           "kat": 5,
+           "dukkan": 1,
+           "kolon": 1
+          }
+         },
+         "o": [
+          "Denetim, sonradan yapılanı bilmez",
+          "2014 olduğu için sorun olmaz",
+          "Kafe kapanırsa düzelir"
+         ],
+         "ex": "Bina, bugün ayakta duran **hâliyle** sağlamdır ya da değildir. Belediyeye bildirilecek bir durum.",
+         "no": [
+          "",
+          "Kural, kolon varken geçerliydi.",
+          "Kesilen kolon geri gelmez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tapu",
+     "title": "Tapuyu okumak",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Kâğıtta yazan, aldığın şeydir",
+       "beats": [
+        {
+         "b": "Gezdiğin ev üç oda olabilir; tapuda “**depo**” yazıyorsa depo almış olursun. Güncel tapu kaydını satıcı e-Devlet’teki **Web Tapu**’dan çıkarır. Eski fotokopiye bakma.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tapu kaydı",
+           "l": "?Ada 214, parsel 9\n?Bağımsız bölüm: 7\n?Nitelik: mesken"
+          }
+         }
+        },
+        {
+         "b": "Dört yere bak: **sahip**, **nitelik**, **mülkiyet türü**, **kısıtlamalar**. Satıştan önceki gün bir daha çıkart: ipotek bir günde konur.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Dört bakış",
+           "l": "?Kimin?\n?Ne?\n?Hangi tür?\n?Üstünde ne var?"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Sözlük",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Bina bitmiş, **iskân** (yapı kullanma izni) alınmış, daire resmen “ev”. Aradığın bu.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tür",
+           "l": "+Kat mülkiyeti"
+          }
+         },
+         "yeni": 1,
+         "t": "Kat mülkiyeti",
+         "i": "tamam"
+        },
+        {
+         "b": "Arsa payına bağlı, inşaat **bitmemiş** sayılır. Yeni binada olağan; on yıllık binada “iskân neden alınmamış?” diye sor. Fazla kat, borç ya da proje aykırılığı olabilir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tür",
+           "l": "?Kat irtifakı"
+          }
+         },
+         "yeni": 1,
+         "t": "Kat irtifakı",
+         "i": "neden?"
+        },
+        {
+         "b": "Dairen değil, **arsadan bir pay**. “Şu kat senin” sözü tapuda yok. Kredi çoğu kez çıkmaz.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tür",
+           "l": "-Arsa, 1/12 hisse"
+          }
+         },
+         "yeni": 1,
+         "t": "Hisseli arsa tapusu",
+         "i": "dikkat"
+        },
+        {
+         "b": "Satıcının krediyle borcu var. Satılabilir; ama borç kapatılıp kaldırma yazısı **tapuyla aynı anda** alınmalı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Kısıtlama",
+           "l": "?İpotek: X Bankası"
+          }
+         },
+         "yeni": 1,
+         "t": "İpotek",
+         "i": "çözülür"
+        },
+        {
+         "b": "Alacaklı ya da mahkeme araya girmiş. **Kalkmadan** alma: satıcının borcu eve yapışıktır.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Kısıtlama",
+           "l": "-Haciz\n-İhtiyati tedbir"
+          }
+         },
+         "yeni": 1,
+         "t": "Haciz ve tedbir",
+         "i": "dur"
+        },
+        {
+         "b": "Aile konutu şerhi varsa eşin **onayı** gerekir; şerh yoksa da sor. İçinde kiracı varsa sözleşmesiyle birlikte gelir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a5a3a",
+           "t": "satıcı"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#b5643a",
+           "kad": 1,
+           "t": "eşi"
+          }
+         },
+         "yeni": 1,
+         "t": "Aile konutu, kiracı",
+         "i": "içindekiler"
+        }
+       ]
+      },
+      {
+       "t": "eksobd",
+       "h": "Tapu kaydında av",
+       "tur": [
+        {
+         "b": "12 yıllık binada daire. **Soru sorman gereken** satırlara dokun.",
+         "sat": [
+          [
+           "Nitelik",
+           "Mesken",
+           "mesken",
+           0
+          ],
+          [
+           "Mülkiyet türü",
+           "Kat irtifakı",
+           "kat mülkiyeti",
+           1
+          ],
+          [
+           "Malik",
+           "Satıcı, tam",
+           "satan kişi",
+           0
+          ],
+          [
+           "İpotek",
+           "Yok",
+           "yok",
+           0
+          ],
+          [
+           "Beyanlar",
+           "Riskli yapı",
+           "boş",
+           1
+          ]
+         ],
+         "ex": "Kat irtifakı: iskân on iki yıldır neden yok? “Riskli yapı” beyanı: bina için **yıkım** süreci başlamış olabilir. Oturmak için alınmaz; dönüşüm hesabı uzman ister."
+        },
+        {
+         "b": "Başka daire, 6 yıllık. Satıcı “tertemiz” diyor.",
+         "sat": [
+          [
+           "Nitelik",
+           "Mesken",
+           "mesken",
+           0
+          ],
+          [
+           "Mülkiyet türü",
+           "Kat mülkiyeti",
+           "kat mülkiyeti",
+           0
+          ],
+          [
+           "Malik",
+           "Satıcı 1/2, kardeşi 1/2",
+           "satan kişi, tam",
+           1
+          ],
+          [
+           "İpotek",
+           "Var, 1.200.000",
+           "yok",
+           1,
+           "İpotek tek başına engel değil; ama **sormadan** geçilmez."
+          ],
+          [
+           "Haciz",
+           "Yok",
+           "yok",
+           0
+          ]
+         ],
+         "ex": "Kardeşinin imzası olmadan yalnız **yarısını** alırsın. İpotek borcu, senin ödediğin paradan bankaya kapatılır ve kalkar; kalanı satıcıya."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Son bakış",
+       "tur": [
+        {
+         "b": "Satıcı pazartesi temiz tapu gösterdi. Satış **perşembe**. Çarşamba ne yaparsın?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Pazartesi",
+           "l": "+Kısıtlama yok"
+          }
+         },
+         "o": [
+          "Kaydı yeniden isterim",
+          "Pazartesi baktım, bir haftada bir şey değişmez",
+          "Parayı şimdi yollarım"
+         ],
+         "ex": "Haciz bir **günde** konur. Kayıt, baktığın anın fotoğrafıdır.",
+         "no": [
+          "",
+          "Bir günde değişebilir.",
+          "Devir olmadan para gitmez."
+         ]
+        },
+        {
+         "b": "“Daireyi al, tapuyu **sonra** veririm; aramızda noterli kâğıt yaparız.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#7a5a3a",
+           "t": "satıcı"
+          }
+         },
+         "o": [
+          "Tapu müdürlüğü dışında ev alınmaz",
+          "Noter onaylıysa ev artık benimdir",
+          "Elden kâğıt da olur"
+         ],
+         "ex": "Mülkiyet yalnız **tapu siciline** yazılınca geçer. Noterdeki satış vaadi, devri istemeye yarar; evi senin yapmaz.",
+         "no": [
+          "",
+          "Vaat ile satış ayrı şeyler.",
+          "Adi yazılı ev satışı geçersizdir."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kredi",
+     "title": "Krediyi kendin hesapla",
+     "tag": "Yap",
+     "mins": 11,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Banka evin tamamını vermez",
+       "beats": [
+        {
+         "b": "Üst sınırı devlet koyar; evin **ekspertiz değerine** ve **enerji sınıfına** bağlıdır. Ekspertiz: bankanın gönderdiği bağımsız uzmanın biçtiği değer. Satış fiyatından düşük çıkabilir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "5 milyona kadar olan ev",
+           "l": "+A, B sınıfı: %90\n?C sınıfı: %80\n-Diğer: %70",
+           "w": 280
+          }
+         }
+        },
+        {
+         "b": "Değer yükseldikçe pay azalır: 5–7 milyonda %80, 70, 60; 7–10 milyonda %70, 60, 50. Ailenin adına zaten **iki konut** varsa bu oranlar dörtte bire iner. (Aralık 2026.)",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 100,
+           "y": 220,
+           "h": 135,
+           "w": 70,
+           "t": "5 mn’a kadar",
+           "d": "%90",
+           "c": "#2f7d43"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 220,
+           "h": 120,
+           "w": 70,
+           "t": "5–7",
+           "d": "%80",
+           "c": "#6a9a6a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 300,
+           "y": 220,
+           "h": 105,
+           "w": 70,
+           "t": "7–10",
+           "d": "%70",
+           "c": "#c8a05a"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 400,
+           "y": 220,
+           "h": 75,
+           "w": 70,
+           "t": "10–20",
+           "d": "%50",
+           "c": "#c8573a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Taksidi ne belirler?",
+       "beats": [
+        {
+         "b": "Üç kol: **kredi tutarı, aylık faiz, vade** (ay sayısı; konutta en çok 120). Vadeyi uzatınca taksit düşer, toplam faiz büyür. Bir yerden sonra uzatmak taksidi pek düşürmez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 100,
+           "y": 220,
+           "h": 150,
+           "w": 70,
+           "t": "36 ay",
+           "d": "88 bin",
+           "c": "#c8573a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 210,
+           "y": 220,
+           "h": 116,
+           "w": 70,
+           "t": "60 ay",
+           "d": "68 bin",
+           "c": "#c8a05a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 320,
+           "y": 220,
+           "h": 96,
+           "w": 70,
+           "t": "120 ay",
+           "d": "56 bin",
+           "c": "#2f7d43"
+          }
+         }
+        },
+        {
+         "b": "Çubuklar 2 milyon lira ve ayda **%2,7** içindi. 120 ayda bankaya toplam 6,8 milyon ödersin. İleride faiz düşerse krediyi yenileme (**yeniden finansman**) hakkını sor; erken kapatma tazminatını da.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 150,
+           "y": 220,
+           "h": 44,
+           "w": 90,
+           "t": "2 mn",
+           "d": "aldığın",
+           "c": "#2f7d43"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 320,
+           "y": 220,
+           "h": 150,
+           "w": 90,
+           "t": "6,8 mn",
+           "d": "ödediğin",
+           "c": "#c8573a"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Üç sınır, birden",
+       "beats": [
+        {
+         "b": "Bir: banka payı aşılmasın. İki: taksit **gelirin yüzde 40’ını** geçmesin. Üç: peşinatı verince elinde harç, masraf ve en az **iki aylık gelir** kalsın. Boş cüzdanla taşınan, ilk arızada borca girer.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Önce kontrol",
+           "l": "+Banka payı\n+Taksit ≤ gelirin %40’ı\n+Elde iki aylık gelir",
+           "w": 290
+          }
+         }
+        }
+       ]
+      },
+      {
+       "t": "evkkredi",
+       "h": "Peşinatı ve vadeyi ayarla",
+       "tur": [
+        {
+         "gelir": 110,
+         "birikim": 2300,
+         "fiy": 3000,
+         "sin": 2,
+         "faiz": 2.8,
+         "b": "Aile geliri ayda **110 bin**, birikim **2,3 milyon**. Üç sınırı birden tuttur.",
+         "ex": "Burada banka değil **gelir** sıkıştırdı: banka %70 verirdi, taksit izin vermedi. Ucuz görünen ev, faiz yüksekken büyük peşinat ister."
+        },
+        {
+         "gelir": 160,
+         "birikim": 3900,
+         "fiy": 4800,
+         "sin": 0,
+         "faiz": 2.7,
+         "b": "Gelir **160 bin**, birikim **3,9 milyon**. Ev A sınıfı; banka çoğunu verebilir. Vermesi, alman gerektiği anlamına gelir mi?",
+         "ex": "Banka 4,3 milyona kadar “olur” diyebilirdi. Doğru soru “ne kadar verir” değil, “**rahat** ne kadar öderim”."
+        },
+        {
+         "gelir": 180,
+         "birikim": 4700,
+         "fiy": 6000,
+         "sin": 2,
+         "faiz": 2.7,
+         "b": "Gelir **180 bin**, birikim **4,7 milyon**, ev 6 milyon. Peşinatı sonuna kadar zorlarsan ne olur?",
+         "ex": "Hepsini yatırınca elde para kalmadı, azını yatırınca taksit büyüdü. Aradaki **dar aralık** senin evin. Yoksa ev pahalıdır."
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Bankada",
+       "tur": [
+        {
+         "b": "Ev 5 milyona anlaştınız, ekspertiz **4,5 milyon** çıktı. Banka payı neyin üzerinden?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "İki sayı",
+           "l": "?Satış: 5.000.000\n?Ekspertiz: 4.500.000"
+          }
+         },
+         "o": [
+          "4,5 milyonun",
+          "5 milyonun, çünkü gerçekten ödeyeceğim o",
+          "İkisinin ortasının"
+         ],
+         "ex": "Aradaki yarım milyon da peşinata eklenir. Ayrıca bir **pazarlık** haberidir: bağımsız biri evi daha ucuz buldu.",
+         "no": [
+          "",
+          "Banka kendi uzmanına bakar.",
+          "Ortalama alınmaz."
+         ]
+        },
+        {
+         "b": "İki teklif: aylık **2,65** ama sigorta ve dosya 90 bin; aylık **2,75**, masraf 15 bin. Neyi karşılaştırırsın?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 125,
+           "y": 140,
+           "b": "A",
+           "l": "?%2,65\n-Masraf 90 bin",
+           "w": 190
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 355,
+           "y": 140,
+           "b": "B",
+           "l": "?%2,75\n+Masraf 15 bin",
+           "w": 190
+          }
+         },
+         "o": [
+          "Masraflar dahil toplam ödemeyi",
+          "Yalnız faizi, düşük olan her zaman kazanır",
+          "Bankanın büyüklüğünü"
+         ],
+         "ex": "İki bankadan da yazılı **ödeme planı** iste; toplamı ve yıllık maliyet oranını yan yana koy. Küçük kredide masraf, büyükte faiz ağır basar.",
+         "no": [
+          "",
+          "Masraf, faizin görünmeyen parçası.",
+          "Taksidi ismin ödemez."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "masraf",
+     "title": "Fiyatın üstüne ne biner?",
+     "tag": "Öğren",
+     "mins": 7,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Alıcının faturası",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Satış bedelinin **yüzde 4’ü**; kanunda yarısı alıcının, yarısı satıcının. Uygulamada çoğu satıcı hepsini alıcıdan ister: **pazarlıkta** konuş.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "5 milyonluk ev",
+           "l": "?Senin payın 100.000\n?Satıcının payı 100.000"
+          }
+         },
+         "yeni": 1,
+         "t": "Tapu harcı",
+         "i": "%2 + %2"
+        },
+        {
+         "b": "Tapunun işlem ücreti; ile göre değişir. İstanbul’da 2026’da **6–7 bin** lira dolayı.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Tapu",
+           "l": "?Döner sermaye"
+          }
+         },
+         "yeni": 1,
+         "t": "Döner sermaye",
+         "i": "küçük"
+        },
+        {
+         "b": "Satışta toplam ücret yüzde 4 + KDV’yi geçemez; aksi yazılmadıysa **iki taraf paylaşır**. Yer gösterme kâğıdını okumadan imzalama.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Hizmet bedeli",
+           "l": "?Senin payın %2 + KDV"
+          }
+         },
+         "yeni": 1,
+         "t": "Emlakçı",
+         "i": "en çok %4 + KDV"
+        },
+        {
+         "b": "Ekspertiz, ipotek işlemi, dosya, hayat ve konut sigortası. Hayat sigortasını **başka şirketten** almayı sorabilirsin.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Banka",
+           "l": "?Ekspertiz\n?Dosya\n?Sigorta"
+          }
+         },
+         "yeni": 1,
+         "t": "Kredi masrafları",
+         "i": "sor"
+        },
+        {
+         "b": "**DASK** (zorunlu deprem sigortası), konut sigortası, emlak vergisi, aidat, büyük onarım payı. DASK yalnız binayı, belli bir **üst sınıra** kadar öder; eşyayı ödemez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 150,
+           "y": 238,
+           "kat": 4
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 350,
+           "y": 130,
+           "b": "Yıllık",
+           "l": "?DASK\n?Emlak vergisi\n?Aidat",
+           "w": 180
+          }
+         },
+         "yeni": 1,
+         "t": "Her yıl",
+         "i": "bitmeyen"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Hesabı kapat",
+       "tur": [
+        {
+         "b": "Ev 5 milyon. Emlakçı var, kredi yok. Harç ve komisyon payın kabaca kaç? (KDV %20)",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 120,
+           "t": "harç %2 + komisyon %2 + KDV",
+           "z1": 22,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "yazi",
+           "x": 240,
+           "y": 170,
+           "t": "5.000.000 üzerinden",
+           "z1": 22,
+           "c": "#1d1d22"
+          }
+         },
+         "o": [
+          "220 bin",
+          "20 bin, çünkü yüzdeler küçük",
+          "1 milyon"
+         ],
+         "ex": "100 bin harç, 100 bin komisyon, 20 bin KDV. Nakliye ve boya **hariç**. Peşinatını hesaplarken bunu önce ayır.",
+         "no": [
+          "",
+          "Yüzdesi küçük, evi büyük.",
+          "Yüzde yirmi değil."
+         ]
+        },
+        {
+         "b": "Satıcı: “Tapuda **üç milyon** gösterelim, harç az çıksın.” Gerçek fiyat beş.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#7a5a3a",
+           "t": "satıcı"
+          }
+         },
+         "o": [
+          "Gerçek bedel yazılsın",
+          "Kabul ederim, kırk bin lira cebimde kalır",
+          "Dört milyonda anlaşırız"
+         ],
+         "ex": "Sorun çıkarsa elinde yalnız üç milyonun kanıtı olur; satarken kazancın da **büyük** görünür. Eksik harç cezasıyla geri istenir.",
+         "no": [
+          "",
+          "Kırk bin için iki milyonun kanıtını yakarsın.",
+          "Yarım yanlış da yanlış."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "imza",
+     "title": "Tapu günü",
+     "tag": "Yap",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Para ve ev aynı anda",
+       "bicim": "adim",
+       "beats": [
+        {
+         "b": "En tehlikeli an: paran gitti, ev henüz senin değil. Ya da tersi. Sıra bunun için var.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a5a3a",
+           "t": "satıcı"
+          }
+         }
+        },
+        {
+         "b": "Evin ada, parsel, bölüm numarası; tutar; tarih; **kredi çıkmazsa** iade. Para, tapudaki sahibin hesabına.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Kapora",
+           "l": "+Ada, parsel, bölüm\n+Kredi çıkmazsa iade\n+İki imza"
+          }
+         },
+         "yeni": 1,
+         "t": "Kapora kâğıdı"
+        },
+        {
+         "b": "Web Tapu’dan başvurulur, belgeler yüklenir. **DASK** poliçesi, kimlik, harçların ödenmesi.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Başvuru",
+           "l": "+Kimlik\n+DASK\n+Harç ödendi"
+          }
+         },
+         "yeni": 1,
+         "t": "Randevu"
+        },
+        {
+         "b": "Sabah kaydı yeniden gör: yeni ipotek, haciz var mı? Eve **bir daha** uğra: boşaltılmış mı, sayaç borcu var mı?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "O sabah",
+           "l": "+Kayıt temiz\n+Ev boş"
+          }
+         },
+         "yeni": 1,
+         "t": "Son kontrol"
+        },
+        {
+         "b": "Para emanette bekler, tapu geçince satıcıya aktarılır. Yönetmelikteki zorunluluk tarihi **1 Aralık 2026**; uygulamanın durumunu tapu müdürlüğüne sor. Zorunlu olmasa da iste.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Sıra",
+           "l": "?1. Para emanete\n?2. Tapu devri\n+3. Para satıcıya"
+          }
+         },
+         "yeni": 1,
+         "t": "Güvenli ödeme"
+        },
+        {
+         "b": "Adını, bölüm numarasını oku. Anahtarları ve **sayaçları** tutanakla al. Aboneliği üstüne geçir; belediyeye emlak vergisi bildirimi yap.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 240,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "yeni sahip",
+           "yuz": "mutlu"
+          }
+         },
+         "yeni": 1,
+         "t": "Tapu elinde"
+        }
+       ],
+       "giris": 1
+      },
+      {
+       "t": "karar",
+       "h": "Son yarım saat",
+       "k": "Karar senin",
+       "d": [
+        {
+         "z": "Tapu müdürlüğü, 14.00",
+         "b": "Satıcı: “Bankada işim var, parayı **şimdi** yolla, imzaya yarım saat var.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#7a5a3a",
+           "t": "satıcı"
+          }
+         },
+         "o": [
+          [
+           "Yollarım, zaten imzaya geldik",
+           "Yarım saat sonra satıcı **telefonu açmadı**. Paran gitti, ev onun."
+          ],
+          [
+           "Para emanete, imzayla geçer",
+           "Biraz homurdandı, kabul etti. Risk **ikinizden** de kalktı."
+          ]
+         ]
+        },
+        {
+         "z": "Saat 14.20",
+         "b": "Memur kaydı okurken: “Dün **haciz** gelmiş.” Satıcı: “Küçük borç, haftaya kaldırırım; siz imzalayın.”",
+         "a": {},
+         "o": [
+          [
+           "Kalkana kadar imzalamam",
+           "Satıcı borcu o gün kapattı, yazı ertesi gün geldi. **İki gün** gecikme.",
+           "son",
+           "İki gün, bir ömür"
+          ],
+          [
+           "Küçükmüş, imzalarım",
+           "Haciz evle birlikte **sana** geçti; borç büyüyünce ev satışa çıktı.",
+           "son",
+           "Başkasının borcu"
+          ]
+         ]
+        }
+       ],
+       "ex": "Tapu günü acele eden taraf, çoğu zaman bir şey bilen taraftır. **Durdurmak** hakkındır.",
+       "kim": "Ev alan"
+      }
+     ]
+    },
+    {
+     "id": "proje",
+     "title": "Projeden ev almak",
+     "tag": "Öğren",
+     "mins": 8,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Henüz olmayan bir eve para vermek",
+       "beats": [
+        {
+         "b": "Topraktan ya da maketten satışta ucuzluğun karşılığı **risk**tir: bitmeyebilir, gecikebilir, küçülebilir. Kanun bu yüzden özel kurallar koyuyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 150,
+           "y": 185,
+           "t": "🏗️",
+           "z1": 110,
+           "c": "#1d1d22"
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 340,
+           "y": 130,
+           "b": "Risk",
+           "l": "?Biter mi?\n?Ne zaman?\n?Çizildiği gibi mi?",
+           "w": 210
+          }
+         }
+        },
+        {
+         "b": "Firmaya değil, **bitirdiklerine** bak: önceki iki projesine git, asansörde bir sakine sor. “Söz verilen günde mi teslim ettiler?”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#d5e3ea"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#9aa39a"
+          },
+          "a": {
+           "k": "evkbina",
+           "x": 150,
+           "y": 238,
+           "kat": 5
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sakin"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "anlat",
+       "h": "Kanunun verdiği kalkan",
+       "bicim": "kartlar",
+       "beats": [
+        {
+         "b": "Yapı ruhsatı alınmadan tüketiciye ön ödemeli konut **satılamaz**. Ruhsatın kopyasını belediyeden doğrula.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Belge",
+           "l": "+Yapı ruhsatı"
+          }
+         },
+         "yeni": 1,
+         "t": "Ruhsat yoksa satış yok",
+         "i": "ilk soru"
+        },
+        {
+         "b": "Tapuya tescil ya da **noterde** satış vaadi. Geçerli sözleşme yapılmadan senden para ya da senet istenemez.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Geçersiz",
+           "l": "-Ofiste imzalı form"
+          }
+         },
+         "yeni": 1,
+         "t": "Sözleşmenin yeri",
+         "i": "tapu ya da noter"
+        },
+        {
+         "b": "Sebep göstermeden, ceza ödemeden **cayma**. Yazılı bildirim yeter.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 165,
+           "t": "14 gün",
+           "z1": 46,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1,
+         "t": "14 gün",
+         "i": "cayma"
+        },
+        {
+         "b": "İki yıl içinde yine sebepsiz **dönebilirsin**; ama satıcı masraf ve süreye göre %2–8 arası bedel isteyebilir. Paranı 180 gün içinde geri vermeli.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "cubuk",
+           "x": 90,
+           "y": 220,
+           "h": 35,
+           "w": 70,
+           "t": "0–3 ay",
+           "d": "%2",
+           "c": "#6a9a6a"
+          },
+          "b": {
+           "k": "cubuk",
+           "x": 200,
+           "y": 220,
+           "h": 65,
+           "w": 70,
+           "t": "3–6",
+           "d": "%4",
+           "c": "#c8a05a"
+          },
+          "c": {
+           "k": "cubuk",
+           "x": 310,
+           "y": 220,
+           "h": 95,
+           "w": 70,
+           "t": "6–12",
+           "d": "%6",
+           "c": "#c8854a"
+          },
+          "d": {
+           "k": "cubuk",
+           "x": 420,
+           "y": 220,
+           "h": 125,
+           "w": 70,
+           "t": "12–24",
+           "d": "%8",
+           "c": "#c8573a"
+          }
+         },
+         "yeni": 1,
+         "t": "24 ay",
+         "i": "dönme"
+        },
+        {
+         "b": "Teslim, sözleşmeden sonra **kırk sekiz ayı** geçemez. Büyük projelerde bina tamamlama sigortası ya da başka teminat gerekir: poliçeyi gör.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "Sor",
+           "l": "?Teslim tarihi\n+Tamamlama teminatı"
+          }
+         },
+         "yeni": 1,
+         "t": "48 ay",
+         "i": "en geç teslim"
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Satış ofisinde",
+       "tur": [
+        {
+         "b": "“Bugün 200 bin verirseniz bu fiyat, **sözleşme** haftaya.”",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#5a7a4a",
+           "t": "satış görevlisi"
+          }
+         },
+         "o": [
+          "Sözleşmesiz para vermem",
+          "Fiyatı kaçırmamak için küçük bir ön ödeme yaparım",
+          "Senet imzalarım"
+         ],
+         "ex": "Geçerli sözleşme olmadan istenen ödeme kanuna aykırı. “**Bugüne özel**” sözü, düşünmeni istemeyenin sözüdür.",
+         "no": [
+          "",
+          "Küçük ön ödeme de ödemedir.",
+          "Senet, paradan da tehlikelidir."
+         ]
+        },
+        {
+         "b": "Sözleşmeyi imzaladın, on gün sonra **pişman** oldun.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 150,
+           "t": "10. gün",
+           "z1": 40,
+           "c": "#1d1d22"
+          }
+         },
+         "o": [
+          "Cezasız cayarım",
+          "Yüzde sekiz öder, ancak öyle çıkarım",
+          "Çıkamam"
+         ],
+         "ex": "On dört gün dolmadı. Noterden ya da kayıtlı e-postayla **yazılı** bildir; tarihi kanıtlanabilsin.",
+         "no": [
+          "",
+          "O oran ikinci yıl içindi.",
+          "İki yıl boyunca bir yolu var."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Bölüm 5: Sahada",
+   "desc": "Üç evle sınav ve telefonundaki kontrol listesi.",
+   "lessons": [
+    {
+     "id": "son",
+     "title": "Son sınav: üç ev, bir akşam",
+     "tag": "Yap",
+     "mins": 10,
+     "steps": [
+      {
+       "t": "eksmuayene",
+       "h": "Hangisi olur?",
+       "tur": [
+        {
+         "b": "**1. Kiralık.** 2+1, 74 net, 26 bin. Benzerleri 25–28. Akşam yedi, vaktin **25 dakika**.",
+         "dk": 25,
+         "kar": "al",
+         "ex": "Kusurlar küçük ve sözleşmeye yazılacak türden. Sıradan, iyi bir ev böyledir: seni şaşırtacak **bir şeyi yok**.",
+         "kon": [
+          [
+           "Su basıncı ve gider",
+           4,
+           "İki musluk açıkken duş iyi akıyor.",
+           0,
+           1
+          ],
+          [
+           "Köşeler ve dolap arkası",
+           6,
+           "Kuru, tek renk boya.",
+           0,
+           1
+          ],
+          [
+           "Bir dakika sessizlik",
+           2,
+           "Uzaktan yol sesi, üst kat sakin.",
+           0,
+           1
+          ],
+          [
+           "Ev sahibi ve tapu adı",
+           4,
+           "Aynı kişi, kimliği yanında.",
+           0,
+           1
+          ],
+          [
+           "Mutfak dolapları",
+           5,
+           "Bir menteşe gevşek.",
+           1,
+           0
+          ],
+          [
+           "Balkon ve manzara",
+           5,
+           "Karşı bina yakın.",
+           1,
+           0
+          ],
+          [
+           "Kiler ölçüsü",
+           4,
+           "Dar.",
+           1,
+           0
+          ]
+         ]
+        },
+        {
+         "b": "**2. Satılık.** 3+1, 90 net, 5,2 milyon; satılan benzerler 5 dolayında. 2013 binası. Vaktin **40 dakika**.",
+         "dk": 40,
+         "kar": "paz",
+         "ex": "Doğrama ve tesisatın **fiyatı belli**, ipotek çözülebilir. Belgeli listeyle 5 milyonun altını konuş; tam fiyata pahalı.",
+         "kon": [
+          [
+           "Güncel tapu kaydı",
+           8,
+           "Kat mülkiyeti. İpotek var: 600 bin.",
+           1,
+           1
+          ],
+          [
+           "Bodrum ve zemin kolonları",
+           10,
+           "Kuru, kolonlar üst katla aynı.",
+           0,
+           1
+          ],
+          [
+           "Doğrama ve tesisat",
+           9,
+           "Pencereler hava alıyor, tesisat eski: teklifler **270 bin**.",
+           1,
+           1
+          ],
+          [
+           "Yönetici: borç, karar",
+           6,
+           "Mantolama kararı yok, aidat borcu yok.",
+           0,
+           0
+          ],
+          [
+           "Komşuya soru",
+           7,
+           "Sakin bina.",
+           0,
+           0
+          ],
+          [
+           "Enerji belgesi",
+           5,
+           "C sınıfı.",
+           0,
+           0
+          ],
+          [
+           "Site bahçesi",
+           6,
+           "Bakımlı.",
+           0,
+           0
+          ]
+         ]
+        },
+        {
+         "b": "**3. Satılık.** 3+1, 100 net, benzerleri 5,5; bu **4,3 milyon**, “acil”. 1991 binası, altı market. Vaktin **35 dakika**.",
+         "dk": 35,
+         "kar": "kac",
+         "ex": "Kesilmiş kolon ve belgesi olmayan tadilat: riski **ölçülmemiş**. Ucuzluğun nedeni bulundu. Hangi indirim onu karşılar? Hiçbiri.",
+         "kon": [
+          [
+           "Marketin kolonları",
+           9,
+           "Projedeki iki kolon **yerinde yok**. Tadilat izni gösterilemedi.",
+           2,
+           1
+          ],
+          [
+           "Güncel tapu kaydı",
+           8,
+           "Kat mülkiyeti, kısıtlama yok.",
+           0,
+           1
+          ],
+          [
+           "Yönetici: rapor var mı?",
+           6,
+           "“Bakılmadı, **bakılmasın** da” diyor.",
+           2,
+           1
+          ],
+          [
+           "Salonun ışığı",
+           4,
+           "Güneş alıyor.",
+           0,
+           0
+          ],
+          [
+           "Banyo",
+           7,
+           "Yenilenmiş, çok şık.",
+           0,
+           0
+          ],
+          [
+           "Pazarlık",
+           10,
+           "50 bin daha düşer.",
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "tani",
+       "h": "Cebine koy",
+       "tur": [
+        {
+         "b": "Her şey tamam ama satıcı “başka alıcı var, **bu gece** karar ver” diyor.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 150,
+           "y": 238,
+           "s": 1,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "kisi",
+           "x": 330,
+           "y": 238,
+           "s": 1,
+           "c": "#7a5a3a"
+          }
+         },
+         "o": [
+          "Kontrollerim bitince karar veririm",
+          "Kaçırmamak için hemen kapora yollarım",
+          "Fiyatı artırırım"
+         ],
+         "ex": "Kaçan ev, evlerden **biridir**. Yanlış alınan ev, on yıldır.",
+         "no": [
+          "",
+          "Acele, kontrolü atlatmanın en eski yolu.",
+          "Rakibi görmeden kendinle yarışma."
+         ]
+        },
+        {
+         "b": "Bu kurstan **tek** alışkanlık alacaksan hangisi?",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "ekskart",
+           "x": 240,
+           "y": 145,
+           "b": "?",
+           "l": "?Yazı\n?Kayıt\n?İkinci ziyaret"
+          }
+         },
+         "o": [
+          "Önemli olanı yazıya dökmek",
+          "İlk gördüğüm evi hızla tutmak",
+          "Emlakçıya güvenmek"
+         ],
+         "ex": "Kira, depozito, onarım, kapora, tapu: anlaşmazlıkların çoğunu **yazılı satır** çözer. İkinci sıra: evi iki ayrı saatte görmek.",
+         "no": [
+          "",
+          "Hız, satıcının işine yarar.",
+          "Güven de belgeyle büyür."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "liste",
+     "title": "Ev gezerken: kontrol listen",
+     "tag": "Yap",
+     "mins": 5,
+     "steps": [
+      {
+       "t": "anlat",
+       "h": "Bu ders bir alet",
+       "beats": [
+        {
+         "b": "Sıradaki sayfa evde **kullanılır**. Kiralık mı satılık mı, seç; üç eve kadar A, B, C diye işaretle. Fiyatı ve net alanı yazarsan **metrekare fiyatını** yan yana gösterir.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#ece3d3"
+          },
+          "zz": {
+           "k": "zemin",
+           "x": 240,
+           "y": 240,
+           "z": -8,
+           "c": "#b89a72"
+          },
+          "a": {
+           "k": "kisi",
+           "x": 130,
+           "y": 238,
+           "s": 1.25,
+           "c": "#2f6b8a",
+           "t": "sen"
+          },
+          "b": {
+           "k": "ekskart",
+           "x": 330,
+           "y": 130,
+           "b": "Karşılaştır",
+           "l": "+A evi\n?B evi\n-C evi",
+           "w": 200
+          }
+         }
+        },
+        {
+         "b": "Yazdıkların yalnız **bu telefonda** kalır. İnternet gerekmez; bu derse istediğin zaman dönebilirsin.",
+         "a": {
+          "zf": {
+           "k": "fon",
+           "x": 240,
+           "y": 145,
+           "z": -9,
+           "c": "#f1efe6"
+          },
+          "a": {
+           "k": "yazi",
+           "x": 240,
+           "y": 185,
+           "t": "📋",
+           "z1": 100,
+           "c": "#1d1d22"
+          }
+         },
+         "yeni": 1
+        }
+       ]
+      },
+      {
+       "t": "evklis",
+       "h": "Kontrol listesi",
+       "b": "**✓** iyi, **✗** kusurlu.",
+       "ex": "Ağır kusur sayılanlar: sahibin doğrulanamaması, taşıyıcıya dokunulmuş bina, haciz, su alan duvar, sözleşmesiz istenen para. Gerisi **pazarlık**.",
+       "ortak": [
+        [
+         "Net alan ölçüldü ya da belgede görüldü",
+         1
+        ],
+        [
+         "İki musluk açıkken basınç yeterli, gider hızlı",
+         2
+        ],
+        [
+         "Köşe, dolap arkası, tavan: nem ve küf yok",
+         3
+        ],
+        [
+         "Mutfak ve banyoda **topraklı** priz",
+         2
+        ],
+        [
+         "Bir dakika sessizlikte rahatsız eden ses yok",
+         1
+        ],
+        [
+         "Pencere yönü pusulayla bakıldı",
+         1
+        ],
+        [
+         "Gündüz ve akşam, **iki kez** görüldü",
+         1
+        ],
+        [
+         "Aidat, ısınma ve geçen kışın faturası soruldu",
+         1
+        ],
+        [
+         "Sahibin adı tapu ve kimlikle aynı",
+         3
+        ]
+       ],
+       "kira": [
+        [
+         "Önceki kiracı neden çıktı, soruldu",
+         1
+        ],
+        [
+         "Depozito üç kirayı aşmıyor, makbuzlu",
+         2
+        ],
+        [
+         "Kira bankadan ödenecek",
+         2
+        ],
+        [
+         "Boş tarihli kâğıt istenmedi",
+         3
+        ],
+        [
+         "Onarılacaklar tarihle yazıldı",
+         1
+        ],
+        [
+         "Boş evin videosu ve sayaç fotoğrafları çekildi",
+         1
+        ]
+       ],
+       "satin": [
+        [
+         "Satılmış üç benzerle karşılaştırıldı",
+         1
+        ],
+        [
+         "Kat mülkiyeti var; irtifaksa nedeni belli",
+         2
+        ],
+        [
+         "Haciz, tedbir yok; ipotek devirle kapanacak",
+         3
+        ],
+        [
+         "Zemin kat kolonları tam, bodrum kuru",
+         3
+        ],
+        [
+         "Bina hiç incelenmiş mi, rapor soruldu",
+         2
+        ],
+        [
+         "Bugünkü hâli projeyle aynı",
+         2
+        ],
+        [
+         "Ekspertiz ve kredi ön onayı alındı",
+         1
+        ],
+        [
+         "Harç, komisyon, onarım payı ayrıldı",
+         1
+        ],
+        [
+         "Para emanetten, devirle birlikte geçecek",
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
