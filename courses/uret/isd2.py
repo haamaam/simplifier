@@ -1,0 +1,171 @@
+"""Türk İşaret Dili, ikinci yarı: ben sen, sorular, cümle, anlamadım, sayılar, aile, gündelik, zaman, acil, buluşma. Kaynaklar isd1.py başında.
+Acil hatlar: Sağlık Bakanlığı ESİM ve Engelsiz 112 (Hürriyet, Memurlar.net), AİLEM (Aile ve Sosyal Hizmetler Bakanlığı). Aralık 2026'da arama sonuçlarından; yılda bir bakılmalı."""
+from isd1 import *
+
+# ───────── 9
+kisi=D('kisi','Ben, sen, var, yok',7,
+ deste(('sen','İşaret parmağın **karşındakine** uzanır. İşaret dilinde parmakla göstermek ayıp değil, “sen” demektir.'),
+  ('siz','Parmağın karşındakilerin üstünde soldan sağa **kayar**.'),
+  ('biz','El önce göğsüne değer, sonra avuç aşağıda bir **yay** çizer: hepimiz.'),
+  ('evet','İki avuç yukarı bakar, eller hafifçe **iner**.'),
+  ('hayir','İşaret parmağın dik, soldan sağa **bir kez** geçer.'),
+  ('var','Avuç aşağı, başparmak yanı sana doğru; el **iki kez** kendine gelir.'),
+  ('yok','El ağzının önünden öne ve aşağı **iner**.')),
+ oku('Elif cevap veriyor',
+  ('“Çakmağın var mı?” diye yazdın.','yok',['yok','var','evet'],'El ağızdan **öne indi**: yok. Baş da geriye gitti.'),
+  ('“Geliyor musun?”','evet',['evet','hayir','biz'],'İki avuç **yukarıda**, iniyor: evet.'),
+  ('“Kahve bitti mi?” Elif kavanozu kaldırdı.','var',['var','yok','hayir'],'El **kendine** geldi: var. Eldeki şey sana doğru.')),
+ yap('Hayır demek',
+  dict(ad='hayir',b='Can sana üçüncü baklavayı uzatıyor.',sek=['isa','v','acik'],yer=[['Göğüs önü',0,0],['Alın',0,105]],har=[['Sola sağa geçer','tam'],['Olduğu yerde durur','son']],es={'0,0,1':'1'},ip=['**Tek** parmak yeter.','El, göğsünün önünden geçer; yukarı çıkmaz.','Durursa “bir tane” demiş olursun! Parmak **geçmeli**.'],ex='Parmak durduğunda “bir”, geçtiğinde “hayır”. **Hareket** kelimeyi değiştirdi.')))
+
+# ───────── 10
+soru=D('soru','Kaşınla sormak',8,
+ A('İki çeşit soru, iki çeşit yüz',
+  T('TİD’de “mi” eki yoktur. **“Çay istiyor musun?”** ile “çay istiyorsun”un elleri aynıdır. Farkı yüz yapar: kaşlar **kalkar**, baş ve beden öne eğilir.',**iki(dict(c=['cay','istemek'],kisi='elif',t='çay istiyorum'),dict(c=['cay','istemek'],kisi='elif',yz='soru',t='çay ister misin?'))),
+  T('“Ne, nerede, kim” sorularında kaşlar tersine **iner**. Kızgınlık değil bu; soru işareti.',yeni=1,**tk('nerede',kisi='elif',yz='ne',t='nerede?')),
+  T('Yüzü oynatmak ilk başta abartılı gelir. Oysa düz yüzle sorulan soru, sesi hiç yükseltmeden sorulmuş gibidir: karşındaki **soru olduğunu** anlamaz.',yeni=1,**iki(dict(c=['nerede'],yuz=dict(kas=0,bas=0),t='düz yüz'),dict(c=['nerede'],yz='ne',t='soran yüz')))),
+ deste(('ne','İki halka ortada buluşur, yanlara çekilir; sonra avuçlar **yukarı** açılır.'),
+  ('nerede','İki elin C gibi, birlikte **aşağı** iner.'),
+  ('kim','Yüzünün önünde iki parmağın **birbirine** dokunur, iki kez.'),
+  ('nasil','İki avuç aşağıdan **yukarı** döner. Tek elle yapılanı “nasılsın”dı.'),
+  ('neden','Bir elin, öbür avucun üstünde **gidip gelir**.'),
+  ('kac','Çenenin altında iki parmak oynar, el yana gider, **beş parmak** açılır: sayı bekler.')),
+ oku('Elif sana soruyor',
+  ('Elinde bir zarf var, çevresine bakıyor.','kim',['kim','ne','kac'],'Yüzün önünde **iki parmak**: kim? Zarfın sahibini arıyor.'),
+  ('Montunu giydi, elinde telefon.','nerede',['nerede','neden','nasil'],'İki el **birlikte indi**: nerede?'),
+  ('Markette, elinde elma torbası.','kac',['kac','ne','nerede'],'Sonunda **beş parmak** açıldı: kaç?')),
+ cumle('Yüzünü seç',
+  ('Türkçesi: **Tuvalet nerede?** İki işaret ve bir yüz.','tuvalet nerede','ne','Konu önde, soru sözcüğü **sonda**. Kaşlar aşağıda.'),
+  ('Türkçesi: **Çay var mı?**','cay var','soru','Ellerin “çay var” dedi. Soruyu **kaşın** sordu.')))
+
+# ───────── 11
+sira=D('sira','Cümle kurmak',8,
+ A('İş sonda',
+  T('TİD’in olağan sırası Türkçeye benzer: **kim, neyi, ne yapıyor**. “Ben kahve istiyorum” üç işarettir: ben, kahve, istemek.',**tk('ben','kahve','istemek',t='ben · kahve · istemek')),
+  T('Olumsuzluk **en sona** gelir: “ben, abi, yok”. Çoğu zaman baş da hafifçe geriye gider.',yeni=1,**tk('ben','abi','yok',yz='yok',t='abim yok')),
+  T('Zamanı **en başa** koy: “yarın, okul, var”. Bir kez söyledin mi cümlenin geri kalanı o güne aittir.',yeni=1,**tk('yarin','okul','var',t='yarın okul var')),
+  T('Soru sözcüğünü bu kursta hep **sona** koyuyoruz. Gerçek konuşmada yeri değişebilir, başta ve sonda iki kez söyleyen de olur. Elif’te görürsen şaşırma.',yeni=1,**tk('sen','isim','ne',yz='ne',t='adın ne?'))),
+ deste(('istemek','Avucun yere bakar, el **kesik kesik** iner.'),('kahve','Bir avuç **tabak**; öbür elin fincanı kulpundan kaldırır.'),('cay','Bir elin bardak, öbürü içinde **kaşık** çevirir.'),('degil','Yere bakan avuçlar **karşıya** kalkar: dur, öyle değil.')),
+ cumle('Türkçeden TİD’e',
+  ('**Adın ne?**','sen isim ne','ne','Üç işaret, bir yüz. İlk tanışmada **en çok** bunu kullanacaksın.'),
+  ('**Ben çay istiyorum.**','ben cay istemek','duz','Kim, neyi, ne yapıyor. Yüz sakin; **soru değil**.',dict(faz=['kahve'],ipk='Kahve bu cümlede **yok**.')),
+  ('**Kahve istiyor musun?**','sen kahve istemek','soru','Aynı kalıp, başka yüz. Kaş kalkınca **soru** oldu.'),
+  ('**Benim kahvem yok.**','ben kahve yok','yok','“Yok” en sonda, baş **geride**.',dict(faz=['var']))),
+ oku('Elif cümle kuruyor',
+  ('**Üç** işareti art arda okuyacaksın. Kaçırırsan **Yeniden**.',['yarin','is','yok'],['Yarın iş yok','Yarın iş var mı?','Dün iş yoktu'],'Önce **zaman**, en sonda “yok”.',dict(yz='yok',ip='İlk işaret omuzdan **öne mi** gitti, arkaya mı?')),
+  ('Kaşlarına da bak.',['sen','cay','istemek'],['Çay ister misin?','Çay istiyorum','Çayı kim istedi?'],'“Sen” ile başladı, **kaşları** kalktı.',dict(yz='soru',ip='Parmak kimi gösterdi? Yüz soruyor mu?'))))
+
+# ───────── 12
+anlama=D('anlamadim','Anlamadım, bir daha',6,
+ A('En çok lazım olacak dört kelime',
+  T('İlk aylarda konuşmanın yarısını kaçıracaksın. Sohbeti kurtaran, çok kelime bilmek değil, **kaçırdığını söyleyebilmek**.',**tk('ben','anlamak','degil',yz='yok',t='anlamadım'))),
+ deste(('anlamak','Kıvrık parmakların başının yanında; el çekilirken uçlar **birleşir**. Düşünceyi yakalar gibi.'),
+  ('tekrar','Başparmağın omzuna, sonra öbür elinin **başparmağına** dokunur.'),
+  ('yavas','Bir elin, öbür elin üstünde **ağır ağır** bileğe doğru kayar.'),
+  ('yazmak','Kalem tutan parmaklar havada **çizer**.'),
+  ('isaret','İki elin karşılıklı **daire** çizer: işaret dilinin kendisi.'),
+  ('ogrenmek','İki el sana doğru açılıp **kapanır**: bilgiyi toplar.'),
+  ('konusmak','İki parmağın ağzının önünde **oynar**. Sesle konuşmak.')),
+ cumle('Sohbeti kurtar',
+  ('**Anlamadım.** “Ben, anlamak” ile başla, olumsuzu sen ekle.','ben anlamak degil','yok','“Değil” sonda, baş geride. Bunu söyleyene kimse **kızmaz**.',dict(faz=['konusmak'])),
+  ('**İşaret dili öğreniyorum.**','ben isaret ogrenmek','duz','Bunu söylediğin an karşındaki **yavaşlar**, kısa cümle kurar.')),
+ oku('Can’ın sağır arkadaşı',
+  ('Anlatırken senin yüzüne baktı, durdu.','tekrar',['tekrar','yavas','yazmak'],'Omuz, sonra **öbür başparmak**: tekrar. “Bir daha anlatayım” diyor.',dict(kisi=dict(ust='#3f7a4c'))),
+  ('Sen harfleri çok hızlı yazdın.','yavas',['yavas','anlamak','ogrenmek'],'Kayan el: **yavaş**. Harf yazarken hız değil, **açıklık** aranır.',dict(kisi=dict(ust='#3f7a4c')))),
+ ayna('Bu dördünü **düşünmeden** yapabilmelisin. Her birini üçer kez.','anlamak','tekrar','yavas','yazmak'))
+
+# ───────── 13
+sayi=D('sayi','Sayılar',7,
+ A('Beşe kadar kolay',
+  T('Bir, iki, dört, beş bildiğin gibi. **Üç** farklıdır: başparmak, işaret ve orta parmak. Altıdan sonra **tek elle** devam edilir, öbür eli kaldırmazsın.',**iki(dict(c=['3'],t='3'),dict(c=['6'],t='6')))),
+ deste(('3','Başparmak, işaret, **orta** parmak.'),('4','Başparmak **kapalı**, dördü açık.'),('6','Yalnız **başparmak** dik.'),('7','İşaret ve orta parmak **bitişik**, avuç sana; el iki kez kalkar.'),('8','İki kıvrık parmak ve başparmak; el bilekten **aşağı** iner.'),('9','İşaret parmağın **kanca**; bilek öne gelir.'),('10','Bir parmak dik, **sağa sola** sallanır.'),('20','İki parmak ayrık, **sağa sola** sallanır.'),('0','Halka: **O harfi** gibi.')),
+ oku('Pazarda',
+  ('Pazarcı sağır. Kilosu kaç lira?','7',['7','2','20'],'Parmaklar **bitişik**, avuç ona dönük: yedi.',dict(kisi=dict(ust='#5a4a7a'))),
+  ('Bu tezgâhta?','20',['20','2','10'],'İki parmak **sallandı**: yirmi. Durursa ikidir.',dict(kisi=dict(ust='#5a4a7a'))),
+  ('Torbada kaç elma var?','9',['9','1','6'],'Parmak **kıvrık**: dokuz. Düz olsa birdi.',dict(kisi=dict(ust='#5a4a7a'))),
+  ('Kaç kişilik masa?','3',['3','2','8'],'Başparmak **açık**: üç.',dict(kisi=dict(ust='#5a4a7a')))),
+ yap('Sen söyle',
+  dict(ad='10',b='Simitçiden **on** simit alacaksın.',sek=['isa','v','bas'],yer=[['Göğüs önü',0,0],['Alın',0,110]],har=[['Sağa sola sallanır','tam'],['Durur','son']],es={'0,0,1':'1','1,0,0':'20','1,0,1':'2'},ip=['Onda **tek** parmak vardır; sıfırı sallanması söyler.','Sayılar göğsünün **önünde** söylenir.','Durursa **bir** simit alırsın.'],ex='Birle on, ikiyle yirmi: aralarında yalnızca bir **sallanma** var.')))
+
+# ───────── 14
+aile=D('aile','Aileni anlat',7,
+ A('Yüz bir harita',
+  T('Aile işaretlerinin çoğu **yüzde ve çenede** yapılır. Yerini karıştırırsan ablan dede olur. Önce haritayı gör.',**iki(dict(c=['abla'],t='abla: yanak'),dict(c=['abi'],t='abi: çene'))),
+  T('Aynı çenede iki kelime: **iki parmak** kadın, **başparmak** erkek. Yer bir, şekil ayrı.',yeni=1,**iki(dict(c=['kadin'],t='kadın: çene'),dict(c=['erkek'],t='erkek: çene')))),
+ deste(('anne','Kıvrık parmak uçların göğsünün bir yanına, sonra **öbür yanına** konur. (Sözlükte yazı ile resimdeki ok ters yön gösteriyor; karşındakini izle.)'),
+  ('baba','İki parmağın ucu, burunla ağız arasında **sağ yanakta** birbirine sürtülür.'),
+  ('abla','İki kıvrık parmak çeneden **yanağa** çıkar.'),
+  ('abi','Başparmak çeneden **aşağı ve öne** gider.'),
+  ('kardes','İki serçe parmak yan yana, aşağı yukarı **sürtünür**.'),
+  ('es','Başparmağın aynı elin **yüzük parmağına** dokunur.'),
+  ('cocuk','Elin bel hizasında bir çocuğun **boyunu** gösterir gibi, iki kez.'),
+  ('nine','Bükük parmak uçları yanakta **basamak basamak** çıkar.'),
+  ('dede','El çenede, parmaklar **sakal** gibi oynar.'),
+  ('aile','İki elin **bilekleri** birbirine dokunur.'),
+  ('arkadas','İki avuç üst üste, **iki kez** vurur.')),
+ oku('Elif’in masasındaki fotoğraf',
+  ('Soldaki genç erkeği gösterdi.','kardes',['kardes','abi','es'],'İki **serçe** parmak: kardeş.'),
+  ('Ortadaki kadın.','abla',['abla','kadin','nine'],'Kıvrık parmaklar **yanağa** çıktı: abla.'),
+  ('Yaşlı kişi.','dede',['dede','erkek','baba'],'Çenede oynayan parmaklar, **sakal**: dede.'),
+  ('Yüzüğüne baktı, gülümsedi.','es',['es','arkadas','anne'],'**Yüzük parmağına** dokundu: eş.')),
+ cumle('Sen anlat',
+  ('**Kaç çocuğun var?**','sen cocuk kac','ne','“Var” demeye gerek kalmadı; **kaç** soruyu taşıyor.',dict(faz=['kim'])),
+  ('**Ablam doktor.** Doktor yeni: birleşik parmak uçları göğsün **solundan sağına** gider.','ben abla doktor','duz','“Benim” eki yok: **ben, abla** yan yana gelince senin ablan olur.')))
+
+# ───────── 15
+gun=D('gun','Ev, iş, mola',7,
+ deste(('ev','Parmak uçların buluşur: **çatı**.'),('is','İki yumruk bilekten **döner**.'),('okul','Avucun ağzının önünde **gelip gider**.'),('su','Başparmak **ağza**. “İçmek” de aynı el şekliyle yapılır.'),('yemek','Birleşik parmaklar ağza **iki kez**.'),('ekmek','Bir elin **bıçak**, öbür elinin üstünde keser.'),('para','Parmaklar birbirine **sürtülür**.'),('tuvalet','Kıvrık parmaklar **sağ omza** dokunur.'),('gelmek','Avucun aşağı bakar, parmaklar **sana** kıvrılır.'),('beklemek','Kıvrık parmaklar **burnunun** çevresine konar.')),
+ oku('Öğle molası',
+  ('Saat 12.30. Elif sana döndü.',['yemek','sen','gelmek'],['Yemeğe geliyor musun?','Yemek yedin mi?','Yemek getirdim'],'Yemek, sen, gel ve **kalkık kaş**: davet.',dict(yz='soru',ip='Son işarette parmaklar **ona** kıvrıldı.')),
+  ('Kasada çantasını karıştırdı.',['ben','para','yok'],['Param yok','Para bozar mısın?','Para bende'],'“Yok” **sonda**. Bir çay ısmarlama sırası sende.',dict(yz='yok',ip='Son işaret ağızdan **aşağı** indi.')),
+  ('Kapıda bir an durdu.',['sen','beklemek','ben','tuvalet'],['Bekle, tuvalete gidiyorum','Tuvalet nerede?','Tuvaletin önünde buluşalım'],'İki kısa cümle: **sen bekle**; ben tuvalet.',dict(ip='Yüz sakin, **soru yok**.'))),
+ cumle('Sen davet et',
+  ('**Evin nerede?**','sen ev nerede','ne','Kim, ne, **soru** en sonda.'),
+  ('**Su istiyor musun?**','sen su istemek','soru','Bu kalıba istediğini koy: çay, kahve, **ekmek**.',dict(faz=['yemek']))))
+
+# ───────── 16
+zaman=D('zaman','Dün arkada, yarın önde',7,
+ A('Omzun bir takvim',
+  T('TİD’de zaman bedeninin çevresinde durur. **Arkan geçmiş, önün gelecek.** Omzunun hizası bugündür.',**iki(dict(c=['dun'],yaw=48,t='dün: arkaya'),dict(c=['yarin'],yaw=48,t='yarın: öne')))),
+ deste(('dun','İşaret parmağın omzunun **arkasını** gösterir.'),('yarin','Başparmak omuzdan **öne** döner.'),('simdi','İki halka el, göğsünün önünde **iki kez** iner: tam burada.'),('once','Düz el omzun yanından **arkaya** gider.'),('sonra','El omzun üstünden **öne ve aşağı** iner.'),('gece','Açık eller gözlerinin önünde **çapraz** olur: karanlık.'),('saat','Parmağın **bileğindeki** saate vurur.'),('mutlu','İki halka çeneden **yanlara** çekilir: gülümseme.'),('uzgun','Açık el göğsünden yukarı çıkarken **kapanır**.'),('sevmek','El, sol omuzdan sağ yana **kalbinin üstünden** iner.'),('cok','Parmaklar **açılıp kapanır**, birkaç kez.')),
+ oku('Hafta sonu nasıldı?',
+  ('Pazartesi sabahı.',['dun','ben','mutlu'],['Dün mutluydum','Yarın mutlu olacağım','Dün üzüldüm'],'Parmak **arkaya** gitti: dün. Fiile ek gelmedi; zamanı baştaki işaret söyledi.',dict(ip='İlk işaret **arkaya mı**, öne mi?')),
+  ('Ajandasına baktı.',['yarin','is','cok'],['Yarın iş çok','Dün iş çoktu','Yarın iş yok'],'Parmaklar **açılıp kapandı**: çok. “Yok” ağızdan inerdi.',dict(ip='Son işarette parmaklar ne yaptı?'))),
+ cumle('Plan yap',
+  ('**Yarın geliyor musun?**','yarin sen gelmek','soru','Zaman **başta**. Gerisi bildiğin sıra.',dict(faz=['dun'],ip='Önce **zaman**, sonra kim, sonra iş.',ipk='Hangi gün?')),
+  ('**Ben çayı çok seviyorum.** “Çok”u **işin** ardından söyle.','ben cay sevmek cok','duz','Gerçekte “çok”u ayrı söylemeyip sevmeyi **büyüterek**, yüzünle de anlatırlar.')))
+
+# ───────── 17
+acil=D('acil','Yardım gerektiğinde',7,
+ deste(('yardim','Açık elin öbür **koluna** dokunur. Endişeli yüz.'),('hasta','Bir elin öbür bileği **iki parmakla** tutar: nabız. Sözlükte “hastane” de böyledir.'),('doktor','Birleşik parmak uçları göğsün solundan **sağına** geçer.'),('ilac','Halka **ağza** gider. Boğaza giderse teşekkürdü.'),('eczane','Önce **ilaç**, sonra iki el aşağı iner: ilacın yeri.'),('basagrisi','El **başa** konur, sonra serçe parmak sallanır.'),('polis','İki parmak, dik duran parmağı **arasına** alır.'),('kaza','İki yumruk **çarpışır**.'),('yangin','Kıvrık eller sırayla **yükselir**: alev.'),('tehlike','Bilekler çapraz **vurur**.'),('dur','Avucun **karşıya** itilir.')),
+ oku('Sokakta biri seni durdurdu',
+  ('Telaşlı. Yüzüne ve ellerine bak.',['yardim','ben','cocuk','hasta'],['Çocuğum hasta, yardım et','Çocuğum kayıp, yardım et','Hastanede çocuk var mı?'],'Yardım, ben, çocuk, **bilek**: hasta.',dict(kisi=dict(ust='#8a6a2a',sac='#1f1712'),ip='Son işarette iki parmak **bileği** tuttu.')),
+  ('Kutusunu gösterdi, bitmiş.',['eczane','nerede'],['Eczane nerede?','İlacı kim verdi?','Doktor nerede?'],'Halka ağza gitti: ilaç, sonra **yeri**: eczane.',dict(yz='ne',kisi=dict(ust='#8a6a2a',sac='#1f1712'),ip='İlk işaret **ağızda** başladı, iki elle bitti.')),
+  ('Köşeyi gösteriyor.','yangin',['yangin','kaza','tehlike'],'Yükselen eller: **alev**. Önce uzaklaş, sonra ara.',dict(kisi=dict(ust='#8a6a2a',sac='#1f1712')))),
+ yap('Tek harf farkı kadar',
+  dict(ad='ilac',b='Elif’in başı ağrıyor. “**İlaç** ister misin?” diyeceksin. Önce “ilaç”.',sek=['o','bas','top'],yer=[['Ağız',0,0],['Boğaz',0,-35],['Alın',0,45]],har=[['Dokunur','tam'],['Uzaklaşır','ters']],es={'0,1,0':'tesekkur','1,0,0':'su'},ip=['Hapı tutan iki parmak **halka** olur.','Hap **ağza** gider.','El ağza **gelir**.'],ex='Halka, ağız, dokunuş. Bir karış aşağısı teşekkür, aynı yerde başparmak **su**.')),
+ B('kartlar','Sağır biri adına aramak',
+  ZZ('Sen de arayabilirsin','Yanında sağır biri varsa **112’yi sen ara**. Ne olduğunu ondan öğren, aradaki sen ol. Kararı ona sor.',**tk('yardim',t='yardım')),
+  ZZ('Görüntülü arama','Sağırlar için **görüntülü** acil arama uygulamaları var: Engelsiz 112 ve Sağlık Bakanlığı’nın ESİM’i. Elif’e hangisini kullandığını sor.',**iki(dict(c=['dur'],ayna=0,kisi='elif',t='Elif'),dict(c=['yardim'],kisi='can',t='işaret bilen görevli'))),
+  ZZ('Çeviri merkezi','Acil olmayan işlerde Bakanlığın **AİLEM** merkezi ücretsiz görüntülü çeviri yapıyor: noter, banka, okul.',**iki(dict(c=['yazmak'],kisi='elif',t='Elif'),dict(c=['isaret'],kisi='can',t='çevirmen'))),
+  ZZ('Ellerini tutma','Bir sağırın ellerini tutmak **ağzını kapatmak** gibidir. Sakinleştirmek için bile yapma; sağlık görevlisine de söyle.',**tk('dur',kisi='elif',t='eller serbest kalsın'))))
+
+# ───────── 18
+son=D('son','İki hafta sonra',9,
+ A('Çay molası',
+  T('Cuma, saat dörtte Elif karşına oturdu. Telefonu masaya ters koydun: bugün **yazışmak yok**. Kaçırırsan ne diyeceğini biliyorsun.',**iki(dict(c=['merhaba'],**SEN),dict(c=['merhaba'],**EL)))),
+ oku('Elif anlatıyor',
+  ('Oturdu, sana baktı.',['sen','nasil'],['Sen nasılsın?','Sen kimsin?','Neredesin?'],'“Nasıl” iki elle döndü. **İyi** diyebilirsin.',dict(yz='ne',ip='İki avuç **yukarı** döndü.')),
+  ('Gözleri parladı.',['dun','kardes','evlenmek'],['Dün kardeşim evlendi','Yarın kardeşim evleniyor','Dün arkadaşım evlendi'],'Zaman, kim, iş. “Evlenmek”i ilk kez gördün, iki **başparmağın buluşmasından** çıkardın.',dict(ip='İlk işaret **arkayı** gösterdi; ikincide iki serçe parmak vardı.')),
+  ('Sonra yüzü değişti.',['anne','hasta','ben','uzgun'],['Annem hasta, üzgünüm','Annem doktor, mutluyum','Babam hasta, üzgünüm'],'Göğüste **iki dokunuş**: anne. Sonra bilek, sonra yüz.',dict(ip='İlk işaret **göğüste** yapıldı, yanakta değil.')),
+  ('Bu kez bir işareti bilmediğini anladı, **harfle** yazdı. Ne anlatıyor?',['ben','ev','B','E','B','E','K'],['Ev ve bebek','Ev ve bahçe','Ev ve köpek'],'B, E, B, E, K. Evde yeni doğan bir **bebek** var; alfabeyi okuyorsun.',dict(ip='“Ev”den sonrası **beş harf**.'))),
+ cumle('Şimdi sen konuş',
+  ('Annesine üzüldün. **Yardım istiyor musun?**','sen yardim istemek','soru','Kaş kalktı, öne eğildin. Elif elini **göğsüne** koydu, sonra halkayı boğazına: teşekkür.',dict(faz=['ilac'])),
+  ('**Doktor yarın geliyor mu?** Zamanı nereye koyuyorduk?','yarin doktor gelmek','soru','Önce **yarın**. Cümlenin geri kalanı oraya asılır.',dict(ip='**Zaman** en önde.')),
+  ('Kalkarken: **İşaret dilini seviyorum.**','ben isaret sevmek','duz','Elif iki elini havada **çevirdi**, parmakları açık. Sessiz alkış: seni alkışlıyor.')),
+ B('kartlar','Bu kurs nerede biter?',
+  ZZ('Yüz işaret bir başlangıç','Sözlükte iki bine yakın kelime var, konuşma ise bundan çok daha **akıcı**. Buradaki çizimler anlatır ama gerçek bir elin yerini tutmaz.',**tk('ogrenmek',t='öğrenmek')),
+  ZZ('Videolu sözlük','Yeni kelimeyi **tidsozluk.aile.gov.tr** adresinde ara. 26 ilden 116 sağırın verisiyle hazırlandı, her işaretin videosu var.',**tk('isaret',t='gerçek kişiler, video')),
+  ZZ('İşaret şehirden şehre değişir','Elif bir kelimeyi başka yaparsa **o haklıdır**. “Sen nasıl yapıyorsun?” diye sor, onunkini kullan.',**iki(dict(c=['nasil'],yz='ne',**SEN),dict(c=['anlamak'],**EL))),
+  ZZ('Sağır bir öğretmen bul','Halk eğitim merkezlerinde ve sağır derneklerinde kurslar açılır. **Sağır** öğretmenden öğrenmek yüzünü de, hızını da düzeltir.',**tk('sen','gelmek',kisi='elif',yz='soru',t='geliyor musun?'))),
+ ayna('Son prova: Elif’e söyleyeceklerin. Aralarında **durmadan** arka arkaya yap.','merhaba','nasilsin','cay','istemek','anlamak','tesekkur'),tag='Yap')
