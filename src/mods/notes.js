@@ -13,6 +13,7 @@ const nOpenCount=()=>nGet().filter(n=>!n.sent).length;
 const nTxt=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim().replace(/^(.{88}).{3,}$/,'$1…');
 /* where the user is right now */
 function nCtx(){
+  if(VF)return {c:C.id,ct:C.title,l:'film',lt:'Ders filmi',si:VF.i+1,sn:VF.F.length,t:'film',h:nTxt(vfMetin(VF.b)).slice(0,120)};
   if(cur&&!$('lesson').hidden){const k=cur.q[cur.pos],s=cur.L.steps[k]||{},L=cur.i>=0?LS[cur.i]:null;
     return {c:C?C.id:'',ct:C?C.title:'',l:L?L.id:'tekrar',lt:cur.L.title||'',li:cur.i+1,si:k+1,sn:cur.L.steps.length,t:s.t||'son',h:nTxt(s.h||s.q||(s.items&&s.items[0]&&s.items[0].s))};}
   if(C&&!$('home').hidden)return {c:C.id,ct:C.title,lt:'Kurs sayfası'};

@@ -553,6 +553,23 @@ try:
                 if guard <= 60 and not step(pg) and pg.locator('.fin').count() == 0 and st and st['s']['t'] not in SKIP_TYPES:
                     fails.append(f"{c['id']} ders {li+1}: bitiş ekranı yok")
                 played += 1
+        # ders filmi: once with right answers, once with wrong ones; must reach the end screen without an error
+        for c in cat['courses']:
+            if only and not any(o == 'cat:' + c['cat'] or o in c['id'] for o in only.split(',')): continue
+            pg.evaluate('localStorage.clear()'); pg.goto(URL + '#'); pg.goto(URL + '#' + c['id']); pg.wait_for_selector('.node.now')
+            if not pg.locator('#vfac').count(): continue
+            for dogru in (True, False):
+                before = len(errs); pg.click('#vfac'); r = 'takıldı'
+                try:
+                    r = pg.evaluate("""d=>new Promise(res=>{const v=window.__film.v;v.bot=true;v.son={};v.git(0);let n=0;const say={};const t=setInterval(()=>{n++;
+                        if(v.bitti){clearInterval(t);res('');return;}if(n>4000){clearInterval(t);res('sahne '+v.i+' geçilmiyor');return;}
+                        if(v.bek){say[v.i]=(say[v.i]||0)+1;v.coz(d||say[v.i]>1);}},15);})""", dogru)
+                    son = pg.evaluate("Object.values(window.__film.v.son)")
+                    if not r and (len(son) == 0 or any(x != (1 if dogru else 0) for x in son)): r = f'puan yanlış: {son}'
+                    pg.click('#vfds')
+                except Exception as e: r = str(e).splitlines()[0][:160]
+                if r or len(errs) > before: fails.append(f"{c['id']} film ({'doğru' if dogru else 'yanlış'}): {r} {' '.join(errs[before:])[:160]}")
+            print(f"Film: {c['id']} iki kez oynandı.")
         print(f'Bot: {played} ders oynandı.')
         if only and not played: fails.append(f'filtre "{only}" hiçbir kursla eşleşmedi')
         if not only:

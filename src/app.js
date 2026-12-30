@@ -125,7 +125,7 @@ function renderHome(){
   if(allDone()&&(C.review||[]).length){
     const nextDue=Object.values(S.rev).map(r=>r.due).sort()[0];
     h+=`<section class="ublk"><div class="unit"><h2>Tekrar</h2><p>${due.length?`${due.length} kart tekrar için hazır. Bildiklerin giderek daha seyrek gelir.`:`Bugünlük tekrar yok. Sonraki tekrar: ${nextDue?dateTR(nextDue):'yakında'}.`}</p></div>${due.length?`<div class="revgo"><button class="btn" id="revgo">Tekrara başla</button></div>`:'<div class="revgo"></div>'}</section>`;}
-  $('units').innerHTML=h;
+  $('units').innerHTML=vfKart()+h;on('vfac',vfAc);
   $('units').querySelectorAll('.node').forEach(b=>b.onclick=()=>openLesson(+b.dataset.i));
   on('revgo',openReview);
 }

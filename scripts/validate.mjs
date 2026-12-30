@@ -1573,6 +1573,28 @@ function checkStep(where, s) {
 const loaded = loadCourses(root);
 for (const e of loaded.errs) errors.push(e);
 const ids = [];
+/* ders filmi (src/mods/dersfilmi.js) */
+function checkFilm(w, f, ids) {
+  if (!isStr(f.ad) || !isStr(f.alt)) err(w, 'ad ve alt gerekli');
+  if (!Array.isArray(f.k) || !f.k.length || !f.k[0].bl) return err(w, 'k listesi bir bölümle (bl) başlamalı');
+  const pics = JSON.parse(readFileSync(join(root, 'courses/gorsel/kaynak.json'), 'utf8'));
+  f.k.forEach((b, i) => {
+    const k = `${w} #${i + 1}`, kinds = ['q', 'dk', 'kr', 'kd', 'sr'].filter(t => b[t]);
+    if (b.tk) return;
+    const t = b.b || b[kinds[0]];
+    if (!isStr(t)) return err(k, 'metin yok');
+    if (t.length > 300) err(k, `metin çok uzun (${t.length})`);
+    for (const x of [t, b.ok, ...(Array.isArray(b.no) ? b.no : Object.values(b.no || {}))]) if (x && (x.match(/\*\*/g) || []).length % 2) err(k, 'kapanmamış **');
+    if (b.g && !pics[b.g]) err(k, `görsel yok: ${b.g}`);
+    if (kinds.length > 1) err(k, 'tek soru türü olmalı');
+    if (kinds.length && !b.kr && !ids.includes(b.ders)) err(k, `ders: "${b.ders}" bulunamadı`);
+    if (b.q && !(Array.isArray(b.o) && b.o.length > 1 && isStr(b.ok) && (b.no || []).length === b.o.length - 1)) err(k, 'q: o, ok ve her yanlış için no gerekli');
+    if (b.dk && !(b.yer && b.yer[b.hedef] && isStr(b.ok) && Object.keys(b.yer).every(y => y === b.hedef || isStr((b.no || {})[y])))) err(k, 'dk: yer, hedef, ok ve her yanlış yer için no gerekli');
+    if (b.kr && !(b.o || []).every(o => isStr(o[0]) && isStr(o[1]))) err(k, 'kr: o [etiket, sonuç] listesi');
+    if (b.kd && !(b.min < b.max && isStr(b.birim) && Array.isArray(b.son) && b.son.at(-1)[0] >= b.max && b.son.some(r => r[1]))) err(k, 'kd: min, max, birim, son');
+    if (b.sr && !(b.o.length > 2 && (b.no || []).length === b.o.length && isStr(b.ok))) err(k, 'sr: o, no, ok');
+  });
+}
 for (const c of loaded.courses) {
   const where = `${c._where} [${c.id}]`;
   if (!/^[a-z0-9-]+$/.test(c.id || '')) err(where, 'kurs id yalnızca küçük harf, rakam ve - olmalı');
@@ -1594,6 +1616,7 @@ for (const c of loaded.courses) {
     if (!Array.isArray(l.steps) || !l.steps.length) err(lw, 'adım yok');
     else l.steps.forEach((s, i) => (KURS = c, 0) || checkStep(`${lw} #${i + 1} (${s.t})`, s));
   }
+  if (c.film) checkFilm(`${where} film`, c.film, lessonIds);
   if (dupes(lessonIds).length) err(where, `aynı ders id'si iki kez: ${dupes(lessonIds).join(', ')}`);
 }
 if (dupes(ids).length) err('courses', `aynı kurs id'si iki kez: ${dupes(ids).join(', ')}`);
