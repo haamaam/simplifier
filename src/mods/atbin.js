@@ -74,11 +74,11 @@ ACT.atbat=(x,a)=>{const Y=a.yur||'dur',h={adeta:.85,suratli:1.35,dortnal:1.5,rah
 /* people beside the horse, side view, same units as the horse (ground 0, a grown person 136) */
 function atbUzuv(x,c,w,p){x.lineCap='round';x.lineJoin='round';aL(x,c,w,p);x.lineCap='butt';}
 function atbDirsek(X,Y,U,V,b,y){let dx=U-X,dy=V-Y,d=Math.hypot(dx,dy);const L=Math.max(b,d/2+.3),h=Math.sqrt(Math.max(0,L*L-d*d/4));return[(X+U)/2-dy/d*h*y,(Y+V)/2+dx/d*h*y];}
-function atbIns(x,X,p){const y=p.yon||1,C=p.c||'#2f4a7a',ten=typeof GYTEN==='string'?GYTEN:'#d9a27c',P=p.pan||'#e4dccb',kl=p.kalca||[X,-66],eg=p.eg||0,om=p.om||[kl[0]+y*eg,kl[1]-46+Math.abs(eg)*.35],bs=p.bs||[om[0]+y*(6+eg*.3),om[1]-19+eg*.12],f=p.ayak||[[X-7,-4],[X+7,-4]];
-  const bacak=(q,k,c)=>{const d=p.diz&&p.diz[k]?p.diz[k]:atbDirsek(kl[0],kl[1],q[0],q[1],33,-y);atbUzuv(x,c,15,[kl,d]);atbUzuv(x,'#1f1d22',12,[d,q]);aP(x,'#1f1d22',[[q[0]-6*y,q[1]-6],[q[0]+5*y,q[1]-6],[q[0]+17*y,q[1]+1],[q[0]+17*y,q[1]+5],[q[0]-6*y,q[1]+5]]);};
+function atbIns(x,X,p){const y=p.yon||1,C=p.c||'#2f4a7a',ten=typeof GYTEN==='string'?GYTEN:'#d9a27c',P=p.pan||'#e4dccb',kl=p.kalca||[X,-66],eg=p.eg||0,om=p.om||[kl[0]+y*eg,kl[1]-46+Math.abs(eg)*.35],bs=p.bs||[om[0]+y*(6+eg*.3),om[1]-19+eg*.12],f=p.ayak||(p.duz?[[X-6,-3],[X+5,-3]]:[[X-7,-4],[X+7,-4]]),cz=c=>p.duz?c:'#1f1d22';
+  const bacak=(q,k,c)=>{const d=p.duz?[(kl[0]+q[0])/2+y,(kl[1]+q[1])/2]:p.diz&&p.diz[k]?p.diz[k]:atbDirsek(kl[0],kl[1],q[0],q[1],33,-y);atbUzuv(x,c,15,[kl,d]);atbUzuv(x,cz(c),p.duz?13:12,[d,q]);aP(x,'#1f1d22',[[q[0]-6*y,q[1]-6],[q[0]+5*y,q[1]-6],[q[0]+17*y,q[1]+1],[q[0]+17*y,q[1]+5],[q[0]-6*y,q[1]+5]]);};
   const kol=(h,c)=>{if(!h)return;atbUzuv(x,c,9,[[om[0],om[1]+5],atbDirsek(om[0],om[1]+5,h[0],h[1],25,p.dirsek||y),h]);aE(x,ten,h[0],h[1],5);};
-  bacak(f[0],0,'#c9c0ad');kol(p.el2,'#24395f');bacak(f[1],1,P);atbUzuv(x,C,23,[[kl[0],kl[1]-4],[om[0],om[1]+7]]);atbUzuv(x,ten,8,[om,bs]);aE(x,ten,bs[0]+y,bs[1]-2,10.5);aE(x,'#1a1512',bs[0]+y*7,bs[1]-2,1.5);
-  if(p.kask!==0){x.fillStyle='#22242b';x.beginPath();x.arc(bs[0],bs[1]-4,12,Math.PI*.98,Math.PI*2.02);x.fill();aL(x,'#22242b',4,[[bs[0],bs[1]-4],[bs[0]+y*17,bs[1]-3]]);}else{x.fillStyle=p.sac||'#4a2f20';x.beginPath();x.arc(bs[0]-y,bs[1]-4,11.5,Math.PI*.95,Math.PI*2.05);x.fill();aE(x,p.sac||'#4a2f20',bs[0]-y*10,bs[1]+2,5,8);}
+  bacak(f[0],0,p.duz?'#2a2e36':'#c9c0ad');kol(p.el2,'#24395f');bacak(f[1],1,P);atbUzuv(x,C,23,[[kl[0],kl[1]-4],[om[0],om[1]+7]]);atbUzuv(x,ten,8,[om,bs]);aE(x,ten,bs[0]+y,bs[1]-2,10.5);aE(x,'#1a1512',bs[0]+y*7,bs[1]-2,1.5);
+  if(p.kask!==0){x.fillStyle='#22242b';x.beginPath();x.arc(bs[0],bs[1]-4,12,Math.PI*.98,Math.PI*2.02);x.fill();aL(x,'#22242b',4,[[bs[0],bs[1]-4],[bs[0]+y*17,bs[1]-3]]);}else{x.fillStyle=p.sac||'#4a2f20';x.beginPath();x.arc(bs[0]-y,bs[1]-4,11.5,Math.PI*.95,Math.PI*2.05);x.fill();aE(x,p.sac||'#4a2f20',bs[0]-y*(p.duz?8:10),bs[1]+(p.duz?-1:2),p.duz?4:5,p.duz?6:8);}
   kol(p.el,C==='#2f4a7a'?'#3d5c94':C);}
 const ATBPZ={ /* named scenes: person (behind or in front), rope; horse frame, nose right */
   yedek:{on:[{X:124,yon:1,el:[106,-92],el2:[140,-84]}],ip:[106,-92],ip2:[140,-84]},
