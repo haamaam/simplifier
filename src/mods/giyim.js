@@ -203,3 +203,65 @@ R.gytak=s=>gkTurlu(s,(t,i,o)=>{const S=new Set();let tries=0,bit=false;stage.inn
   s._coz=()=>{if(!bit){bit=true;tries++;o.bitti(t,tries,'Çözüldü');}};});
 
 HERO['iyi-giyinmek']={html:()=>'<div class="hvb"><svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#2b2f3a"/><path d="M0 120V96L62 74 84 58h32l22 16 62 22v24Z" fill="#c98f68"/><path d="M80 0h40v64q-20 18-40 0Z" fill="#c98f68"/><path d="M80 26q20 26 40 0v10q-20 22-40 0Z" fill="#a56f4c"/><path d="M0 120V92L66 66 100 120Z" fill="#46587c"/><path d="M200 120V92L134 66 100 120Z" fill="#3d4d6e"/><path d="M66 66 82 52 96 112 88 104 72 88Z" fill="#5c7098"/><path d="M134 66 118 52 104 112 112 104 128 88Z" fill="#53668c"/><path d="M80 52Q82 94 100 96Q118 94 120 52" fill="none" stroke="#8b929b" stroke-width="4.4"/><path d="M80 52Q82 94 100 96Q118 94 120 52" fill="none" stroke="#e6eaee" stroke-width="3" stroke-dasharray="4 2.4"/></svg></div>',bind:()=>{}};
+
+/* ── arama kataloğu ── gykat: a photo catalogue the learner browses. s.u=[{t,g,z? group index,b why it stands out,tr:[…],en:[…],yok:[[word,why]],k check}] ; s.gr=[group names] ; s.en = how many to open
+   gyara: build the search from the photo: tur=[{g,b,k:[[word,'e'|'y',why?]],ex}] ('e' needed, 'y' leads astray) ; gyliste: the liked pieces with their searches */
+const GYLK='simplifier-giyim-liste';
+const gyLste=()=>{try{const v=JSON.parse(localStorage.getItem(GYLK)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+const gyLyaz=v=>{try{localStorage.setItem(GYLK,JSON.stringify(v));}catch(e){}};
+const gyKop=(b,t)=>{const o=b.innerHTML,f=m=>{b.textContent=m;setTimeout(()=>{if(b.isConnected)b.innerHTML=o;},1200);};try{navigator.clipboard.writeText(t).then(()=>f('kopyalandı'),()=>f('kopyalanamadı'));}catch(e){f('kopyalanamadı');}};
+const gyCip=(L,d)=>`<div class="gykc">${L.map(q=>`<button data-kop="${esc(q)}"${d?' lang="en"':''}>${esc(q)}</button>`).join('')}</div>`;
+const gyCipOn=e=>e.querySelectorAll('[data-kop]').forEach(b=>b.onclick=()=>gyKop(b,b.dataset.kop));
+/* '' right ; else the first wrong word, or 'eksik' */
+const gyAra=(t,S)=>{const y=[...S].find(k=>t.k[k][1]==='y');if(y!==undefined)return y;return t.k.every((q,k)=>q[1]!=='e'||S.has(k))?'':'eksik';};
+
+R.gykat=s=>{let f=-1,ac=-1;const G=new Set(),en=Math.min(s.en||3,s.u.length);
+  const ana=()=>{ac=-1;stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><p class="lead">${fmt(s.b)}</p>${s.gr?`<div class="gykf"><button data-f="-1" aria-pressed="${f<0}">Hepsi</button>${s.gr.map((q,k)=>`<button data-f="${k}" aria-pressed="${f===k}">${esc(q)}</button>`).join('')}</div>`:''}<div class="gykg">${s.u.map((u,k)=>f>=0&&u.z!==f?'':`<button data-u="${k}" class="${G.has(k)?'acik':''}"><img src="${imgSrc(u.g)}" alt=""><b>${esc(u.t)}</b></button>`).join('')}</div>`;
+    stage.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=+b.dataset.f;ana();});stage.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>gir(+b.dataset.u));
+    bar({main:{l:G.size<en?`Birine dokun (${G.size} / ${en})`:'Kataloğu kapat',dis:G.size<en,on:()=>{cur.done++;cur.xp+=15;upd();next();}}});};
+  const gir=k=>{const u=s.u[k];ac=k;G.add(k);const var_=()=>gyLste().includes(u.t);
+    stage.innerHTML=`<figure class="gfig"><div class="gin" style="transform:none"><img src="${imgSrc(u.g)}" alt="${esc(u.t)}"></div>${credit(u.g)}</figure><h2 class="anh">${esc(u.t)}</h2><p class="ant" style="min-height:0">${fmt(u.b)}</p><p class="gykb">Bunu yaz <small>dokun, kopyala</small></p>${gyCip(u.tr)}${u.en?gyCip(u.en,1):''}${u.yok?`<p class="gykb">Şunu yazma</p><p class="note">${u.yok.map(q=>`<s>${esc(q[0])}</s> ${fmt(q[1])}`).join('<br>')}</p>`:''}<p class="gykb">Alırken bak</p><p class="note">${fmt(u.k)}</p>`;stage.scrollTop=0;gyCipOn(stage);
+    const br=()=>bar({alt:{l:var_()?'♥ Listemde':'♡ Listeme ekle',on:()=>{const L=gyLste();gyLyaz(L.includes(u.t)?L.filter(q=>q!==u.t):[...L,u.t]);br();}},main:{l:'Kataloğa dön',on:ana}});br();};
+  s._geri=()=>{if(ac<0)return false;ana();return true;};s._auto=()=>{for(let k=0;k<en;k++)G.add(k);ana();};ana();};
+
+R.gyliste=s=>{const ciz=()=>{const L=gyLste(),U=s.u.filter(u=>L.includes(u.t));
+    stage.innerHTML=`<h2 class="anh">${esc(s.h)}</h2><p class="lead">${fmt(U.length?s.b:s.bos)}</p>${(U.length?U:s.u.slice(0,3)).map(u=>`<div class="gykl"><img src="${imgSrc(u.g)}" alt=""><div><b>${esc(u.t)}</b>${gyCip([u.tr[0],...(u.en||[]).slice(0,1)])}</div></div>`).join('')}`;gyCipOn(stage);
+    bar({main:{l:'Devam',on:()=>{cur.done++;cur.xp+=5;upd();next();}}});};ciz();s._auto=ciz;};
+
+R.gyara=s=>gkTurlu(s,(t,i,o)=>{const S=new Set(),Q=t.k.map((_,k)=>k).sort(()=>Math.random()-.5);let tries=0,bit=false;
+  stage.innerHTML=gkBas(s,t,i)+`<figure class="gfig kis"><div class="gin" style="transform:none"><img src="${imgSrc(t.g)}" alt="Aradığın parça"></div>${credit(t.g)}</figure><div class="gyks" id="gka" aria-live="polite"></div><div class="gykc" id="gkk">${Q.map(k=>`<button data-k="${k}" aria-pressed="false">${esc(t.k[k][0])}</button>`).join('')}</div>`;
+  const yz=()=>{$('gka').innerHTML=S.size?[...S].map(k=>esc(t.k[k][0])).join(' '):'<i>Kelimelere dokun</i>';stage.querySelectorAll('#gkk [data-k]').forEach(b=>b.setAttribute('aria-pressed',S.has(+b.dataset.k)));bar({main:{l:'Ara',dis:bit||!S.size,on:()=>s._b()}});};
+  s._k=k=>{if(!bit){S.has(k)?S.delete(k):S.add(k);yz();}};s._b=()=>{if(bit)return;tries++;const r=gyAra(t,S);if(r===''){bit=true;return o.bitti(t,tries,'İyi arama');}if(r==='eksik')nkYanlis(tries,'Sonuçlar hâlâ çok geniş',t.ip||'Fotoğrafta onu ötekilerden ayıran bir şey daha var. Onu da **yaz**.',yz);else nkYanlis(tries,`“${t.k[r][0]}” yanlış yere götürür`,t.k[r][2],()=>{S.delete(r);yz();});};
+  stage.querySelectorAll('#gkk [data-k]').forEach(b=>b.onclick=()=>s._k(+b.dataset.k));yz();s._coz=()=>{if(!bit){bit=true;tries++;o.bitti(t,tries,'Çözüldü');}};});
+
+/* gybul: find the piece on the real photo. s.tur=[{g,b,p:[[x,y,r]] right places,y:[[x,y,r,why]] tempting ones,ex,ip}] ; x,y,r are shares of the picture's width and height (r of the width) */
+/*GYBUL*/
+const gyBul=(t,x,y,o)=>{const D=q=>Math.hypot(x-q[0],(y-q[1])*o)<=q[2];if(t.p.some(D))return'';const k=(t.y||[]).findIndex(D);return k<0?'bos':k;};
+/*GYBUL-END*/
+R.gybul=s=>gkTurlu(s,(t,i,o)=>{let tries=0,bit=false;imgGet(t.g);
+  stage.innerHTML=gkBas(s,t,i)+`<figure class="gfig gyf"><div class="gin" id="gyb" style="transform:none"><img src="${imgSrc(t.g)}" alt="${esc((IMGS[t.g]||{}).a||'')}"><div id="gybm"></div></div>${credit(t.g)}</figure>`;
+  const G=$('gyb'),im=G.querySelector('img'),ek=(x,y,c)=>{$('gybm').innerHTML=`<span class="gm ${c}" style="left:${x*100}%;top:${y*100}%"><i></i></span>`;},bek=()=>bar({main:{l:'Fotoğrafa dokun',dis:true,on:()=>{}}});
+  s._d=(x,y)=>{if(bit||$('gyb').dataset.dur)return;tries++;const r=gyBul(t,x,y,im.clientHeight/im.clientWidth);if(r===''){bit=true;ek(t.p[0][0],t.p[0][1],'ok');return o.bitti(t,tries,'Buldun');}
+    ek(x,y,'');G.dataset.dur=1;nkYanlis(tries,r==='bos'?'Orada değil':'Yakın ama o değil',r==='bos'?t.ip:t.y[r][3],()=>{delete G.dataset.dur;$('gybm').innerHTML='';bek();});};
+  G.onclick=e=>{const q=im.getBoundingClientRect();s._d((e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height);};bek();s._coz=()=>{if(!bit){bit=true;tries++;ek(t.p[0][0],t.p[0][1],'ok');o.bitti(t,tries,'Çözüldü');}};});
+
+/* bandana: ad 0 flat square, 1 triangle, 2 rolled strip, 3 knotted in front, 4 knot to the side, 5 tucked inside the collar */
+const gyBanSus=(x,L)=>{for(const [X,Y] of L){aE(x,'#fff',X,Y,3.4);aE(x,'#b5302a',X,Y,1.5);}};
+ACT.gybandana=(x,a)=>{const n=a.ad||0,c='#b5302a',k='#7f1f1b';x.save();x.beginPath();x.rect(-240,-145,480,290);x.clip();aR(x,-240,-145,480,290,0,'#e4ddd0');
+  if(n<3){aR(x,-240,-145,480,290,0,'#cdb48c');
+    if(n===0){gyP(x,c,[[0,-122],[118,0],[0,122],[-118,0]],4);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(0,-102);x.lineTo(99,0);x.lineTo(0,102);x.lineTo(-99,0);x.closePath();x.stroke();gyBanSus(x,[[0,-60],[-34,-24],[34,-24],[0,0],[-34,24],[34,24],[0,60],[-66,0],[66,0]]);aL(x,'#1d1d22',3,[[0,112],[0,-100]]);aL(x,'#1d1d22',3,[[-10,-86],[0,-102],[10,-86]]);}
+    else if(n===1){gyP(x,k,[[-150,52],[150,52],[0,-88]],3);gyP(x,c,[[-150,46],[150,46],[0,-96]],4);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(-124,37);x.lineTo(124,37);x.lineTo(0,-80);x.closePath();x.stroke();gyBanSus(x,[[0,-46],[-30,-14],[30,-14],[0,8],[-66,20],[66,20]]);aL(x,'#1d1d22',3,[[0,-120],[0,-66]]);aL(x,'#1d1d22',3,[[-10,-80],[0,-64],[10,-80]]);aT(x,'tepe',34,-112,17,'#1d1d22');aT(x,'uzun kenar',0,78,17,'#1d1d22');}
+    else{gyP(x,c,[[-190,14],[-150,-20],[150,-20],[190,14],[150,20],[-150,20]],4);for(const Y of [-8,5])aL(x,k,2,[[-160,Y],[160,Y]]);gyBanSus(x,[[-110,-1],[-55,-1],[0,-1],[55,-1],[110,-1]]);aL(x,'#1d1d22',3,[[-6,-34],[-6,34]]);aT(x,'üç parmak',0,60,17,'#1d1d22');}}
+  else{const u=n===5?'#25334f':'#f3f1ea';gyGogus(x,{yaka:'gomlek2',uc:u});x.lineCap='round';const bant=(w,q)=>{x.strokeStyle=q;x.lineWidth=w;x.beginPath();x.moveTo(-50,-92);x.quadraticCurveTo(0,-26,50,-92);x.stroke();};
+    x.save();if(n===5){x.beginPath();x.moveTo(-50,-145);x.lineTo(50,-145);x.lineTo(38,-64);x.lineTo(0,20);x.lineTo(-38,-64);x.closePath();x.clip();}
+    bant(27,k);bant(24,c);gyBanSus(x,[[-36,-78],[-16,-64],[16,-64],[36,-78]]);
+    const X=n===4?34:0,Y=n===4?-74:-58;if(n<5){gyP(x,c,[[X-6,Y+4],[X-34,Y+56],[X-10,Y+62],[X+2,Y+8]],3);gyP(x,k,[[X+2,Y+6],[X+16,Y+66],[X+38,Y+54],[X+8,Y+2]],3);gyP(x,c,[[X-13,Y-12],[X+13,Y-12],[X+11,Y+13],[X-11,Y+13]],5);aL(x,k,2,[[X-6,Y-6],[X-4,Y+8]]);}else{gyP(x,c,[[-22,-58],[22,-58],[0,2]],3);gyBanSus(x,[[0,-38]]);}x.restore();}
+  x.restore();};
+/* pocket square: ad 0 flat, 1 lifted by its middle, 2 ends folded back, 3 in the pocket */
+ACT.gymendil=(x,a)=>{const n=a.ad||0,b='#fdfcf7',k='#d6d0c0';x.save();x.beginPath();x.rect(-240,-145,480,290);x.clip();aR(x,-240,-145,480,290,0,n<3?'#a98a62':'#25334f');
+  const el=(X,Y)=>{aL(x,GYTENK,40,[[X+130,Y-96],[X+26,Y-22]]);aL(x,GYTEN,36,[[X+130,Y-96],[X+26,Y-22]]);aL(x,GYTEN,14,[[X+30,Y-26],[X+3,Y+2]]);aL(x,GYTEN,14,[[X+16,Y-40],[X-8,Y-6]]);};
+  if(n===0){gyP(x,k,[[-96,-94],[98,-94],[98,100],[-96,100]],3);gyP(x,b,[[-100,-98],[94,-98],[94,96],[-100,96]],3);x.strokeStyle=k;x.lineWidth=2;x.strokeRect(-88,-86,170,170);aE(x,'#c8372d',-3,-1,8);aT(x,'buradan tut',-3,26,17,'#1d1d22');}
+  else if(n===1){gyP(x,b,[[-8,-60],[10,-60],[34,20],[62,104],[30,84],[8,118],[-14,86],[-46,110],[-34,20]],4);for(const q of [[[-3,-52],[-14,84]],[[4,-52],[8,112]],[[8,-50],[32,82]]])aL(x,k,2.5,q);el(0,-56);aT(x,'uçlar aşağıda',-134,96,17,'#1d1d22');}
+  else if(n===2){gyP(x,k,[[-30,-8],[34,-8],[46,-46],[16,-30],[2,-62],[-14,-32],[-42,-50]],3);gyP(x,b,[[-10,-84],[12,-84],[40,-14],[36,46],[-34,46],[-38,-14]],10);for(const q of [[[-4,-74],[-18,40]],[[4,-74],[4,40]],[[8,-72],[22,40]]])aL(x,k,2.5,q);aT(x,'katlı yer dipte',-140,64,17,'#1d1d22');aT(x,'kabarık yer üstte',-140,-66,17,'#1d1d22');}
+  else{gyP(x,'#1c2740',[[60,-145],[240,-145],[240,-30],[150,60]],3);gyP(x,b,[[-88,4],[-80,-40],[-58,-28],[-34,-62],[-8,-34],[18,-56],[34,-26],[50,4]],9);for(const q of [[[-62,-20],[-58,4]],[[-30,-48],[-24,4]],[[14,-42],[10,4]]])aL(x,k,2.5,q);aR(x,-106,0,174,20,3,'#33446a');aL(x,'#16203a',2,[[-106,20],[68,20]]);aL(x,'#ffd25a',3,[[-128,-52],[-128,0]]);aT(x,'2 cm',-160,-22,18,'#fff');aT(x,'göğüs cebi',-20,48,17,'#fff');}
+  x.restore();};
