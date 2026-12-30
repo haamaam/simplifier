@@ -8,7 +8,8 @@
      slider    {kd:'…', min, max, bas, birim, kim: actor whose n follows, son:[[up to, right 0|1, text], …], ders}
      order     {sr:'…', o:[in the right order], no:[hint per item], ok, ders}
      {tk:1}    asks the questions missed since the last one once more
-   Narration is the device's own Turkish voice; without one the subtitles keep the time. One sentence is spoken at a time,
+   Narration is recorded: one MP3 per chapter, a sentence is a slice of it. A film without recordings falls back to the
+   device's own Turkish voice (missing in many in-app browsers), and without that the subtitles keep the time. One sentence is spoken at a time,
    so a pause resumes at the start of the sentence. Bot: window.__film                                                */
 let VF=null;
 const vfOku=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-film'))||{};}catch(e){return{};}};
@@ -21,7 +22,13 @@ function vfCumle(t){const r=[];let a=0;const re=/[.!?…]+[”"]?\s+/g;let m;whi
   let acik=false;return r.map(s=>{const n=(s.match(/\*\*/g)||[]).length,on=acik;if(n%2)acik=!acik;return (on?'**':'')+s+(acik?'**':'');});}
 const VFSIRA={I:'birinci',II:'ikinci',III:'üçüncü',IV:'dördüncü',V:'beşinci',VI:'altıncı'};
 const vfSoyle=t=>vfDuz(t).replace(/[“”"]/g,'').replace(/\b([IV]+)\. (?=\S)/g,(q,r)=>VFSIRA[r]?VFSIRA[r]+' ':q).replace(/(\d)\.(\d{3})/g,'$1$2').replace(/(\d+)–(\d+)/g,'$1 ile $2 arası');
-const vfSn=t=>vfDuz(t).length/14.5+0.55;
+const vfAnah=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36);};
+const VFTK=['Devam etmeden önce, takıldığın soruya bir daha bakalım.','Devam etmeden önce, takıldığın sorulara bir daha bakalım.'];
+/* end of text helpers */
+/* recordings: C.film.ses={f:[file per chapter],d:{key:[chapter,first byte,length,seconds]}}, made by scripts/film_ses.py */
+const VFSUS='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';/* a moment of silence */
+const vfKayit=s=>C&&C.film&&C.film.ses?C.film.ses.d[vfAnah(vfSoyle(s))]:null;
+const vfSn=t=>vfCumle(t).reduce((a,s)=>{const k=vfKayit(s);return a+(k?k[3]+0.12:vfDuz(s).length/14.5+0.55);},0);
 const vfSure=b=>b.tk?0:vfSn(vfMetin(b))+(vfSoru(b)?9:0.4);
 const vfDk=q=>{const s=Math.round(q);return `${s/60|0}:${String(s%60).padStart(2,'0')}`;};
 /* the picture of item i, wherever it was set */
@@ -53,23 +60,35 @@ function vfAc(){if(VF||!C||!C.film)return;stopAll();A();const F=C.film.k,kay=vfO
     <div class="vfr"><span id="vfn"><b></b><i> / ${vfDk(T[n])}</i></span><button id="vfg" aria-label="Önceki sahne">${I('M7 5h2.4v14H7zM19 5.5v13L10 12z')}</button><button id="vfo" class="vfoy"></button><button id="vfl" aria-label="Sonraki sahne">${I('M14.6 5H17v14h-2.4zM5 5.5v13l9-6.5z')}</button><span class="vfsag"><button id="vfh" aria-label="Hız"></button><button id="vfse"></button><button id="vftam" aria-label="Tam ekran">${I('M4 4h6v2.2H6.2V10H4zM14 4h6v6h-2.2V6.2H14zM4 14h2.2v3.8H10V20H4zM17.8 14H20v6h-6v-2.2h3.8z')}</button></span></div></div>
    <div class="vfbl" id="vfbl" hidden></div>`;
   document.body.appendChild(el);document.documentElement.classList.add('vfon');const cv=$('vfc'),x=cv.getContext('2d'),K=cv.width/480,snap=document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;const renk=getComputedStyle(el).getPropertyValue('background-color');el.classList.add('hazir');
-  const v=VF={F,i:0,ara:[],dur:false,bek:false,tok:0,tm:0,el:0,fa:9,son:Object.assign({},kay.son),kac:[],hiz:+vfAyar('hiz')||1,ses:vfAyar('ses')?vfAyar('ses')==='1':SOUND,res:{bl:'',y:''},b:F[0],D:5,anlat:null,bitti:false,bot:false};
+  const v=VF={F,i:0,ara:[],dur:false,bek:false,tok:0,tm:0,el:0,fa:9,son:Object.assign({},kay.son),kac:[],hiz:+vfAyar('hiz')||1,ses:vfAyar('anlatici')!=='0',res:{bl:'',y:''},b:F[0],D:5,anlat:null,bitti:false,bot:false};
   const yaz=()=>{try{localStorage.setItem(KEY+'-film',JSON.stringify({i:v.bitti?0:v.i,son:v.son,b:v.bitti||kay.b?1:0}));}catch(e){}};
   /* narration */
   const trs=()=>voices('tr').sort((a,b)=>/natural|online|google|neural|enhanced|premium/i.test(b.name)-/natural|online|google|neural|enhanced|premium/i.test(a.name));
   const konusur=()=>{if(!v.ses||v.bot||v.olu>1||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;try{return trs().length>0||!speechSynthesis.getVoices().length;}catch(e){return false;}};
-  const sus=()=>{v.tok++;clearTimeout(v.tm);try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}};
+  /* recorded voice. One <audio> element, unlocked by the tap that opens the film (phones refuse a new one later) */
+  const KS=C.film.ses,ses=KS?new Audio():null,PK=[],sesAc=()=>{if(!ses||v.kilitsiz)return;v.kilitsiz=1;ses.src=VFSUS;const p=ses.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')v.kilitsiz=0;});};
+  const paket=p=>PK[p]||(PK[p]=fetch(KS.f[p]).then(r=>{if(!r.ok)throw 0;return r.blob();}).catch(()=>{PK[p]=null;return null;}));
+  const cal=(k,tok,bitti,olmadi)=>{let b0=false;const bek=setTimeout(()=>{if(tok===v.tok&&!b0){$('vft').textContent='Ses iniyor…';v.iniyor=1;}},700);
+    const vaz=setTimeout(()=>{if(tok===v.tok&&!b0){b0=true;olmadi();}},12000);
+    paket(k[0]).then(B=>{clearTimeout(bek);if(tok!==v.tok||VF!==v||b0){clearTimeout(vaz);return;}if(v.iniyor){v.iniyor=0;baslik();}if(!B){clearTimeout(vaz);b0=true;olmadi();return;}
+      if(KS.f[k[0]+1])paket(k[0]+1);if(v.url)URL.revokeObjectURL(v.url);v.url=URL.createObjectURL(B.slice(k[1],k[1]+k[2],'audio/mpeg'));ses.src=v.url;ses.defaultPlaybackRate=ses.playbackRate=v.hiz;
+      const bir=f=>{if(tok===v.tok&&!v.sbit){v.sbit=1;f();}};v.sbit=0;ses.onended=()=>bir(bitti);ses.onerror=()=>bir(olmadi);
+      const p=ses.play();(p||Promise.resolve()).then(()=>{b0=true;clearTimeout(vaz);if(tok!==v.tok)return;clearTimeout(v.tm);v.tm=setTimeout(()=>bir(bitti),k[3]/v.hiz*1500+3000);}).catch(e=>{clearTimeout(vaz);if(tok!==v.tok||b0)return;b0=true;if(e&&e.name==='NotAllowedError')v.kilitsiz=0;bir(olmadi);});});};
+  const sus=()=>{v.tok++;clearTimeout(v.tm);if(ses){ses.onended=ses.onerror=null;ses.pause();}try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}};
   const oku=(t,cb)=>{sus();const S=vfCumle(t),P=$('vfs');P.innerHTML=S.map(s=>`<span>${fmt(s)}</span>`).join(' ');P.scrollTop=0;let k=0;v.D=S.reduce((a,s)=>a+vfSn(s),0)/v.hiz+0.4;
-    const adim=()=>{const tok=++v.tok;clearTimeout(v.tm);if(k>=S.length){v.anlat=null;[...P.children].forEach(s=>s.className='on');if(cb)v.tm=setTimeout(()=>tok===v.tok&&cb(),v.bot?5:380/v.hiz);return;}
+    const adim=()=>{const tok=++v.tok;clearTimeout(v.tm);if(ses&&!ses.paused)ses.pause();if(k>=S.length){v.anlat=null;[...P.children].forEach(s=>s.className='on');if(cb)v.tm=setTimeout(()=>tok===v.tok&&cb(),v.bot?5:380/v.hiz);return;}
       v.anlat=adim;[...P.children].forEach((s,j)=>s.className=j===k?'on':'');if(P.children[k].offsetTop+P.children[k].offsetHeight>P.scrollTop+P.clientHeight)P.scrollTop=P.children[k].offsetTop;
       const son=()=>{if(tok!==v.tok)return;k++;adim();},sn=v.bot?0.005:vfSn(S[k])/v.hiz;
-      if(!konusur()){v.tm=setTimeout(son,sn*1000);return;}
+      const kay1=v.ses&&!v.bot&&ses?vfKayit(S[k]):null,sessiz=()=>{v.tm=setTimeout(son,sn*1000);};
+      if(kay1){cal(kay1,tok,()=>{v.tm=setTimeout(son,120/v.hiz);},()=>{v.sesyok=(v.sesyok||0)+1;baslik();sessiz();});return;}
+      if(ses||!konusur()){sessiz();return;}
       const u=new SpeechSynthesisUtterance(vfSoyle(S[k])),vc=trs()[0];let bas=false;u.lang='tr-TR';if(vc)u.voice=vc;u.rate=v.hiz;v.u=u;/* kept: Chrome drops an unreferenced utterance and its end event */
       u.onstart=()=>{bas=true;v.olu=0;if(tok===v.tok){clearTimeout(v.tm);v.tm=setTimeout(son,sn*2600+4000);}};u.onend=()=>{if(tok===v.tok)v.tm=setTimeout(son,120);};
       u.onerror=e=>{if(tok!==v.tok)return;clearTimeout(v.tm);v.tm=setTimeout(son,sn*1000);if(e.error==='language-unavailable'||e.error==='voice-unavailable')uyar();};
       v.tm=setTimeout(()=>{if(tok===v.tok&&!bas){/* the voice never started: carry on with subtitles; twice in a row = stop trying */v.olu=(v.olu||0)+1;if(v.olu>1)uyar();try{speechSynthesis.cancel();}catch(e){}son();}},sn*1000+1500);
       try{speechSynthesis.speak(u);}catch(e){}};
     adim();};
+  const baslik=()=>{let s=v.i;while(s>0&&!F[s].bl)s--;$('vft').textContent=v.sesyok&&!navigator.onLine?'İnternet yok, film yazıyla akıyor':F[s].bl||C.film.ad;};
   const uyar=()=>{if(v.uy)return;v.uy=1;$('vft').textContent='Türkçe ses bulunamadı, film yazıyla akıyor';};
   /* picture */
   const resim=(b,ana)=>{const g=ana?vfGorsel(F,v.i):b.g||b.a||b.yeni||b.bl?b:null;if(!g)return;const o=v.res,ayni=ana&&!(F[v.i].g||F[v.i].a||F[v.i].yeni||F[v.i].bl);
@@ -88,8 +107,8 @@ function vfAc(){if(VF||!C||!C.film)return;stopAll();A();const F=C.film.k,kay=vfO
   const git=i=>{v.i=Math.max(0,Math.min(n-1,i));v.ara=[];v.araMi=false;v.bitti=false;yaz();goster(F[v.i],true);v.ard=false;};
   const goster=(b,ana)=>{sus();el.querySelector('.vfm').scrollTop=0;v.b=b;v.bek=false;v.sec=null;
     if(!b.fbk){$('vfq').innerHTML='';el.classList.remove('sor');}$('vfs').className='vfs'+(b.fb===1?' iyi':b.fb===0?' kotu':'');
-    if(b.tk){const q=v.kac.splice(0);v.ara=q.length?[{b:q.length>1?'Devam etmeden önce, takıldığın sorulara bir daha bakalım.':'Devam etmeden önce, takıldığın soruya bir daha bakalım.'}].concat(q.map(k=>Object.assign({},F[k],vfGorsel(F,k),{ikinci:1}))):[];v.ard=true;return sonra();}
-    let bs=v.i;while(bs>0&&!F[bs].bl)bs--;$('vft').textContent=F[bs].bl||C.film.ad;resim(b,ana);if(b.ses&&v.ses&&!v.bot)sesCal(b.ses);
+    if(b.tk){const q=v.kac.splice(0);v.ara=q.length?[{b:VFTK[q.length>1?1:0]}].concat(q.map(k=>Object.assign({},F[k],vfGorsel(F,k),{ikinci:1}))):[];v.ard=true;return sonra();}
+    baslik();resim(b,ana);if(b.ses&&v.ses&&!v.bot)sesCal(b.ses);
     if(vfSoru(b)){v.bek=true;sor(b);oku(vfMetin(b),null);}else oku(b.b,sonra);v.ard=true;
     if(v.dur&&!v.bek){v.tok++;clearTimeout(v.tm);try{speechSynthesis.cancel();}catch(e){}}dugme();};
   /* answers. fbk: the marked options stay on screen while the answer is explained */
@@ -113,19 +132,20 @@ function vfAc(){if(VF||!C||!C.film)return;stopAll();A();const F=C.film.k,kay=vfO
   $('vfx').onclick=()=>vfKapat();$('vfo').onclick=()=>oyna();$('vfg').onclick=()=>atla(-1);$('vfl').onclick=()=>atla(1);
   $('vfz').onclick=e=>{const r=$('vfz').getBoundingClientRect();sar(Math.max(0,Math.min(0.999,(e.clientX-r.left)/r.width)));};
   $('vfh').onclick=()=>{const H=[1,1.25,1.5,0.85];v.hiz=H[(H.indexOf(v.hiz)+1)%H.length];vfAyar('hiz',v.hiz);if(!v.dur&&v.anlat)v.anlat();dugme();};
-  $('vfse').onclick=()=>{v.ses=!v.ses;v.olu=0;vfAyar('ses',v.ses?'1':'0');if(!v.ses)stopLoop();if(!v.dur&&v.anlat)v.anlat();dugme();};
+  $('vfse').onclick=()=>{v.ses=!v.ses;v.olu=0;vfAyar('anlatici',v.ses?'1':'0');if(!v.ses)stopLoop();if(!v.dur&&v.anlat)v.anlat();dugme();};
   $('vftam').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().then(()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(p)p.catch(()=>{});}catch(e){}}).catch(()=>{});};if(!el.requestFullscreen)$('vftam').hidden=true;
   $('vfno').onclick=()=>{if(!v.dur&&!v.bek&&!v.bitti)oyna(true);else sus();nWrite();};
-  $('vfb').onclick=()=>{const L=$('vfbl');if(!L.hidden){L.hidden=true;return;}if(!v.dur&&!v.bek&&!v.bitti)oyna(true);L.innerHTML='<h3>Bölümler</h3>'+F.map((b,i)=>b.bl?`<button data-i="${i}"${i<=v.i&&!F.slice(i+1,v.i+1).some(q=>q.bl)?' class="on"':''}><span>${vfDk(T[i])}</span><b>${esc(b.bl)}</b><small>${esc(b.y||'')}</small></button>`:'').join('')+'<button class="kpt">Kapat</button>';L.hidden=false;L.querySelectorAll('[data-i]').forEach(q=>q.onclick=()=>{L.hidden=true;v.ard=false;v.dur=false;git(+q.dataset.i);});L.querySelector('.kpt').onclick=()=>{L.hidden=true;};};
+  $('vfb').onclick=()=>{const L=$('vfbl');if(!L.hidden){L.hidden=true;return;}if(!v.dur&&!v.bek&&!v.bitti)oyna(true);L.innerHTML='<h3>Bölümler</h3>'+F.map((b,i)=>b.bl?`<button data-i="${i}"${i<=v.i&&!F.slice(i+1,v.i+1).some(q=>q.bl)?' class="on"':''}><span>${vfDk(T[i])}</span><b>${esc(b.bl)}</b><small>${esc(b.y||'')}</small></button>`:'').join('')+(ses?'<p class="vfsk">Ses: Piper, dfki-ot kayıtlarıyla eğitilmiş yapay ses (CC BY-NC-SA 4.0)</p>':'')+'<button class="kpt">Kapat</button>';L.hidden=false;L.querySelectorAll('[data-i]').forEach(q=>q.onclick=()=>{L.hidden=true;v.ard=false;v.dur=false;git(+q.dataset.i);});L.querySelector('.kpt').onclick=()=>{L.hidden=true;};};
   cv.onclick=e=>{if(v.b.dk&&v.bek){const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*480,Y=(e.clientY-r.top)/r.height*290;let b=null,m=46;for(const q in v.b.yer){const h=Math.hypot(v.b.yer[q][0]-X,v.b.yer[q][1]-Y);if(h<m){m=h;b=q;}}return dokun(b);}if(!v.bek)oyna();};
   const tus=e=>{if(e.target.matches&&e.target.matches('input'))return;const k=e.key;if(k==='Escape'){if(!document.fullscreenElement)vfKapat();}else if(k===' '&&!(e.target.matches&&e.target.matches('button'))){e.preventDefault();oyna();}else if(k==='ArrowRight')atla(1);else if(k==='ArrowLeft')atla(-1);};
   const gizli=()=>{if(document.hidden){if(!v.dur&&!v.bek&&!v.bitti)oyna(true);else sus();}else kilit();};
   /* the screen must not go dark while someone only listens and reads */
   const kilit=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{if(VF===v)v.wl=w;else w.release();}).catch(()=>{});}catch(e){}};
   const geriT=()=>{if(VF===v)vfKapat(true);};document.addEventListener('keydown',tus);document.addEventListener('visibilitychange',gizli);window.addEventListener('popstate',geriT);
-  v.kapat=()=>{sus();stopLoop();cancelAnimationFrame(v.raf);document.removeEventListener('keydown',tus);document.removeEventListener('visibilitychange',gizli);window.removeEventListener('popstate',geriT);if(v.wl)v.wl.release().catch(()=>{});if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});el.remove();document.documentElement.classList.remove('vfon');};
+  el.addEventListener('click',sesAc,true);if(v.ses)sesAc();
+  v.kapat=()=>{sus();if(v.url)URL.revokeObjectURL(v.url);stopLoop();cancelAnimationFrame(v.raf);document.removeEventListener('keydown',tus);document.removeEventListener('visibilitychange',gizli);window.removeEventListener('popstate',geriT);if(v.wl)v.wl.release().catch(()=>{});if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});el.remove();document.documentElement.classList.remove('vfon');};
   try{history.pushState({vf:1},'');v.tar=true;}catch(e){}
-  F.forEach(b=>b.g&&imgGet(b.g));kilit();v.raf=requestAnimationFrame(ciz);if(v.ses)setTimeout(()=>{try{if(VF===v&&speechSynthesis.getVoices().length&&!trs().length)uyar();}catch(e){}},1500);
-  Object.assign(v,{git:i=>{v.ard=false;v.dur=false;git(i);},oyna,sonra,atla,T});git(kay.b?0:Math.min(n-1,kay.i||0));if(kay.b){v.son={};yaz();}$('vfo').focus({preventScroll:true});}
+  F.forEach(b=>b.g&&imgGet(b.g));kilit();v.raf=requestAnimationFrame(ciz);if(v.ses&&!ses)setTimeout(()=>{try{if(VF===v&&speechSynthesis.getVoices().length&&!trs().length)uyar();}catch(e){}},1500);
+  Object.assign(v,{sesEl:ses,git:i=>{v.ard=false;v.dur=false;git(i);},oyna,sonra,atla,T});git(kay.b?0:Math.min(n-1,kay.i||0));if(kay.b){v.son={};yaz();}$('vfo').focus({preventScroll:true});}
 function vfKapat(geriden){const v=VF;if(!v)return;VF=null;v.kapat();if(!geriden&&v.tar)try{history.back();}catch(e){}if(C&&$('lesson').hidden)renderHome();}
 window.__film={get v(){return VF;},ac:vfAc,kapat:vfKapat,soyle:vfSoyle,cumle:vfCumle};

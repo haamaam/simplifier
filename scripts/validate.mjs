@@ -5,6 +5,8 @@ import { readFileSync, readdirSync } from 'fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCourses, CATS } from './courses.mjs';
+import { filmCumle } from './film-cumle.mjs';
+import { existsSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [], warnings = [];
@@ -1617,6 +1619,8 @@ for (const c of loaded.courses) {
     else l.steps.forEach((s, i) => (KURS = c, 0) || checkStep(`${lw} #${i + 1} (${s.t})`, s));
   }
   if (c.film) checkFilm(`${where} film`, c.film, lessonIds);
+  if (c.film) { const y = join(root, 'courses/ses', c.id + '.json'), S = existsSync(y) ? JSON.parse(readFileSync(y, 'utf8')) : { d: {} }, eks = filmCumle(c.film).filter(x => !S.d[x.k]);
+    if (eks.length) err(`${where} film`, `${eks.length} cümlenin ses kaydı yok (scripts/film_ses.py çalıştır), ilki: "${eks[0].t}"`); }
   if (dupes(lessonIds).length) err(where, `aynı ders id'si iki kez: ${dupes(lessonIds).join(', ')}`);
 }
 if (dupes(ids).length) err('courses', `aynı kurs id'si iki kez: ${dupes(ids).join(', ')}`);

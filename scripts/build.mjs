@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCourses, CATS } from './courses.mjs';
+import { existsSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -27,6 +28,13 @@ if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 
 rmSync(join(root, 'dist'), { recursive: true, force: true });
 mkdirSync(join(root, 'dist/c'), { recursive: true });
+// Recorded narration of the ders filmi (courses/ses, made by scripts/film_ses.py): copied under dist/f with a content hash,
+// fetched when the film is opened (not in the background: several MB per film).
+mkdirSync(join(root, 'dist/f'), { recursive: true });
+for (const c of courses) if (c.film && existsSync(join(root, 'courses/ses', c.id + '.json'))) {
+  const S = JSON.parse(read(`courses/ses/${c.id}.json`));
+  c.film.ses = { d: S.d, f: S.f.map(n => { const b = readFileSync(join(root, 'courses/ses', n)), f = `f/${n.replace('.mp3', '')}.${hash(b)}.mp3`; writeFileSync(join(root, 'dist', f), b); return f; }) };
+}
 // One bundle per category: a phone fetches (and caches for offline use) a dozen files, not a thousand.
 const catalog = [], bundles = {};
 for (const c of courses) { const { _where, ...clean } = c; (bundles[c.cat || 'diger'] ||= {})[c.id] = clean; }
