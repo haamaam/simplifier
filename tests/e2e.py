@@ -8,6 +8,9 @@ dist = pathlib.Path(sys.argv[1]).resolve(); shots = pathlib.Path(sys.argv[2]); s
 only = sys.argv[3] if len(sys.argv) > 3 else ''
 PORT = 8766; URL = f'http://localhost:{PORT}/'
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', str(dist)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+# Windows scans every new file on its first read (13 s right after a build, 0.1 s later): read them once, or a page wait times out
+for f in dist.rglob('*'):
+    if f.is_file(): f.read_bytes()
 time.sleep(1.2)
 fails, errs = [], []
 def ok(c, m):
